@@ -124,3 +124,35 @@ Problem is infrequent or low-consequence, users are satisfied with incumbent alt
 - Do not build a large database before validating buyer needs.
 - Do not automate data collection before defining quality standards.
 - Do not declare SEO success or failure on a 90-day window.
+
+
+---
+
+## Execution adjustment: public-source-first
+
+**Decision date:** 11 November 2026  
+**Status:** Current Phase 1 operating approach
+
+The original interview-led validation plan remains a source of interview questions and eventual qualitative validation. However, interviews and private company-stack disclosures are no longer prerequisites for starting Phase 1.
+
+Begin with public-source research and evidence acquisition. Build a small internal dataset from vendor-controlled product/pricing/documentation pages and permitted public company signals. Use it to identify product coverage, price transparency, integration evidence, hiring signals, and recurring workflow problems.
+
+See [Phase 1 Public Data Research Plan](PHASE_1_PUBLIC_DATA_RESEARCH_PLAN.md) for the source policy, data separation, extraction fields, evidence/confidence rules, and research sprint.
+
+### Revised order
+
+1. Build a source register and check access/reuse permissions.
+2. Manually test the evidence schema on a small sample across the six categories.
+3. Assemble the first controlled research dataset from permitted public sources.
+4. Produce an India B2B SaaS GTM Stack and Software Evidence Map.
+5. Use that artifact to seek specific corrections and feedback from relevant practitioners.
+6. Offer concierge recommendation reports to people with an active decision need.
+7. Reassess the product wedge and Phase 2 data scope based on the evidence.
+
+### Validation boundary
+
+Public sources can support documented product facts and observable market signals. They do not establish private stack ownership, actual software expenditure, user satisfaction, purchase intent, or willingness to pay unless those facts are explicitly disclosed by a credible source or confirmed with permission.
+
+The 15–20 interview target is retained as a longer-horizon qualitative target, not a dependency that blocks initial research. A smaller number of focused feedback conversations should follow the first useful research artifact.
+
+Do not scrape LinkedIn, G2, search engine results, login-only pages, or other sources whose current terms prohibit the planned automated extraction. Do not bypass access controls or collect unnecessary personal data.
