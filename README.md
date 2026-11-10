@@ -65,6 +65,7 @@ This repository is currently documentation-first. No application framework has b
 - [Editorial and evidence standards](docs/EDITORIAL_STANDARDS.md)
 - [Decision log](docs/DECISIONS.md)
 - [Development working agreement](docs/WORKING_AGREEMENT.md)
+- [Existing WordPress site audit](docs/EXISTING_SITE_AUDIT.md)
 
 ## Development workflow
 
