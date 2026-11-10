@@ -67,3 +67,28 @@ Repository remains private. No open-source license is granted unless the owner e
 **Status:** Accepted; supersedes any earlier integration/audit assumptions
 
 The current self-hosted WordPress website is not part of the new architecture. No WordPress audit, connection, migration, content reuse, REST API integration, theme/plugin reuse, or hybrid rendering is required for prototype development. The WordPress installation will be let go after the new application is live on the main domain and the retirement checks are complete. Minimal legacy URL and DNS review may be performed at final cutover solely to avoid preventable domain, email, and search-discovery disruption; it does not create an integration dependency.
+
+
+## D-012: Initial application stack
+**Date:** 10 November 2026  
+**Status:** Approved for Task 1
+
+Use the latest stable Next.js 16 App Router, TypeScript strict mode, Tailwind CSS 4, shadcn/ui, Zod 4, npm, Node.js 22.x, Vitest, and GitHub Actions. Pin resolved dependencies through `package-lock.json`. Do not use canary/experimental releases in the baseline.
+
+## D-013: Defer Drizzle and use Supabase-native access first
+**Date:** 10 November 2026  
+**Status:** Accepted
+
+Start with Supabase PostgreSQL, Supabase JavaScript client, `@supabase/ssr` when session-aware server access is needed, Supabase CLI SQL migrations, and generated TypeScript types. Defer Drizzle until a concrete need and RLS-safe access plan are documented. Avoid privileged direct database access for ordinary application requests.
+
+## D-014: Public catalogue route
+**Date:** 10 November 2026  
+**Status:** Accepted
+
+Use `/software/` and `/software/[slug]` for software discovery and profiles. Do not create competing `/products` and `/software` catalogue routes.
+
+## D-015: Task 1 scope
+**Date:** 10 November 2026  
+**Status:** Approved
+
+Task 1 is limited to the application scaffold, design-token foundation, shadcn initialisation, validation/test setup, GitHub Actions CI, and a minimal noindex route deployed through the existing Vercel project URL. Do not provision Supabase, implement product modules, build the admin system, or connect `geekygadgets.in` in this task.
