@@ -4,16 +4,18 @@
 **Validation window:** 11 November 2026 – 8 February 2027  
 Dates are planning targets, not delivery guarantees.
 
-## Phase 0: Discovery and repository foundation
-**Target:** 11–14 November
-- [ ] Audit existing GeekyGadgets website, repository, framework, CMS, hosting, DNS, analytics, and SEO.
-- [ ] Record reusable components and data structures.
-- [ ] Confirm separation from existing production.
-- [ ] Select frontend framework and database.
-- [ ] Define design principles and page map.
-- [ ] Import this repository into a separate Vercel project after base framework exists.
+## Phase 0: Greenfield application foundation
+**Target:** 11–18 November
+- [ ] Confirm product requirements, audience, and initial page map.
+- [ ] Select new application framework and managed database.
+- [ ] Create application scaffold in this repository.
+- [ ] Configure local development, lint, type checks, and tests.
+- [ ] Connect repository to dedicated Vercel project.
+- [ ] Configure preview and production environment variables.
+- [ ] Deploy first functional application shell to Vercel.
+- [ ] Establish design system and responsive layout.
 
-**Exit:** Architecture decision and implementation plan approved.
+**Exit:** New application deploys successfully from GitHub to Vercel, with no WordPress dependency.
 
 ## Phase 1: Customer discovery and concierge test
 **Target:** 11–24 November
@@ -28,11 +30,11 @@ Dates are planning targets, not delivery guarantees.
 
 ## Phase 2: Data foundation
 **Target:** 25 November–8 December
-- [ ] Define categories and initial taxonomy.
+- [ ] Define categories and taxonomy.
 - [ ] Define vendor, product, plan, integration, and evidence schema.
 - [ ] Curate 30 products.
 - [ ] Capture official sources and pricing dates.
-- [ ] Create initial import/validation process.
+- [ ] Create initial import and validation process.
 - [ ] Agree data review and publication standards.
 
 **Exit:** 30 usable product records with source and verification metadata.
@@ -46,7 +48,7 @@ Dates are planning targets, not delivery guarantees.
 - [ ] Add responsive and accessibility QA.
 - [ ] Add product analytics events.
 
-**Exit:** A user can discover, inspect, and compare initial products.
+**Exit:** A user can discover, inspect, and compare the initial products.
 
 ## Phase 4: Stack Builder
 **Target:** 23 December–5 January
@@ -69,7 +71,7 @@ Dates are planning targets, not delivery guarantees.
 - [ ] Link workflows to product records.
 - [ ] Test documentation against actual product plans.
 
-**Exit:** Users can move from a recommended stack to a credible implementation path.
+**Exit:** Users can move from recommended stack to a credible implementation path.
 
 ## Phase 6: Distribution and commercial tests
 **Target:** 20 January–8 February
@@ -82,6 +84,17 @@ Dates are planning targets, not delivery guarantees.
 - [ ] Review product usage and interview feedback.
 
 **Exit:** Evidence of repeat usage, qualified demand, and initial willingness to pay.
+
+## Phase 7: Main-domain launch and legacy retirement
+**Timing:** Only after product, data, security, and commercial validation gates pass.
+- [ ] Freeze launch scope and approve production release.
+- [ ] Prepare legacy URL inventory and redirect map where useful.
+- [ ] Archive/export old WordPress site and database if desired.
+- [ ] Record existing DNS and email-related records before modification.
+- [ ] Connect `geekygadgets.in` and chosen canonical host to Vercel using provider-issued records.
+- [ ] Verify TLS, redirects, canonical tags, sitemap, robots, analytics, forms, and error handling.
+- [ ] Monitor traffic, indexing, uptime, and logs.
+- [ ] Retire WordPress hosting only after a stable cutover and agreed rollback window.
 
 ## Deferred
 
