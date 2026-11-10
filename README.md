@@ -84,6 +84,62 @@ Do not build a WordPress integration, reuse WordPress plugins/themes/CMS, or mak
 - Keep the temporary Vercel URL separate from the production domain until approval.
 - Do not perform the domain cutover until migration checks and rollback planning are complete.
 
+## Technical Foundation & Local Development
+
+### Technology Stack
+- **Framework:** Next.js 16 (App Router, Turbopack)
+- **Language:** TypeScript 5 (Strict Mode enabled with `noUncheckedIndexedAccess`)
+- **UI & Styling:** Tailwind CSS 4, shadcn/ui (Radix UI primitives), Lucide React
+- **Validation:** Zod 4
+- **Testing:** Vitest 5 with `@testing-library/react` and `jsdom`
+- **Package Manager:** `npm` (Node.js 22.x LTS runtime)
+
+### Local Setup
+```bash
+# Clone the repository
+git clone https://github.com/subhasish-adhikary/geekygadgets-intelligence.git
+cd geekygadgets-intelligence
+
+# Install dependencies cleanly
+npm ci
+
+# Start the local development server (http://localhost:3000)
+npm run dev
+```
+
+### Verification Commands
+```bash
+# Code style and syntax linting
+npm run lint
+
+# Strict TypeScript type-checking
+npm run typecheck
+
+# Unit and smoke tests (Vitest)
+npm run test
+
+# Production build simulation
+npm run build
+```
+
+### Environment Variables
+For Phase 0 (Task 1 Scaffold), **no environment variables or secrets are required**. The scaffold application runs and builds fully self-contained without external services. Future placeholders are documented in `.env.example`.
+
+### Deployment Workflow
+- The repository connects directly to a dedicated Vercel project.
+- Pushes to feature branches generate isolated Vercel Preview Deployments.
+- Search engine indexing is disabled by default via `noindex, nofollow` metadata and `robots.txt` while running on temporary `.vercel.app` domains.
+- The production domain (`geekygadgets.in`) remains completely isolated until Phase 7 cutover approval.
+
+### Implementation Notes (Task 1)
+- **Next.js:** `16.4.6` (App Router)
+- **React / React DOM:** `19.3.0`
+- **Tailwind CSS:** `4.3.3` (with `@tailwindcss/turbopack`)
+- **Zod:** `4.6.7`
+- **Vitest:** `5.1.0`
+- **Components Installed:** `Button`, `Card`, `Badge`, `Input`, `Separator`
+- **Deviations / Fixes:** Upgraded `@types/node` from `^20` to `^22` to resolve Vitest 5 peer dependency requirements on Node 22; eliminated dynamic runtime dates in prerendered static routes for deterministic static generation.
+
 ## Current project state
 
 **Stage:** Greenfield product specification and prototype setup.
