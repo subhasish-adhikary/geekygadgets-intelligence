@@ -142,3 +142,52 @@ WordPress is not a runtime or data dependency. It will be decommissioned only af
 - Rollback path is understood and time-bounded.
 
 See [Production Domain Cutover Plan](PRODUCTION_CUTOVER.md).
+
+
+---
+
+## 12. Task 0 review: implementation selections and overrides
+
+The approved review is recorded in [ARCHITECTURE_REVIEW_TASK0.md](ARCHITECTURE_REVIEW_TASK0.md). This section supersedes conflicting earlier proposals in this document.
+
+### Approved baseline
+- Latest stable Next.js 16 App Router release at scaffold time. Do not use canary.
+- Node.js 22.x and npm, with `package-lock.json` committed.
+- TypeScript strict mode.
+- Tailwind CSS 4.x.
+- Current stable shadcn/ui CLI and customised components.
+- Zod 4.x.
+- Vitest for unit tests and Testing Library for component tests. Add Playwright when critical end-to-end flows exist.
+- Supabase PostgreSQL as the intended relational database.
+- Vercel as the application host.
+
+### Database access
+Defer Drizzle ORM for the first implementation. Start with Supabase JavaScript client, `@supabase/ssr` when session-aware Next.js access is needed, Supabase CLI migrations, and generated database types. This keeps the normal request path aligned with Supabase RLS. Reconsider Drizzle only with a concrete need and documented RLS-safe access pattern.
+
+Do not use privileged direct database credentials for ordinary public or authenticated application reads. Service-role credentials, if ever required, remain server-only and outside normal user request paths.
+
+### Rendering and mutation patterns
+Use Server Components/server-side services for reads. Use Route Handlers for explicit HTTP APIs. Use Server Actions primarily for validated UI mutations, not as a universal read/query layer.
+
+### Route convention
+The public software catalogue uses `/software/` and `/software/[slug]`. Do not create both `/products` and `/software` as competing catalogue routes.
+
+Core routes: `/`, `/software/`, `/software/[slug]`, `/compare/`, `/stack-builder/`, `/workflows/`, `/workflows/[slug]`, `/research/`, and protected `/admin/`.
+
+### Security and evidence
+- Public RLS policies expose only published product records and evidence specifically approved for public disclosure.
+- Admin permission must be verified server-side and represented by a trusted role source; client-editable user metadata cannot grant admin.
+- Pricing amount may be null when custom, unavailable, or unknown.
+- GST invoice availability is separate from tax inclusion/exclusion.
+- INR billing, GST invoicing, local support, and local data coverage are distinct evidence-backed facts.
+- Native integrations, APIs, webhooks, and third-party connectors remain distinct.
+- Do not expose internal curation notes through public evidence queries.
+
+### Design baseline
+Use light mode by default, neutral surfaces, dark charcoal text, and a restrained blue/indigo accent. The visual language should be minimal, professional, and data-oriented. Avoid generic AI landing-page tropes. Dark mode is not required for the initial scaffold.
+
+### CI baseline
+Task 1 must run `npm ci`, lint, type check, unit tests, and production build in GitHub Actions. The application shell must build without Supabase credentials. Add end-to-end Playwright automation after a meaningful user journey exists.
+
+### Vercel deployment terminology
+`main` is the Vercel Production Branch and may deploy to the project's default `*.vercel.app` domain during validation. Feature branches and pull requests use Preview Deployments. No custom production domain is configured until explicit approval.
