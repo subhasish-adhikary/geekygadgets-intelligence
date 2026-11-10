@@ -6,7 +6,7 @@ import { ModulePlaceholder } from "@/components/layout/module-placeholder";
 export const metadata: Metadata = {
   title: "Software Intelligence Catalogue",
   description:
-    "Structured, verified product profiles for CRM, prospecting, enrichment, sales engagement, and marketing automation.",
+    "Planned structured product profiles across six core GTM categories: CRM and Revenue Operations, Prospecting and Enrichment, Sales Engagement and Outbound, Marketing Automation and ABM, Workflow Automation, and Analytics and Attribution.",
 };
 
 export default function SoftwarePage() {
@@ -16,16 +16,16 @@ export default function SoftwarePage() {
         <PageHeading
           eyebrow="Module 01"
           title="Software Intelligence Database"
-          description="A curated repository of GTM technology evaluated specifically for Indian B2B SaaS companies and growth teams."
+          description="A planned repository of GTM technology evaluated specifically for Indian B2B SaaS companies and growth teams."
         />
 
         <ModulePlaceholder
           moduleName="Software Catalogue"
-          statusBadge="Curating 30 Initial Profiles"
+          statusBadge="Planned for Phase 2"
           plannedPhase="Phase 2 (Data Foundation)"
-          description="Verified product profiles across six core GTM categories are currently being researched, documented, and fact-checked against official vendor sources."
+          description="Structured product profiles across six core GTM categories are planned for Phase 2, researched and verified against official vendor sources and pricing pages."
           plannedFeatures={[
-            "Structured profiles covering CRM, Prospecting, Enrichment, Sales Engagement, Marketing Automation, and Analytics.",
+            "Structured profiles across six categories: CRM and Revenue Operations, Prospecting and Enrichment, Sales Engagement and Outbound, Marketing Automation and ABM, Workflow Automation, and Analytics and Attribution.",
             "Fact-level evidence sourcing with last-verified dates and confidence tiers.",
             "Verified India-market attributes: GST invoice availability, INR billing, and IST support coverage.",
             "Detailed plan breakdowns separating free tiers, entry plans, and mandatory enterprise add-ons.",

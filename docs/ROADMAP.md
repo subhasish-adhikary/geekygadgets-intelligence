@@ -11,7 +11,7 @@ Dates are planning targets, not delivery guarantees.
 - [x] Create application scaffold in this repository.
 - [x] Configure local development, lint, type checks, and tests.
 - [x] Connect repository to dedicated Vercel project.
-- [x] Configure preview and production environment variables.
+- [x] Confirmed no runtime environment variables are required for the current scaffold (environment-specific variables will be configured when external services are introduced).
 - [x] Deploy first functional application shell to Vercel.
 - [x] Establish design system and responsive layout.
 

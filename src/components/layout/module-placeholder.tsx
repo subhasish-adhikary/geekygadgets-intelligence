@@ -13,7 +13,7 @@ interface ModulePlaceholderProps {
 
 export function ModulePlaceholder({
   moduleName,
-  statusBadge = "In Development",
+  statusBadge = "Planned",
   description,
   plannedFeatures,
   plannedPhase = "Phase 2-4",
@@ -40,7 +40,7 @@ export function ModulePlaceholder({
       <CardContent className="space-y-6">
         <div className="rounded-md border border-border bg-muted/40 p-4 space-y-3">
           <h2 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-            Planned Capabilities (In Sourcing & Curation)
+            Planned Capabilities
           </h2>
           <ul className="text-xs space-y-2 text-foreground/80">
             {plannedFeatures.map((feature) => (

@@ -50,7 +50,7 @@ export default async function ProductProfilePage({
           <CardHeader className="space-y-3">
             <div className="flex items-center gap-2">
               <Badge variant="prototype" className="text-xs">
-                PROFILE IN PREPARATION
+                PLANNED (PHASE 2)
               </Badge>
               <span className="text-xs font-mono text-muted-foreground">
                 Slug: {slug}
@@ -62,7 +62,7 @@ export default async function ProductProfilePage({
             <CardDescription className="text-sm text-muted-foreground leading-relaxed">
               This product profile route shell is ready to receive structured vendor data,
               pricing tier records, and sourced verification claims. Real product records
-              will be populated during Phase 2 (Data Foundation).
+              are planned for Phase 2 (Data Foundation).
             </CardDescription>
           </CardHeader>
 

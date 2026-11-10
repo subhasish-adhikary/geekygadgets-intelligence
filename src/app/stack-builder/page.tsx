@@ -60,7 +60,7 @@ export default function StackBuilderPage() {
             </CardHeader>
             <CardContent>
               <ul className="text-xs space-y-2 text-foreground/80 list-disc list-inside">
-                <li><strong className="text-foreground">Role Assignments:</strong> Specific tools assigned to CRM, prospecting, enrichment, and engagement roles.</li>
+                <li><strong className="text-foreground">Role Assignments:</strong> Specific tools assigned to CRM, prospecting, enrichment, engagement, and workflow roles.</li>
                 <li><strong className="text-foreground">Three Scenarios:</strong> Lean, Balanced, and Advanced stack options where supported by evidence.</li>
                 <li><strong className="text-foreground">True Cost Breakdown:</strong> Itemized monthly software expenditure based on verified plan assumptions.</li>
                 <li><strong className="text-foreground">Selection Rationale:</strong> Clear explanations for why each tool fits and what trade-offs exist.</li>
@@ -72,9 +72,9 @@ export default function StackBuilderPage() {
 
         <ModulePlaceholder
           moduleName="Interactive Stack Builder"
-          statusBadge="Deterministic Engine In Development"
+          statusBadge="Planned for Phase 4"
           plannedPhase="Phase 4 (Stack Builder MVP)"
-          description="The interactive wizard and deterministic calculation engine are currently in development. No LLM or simulated AI will invent unsupported software prices or fictional compatibility scores."
+          description="The interactive wizard and deterministic recommendation engine are planned for Phase 4. Recommendations will be strictly rules-based and explainable without unverified composite scores or fabricated pricing."
           plannedFeatures={[
             "Multi-step context collection wizard with input validation.",
             "Hard constraint gatekeeper enforcing strict budget caps and mandatory capabilities.",

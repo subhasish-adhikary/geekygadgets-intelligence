@@ -67,8 +67,10 @@ export default function HomePage() {
                   Software Intelligence
                 </CardTitle>
                 <CardDescription className="text-sm text-muted-foreground leading-relaxed">
-                  Structured, evidence-backed profiles across six core GTM categories: CRM,
-                  prospecting, enrichment, sales engagement, marketing automation, and analytics.
+                  Structured, evidence-backed profiles across six core GTM categories: CRM
+                  and Revenue Operations, Prospecting and Enrichment, Sales Engagement and
+                  Outbound, Marketing Automation and ABM, Workflow Automation, and Analytics
+                  and Attribution.
                 </CardDescription>
               </CardHeader>
               <CardContent className="pt-0">
@@ -168,8 +170,8 @@ export default function HomePage() {
             </CardTitle>
             <CardDescription className="text-sm text-muted-foreground leading-relaxed">
               Software decisions for India-based teams often encounter unique operational
-              realities that global review sites overlook. Every profile and comparison
-              evaluates software across these practical dimensions:
+              realities that global review sites overlook. Our planned editorial methodology
+              is designed to evaluate software across these practical dimensions:
             </CardDescription>
           </CardHeader>
 

@@ -50,7 +50,7 @@ export default async function WorkflowDetailPage({
           <CardHeader className="space-y-3">
             <div className="flex items-center gap-2">
               <Badge variant="prototype" className="text-xs">
-                BLUEPRINT IN PREPARATION
+                PLANNED (PHASE 5)
               </Badge>
               <span className="text-xs font-mono text-muted-foreground">
                 Slug: {slug}
@@ -61,7 +61,7 @@ export default async function WorkflowDetailPage({
             </CardTitle>
             <CardDescription className="text-sm text-muted-foreground leading-relaxed">
               This workflow blueprint shell is designed to present end-to-end implementation
-              steps once hands-on integration testing is completed during Phase 5.
+              steps once blueprints are developed in Phase 5.
             </CardDescription>
           </CardHeader>
 

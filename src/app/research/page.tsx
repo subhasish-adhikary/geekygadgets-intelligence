@@ -21,9 +21,9 @@ export default function ResearchPage() {
 
         <ModulePlaceholder
           moduleName="Research & Benchmarks"
-          statusBadge="Empirical Research In Progress"
+          statusBadge="Planned for Phase 6"
           plannedPhase="Phase 6 (Distribution & Commercial Tests)"
-          description="Original research reports and technology benchmarks will be published once sufficient empirical evidence and buyer interviews have been completed."
+          description="Original research reports and technology benchmarks are planned for Phase 6, based on verified empirical data, interview findings, and disclosed methodologies."
           plannedFeatures={[
             "Annual Indian B2B SaaS GTM Stack & Technology Expenditure Study.",
             "Domestic vs International Outbound Infrastructure Benchmark.",

@@ -21,9 +21,9 @@ export default function WorkflowsPage() {
 
         <ModulePlaceholder
           moduleName="Workflow Blueprint Library"
-          statusBadge="Drafting Initial Blueprints"
+          statusBadge="Planned for Phase 5"
           plannedPhase="Phase 5 (Workflow Intelligence)"
-          description="Five foundational GTM workflow blueprints are currently being tested and documented across realistic software combinations."
+          description="Five foundational GTM workflow blueprints are planned for Phase 5, documenting realistic software combinations, data flows, and operational failure modes."
           plannedFeatures={[
             "Inbound Lead Routing & Instant Qualification Architecture.",
             "Account-Based Outbound & Automated Contact Enrichment Pipeline.",

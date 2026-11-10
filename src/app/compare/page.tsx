@@ -21,11 +21,11 @@ export default function ComparePage() {
 
         <ModulePlaceholder
           moduleName="Comparison Engine"
-          statusBadge="Awaiting Verified Catalogue"
+          statusBadge="Planned for Phase 3"
           plannedPhase="Phase 3 (Catalogue & Comparison MVP)"
-          description="Side-by-side product comparisons will become active once curated product records and verified pricing tiers are published."
+          description="Side-by-side product comparisons are planned for Phase 3 once curated product records and verified pricing tiers are established in Phase 2."
           plannedFeatures={[
-            "Category-specific comparison matrices (e.g., Sales Engagement platforms, CRM systems).",
+            "Category-specific comparison matrices across the six core GTM categories.",
             "Transparent pricing comparisons specifying billing currency, billing basis, and seat commitments.",
             "Detailed capability support tiers distinguishing native features from higher-plan add-ons.",
             "Integration compatibility matrices highlighting required connectors and data flow direction.",

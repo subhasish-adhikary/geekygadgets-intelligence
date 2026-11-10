@@ -18,7 +18,7 @@ This is not another generic AI tools directory or broad startup listing site. Th
 
 ## Product pillars
 
-- **Software Intelligence:** Structured profiles for CRM, prospecting, enrichment, sales engagement, marketing automation, workflow automation, and analytics products.
+- **Software Intelligence:** Structured profiles across six core GTM categories: CRM and Revenue Operations, Prospecting and Enrichment, Sales Engagement and Outbound, Marketing Automation and ABM, Workflow Automation, and Analytics and Attribution.
 - **GTM Stack Builder:** Rules-based, explainable stack recommendations based on company context, GTM motion, requirements, existing tools, and budget.
 - **Comparisons:** Evidence-backed product comparisons with pricing assumptions, trade-offs, integrations, and use-case fit.
 - **Workflow Intelligence:** Practical implementation blueprints showing tools, data flow, dependencies, setup effort, costs, and failure modes.
@@ -27,7 +27,7 @@ This is not another generic AI tools directory or broad startup listing site. Th
 ## Prototype scope
 
 The first validated release should contain:
-- 30 manually curated product records across six GTM categories.
+- 30 manually curated product records across the six GTM categories.
 - Product listing, search, and filtering.
 - Product detail pages with sourced and dated facts.
 - Side-by-side comparison.

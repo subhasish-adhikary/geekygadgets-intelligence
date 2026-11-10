@@ -8,27 +8,27 @@ export const MAIN_NAV_ITEMS: NavItem[] = [
   {
     label: "Software",
     href: "/software",
-    description: "Sourced profiles across 6 core GTM categories",
+    description: "Planned product profiles across six core GTM categories (Phase 2)",
   },
   {
     label: "Compare",
     href: "/compare",
-    description: "Evidence-backed side-by-side product evaluations",
+    description: "Planned side-by-side product evaluations (Phase 3)",
   },
   {
     label: "Stack Builder",
     href: "/stack-builder",
-    description: "Deterministic, budget-aware GTM stack recommendations",
+    description: "Planned deterministic GTM stack recommendations (Phase 4)",
   },
   {
     label: "Workflows",
     href: "/workflows",
-    description: "Practical implementation blueprints and failure modes",
+    description: "Planned implementation blueprints and failure modes (Phase 5)",
   },
   {
     label: "Research",
     href: "/research",
-    description: "Empirical GTM benchmarks and India-specific market studies",
+    description: "Planned GTM benchmarks and India-specific market studies (Phase 6)",
   },
 ];
 

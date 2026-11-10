@@ -48,9 +48,9 @@ export function SiteFooter() {
               Standards & Principles
             </h2>
             <p className="text-xs text-muted-foreground leading-relaxed">
-              Editorial independence is maintained. Commercial sponsorships do not alter
-              independent suitability scoring. Pricing is verified from official public
-              sources and never fabricated.
+              Editorial independence is maintained. Commercial sponsorships will never alter
+              independent suitability scoring. Our editorial standard requires pricing to be
+              verified from official public sources and never fabricated.
             </p>
           </div>
         </div>
