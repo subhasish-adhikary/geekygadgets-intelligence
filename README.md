@@ -78,6 +78,7 @@ Do not build a WordPress integration, reuse WordPress plugins/themes/CMS, or mak
 - [Task 1.1 remote sync and fixes prompt](docs/TASK_1_1_REMOTE_SYNC_AND_FIXES_PROMPT.md)
 - [Task 1 scaffold prompt](docs/TASK_1_SCAFFOLD_PROMPT.md)
 - [Google Antigravity development workflow](docs/ANTIGRAVITY_WORKFLOW.md)
+- [Task 2 application shell implementation prompt](docs/TASK_2_APPLICATION_SHELL_PROMPT.md)
 
 ## Development workflow
 
@@ -146,9 +147,9 @@ For Phase 0 (Task 1 Scaffold), **no environment variables or secrets are require
 
 ## Current project state
 
-**Stage:** Greenfield product specification and prototype setup.
+**Stage:** Phase 0 . application foundation. Task 1 scaffold and CI baseline are merged into `main` (PR #1). The Task 2 design system and public application shell prompt is ready for execution.
 
-**Next step:** Select the application stack, create the application foundation, and deploy the first functional UI shell to Vercel.
+**Next step:** Execute [Task 2](docs/TASK_2_APPLICATION_SHELL_PROMPT.md) in Google Antigravity on a feature branch. Database provisioning and product functionality remain deferred.
 
 ## License
 
