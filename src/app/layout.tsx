@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { SkipLink } from "@/components/layout/skip-link";
+import { SiteHeader } from "@/components/layout/site-header";
+import { SiteFooter } from "@/components/layout/site-footer";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -13,8 +16,12 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "GeekyGadgets Intelligence | Prototype",
-  description: "India-first GTM technology intelligence for B2B teams.",
+  title: {
+    default: "GeekyGadgets Intelligence | GTM Technology Decision Support",
+    template: "%s | GeekyGadgets Intelligence",
+  },
+  description:
+    "India-first GTM technology intelligence platform for B2B SaaS companies, growth teams, and marketing agencies.",
   robots: {
     index: false,
     follow: false,
@@ -38,7 +45,12 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col font-sans bg-background text-foreground">
-        {children}
+        <SkipLink />
+        <SiteHeader />
+        <main id="main-content" className="flex-1 flex flex-col">
+          {children}
+        </main>
+        <SiteFooter />
       </body>
     </html>
   );

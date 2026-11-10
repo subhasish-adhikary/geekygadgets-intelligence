@@ -136,20 +136,21 @@ For Phase 0 (Task 1 Scaffold), **no environment variables or secrets are require
 - Search engine indexing is prevented on the temporary prototype domain via `noindex, nofollow` metadata while allowing crawler requests in `robots.txt` so the directive can be read.
 - The production domain (`geekygadgets.in`) remains completely isolated until Phase 7 cutover approval.
 
-### Implementation Notes (Task 1 & Task 1.1)
+### Implementation Notes (Task 1 & Task 2)
 - **Next.js:** `16.4.6` (App Router)
 - **React / React DOM:** `19.3.0`
 - **Tailwind CSS:** `4.3.3` with `@tailwindcss/postcss` and `postcss` (official PostCSS plugin integration)
 - **Zod:** `4.6.7`
 - **Vitest:** `5.1.0`
 - **Components Installed:** `Button`, `Card`, `Badge`, `Input`, `Separator`
-- **Review Fixes Applied (Task 1.1):** Replaced `@tailwindcss/turbopack` with the supported `@tailwindcss/postcss` setup; aligned `robots.txt` to allow crawling so that `noindex, nofollow` meta tags can be fetched and read by search engines.
+- **Task 2 Shell Components:** `SkipLink`, `SiteHeader`, `PrimaryNavigation`, `MobileNavigation`, `SiteFooter`, `PageContainer`, `PageHeading`, `ModulePlaceholder`
+- **Task 2 Public Routes:** `/`, `/software`, `/software/[slug]`, `/compare`, `/stack-builder`, `/workflows`, `/workflows/[slug]`, `/research`, and `not-found.tsx`
 
 ## Current project state
 
-**Stage:** Phase 0 . application foundation. Task 1 scaffold and CI baseline are merged into `main` (PR #1). The Task 2 design system and public application shell prompt is ready for execution.
+**Stage:** Phase 0 application foundation complete. Public application shell, design system, responsive navigation, and module placeholder routes implemented on `feature/task-2-app-shell`.
 
-**Next step:** Execute [Task 2](docs/TASK_2_APPLICATION_SHELL_PROMPT.md) in Google Antigravity on a feature branch. Database provisioning and product functionality remain deferred.
+**Next step:** Conduct customer discovery interviews and design partner concierge testing (Phase 1), followed by the structured data foundation and initial 30 product profiles (Phase 2). Database provisioning and authentication remain deferred until Phase 2.
 
 ## License
 
