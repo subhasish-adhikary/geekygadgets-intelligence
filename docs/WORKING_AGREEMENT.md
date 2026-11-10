@@ -1,6 +1,6 @@
 # Development Working Agreement
 
-Instructions for coding agents and contributors.
+Instructions for Google Antigravity and contributors. Antigravity is the local coding/implementation agent; this conversation is used for product decisions, task prompts, and implementation review. See [ANTIGRAVITY_WORKFLOW.md](ANTIGRAVITY_WORKFLOW.md) for the operating protocol.
 
 ## Project boundary
 
@@ -11,6 +11,13 @@ Instructions for coding agents and contributors.
 - Do not modify the existing website, hosting, DNS, or WordPress installation during development.
 - The only intended relationship is that the new application may receive the `geekygadgets.in` domain after it is approved.
 - The legacy WordPress installation will be retired after successful main-domain cutover.
+
+## Implementation agent
+
+- Use Google Antigravity for local coding and implementation.
+- Follow `docs/ANTIGRAVITY_WORKFLOW.md` for the inspect-plan-implement-test-report loop.
+- Do not ask the agent to implement the entire product in one task.
+- Bring completion reports, diffs, test output, and preview links back for review.
 
 ## Work style
 
