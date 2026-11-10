@@ -69,6 +69,7 @@ Do not build a WordPress integration, reuse WordPress plugins/themes/CMS, or mak
 - [Recommendation engine](docs/RECOMMENDATION_ENGINE.md)
 - [MVP roadmap](docs/ROADMAP.md)
 - [Validation plan](docs/VALIDATION_PLAN.md)
+- [Phase 1 customer discovery execution plan](docs/PHASE_1_EXECUTION_PLAN.md)
 - [Editorial and evidence standards](docs/EDITORIAL_STANDARDS.md)
 - [Decision log](docs/DECISIONS.md)
 - [Development working agreement](docs/WORKING_AGREEMENT.md)
