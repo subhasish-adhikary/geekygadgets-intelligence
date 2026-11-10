@@ -17,17 +17,19 @@ Dates are planning targets, not delivery guarantees.
 
 **Exit:** New application deploys successfully from GitHub to Vercel, with no WordPress dependency.
 
-## Phase 1: Customer discovery and concierge test
+## Phase 1: Public-source research and concierge validation
 **Target:** 11–24 November
-- [ ] Conduct 15–20 interviews.
-- [ ] Identify repeated software-selection and stack-implementation problems.
-- [ ] Document current stack and purchasing decisions.
-- [ ] Recruit five design partners.
-- [ ] Create manual stack recommendation template.
-- [ ] Deliver first concierge recommendations.
+- [ ] Create a source register and review access, terms, robots directives, permitted use, and personal-data exposure before automation.
+- [ ] Test the evidence schema manually across the six agreed GTM categories.
+- [ ] Build a controlled public-source dataset covering candidate products, official pricing/docs, integration evidence, and India-market attributes.
+- [ ] Collect permitted public adoption signals from company-owned job pages, case studies, technical write-ups, and procurement records. Label signal types and limitations.
+- [ ] Capture recurring buyer-pain and workflow signals from permitted public sources.
+- [ ] Produce an India B2B SaaS GTM Stack and Software Evidence Map with methodology and confidence labels.
+- [ ] Obtain focused feedback and factual corrections from relevant practitioners using the research artifact.
+- [ ] Offer a small number of concierge stack assessments to qualified people with an active decision need.
+- [ ] Record evidence gaps, counterexamples, data-maintenance cost, and the proceed/narrow/pause decision.
 
-**Exit:** Evidence that the same material problem recurs and users will test a solution.
-
+**Exit:** A useful, source-backed research artifact; a tested evidence model; permitted sources that can be maintained; and enough market evidence to define or narrow the first buyer problem. Interviews and private company-stack disclosure are not prerequisites for beginning this phase.
 ## Phase 2: Data foundation
 **Target:** 25 November–8 December
 - [ ] Define categories and taxonomy.
