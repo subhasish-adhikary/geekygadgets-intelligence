@@ -75,6 +75,7 @@ Do not build a WordPress integration, reuse WordPress plugins/themes/CMS, or mak
 - [Production domain cutover plan](docs/PRODUCTION_CUTOVER.md)
 - [Task 0 architecture review](docs/ARCHITECTURE_REVIEW_TASK0.md)
 - [Task 1 scaffold review](docs/ARCHITECTURE_REVIEW_TASK1.md)
+- [Task 1.1 remote sync and fixes prompt](docs/TASK_1_1_REMOTE_SYNC_AND_FIXES_PROMPT.md)
 - [Task 1 scaffold prompt](docs/TASK_1_SCAFFOLD_PROMPT.md)
 - [Google Antigravity development workflow](docs/ANTIGRAVITY_WORKFLOW.md)
 
