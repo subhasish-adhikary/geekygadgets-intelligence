@@ -2,29 +2,31 @@
 
 Instructions for coding agents and contributors.
 
+## Project boundary
+
+- This is a complete greenfield application.
+- Build from scratch in this repository.
+- The current WordPress installation is a legacy system and is not a development dependency.
+- Do not inspect, integrate with, reuse, migrate from, or depend on WordPress code, theme, plugins, page builder, CMS, database, hosting, or REST API.
+- Do not modify the existing website, hosting, DNS, or WordPress installation during development.
+- The only intended relationship is that the new application may receive the `geekygadgets.in` domain after it is approved.
+- The legacy WordPress installation will be retired after successful main-domain cutover.
+
 ## Work style
 
-- Start substantial tasks by inspecting the repository and relevant code.
-- Do not assume framework, CMS, database, or existing website architecture.
-- Produce an audit before proposing migration or rewrite.
-- Reuse verified working functionality where appropriate.
-- Do not invent existing functionality, data, APIs, pricing, or integrations.
+- Start substantial tasks by inspecting this repository and relevant code.
+- Do not assume an application framework or database has already been installed.
+- Write an implementation plan before generating a large scaffold.
+- Do not invent product functionality, vendor data, pricing, or integrations.
 - Implement only agreed scope.
 - Work in small, reviewable changes.
 - Report files changed, tests run, results, and remaining risks.
 
-## Protect existing website
-
-- This is a separate prototype.
-- Do not modify existing production project, DNS, CMS, or deployment.
-- Do not add production custom domain until explicitly approved.
-- Do not migrate legacy content until audited and mapped.
-
 ## Engineering standards
 
-- Use TypeScript when supported by selected framework.
-- Validate all external and user input.
-- Keep calculations in tested domain modules, not UI components.
+- Use TypeScript where supported by the selected framework.
+- Validate all external and user-provided input.
+- Keep business calculations in tested domain modules, not UI components.
 - Keep product data separate from presentation.
 - Make pricing assumptions explicit.
 - Use accessible semantic HTML and keyboard-operable controls.
