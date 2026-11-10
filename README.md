@@ -89,7 +89,7 @@ Do not build a WordPress integration, reuse WordPress plugins/themes/CMS, or mak
 ### Technology Stack
 - **Framework:** Next.js 16 (App Router, Turbopack)
 - **Language:** TypeScript 5 (Strict Mode enabled with `noUncheckedIndexedAccess`)
-- **UI & Styling:** Tailwind CSS 4, shadcn/ui (Radix UI primitives), Lucide React
+- **UI & Styling:** Tailwind CSS 4 (`@tailwindcss/postcss`), shadcn/ui (Radix UI primitives), Lucide React
 - **Validation:** Zod 4
 - **Testing:** Vitest 5 with `@testing-library/react` and `jsdom`
 - **Package Manager:** `npm` (Node.js 22.x LTS runtime)
@@ -128,17 +128,17 @@ For Phase 0 (Task 1 Scaffold), **no environment variables or secrets are require
 ### Deployment Workflow
 - The repository connects directly to a dedicated Vercel project.
 - Pushes to feature branches generate isolated Vercel Preview Deployments.
-- Search engine indexing is disabled by default via `noindex, nofollow` metadata and `robots.txt` while running on temporary `.vercel.app` domains.
+- Search engine indexing is prevented on the temporary prototype domain via `noindex, nofollow` metadata while allowing crawler requests in `robots.txt` so the directive can be read.
 - The production domain (`geekygadgets.in`) remains completely isolated until Phase 7 cutover approval.
 
-### Implementation Notes (Task 1)
+### Implementation Notes (Task 1 & Task 1.1)
 - **Next.js:** `16.4.6` (App Router)
 - **React / React DOM:** `19.3.0`
-- **Tailwind CSS:** `4.3.3` (with `@tailwindcss/turbopack`)
+- **Tailwind CSS:** `4.3.3` with `@tailwindcss/postcss` and `postcss` (official PostCSS plugin integration)
 - **Zod:** `4.6.7`
 - **Vitest:** `5.1.0`
 - **Components Installed:** `Button`, `Card`, `Badge`, `Input`, `Separator`
-- **Deviations / Fixes:** Upgraded `@types/node` from `^20` to `^22` to resolve Vitest 5 peer dependency requirements on Node 22; eliminated dynamic runtime dates in prerendered static routes for deterministic static generation.
+- **Review Fixes Applied (Task 1.1):** Replaced `@tailwindcss/turbopack` with the supported `@tailwindcss/postcss` setup; aligned `robots.txt` to allow crawling so that `noindex, nofollow` meta tags can be fetched and read by search engines.
 
 ## Current project state
 
