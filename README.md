@@ -148,9 +148,9 @@ For Phase 0 (Task 1 Scaffold), **no environment variables or secrets are require
 
 ## Current project state
 
-**Stage:** Phase 0 application foundation complete. Public application shell, design system, responsive navigation, and module placeholder routes implemented on `feature/task-2-app-shell`.
+**Stage:** Phase 0 application foundation complete and merged into `main` through PR #2. Includes the responsive public application shell, design system, corrected module status language and taxonomy, mobile-navigation accessibility remediation, and explicit Vercel Next.js framework configuration.
 
-**Next step:** Conduct customer discovery interviews and design partner concierge testing (Phase 1), followed by the structured data foundation and initial 30 product profiles (Phase 2). Database provisioning and authentication remain deferred until Phase 2.
+**Next step:** Begin Phase 1 customer discovery and concierge testing. Validate the buyer problem and recruit design partners before committing to Phase 2 product-data curation and database implementation. Database provisioning and authentication remain deferred until the data-foundation scope is approved.
 
 ## License
 
