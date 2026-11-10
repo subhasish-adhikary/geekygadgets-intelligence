@@ -6,14 +6,14 @@ Dates are planning targets, not delivery guarantees.
 
 ## Phase 0: Greenfield application foundation
 **Target:** 11–18 November
-- [ ] Confirm product requirements, audience, and initial page map.
-- [ ] Select new application framework and managed database.
-- [ ] Create application scaffold in this repository.
-- [ ] Configure local development, lint, type checks, and tests.
-- [ ] Connect repository to dedicated Vercel project.
-- [ ] Configure preview and production environment variables.
-- [ ] Deploy first functional application shell to Vercel.
-- [ ] Establish design system and responsive layout.
+- [x] Confirm product requirements, audience, and initial page map.
+- [x] Select new application framework and managed database.
+- [x] Create application scaffold in this repository.
+- [x] Configure local development, lint, type checks, and tests.
+- [x] Connect repository to dedicated Vercel project.
+- [x] Confirmed no runtime environment variables are required for the current scaffold (environment-specific variables will be configured when external services are introduced).
+- [x] Deploy first functional application shell to Vercel.
+- [x] Establish design system and responsive layout.
 
 **Exit:** New application deploys successfully from GitHub to Vercel, with no WordPress dependency.
 
