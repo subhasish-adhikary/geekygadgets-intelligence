@@ -73,6 +73,7 @@ Do not build a WordPress integration, reuse WordPress plugins/themes/CMS, or mak
 - [Decision log](docs/DECISIONS.md)
 - [Development working agreement](docs/WORKING_AGREEMENT.md)
 - [Production domain cutover plan](docs/PRODUCTION_CUTOVER.md)
+- [Google Antigravity development workflow](docs/ANTIGRAVITY_WORKFLOW.md)
 
 ## Development workflow
 
