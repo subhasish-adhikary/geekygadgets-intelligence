@@ -8,7 +8,7 @@ GeekyGadgets Intelligence helps Indian B2B SaaS companies, growth teams, and age
 
 **Discover. Evaluate. Build. Implement.**
 
-This is not intended to be another generic AI tools directory or a broad startup listing site. The initial wedge is practical technology decision support for Indian B2B teams, especially teams selling to global markets.
+This is not another generic AI tools directory or broad startup listing site. The initial wedge is practical technology decision support for Indian B2B teams, especially teams selling to global markets.
 
 ## Initial audience
 
@@ -26,8 +26,7 @@ This is not intended to be another generic AI tools directory or a broad startup
 
 ## Prototype scope
 
-The first validated prototype should contain:
-
+The first validated release should contain:
 - 30 manually curated product records across six GTM categories.
 - Product listing, search, and filtering.
 - Product detail pages with sourced and dated facts.
@@ -50,9 +49,17 @@ Do not build a public vendor marketplace, user accounts, paid subscriptions, aut
 7. **Privacy by default.** Do not collect prospect lists, CRM exports, or sensitive customer data in the initial tool.
 8. **Validate before scaling.** Prove repeated user value and commercial intent before expanding catalogue size or building complex infrastructure.
 
-## Repository status
+## Greenfield build and deployment
 
-This repository is currently documentation-first. No application framework has been selected or implemented. The existing GeekyGadgets website and its production domain must remain untouched while the prototype is developed separately.
+This is a new application built from scratch in this repository.
+
+- GitHub: this repository is the source of truth.
+- Hosting: a dedicated Vercel project.
+- Prototype: use the Vercel deployment URL during development and validation.
+- Production domain: only after the product is approved, connect `geekygadgets.in` to the new application.
+- Legacy platform: the existing WordPress installation is not a dependency and will not be integrated with, reused, or extended. It is intended to be retired after a successful domain cutover.
+
+Do not build a WordPress integration, reuse WordPress plugins/themes/CMS, or make changes to the current website during development.
 
 ## Documentation
 
@@ -65,7 +72,7 @@ This repository is currently documentation-first. No application framework has b
 - [Editorial and evidence standards](docs/EDITORIAL_STANDARDS.md)
 - [Decision log](docs/DECISIONS.md)
 - [Development working agreement](docs/WORKING_AGREEMENT.md)
-- [Existing WordPress site audit](docs/EXISTING_SITE_AUDIT.md)
+- [Production domain cutover plan](docs/PRODUCTION_CUTOVER.md)
 
 ## Development workflow
 
@@ -73,13 +80,14 @@ This repository is currently documentation-first. No application framework has b
 - Build features on short-lived branches.
 - Use Vercel preview deployments for review.
 - Merge only after type checks, tests, and manual QA pass.
-- Do not connect the production custom domain until the prototype is approved.
+- Keep the temporary Vercel URL separate from the production domain until approval.
+- Do not perform the domain cutover until migration checks and rollback planning are complete.
 
 ## Current project state
 
-**Stage:** Discovery and product specification.
+**Stage:** Greenfield product specification and prototype setup.
 
-**Next step:** Audit the existing GeekyGadgets website and hosting/CMS setup, then choose the application framework and build the first UI shell.
+**Next step:** Select the application stack, create the application foundation, and deploy the first functional UI shell to Vercel.
 
 ## License
 
