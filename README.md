@@ -70,6 +70,7 @@ Do not build a WordPress integration, reuse WordPress plugins/themes/CMS, or mak
 - [MVP roadmap](docs/ROADMAP.md)
 - [Validation plan](docs/VALIDATION_PLAN.md)
 - [Phase 1 customer discovery execution plan](docs/PHASE_1_EXECUTION_PLAN.md)
+- [Phase 1 public data research plan](docs/PHASE_1_PUBLIC_DATA_RESEARCH_PLAN.md)
 - [Editorial and evidence standards](docs/EDITORIAL_STANDARDS.md)
 - [Decision log](docs/DECISIONS.md)
 - [Development working agreement](docs/WORKING_AGREEMENT.md)
@@ -151,7 +152,7 @@ For Phase 0 (Task 1 Scaffold), **no environment variables or secrets are require
 
 **Stage:** Phase 0 application foundation complete and merged into `main` through PR #2. Includes the responsive public application shell, design system, corrected module status language and taxonomy, mobile-navigation accessibility remediation, and explicit Vercel Next.js framework configuration.
 
-**Next step:** Begin Phase 1 customer discovery and concierge testing. Validate the buyer problem and recruit design partners before committing to Phase 2 product-data curation and database implementation. Database provisioning and authentication remain deferred until the data-foundation scope is approved.
+**Next step:** Begin Phase 1 public-source-first research. Build a permitted, source-backed software and market-signal dataset, create an India B2B SaaS GTM Stack and Software Evidence Map, and use that artifact to obtain focused practitioner feedback. Database provisioning and authentication remain deferred until the evidence model and product-data scope are validated.
 
 ## License
 
