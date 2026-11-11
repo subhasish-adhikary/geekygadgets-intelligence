@@ -19,9 +19,10 @@ Dates are planning targets, not delivery guarantees.
 
 ## Phase 1: Public-source research and concierge validation
 **Target:** 11–24 November
-- [ ] Create a source register and review access, terms, robots directives, permitted use, and personal-data exposure before automation.
-- [ ] Test the evidence schema manually across the six agreed GTM categories.
-- [ ] Build a controlled public-source dataset covering candidate products, official pricing/docs, integration evidence, and India-market attributes.
+- [x] Create a source register and review access, terms, robots directives, permitted use, and personal-data exposure before automation (Phase 1.1 complete; see `docs/SOURCE_REGISTER.md`).
+- [x] Test the evidence schema manually across the six agreed GTM categories (Phase 1.1 complete; see `docs/RESEARCH_DATA_DICTIONARY.md` and 6 sample profiles in `docs/SAMPLE_RESEARCH_DATASET.md`).
+- [ ] Define the 30-product candidate research universe across the six canonical categories (Phase 1.2 active; see `docs/PHASE_1_2_PRODUCT_UNIVERSE.md`).
+- [ ] Build a controlled public-source dataset covering candidate products, official pricing/docs, integration evidence, and India-market attributes (Phase 1.2 research batches).
 - [ ] Collect permitted public adoption signals from company-owned job pages, case studies, technical write-ups, and procurement records. Label signal types and limitations.
 - [ ] Capture recurring buyer-pain and workflow signals from permitted public sources.
 - [ ] Produce an India B2B SaaS GTM Stack and Software Evidence Map with methodology and confidence labels.
