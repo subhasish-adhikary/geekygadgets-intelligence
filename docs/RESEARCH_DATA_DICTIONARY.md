@@ -4,7 +4,7 @@
 **Phase:** Phase 1.1: Public-Source-First Research Foundation  
 **Version:** 1.0.0  
 **Date Established:** 11 November 2026  
-**Status:** Approved Reference Specification  
+**Status:** Draft for Review (PR #3 Remediation)  
 **Scope:** Defines the minimum practical research data schema, entity structures, field definitions, allowed values, validation constraints, and evidence attribution standards for GeekyGadgets Intelligence.
 
 ---
@@ -228,7 +228,7 @@ Represents the actual public document, web page, or data sheet accessed.
 | Field Name | Type | Required | Allowed Values / Format | Description |
 |---|---|---|---|---|
 | `source_id` | String | Yes | `src_[a-z0-9_]+` | Unique source record identifier. |
-| `domain_name` | String | Yes | e.g. `zoho.com`, `posthog.com` | Root domain name. Must be registered in `SOURCE_REGISTER.md`. |
+| `domain_name` | String | Yes | e.g. `www.zoho.com`, `posthog.com` | Root hostname. Must be registered in [Source Register](./SOURCE_REGISTER.md). |
 | `source_category` | Enum | Yes | `Official Vendor Info`, `Public Adoption Signal`, `Public Buyer Pain`, `Category Research` | Domain category per Source Register. |
 | `exact_source_url` | URL | Yes | `https://...` | Full, exact canonical web address accessed. |
 | `accessed_at` | Timestamp | Yes | ISO 8601 (`YYYY-MM-DDTHH:MM:SSZ`) | Precise timestamp of retrieval. |

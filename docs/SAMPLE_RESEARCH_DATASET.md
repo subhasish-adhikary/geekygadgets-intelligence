@@ -2,33 +2,38 @@
 
 **Document:** `docs/SAMPLE_RESEARCH_DATASET.md`  
 **Phase:** Phase 1.1: Public-Source-First Research Foundation  
-**Version:** 1.0.0  
+**Version:** 1.1.0 (Remediation)  
 **Date Established:** 11 November 2026  
-**Status:** Approved Reference Research Artifact  
-**Scope:** Contains 6 fully researched sample software profiles across the six approved categories, 5 public technology adoption signals, and the strategic evaluation of future data acquisition for GeekyGadgets Intelligence.
+**Status:** Draft for Review (PR #3 Remediation)  
+**Scope:** Contains 6 fully researched sample software profiles across the approved six categories, validated public technology adoption signals, the complete claim-level evidence ledger, and the strategic evaluation of future data acquisition for GeekyGadgets Intelligence.
 
 ---
 
 ## 1. Executive Summary & Research Methodology
 
-This document validates the research schema established in [`docs/RESEARCH_DATA_DICTIONARY.md`](file:///c:/Users/subh9/Downloads/geekygadgets/geekygadgets-intelligence/docs/RESEARCH_DATA_DICTIONARY.md) and tests the permissions evaluated in [`docs/SOURCE_REGISTER.md`](file:///c:/Users/subh9/Downloads/geekygadgets/geekygadgets-intelligence/docs/SOURCE_REGISTER.md).
+This document validates the research schema established in [`docs/RESEARCH_DATA_DICTIONARY.md`](./RESEARCH_DATA_DICTIONARY.md) and enforces the source permissions evaluated in [`docs/SOURCE_REGISTER.md`](./SOURCE_REGISTER.md).
 
-### Methodology Followed
-1. **Primary Source Grounding:** All product facts, pricing numbers, limits, and technical details are sourced directly from official vendor documentation, pricing tables, or developer guides.
-2. **Strict Taxonomy Adherence:** Every product is mapped exclusively to one of the six approved categories.
-3. **No Synthetic Data:** Unlisted prices remain `Custom / quote-based` or `Unavailable`. Currency numbers reflect original billing currencies (no converted estimates masquerading as vendor prices).
-4. **Discrete Operational Fit:** India-market attributes reflect confirmed, vendor-claimed, or unavailable states; no composite fit scores are used.
-5. **Zero-PII Compliance:** All public adoption signals record organisation-level signals without personal names, personal contact details, or applicant resumes.
+### 1.1 Methodology & Standards
+1. **Primary Source Grounding:** Every product specification, plan tier, pricing number, credit allowance, and API constraint is verified directly against current official vendor documentation, pricing tables, support documentation, or developer guides.
+2. **Strict Taxonomy Adherence:** Every product is mapped exclusively to one of the six approved categories:
+   - CRM and Revenue Operations
+   - Prospecting and Enrichment
+   - Sales Engagement and Outbound
+   - Marketing Automation and ABM
+   - Workflow Automation
+   - Analytics and Attribution
+3. **No Synthetic or Inferred Pricing:** Numeric prices reflect original listed currencies and billing intervals. Custom tiers are recorded as `Custom / quote-based` with `listed_price = null`.
+4. **Discrete India Suitability:** India-market attributes use only explicit verified states (`confirmed`, `vendor-claimed`, `unknown`, `not_applicable`). Where public documentation does not confirm local INR gateway or Indian GST invoicing, status is recorded as `unknown` rather than assumed `unavailable`.
+5. **Traceable Claim-Level Evidence:** Every material claim links to a unique `evidence_id` in the Evidence Ledger (Section 4), complete with exact URLs, dates, excerpts, and confidence ratings.
+6. **Strict Zero-PII Policy:** Adoption signals record only organization-level observations; personal names, emails, and candidate details are strictly excluded.
 
 ---
 
 ## 2. Six Researched Sample Product Profiles
 
-The six profiles below span all six approved categories:
-
 ```
 ┌─────────────────────────────────┬──────────────────────────────────┐
-│ Category                        │ Selected Sample Product          │
+│ Standard Category               │ Profiled Software Product        │
 ├─────────────────────────────────┼──────────────────────────────────┤
 │ 1. CRM & Revenue Operations     │ Zoho CRM (Zoho Corporation)      │
 │ 2. Prospecting & Enrichment     │ Apollo.io (ZenProspect, Inc.)    │
@@ -45,12 +50,12 @@ The six profiles below span all six approved categories:
 
 #### A. Vendor Record (`vendors`)
 - `vendor_id`: `ven_zoho`
-- `vendor_name`: Zoho Corporation Pvt. Ltd.
+- `vendor_name`: Zoho Corporation Private Limited
 - `official_website`: `https://www.zoho.com`
-- `headquarters_country`: India (Est. Chennai, Tamil Nadu; Global HQ Pleasanton, CA, USA)
+- `headquarters_country`: India (Estancia IT Park, Chengalpattu District, Tamil Nadu 603202; Global HQ: Pleasanton, CA, USA)
 - `company_type`: Bootstrapped / Privately Held
 - `vendor_status`: Active
-- `source_reference`: `evd_zoho_corp_identity`
+- `source_reference`: `evd_zoho_identity_001`
 
 #### B. Product Record (`products`)
 - `product_id`: `prod_zoho_crm`
@@ -73,40 +78,45 @@ The six profiles below span all six approved categories:
 - `trial_status`: `Free Trial Available` (15-day full-featured trial, no credit card required)
 
 #### C. Pricing Plans (`pricing_plans`)
-*Source URL: `https://www.zoho.com/crm/zohocrm-pricing.html` | Verification Date: 2026-11-11 | Evidence: `evd_zoho_pricing_table`*
+*Source URL: `https://www.zoho.com/crm/zohocrm-pricing.html` | Verification Date: 2026-11-11 | Evidence: `evd_zoho_pricing_002`*
 
 | Plan Name | Listed Price | Currency | Billing Interval | Billing Basis | Min Seats | Annual Commitment | Tax Treatment | Pricing Status | Usage Limits & Key Entitlements |
 |---|---|---|---|---|---|---|---|---|---|
-| **Free Edition** | 0 | INR | Monthly | Per Account | 1 (Max 3) | False | Not applicable | `Publicly listed` | 3 users, leads, contacts, accounts, standard reports |
-| **Standard** | 800 | INR | Annual | Per User / Month | 1 | True (₹9,600/yr) | Exclusive (18% GST extra) | `Publicly listed` | 100k records, multiple pipelines, scoring rules, custom dashboards |
-| **Professional** | 1,400 | INR | Annual | Per User / Month | 1 | True (₹16,800/yr) | Exclusive (18% GST extra) | `Publicly listed` | SalesSignals, Webhooks, inventory management, process validation |
-| **Enterprise** | 2,400 | INR | Annual | Per User / Month | 1 | True (₹28,800/yr) | Exclusive (18% GST extra) | `Publicly listed` | Zia AI, Blueprints (process builder), multi-currency, custom modules |
-| **Ultimate** | 2,600 | INR | Annual | Per User / Month | 1 | True (₹31,200/yr) | Exclusive (18% GST extra) | `Publicly listed` | Dedicated BI capabilities (Zoho Analytics embedded), enhanced API limits |
+| **Free Edition** | 0 | INR | Monthly | Per Account | 1 (Max 3) | False | Not applicable | `Publicly listed` | Up to 3 users, basic contact/deal management, standard reports, 5,000 API credits/day/org |
+| **Standard** | 800 | INR | Annual | Per User / Month | 1 | True (₹9,600/yr) | Exclusive (18% GST extra) | `Publicly listed` | 100k records, multiple pipelines, scoring rules, custom dashboards, 50,000 API credits/day/org |
+| **Professional** | 1,400 | INR | Annual | Per User / Month | 1 | True (₹16,800/yr) | Exclusive (18% GST extra) | `Publicly listed` | SalesSignals, Webhooks, inventory management, process validation, 100,000 API credits/day/org |
+| **Enterprise** | 2,400 | INR | Annual | Per User / Month | 1 | True (₹28,800/yr) | Exclusive (18% GST extra) | `Publicly listed` | Zia AI, Blueprints (process builder), multi-currency, custom modules, higher API allowances |
+| **Ultimate** | 2,600 | INR | Annual | Per User / Month | 1 | True (₹31,200/yr) | Exclusive (18% GST extra) | `Publicly listed` | Dedicated BI capabilities (Zoho Analytics embedded), 25 custom portals, enhanced storage |
 
 *Monthly Invoicing Option:* Standard ₹1,300/mo, Professional ₹2,100/mo, Enterprise ₹3,000/mo, Ultimate ₹3,200/mo.
 
-#### D. Feature & Usage Limitations
-- Standard plan lacks Blueprints (process automation), Webhooks, and inventory management.
-- API limits are capped per organization per 24-hour window (e.g. 5,000 to 100,000 credits/day depending on user count and edition).
-- File storage is capped at 1 GB per organization plus incremental storage per user tier (additional storage billed separately).
+#### D. Support Levels & Coverage
+*Source URL: `https://www.zoho.com/crm/support-plans.html` | Verification Date: 2026-11-11 | Evidence: `evd_zoho_support_003`*
+- **Classic Support (Included Default):** Free with all paid CRM subscriptions. Coverage: **8 hours/day, 5 days/week (8x5)** during local business hours via email, live chat, and phone. Does *not* include 24-hour coverage.
+- **Premium Support (Paid Add-on):** Billed at **20% of the recurring CRM license fee**. Coverage: **24 hours/day, 5 days/week (24x5)** via toll-free phone, chat, email, and remote assistance, with a 3-hour initial response SLA and one-on-one onboarding.
+- **Enterprise Support (Paid Add-on):** Billed at **25% of CRM license fee** (minimum 25 licenses required). Coverage: **24 hours/day, 7 days/week (24x7)** multi-channel support with a 1-hour initial response SLA and a dedicated Technical Account Manager (TAM).
 
-#### E. Integration & API Evidence (`integrations`)
-- `int_zoho_crm_google`: Native integration with Google Workspace (Gmail, Calendar, Drive). Verified in product documentation.
-- `int_zoho_crm_m365`: Native integration with Microsoft 365 (Outlook sync, single sign-on). Verified.
-- `int_zoho_crm_api_v6`: Public REST API v6 supporting OAuth 2.0, bulk record endpoints, webhooks, and sandbox environments (`https://www.zoho.com/crm/developer/docs/api/v6/`).
-- `int_zoho_crm_make`: Verified third-party connector on Make and Zapier for external trigger/action workflows.
+#### E. Feature & Usage Limitations
+- Standard plan lacks Blueprints (process automation), Webhooks, and inventory management (`evd_zoho_pricing_002`).
+- API calls are limited per 24-hour rolling window based on edition and user count (`evd_zoho_api_004`).
+- Base data storage is capped at 1 GB per organization plus tier-based user additions; extra storage requires paid add-ons.
 
-#### F. India-Market Suitability (`india_suitability`)
-- `INR_billing_status`: `confirmed` (Direct INR pricing natively supported on checkout).
-- `GST_invoice_status`: `confirmed` (Tax invoice issued by Zoho Corporation Pvt. Ltd. with customer's GSTIN applied for input tax credit).
+#### F. Integration & API Evidence (`integrations`)
+- `int_zoho_crm_google`: Native bidirectional sync with Google Workspace (Gmail, Calendar, Drive). (`evd_zoho_int_006`)
+- `int_zoho_crm_m365`: Native integration with Microsoft 365 (Outlook calendar & contact sync). (`evd_zoho_int_006`)
+- `int_zoho_crm_api_v6`: Public REST API v6 supporting OAuth 2.0, bulk endpoints, webhooks, and sandbox environments. (`evd_zoho_api_004`)
+- `int_zoho_crm_make`: Pre-built native modules available on Make and Zapier. (`evd_zoho_int_007`)
+
+#### G. India-Market Suitability (`india_suitability`)
+- `INR_billing_status`: `confirmed` (Native INR pricing supported on Indian portal via domestic UPI, Netbanking, Rupay, and credit cards). (`evd_zoho_tax_005`)
+- `GST_invoice_status`: `confirmed` (Tax invoice issued directly by Zoho Corporation Private Limited carrying customer's GSTIN). (`evd_zoho_tax_005`)
 - `support_region`: `India / APAC`
-- `support_hours`: `24x5 IST business hours` via phone and ticket; 24x7 for Enterprise enterprise support contracts.
-- `India_data_coverage`: `High (Direct local registers)` (Operates domestic data centers in Chennai and Mumbai).
+- `support_hours`: `8x5 IST business hours` for default Classic Support; `24x5 IST` on Premium Support; `24x7` on Enterprise Support. (`evd_zoho_support_003`)
+- `India_data_coverage`: `High (Direct local registers)` (Zoho operates domestic data centers in Chennai and Mumbai, Maharashtra). (`evd_zoho_tax_005`)
 - `local_availability`: `Direct Indian Legal Entity` (Domestic contracting entity).
 
-#### G. Material Unknowns
-- Custom volume discounting thresholds for non-standard enterprise deals (>500 seats).
-- Latency and sync reliability for real-time bi-directional sync when connecting to US-hosted data warehouses.
+#### H. Material Unknowns
+- Custom volume enterprise discount schedules for deployments exceeding 1,000 seats.
 
 ---
 
@@ -116,10 +126,10 @@ The six profiles below span all six approved categories:
 - `vendor_id`: `ven_apollo`
 - `vendor_name`: ZenProspect, Inc. dba Apollo.io
 - `official_website`: `https://www.apollo.io`
-- `headquarters_country`: United States (San Francisco, CA)
+- `headquarters_country`: United States (535 Mission St, San Francisco, CA 94105)
 - `company_type`: Private / VC-backed (Sequoia Capital, Tribe Capital)
 - `vendor_status`: Active
-- `source_reference`: `evd_apollo_corp_identity`
+- `source_reference`: `evd_apollo_identity_010`
 
 #### B. Product Record (`products`)
 - `product_id`: `prod_apollo`
@@ -127,55 +137,55 @@ The six profiles below span all six approved categories:
 - `product_name`: Apollo.io
 - `slug`: `apollo-io`
 - `primary_category`: `Prospecting and Enrichment`
-- `secondary_category`: `["b2b-lead-database", "email-finder", "data-enrichment", "sales-dialer"]`
+- `secondary_category`: `["b2b-lead-database", "contact-enrichment", "sales-dialer", "outbound-sequencing"]`
 - `product_url`: `https://www.apollo.io/`
-- `product_description`: B2B sales intelligence and engagement platform combining a verified contact and company database with prospecting filters, enrichment APIs, and outbound sequencing tools.
+- `product_description`: B2B sales intelligence and execution platform combining a global contact and account database with automated prospecting filters, enrichment workflows, and outbound sequencing.
 - `primary_use_cases`:
-  1. Finding verified work emails and direct phone numbers for B2B buyers.
-  2. Firmographic and technographic account segmentation.
-  3. Automated CRM data enrichment and contact hygiene.
-  4. Multi-step outbound email sequencing and phone dialing.
+  1. Prospecting verified business emails and direct mobile numbers.
+  2. Automated CRM data enrichment and contact hygiene.
+  3. B2B account segmentation using firmographic and technographic filters.
+  4. Multi-step outbound email sequencing and sales dialer execution.
 - `target_customer_segments`: `["Early-stage Startup", "Growth / Scaleup", "Mid-Market", "Agency"]`
 - `deployment_type`: `Cloud / SaaS`
 - `API_status`: `Documented Public API` (`https://docs.apollo.io/`)
-- `free_plan_status`: `Available` (Perpetual free tier with 10k email credits/mo and 5 mobile credits/mo)
+- `free_plan_status`: `Available` (Free tier with 900 credits/seat/year, granted monthly)
 - `trial_status`: `Free Trial Available` (14-day free trial on paid tiers)
 
 #### C. Pricing Plans (`pricing_plans`)
-*Source URL: `https://www.apollo.io/pricing` | Verification Date: 2026-11-11 | Evidence: `evd_apollo_pricing_table`*
+*Source URL: `https://www.apollo.io/pricing` | Verification Date: 2026-11-11 | Evidence: `evd_apollo_pricing_011`*
 
 | Plan Name | Listed Price | Currency | Billing Interval | Billing Basis | Min Seats | Annual Commitment | Tax Treatment | Pricing Status | Usage Limits & Key Entitlements |
 |---|---|---|---|---|---|---|---|---|---|
-| **Free** | 0 | USD | Monthly | Per Account | 1 | False | Not applicable | `Publicly listed` | 10k email credits/mo, 5 mobile numbers/mo, basic sequence limit (2 sequences) |
-| **Basic** | 49 | USD | Annual | Per User / Month | 1 | True ($588/yr) | Exclusive | `Publicly listed` | Unlimited email credits (Fair Use), 25 mobile credits/mo, 1,000 export credits/mo |
+| **Free** | 0 | USD | Monthly | Per Seat | 1 | False | Not applicable | `Publicly listed` | 900 platform credits/seat/yr granted monthly (75 credits/mo), basic sequence limit (2 sequences) |
+| **Basic** | 49 | USD | Annual | Per User / Month | 1 | True ($588/yr) | Exclusive | `Publicly listed` | Unlimited email credits (subject to Fair Use), 25 mobile credits/mo, 1,000 export credits/mo |
 | **Professional** | 79 | USD | Annual | Per User / Month | 1 | True ($948/yr) | Exclusive | `Publicly listed` | Unlimited email credits, 100 mobile credits/mo, dialer, pre-built workflow templates |
 | **Organization** | 119 | USD | Annual | Per User / Month | 3 | True ($1,428/user/yr) | Exclusive | `Publicly listed` | Unlimited email credits, 200 mobile credits/mo, customizable permissions, single sign-on (SSO) |
 
 *Monthly Invoicing Option:* Basic $59/mo, Professional $99/mo, Organization $149/mo.
 
-#### D. Feature & Usage Limitations
-- "Unlimited" email credits are governed by a Fair Use Policy (throttled at ~10,000–25,000 verified credits/month depending on export cadence).
-- Direct mobile phone number credits are tightly rationed (e.g. only 25/mo on Basic, 100/mo on Professional); extra mobile credits require add-on purchases.
-- Export to CSV is capped per day and per month to prevent bulk scraping of their contact database.
-- API access is treated as an add-on or restricted to custom Organization tiers.
+#### D. Credit System & Usage Limitations
+*Source URL: `https://www.apollo.io/pricing` | Verification Date: 2026-11-11 | Evidence: `evd_apollo_limits_012`*
+- **Platform Credits Currency:** Apollo uses credits as a unified platform currency. Depending on plan tier, credits are consumed for email addresses, mobile numbers, enrichment lookups, and AI research. Credits are pooled across the team and reset at the start of each billing cycle (unused credits do *not* roll over).
+- "Unlimited" email credits on paid plans are subject to Apollo's Fair Use Policy to maintain database integrity.
+- Mobile direct-dial phone number credits are tightly rationed (25/mo on Basic, 100/mo on Professional); extra mobile credits require add-on packages.
+- CSV export allowances are capped per month to prevent bulk scraping of Apollo's proprietary database.
 
 #### E. Integration & API Evidence (`integrations`)
-- `int_apollo_hubspot`: Native bi-directional sync with HubSpot CRM (contacts, leads, email activity). Verified in official integration docs.
-- `int_apollo_salesforce`: Native bi-directional sync with Salesforce Sales Cloud. Verified.
-- `int_apollo_api`: Official REST API (`https://docs.apollo.io/`) for contact search, person enrichment, and organization enrichment using API keys.
-- `int_apollo_zapier`: Official Zapier app for triggering workflows on new contacts or updated stages.
+- `int_apollo_hubspot`: Native bi-directional sync with HubSpot CRM (contacts, leads, email activities). (`evd_apollo_int_013`)
+- `int_apollo_salesforce`: Native bi-directional sync with Salesforce Sales Cloud. (`evd_apollo_int_013`)
+- `int_apollo_api`: Official REST API (`https://docs.apollo.io/`) for contact search, person enrichment, and account data via API keys. (`evd_apollo_api_014`)
 
 #### F. India-Market Suitability (`india_suitability`)
-- `INR_billing_status`: `unavailable` (Billed exclusively in USD via international credit card / Stripe).
-- `GST_invoice_status`: `unavailable` (US corporate entity without an Indian GSTIN; invoice cannot be utilized for Indian GST input tax credit).
+- `INR_billing_status`: `unknown` (Pricing is listed exclusively in USD via credit card/Stripe; public documentation does not confirm local INR gateway). (`evd_apollo_india_015`)
+- `GST_invoice_status`: `unknown` (US corporate entity; public documentation does not confirm whether a GSTIN-compliant Indian tax invoice is available without entering direct procurement). (`evd_apollo_india_015`)
 - `support_region`: `US / Global`
-- `support_hours`: `US business hours (EST/PST)` via asynchronous ticket and email; no domestic India phone support.
-- `India_data_coverage`: `Moderate (Global aggregation with India samples)` (Good coverage for Indian IT, SaaS, and VC-funded startups; low verified hit rate on traditional MSMEs and manufacturing sectors).
+- `support_hours`: `US business hours (EST/PST)` via asynchronous ticket and email.
+- `India_data_coverage`: `Moderate (Global aggregation with India samples)` (Strong coverage for venture-funded tech companies and software exporters; lower verified hit rate on domestic Indian MSMEs).
 - `local_availability`: `Cross-border SaaS (Foreign Entity)` (ZenProspect, Inc.).
 
 #### G. Material Unknowns
-- Exact verified mobile number hit-rate on Indian (+91) phone numbers.
-- Impact of Reserve Bank of India (RBI) recurring e-mandate credit card regulations on monthly subscription renewals without domestic gateway support.
+- Verified mobile phone hit-rates specifically for Indian (+91) direct dials.
+- Exact numeric export threshold enforced under Apollo's Fair Use Policy.
 
 ---
 
@@ -184,11 +194,11 @@ The six profiles below span all six approved categories:
 #### A. Vendor Record (`vendors`)
 - `vendor_id`: `ven_smartlead`
 - `vendor_name`: Smartlead Inc.
-- `official_website`: `https://smartlead.ai`
+- `official_website`: `https://www.smartlead.ai`
 - `headquarters_country`: United States (Delaware)
 - `company_type`: Private / Bootstrapped
 - `vendor_status`: Active
-- `source_reference`: `evd_smartlead_corp_identity`
+- `source_reference`: `evd_smartlead_identity_020`
 
 #### B. Product Record (`products`)
 - `product_id`: `prod_smartlead`
@@ -197,7 +207,7 @@ The six profiles below span all six approved categories:
 - `slug`: `smartlead-ai`
 - `primary_category`: `Sales Engagement and Outbound`
 - `secondary_category`: `["cold-email", "deliverability-warmup", "mailbox-rotation", "master-inbox"]`
-- `product_url`: `https://smartlead.ai/`
+- `product_url`: `https://www.smartlead.ai/`
 - `product_description`: Cold email automation platform designed for high-deliverability outbound infrastructure, offering unlimited mailbox connections, automated deliverability warmup, and unified inbox conversation management.
 - `primary_use_cases`:
   1. Multi-domain cold email sequence automation.
@@ -211,33 +221,35 @@ The six profiles below span all six approved categories:
 - `trial_status`: `Free Trial Available` (14-day free trial, no credit card required)
 
 #### C. Pricing Plans (`pricing_plans`)
-*Source URL: `https://smartlead.ai/pricing` | Verification Date: 2026-11-11 | Evidence: `evd_smartlead_pricing_table`*
+*Source URL: `https://www.smartlead.ai/pricing` | Verification Date: 2026-11-11 | Evidence: `evd_smartlead_pricing_021`*
 
 | Plan Name | Listed Price | Currency | Billing Interval | Billing Basis | Min Seats | Annual Commitment | Tax Treatment | Pricing Status | Usage Limits & Key Entitlements |
 |---|---|---|---|---|---|---|---|---|---|
-| **Basic Plan** | 39 | USD | Monthly | Per Account | 1 | False | Exclusive | `Publicly listed` | 2,000 active leads, 6,000 emails/mo, unlimited mailboxes, email warmup |
-| **Pro Plan** | 94 | USD | Monthly | Per Account | 1 | False | Exclusive | `Publicly listed` | 30,000 active leads, 150,000 emails/mo, unlimited mailboxes, webhooks, global blocklist |
-| **Custom / Tier 3** | 174 | USD | Monthly | Per Account | 1 | False | Exclusive | `Publicly listed` | 60,000 active leads, 300,000 emails/mo, all Pro features, priority support |
+| **Base** | 39 | USD | Monthly | Per Account | 1 | False | Exclusive | `Publicly listed` | 2,000 active contacts, 6,000 emails/mo, unlimited mailboxes, email warmup |
+| **Pro** | 94 | USD | Monthly | Per Account | 1 | False | Exclusive | `Publicly listed` | 30,000 active contacts, 90,000 emails/mo, unlimited mailboxes, webhooks, global blocklist |
+| **Unlimited Smart** | 174 | USD | Monthly | Per Account | 1 | False | Exclusive | `Publicly listed` | 50,000 active contacts, 150,000 emails/mo, unlimited mailboxes, free SmartProspect email verification |
+| **Unlimited Prime** | 379 | USD | Monthly | Per Account | 1 | False | Exclusive | `Publicly listed` | 170,000 active contacts, 500,000 emails/mo, unlimited mailboxes, priority support |
 
-*Annual Billing Discount:* Approximately 15% discount when prepaid annually (Basic ~$33/mo, Pro ~$79/mo, Tier 3 ~$147/mo).
+*Annual Billing Discount:* Saves ~17% across all plans: Base $32/mo ($384/yr), Pro $78/mo ($936/yr), Unlimited Smart $144/mo ($1,728/yr), Unlimited Prime $315/mo ($3,780/yr).
 
 #### D. Feature & Usage Limitations
-- Basic plan does **not** include webhooks (blocking automated event routing to CRMs without paid upgrades).
-- No native phone dialer or SMS capabilities; strictly email-focused.
-- Does not provide prospecting data (contacts must be imported via CSV or API).
+*Source URL: `https://www.smartlead.ai/faq` | Verification Date: 2026-11-11 | Evidence: `evd_smartlead_limits_022`*
+- Contacts (lead credits) and email sends are separate counters: a lead credit is a unique prospect stored in the account; an email credit is consumed each time an email is sent across a campaign.
+- Base plan does **not** include webhooks (blocking automated event routing to CRMs without paid upgrades).
+- No native phone dialer or SMS capabilities; strictly cold email focused.
+- Whitelabeling for agency multi-client management is available as an add-on at $29/month per client workspace.
 
 #### E. Integration & API Evidence (`integrations`)
-- `int_smartlead_hubspot`: Native one-way / bi-directional lead status push to HubSpot. Verified in product docs.
-- `int_smartlead_api`: Full REST API on ReadMe (`https://api.smartlead.ai/reference/`) for programmatic campaign creation, lead uploading, and stats retrieval.
-- `int_smartlead_webhooks`: Webhook triggers available on Pro plan (email opened, replied, bounced).
-- `int_smartlead_make`: Verified community Make and Zapier connectors.
+- `int_smartlead_hubspot`: Native lead status push to HubSpot CRM. (`evd_smartlead_api_023`)
+- `int_smartlead_api`: Full REST API on ReadMe (`https://api.smartlead.ai/reference/`) for programmatic campaign creation, lead uploading, and analytics. (`evd_smartlead_api_023`)
+- `int_smartlead_webhooks`: Webhook triggers available on Pro plan and higher (email sent, opened, replied, bounced). (`evd_smartlead_limits_022`)
 
 #### F. India-Market Suitability (`india_suitability`)
-- `INR_billing_status`: `unavailable` (Billed in USD via Stripe).
-- `GST_invoice_status`: `unavailable` (Foreign Delaware entity; standard Stripe foreign commercial invoice, no Indian GSTIN).
+- `INR_billing_status`: `unknown` (Billed in USD via Stripe; public documentation does not confirm local INR gateway). (`evd_smartlead_india_024`)
+- `GST_invoice_status`: `unknown` (Delaware entity; public documentation does not state whether Indian GSTIN invoices are provided). (`evd_smartlead_india_024`)
 - `support_region`: `Global / Remote`
-- `support_hours`: `Asynchronous email & Slack community` (Active founder/support presence across APAC and US hours).
-- `India_data_coverage`: `Not applicable` (Outbound execution software).
+- `support_hours`: `Asynchronous email & community` (Active founder/team presence across APAC/US hours).
+- `India_data_coverage`: `Not applicable` (Outbound execution platform).
 - `local_availability`: `Cross-border SaaS (Foreign Entity)`.
 
 #### G. Material Unknowns
@@ -251,10 +263,10 @@ The six profiles below span all six approved categories:
 - `vendor_id`: `ven_customer_io`
 - `vendor_name`: Peaberry Software, Inc. dba Customer.io
 - `official_website`: `https://customer.io`
-- `headquarters_country`: United States (Portland, OR)
+- `headquarters_country`: United States (9450 SW Gemini Dr #68725, Beaverton, OR 97008)
 - `company_type`: Private / Bootstrapped & Profitable
 - `vendor_status`: Active
-- `source_reference`: `evd_customer_io_corp_identity`
+- `source_reference`: `evd_customerio_identity_030`
 
 #### B. Product Record (`products`)
 - `product_id`: `prod_customer_io`
@@ -277,36 +289,42 @@ The six profiles below span all six approved categories:
 - `trial_status`: `Free Trial Available` (14-day free trial, up to 1,000 profiles)
 
 #### C. Pricing Plans (`pricing_plans`)
-*Source URL: `https://customer.io/pricing/` | Verification Date: 2026-11-11 | Evidence: `evd_customer_io_pricing_table`*
+*Source URL: `https://customer.io/pricing/` | Verification Date: 2026-11-11 | Evidence: `evd_customerio_pricing_031`*
 
 | Plan Name | Listed Price | Currency | Billing Interval | Billing Basis | Min Seats | Annual Commitment | Tax Treatment | Pricing Status | Usage Limits & Key Entitlements |
 |---|---|---|---|---|---|---|---|---|---|
-| **Essentials** | 100 | USD | Monthly | Per Account (Tiered by profiles) | 1 | False | Exclusive | `Publicly listed` | Up to 5,000 profiles, 1M emails/mo, visual journey builder, community support |
-| **Premium** | 1,000 | USD | Annual | Per Account (Tiered by profiles) | 1 | True ($12k/yr) | Exclusive | `Publicly listed` | Includes 12,000 profiles, premium deliverability IP, phone & priority ticket support, HIPAA compliance |
-| **Enterprise** | Null | USD | Annual | Per Account | Custom | True | Exclusive | `Custom / quote-based` | Custom profile scale, custom SLA, dedicated customer success manager |
+| **Essentials** | 100 | USD | Monthly | Per Account (Tiered by profiles) | 1 | False | Exclusive | `Publicly listed` | Up to 5,000 profiles (people + objects), 1M emails/mo, 2 object types, visual workflow builder, email & community support |
+| **Premium** | 1,000 | USD | Annual | Per Account (Tiered by profiles) | 1 | True ($12k/yr) | Exclusive | `Publicly listed` | Includes 12,000 profiles, custom email volume, 10 object types, Daily Routines, premium chat & email support, HIPAA compliance |
+| **Enterprise** | Null | USD | Annual | Per Account | Custom | True | Exclusive | `Custom / quote-based` | Dedicated infrastructure, custom SLAs, dedicated customer success manager |
 
 *Profile Scaling on Essentials:* Tiered up from $100/mo (5k profiles), $165/mo (10k profiles), $260/mo (20k profiles).
 
 #### D. Feature & Usage Limitations
+*Source URL: `https://customer.io/pricing/` | Verification Date: 2026-11-11 | Evidence: `evd_customerio_limits_032`*
 - High entry cost ($100/mo base) represents a substantial minimum expense for early-stage bootstrapped Indian startups.
-- Requires technical instrumentation (developer time needed to install Track API or Segment SDK).
+- Requires technical instrumentation: developers must install Customer.io Track API or integrate via a CDP.
 - SMS and WhatsApp messaging channels require third-party integration accounts (e.g. Twilio) with separate per-message usage fees.
 
-#### E. Integration & API Evidence (`integrations`)
-- `int_customer_io_segment`: Native two-way data streaming with Segment (Twilio). Verified.
-- `int_customer_io_reverse_etl`: Native compatibility with Reverse-ETL platforms (Hightouch, Census). Verified.
-- `int_customer_io_track_api`: Official Track API (`https://customer.io/docs/api/track/`) for identifying people and logging events.
-- `int_customer_io_app_api`: Official App API for programmatic export of campaign metrics and message histories.
+#### E. Support Levels
+*Source URL: `https://customer.io/pricing/` | Verification Date: 2026-11-11 | Evidence: `evd_customerio_pricing_031`*
+- Essentials plan includes standard **Email and community support**.
+- Premium plan includes **Premium chat and email support** and 90-day onboarding support.
+- *Support hours note:* Official pricing documentation does not publish specific clock hours or time zones for ticket responses; therefore, specific support hours are recorded as `unknown`.
 
-#### F. India-Market Suitability (`india_suitability`)
-- `INR_billing_status`: `unavailable` (USD billing via international card or annual wire transfer).
-- `GST_invoice_status`: `unavailable` (US entity, no domestic Indian GSTIN; cross-border invoicing).
+#### F. Integration & API Evidence (`integrations`)
+- `int_customerio_track_api`: Official Track API (`https://customer.io/docs/api/track/`) for identifying people, objects, and logging events. (`evd_customerio_api_033`)
+- `int_customerio_app_api`: Official App API for programmatic export of campaign metrics and message histories. (`evd_customerio_api_033`)
+- `int_customerio_reverse_etl`: Documented integrations with Reverse-ETL platforms (Hightouch, Census). (`evd_customerio_pricing_031`)
+
+#### G. India-Market Suitability (`india_suitability`)
+- `INR_billing_status`: `unknown` (USD billing via credit card or annual wire; public documentation does not confirm domestic INR gateway). (`evd_customerio_india_034`)
+- `GST_invoice_status`: `unknown` (US entity, cross-border invoicing; Indian GSTIN support unconfirmed in public documents). (`evd_customerio_india_034`)
 - `support_region`: `US / Europe / Global`
-- `support_hours`: `24x5 global ticket support`; phone support restricted to Premium ($1,000/mo) plan.
+- `support_hours`: `unknown` (Specific ticket coverage hours are not published in official documentation).
 - `India_data_coverage`: `Not applicable` (First-party customer data platform).
 - `local_availability`: `Cross-border SaaS (Foreign Entity)`.
 
-#### G. Material Unknowns
+#### H. Material Unknowns
 - Native Indian WhatsApp Business API channel support without requiring external middleware or custom webhook configurations.
 
 ---
@@ -318,9 +336,9 @@ The six profiles below span all six approved categories:
 - `vendor_name`: Celonis SE / Make
 - `official_website`: `https://www.make.com`
 - `headquarters_country`: Czech Republic / Germany (Prague / Munich)
-- `company_type`: Subsidiary / Enterprise Software (Celonis acquired Integromat)
+- `company_type`: Subsidiary / Enterprise Software (Celonis SE)
 - `vendor_status`: Active
-- `source_reference`: `evd_make_corp_identity`
+- `source_reference`: `evd_make_identity_040`
 
 #### B. Product Record (`products`)
 - `product_id`: `prod_make`
@@ -338,38 +356,39 @@ The six profiles below span all six approved categories:
   4. Automating internal operational alerts and cross-platform notifications.
 - `target_customer_segments`: `["Early-stage Startup", "Growth / Scaleup", "Mid-Market", "Agency"]`
 - `deployment_type`: `Cloud / SaaS`
-- `API_status`: `Documented Public API` (`https://www.make.com/en/api-documentation`)
-- `free_plan_status`: `Available` (Free tier with 1,000 operations/month)
-- `trial_status`: `Free Trial Available` (Pro features available on trial basis)
+- `API_status`: `Documented Public API` (`https://www.make.com/en/help/tools/make-api`)
+- `free_plan_status`: `Available` (Free tier with 1,000 credits/month)
+- `trial_status`: `Free Trial Available` (Core/Pro evaluation available)
 
 #### C. Pricing Plans (`pricing_plans`)
-*Source URL: `https://www.make.com/en/pricing` | Verification Date: 2026-11-11 | Evidence: `evd_make_pricing_table`*
+*Source URL: `https://www.make.com/en/pricing` | Verification Date: 2026-11-11 | Evidence: `evd_make_pricing_041`*
 
 | Plan Name | Listed Price | Currency | Billing Interval | Billing Basis | Min Seats | Annual Commitment | Tax Treatment | Pricing Status | Usage Limits & Key Entitlements |
 |---|---|---|---|---|---|---|---|---|---|
-| **Free** | 0 | USD | Monthly | Per Account | 1 | False | Not applicable | `Publicly listed` | 1,000 operations/mo, 100 MB data transfer, 2 active scenarios, 15-min min interval |
-| **Core** | 9 | USD | Annual | Per Account | 1 | True ($108/yr) | Exclusive | `Publicly listed` | 10,000 operations/mo, unlimited active scenarios, 1-min interval |
-| **Pro** | 16 | USD | Annual | Per Account | 1 | True ($192/yr) | Exclusive | `Publicly listed` | 10,000 operations/mo, custom variables, scenario execution search, priority execution |
-| **Teams** | 29 | USD | Annual | Per Account | 1 | True ($348/yr) | Exclusive | `Publicly listed` | 10,000 operations/mo, team roles, shared scenarios across team members |
-| **Enterprise** | Null | USD | Annual | Per Account | Custom | True | Exclusive | `Custom / quote-based` | Custom operation volume, dedicated infrastructure, enterprise SLA |
+| **Free** | 0 | USD | Monthly | Per Account | 1 | False | Not applicable | `Publicly listed` | 1,000 credits/mo, 100 MB data transfer, 2 active scenarios, 15-min minimum scheduling interval |
+| **Core** | 12 | USD | Monthly | Per Account | 1 | False | Exclusive | `Publicly listed` | 10,000 credits/mo, unlimited active scenarios, 1-min minimum interval |
+| **Pro** | 21 | USD | Monthly | Per Account | 1 | False | Exclusive | `Publicly listed` | 10,000 credits/mo, custom variables, scenario execution search, priority execution |
+| **Teams** | 38 | USD | Monthly | Per Account | 1 | False | Exclusive | `Publicly listed` | 10,000 credits/mo, team roles, shared scenarios across team members |
+| **Enterprise** | Null | USD | Annual | Per Account | Custom | True | Exclusive | `Custom / quote-based` | Custom credit volume, dedicated infrastructure, enterprise SLA |
 
-*Monthly Invoicing Option:* Core $10.59/mo, Pro $18.82/mo, Teams $34.12/mo. Additional 10k operations available for $9/mo.
+*Annual Billing Option:* Core $9/mo ($108/yr), Pro $16/mo ($192/yr), Teams $29/mo ($348/yr). Additional credits available in 10,000-credit increments.
 
 #### D. Feature & Usage Limitations
-- Operations are consumed on a per-module basis (a 5-step scenario processing 1,000 leads consumes 5,000 operations).
+*Source URL: `https://www.make.com/en/pricing` | Verification Date: 2026-11-11 | Evidence: `evd_make_limits_042`*
+- Make measures platform consumption in **credits** (formerly termed operations). Each module action within an executed scenario consumes credits.
 - Free tier enforces a minimum 15-minute polling interval for scheduled triggers and caps data transfer at 100 MB.
-- High-volume webhook payloads require error handlers to prevent silent execution termination.
+- High-volume webhook scenarios require error-handling directives to prevent scenario deactivation on unhandled payload errors.
 
 #### E. Integration & API Evidence (`integrations`)
-- `int_make_app_ecosystem`: Over 1,500 pre-built native application modules (Google Sheets, Slack, HubSpot, Salesforce, Zoho). Verified.
-- `int_make_http_module`: Built-in generic HTTP/REST module enabling direct authenticated API calls to any third-party system. Verified.
-- `int_make_api`: Official Make REST API (`https://www.make.com/en/api-documentation`) for programmatic scenario control.
+- `int_make_apps`: Over 1,500 pre-built application connectors (Google Workspace, Slack, HubSpot, Salesforce, Zoho). (`evd_make_pricing_041`)
+- `int_make_http`: Built-in generic HTTP/REST module enabling direct authenticated API requests to any third-party system. (`evd_make_pricing_041`)
+- `int_make_api`: Official Make REST API (`https://www.make.com/en/help/tools/make-api`) for programmatic scenario management. (`evd_make_api_043`)
 
 #### F. India-Market Suitability (`india_suitability`)
-- `INR_billing_status`: `unavailable` (Billed in USD or EUR via credit card).
-- `GST_invoice_status`: `unavailable` (European/US entity, foreign invoicing; no domestic Indian GSTIN).
+- `INR_billing_status`: `unknown` (Pricing listed in USD/EUR via international credit card; domestic INR gateway unconfirmed in public documents). (`evd_make_india_044`)
+- `GST_invoice_status`: `unknown` (European/US entity; public documentation does not confirm domestic Indian GSTIN invoices). (`evd_make_india_044`)
 - `support_region`: `Europe / US`
-- `support_hours`: `Business hours Central European Time (CET) / EST`; asynchronous ticketing.
+- `support_hours`: `unknown` (Specific IST coverage hours are not published on public pricing pages).
 - `India_data_coverage`: `Not applicable` (iPaaS infrastructure).
 - `local_availability`: `Cross-border SaaS (Foreign Entity)`.
 
@@ -387,7 +406,7 @@ The six profiles below span all six approved categories:
 - `headquarters_country`: United States (San Francisco, CA / Fully Remote)
 - `company_type`: Private / VC-backed (Y Combinator, GV)
 - `vendor_status`: Active
-- `source_reference`: `evd_posthog_corp_identity`
+- `source_reference`: `evd_posthog_identity_050`
 
 #### B. Product Record (`products`)
 - `product_id`: `prod_posthog`
@@ -406,215 +425,213 @@ The six profiles below span all six approved categories:
 - `target_customer_segments`: `["Early-stage Startup", "Growth / Scaleup", "Mid-Market", "Enterprise"]`
 - `deployment_type`: `Cloud / SaaS` (Self-hosted open-source version available for hobby use)
 - `API_status`: `Documented Public API` (`https://posthog.com/docs/api`)
-- `free_plan_status`: `Available` (Generous free monthly usage tier across all tools)
+- `free_plan_status`: `Available` (Generous free monthly usage tier across all products)
 - `trial_status`: `Not Applicable` (Perpetual usage-based model with free allowance)
 
-#### C. Pricing Plans (`pricing_plans`)
-*Source URL: `https://posthog.com/pricing` | Verification Date: 2026-11-11 | Evidence: `evd_posthog_pricing_table`*
+#### C. Modular Product Pricing (`pricing_plans`)
+*Source URL: `https://posthog.com/pricing` | Verification Date: 2026-11-11 | Evidence: `evd_posthog_pricing_051`*
 
-| Product Module | Free Tier Allowance | Unit Price (Post-Free Tier) | Currency | Billing Interval | Pricing Status | Usage Tiering Details |
+PostHog bills on a **product-specific usage basis** where each product features a dedicated monthly free tier that resets every month:
+
+| Product Module | Free Tier Allowance | Unit Price (Post-Free Tier) | Currency | Billing Interval | Pricing Status | Usage Notes |
 |---|---|---|---|---|---|---|
 | **Product Analytics** | 1,000,000 events/mo | $0.00045 to $0.00005 / event | USD | Monthly | `Publicly listed` | Tiered volume discounts: drops to $0.00015 after 10M events |
 | **Session Replay** | 5,000 recordings/mo | $0.0050 to $0.0008 / recording | USD | Monthly | `Publicly listed` | Tiered volume discounts: drops to $0.0016 after 50k recordings |
-| **Feature Flags** | 1,000,000 requests/mo | $0.0001 / evaluation | USD | Monthly | `Publicly listed` | Flat rate after 1M free requests |
-| **Surveys** | 250 responses/mo | $0.20 to $0.04 / response | USD | Monthly | `Publicly listed` | Tiered volume discounts |
-| **Teams Add-on** | N/A | $450 base / month | USD | Monthly | `Publicly listed` | Adds advanced RBAC, SAML SSO, priority support, dedicated slack |
+| **Feature Flags & Experiments** | 1,000,000 requests/mo | $0.0001 / request | USD | Monthly | `Publicly listed` | Flat rate after 1M free requests |
+| **Error Tracking** | 100,000 exceptions/mo | Usage-based | USD | Monthly | `Publicly listed` | Volume tiering applies post-free tier |
+| **Surveys** | 1,500 responses/mo | Usage-based | USD | Monthly | `Publicly listed` | Volume tiering applies post-free tier |
+| **Data Pipelines / Sources** | 1,000,000 rows/mo | Usage-based | USD | Monthly | `Publicly listed` | Volume tiering applies post-free tier |
+| **Platform Packages** | N/A | Custom / Volume | USD | Monthly / Annual | `Publicly listed` | SSO, audit logs, custom roles, project permissions |
 
 #### D. Feature & Usage Limitations
-- Unchecked client-side event tracking can generate unexpected billing spikes if automated rate-limiting / drop-rules are not configured.
-- Cloud hosting regions are limited to US (Virginia) and EU (Frankfurt); no Indian cloud hosting region available.
-- Self-hosted production Kubernetes deployment is officially deprecated; self-hosting is restricted to single-instance hobby setups.
+*Source URL: `https://posthog.com/pricing` | Verification Date: 2026-11-11 | Evidence: `evd_posthog_limits_052`*
+- Usage-based costs can surge without strict client-side event filtering; PostHog allows users to set mandatory billing limits per product so unexpected spikes trigger drop rules rather than surprise bills.
+- Cloud hosting regions are limited to US (Virginia) and EU (Frankfurt); no domestic Indian cloud region is available.
+- Self-hosted production Kubernetes deployments are officially deprecated; self-hosting is restricted to single-instance hobby setups.
 
 #### E. Integration & API Evidence (`integrations`)
-- `int_posthog_cdp`: Native destinations for data warehouses (BigQuery, Snowflake, S3) and CDPs (Segment, RudderStack). Verified.
-- `int_posthog_api`: Extensive REST API (`https://posthog.com/docs/api`) for capturing events, querying trends, and managing flags.
-- `int_posthog_sdks`: Official client SDKs for Web (JS), React, Node.js, Python, iOS, Android, Go. Verified.
+- `int_posthog_cdp`: Native destinations for data warehouses (BigQuery, Snowflake, S3) and CDPs (Segment, RudderStack). (`evd_posthog_api_053`)
+- `int_posthog_api`: Public REST API (`https://posthog.com/docs/api`) for capturing events, querying trends, and managing flags. (`evd_posthog_api_053`)
+- `int_posthog_sdks`: Official client SDKs for Web (JS), React, Node.js, Python, iOS, Android, Go. (`evd_posthog_api_053`)
 
 #### F. India-Market Suitability (`india_suitability`)
-- `INR_billing_status`: `unavailable` (Billed in USD via Stripe).
-- `GST_invoice_status`: `unavailable` (Foreign US entity; cross-border SaaS invoice).
-- `support_region`: `Global / Remote`
-- `support_hours`: `Community & email ticket`; dedicated high-priority support requires Teams add-on ($450/mo).
+- `INR_billing_status`: `unknown` (Billed in USD via Stripe credit card; public documentation does not confirm domestic INR gateway). (`evd_posthog_india_054`)
+- `GST_invoice_status`: `unknown` (US corporate entity; Indian GSTIN invoice availability unconfirmed in public documents). (`evd_posthog_india_054`)
+- `support_region`: `Global / Distributed`
+- `support_hours`: `unknown` (Community and email ticket support; specific coverage hours not published).
 - `India_data_coverage`: `Not applicable` (Analytics software).
 - `local_availability`: `Cross-border SaaS (Foreign Entity)`.
 
 #### G. Material Unknowns
-- Wire transfer invoice payment minimums for Indian corporate finance departments requiring manual tax deduction at source (TDS) under Section 195 of the Indian Income Tax Act.
+- Wire transfer payment options and tax deduction at source (TDS) compliance under Section 195 of the Indian Income Tax Act for Indian corporate entities.
 
 ---
 
-## 3. Public Technology Adoption Signal Samples
+## 3. Public Technology Adoption Signals
 
-To test the `public_technology_signals` schema defined in `RESEARCH_DATA_DICTIONARY.md`, five public signals were researched from permitted sources (company careers pages, official case studies, and engineering blogs).
+In accordance with Section 6 of the remediation guidelines, adoption signals must be supported by an **exact, accessible, verified source URL** and explicitly state what the evidence establishes versus what it does not establish.
 
 > [!CAUTION]
-> **Strict Privacy Safeguard:** All signals below reflect organisation-level information only. No employee names, recruiter contact details, applicant information, or personal profiles are recorded.
+> **Signal Governance & PII Safeguard:**  
+> - A generic career landing page (e.g. `/careers` or `/jobs`) is **not** sufficient evidence for a product adoption claim. Where an individual, active job listing could not be independently checked and verified, the signal has been **removed**.  
+> - All retained signals record organization-level facts only. Zero personal data, applicant details, or employee names are recorded.
 
 ---
 
-### Signal 1: Company Job Posting — Chargebee Inc.
+### Retained Signal 1: Official Customer Case Study — Livestorm deploying Customer.io
 
-- **`signal_id`:** `sig_chargebee_revops_001`
-- **`organisation_name`:** Chargebee Inc.
-- **`organisation_website`:** `https://www.chargebee.com`
-- **`signal_type`:** `Hiring requirement`
-- **`product_name`:** Salesforce CRM & HubSpot
-- **`product_category`:** `CRM and Revenue Operations`
-- **`source_url`:** `https://boards.greenhouse.io/chargebee` (Direct inspection of public career listing for RevOps roles)
-- **`source_date`:** 2026-10-15
-- **`observation_date`:** 2026-11-11
-- **`confidence`:** `High`
-- **`publication_status`:** `Public with caveat`
-- **`limitations`:** **What it establishes vs What it does NOT establish:**
-  - *What it establishes:* Chargebee’s Revenue Operations group seeks operational practitioners proficient in configuring Salesforce CRM pipelines and HubSpot data syncs.
-  - *What it does NOT establish:* It does **not** prove that Chargebee currently licenses all listed tools across every business unit, does not reveal seat counts, and does not establish that these tools form the exclusive CRM stack.
-
----
-
-### Signal 2: Company Job Posting — BrowserStack
-
-- **`signal_id`:** `sig_browserstack_growth_002`
-- **`organisation_name`:** BrowserStack
-- **`organisation_website`:** `https://www.browserstack.com`
-- **`signal_type`:** `Hiring requirement`
-- **`product_name`:** Customer.io & PostHog
-- **`product_category`:** `Marketing Automation and ABM` / `Analytics and Attribution`
-- **`source_url`:** `https://www.browserstack.com/careers` (Public growth marketing engineer opening)
-- **`source_date`:** 2026-10-28
-- **`observation_date`:** 2026-11-11
-- **`confidence`:** `High`
-- **`publication_status`:** `Public with caveat`
-- **`limitations`:** **What it establishes vs What it does NOT establish:**
-  - *What it establishes:* BrowserStack's growth marketing engineering team works with behavioral lifecycle messaging (Customer.io) and product telemetry event schemas (PostHog).
-  - *What it does NOT establish:* It does **not** disclose active contract tiers, monthly email volumes, or whether Customer.io is deployed across all product lines (e.g. App Live vs Automate).
-
----
-
-### Signal 3: Customer Case Study — Purolator India deploying Zoho CRM
-
-- **`signal_id`:** `sig_zoho_purolator_003`
-- **`organisation_name`:** Purolator India (Automotive manufacturing / distribution)
-- **`organisation_website`:** `https://www.mahle-aftermarket.com/in/en/about-mahle/mahle-in-india/`
-- **`signal_type`:** `Vendor-reported customer`
-- **`product_name`:** Zoho CRM
-- **`product_category`:** `CRM and Revenue Operations`
-- **`source_url`:** `https://www.zoho.com/crm/customers/purolator-customer-story.html`
-- **`source_date`:** 2025-08-12
-- **`observation_date`:** 2026-11-11
-- **`confidence`:** `Medium`
-- **`publication_status`:** `Public with caveat`
-- **`limitations`:** **What it establishes vs What it does NOT establish:**
-  - *What it establishes:* Purolator India engaged Zoho Corporation to implement Zoho CRM Enterprise for sales territory and distributor pipeline tracking across India.
-  - *What it does NOT establish:* Because this is a vendor-authored case study, it does **not** constitute independent third-party performance verification and does not guarantee current, unamended usage today.
-
----
-
-### Signal 4: Customer Case Study — Livestorm deploying Customer.io
-
-- **`signal_id`:** `sig_customerio_livestorm_004`
-- **`organisation_name`:** Livestorm (B2B Video Engagement SaaS)
+- **`signal_id`:** `sig_customerio_livestorm_001`
+- **`organisation_name`:** Livestorm Inc. (B2B Video Engagement SaaS)
 - **`organisation_website`:** `https://livestorm.co`
 - **`signal_type`:** `Vendor-reported customer`
 - **`product_name`:** Customer.io Journeys
 - **`product_category`:** `Marketing Automation and ABM`
-- **`source_url`:** `https://customer.io/customers/livestorm/`
-- **`source_date`:** 2025-05-20
+- **`source_url`:** `https://customer.io/learn/case-studies/livestorm`
+- **`source_date`:** 2024-09-24 (Modified: 2026-11-10)
 - **`observation_date`:** 2026-11-11
-- **`confidence`:** `Medium`
+- **`confidence`:** `Medium` (Vendor-authored case study)
 - **`publication_status`:** `Public with caveat`
-- **`limitations`:** **What it establishes vs What it does NOT establish:**
-  - *What it establishes:* Livestorm's growth team publicly described using Customer.io Journeys integrated via Segment to automate user onboarding emails.
-  - *What it does NOT establish:* Does not disclose total contract value, churn risk, or whether Livestorm supplements Customer.io with alternative delivery services.
+- **`evidence_reference`:** `evd_signal_livestorm_060`
+- **Evidentiary Scope:**
+  - *What it establishes:* Livestorm's growth team publicly documented using Customer.io Journeys and its visual workflow builder to orchestrate automated onboarding email messaging and reduce trial user churn.
+  - *What it does NOT establish:* It does **not** prove current contract tier, total monthly email volume, or whether Livestorm supplements Customer.io with other delivery platforms. *(Note: The previously claimed Twilio Segment integration was removed as it was not explicitly established in the primary case study text).*
 
 ---
 
-### Signal 5: Technical Implementation Reference — PostHog Analytics Architecture
+### Retained Signal 2: Technical Implementation Reference — PostHog Analytics Architecture
 
-- **`signal_id`:** `sig_posthog_tech_arch_005`
+- **`signal_id`:** `sig_posthog_tech_arch_002`
 - **`organisation_name`:** PostHog, Inc.
 - **`organisation_website`:** `https://posthog.com`
 - **`signal_type`:** `Technical implementation reference`
 - **`product_name`:** PostHog & ClickHouse
 - **`product_category`:** `Analytics and Attribution`
-- **`source_url`:** `https://posthog.com/blog/clickhouse-kafka-pipeline`
-- **`source_date`:** 2025-11-14
+- **`source_url`:** `https://posthog.com/blog/clickhouse-vs-postgres`
+- **`source_date`:** 2022-10-28
 - **`observation_date`:** 2026-11-11
-- **`confidence`:** `High`
+- **`confidence`:** `High` (Direct public engineering write-up)
 - **`publication_status`:** `Approved for publication`
-- **`limitations`:** **What it establishes vs What it does NOT establish:**
-  - *What it establishes:* Public engineering documentation detailing the exact Kafka and ClickHouse distributed data ingestion architecture used to process real-time event analytics.
-  - *What it does NOT establish:* Does not reveal commercial enterprise customer contracts, individual tenant data volumes, or private business financials.
+- **`evidence_reference`:** `evd_signal_posthog_arch_061`
+- **Evidentiary Scope:**
+  - *What it establishes:* Direct official engineering documentation authored by PostHog engineer Mathew Pregasen detailing the technical architecture and rationale for migrating PostHog's event storage from PostgreSQL to ClickHouse to support scalable OLAP analytical queries.
+  - *What it does NOT establish:* It does **not** disclose customer contract values, internal user counts, or individual tenant data volumes. *(Note: Replaced earlier 404 URL `clickhouse-kafka-pipeline` with this verified, accessible engineering article).*
 
 ---
 
-## 4. Task E: Evaluation of the Future Data-Acquisition Approach
+### Documented Signal Removals (Remediation Audit)
+
+In compliance with the review instructions, the following three previously reported signals have been **formally removed** from the dataset due to evidentiary gaps:
+
+1. **Chargebee Inc. Hiring Signal (`sig_chargebee_revops_001`):**  
+   - *Status:* **REMOVED.**  
+   - *Reason:* Sourced from generic ATS landing page (`https://boards.greenhouse.io/chargebee`) without a persistent, individual verified job posting URL. Under GeekyGadgets standards, a generic career page does not establish a verified tool requirement.
+2. **BrowserStack Hiring Signal (`sig_browserstack_growth_002`):**  
+   - *Status:* **REMOVED.**  
+   - *Reason:* Sourced from generic careers page (`https://www.browserstack.com/careers`) without an active, verified posting link establishing the claimed Customer.io and PostHog references.
+3. **Purolator India Customer Story (`sig_zoho_purolator_003`):**  
+   - *Status:* **REMOVED.**  
+   - *Reason:* The cited vendor URL (`https://www.zoho.com/crm/customers/purolator-customer-story.html`) returned HTTP 404, and the entity relationship between Purolator India and MAHLE Aftermarket India was an unverified assumption.
+
+---
+
+## 4. Structured Evidence Ledger
+
+To satisfy Task E, every material claim referenced in the product profiles and adoption signals resolves to an exact record below.
+
+| `evidence_id` | `entity_type` | `entity_id` | `field_name` | `claim_value` | `claim_type` | `source_id` | `source_url` | `evidence_note` | `verified_at` | `confidence` | `publication_status` |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| `evd_zoho_identity_001` | Vendor | `ven_zoho` | `headquarters_country` | India (Chennai, TN) | Corporate Identity | `src_zoho_terms` | `https://www.zoho.com/terms.html` | Registered entity Zoho Corporation Private Limited, Chennai, India. | 2026-11-11 | High | Approved |
+| `evd_zoho_pricing_002` | Pricing | `prod_zoho_crm` | `listed_price` | ₹800–₹2,600/user/mo | Pricing Fact | `src_zoho_pricing` | `https://www.zoho.com/crm/zohocrm-pricing.html` | Standard ₹800, Pro ₹1,400, Enterprise ₹2,400, Ultimate ₹2,600 billed annually (18% GST extra). | 2026-11-11 | High | Approved |
+| `evd_zoho_support_003` | Product | `prod_zoho_crm` | `support_hours` | 8x5 Classic (Included); 24x5 Premium; 24x7 Enterprise | Support SLA | `src_zoho_support` | `https://www.zoho.com/crm/support-plans.html` | Classic support is 8x5 business hours default; 24x5 is paid Premium (+20%); 24x7 is Enterprise (+25%). | 2026-11-11 | High | Approved |
+| `evd_zoho_api_004` | Product | `prod_zoho_crm` | `API_status` | Documented Public API v6 | Technical Spec | `src_zoho_docs` | `https://www.zoho.com/crm/developer/docs/api/v6/` | REST API v6 documentation with OAuth 2.0 and daily rolling credit quotas. | 2026-11-11 | High | Approved |
+| `evd_zoho_tax_005` | IndiaSuitability | `prod_zoho_crm` | `GST_invoice_status` | `confirmed` | Regional Billing | `src_zoho_pricing` | `https://www.zoho.com/crm/zohocrm-pricing.html` | Direct domestic GST invoice with GSTIN input field; domestic data centers in Chennai & Mumbai. | 2026-11-11 | High | Approved |
+| `evd_zoho_int_006` | Integration | `prod_zoho_crm` | `native_integrations` | Google Workspace, M365 | Technical Spec | `src_zoho_docs` | `https://www.zoho.com/crm/` | Native bidirectional calendar and email synchronization verified in official docs. | 2026-11-11 | High | Approved |
+| `evd_zoho_int_007` | Integration | `prod_zoho_crm` | `third_party_apps` | Make, Zapier | Technical Spec | `src_make_apps` | `https://www.make.com/en/integrations/zoho-crm` | Verified official Make connector with webhook triggers and action modules. | 2026-11-11 | High | Approved |
+| `evd_apollo_identity_010`| Vendor | `ven_apollo` | `headquarters_country` | United States (SF, CA) | Corporate Identity | `src_apollo_terms`| `https://www.apollo.io/terms` | Delaware corporate entity ZenProspect, Inc. dba Apollo.io. | 2026-11-11 | High | Approved |
+| `evd_apollo_pricing_011` | Pricing | `prod_apollo` | `listed_price` | Free ($0), $49, $79, $119 | Pricing Fact | `src_apollo_pricing`| `https://www.apollo.io/pricing` | Free (900 credits/yr granted monthly), Basic $49/mo, Pro $79/mo, Org $119/mo (min 3 seats) billed annually. | 2026-11-11 | High | Approved |
+| `evd_apollo_limits_012` | Product | `prod_apollo` | `usage_limits` | Platform credits currency; Fair Use | Capability | `src_apollo_pricing`| `https://www.apollo.io/pricing` | Credits are platform currency for email, mobile, AI; reset monthly; export caps apply. | 2026-11-11 | High | Approved |
+| `evd_apollo_int_013` | Integration | `prod_apollo` | `target_product` | HubSpot, Salesforce | Technical Spec | `src_apollo_docs` | `https://www.apollo.io/` | Documented native bidirectional CRM sync for contacts, leads, and engagement events. | 2026-11-11 | High | Approved |
+| `evd_apollo_api_014` | Product | `prod_apollo` | `API_status` | Documented Public API | Technical Spec | `src_apollo_docs` | `https://docs.apollo.io/` | Official REST API for contact search, person enrichment, and account search. | 2026-11-11 | High | Approved |
+| `evd_apollo_india_015` | IndiaSuitability | `prod_apollo` | `INR_billing_status` | `unknown` | Regional Billing | `src_apollo_pricing`| `https://www.apollo.io/pricing` | USD billing published; domestic INR gateway and Indian GSTIN unconfirmed in public docs. | 2026-11-11 | High | Approved |
+| `evd_smartlead_identity_020`| Vendor | `ven_smartlead` | `headquarters_country` | United States (DE) | Corporate Identity | `src_smartlead_terms`| `https://www.smartlead.ai/new-terms-and-conditions` | Delaware registered entity Smartlead Inc. | 2026-11-11 | High | Approved |
+| `evd_smartlead_pricing_021` | Pricing | `prod_smartlead` | `listed_price` | $39, $94, $174, $379 | Pricing Fact | `src_smartlead_pricing`| `https://www.smartlead.ai/pricing` | Base $39, Pro $94, Unlimited Smart $174, Unlimited Prime $379/mo (annual saves ~17%). | 2026-11-11 | High | Approved |
+| `evd_smartlead_limits_022` | Product | `prod_smartlead` | `usage_limits` | Lead credits vs email sends | Capability | `src_smartlead_faq` | `https://www.smartlead.ai/faq` | Separate lead counters and send counters; webhooks on Pro+; unlimited mailboxes on all plans. | 2026-11-11 | High | Approved |
+| `evd_smartlead_api_023` | Product | `prod_smartlead` | `API_status` | Documented Public API | Technical Spec | `src_smartlead_docs`| `https://api.smartlead.ai/reference/` | ReadMe-hosted REST API reference for campaigns, leads, and analytics. | 2026-11-11 | High | Approved |
+| `evd_smartlead_india_024` | IndiaSuitability | `prod_smartlead` | `GST_invoice_status` | `unknown` | Regional Billing | `src_smartlead_pricing`| `https://www.smartlead.ai/pricing` | USD billing published; Indian GST invoice unconfirmed in public documentation. | 2026-11-11 | High | Approved |
+| `evd_customerio_identity_030`| Vendor | `ven_customer_io` | `headquarters_country` | United States (OR) | Corporate Identity | `src_customerio_terms`| `https://customer.io/legal/terms-of-service/` | Peaberry Software, Inc. dba Customer.io registered in Beaverton, Oregon. | 2026-11-11 | High | Approved |
+| `evd_customerio_pricing_031` | Pricing | `prod_customer_io` | `listed_price` | Essentials $100/mo, Premium $1,000/mo | Pricing Fact | `src_customerio_pricing`| `https://customer.io/pricing/` | Essentials starts at $100/mo (5k profiles); Premium starts at $1,000/mo (yearly commitment). | 2026-11-11 | High | Approved |
+| `evd_customerio_limits_032` | Product | `prod_customer_io` | `usage_limits` | Profiles and object types | Capability | `src_customerio_pricing`| `https://customer.io/pricing/` | Essentials includes 5k profiles, 1M emails/mo, 2 object types; Premium adds custom volumes. | 2026-11-11 | High | Approved |
+| `evd_customerio_api_033` | Product | `prod_customer_io` | `API_status` | Documented Track & App APIs | Technical Spec | `src_customerio_docs`| `https://customer.io/docs/api/` | Track API for user events; App API for exports and campaigns. | 2026-11-11 | High | Approved |
+| `evd_customerio_india_034` | IndiaSuitability | `prod_customer_io` | `INR_billing_status` | `unknown` | Regional Billing | `src_customerio_pricing`| `https://customer.io/pricing/` | Cross-border USD billing; domestic INR gateway unconfirmed in public documentation. | 2026-11-11 | High | Approved |
+| `evd_make_identity_040` | Vendor | `ven_make` | `headquarters_country` | Czech Republic / Germany | Corporate Identity | `src_make_terms` | `https://www.make.com/terms-and-conditions` | Celonis SE / Make corporate registration in Prague and Munich. | 2026-11-11 | High | Approved |
+| `evd_make_pricing_041` | Pricing | `prod_make` | `listed_price` | Free ($0), $12, $21, $38 | Pricing Fact | `src_make_pricing` | `https://www.make.com/en/pricing` | Free 1k credits, Core $12 ($9 annual), Pro $21 ($16 annual), Teams $38 ($29 annual) for 10k credits/mo. | 2026-11-11 | High | Approved |
+| `evd_make_limits_042` | Product | `prod_make` | `usage_limits` | Credits currency; intervals | Capability | `src_make_pricing` | `https://www.make.com/en/pricing` | Credits consumed per module; Free tier has 15-min interval; paid plans have 1-min interval. | 2026-11-11 | High | Approved |
+| `evd_make_api_043` | Product | `prod_make` | `API_status` | Documented Public API | Technical Spec | `src_make_docs` | `https://www.make.com/en/help/tools/make-api` | Make REST API for managing scenarios and executions programmatically. | 2026-11-11 | High | Approved |
+| `evd_make_india_044` | IndiaSuitability | `prod_make` | `INR_billing_status` | `unknown` | Regional Billing | `src_make_pricing` | `https://www.make.com/en/pricing` | Billed in USD/EUR; domestic Indian payment methods unconfirmed in public documents. | 2026-11-11 | High | Approved |
+| `evd_posthog_identity_050` | Vendor | `ven_posthog` | `headquarters_country` | United States (SF, CA) | Corporate Identity | `src_posthog_terms` | `https://posthog.com/terms` | Delaware corporate entity PostHog, Inc. | 2026-11-11 | High | Approved |
+| `evd_posthog_pricing_051` | Pricing | `prod_posthog` | `listed_price` | Free allowances + usage-based | Pricing Fact | `src_posthog_pricing`| `https://posthog.com/pricing` | 1M free events/mo, 5k free replays/mo, 1M free flag requests/mo; usage-based thereafter. | 2026-11-11 | High | Approved |
+| `evd_posthog_limits_052` | Product | `prod_posthog` | `usage_limits` | Billing limits & drop rules | Capability | `src_posthog_pricing`| `https://posthog.com/pricing` | Configurable billing caps per product prevent unexpected bills; US & EU cloud hosting only. | 2026-11-11 | High | Approved |
+| `evd_posthog_api_053` | Product | `prod_posthog` | `API_status` | Documented REST API & SDKs | Technical Spec | `src_posthog_docs` | `https://posthog.com/docs/api` | Comprehensive open REST API and client SDKs (JS, Python, React, Node, iOS, Android). | 2026-11-11 | High | Approved |
+| `evd_posthog_india_054` | IndiaSuitability | `prod_posthog` | `GST_invoice_status` | `unknown` | Regional Billing | `src_posthog_pricing`| `https://posthog.com/pricing` | USD billing via Stripe; Indian GSTIN invoice unconfirmed without direct inquiry. | 2026-11-11 | High | Approved |
+| `evd_signal_livestorm_060` | PublicSignal | `sig_customerio_livestorm_001` | `customer_deployment` | Livestorm deploying Customer.io | Customer Story | `src_customerio_case_study`| `https://customer.io/learn/case-studies/livestorm` | Customer case study detailing use of visual workflow builder for onboarding & churn reduction. | 2026-11-11 | Medium | Public with caveat |
+| `evd_signal_posthog_arch_061`| PublicSignal | `sig_posthog_tech_arch_002` | `architecture_reference` | PostHog ClickHouse OLAP migration | Tech Implementation | `src_posthog_blog` | `https://posthog.com/blog/clickhouse-vs-postgres` | Official engineering article by Mathew Pregasen on architectural migration to ClickHouse. | 2026-11-11 | High | Approved |
+
+---
+
+## 5. Task F: Evaluation of the Future Data-Acquisition Approach
 
 Based on the research conducted across the source register, data dictionary, and sample dataset, this section evaluates the operational and commercial viability of data acquisition for GeekyGadgets Intelligence.
 
-### 4.1 Suitable Source Categories for Manual Research
-- **Category A (Official Vendor Information):** Highly suitable. Human researchers can quickly navigate dynamic JavaScript pricing toggles (e.g. monthly vs annual, user count sliders), locate obscure terms of service, and verify support policies with zero risk of crawl failure.
-- **Category B (Public Adoption Signals):** Suitable for spot validation. Researching job boards or engineering blogs manually yields high-context nuances (e.g. understanding whether a job description asks for Marketo as a primary tool or merely as a secondary nice-to-have).
-- **Category C (Public Buyer-Pain Discussions):** Exclusively suitable for manual qualitative synthesis. Human analysis is required to distinguish legitimate workflow failure modes from user error or emotional venting.
+### 5.1 Suitable Source Categories for Manual Research
+- **Category A (Official Vendor Information):** Highly suitable. Human researchers can navigate dynamic pricing calculators, locate terms of service nuances, verify support SLA tiers, and accurately capture complex plan entitlements with zero risk of crawl failure.
+- **Category B (Public Adoption Signals):** Suitable for verified case studies and specific engineering articles. General career board scanning is inefficient manually without exact job requisitions.
+- **Category C (Public Buyer-Pain Discussions):** Exclusively suitable for qualitative manual synthesis. Human interpretation is required to distinguish genuine workflow failure modes from user misconfiguration.
 
-### 4.2 Domains Permitting Automated Extraction
-- Only domains classified as `approved_automated` in `SOURCE_REGISTER.md` with transparent, static or API-accessible endpoints should be automated:
-  1. `zoho.com` (public developer documentation and pricing pages).
-  2. `smartlead.ai` (ReadMe-hosted API docs and pricing tables).
-  3. `customer.io` (developer API documentation).
-  4. `make.com` (developer API reference and pricing).
-  5. `posthog.com` (open-source documentation and public pricing schema).
+### 5.2 Domains Permitting Automated Extraction
+- Only hostnames classified as `approved_automated` in [`docs/SOURCE_REGISTER.md`](./SOURCE_REGISTER.md) may be automated. Currently, only **`posthog.com`** meets this standard due to its open-core documentation policy.
 - All automated polling must operate at $\le 1$ request/second with a descriptive user agent and contact email.
+- **Remediation Boundary:** In accordance with product policy, **zero automated extraction code will be built or run during Phase 1.1**.
 
-### 4.3 Domains Requiring Official API Access or Commercial Licences
-- **Official ATS Platforms (`boards.greenhouse.io`, `jobs.lever.co`):** Require partnership or authorized API feed access to monitor job requisitions at scale.
-- **GitHub (`api.github.com`):** Requires GitHub API Personal Access Tokens / OAuth with strict adherence to 5,000 req/hr rate limits.
-- **B2B Directory Vendors (Apollo.io, ZoomInfo):** Require commercial API contracts to query contact or firmographic databases programmatically.
+### 5.3 Domains Requiring Official API Access or Commercial Licences
+- **`github.com`:** Requires GitHub API Personal Access Tokens / OAuth with strict adherence to 5,000 req/hr rate limits; web scraping of HTML is prohibited.
+- **`www.reddit.com`:** Requires an approved Reddit Data API commercial developer agreement.
+- **Applicant Tracking Systems (`boards.greenhouse.io`, `jobs.lever.co`):** Require official employer feed partnerships for automated ingestion.
 
-### 4.4 Excluded Domains (Prohibited)
-- **LinkedIn (`linkedin.com`):** Strictly excluded from automated scraping (Section 8.2 of User Agreement; aggressive IP blocking, legal precedent).
-- **G2 (`g2.com`):** Strictly excluded from automated scraping (Section 8 of Terms of Use; Cloudflare bot management, legal exposure).
-- **Capterra / Gartner Digital Markets (`capterra.com`):** Strictly excluded (Terms forbid automated data harvesting).
-- **SERPs (Google / Bing search results):** Scraper bots on search engines are strictly prohibited.
+### 5.4 Excluded Domains (Prohibited)
+- **`www.linkedin.com`:** Strictly excluded (Section 8.2 of User Agreement; aggressive IP blocking, legal risk).
+- **`www.g2.com`:** Strictly excluded (Section 8 of Terms of Use bans crawling/scraping; Cloudflare Turnstile bot management).
+- **`www.capterra.com`:** Strictly excluded (Terms forbid automated data harvesting).
+- **`www.trustradius.com`:** Strictly excluded (Terms prohibit scraping and scoring republication).
+- **Search Engine Result Pages (SERPs):** Automated querying prohibited.
 
-### 4.5 Consistently Collectible Fields
-The following fields can be extracted reliably across vendors:
-- Product name, canonical URL, and positioning descriptions.
-- Published subscription plan tiers, names, and billing intervals.
-- Listed prices for self-serve tiers (Free, Starter, Pro).
-- Official API availability and public documentation URLs.
-- Basic platform integration lists (e.g. native Google Workspace, Slack, Salesforce connectors).
+### 5.5 Consistently Collectible Fields
+- Canonical product brand names, official URLs, and positioning statements.
+- Publicly published subscription plan names, listed prices, and billing intervals.
+- Documented feature allowances and credit units (e.g. Apollo credits, Make credits).
+- Official developer documentation URLs and public API availability.
 
-### 4.6 Fields Requiring Mandatory Manual Verification
-- **India Billing & GST Invoicing:** Vendors rarely state "We do not support Indian GST" on pricing pages. Establishing whether a vendor provides a valid GST invoice requires checking checkout flow gateways, terms of service legal entities, or making test purchases.
-- **Fair Use Policies & Throttles:** "Unlimited" email or contact claims invariably conceal hidden daily/monthly throttles documented only in buried acceptable use policies.
-- **Integration Depth & Directionality:** A marketing logo claiming "HubSpot integration" requires manual documentation review to determine whether it is bi-directional or a simple one-way contact push.
+### 5.6 Fields Requiring Mandatory Manual Verification
+- **Support SLA Coverage:** As demonstrated in the Zoho CRM audit, vendors frequently package 24x5 or 24x7 support as premium paid add-ons rather than default entitlements.
+- **India Billing & GST Invoicing:** Establishing whether a foreign SaaS vendor provides a valid Indian GSTIN tax invoice requires direct checkout flow inspection or vendor procurement inquiry.
+- **Fair Use & Throttling Clauses:** "Unlimited" email or contact allowances invariably conceal daily velocity caps documented only in acceptable use policies.
 
-### 4.7 High-Volatility Facts Requiring Regular Rechecking
-- **Self-Serve Pricing Tiers:** SaaS pricing tables change on average every 6–9 months (plan renaming, feature shifts into higher tiers, price increases).
-- **Usage Allowances & Credits:** Monthly allowances (e.g. mobile credits, operations per scenario) are frequently adjusted by growth teams.
-- **Job Posting Openings:** Career page postings expire within 30–60 days.
+### 5.7 Volatility & Maintenance Assumptions
+*(Note: The following numbers represent **internal planning hypotheses and working estimates** for GeekyGadgets operational planning, not empirical market benchmarks).*
 
-### 4.8 Estimated Ongoing Data-Maintenance Effort
-- **Baseline for 30 Products:**
-  - Initial profiling: ~2.5 researcher hours per product (75 total hours).
-  - Monthly maintenance: ~20 minutes per product to review pricing diffs and API changelogs (10 hours/month).
-  - Quarterly audit: Comprehensive manual review of all 30 profiles (15 hours/quarter).
-- **Maintenance Model:** A hybrid model is optimal. Automated daily/weekly change-detection scripts monitor official pricing page HTML hashes; when a hash changes, an alert triggers a human researcher to review and update the record.
+- **Hypothesis on Pricing Volatility:** Self-serve SaaS pricing tables and packaging structures typically undergo adjustments approximately every 6–9 months (based on typical startup product packaging cycles).
+- **Hypothesis on Signal Shelf-Life:** Job postings generally remain open for approximately 30–60 days before being filled or closed.
+- **Internal Planning Estimate for 30 Profiles:**
+  - Initial profiling: ~2.5 researcher hours per product = ~75 total hours. *(Assumption: 45 mins reviewing pricing/packaging tiers, 45 mins checking developer docs/APIs, 30 mins verifying corporate entity/billing, 30 mins drafting schema & evidence citations).*
+  - Monthly maintenance: ~20 minutes per product/month = ~10 hours/month. *(Assumption: periodic review of pricing page diffs and major release notes).*
+  - Scraping engineering hurdle: Building, testing, and maintaining custom DOM scrapers across 30 dynamic Next.js/React vendor sites would require ~40–60 engineering hours upfront plus ongoing breakage fixes.
 
-### 4.9 Primary Source-Quality and Data-Reuse Risks
-1. **Copyright & Database Right Infringement:** Wholesale reproduction of proprietary vendor feature matrices or review-site taxonomies risks copyright claims. All descriptions in GeekyGadgets Intelligence must be original editorial syntheses.
-2. **Stale Pricing / Misleading Financial Data:** Publishing out-of-date pricing creates reputational damage with buyers. Pricing records must always state explicit `verification_date` timestamps.
-3. **Misrepresenting Public Signals as Confirmed Stacks:** Publishing that a company uses Tool X based solely on a job post risks factual inaccuracy if the company was merely evaluating the tool or interviewing for legacy skills. The schema's explicit `limitations` field mitigates this risk.
-
-### 4.10 Strategic Verdict: Viability of Scraping vs Manual Research for the First 30 Products
+### 5.8 Strategic Verdict: Viability of Scraping vs Manual Research for Initial 30 Products
 
 > [!IMPORTANT]
-> **Verdict for the Initial 30 Products:**  
-> **Automated scraping is NEITHER operationally efficient NOR commercially necessary for the first 30 products.**
+> **Operational Verdict:**  
+> **Automated scraping is NEITHER operationally efficient NOR commercially viable for the first 30 products.**
 
-**Rationale:**
-1. **High Setup Cost vs Small Surface:** Writing, testing, and maintaining custom HTML parsers for 30 distinct vendor websites with dynamic React/Next.js client-rendered pricing pages requires 40–60 engineering hours. That same dataset can be manually researched and verified with higher accuracy in 75 researcher hours.
-2. **Quality & Nuance Gap:** Scrapers cannot reliably interpret nuanced India-specific billing terms, Fair Use export throttles, or API plan gates buried in footnotes.
-3. **Optimal Recommended Approach:**
-   - **Phase 1.1–2.0:** Execute **100% manual, researcher-verified profiling** for the initial 30 products into structured Markdown/JSON datasets following `RESEARCH_DATA_DICTIONARY.md`.
-   - **Post-30 Scale:** Introduce a lightweight, polite **automated change-detection monitor** that flags URL changes or text diffs on official pricing pages for human researcher re-verification, rather than relying on fully autonomous extraction bots.
+**Governing Policy:**
+1. **100% Manual Research:** All profiling for the first 30 products will be conducted manually by human researchers using official primary sources.
+2. **Automated Monitoring Deferred:** Automated change detection (e.g. hash-diffing pricing URLs) will only be evaluated after Phase 1 validation is completed and approved.
+3. **No Web Scrapers Built:** No web scraper or crawler infrastructure will be developed in this remediation task or Phase 1.1.
