@@ -231,7 +231,7 @@ Represents the actual public document, web page, or data sheet accessed.
 | `domain_name` | String | Yes | e.g. `www.zoho.com`, `posthog.com` | Root hostname. Must be registered in [Source Register](./SOURCE_REGISTER.md). |
 | `source_category` | Enum | Yes | `Official Vendor Info`, `Public Adoption Signal`, `Public Buyer Pain`, `Category Research` | Domain category per Source Register. |
 | `exact_source_url` | URL | Yes | `https://...` | Full, exact canonical web address accessed. |
-| `accessed_at` | Timestamp | Yes | ISO 8601 (`YYYY-MM-DDTHH:MM:SSZ`) | Precise timestamp of retrieval. |
+| `accessed_on` | Date | Yes | `YYYY-MM-DD` | Calendar date of retrieval. Manual research captures the observation date; sub-second timestamps are omitted to prevent fabricating arbitrary clock times. |
 | `source_permission_status` | Enum | Yes | `approved_automated`, `approved_manual_only`, `permission_required`, `prohibited`, `unknown` | Status determined in Source Register. |
 
 #### Entity 7B: Fact-Level Evidence (`fact_evidence`)
@@ -244,12 +244,12 @@ Represents an individual verifiable claim extracted from an evidence source.
 | `entity_id` | String | Yes | Identifier of target entity | Foreign key to the specific record. |
 | `field_name` | String | Yes | e.g. `listed_price`, `INR_billing_status`, `API_status` | Specific attribute being verified. |
 | `claim_value` | String | Yes | Free text | Exact value or assertion made in the source. |
-| `claim_type` | Enum | Yes | `Pricing Fact`, `Capability Statement`, `Technical Specification`, `Regional Billing`, `Customer Reference` | Functional nature of the claim. |
+| `claim_type` | Enum | Yes | `corporate_identity`, `pricing_fact`, `capability_statement`, `technical_specification`, `support_sla`, `integration_evidence`, `regional_billing`, `customer_reference`, `vendor_engineering_reference` | Functional nature of the claim (canonical enum). |
 | `source_id` | String | Yes | Foreign key to `evidence_sources.source_id` | Source document supporting this claim. |
-| `evidence_excerpt` | String | Yes | Max 300 characters | Brief verbatim excerpt or concise paraphrase showing context. |
-| `verified_at` | Date | Yes | `YYYY-MM-DD` | Date of human or programmatic verification. |
+| `evidence_excerpt` | String | Yes | Max 300 characters | Brief verbatim excerpt or concise source-grounded paraphrase showing context. |
+| `verified_at` | Date | Yes | `YYYY-MM-DD` | Date of human verification. |
 | `confidence` | Enum | Yes | `High`, `Medium`, `Low`, `Unknown` | Confidence grade per Section 4. |
-| `publication_status` | Enum | Yes | `Approved for publication`, `Requires verification`, `Internal only` | Editorial gate status. |
+| `publication_status` | Enum | Yes | `Approved for publication`, `Public with caveat`, `Requires verification`, `Internal only`, `Excluded` | Editorial gate status (canonical enum). |
 
 ---
 
