@@ -2,9 +2,9 @@
 
 **Document:** `docs/RESEARCH_DATA_DICTIONARY.md`  
 **Phase:** Phase 1.1: Public-Source-First Research Foundation  
-**Version:** 1.0.0  
+**Version:** 1.3.0  
 **Date Established:** 11 November 2026  
-**Status:** Draft for Review (PR #3 Remediation)  
+**Status:** Draft for Review (PR #5 — Phase 1.1 Final Review)  
 **Scope:** Defines the minimum practical research data schema, entity structures, field definitions, allowed values, validation constraints, and evidence attribution standards for GeekyGadgets Intelligence.
 
 ---

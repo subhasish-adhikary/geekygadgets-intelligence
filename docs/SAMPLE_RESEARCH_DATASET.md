@@ -605,7 +605,7 @@ The register below catalogs every unique source document referenced by the Evide
 | `src_posthog_anon_events` | `posthog.com` | Official Vendor Info | `https://posthog.com/docs/data/anonymous-vs-identified-events` | 2026-11-11 | `approved_manual_only` |
 | `src_posthog_residency` | `posthog.com` | Official Vendor Info | `https://posthog.com/docs/privacy/data-residency` | 2026-11-11 | `approved_manual_only` |
 | `src_posthog_api_docs` | `posthog.com` | Official Vendor Info | `https://posthog.com/docs/api` | 2026-11-11 | `approved_manual_only` |
-| `src_posthog_arch_blog` | `posthog.com` | Tech Implementation | `https://posthog.com/blog/clickhouse-vs-postgres` | 2026-11-11 | `approved_manual_only` |
+| `src_posthog_arch_blog` | `posthog.com` | Official Vendor Info | `https://posthog.com/blog/clickhouse-vs-postgres` | 2026-11-11 | `approved_manual_only` |
 
 ---
 
