@@ -16,9 +16,11 @@ GeekyGadgets Intelligence follows an **evidence-before-claims, public-source-fir
 ### 1.1 Core Principles
 1. **Public accessibility $\neq$ automated collection permission:** A permissive `robots.txt` does not grant a contractual licence to scrape, bulk-store, or commercially republish protected text or proprietary databases.
 2. **Website Terms vs Product Terms:** Website terms of use and software subscription agreements are distinct. Product terms do not grant automated crawling rights on public marketing or documentation pages.
-3. **Strict exclusions enforced:** Automated scraping of LinkedIn, G2, Capterra, and search engine result pages (SERPs) is strictly prohibited. Bypassing CAPTCHAs, bot challenges, paywalls, or authentication barriers is barred.
-4. **Claim-level evidence:** Facts must be attributed to primary sources with recorded verification dates and confidence tiers.
-5. **Zero-PII Compliance:** No collection of personal email addresses, phone numbers, individual employee profiles, or applicant resumes.
+3. **API Access $\neq$ Scraping Permission:** An approved official API does not imply permission for general website scraping. Conversely, classifying a source as `approved_manual_only` does not imply that every form of automated API access is prohibited; a vendor may provide an authenticated API under dedicated developer terms while prohibiting automated scraping of its website.
+4. **Strict exclusions enforced:** Automated scraping of LinkedIn, G2, Capterra, and search engine result pages (SERPs) is strictly prohibited. Bypassing CAPTCHAs, bot challenges, paywalls, or authentication barriers is barred.
+5. **Claim-level evidence:** Facts must be attributed to primary sources with recorded verification dates and confidence tiers.
+6. **Zero-PII Compliance:** No collection of personal email addresses, phone numbers, individual employee profiles, or applicant resumes.
+7. **Documented Operational Assessment Disclaimer:** This Source Register represents a documented operational assessment of publicly available terms of service, robots.txt directives, technical controls, and industry practices to guide research and engineering operations. It does not constitute formal legal advice or third-party contractual indemnification.
 
 ### 1.2 Six-Dimension Permission Model
 To prevent collapsing disparate permissions into a single approval, every source is evaluated across six distinct operational dimensions:
@@ -50,6 +52,21 @@ The assessed inventory comprises **20 unique source hostnames**:
 | **Category D: Category Research & Directories** | 4 | 0 | 0 | 0 | 4 (`g2`, `capterra`, `trustradius`, `linkedin`) | 0 |
 | **Total** | **20** | **0** | **14** | **2** | **4** | **0** |
 
+### 1.4 Approved Subdomain Mappings
+To maintain deterministic hostname resolution without losing granular domain provenance or silently merging distinct hostnames into root domains, official documentation and API subdomains are explicitly registered in the mapping below:
+
+| Subdomain Hostname | Parent Registered Hostname | Entity / Purpose | Operational Permission Status |
+|---|---|---|---|
+| `docs.apollo.io` | `www.apollo.io` | Official Apollo Developer Documentation Portal | `approved_manual_only` |
+| `api.smartlead.ai` | `www.smartlead.ai` | Official Smartlead REST API Reference Portal | `approved_manual_only` |
+
+**Deterministic Hostname Validation Rule:**
+1. Parse every `exact_source_url` using a standard URL parser (e.g. `new URL(url).hostname`).
+2. Extract the exact hostname.
+3. Compare the extracted hostname against the 20 primary registered source hostnames or the explicitly approved subdomain mappings above.
+4. Check the hostname's permission status.
+5. Reject unregistered hostnames. Do not rely on substring matching or silent root-domain merging.
+
 > [!IMPORTANT]
 > **Operational Policy for Initial 30 Products:**  
 > All profiling for the initial 30 software products will be conducted **100% manually** by human researchers. Zero automated web scraping or crawler infrastructure will be built or run during Phase 1.1.
@@ -75,10 +92,14 @@ Official vendor hostnames provide primary, documented facts regarding positionin
 - **Terms of Service Analysis:** Section 4 of Zoho Terms of Service restricts automated access, querying, or crawling of Zoho services without authorization. Product terms and website terms protect proprietary assets.
 - **Robots.txt Analysis:** Disallows account consoles, user trackers (`/unsubscribe*`), and internal paths. Allows marketing paths.
 - **Access Controls:** Public pricing, support, and developer docs open. CRM app requires login.
-- **Official API / Feed:** Official REST API v6 available for authenticated registered developers.
+- **Official API / Feed:** Official REST API v6 documentation (`docs/api/v6/`).
+  - *Authentication:* Registered Developer OAuth 2.0 (Client ID + Secret).
+  - *Permitted Purpose:* CRM data integration, customer workflow sync, and custom application development; data warehousing, competitive intelligence, or bulk scraping of vendor directories is prohibited.
+  - *Rate Limits:* Rolling 24-hour credit limits based on edition (e.g. 5,000–50,000 credits/day).
+  - *Contractual Conditions:* Zoho API Terms of Use.
 - **Permission Matrix:**
   - *Manual Research:* `Allowed`
-  - *Public API Access:* `Allowed` (Subject to registered developer token & rate limits)
+  - *Public API Access:* `Permission required` (Requires registered developer OAuth 2.0 token; does not permit website scraping)
   - *Automated Monitoring:* `Restricted`
   - *Automated Extraction:* `Prohibited` by terms
   - *Factual Storage:* `Allowed` (Factual pricing, support tiers, and API schemas)
@@ -100,9 +121,13 @@ Official vendor hostnames provide primary, documented facts regarding positionin
 - **Robots.txt Analysis:** Disallows tracking parameters (`/*utm_`, `/*ref=`). Public marketing open.
 - **Access Controls:** Public pricing and API documentation open. B2B lead search requires paid authentication.
 - **Official API / Feed:** Official REST API available via API keys (`docs.apollo.io`) under commercial terms.
+  - *Authentication:* API Key linked to an active paid subscription plan.
+  - *Permitted Purpose:* In-app lead enrichment and contact verification for subscribers; harvesting, reselling, or public scraping of the B2B contact database is strictly prohibited.
+  - *Rate Limits:* Monthly credit quotas tied to subscription tier.
+  - *Contractual Conditions:* Apollo API Terms of Service.
 - **Permission Matrix:**
   - *Manual Research:* `Allowed` (Public plans, credit structure, and documentation)
-  - *Public API Access:* `Permission required` (Requires paid API subscription)
+  - *Public API Access:* `Permission required` (Requires paid API subscription; database harvesting barred)
   - *Automated Monitoring:* `Restricted`
   - *Automated Extraction:* `Prohibited`
   - *Factual Storage:* `Allowed` (Factual plan tiers, credit rules, limitations)
@@ -125,9 +150,13 @@ Official vendor hostnames provide primary, documented facts regarding positionin
 - **Robots.txt Analysis:** Allows general crawling (`Allow: /`, `Allow: /?via=`) with `Content-Signal: ai-train=yes, search=yes`. Disallows search query variations (`Disallow: /*?*`).
 - **Access Controls:** Public pricing, FAQ, and ReadMe API documentation open. App requires login.
 - **Official API / Feed:** Public ReadMe-hosted REST API documentation (`api.smartlead.ai/reference/`).
+  - *Authentication:* User API key generated from an active account.
+  - *Permitted Purpose:* Managing cold outbound email campaigns, leads, mailboxes, and webhooks.
+  - *Rate Limits:* ~10 requests per second.
+  - *Contractual Conditions:* 521 Products Pty Ltd Terms & Conditions.
 - **Permission Matrix:**
   - *Manual Research:* `Allowed`
-  - *Public API Access:* `Allowed` for developer documentation reference
+  - *Public API Access:* `Permission required` (Requires active user account and API key; website scraping barred)
   - *Automated Monitoring:* `Restricted`
   - *Automated Extraction:* `Prohibited` under website terms
   - *Factual Storage:* `Allowed` (Factual plan tiers, send quotas, lead limits)
@@ -150,9 +179,13 @@ Official vendor hostnames provide primary, documented facts regarding positionin
 - **Robots.txt Analysis:** Disallows app paths (`/api`, `/studio`). Public marketing and documentation open.
 - **Access Controls:** Public pricing and docs open. CDP/App portal authenticated.
 - **Official API / Feed:** Extensive public Track API and App API documentation (`customer.io/docs/api/`).
+  - *Authentication:* Site ID + API Key (Track API) or Bearer Token (App API).
+  - *Permitted Purpose:* Ingesting user behavioural events and managing campaigns/broadcasts.
+  - *Rate Limits:* 100 req/s (Track API), 10 req/s (App API).
+  - *Contractual Conditions:* Customer.io Terms of Service & API Policies.
 - **Permission Matrix:**
   - *Manual Research:* `Allowed`
-  - *Public API Access:* `Allowed` for documentation review
+  - *Public API Access:* `Permission required` (Requires active workspace API credentials; does not grant website scraping rights)
   - *Automated Monitoring:* `Restricted`
   - *Automated Extraction:* `Prohibited`
   - *Factual Storage:* `Allowed` (Factual profile limits, tiers, SLAs)
@@ -174,6 +207,10 @@ Official vendor hostnames provide primary, documented facts regarding positionin
 - **Robots.txt & Technical Blocks:** While `robots.txt` allows `/`, **Make enforces active Cloudflare bot management (HTTP 403 Forbidden on automated non-browser requests)**.
 - **Access Controls:** Public pricing and app directory open to standard web browsers.
 - **Official API / Feed:** Make REST API for authenticated platform users.
+  - *Authentication:* Personal API token generated from an active Make account.
+  - *Permitted Purpose:* Programmatically triggering scenarios, checking execution logs, and managing team workspaces.
+  - *Rate Limits:* Consumption capped by organization operations quota.
+  - *Contractual Conditions:* Celonis / Make Terms of Use.
 - **Permission Matrix:**
   - *Manual Research:* `Allowed`
   - *Public API Access:* `Permission required` (Platform API token required)
@@ -200,10 +237,14 @@ Official vendor hostnames provide primary, documented facts regarding positionin
   - Robots.txt: `https://posthog.com/robots.txt`
 - **Terms of Service & Permission Analysis:** PostHog Cloud Terms of Service (`posthog.com/terms`) govern customer usage of the PostHog Cloud software service. They do not constitute an affirmative licence to crawl PostHog's public marketing website, extract its pages, or republish its copyrighted material commercially. Furthermore, while PostHog's `robots.txt` permits web crawling (`Allow: /`), a permissive robots file does not grant an affirmative contractual or commercial license. Therefore, automated extraction of marketing/pricing pages without explicit permission is not approved.
 - **Access Controls:** Documentation, pricing calculator, and blog are openly readable.
-- **Official API / Feed:** Public REST API and open GitHub repository.
+- **Official API / Feed:** Public REST API (`https://posthog.com/docs/api`) and open GitHub repository.
+  - *Authentication:* Project API key (for event ingestion) or Personal API key (for querying insights, flags, cohorts).
+  - *Permitted Purpose:* Product analytics event capture, querying trends, and feature flag management. An official API does not imply permission for general website scraping of marketing pages.
+  - *Rate Limits:* Event ingestion: 480 requests/min; Query API: 120 requests/min.
+  - *Contractual Conditions:* PostHog Cloud Terms of Service.
 - **Permission Matrix:**
   - *Manual Research:* `Allowed`
-  - *Public API Access:* `Allowed` (REST API & GitHub API)
+  - *Public API Access:* `Restricted` (Requires authenticated API key; restricted to product analytics operations, not website scraping)
   - *Automated Monitoring:* `Restricted` (No affirmative commercial scraping license in Terms; robots.txt is permissive but not a contract)
   - *Automated Extraction:* `Permission required` (Cloud Terms apply to service; public site extraction requires affirmative permission)
   - *Factual Storage:* `Allowed` (Storing verified factual pricing rules and architecture)
@@ -226,9 +267,13 @@ Official vendor hostnames provide primary, documented facts regarding positionin
 - **Robots.txt Analysis:** Disallows trial flows, internal consoles, and dynamic query variations.
 - **Access Controls:** Public pricing, app marketplace, and developer docs open.
 - **Official API / Feed:** Developer platform (`developers.hubspot.com`).
+  - *Authentication:* Private App Access Token or OAuth 2.0.
+  - *Permitted Purpose:* CRM data synchronization, contact creation, and custom portal workflows.
+  - *Rate Limits:* 100–150 requests per 10-second rolling window per app.
+  - *Contractual Conditions:* HubSpot Developer Terms of Use.
 - **Permission Matrix:**
   - *Manual Research:* `Allowed`
-  - *Public API Access:* `Allowed` for developer documentation review
+  - *Public API Access:* `Permission required` (Requires Private App developer token; directory harvesting barred)
   - *Automated Monitoring:* `Restricted`
   - *Automated Extraction:* `Prohibited`
   - *Factual Storage:* `Allowed` (Factual plan tiers, seat minimums, API scopes)
@@ -368,12 +413,16 @@ Captures public discussions regarding CRM bottlenecks, enrichment accuracy, deli
 - **Terms of Service Analysis:** GitHub Terms of Service explicitly prohibit automated web scraping of GitHub.com pages. Programmatic data collection must use the official GitHub REST/GraphQL API.
 - **Robots.txt Analysis:** Disallows search queries, diff views, and raw scrape paths.
 - **Access Controls:** Public repositories viewable without login.
-- **Official API / Feed:** Official GitHub REST/GraphQL API with personal access token (5,000 req/hr rate limit).
+- **Official API / Feed:** Official GitHub REST/GraphQL API (`api.github.com`).
+  - *Authentication:* Optional for public endpoints; Personal Access Token (PAT) / OAuth recommended.
+  - *Permitted Purpose:* Querying open-source repository metadata, issue titles, bug reports, and releases.
+  - *Rate Limits:* 60 req/hr unauthenticated; 5,000 req/hr authenticated.
+  - *Contractual Conditions:* GitHub Acceptable Use Policies & API Terms of Service. Note: An approved API does not imply permission for general website scraping; scraping HTML pages on `github.com` is strictly prohibited.
 - **Permission Matrix:**
   - *Manual Research:* `Allowed`
-  - *Public API Access:* `Allowed` (via authenticated GitHub API)
+  - *Public API Access:* `Allowed` (via authenticated GitHub REST/GraphQL API)
   - *Automated Monitoring:* `Allowed` (via API only)
-  - *Automated Extraction:* `Prohibited` (Must use API, not web scraping)
+  - *Automated Extraction:* `Prohibited` (HTML scraping prohibited; API must be used)
   - *Factual Storage:* `Allowed` (Software bug reports, SDK issues, open changelogs)
   - *Commercial Republication:* `Restricted`
 - **Final Source Decision:** `permission_required` (Official GitHub API token required for automated queries; manual research permitted)
@@ -387,11 +436,15 @@ Captures public discussions regarding CRM bottlenecks, enrichment accuracy, deli
 - **Robots.txt Analysis:** Disallows dynamic search and user profiles.
 - **Access Controls:** Public.
 - **Official API / Feed:** Official Firebase REST API (`hacker-news.firebaseio.com/v0/`).
+  - *Authentication:* None.
+  - *Permitted Purpose:* Retrieving story items, comments, and discussions.
+  - *Rate Limits:* Polite, rate-limited polling (no excessive burst traffic).
+  - *Contractual Conditions:* Hacker News Guidelines; HTML scraping discouraged in favor of official API.
 - **Permission Matrix:**
   - *Manual Research:* `Allowed`
   - *Public API Access:* `Allowed` (via official Firebase API)
   - *Automated Monitoring:* `Allowed` (via Firebase API)
-  - *Automated Extraction:* `Prohibited` (Use API instead)
+  - *Automated Extraction:* `Prohibited` (HTML scraping prohibited; API must be used)
   - *Factual Storage:* `Allowed` (Thematic practitioner insights; zero usernames)
   - *Commercial Republication:* `Restricted`
 - **Final Source Decision:** `approved_manual_only` (Manual reading approved; API approved if programmatic querying is needed)
@@ -404,7 +457,11 @@ Captures public discussions regarding CRM bottlenecks, enrichment accuracy, deli
 - **Terms of Service Analysis:** Reddit's Developer Terms and User Agreement explicitly forbid automated data extraction, web crawling, or commercial research scraping without an approved commercial Reddit Data API agreement.
 - **Robots.txt Analysis:** Strict disallows across user paths, feeds, and post collections.
 - **Access Controls:** Public browsing viewable; API requires registration and OAuth.
-- **Official API / Feed:** Reddit Data API (commercial developer agreement required for non-personal use).
+- **Official API / Feed:** Reddit Data API (`oauth.reddit.com`).
+  - *Authentication:* Registered client ID, client secret, OAuth 2.0 token.
+  - *Permitted Purpose:* Approved application integrations; commercial research or data aggregation requires an enterprise Reddit Data API agreement.
+  - *Rate Limits:* 100 requests per minute with OAuth.
+  - *Contractual Conditions:* Reddit Developer Terms and User Agreement; unauthorized scraping or data harvesting is strictly barred.
 - **Permission Matrix:**
   - *Manual Research:* `Allowed` (Human reading of public discussions)
   - *Public API Access:* `Permission required` (Commercial developer agreement mandatory)
@@ -502,26 +559,48 @@ The table below reconciles all 20 evaluated hostnames across all six individual 
 
 | # | Source Hostname | Owner | Category | Manual Research | Public API | Auto Monitoring | Auto Extraction | Fact Storage | Commercial Republication | Final Source Decision |
 |---|---|---|---|---|---|---|---|---|---|---|
-| 1 | `www.zoho.com` | Zoho Corporation | Official Vendor | Allowed | Allowed | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
-| 2 | `www.apollo.io` | ZenProspect, Inc. | Official Vendor | Allowed | Permission req. | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
-| 3 | `www.smartlead.ai` | 521 Products Pty Ltd | Official Vendor | Allowed | Allowed | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
-| 4 | `customer.io` | Peaberry Software | Official Vendor | Allowed | Allowed | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
-| 5 | `www.make.com` | Celonis SE / Make | Official Vendor | Allowed | Permission req. | Prohibited | Prohibited | Allowed | Restricted | `approved_manual_only` |
-| 6 | `posthog.com` | PostHog, Inc. | Official Vendor | Allowed | Allowed | Restricted | Permission req. | Allowed | Restricted | `approved_manual_only` |
-| 7 | `www.hubspot.com` | HubSpot, Inc. | Official Vendor | Allowed | Allowed | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
-| 8 | `boards.greenhouse.io` | Greenhouse Software | Adoption Signals | Allowed | Permission req. | Prohibited | Prohibited | Allowed | Restricted | `approved_manual_only` |
-| 9 | `jobs.lever.co` | Lever / Employ Inc. | Adoption Signals | Allowed | Permission req. | Prohibited | Prohibited | Allowed | Restricted | `approved_manual_only` |
+| 1 | `www.zoho.com` | Zoho Corporation | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
+| 2 | `www.apollo.io` | ZenProspect, Inc. | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
+| 3 | `www.smartlead.ai` | 521 Products Pty Ltd | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
+| 4 | `customer.io` | Peaberry Software | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
+| 5 | `www.make.com` | Celonis SE / Make | Official Vendor | Allowed | Permission required | Prohibited | Prohibited | Allowed | Restricted | `approved_manual_only` |
+| 6 | `posthog.com` | PostHog, Inc. | Official Vendor | Allowed | Restricted | Restricted | Permission required | Allowed | Restricted | `approved_manual_only` |
+| 7 | `www.hubspot.com` | HubSpot, Inc. | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
+| 8 | `boards.greenhouse.io` | Greenhouse Software | Adoption Signals | Allowed | Permission required | Prohibited | Prohibited | Allowed | Restricted | `approved_manual_only` |
+| 9 | `jobs.lever.co` | Lever / Employ Inc. | Adoption Signals | Allowed | Permission required | Prohibited | Prohibited | Allowed | Restricted | `approved_manual_only` |
 | 10 | `www.chargebee.com` | Chargebee Inc. | Adoption Signals | Allowed | Not applicable | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
 | 11 | `www.browserstack.com` | BrowserStack Inc. | Adoption Signals | Allowed | Not applicable | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
-| 12 | `saasboomi.org` | SaaSBoomi | Adoption Signals | Allowed | Allowed | Allowed | Permission req. | Allowed | Restricted | `approved_manual_only` |
+| 12 | `saasboomi.org` | SaaSBoomi | Adoption Signals | Allowed | Allowed | Allowed | Permission required | Allowed | Restricted | `approved_manual_only` |
 | 13 | `community.hubspot.com`| HubSpot, Inc. | Buyer-Pain Signals | Allowed | Not applicable | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
-| 14 | `github.com` | GitHub / Microsoft | Tech Limitations | Allowed | Allowed | Allowed (API) | Prohibited (HTML)| Allowed | Restricted | `permission_required` |
-| 15 | `news.ycombinator.com` | Y Combinator | Buyer-Pain Signals | Allowed | Allowed | Allowed (API) | Prohibited (HTML)| Allowed | Restricted | `approved_manual_only` |
-| 16 | `www.reddit.com` | Reddit, Inc. | Buyer-Pain Signals | Allowed | Permission req. | Prohibited | Prohibited | Allowed | Restricted | `permission_required` |
+| 14 | `github.com` | GitHub / Microsoft | Tech Limitations | Allowed | Allowed | Allowed | Prohibited | Allowed | Restricted | `permission_required` |
+| 15 | `news.ycombinator.com` | Y Combinator | Buyer-Pain Signals | Allowed | Allowed | Allowed | Prohibited | Allowed | Restricted | `approved_manual_only` |
+| 16 | `www.reddit.com` | Reddit, Inc. | Buyer-Pain Signals | Allowed | Permission required | Prohibited | Prohibited | Allowed | Restricted | `permission_required` |
 | 17 | `www.trustradius.com` | TrustRadius, Inc. | Category Directory | Restricted | Not applicable | Prohibited | Prohibited | Prohibited | Prohibited | `prohibited` |
-| 18 | `www.g2.com` | G2.com, Inc. | Category Directory | Restricted | Permission req. | Prohibited | Prohibited | Prohibited | Prohibited | `prohibited` |
-| 19 | `www.capterra.com` | Gartner, Inc. | Category Directory | Restricted | Permission req. | Prohibited | Prohibited | Prohibited | Prohibited | `prohibited` |
-| 20 | `www.linkedin.com` | LinkedIn / MSFT | Category Directory | Restricted | Permission req. | Prohibited | Prohibited | Prohibited | Prohibited | `prohibited` |
+| 18 | `www.g2.com` | G2.com, Inc. | Category Directory | Restricted | Permission required | Prohibited | Prohibited | Prohibited | Prohibited | `prohibited` |
+| 19 | `www.capterra.com` | Gartner, Inc. | Category Directory | Restricted | Permission required | Prohibited | Prohibited | Prohibited | Prohibited | `prohibited` |
+| 20 | `www.linkedin.com` | LinkedIn / MSFT | Category Directory | Restricted | Permission required | Prohibited | Prohibited | Prohibited | Prohibited | `prohibited` |
+
+### 6.1 Operational Conditions for Official APIs & Public Feeds
+An approved API or syndication feed does not grant permission for general website scraping. The table below records the specific authentication requirements, permitted purposes, rate limits, and contractual conditions across all registered hostnames offering programmatic access:
+
+| Hostname | Programmatic Interface | Authentication Required | Permitted Purpose | Rate Limits | Contractual Conditions & Notes |
+|---|---|---|---|---|---|
+| `www.zoho.com` | Zoho CRM REST API v6 | Registered Developer OAuth 2.0 (Client ID + Secret) | CRM integration & custom data sync; competitive scraping or bulk archiving prohibited. | 5,000–50,000 credits/day depending on edition | Zoho API Terms of Use; website scraping prohibited under Section 4 of Terms. |
+| `www.apollo.io` | Apollo REST API (`docs.apollo.io`) | API Key (Paid API subscription plan) | B2B lead enrichment for subscriber workflow; directory harvesting/reselling strictly barred. | Plan credit quotas | Apollo API Terms of Service; directory scraping prohibited under User Agreement. |
+| `www.smartlead.ai` | Smartlead REST API (`api.smartlead.ai`) | User API Key (Active account) | Cold outbound campaign, lead, mailbox, and webhook operations. | ~10 requests/sec | 521 Products Pty Ltd Terms & Conditions; bot scraping barred. |
+| `customer.io` | Track API & App API | Site ID + API Key (Track) / Bearer Token (App) | User event tracking and broadcast campaign management. | 100 req/s (Track), 10 req/s (App) | Customer.io Terms of Service; website scraping barred. |
+| `www.make.com` | Make REST API | Personal API Token (Platform user) | Scenario execution and team management. | Capped by plan operations quota | Celonis / Make Terms of Use; Cloudflare bot protection active on web pages. |
+| `posthog.com` | PostHog REST API | Project API Key (Ingest) / Personal API Key (Query) | Event capture, cohort queries, and feature flag management. | 480 req/min (Ingest), 120 req/min (Query) | PostHog Cloud Terms of Service; does not grant permission to scrape public marketing site. |
+| `www.hubspot.com` | HubSpot Developer APIs | Private App Access Token / OAuth 2.0 | CRM data synchronization and custom integrations. | 100–150 req / 10s | HubSpot Developer Terms of Use; directory scraping barred. |
+| `boards.greenhouse.io` | Greenhouse Harvest API | Harvest API Key (Hiring employer only) | ATS job posting and applicant sync for employer. | Restricted to employer quota | Commercial customer contract required; public third-party scraping barred. |
+| `jobs.lever.co` | Lever Postings API | Lever API Key (Account holder only) | ATS workflow integration. | Restricted to account quota | Account holder agreement required; public scraping barred. |
+| `saasboomi.org` | SaaSBoomi Public RSS Feed | None | Community article syndication and reading. | Standard HTTP caching | Open non-profit community initiative; full-text mass extraction requires permission. |
+| `github.com` | GitHub REST/GraphQL API | Optional (PAT recommended) | Querying public repository metadata, bug reports, and releases. | 60 req/hr (anon), 5,000 req/hr (auth) | GitHub Acceptable Use Policies; HTML scraping of `github.com` is strictly barred. |
+| `news.ycombinator.com` | Hacker News Firebase API | None | Reading public stories, comments, and top items. | Polite rate-limited polling | Hacker News API Guidelines; HTML scraping discouraged in favor of the official API. |
+| `www.reddit.com` | Reddit Data API | Registered OAuth 2.0 Client | Approved app integration; commercial research requires Enterprise API contract. | 100 requests/minute | Reddit Developer Terms; unauthorized scraping or data harvesting is strictly barred. |
+| `www.g2.com` | G2 Vendor Portal API | Vendor API Credentials (Paying vendors only) | Vendor review notifications; competitor intelligence or public directory scraping barred. | Enterprise contract quota | G2 Terms of Use Section 8 explicitly bars competitive scraping and crawling. |
+| `www.capterra.com` | Gartner Vendor API | Client Vendor Credentials | Vendor listing management. | Contract quota | Gartner Terms of Use prohibit directory copying and review harvesting. |
+| `www.linkedin.com` | LinkedIn Partner APIs | Enterprise Partner OAuth 2.0 | Enterprise hiring and marketing integrations. | Enterprise contract quota | LinkedIn User Agreement Section 8.2 bans scraping, crawlers, and automated bots. |
 
 ---
 

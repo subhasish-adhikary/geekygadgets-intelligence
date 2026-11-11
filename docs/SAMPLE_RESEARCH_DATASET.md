@@ -432,17 +432,47 @@ This document validates the research schema established in [`docs/RESEARCH_DATA_
 #### C. Modular Product Pricing & Rate Structure (`pricing_plans`)
 *Source URLs: `https://posthog.com/pricing`, `https://posthog.com/docs/billing/what-you-pay-for-per-event`, `https://posthog.com/docs/data/anonymous-vs-identified-events` | Verification Date: 2026-11-11 | Evidence: `evd_posthog_pricing_051`, `evd_posthog_billing_055`, `evd_posthog_anon_056`*
 
-PostHog bills on a **product-specific usage basis** where each product features a dedicated monthly free tier that resets every month:
+PostHog operates on a **product-specific usage-based pricing model** where each platform capability features its own dedicated monthly free allowance that resets on the 1st of every month.
 
-| Product Module | Free Tier Monthly Allowance | Usage Billing Unit | Pricing Structure & Rate Details | Pricing Status |
+##### 1. Monthly Free Allowances by Product Module
+| Product Module | Free Tier Monthly Allowance | Usage Billing Unit | Post-Free Tier Pricing Structure | Pricing Status |
 |---|---|---|---|---|
-| **Product Analytics** | 1,000,000 events/mo | Per captured event | Graduated volume tiers post-free tier. Anonymous web events can be up to 4x cheaper to process than identified events with persistent person profiles (`evd_posthog_anon_056`). | `Publicly listed` |
-| **Session Replay** | 5,000 recordings/mo | Per recording | Volume-tiered rates per captured browser/mobile recording session post-free tier (`evd_posthog_pricing_051`). | `Publicly listed` |
-| **Feature Flags & Experiments** | 1,000,000 requests/mo | Per flag evaluation request | $0.0001 per evaluation request post-free tier (`evd_posthog_pricing_051`). | `Publicly listed` |
-| **Error Tracking** | 100,000 exceptions/mo | Per exception | Usage-based rates post-free tier (`evd_posthog_pricing_051`). | `Publicly listed` |
-| **Surveys** | 1,500 responses/mo | Per survey response | Usage-based rates post-free tier (`evd_posthog_pricing_051`). | `Publicly listed` |
-| **Data Pipelines / Sources** | 1,000,000 synced rows/mo | Per synced row | Usage-based rates post-free tier (`evd_posthog_pricing_051`). | `Publicly listed` |
-| **Platform Packages** | N/A | Organization contract | Custom / quote-based: adds SSO, audit logs, custom roles, project permissions, and dedicated support (`evd_posthog_pricing_051`). | `Custom / quote-based` |
+| **Product Analytics** | 1,000,000 events/mo | Per captured event | Graduated volume tiers (detailed below). Free tier applies to first 1M events. | `Publicly listed` |
+| **Session Replay** | 5,000 recordings/mo | Per captured recording | Graduated volume-tiered rates per session recorded post-free tier. | `Publicly listed` |
+| **Feature Flags & Experiments** | 1,000,000 requests/mo | Per evaluation request | $0.0001 per evaluation request post-free tier. | `Publicly listed` |
+| **Error Tracking** | 100,000 exceptions/mo | Per captured exception | Usage-based graduated rates post-free tier. | `Publicly listed` |
+| **Surveys** | 1,500 responses/mo | Per survey response | Usage-based rates post-free tier. | `Publicly listed` |
+| **Data Pipelines / Sources** | 1,000,000 synced rows/mo | Per synced row | Usage-based graduated rates post-free tier. | `Publicly listed` |
+| **Platform Packages** | N/A | Organization contract | Custom / quote-based: adds SAML/SSO, audit logs, custom roles, project permissions, and dedicated support. | `Custom / quote-based` |
+
+##### 2. Product Analytics: Anonymous Events Published Rate Table
+*Source: `https://posthog.com/docs/billing/what-you-pay-for-per-event` | Date Checked: 2026-11-11 | Evidence: `evd_posthog_billing_055`*
+
+For anonymous events (events that do not carry a person profile or identified distinct user identity):
+
+| Monthly Event Volume Band | Published Rate per Event | Cumulative Band Subtotal |
+|---|---|---|
+| First 1,000,000 events | **$0.0000000** / event (Free Tier) | $0.00 |
+| 1,000,000 – 2,000,000 events | **$0.0000500** / event | $50.00 for this 1M block |
+| 2,000,000 – 15,000,000 events | **$0.0000343** / event | $445.90 for this 13M block |
+| 15,000,000 – 50,000,000 events | **$0.0000295** / event | $1,032.50 for this 35M block |
+| 50,000,000 – 100,000,000 events | **$0.0000218** / event | $1,090.00 for this 50M block |
+| 100,000,000 – 250,000,000 events | **$0.0000150** / event | $2,250.00 for this 150M block |
+| 250,000,000+ events | **$0.0000090** / event | Volume-discounted endpoint rate |
+
+##### 3. Identified Events & Person-Profile Charges Analysis
+*Sources: `https://posthog.com/docs/data/anonymous-vs-identified-events`, `https://posthog.com/docs/billing/what-you-pay-for-per-event` | Date Checked: 2026-11-11 | Evidence: `evd_posthog_anon_056`*
+
+- **Pricing Structure & Nature of Charge:** Identified events (events carrying an identified distinct user ID or person properties) incur a person-profile processing fee on top of the base event rate. Official documentation emphasizes that *"due to the reduced cost of processing them, anonymous events can be up to 4x cheaper than identified ones."*
+- **Exact Numeric Rate Status:** `unknown`
+- **Explicit Source Limitation:** While the conceptual model and 4x cost delta are explicitly documented, the exact numerical tier table for the additional person-profile charge is calculated dynamically via interactive client-side calculator components on `posthog.com/pricing` and is not statically published in official text rate tables. In strict compliance with GeekyGadgets editorial standards, numerical rates are not inferred, extrapolated, or combined into an ambiguous composite figure.
+- **Cost-Optimization Control:** PostHog client SDKs provide the `person_profiles: 'identified_only'` configuration (the default in modern Web SDK releases) so that anonymous marketing website traffic does not generate person profiles, restricting person-profile charges strictly to authenticated logged-in sessions.
+
+##### 4. Monthly Billing Units, Volume Discounts & Restrictions
+- **Billing Interval & Units:** Usage is calculated monthly per event captured; free allowances reset on the 1st of every calendar month.
+- **Volume Discounts:** Volume tiers are automatically graduated; marginal pricing decreases progressively from $0.0000500 down to $0.0000090 per event as volume scales.
+- **Mandatory Billing Limits & Drop Rules:** PostHog allows organizations to set hard monthly billing limits per module. Once reached, ingestion triggers drop rules rather than generating unanticipated overage invoices (`evd_posthog_limits_052`).
+- **Data Storage & Query Inclusions:** Event data storage and unlimited querying/reporting inside the PostHog platform are included at zero extra cost ($0 seat fees, $0 per-query fees).
 
 #### D. Feature & Usage Limitations
 *Source URL: `https://posthog.com/pricing` | Verification Date: 2026-11-11 | Evidence: `evd_posthog_limits_052`*
@@ -544,9 +574,9 @@ The following three previously reported signals have been **formally removed** f
 
 ## 4. Evidence Sources Register (`evidence_sources`)
 
-The register below catalogs every unique source document referenced by the Evidence Ledger. Every source hostname exists in [`docs/SOURCE_REGISTER.md`](./SOURCE_REGISTER.md), and permission statuses are identical.
+The register below catalogs every unique source document referenced by the Evidence Ledger. Every source hostname exists in [`docs/SOURCE_REGISTER.md`](./SOURCE_REGISTER.md) (either as a registered source hostname or approved subdomain mapping), and permission statuses are identical.
 
-| `source_id` | `domain_name` | `source_category` | `exact_source_url` | `accessed_on` | `source_permission_status` |
+| `source_id` | `hostname` | `source_category` | `exact_source_url` | `accessed_on` | `source_permission_status` |
 |---|---|---|---|---|---|
 | `src_zoho_terms` | `www.zoho.com` | Official Vendor Info | `https://www.zoho.com/terms.html` | 2026-11-11 | `approved_manual_only` |
 | `src_zoho_pricing` | `www.zoho.com` | Official Vendor Info | `https://www.zoho.com/crm/zohocrm-pricing.html` | 2026-11-11 | `approved_manual_only` |
@@ -556,12 +586,12 @@ The register below catalogs every unique source document referenced by the Evide
 | `src_zoho_product` | `www.zoho.com` | Official Vendor Info | `https://www.zoho.com/crm/` | 2026-11-11 | `approved_manual_only` |
 | `src_apollo_terms` | `www.apollo.io` | Official Vendor Info | `https://www.apollo.io/terms` | 2026-11-11 | `approved_manual_only` |
 | `src_apollo_pricing` | `www.apollo.io` | Official Vendor Info | `https://www.apollo.io/pricing` | 2026-11-11 | `approved_manual_only` |
-| `src_apollo_api_docs` | `www.apollo.io` | Official Vendor Info | `https://docs.apollo.io/` | 2026-11-11 | `approved_manual_only` |
+| `src_apollo_api_docs` | `docs.apollo.io` | Official Vendor Info | `https://docs.apollo.io/` | 2026-11-11 | `approved_manual_only` |
 | `src_apollo_product` | `www.apollo.io` | Official Vendor Info | `https://www.apollo.io/` | 2026-11-11 | `approved_manual_only` |
 | `src_smartlead_terms` | `www.smartlead.ai` | Official Vendor Info | `https://www.smartlead.ai/new-terms-and-conditions` | 2026-11-11 | `approved_manual_only` |
 | `src_smartlead_pricing` | `www.smartlead.ai` | Official Vendor Info | `https://www.smartlead.ai/pricing` | 2026-11-11 | `approved_manual_only` |
 | `src_smartlead_faq` | `www.smartlead.ai` | Official Vendor Info | `https://www.smartlead.ai/faq` | 2026-11-11 | `approved_manual_only` |
-| `src_smartlead_api_docs`| `www.smartlead.ai` | Official Vendor Info | `https://api.smartlead.ai/reference/` | 2026-11-11 | `approved_manual_only` |
+| `src_smartlead_api_docs`| `api.smartlead.ai` | Official Vendor Info | `https://api.smartlead.ai/reference/` | 2026-11-11 | `approved_manual_only` |
 | `src_customerio_terms` | `customer.io` | Official Vendor Info | `https://customer.io/legal/terms-of-service/` | 2026-11-11 | `approved_manual_only` |
 | `src_customerio_pricing` | `customer.io` | Official Vendor Info | `https://customer.io/pricing/` | 2026-11-11 | `approved_manual_only` |
 | `src_customerio_api_docs`| `customer.io` | Official Vendor Info | `https://customer.io/docs/api/` | 2026-11-11 | `approved_manual_only` |
@@ -620,7 +650,7 @@ Every material claim in this document is backed by a specific evidence record be
 | `evd_posthog_api_053` | Product | `prod_posthog` | `API_status` | Documented REST API & SDKs | `technical_specification` | `src_posthog_api_docs` | Comprehensive open REST API and client SDKs (JS, Python, React, Node, iOS, Android). | 2026-11-11 | High | Approved for publication |
 | `evd_posthog_india_054` | IndiaSuitability | `prod_posthog` | `GST_invoice_status` | `unknown` | `regional_billing` | `src_posthog_pricing` | USD billing via Stripe; Indian GSTIN invoice unconfirmed without direct inquiry. | 2026-11-11 | High | Approved for publication |
 | `evd_posthog_billing_055`| Pricing | `prod_posthog` | `pricing_structure` | Graduated volume tiers | `pricing_fact` | `src_posthog_billing_docs`| Event pricing covers ingestion, storage, querying; volume reductions apply as events scale. | 2026-11-11 | High | Approved for publication |
-| `evd_posthog_anon_056` | Pricing | `prod_posthog` | `anonymous_event_pricing` | Anonymous vs identified pricing | `pricing_fact` | `src_posthog_anon_events` | Anonymous events without person profiles can be up to 4x cheaper to process than identified events. | 2026-11-11 | High | Approved for publication |
+| `evd_posthog_anon_056` | Pricing | `prod_posthog` | `anonymous_event_pricing` | Up to 4x cheaper; profile rate unknown | `pricing_fact` | `src_posthog_anon_events` | Anonymous events up to 4x cheaper without person profiles; exact numeric profile rate dynamically rendered (unknown). | 2026-11-11 | High | Approved for publication |
 | `evd_posthog_residency_057`| Product | `prod_posthog` | `hosting_regions` | US Cloud & EU Cloud | `technical_specification` | `src_posthog_residency` | Official hosting regions: US Cloud (Virginia, AWS us-east-1) and EU Cloud (Frankfurt, AWS eu-central-1). | 2026-11-11 | High | Approved for publication |
 | `evd_signal_livestorm_060` | PublicSignal | `sig_customerio_livestorm_001` | `customer_deployment` | Livestorm deploying Customer.io | `customer_reference` | `src_customerio_case_study`| Customer case study detailing use of visual workflow builder for onboarding & churn reduction. | 2026-11-11 | Medium | Public with caveat |
 | `evd_signal_posthog_arch_061`| PublicSignal | `ref_posthog_tech_arch_001` | `architecture_reference` | PostHog ClickHouse OLAP migration | `vendor_engineering_reference`| `src_posthog_arch_blog`| Official engineering article by Mathew Pregasen on architectural migration to ClickHouse. | 2026-11-11 | High | Approved for publication |

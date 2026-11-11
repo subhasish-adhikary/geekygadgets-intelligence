@@ -208,7 +208,7 @@ Stores publicly observable, verifiable indicators of software evaluation, deploy
 | `observation_date` | Date | Yes | `YYYY-MM-DD` | Date when the GeekyGadgets researcher recorded the signal. |
 | `confidence` | Enum | Yes | `High`, `Medium`, `Low`, `Unknown` | Degree of confidence in the authenticity and clarity of the signal. |
 | `limitations` | String | Yes | Free text | **Mandatory disclaimer** stating what the signal does and does not establish. |
-| `publication_status` | Enum | Yes | `Internal research`, `Public with caveat`, `Excluded` | Review status governing whether the signal is visible on public pages. |
+| `publication_status` | Enum | Yes | `Approved for publication`, `Public with caveat`, `Requires verification`, `Internal only`, `Excluded` | Review status governing whether the signal is visible on public pages (canonical publication-status enum). |
 
 > [!CAUTION]
 > **Signal Interpretation Safeguards:**
@@ -228,7 +228,7 @@ Represents the actual public document, web page, or data sheet accessed.
 | Field Name | Type | Required | Allowed Values / Format | Description |
 |---|---|---|---|---|
 | `source_id` | String | Yes | `src_[a-z0-9_]+` | Unique source record identifier. |
-| `domain_name` | String | Yes | e.g. `www.zoho.com`, `posthog.com` | Root hostname. Must be registered in [Source Register](./SOURCE_REGISTER.md). |
+| `hostname` | String | Yes | e.g. `www.zoho.com`, `docs.apollo.io`, `posthog.com` | Exact extracted hostname of the source URL. Must match a registered source hostname or approved subdomain mapping in [Source Register](./SOURCE_REGISTER.md). |
 | `source_category` | Enum | Yes | `Official Vendor Info`, `Public Adoption Signal`, `Public Buyer Pain`, `Category Research` | Domain category per Source Register. |
 | `exact_source_url` | URL | Yes | `https://...` | Full, exact canonical web address accessed. |
 | `accessed_on` | Date | Yes | `YYYY-MM-DD` | Calendar date of retrieval. Manual research captures the observation date; sub-second timestamps are omitted to prevent fabricating arbitrary clock times. |
