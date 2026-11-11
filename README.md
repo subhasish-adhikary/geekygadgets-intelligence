@@ -158,7 +158,7 @@ For Phase 0 (Task 1 Scaffold), **no environment variables or secrets are require
 
 **Active task:** Phase 1.2 Product Universe & Research Cohort Definition (`docs/PHASE_1_2_PRODUCT_UNIVERSE.md`). The research universe establishes exactly 30 candidate B2B GTM software products balanced across the six canonical categories (5 products per category), retaining the 6 seed profiles and mapping 24 additional candidates with vendor provenance, official URLs, exact hostnames, and preliminary pricing models.
 
-**Next step:** Execute manual research batch 1 (6 candidate profiles, 1 per category: Freshsales, Clay, Instantly, Brevo, Zapier, Mixpanel) to expand the structured evidence dataset before creating the India B2B SaaS GTM Stack and Software Evidence Map. Database provisioning and authentication remain deferred until the evidence model and product-data scope are validated.
+**Next step:** Execute manual research batch 1 (6 candidate profiles, 1 per category: Freshsales, Clay, Instantly, Brevo, Pabbly Connect, Mixpanel) to expand the structured evidence dataset before creating the India B2B SaaS GTM Stack and Software Evidence Map. Database provisioning and authentication remain deferred until the evidence model and product-data scope are validated.
 
 ## License
 
