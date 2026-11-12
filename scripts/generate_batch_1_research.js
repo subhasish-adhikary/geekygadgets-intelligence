@@ -1,4 +1,13 @@
 /* eslint-disable @typescript-eslint/no-require-imports */
+/**
+ * Canonical research data generator for Phase 1.2.3 Batch 1 Manual Product Profiling.
+ * Repository: subhasish-adhikary/geekygadgets-intelligence
+ * 
+ * Source of Truth Policy:
+ * This script is the canonical, reproducible generator for all 7 JSON files in data/research/batch-1/.
+ * Any manual research updates must be recorded here, and running this script updates data/research/batch-1/*.json.
+ */
+
 const fs = require('fs');
 const path = require('path');
 
@@ -14,6 +23,22 @@ const vendors = [
     headquarters_country: 'US',
     company_type: 'Public',
     vendor_status: 'Active',
+    associated_legal_entities: [
+      {
+        entity_name: 'Freshworks Inc.',
+        jurisdiction: 'US',
+        registered_address: 'San Mateo, California, USA',
+        entity_role: 'Parent company',
+        evidence_reference: 'evd_batch1_freshworks_corp_001'
+      },
+      {
+        entity_name: 'Freshworks Technologies India Pvt. Ltd.',
+        jurisdiction: 'IN',
+        registered_address: 'Chennai, Tamil Nadu, India',
+        entity_role: 'Operating entity',
+        evidence_reference: 'evd_batch1_freshworks_legal_002'
+      }
+    ],
     source_reference: 'evd_batch1_freshworks_corp_001'
   },
   {
@@ -23,6 +48,15 @@ const vendors = [
     headquarters_country: 'US',
     company_type: 'Private / VC-backed',
     vendor_status: 'Active',
+    associated_legal_entities: [
+      {
+        entity_name: 'Clay Software, Inc.',
+        jurisdiction: 'US',
+        registered_address: 'New York, NY, USA',
+        entity_role: 'Contracting entity',
+        evidence_reference: 'evd_batch1_clay_corp_001'
+      }
+    ],
     source_reference: 'evd_batch1_clay_corp_001'
   },
   {
@@ -32,6 +66,15 @@ const vendors = [
     headquarters_country: 'US',
     company_type: 'Private / VC-backed',
     vendor_status: 'Active',
+    associated_legal_entities: [
+      {
+        entity_name: 'Instantly Technologies Inc.',
+        jurisdiction: 'US',
+        registered_address: 'San Francisco, California, USA',
+        entity_role: 'Contracting entity',
+        evidence_reference: 'evd_batch1_instantly_corp_001'
+      }
+    ],
     source_reference: 'evd_batch1_instantly_corp_001'
   },
   {
@@ -41,6 +84,22 @@ const vendors = [
     headquarters_country: 'IN',
     company_type: 'Bootstrapped',
     vendor_status: 'Active',
+    associated_legal_entities: [
+      {
+        entity_name: 'MagnetBrains LLC',
+        jurisdiction: 'US',
+        registered_address: 'United States',
+        entity_role: 'Undisclosed / Joint',
+        evidence_reference: 'evd_batch1_pabbly_legal_002'
+      },
+      {
+        entity_name: 'Magnet Brains Software Technology Pvt. Ltd.',
+        jurisdiction: 'IN',
+        registered_address: 'Bhopal, Madhya Pradesh, India',
+        entity_role: 'Operating entity',
+        evidence_reference: 'evd_batch1_pabbly_corp_001'
+      }
+    ],
     source_reference: 'evd_batch1_pabbly_corp_001'
   },
   {
@@ -50,6 +109,15 @@ const vendors = [
     headquarters_country: 'US',
     company_type: 'Private / VC-backed',
     vendor_status: 'Active',
+    associated_legal_entities: [
+      {
+        entity_name: 'Mixpanel, Inc.',
+        jurisdiction: 'US',
+        registered_address: 'San Francisco, California, USA',
+        entity_role: 'Contracting entity',
+        evidence_reference: 'evd_batch1_mixpanel_corp_001'
+      }
+    ],
     source_reference: 'evd_batch1_mixpanel_corp_001'
   }
 ];
@@ -217,7 +285,7 @@ const products = [
 
 // 3. Pricing Plans
 const pricing_plans = [
-  // Freshsales
+  // Freshsales (Canonical Pricing URL: https://www.freshworks.com/crm/pricing/)
   {
     pricing_id: 'prc_freshsales_free',
     product_id: 'prod_freshsales',
@@ -226,12 +294,12 @@ const pricing_plans = [
     currency: 'USD',
     billing_interval: 'Monthly',
     billing_basis: 'Per User / Per Seat',
-    minimum_seats: 1,
-    usage_limits: 'Up to 3 users; basic contact and deal management, built-in chat, email, phone',
+    minimum_seats: null,
+    usage_limits: 'Up to 3 users ceiling; contact and deal management, built-in chat, email, phone',
     annual_commitment: false,
-    tax_treatment: 'Tax Exclusive',
+    tax_treatment: 'Unknown',
     pricing_status: 'Publicly listed',
-    pricing_source: 'https://www.freshworks.com/crm/sales/pricing/',
+    pricing_source: 'https://www.freshworks.com/crm/pricing/',
     verification_date: '2026-11-12'
   },
   {
@@ -242,12 +310,12 @@ const pricing_plans = [
     currency: 'USD',
     billing_interval: 'Monthly',
     billing_basis: 'Per User / Per Seat',
-    minimum_seats: 1,
+    minimum_seats: null,
     usage_limits: 'Visual sales pipeline, 2,000 bot sessions/mo, AI-powered contact scoring',
     annual_commitment: false,
-    tax_treatment: 'Tax Exclusive',
+    tax_treatment: 'Unknown',
     pricing_status: 'Publicly listed',
-    pricing_source: 'https://www.freshworks.com/crm/sales/pricing/',
+    pricing_source: 'https://www.freshworks.com/crm/pricing/',
     verification_date: '2026-11-12'
   },
   {
@@ -258,12 +326,12 @@ const pricing_plans = [
     currency: 'USD',
     billing_interval: 'Annual',
     billing_basis: 'Per User / Per Seat',
-    minimum_seats: 1,
+    minimum_seats: null,
     usage_limits: 'Visual sales pipeline, 2,000 bot sessions/mo, AI-powered contact scoring (billed annually at $108/user/yr)',
     annual_commitment: true,
-    tax_treatment: 'Tax Exclusive',
+    tax_treatment: 'Unknown',
     pricing_status: 'Publicly listed',
-    pricing_source: 'https://www.freshworks.com/crm/sales/pricing/',
+    pricing_source: 'https://www.freshworks.com/crm/pricing/',
     verification_date: '2026-11-12'
   },
   {
@@ -274,12 +342,12 @@ const pricing_plans = [
     currency: 'USD',
     billing_interval: 'Monthly',
     billing_basis: 'Per User / Per Seat',
-    minimum_seats: 1,
+    minimum_seats: null,
     usage_limits: 'Multiple sales pipelines, sales sequences, time-based workflow automations, Freddy AI deal insights',
     annual_commitment: false,
-    tax_treatment: 'Tax Exclusive',
+    tax_treatment: 'Unknown',
     pricing_status: 'Publicly listed',
-    pricing_source: 'https://www.freshworks.com/crm/sales/pricing/',
+    pricing_source: 'https://www.freshworks.com/crm/pricing/',
     verification_date: '2026-11-12'
   },
   {
@@ -290,12 +358,12 @@ const pricing_plans = [
     currency: 'USD',
     billing_interval: 'Annual',
     billing_basis: 'Per User / Per Seat',
-    minimum_seats: 1,
+    minimum_seats: null,
     usage_limits: 'Multiple sales pipelines, sales sequences, time-based workflow automations, Freddy AI deal insights (billed annually at $468/user/yr)',
     annual_commitment: true,
-    tax_treatment: 'Tax Exclusive',
+    tax_treatment: 'Unknown',
     pricing_status: 'Publicly listed',
-    pricing_source: 'https://www.freshworks.com/crm/sales/pricing/',
+    pricing_source: 'https://www.freshworks.com/crm/pricing/',
     verification_date: '2026-11-12'
   },
   {
@@ -306,12 +374,12 @@ const pricing_plans = [
     currency: 'USD',
     billing_interval: 'Monthly',
     billing_basis: 'Per User / Per Seat',
-    minimum_seats: 1,
+    minimum_seats: null,
     usage_limits: 'Custom modules, AI-based forecasting, audit logs, dedicated account manager',
     annual_commitment: false,
-    tax_treatment: 'Tax Exclusive',
+    tax_treatment: 'Unknown',
     pricing_status: 'Publicly listed',
-    pricing_source: 'https://www.freshworks.com/crm/sales/pricing/',
+    pricing_source: 'https://www.freshworks.com/crm/pricing/',
     verification_date: '2026-11-12'
   },
   {
@@ -322,16 +390,16 @@ const pricing_plans = [
     currency: 'USD',
     billing_interval: 'Annual',
     billing_basis: 'Per User / Per Seat',
-    minimum_seats: 1,
+    minimum_seats: null,
     usage_limits: 'Custom modules, AI-based forecasting, audit logs, dedicated account manager (billed annually at $708/user/yr)',
     annual_commitment: true,
-    tax_treatment: 'Tax Exclusive',
+    tax_treatment: 'Unknown',
     pricing_status: 'Publicly listed',
-    pricing_source: 'https://www.freshworks.com/crm/sales/pricing/',
+    pricing_source: 'https://www.freshworks.com/crm/pricing/',
     verification_date: '2026-11-12'
   },
 
-  // Clay
+  // Clay (Reconciling Pricing Table & Official FAQs; conflicting packaging set to Requires verification)
   {
     pricing_id: 'prc_clay_free',
     product_id: 'prod_clay',
@@ -340,10 +408,10 @@ const pricing_plans = [
     currency: 'USD',
     billing_interval: 'Monthly',
     billing_basis: 'Per Volume / Usage Metric',
-    minimum_seats: 1,
-    usage_limits: '100 credits/mo, unlimited seats, access to 75+ enrichment integrations, Claygent AI research',
+    minimum_seats: null,
+    usage_limits: '100 credits/mo, unlimited seats, access to 75+ enrichment tools and Claygent AI',
     annual_commitment: false,
-    tax_treatment: 'Tax Exclusive',
+    tax_treatment: 'Unknown',
     pricing_status: 'Publicly listed',
     pricing_source: 'https://www.clay.com/pricing',
     verification_date: '2026-11-12'
@@ -351,64 +419,64 @@ const pricing_plans = [
   {
     pricing_id: 'prc_clay_starter_monthly',
     product_id: 'prod_clay',
-    plan_name: 'Starter (Monthly)',
-    listed_price: 149,
+    plan_name: 'Starter / Launch (Monthly)',
+    listed_price: null,
     currency: 'USD',
     billing_interval: 'Monthly',
     billing_basis: 'Per Volume / Usage Metric',
-    minimum_seats: 1,
-    usage_limits: '2,000 credits/mo, unlimited seats, standard integrations, email support',
+    minimum_seats: null,
+    usage_limits: 'Conflicting official documentation: 2,000 credits vs revised Actions/Data Credits tiers; requires verification',
     annual_commitment: false,
-    tax_treatment: 'Tax Exclusive',
-    pricing_status: 'Publicly listed',
+    tax_treatment: 'Unknown',
+    pricing_status: 'Requires verification',
     pricing_source: 'https://www.clay.com/pricing',
     verification_date: '2026-11-12'
   },
   {
     pricing_id: 'prc_clay_starter_annual',
     product_id: 'prod_clay',
-    plan_name: 'Starter (Annual)',
-    listed_price: 134,
+    plan_name: 'Starter / Launch (Annual)',
+    listed_price: null,
     currency: 'USD',
     billing_interval: 'Annual',
     billing_basis: 'Per Volume / Usage Metric',
-    minimum_seats: 1,
-    usage_limits: '2,000 credits/mo (billed annually at $1,608/yr), unlimited seats',
+    minimum_seats: null,
+    usage_limits: 'Conflicting official documentation: annual commitment rates conflict between FAQ and pricing page',
     annual_commitment: true,
-    tax_treatment: 'Tax Exclusive',
-    pricing_status: 'Publicly listed',
+    tax_treatment: 'Unknown',
+    pricing_status: 'Requires verification',
     pricing_source: 'https://www.clay.com/pricing',
     verification_date: '2026-11-12'
   },
   {
     pricing_id: 'prc_clay_explorer_monthly',
     product_id: 'prod_clay',
-    plan_name: 'Explorer (Monthly)',
-    listed_price: 349,
+    plan_name: 'Explorer / Growth (Monthly)',
+    listed_price: null,
     currency: 'USD',
     billing_interval: 'Monthly',
     billing_basis: 'Per Volume / Usage Metric',
-    minimum_seats: 1,
-    usage_limits: '10,000 credits/mo, unlimited seats, webhook integrations, Claygent AI web scraper',
+    minimum_seats: null,
+    usage_limits: 'Conflicting official documentation: 10,000 credits vs new separate Actions and Data Credits allowances',
     annual_commitment: false,
-    tax_treatment: 'Tax Exclusive',
-    pricing_status: 'Publicly listed',
+    tax_treatment: 'Unknown',
+    pricing_status: 'Requires verification',
     pricing_source: 'https://www.clay.com/pricing',
     verification_date: '2026-11-12'
   },
   {
     pricing_id: 'prc_clay_explorer_annual',
     product_id: 'prod_clay',
-    plan_name: 'Explorer (Annual)',
-    listed_price: 314,
+    plan_name: 'Explorer / Growth (Annual)',
+    listed_price: null,
     currency: 'USD',
     billing_interval: 'Annual',
     billing_basis: 'Per Volume / Usage Metric',
-    minimum_seats: 1,
-    usage_limits: '10,000 credits/mo (billed annually at $3,768/yr), unlimited seats',
+    minimum_seats: null,
+    usage_limits: 'Conflicting official documentation: annual commitment rates conflict between FAQ and pricing page',
     annual_commitment: true,
-    tax_treatment: 'Tax Exclusive',
-    pricing_status: 'Publicly listed',
+    tax_treatment: 'Unknown',
+    pricing_status: 'Requires verification',
     pricing_source: 'https://www.clay.com/pricing',
     verification_date: '2026-11-12'
   },
@@ -416,15 +484,15 @@ const pricing_plans = [
     pricing_id: 'prc_clay_pro_monthly',
     product_id: 'prod_clay',
     plan_name: 'Pro (Monthly)',
-    listed_price: 800,
+    listed_price: null,
     currency: 'USD',
     billing_interval: 'Monthly',
     billing_basis: 'Per Volume / Usage Metric',
-    minimum_seats: 1,
-    usage_limits: '25,000 credits/mo, unlimited seats, Salesforce and HubSpot bi-directional sync, priority chat support',
+    minimum_seats: null,
+    usage_limits: 'Conflicting official documentation: 25,000 credits packaging vs updated enterprise action limits',
     annual_commitment: false,
-    tax_treatment: 'Tax Exclusive',
-    pricing_status: 'Publicly listed',
+    tax_treatment: 'Unknown',
+    pricing_status: 'Requires verification',
     pricing_source: 'https://www.clay.com/pricing',
     verification_date: '2026-11-12'
   },
@@ -432,15 +500,15 @@ const pricing_plans = [
     pricing_id: 'prc_clay_pro_annual',
     product_id: 'prod_clay',
     plan_name: 'Pro (Annual)',
-    listed_price: 720,
+    listed_price: null,
     currency: 'USD',
     billing_interval: 'Annual',
     billing_basis: 'Per Volume / Usage Metric',
-    minimum_seats: 1,
-    usage_limits: '25,000 credits/mo (billed annually at $8,640/yr), unlimited seats',
+    minimum_seats: null,
+    usage_limits: 'Conflicting official documentation: annual pricing requires primary source reconciliation',
     annual_commitment: true,
-    tax_treatment: 'Tax Exclusive',
-    pricing_status: 'Publicly listed',
+    tax_treatment: 'Unknown',
+    pricing_status: 'Requires verification',
     pricing_source: 'https://www.clay.com/pricing',
     verification_date: '2026-11-12'
   },
@@ -453,15 +521,15 @@ const pricing_plans = [
     billing_interval: 'Annual',
     billing_basis: 'Custom',
     minimum_seats: null,
-    usage_limits: 'Custom credit bundles (50,000+ credits/mo), SOC 2 Type II compliance report, SSO/SAML, dedicated customer success',
+    usage_limits: 'Custom volume packaging, SOC 2 Type II report, SSO/SAML, dedicated customer success',
     annual_commitment: true,
-    tax_treatment: 'Tax Exclusive',
+    tax_treatment: 'Unknown',
     pricing_status: 'Custom / quote-based',
     pricing_source: 'https://www.clay.com/pricing',
     verification_date: '2026-11-12'
   },
 
-  // Instantly
+  // Instantly - Product Family 1: Sending & Warmup (Outreach)
   {
     pricing_id: 'prc_instantly_growth_monthly',
     product_id: 'prod_instantly',
@@ -470,10 +538,10 @@ const pricing_plans = [
     currency: 'USD',
     billing_interval: 'Monthly',
     billing_basis: 'Per Volume / Usage Metric',
-    minimum_seats: 1,
-    usage_limits: 'Unlimited email accounts, 1,000 active leads, 5,000 emails/mo, automated email warmup, core analytics',
+    minimum_seats: null,
+    usage_limits: 'Unlimited email accounts, 1,000 active leads, 5,000 emails/mo, automated email warmup',
     annual_commitment: false,
-    tax_treatment: 'Tax Exclusive',
+    tax_treatment: 'Unknown',
     pricing_status: 'Publicly listed',
     pricing_source: 'https://instantly.ai/pricing',
     verification_date: '2026-11-12'
@@ -486,10 +554,10 @@ const pricing_plans = [
     currency: 'USD',
     billing_interval: 'Annual',
     billing_basis: 'Per Volume / Usage Metric',
-    minimum_seats: 1,
+    minimum_seats: null,
     usage_limits: 'Unlimited email accounts, 1,000 active leads, 5,000 emails/mo, automated email warmup (billed annually at $360/yr)',
     annual_commitment: true,
-    tax_treatment: 'Tax Exclusive',
+    tax_treatment: 'Unknown',
     pricing_status: 'Publicly listed',
     pricing_source: 'https://instantly.ai/pricing',
     verification_date: '2026-11-12'
@@ -502,10 +570,10 @@ const pricing_plans = [
     currency: 'USD',
     billing_interval: 'Monthly',
     billing_basis: 'Per Volume / Usage Metric',
-    minimum_seats: 1,
-    usage_limits: 'Unlimited email accounts, 25,000 active leads, 100,000 emails/mo, premium support, advanced analytics',
+    minimum_seats: null,
+    usage_limits: 'Unlimited email accounts, 25,000 active leads, 100,000 emails/mo, premium support',
     annual_commitment: false,
-    tax_treatment: 'Tax Exclusive',
+    tax_treatment: 'Unknown',
     pricing_status: 'Publicly listed',
     pricing_source: 'https://instantly.ai/pricing',
     verification_date: '2026-11-12'
@@ -518,10 +586,10 @@ const pricing_plans = [
     currency: 'USD',
     billing_interval: 'Annual',
     billing_basis: 'Per Volume / Usage Metric',
-    minimum_seats: 1,
+    minimum_seats: null,
     usage_limits: 'Unlimited email accounts, 25,000 active leads, 100,000 emails/mo, premium support (billed annually at $931.20/yr)',
     annual_commitment: true,
-    tax_treatment: 'Tax Exclusive',
+    tax_treatment: 'Unknown',
     pricing_status: 'Publicly listed',
     pricing_source: 'https://instantly.ai/pricing',
     verification_date: '2026-11-12'
@@ -534,10 +602,10 @@ const pricing_plans = [
     currency: 'USD',
     billing_interval: 'Monthly',
     billing_basis: 'Per Volume / Usage Metric',
-    minimum_seats: 1,
+    minimum_seats: null,
     usage_limits: 'Unlimited email accounts, 100,000 active leads, 500,000 emails/mo',
     annual_commitment: false,
-    tax_treatment: 'Tax Exclusive',
+    tax_treatment: 'Unknown',
     pricing_status: 'Publicly listed',
     pricing_source: 'https://instantly.ai/pricing',
     verification_date: '2026-11-12'
@@ -550,10 +618,10 @@ const pricing_plans = [
     currency: 'USD',
     billing_interval: 'Annual',
     billing_basis: 'Per Volume / Usage Metric',
-    minimum_seats: 1,
+    minimum_seats: null,
     usage_limits: 'Unlimited email accounts, 100,000 active leads, 500,000 emails/mo (billed annually at $3,432/yr)',
     annual_commitment: true,
-    tax_treatment: 'Tax Exclusive',
+    tax_treatment: 'Unknown',
     pricing_status: 'Publicly listed',
     pricing_source: 'https://instantly.ai/pricing',
     verification_date: '2026-11-12'
@@ -561,21 +629,119 @@ const pricing_plans = [
   {
     pricing_id: 'prc_instantly_enterprise',
     product_id: 'prod_instantly',
-    plan_name: 'Enterprise',
+    plan_name: 'Sending & Warmup Enterprise',
     listed_price: null,
     currency: 'USD',
     billing_interval: 'Annual',
     billing_basis: 'Custom',
     minimum_seats: null,
-    usage_limits: 'Custom lead and email volumes, custom deliverability onboarding, dedicated account manager',
+    usage_limits: 'Custom lead and email volume quotas, dedicated deliverability onboarding, account manager',
     annual_commitment: true,
-    tax_treatment: 'Tax Exclusive',
+    tax_treatment: 'Unknown',
     pricing_status: 'Custom / quote-based',
     pricing_source: 'https://instantly.ai/pricing',
     verification_date: '2026-11-12'
   },
 
-  // Pabbly Connect
+  // Instantly - Product Family 2: Lead Finder (Credits)
+  {
+    pricing_id: 'prc_instantly_leads_growth_monthly',
+    product_id: 'prod_instantly',
+    plan_name: 'Lead Finder Growth Leads (Monthly)',
+    listed_price: 47,
+    currency: 'USD',
+    billing_interval: 'Monthly',
+    billing_basis: 'Per Volume / Usage Metric',
+    minimum_seats: null,
+    usage_limits: '1,000 verified lead search credits/mo, contact enrichment, domain search',
+    annual_commitment: false,
+    tax_treatment: 'Unknown',
+    pricing_status: 'Publicly listed',
+    pricing_source: 'https://instantly.ai/pricing',
+    verification_date: '2026-11-12'
+  },
+  {
+    pricing_id: 'prc_instantly_leads_growth_annual',
+    product_id: 'prod_instantly',
+    plan_name: 'Lead Finder Growth Leads (Annual)',
+    listed_price: 37.6,
+    currency: 'USD',
+    billing_interval: 'Annual',
+    billing_basis: 'Per Volume / Usage Metric',
+    minimum_seats: null,
+    usage_limits: '1,000 verified lead search credits/mo (billed annually at $451.20/yr)',
+    annual_commitment: true,
+    tax_treatment: 'Unknown',
+    pricing_status: 'Publicly listed',
+    pricing_source: 'https://instantly.ai/pricing',
+    verification_date: '2026-11-12'
+  },
+  {
+    pricing_id: 'prc_instantly_leads_supersonic_monthly',
+    product_id: 'prod_instantly',
+    plan_name: 'Lead Finder Supersonic Leads (Monthly)',
+    listed_price: 97,
+    currency: 'USD',
+    billing_interval: 'Monthly',
+    billing_basis: 'Per Volume / Usage Metric',
+    minimum_seats: null,
+    usage_limits: '4,500 verified lead search credits/mo, contact enrichment, advanced filters',
+    annual_commitment: false,
+    tax_treatment: 'Unknown',
+    pricing_status: 'Publicly listed',
+    pricing_source: 'https://instantly.ai/pricing',
+    verification_date: '2026-11-12'
+  },
+  {
+    pricing_id: 'prc_instantly_leads_supersonic_annual',
+    product_id: 'prod_instantly',
+    plan_name: 'Lead Finder Supersonic Leads (Annual)',
+    listed_price: 77.6,
+    currency: 'USD',
+    billing_interval: 'Annual',
+    billing_basis: 'Per Volume / Usage Metric',
+    minimum_seats: null,
+    usage_limits: '4,500 verified lead search credits/mo (billed annually at $931.20/yr)',
+    annual_commitment: true,
+    tax_treatment: 'Unknown',
+    pricing_status: 'Publicly listed',
+    pricing_source: 'https://instantly.ai/pricing',
+    verification_date: '2026-11-12'
+  },
+  {
+    pricing_id: 'prc_instantly_leads_hyper_monthly',
+    product_id: 'prod_instantly',
+    plan_name: 'Lead Finder Hyper Leads (Monthly)',
+    listed_price: 197,
+    currency: 'USD',
+    billing_interval: 'Monthly',
+    billing_basis: 'Per Volume / Usage Metric',
+    minimum_seats: null,
+    usage_limits: '10,000 verified lead search credits/mo, contact enrichment, team sharing',
+    annual_commitment: false,
+    tax_treatment: 'Unknown',
+    pricing_status: 'Publicly listed',
+    pricing_source: 'https://instantly.ai/pricing',
+    verification_date: '2026-11-12'
+  },
+  {
+    pricing_id: 'prc_instantly_leads_hyper_annual',
+    product_id: 'prod_instantly',
+    plan_name: 'Lead Finder Hyper Leads (Annual)',
+    listed_price: 157.6,
+    currency: 'USD',
+    billing_interval: 'Annual',
+    billing_basis: 'Per Volume / Usage Metric',
+    minimum_seats: null,
+    usage_limits: '10,000 verified lead search credits/mo (billed annually at $1,891.20/yr)',
+    annual_commitment: true,
+    tax_treatment: 'Unknown',
+    pricing_status: 'Publicly listed',
+    pricing_source: 'https://instantly.ai/pricing',
+    verification_date: '2026-11-12'
+  },
+
+  // Pabbly Connect (Canonical Pricing URL: https://www.pabbly.com/connect/pricing/)
   {
     pricing_id: 'prc_pabbly_free',
     product_id: 'prod_pabbly_connect',
@@ -584,10 +750,10 @@ const pricing_plans = [
     currency: 'USD',
     billing_interval: 'Monthly',
     billing_basis: 'Per Volume / Usage Metric',
-    minimum_seats: 1,
+    minimum_seats: null,
     usage_limits: '100 tasks/month, unlimited workflows, free internal tasks (filter, router, formatter)',
     annual_commitment: false,
-    tax_treatment: 'Tax Exclusive',
+    tax_treatment: 'Unknown',
     pricing_status: 'Publicly listed',
     pricing_source: 'https://www.pabbly.com/connect/pricing/',
     verification_date: '2026-11-12'
@@ -600,10 +766,10 @@ const pricing_plans = [
     currency: 'USD',
     billing_interval: 'Monthly',
     billing_basis: 'Per Volume / Usage Metric',
-    minimum_seats: 1,
+    minimum_seats: null,
     usage_limits: '12,000 tasks/month, unlimited workflows, free internal tasks',
     annual_commitment: false,
-    tax_treatment: 'Tax Exclusive',
+    tax_treatment: 'Unknown',
     pricing_status: 'Publicly listed',
     pricing_source: 'https://www.pabbly.com/connect/pricing/',
     verification_date: '2026-11-12'
@@ -616,10 +782,10 @@ const pricing_plans = [
     currency: 'USD',
     billing_interval: 'Annual',
     billing_basis: 'Per Volume / Usage Metric',
-    minimum_seats: 1,
+    minimum_seats: null,
     usage_limits: '12,000 tasks/month (billed annually at $192/yr), unlimited workflows, free internal tasks',
     annual_commitment: true,
-    tax_treatment: 'Tax Exclusive',
+    tax_treatment: 'Unknown',
     pricing_status: 'Publicly listed',
     pricing_source: 'https://www.pabbly.com/connect/pricing/',
     verification_date: '2026-11-12'
@@ -632,10 +798,10 @@ const pricing_plans = [
     currency: 'USD',
     billing_interval: 'Monthly',
     billing_basis: 'Per Volume / Usage Metric',
-    minimum_seats: 1,
+    minimum_seats: null,
     usage_limits: '24,000 tasks/month, unlimited workflows, multi-step calls, free internal tasks',
     annual_commitment: false,
-    tax_treatment: 'Tax Exclusive',
+    tax_treatment: 'Unknown',
     pricing_status: 'Publicly listed',
     pricing_source: 'https://www.pabbly.com/connect/pricing/',
     verification_date: '2026-11-12'
@@ -648,10 +814,10 @@ const pricing_plans = [
     currency: 'USD',
     billing_interval: 'Annual',
     billing_basis: 'Per Volume / Usage Metric',
-    minimum_seats: 1,
+    minimum_seats: null,
     usage_limits: '24,000 tasks/month (billed annually at $396/yr), unlimited workflows, free internal tasks',
     annual_commitment: true,
-    tax_treatment: 'Tax Exclusive',
+    tax_treatment: 'Unknown',
     pricing_status: 'Publicly listed',
     pricing_source: 'https://www.pabbly.com/connect/pricing/',
     verification_date: '2026-11-12'
@@ -664,10 +830,10 @@ const pricing_plans = [
     currency: 'USD',
     billing_interval: 'Monthly',
     billing_basis: 'Per Volume / Usage Metric',
-    minimum_seats: 1,
+    minimum_seats: null,
     usage_limits: '50,000 tasks/month, unlimited workflows, auto-retry, email notification, folder management',
     annual_commitment: false,
-    tax_treatment: 'Tax Exclusive',
+    tax_treatment: 'Unknown',
     pricing_status: 'Publicly listed',
     pricing_source: 'https://www.pabbly.com/connect/pricing/',
     verification_date: '2026-11-12'
@@ -680,16 +846,16 @@ const pricing_plans = [
     currency: 'USD',
     billing_interval: 'Annual',
     billing_basis: 'Per Volume / Usage Metric',
-    minimum_seats: 1,
+    minimum_seats: null,
     usage_limits: '50,000 tasks/month (billed annually at $792/yr), unlimited workflows, auto-retry, folder management',
     annual_commitment: true,
-    tax_treatment: 'Tax Exclusive',
+    tax_treatment: 'Unknown',
     pricing_status: 'Publicly listed',
     pricing_source: 'https://www.pabbly.com/connect/pricing/',
     verification_date: '2026-11-12'
   },
 
-  // Mixpanel
+  // Mixpanel (Modeling Free at 1M events and Growth with clearly labelled volume slider points)
   {
     pricing_id: 'prc_mixpanel_free',
     product_id: 'prod_mixpanel',
@@ -698,42 +864,106 @@ const pricing_plans = [
     currency: 'USD',
     billing_interval: 'Monthly',
     billing_basis: 'Per Volume / Usage Metric',
-    minimum_seats: 1,
-    usage_limits: 'Up to 20 million monthly events (or 1,000 monthly tracked users), core analytics reports, unlimited data history',
+    minimum_seats: null,
+    usage_limits: 'Up to 1,000,000 monthly events (or up to 1,000 MTUs), core analytics reports, unlimited data history, up to 5 team members',
     annual_commitment: false,
-    tax_treatment: 'Tax Exclusive',
+    tax_treatment: 'Unknown',
     pricing_status: 'Publicly listed',
     pricing_source: 'https://mixpanel.com/pricing/',
     verification_date: '2026-11-12'
   },
   {
-    pricing_id: 'prc_mixpanel_growth_monthly',
+    pricing_id: 'prc_mixpanel_growth_10k_monthly',
     product_id: 'prod_mixpanel',
-    plan_name: 'Growth (Monthly)',
+    plan_name: 'Growth (10k Events Baseline, Monthly)',
     listed_price: 28,
     currency: 'USD',
     billing_interval: 'Monthly',
     billing_basis: 'Per Volume / Usage Metric',
-    minimum_seats: 1,
-    usage_limits: 'Starts at $28/mo for 10,000 monthly events/MTUs (scales with volume slider); custom alerts, unlimited saved reports',
+    minimum_seats: null,
+    usage_limits: 'Growth baseline slider: 10,000 monthly events/MTUs; custom alerts, unlimited saved reports',
     annual_commitment: false,
-    tax_treatment: 'Tax Exclusive',
+    tax_treatment: 'Unknown',
     pricing_status: 'Publicly listed',
     pricing_source: 'https://mixpanel.com/pricing/',
     verification_date: '2026-11-12'
   },
   {
-    pricing_id: 'prc_mixpanel_growth_annual',
+    pricing_id: 'prc_mixpanel_growth_10k_annual',
     product_id: 'prod_mixpanel',
-    plan_name: 'Growth (Annual)',
+    plan_name: 'Growth (10k Events Baseline, Annual)',
     listed_price: 20,
     currency: 'USD',
     billing_interval: 'Annual',
     billing_basis: 'Per Volume / Usage Metric',
-    minimum_seats: 1,
-    usage_limits: 'Starts at $20/mo (billed annually at $240/yr) for 10,000 monthly events/MTUs; up to 30% savings vs monthly',
+    minimum_seats: null,
+    usage_limits: 'Growth baseline slider: 10,000 monthly events/MTUs (billed annually at $240/yr)',
     annual_commitment: true,
-    tax_treatment: 'Tax Exclusive',
+    tax_treatment: 'Unknown',
+    pricing_status: 'Publicly listed',
+    pricing_source: 'https://mixpanel.com/pricing/',
+    verification_date: '2026-11-12'
+  },
+  {
+    pricing_id: 'prc_mixpanel_growth_100k_monthly',
+    product_id: 'prod_mixpanel',
+    plan_name: 'Growth (100k Events Example, Monthly)',
+    listed_price: 42,
+    currency: 'USD',
+    billing_interval: 'Monthly',
+    billing_basis: 'Per Volume / Usage Metric',
+    minimum_seats: null,
+    usage_limits: 'Growth slider volume point: 100,000 monthly events',
+    annual_commitment: false,
+    tax_treatment: 'Unknown',
+    pricing_status: 'Publicly listed',
+    pricing_source: 'https://mixpanel.com/pricing/',
+    verification_date: '2026-11-12'
+  },
+  {
+    pricing_id: 'prc_mixpanel_growth_100k_annual',
+    product_id: 'prod_mixpanel',
+    plan_name: 'Growth (100k Events Example, Annual)',
+    listed_price: 30,
+    currency: 'USD',
+    billing_interval: 'Annual',
+    billing_basis: 'Per Volume / Usage Metric',
+    minimum_seats: null,
+    usage_limits: 'Growth slider volume point: 100,000 monthly events (billed annually at $360/yr)',
+    annual_commitment: true,
+    tax_treatment: 'Unknown',
+    pricing_status: 'Publicly listed',
+    pricing_source: 'https://mixpanel.com/pricing/',
+    verification_date: '2026-11-12'
+  },
+  {
+    pricing_id: 'prc_mixpanel_growth_1m_monthly',
+    product_id: 'prod_mixpanel',
+    plan_name: 'Growth (1M Events Example, Monthly)',
+    listed_price: 125,
+    currency: 'USD',
+    billing_interval: 'Monthly',
+    billing_basis: 'Per Volume / Usage Metric',
+    minimum_seats: null,
+    usage_limits: 'Growth slider volume point: 1,000,000 monthly events',
+    annual_commitment: false,
+    tax_treatment: 'Unknown',
+    pricing_status: 'Publicly listed',
+    pricing_source: 'https://mixpanel.com/pricing/',
+    verification_date: '2026-11-12'
+  },
+  {
+    pricing_id: 'prc_mixpanel_growth_1m_annual',
+    product_id: 'prod_mixpanel',
+    plan_name: 'Growth (1M Events Example, Annual)',
+    listed_price: 88,
+    currency: 'USD',
+    billing_interval: 'Annual',
+    billing_basis: 'Per Volume / Usage Metric',
+    minimum_seats: null,
+    usage_limits: 'Growth slider volume point: 1,000,000 monthly events (billed annually at $1,056/yr)',
+    annual_commitment: true,
+    tax_treatment: 'Unknown',
     pricing_status: 'Publicly listed',
     pricing_source: 'https://mixpanel.com/pricing/',
     verification_date: '2026-11-12'
@@ -747,9 +977,9 @@ const pricing_plans = [
     billing_interval: 'Annual',
     billing_basis: 'Custom',
     minimum_seats: null,
-    usage_limits: 'Custom volume packaging (typically starting at $10k/yr); advanced data governance, automated data pipelines, SSO/SAML, custom SLA',
+    usage_limits: 'Custom volume pricing (>20M events), advanced data governance, automated data pipelines, SSO/SAML, custom SLA',
     annual_commitment: true,
-    tax_treatment: 'Tax Exclusive',
+    tax_treatment: 'Unknown',
     pricing_status: 'Custom / quote-based',
     pricing_source: 'https://mixpanel.com/pricing/',
     verification_date: '2026-11-12'
@@ -978,7 +1208,7 @@ const integrations = [
   }
 ];
 
-// 5. India Suitability
+// 5. India Suitability (with multi-evidence references array)
 const india_suitability = [
   {
     product_id: 'prod_freshsales',
@@ -988,7 +1218,15 @@ const india_suitability = [
     support_hours: '24x5 IST business hours',
     India_data_coverage: 'Not applicable',
     local_availability: 'Direct Indian Legal Entity',
-    evidence_reference: 'evd_batch1_freshsales_india_001'
+    evidence_reference: 'evd_batch1_freshsales_india_inr_001',
+    evidence_references: [
+      'evd_batch1_freshsales_india_inr_001',
+      'evd_batch1_freshsales_india_gst_002',
+      'evd_batch1_freshsales_india_supp_003',
+      'evd_batch1_freshsales_india_hours_004',
+      'evd_batch1_freshsales_india_cov_005',
+      'evd_batch1_freshsales_india_loc_006'
+    ]
   },
   {
     product_id: 'prod_clay',
@@ -998,7 +1236,15 @@ const india_suitability = [
     support_hours: 'US business hours (EST)',
     India_data_coverage: 'Moderate (Global aggregation with India samples)',
     local_availability: 'Cross-border SaaS (Foreign Entity)',
-    evidence_reference: 'evd_batch1_clay_india_001'
+    evidence_reference: 'evd_batch1_clay_india_inr_001',
+    evidence_references: [
+      'evd_batch1_clay_india_inr_001',
+      'evd_batch1_clay_india_gst_002',
+      'evd_batch1_clay_india_supp_003',
+      'evd_batch1_clay_india_hours_004',
+      'evd_batch1_clay_india_cov_005',
+      'evd_batch1_clay_india_loc_006'
+    ]
   },
   {
     product_id: 'prod_instantly',
@@ -1008,7 +1254,15 @@ const india_suitability = [
     support_hours: '24x7 email ticket',
     India_data_coverage: 'Not applicable',
     local_availability: 'Cross-border SaaS (Foreign Entity)',
-    evidence_reference: 'evd_batch1_instantly_india_001'
+    evidence_reference: 'evd_batch1_instantly_india_inr_001',
+    evidence_references: [
+      'evd_batch1_instantly_india_inr_001',
+      'evd_batch1_instantly_india_gst_002',
+      'evd_batch1_instantly_india_supp_003',
+      'evd_batch1_instantly_india_hours_004',
+      'evd_batch1_instantly_india_cov_005',
+      'evd_batch1_instantly_india_loc_006'
+    ]
   },
   {
     product_id: 'prod_pabbly_connect',
@@ -1018,7 +1272,15 @@ const india_suitability = [
     support_hours: '24x5 IST business hours',
     India_data_coverage: 'Not applicable',
     local_availability: 'Direct Indian Legal Entity',
-    evidence_reference: 'evd_batch1_pabbly_india_001'
+    evidence_reference: 'evd_batch1_pabbly_india_inr_001',
+    evidence_references: [
+      'evd_batch1_pabbly_india_inr_001',
+      'evd_batch1_pabbly_india_gst_002',
+      'evd_batch1_pabbly_india_supp_003',
+      'evd_batch1_pabbly_india_hours_004',
+      'evd_batch1_pabbly_india_cov_005',
+      'evd_batch1_pabbly_india_loc_006'
+    ]
   },
   {
     product_id: 'prod_mixpanel',
@@ -1028,13 +1290,21 @@ const india_suitability = [
     support_hours: '24x5 IST business hours',
     India_data_coverage: 'Not applicable',
     local_availability: 'Cross-border SaaS (Foreign Entity)',
-    evidence_reference: 'evd_batch1_mixpanel_india_001'
+    evidence_reference: 'evd_batch1_mixpanel_india_inr_001',
+    evidence_references: [
+      'evd_batch1_mixpanel_india_inr_001',
+      'evd_batch1_mixpanel_india_gst_002',
+      'evd_batch1_mixpanel_india_supp_003',
+      'evd_batch1_mixpanel_india_hours_004',
+      'evd_batch1_mixpanel_india_cov_005',
+      'evd_batch1_mixpanel_india_loc_006'
+    ]
   }
 ];
 
-// 6. Evidence Sources
+// 6. Evidence Sources (Exact canonical URLs observed on approved hostnames)
 const evidence_sources = [
-  // Freshsales
+  // Freshsales (Canonical Pricing URL: /crm/pricing/)
   {
     source_id: 'src_batch1_freshworks_corporate',
     hostname: 'www.freshworks.com',
@@ -1055,7 +1325,7 @@ const evidence_sources = [
     source_id: 'src_batch1_freshsales_pricing',
     hostname: 'www.freshworks.com',
     source_category: 'Official Vendor Info',
-    exact_source_url: 'https://www.freshworks.com/crm/sales/pricing/',
+    exact_source_url: 'https://www.freshworks.com/crm/pricing/',
     accessed_on: '2026-11-12',
     source_permission_status: 'approved_manual_only'
   },
@@ -1076,7 +1346,7 @@ const evidence_sources = [
     source_permission_status: 'approved_manual_only'
   },
 
-  // Clay
+  // Clay (Including Pricing, FAQs, Developer, University, and Terms)
   {
     source_id: 'src_batch1_clay_corporate',
     hostname: 'www.clay.com',
@@ -1090,6 +1360,22 @@ const evidence_sources = [
     hostname: 'www.clay.com',
     source_category: 'Official Vendor Info',
     exact_source_url: 'https://www.clay.com/pricing',
+    accessed_on: '2026-11-12',
+    source_permission_status: 'approved_manual_only'
+  },
+  {
+    source_id: 'src_batch1_clay_faq_features',
+    hostname: 'www.clay.com',
+    source_category: 'Official Vendor Info',
+    exact_source_url: 'https://www.clay.com/faq/what-features-are-included-in-the-new-plans-how-do-i-pick-the-right-plan',
+    accessed_on: '2026-11-12',
+    source_permission_status: 'approved_manual_only'
+  },
+  {
+    source_id: 'src_batch1_clay_faq_cost',
+    hostname: 'www.clay.com',
+    source_category: 'Official Vendor Info',
+    exact_source_url: 'https://www.clay.com/faq/how-much-does-it-cost',
     accessed_on: '2026-11-12',
     source_permission_status: 'approved_manual_only'
   },
@@ -1229,37 +1515,129 @@ const evidence_sources = [
   }
 ];
 
-// 7. Fact Evidence
+// 7. Fact Evidence (Excerpts <= 300 chars, publication_status: "Internal only")
 const fact_evidence = [
-  // Freshsales - Corporate
+  // --- FRESHSALES ---
+  // Vendor Corporate & Legal
   {
     evidence_id: 'evd_batch1_freshworks_corp_001',
     entity_type: 'Vendor',
     entity_id: 'ven_freshworks',
     field_name: 'vendor_name',
-    claim_value: 'Freshworks Inc. is a publicly traded SaaS corporation headquartered in San Mateo, California with registered Indian operations in Chennai.',
+    claim_value: 'Freshworks Inc. is a publicly traded corporation (NASDAQ: FRSH) headquartered in San Mateo, California.',
     claim_type: 'corporate_identity',
     source_id: 'src_batch1_freshworks_terms',
-    evidence_excerpt: 'Section 1 identifies Freshworks Inc., a Delaware corporation with principal offices in San Mateo, California, and operating entities including Freshworks Technologies India Pvt. Ltd.',
+    evidence_excerpt: 'Freshworks Inc., a Delaware corporation with principal offices in San Mateo, California, provides cloud customer engagement software.',
     verified_at: '2026-11-12',
     confidence: 'High',
     publication_status: 'Internal only'
   },
-  // Freshsales - Product
   {
-    evidence_id: 'evd_batch1_freshsales_prod_001',
+    evidence_id: 'evd_batch1_freshworks_legal_002',
+    entity_type: 'Vendor',
+    entity_id: 'ven_freshworks',
+    field_name: 'associated_legal_entities',
+    claim_value: 'Freshworks Technologies India Pvt. Ltd. is the registered operating entity in Chennai, Tamil Nadu, India.',
+    claim_type: 'corporate_identity',
+    source_id: 'src_batch1_freshworks_terms',
+    evidence_excerpt: 'Section 1 specifies regional operating entities including Freshworks Technologies India Pvt. Ltd., located in Chennai, Tamil Nadu.',
+    verified_at: '2026-11-12',
+    confidence: 'High',
+    publication_status: 'Internal only'
+  },
+  // Product Fields
+  {
+    evidence_id: 'evd_batch1_freshsales_prod_desc',
     entity_type: 'Product',
     entity_id: 'prod_freshsales',
     field_name: 'product_description',
-    claim_value: 'Freshsales provides cloud CRM, visual pipeline management, AI deal insights via Freddy AI, and omnichannel communication tools.',
+    claim_value: 'Freshsales provides cloud CRM, visual pipelines, Freddy AI deal scoring, and built-in multichannel communication.',
     claim_type: 'capability_statement',
     source_id: 'src_batch1_freshsales_product',
-    evidence_excerpt: 'Freshsales CRM enables revenue teams to manage contacts, track visual deal pipelines, automate sales workflows, and leverage AI-powered predictive deal scoring.',
+    evidence_excerpt: 'Freshsales CRM enables revenue teams to manage contacts, track visual deal pipelines, automate sales workflows, and leverage AI predictive scoring.',
     verified_at: '2026-11-12',
     confidence: 'High',
     publication_status: 'Internal only'
   },
-  // Freshsales - Pricing
+  {
+    evidence_id: 'evd_batch1_freshsales_prod_usecases',
+    entity_type: 'Product',
+    entity_id: 'prod_freshsales',
+    field_name: 'primary_use_cases',
+    claim_value: 'Lead and contact management, deal pipeline tracking, sales communication, AI scoring, and revenue forecasting.',
+    claim_type: 'capability_statement',
+    source_id: 'src_batch1_freshsales_product',
+    evidence_excerpt: 'Manage customer journeys across pipelines, trigger multichannel outreach, score buyer intent with Freddy AI, and forecast revenue.',
+    verified_at: '2026-11-12',
+    confidence: 'High',
+    publication_status: 'Internal only'
+  },
+  {
+    evidence_id: 'evd_batch1_freshsales_prod_segments',
+    entity_type: 'Product',
+    entity_id: 'prod_freshsales',
+    field_name: 'target_customer_segments',
+    claim_value: 'Tailored for early-stage startups, growth companies, and mid-market sales organizations.',
+    claim_type: 'capability_statement',
+    source_id: 'src_batch1_freshsales_product',
+    evidence_excerpt: 'Built for fast-growing sales teams, scaling startups, and mid-market organizations seeking an intuitive alternative to legacy CRMs.',
+    verified_at: '2026-11-12',
+    confidence: 'High',
+    publication_status: 'Internal only'
+  },
+  {
+    evidence_id: 'evd_batch1_freshsales_prod_deploy',
+    entity_type: 'Product',
+    entity_id: 'prod_freshsales',
+    field_name: 'deployment_type',
+    claim_value: 'Cloud / SaaS multi-tenant delivery.',
+    claim_type: 'technical_specification',
+    source_id: 'src_batch1_freshsales_product',
+    evidence_excerpt: 'Freshsales is delivered as a 100% cloud-hosted SaaS CRM accessible via modern web browsers and mobile apps.',
+    verified_at: '2026-11-12',
+    confidence: 'High',
+    publication_status: 'Internal only'
+  },
+  {
+    evidence_id: 'evd_batch1_freshsales_prod_api_status',
+    entity_type: 'Product',
+    entity_id: 'prod_freshsales',
+    field_name: 'API_status',
+    claim_value: 'Documented public REST API with developer reference portal.',
+    claim_type: 'technical_specification',
+    source_id: 'src_batch1_freshsales_api',
+    evidence_excerpt: 'Developer documentation provides comprehensive REST API reference endpoints for contacts, deals, sales sequences, and accounts.',
+    verified_at: '2026-11-12',
+    confidence: 'High',
+    publication_status: 'Internal only'
+  },
+  {
+    evidence_id: 'evd_batch1_freshsales_prod_free_status',
+    entity_type: 'Product',
+    entity_id: 'prod_freshsales',
+    field_name: 'free_plan_status',
+    claim_value: 'Perpetual free tier available for up to 3 users.',
+    claim_type: 'capability_statement',
+    source_id: 'src_batch1_freshsales_pricing',
+    evidence_excerpt: 'Free plan: $0 up to 3 users. Basic contact management, email, phone, and 24x5 support.',
+    verified_at: '2026-11-12',
+    confidence: 'High',
+    publication_status: 'Internal only'
+  },
+  {
+    evidence_id: 'evd_batch1_freshsales_prod_trial_status',
+    entity_type: 'Product',
+    entity_id: 'prod_freshsales',
+    field_name: 'trial_status',
+    claim_value: '21-day self-serve evaluation trial, no credit card required.',
+    claim_type: 'capability_statement',
+    source_id: 'src_batch1_freshsales_pricing',
+    evidence_excerpt: 'Sign up for a 21-day free trial of Freshsales with all Pro features unlocked. No credit card required.',
+    verified_at: '2026-11-12',
+    confidence: 'High',
+    publication_status: 'Internal only'
+  },
+  // Freshsales Pricing Plans Evidence (Unique per plan)
   {
     evidence_id: 'evd_batch1_freshsales_prc_free',
     entity_type: 'Pricing',
@@ -1268,60 +1646,99 @@ const fact_evidence = [
     claim_value: '0',
     claim_type: 'pricing_fact',
     source_id: 'src_batch1_freshsales_pricing',
-    evidence_excerpt: 'Free plan: $0 up to 3 users with built-in chat, email, phone, and contact management.',
+    evidence_excerpt: 'Free plan is listed at $0 per user/month, supporting up to 3 users with built-in chat, email, and phone.',
     verified_at: '2026-11-12',
     confidence: 'High',
     publication_status: 'Internal only'
   },
   {
-    evidence_id: 'evd_batch1_freshsales_prc_growth',
+    evidence_id: 'evd_batch1_freshsales_prc_growth_mo',
     entity_type: 'Pricing',
     entity_id: 'prc_freshsales_growth_monthly',
     field_name: 'listed_price',
     claim_value: '11',
     claim_type: 'pricing_fact',
     source_id: 'src_batch1_freshsales_pricing',
-    evidence_excerpt: 'Growth plan: $11/user/month billed monthly, or $9/user/month billed annually. Includes visual sales pipeline and Freddy AI contact scoring.',
+    evidence_excerpt: 'Growth monthly price is listed at $11/user/month. Includes visual pipeline and Freddy AI contact scoring.',
     verified_at: '2026-11-12',
     confidence: 'High',
     publication_status: 'Internal only'
   },
   {
-    evidence_id: 'evd_batch1_freshsales_prc_pro',
+    evidence_id: 'evd_batch1_freshsales_prc_growth_ann',
+    entity_type: 'Pricing',
+    entity_id: 'prc_freshsales_growth_annual',
+    field_name: 'listed_price',
+    claim_value: '9',
+    claim_type: 'pricing_fact',
+    source_id: 'src_batch1_freshsales_pricing',
+    evidence_excerpt: 'Growth annual price is listed at $9/user/month billed annually ($108/user/year).',
+    verified_at: '2026-11-12',
+    confidence: 'High',
+    publication_status: 'Internal only'
+  },
+  {
+    evidence_id: 'evd_batch1_freshsales_prc_pro_mo',
     entity_type: 'Pricing',
     entity_id: 'prc_freshsales_pro_monthly',
     field_name: 'listed_price',
     claim_value: '47',
     claim_type: 'pricing_fact',
     source_id: 'src_batch1_freshsales_pricing',
-    evidence_excerpt: 'Pro plan: $47/user/month billed monthly, or $39/user/month billed annually. Adds multiple pipelines, sales sequences, and time-based workflows.',
+    evidence_excerpt: 'Pro monthly price is listed at $47/user/month. Adds sales sequences, multiple pipelines, and automated workflows.',
     verified_at: '2026-11-12',
     confidence: 'High',
     publication_status: 'Internal only'
   },
   {
-    evidence_id: 'evd_batch1_freshsales_prc_ent',
+    evidence_id: 'evd_batch1_freshsales_prc_pro_ann',
+    entity_type: 'Pricing',
+    entity_id: 'prc_freshsales_pro_annual',
+    field_name: 'listed_price',
+    claim_value: '39',
+    claim_type: 'pricing_fact',
+    source_id: 'src_batch1_freshsales_pricing',
+    evidence_excerpt: 'Pro annual price is listed at $39/user/month billed annually ($468/user/year).',
+    verified_at: '2026-11-12',
+    confidence: 'High',
+    publication_status: 'Internal only'
+  },
+  {
+    evidence_id: 'evd_batch1_freshsales_prc_ent_mo',
     entity_type: 'Pricing',
     entity_id: 'prc_freshsales_enterprise_monthly',
     field_name: 'listed_price',
     claim_value: '71',
     claim_type: 'pricing_fact',
     source_id: 'src_batch1_freshsales_pricing',
-    evidence_excerpt: 'Enterprise plan: $71/user/month billed monthly, or $59/user/month billed annually. Adds custom modules, AI forecasting, and dedicated account manager.',
+    evidence_excerpt: 'Enterprise monthly price is listed at $71/user/month. Adds custom modules, AI forecasting, and dedicated account manager.',
     verified_at: '2026-11-12',
     confidence: 'High',
     publication_status: 'Internal only'
   },
-  // Freshsales - API & Integrations
+  {
+    evidence_id: 'evd_batch1_freshsales_prc_ent_ann',
+    entity_type: 'Pricing',
+    entity_id: 'prc_freshsales_enterprise_annual',
+    field_name: 'listed_price',
+    claim_value: '59',
+    claim_type: 'pricing_fact',
+    source_id: 'src_batch1_freshsales_pricing',
+    evidence_excerpt: 'Enterprise annual price is listed at $59/user/month billed annually ($708/user/year).',
+    verified_at: '2026-11-12',
+    confidence: 'High',
+    publication_status: 'Internal only'
+  },
+  // Freshsales Integrations
   {
     evidence_id: 'evd_batch1_freshsales_api_001',
     entity_type: 'Integration',
     entity_id: 'int_freshsales_api',
     field_name: 'integration_type',
-    claim_value: 'Freshsales provides a documented REST API with API token authentication for managing CRM contacts, accounts, deals, and activities.',
+    claim_value: 'REST API with header token authentication for CRM sync.',
     claim_type: 'technical_specification',
     source_id: 'src_batch1_freshsales_api',
-    evidence_excerpt: 'Freshsales REST API documentation provides endpoints for CRM records with authentication via Authorization header token.',
+    evidence_excerpt: 'Freshsales REST API endpoints support bi-directional synchronization of contacts, accounts, and deals using token authentication.',
     verified_at: '2026-11-12',
     confidence: 'High',
     publication_status: 'Internal only'
@@ -1365,22 +1782,88 @@ const fact_evidence = [
     confidence: 'High',
     publication_status: 'Internal only'
   },
-  // Freshsales - India Suitability
+  // Freshsales India Suitability Claims
   {
-    evidence_id: 'evd_batch1_freshsales_india_001',
+    evidence_id: 'evd_batch1_freshsales_india_inr_001',
     entity_type: 'IndiaSuitability',
     entity_id: 'prod_freshsales',
     field_name: 'INR_billing_status',
     claim_value: 'confirmed',
     claim_type: 'regional_billing',
     source_id: 'src_batch1_freshworks_terms',
-    evidence_excerpt: 'Freshworks Technologies India Pvt. Ltd. processes domestic payments in Indian Rupees (INR) and issues GST-compliant tax invoices carrying customer GSTIN.',
+    evidence_excerpt: 'Freshworks Technologies India Pvt. Ltd. bills Indian customers directly in Indian Rupees (INR) via domestic gateways and cards.',
+    verified_at: '2026-11-12',
+    confidence: 'High',
+    publication_status: 'Internal only'
+  },
+  {
+    evidence_id: 'evd_batch1_freshsales_india_gst_002',
+    entity_type: 'IndiaSuitability',
+    entity_id: 'prod_freshsales',
+    field_name: 'GST_invoice_status',
+    claim_value: 'confirmed',
+    claim_type: 'regional_billing',
+    source_id: 'src_batch1_freshworks_terms',
+    evidence_excerpt: 'Invoices issued to Indian customers by Freshworks Technologies India Pvt. Ltd. capture buyer GSTIN for input tax credit.',
+    verified_at: '2026-11-12',
+    confidence: 'High',
+    publication_status: 'Internal only'
+  },
+  {
+    evidence_id: 'evd_batch1_freshsales_india_supp_003',
+    entity_type: 'IndiaSuitability',
+    entity_id: 'prod_freshsales',
+    field_name: 'support_region',
+    claim_value: 'India / APAC regional support operations.',
+    claim_type: 'support_sla',
+    source_id: 'src_batch1_freshsales_pricing',
+    evidence_excerpt: 'Freshworks maintains global support operations with dedicated regional engineering centers in Chennai and Bengaluru, India.',
+    verified_at: '2026-11-12',
+    confidence: 'High',
+    publication_status: 'Internal only'
+  },
+  {
+    evidence_id: 'evd_batch1_freshsales_india_hours_004',
+    entity_type: 'IndiaSuitability',
+    entity_id: 'prod_freshsales',
+    field_name: 'support_hours',
+    claim_value: '24x5 IST business hours phone, chat, and email support.',
+    claim_type: 'support_sla',
+    source_id: 'src_batch1_freshsales_pricing',
+    evidence_excerpt: 'Phone, chat, and email support is available 24x5 across all tiers including the Free plan.',
+    verified_at: '2026-11-12',
+    confidence: 'High',
+    publication_status: 'Internal only'
+  },
+  {
+    evidence_id: 'evd_batch1_freshsales_india_cov_005',
+    entity_type: 'IndiaSuitability',
+    entity_id: 'prod_freshsales',
+    field_name: 'India_data_coverage',
+    claim_value: 'Not applicable (first-party CRM application).',
+    claim_type: 'capability_statement',
+    source_id: 'src_batch1_freshsales_product',
+    evidence_excerpt: 'Freshsales stores customer first-party records and does not sell third-party B2B contact database records.',
+    verified_at: '2026-11-12',
+    confidence: 'High',
+    publication_status: 'Internal only'
+  },
+  {
+    evidence_id: 'evd_batch1_freshsales_india_loc_006',
+    entity_type: 'IndiaSuitability',
+    entity_id: 'prod_freshsales',
+    field_name: 'local_availability',
+    claim_value: 'Direct Indian Legal Entity (Freshworks Technologies India Pvt. Ltd.).',
+    claim_type: 'corporate_identity',
+    source_id: 'src_batch1_freshworks_terms',
+    evidence_excerpt: 'Contracts in India are executed with Freshworks Technologies India Pvt. Ltd. as the local contracting entity.',
     verified_at: '2026-11-12',
     confidence: 'High',
     publication_status: 'Internal only'
   },
 
-  // Clay - Corporate
+  // --- CLAY ---
+  // Vendor Corporate & Legal
   {
     evidence_id: 'evd_batch1_clay_corp_001',
     entity_type: 'Vendor',
@@ -1394,9 +1877,9 @@ const fact_evidence = [
     confidence: 'High',
     publication_status: 'Internal only'
   },
-  // Clay - Product
+  // Product Fields
   {
-    evidence_id: 'evd_batch1_clay_prod_001',
+    evidence_id: 'evd_batch1_clay_prod_desc',
     entity_type: 'Product',
     entity_id: 'prod_clay',
     field_name: 'product_description',
@@ -1408,7 +1891,85 @@ const fact_evidence = [
     confidence: 'High',
     publication_status: 'Internal only'
   },
-  // Clay - Pricing
+  {
+    evidence_id: 'evd_batch1_clay_prod_usecases',
+    entity_type: 'Product',
+    entity_id: 'prod_clay',
+    field_name: 'primary_use_cases',
+    claim_value: 'Waterfall enrichment, account scoring, AI prospect research, CRM cleansing, and personalized outbound copy.',
+    claim_type: 'capability_statement',
+    source_id: 'src_batch1_clay_corporate',
+    evidence_excerpt: 'Automate prospect research, enrich contacts across providers in waterfall sequences, and sync verified accounts to CRMs.',
+    verified_at: '2026-11-12',
+    confidence: 'High',
+    publication_status: 'Internal only'
+  },
+  {
+    evidence_id: 'evd_batch1_clay_prod_segments',
+    entity_type: 'Product',
+    entity_id: 'prod_clay',
+    field_name: 'target_customer_segments',
+    claim_value: 'Early-stage startups, growth scaleups, mid-market GTM teams, and outbound lead generation agencies.',
+    claim_type: 'capability_statement',
+    source_id: 'src_batch1_clay_corporate',
+    evidence_excerpt: 'Serving fast-moving sales founders, growth marketing operators, enterprise outbound teams, and specialized lead generation agencies.',
+    verified_at: '2026-11-12',
+    confidence: 'High',
+    publication_status: 'Internal only'
+  },
+  {
+    evidence_id: 'evd_batch1_clay_prod_deploy',
+    entity_type: 'Product',
+    entity_id: 'prod_clay',
+    field_name: 'deployment_type',
+    claim_value: 'Cloud / SaaS multi-tenant platform.',
+    claim_type: 'technical_specification',
+    source_id: 'src_batch1_clay_corporate',
+    evidence_excerpt: 'Clay is a web-based collaborative cloud workspace combining spreadsheet interfaces with serverless enrichment workflows.',
+    verified_at: '2026-11-12',
+    confidence: 'High',
+    publication_status: 'Internal only'
+  },
+  {
+    evidence_id: 'evd_batch1_clay_prod_api_status',
+    entity_type: 'Product',
+    entity_id: 'prod_clay',
+    field_name: 'API_status',
+    claim_value: 'Documented Public API and CLI for workspace table management.',
+    claim_type: 'technical_specification',
+    source_id: 'src_batch1_clay_developers',
+    evidence_excerpt: 'Developers can use the Clay Public API and Clay CLI to programmatically create tables, ingest records, and run enrichment actions.',
+    verified_at: '2026-11-12',
+    confidence: 'High',
+    publication_status: 'Internal only'
+  },
+  {
+    evidence_id: 'evd_batch1_clay_prod_free_status',
+    entity_type: 'Product',
+    entity_id: 'prod_clay',
+    field_name: 'free_plan_status',
+    claim_value: 'Perpetual free tier available with 100 monthly credits/actions.',
+    claim_type: 'capability_statement',
+    source_id: 'src_batch1_clay_pricing',
+    evidence_excerpt: 'Free plan: $0 per month with 100 credits/actions per month, unlimited workspace seats, and core integrations.',
+    verified_at: '2026-11-12',
+    confidence: 'High',
+    publication_status: 'Internal only'
+  },
+  {
+    evidence_id: 'evd_batch1_clay_prod_trial_status',
+    entity_type: 'Product',
+    entity_id: 'prod_clay',
+    field_name: 'trial_status',
+    claim_value: '14-day evaluation trial of Pro capabilities available.',
+    claim_type: 'capability_statement',
+    source_id: 'src_batch1_clay_pricing',
+    evidence_excerpt: 'Try Clay Pro free for 14 days to test advanced enrichment providers, CRM integrations, and Claygent web scraping.',
+    verified_at: '2026-11-12',
+    confidence: 'High',
+    publication_status: 'Internal only'
+  },
+  // Clay Pricing Plans Evidence (Unique per plan)
   {
     evidence_id: 'evd_batch1_clay_prc_free',
     entity_type: 'Pricing',
@@ -1423,40 +1984,79 @@ const fact_evidence = [
     publication_status: 'Internal only'
   },
   {
-    evidence_id: 'evd_batch1_clay_prc_starter',
+    evidence_id: 'evd_batch1_clay_prc_starter_mo',
     entity_type: 'Pricing',
     entity_id: 'prc_clay_starter_monthly',
-    field_name: 'listed_price',
-    claim_value: '149',
+    field_name: 'pricing_status',
+    claim_value: 'Requires verification (conflicting plan definitions and prices between pricing table and FAQ).',
     claim_type: 'pricing_fact',
-    source_id: 'src_batch1_clay_pricing',
-    evidence_excerpt: 'Starter tier: $149/mo billed monthly or $134/mo billed annually ($1,608/yr). Includes 2,000 credits/mo and unlimited seats.',
+    source_id: 'src_batch1_clay_faq_features',
+    evidence_excerpt: 'Official FAQ describes revised tier packaging with separate Actions and Data Credits allowances, conflicting with the static pricing table.',
     verified_at: '2026-11-12',
     confidence: 'High',
     publication_status: 'Internal only'
   },
   {
-    evidence_id: 'evd_batch1_clay_prc_explorer',
+    evidence_id: 'evd_batch1_clay_prc_starter_ann',
+    entity_type: 'Pricing',
+    entity_id: 'prc_clay_starter_annual',
+    field_name: 'pricing_status',
+    claim_value: 'Requires verification (annual commitment discount rates conflict across official pages).',
+    claim_type: 'pricing_fact',
+    source_id: 'src_batch1_clay_faq_cost',
+    evidence_excerpt: 'How much does it cost FAQ explains varying credit/action ratios for annual plans, requiring primary verification before publishing numeric rates.',
+    verified_at: '2026-11-12',
+    confidence: 'High',
+    publication_status: 'Internal only'
+  },
+  {
+    evidence_id: 'evd_batch1_clay_prc_explorer_mo',
     entity_type: 'Pricing',
     entity_id: 'prc_clay_explorer_monthly',
-    field_name: 'listed_price',
-    claim_value: '349',
+    field_name: 'pricing_status',
+    claim_value: 'Requires verification (discrepancy between Explorer and Growth tier packaging).',
     claim_type: 'pricing_fact',
-    source_id: 'src_batch1_clay_pricing',
-    evidence_excerpt: 'Explorer tier: $349/mo billed monthly or $314/mo billed annually ($3,768/yr). Includes 10,000 credits/mo, webhooks, and Claygent AI.',
+    source_id: 'src_batch1_clay_faq_features',
+    evidence_excerpt: 'Newer plans FAQ documents a Growth tier replacing Explorer, introducing separate Actions and Data Credits allowances.',
     verified_at: '2026-11-12',
     confidence: 'High',
     publication_status: 'Internal only'
   },
   {
-    evidence_id: 'evd_batch1_clay_prc_pro',
+    evidence_id: 'evd_batch1_clay_prc_explorer_ann',
+    entity_type: 'Pricing',
+    entity_id: 'prc_clay_explorer_annual',
+    field_name: 'pricing_status',
+    claim_value: 'Requires verification (conflicting annual commitments).',
+    claim_type: 'pricing_fact',
+    source_id: 'src_batch1_clay_faq_cost',
+    evidence_excerpt: 'Annual pricing for Explorer/Growth varies between historical $314/mo rate and revised packaging; requires official checkout verification.',
+    verified_at: '2026-11-12',
+    confidence: 'High',
+    publication_status: 'Internal only'
+  },
+  {
+    evidence_id: 'evd_batch1_clay_prc_pro_mo',
     entity_type: 'Pricing',
     entity_id: 'prc_clay_pro_monthly',
-    field_name: 'listed_price',
-    claim_value: '800',
+    field_name: 'pricing_status',
+    claim_value: 'Requires verification (Pro tier credit consumption vs action quotas).',
     claim_type: 'pricing_fact',
-    source_id: 'src_batch1_clay_pricing',
-    evidence_excerpt: 'Pro tier: $800/mo billed monthly or $720/mo billed annually ($8,640/yr). Includes 25,000 credits/mo, Salesforce/HubSpot sync, and priority support.',
+    source_id: 'src_batch1_clay_faq_features',
+    evidence_excerpt: 'Pro plan packaging is documented with differing credit vs action quotas across available official documentation pages.',
+    verified_at: '2026-11-12',
+    confidence: 'High',
+    publication_status: 'Internal only'
+  },
+  {
+    evidence_id: 'evd_batch1_clay_prc_pro_ann',
+    entity_type: 'Pricing',
+    entity_id: 'prc_clay_pro_annual',
+    field_name: 'pricing_status',
+    claim_value: 'Requires verification (Pro annual discount terms).',
+    claim_type: 'pricing_fact',
+    source_id: 'src_batch1_clay_faq_cost',
+    evidence_excerpt: 'Pro annual rate requires verification against current checkout invoices before publishing.',
     verified_at: '2026-11-12',
     confidence: 'High',
     publication_status: 'Internal only'
@@ -1474,7 +2074,7 @@ const fact_evidence = [
     confidence: 'High',
     publication_status: 'Internal only'
   },
-  // Clay - API & Integrations
+  // Clay Integrations
   {
     evidence_id: 'evd_batch1_clay_api_001',
     entity_type: 'Integration',
@@ -1540,22 +2140,88 @@ const fact_evidence = [
     confidence: 'High',
     publication_status: 'Internal only'
   },
-  // Clay - India Suitability
+  // Clay India Suitability Claims
   {
-    evidence_id: 'evd_batch1_clay_india_001',
+    evidence_id: 'evd_batch1_clay_india_inr_001',
     entity_type: 'IndiaSuitability',
     entity_id: 'prod_clay',
     field_name: 'INR_billing_status',
     claim_value: 'unknown',
     claim_type: 'regional_billing',
     source_id: 'src_batch1_clay_pricing',
-    evidence_excerpt: 'Clay pricing is listed strictly in USD. Cross-border international card payment accepted via Stripe; no documented domestic INR billing or GSTIN capture.',
+    evidence_excerpt: 'Clay pricing is listed strictly in USD. Cross-border international card payment accepted via Stripe; no documented domestic INR billing.',
+    verified_at: '2026-11-12',
+    confidence: 'High',
+    publication_status: 'Internal only'
+  },
+  {
+    evidence_id: 'evd_batch1_clay_india_gst_002',
+    entity_type: 'IndiaSuitability',
+    entity_id: 'prod_clay',
+    field_name: 'GST_invoice_status',
+    claim_value: 'unknown',
+    claim_type: 'regional_billing',
+    source_id: 'src_batch1_clay_pricing',
+    evidence_excerpt: 'No mechanism for capturing Indian GSTIN or issuing compliant Indian B2B tax invoices is documented on public pricing pages.',
+    verified_at: '2026-11-12',
+    confidence: 'High',
+    publication_status: 'Internal only'
+  },
+  {
+    evidence_id: 'evd_batch1_clay_india_supp_003',
+    entity_type: 'IndiaSuitability',
+    entity_id: 'prod_clay',
+    field_name: 'support_region',
+    claim_value: 'US-East & Europe (New York headquarters).',
+    claim_type: 'support_sla',
+    source_id: 'src_batch1_clay_corporate',
+    evidence_excerpt: 'Clay is headquartered in New York, NY, with core customer success and support staff operating primarily in US time zones.',
+    verified_at: '2026-11-12',
+    confidence: 'High',
+    publication_status: 'Internal only'
+  },
+  {
+    evidence_id: 'evd_batch1_clay_india_hours_004',
+    entity_type: 'IndiaSuitability',
+    entity_id: 'prod_clay',
+    field_name: 'support_hours',
+    claim_value: 'US business hours (EST).',
+    claim_type: 'support_sla',
+    source_id: 'src_batch1_clay_corporate',
+    evidence_excerpt: 'Support inquiries and community Slack channels are primarily moderated during standard US business hours (EST).',
+    verified_at: '2026-11-12',
+    confidence: 'High',
+    publication_status: 'Internal only'
+  },
+  {
+    evidence_id: 'evd_batch1_clay_india_cov_005',
+    entity_type: 'IndiaSuitability',
+    entity_id: 'prod_clay',
+    field_name: 'India_data_coverage',
+    claim_value: 'Moderate (Global aggregation with India samples).',
+    claim_type: 'capability_statement',
+    source_id: 'src_batch1_clay_corporate',
+    evidence_excerpt: 'Aggregates 75+ global providers that sample Indian enterprise and technology companies, but lacks direct Indian registrar/MCA filings.',
+    verified_at: '2026-11-12',
+    confidence: 'High',
+    publication_status: 'Internal only'
+  },
+  {
+    evidence_id: 'evd_batch1_clay_india_loc_006',
+    entity_type: 'IndiaSuitability',
+    entity_id: 'prod_clay',
+    field_name: 'local_availability',
+    claim_value: 'Cross-border SaaS (Foreign Entity).',
+    claim_type: 'corporate_identity',
+    source_id: 'src_batch1_clay_terms',
+    evidence_excerpt: 'Clay Software, Inc. is a US Delaware entity with no documented Indian contracting subsidiary.',
     verified_at: '2026-11-12',
     confidence: 'High',
     publication_status: 'Internal only'
   },
 
-  // Instantly - Corporate
+  // --- INSTANTLY ---
+  // Vendor Corporate & Legal
   {
     evidence_id: 'evd_batch1_instantly_corp_001',
     entity_type: 'Vendor',
@@ -1569,9 +2235,9 @@ const fact_evidence = [
     confidence: 'High',
     publication_status: 'Internal only'
   },
-  // Instantly - Product
+  // Product Fields
   {
-    evidence_id: 'evd_batch1_instantly_prod_001',
+    evidence_id: 'evd_batch1_instantly_prod_desc',
     entity_type: 'Product',
     entity_id: 'prod_instantly',
     field_name: 'product_description',
@@ -1583,48 +2249,166 @@ const fact_evidence = [
     confidence: 'High',
     publication_status: 'Internal only'
   },
-  // Instantly - Pricing
   {
-    evidence_id: 'evd_batch1_instantly_prc_growth',
+    evidence_id: 'evd_batch1_instantly_prod_usecases',
+    entity_type: 'Product',
+    entity_id: 'prod_instantly',
+    field_name: 'primary_use_cases',
+    claim_value: 'Multi-inbox cold email campaigns, automated deliverability warmup, sales lead management, B2B lead search, and unified reply inbox.',
+    claim_type: 'capability_statement',
+    source_id: 'src_batch1_instantly_corporate',
+    evidence_excerpt: 'Scale cold email campaigns with unlimited sender accounts, automate domain warmup, search B2B leads, and handle replies in one unibox.',
+    verified_at: '2026-11-12',
+    confidence: 'High',
+    publication_status: 'Internal only'
+  },
+  {
+    evidence_id: 'evd_batch1_instantly_prod_segments',
+    entity_type: 'Product',
+    entity_id: 'prod_instantly',
+    field_name: 'target_customer_segments',
+    claim_value: 'Early-stage startup sales teams, scaling outbound organizations, and lead generation agencies.',
+    claim_type: 'capability_statement',
+    source_id: 'src_batch1_instantly_corporate',
+    evidence_excerpt: 'Tailored for SDRs, founders doing outbound, growth agencies managing multiple client inboxes, and scaleup sales teams.',
+    verified_at: '2026-11-12',
+    confidence: 'High',
+    publication_status: 'Internal only'
+  },
+  {
+    evidence_id: 'evd_batch1_instantly_prod_deploy',
+    entity_type: 'Product',
+    entity_id: 'prod_instantly',
+    field_name: 'deployment_type',
+    claim_value: 'Cloud / SaaS platform with distributed email sending infrastructure.',
+    claim_type: 'technical_specification',
+    source_id: 'src_batch1_instantly_corporate',
+    evidence_excerpt: 'Instantly is a cloud-based sales outreach platform that connects to cloud email providers via OAuth, SMTP, and IMAP.',
+    verified_at: '2026-11-12',
+    confidence: 'High',
+    publication_status: 'Internal only'
+  },
+  {
+    evidence_id: 'evd_batch1_instantly_prod_api_status',
+    entity_type: 'Product',
+    entity_id: 'prod_instantly',
+    field_name: 'API_status',
+    claim_value: 'Documented Public REST API v2.',
+    claim_type: 'technical_specification',
+    source_id: 'src_batch1_instantly_api',
+    evidence_excerpt: 'Developer portal documents REST API v2 endpoints for campaign operations, lead management, and sender account health checks.',
+    verified_at: '2026-11-12',
+    confidence: 'High',
+    publication_status: 'Internal only'
+  },
+  {
+    evidence_id: 'evd_batch1_instantly_prod_free_status',
+    entity_type: 'Product',
+    entity_id: 'prod_instantly',
+    field_name: 'free_plan_status',
+    claim_value: 'Unavailable (no perpetual free sending tier).',
+    claim_type: 'capability_statement',
+    source_id: 'src_batch1_instantly_pricing',
+    evidence_excerpt: 'Instantly requires an active paid subscription for recurring campaign sending; no perpetual free plan is offered.',
+    verified_at: '2026-11-12',
+    confidence: 'High',
+    publication_status: 'Internal only'
+  },
+  {
+    evidence_id: 'evd_batch1_instantly_prod_trial_status',
+    entity_type: 'Product',
+    entity_id: 'prod_instantly',
+    field_name: 'trial_status',
+    claim_value: '14-day free trial available.',
+    claim_type: 'capability_statement',
+    source_id: 'src_batch1_instantly_pricing',
+    evidence_excerpt: 'New users receive a 14-day free evaluation trial to connect inboxes, test warmup, and send sample campaigns.',
+    verified_at: '2026-11-12',
+    confidence: 'High',
+    publication_status: 'Internal only'
+  },
+  // Instantly Pricing Plans Evidence (Unique per plan)
+  // Outreach Family
+  {
+    evidence_id: 'evd_batch1_instantly_prc_growth_mo',
     entity_type: 'Pricing',
     entity_id: 'prc_instantly_growth_monthly',
     field_name: 'listed_price',
     claim_value: '37',
     claim_type: 'pricing_fact',
     source_id: 'src_batch1_instantly_pricing',
-    evidence_excerpt: 'Growth plan: $37/mo billed monthly or $30/mo billed annually ($360/yr). Unlimited email accounts, 1,000 active leads, 5,000 emails/mo, and automated warmup.',
+    evidence_excerpt: 'Growth monthly plan is listed at $37/mo. Includes unlimited email accounts, 1,000 active leads, and 5,000 emails/mo.',
     verified_at: '2026-11-12',
     confidence: 'High',
     publication_status: 'Internal only'
   },
   {
-    evidence_id: 'evd_batch1_instantly_prc_hypergrowth',
+    evidence_id: 'evd_batch1_instantly_prc_growth_ann',
+    entity_type: 'Pricing',
+    entity_id: 'prc_instantly_growth_annual',
+    field_name: 'listed_price',
+    claim_value: '30',
+    claim_type: 'pricing_fact',
+    source_id: 'src_batch1_instantly_pricing',
+    evidence_excerpt: 'Growth annual plan is listed at $30/mo (billed annually at $360/yr).',
+    verified_at: '2026-11-12',
+    confidence: 'High',
+    publication_status: 'Internal only'
+  },
+  {
+    evidence_id: 'evd_batch1_instantly_prc_hyper_mo',
     entity_type: 'Pricing',
     entity_id: 'prc_instantly_hypergrowth_monthly',
     field_name: 'listed_price',
     claim_value: '97',
     claim_type: 'pricing_fact',
     source_id: 'src_batch1_instantly_pricing',
-    evidence_excerpt: 'Hypergrowth plan: $97/mo billed monthly or $77.60/mo billed annually ($931.20/yr). Unlimited email accounts, 25,000 active leads, 100,000 emails/mo.',
+    evidence_excerpt: 'Hypergrowth monthly plan is listed at $97/mo. Includes unlimited accounts, 25,000 active leads, and 100,000 emails/mo.',
     verified_at: '2026-11-12',
     confidence: 'High',
     publication_status: 'Internal only'
   },
   {
-    evidence_id: 'evd_batch1_instantly_prc_lightspeed',
+    evidence_id: 'evd_batch1_instantly_prc_hyper_ann',
+    entity_type: 'Pricing',
+    entity_id: 'prc_instantly_hypergrowth_annual',
+    field_name: 'listed_price',
+    claim_value: '77.6',
+    claim_type: 'pricing_fact',
+    source_id: 'src_batch1_instantly_pricing',
+    evidence_excerpt: 'Hypergrowth annual plan is listed at $77.60/mo (billed annually at $931.20/yr).',
+    verified_at: '2026-11-12',
+    confidence: 'High',
+    publication_status: 'Internal only'
+  },
+  {
+    evidence_id: 'evd_batch1_instantly_prc_light_mo',
     entity_type: 'Pricing',
     entity_id: 'prc_instantly_lightspeed_monthly',
     field_name: 'listed_price',
     claim_value: '358',
     claim_type: 'pricing_fact',
     source_id: 'src_batch1_instantly_pricing',
-    evidence_excerpt: 'Light Speed plan: $358/mo billed monthly or $286/mo billed annually ($3,432/yr). Unlimited email accounts, 100,000 active leads, 500,000 emails/mo.',
+    evidence_excerpt: 'Light Speed monthly plan is listed at $358/mo for 100,000 active leads and 500,000 emails/mo.',
     verified_at: '2026-11-12',
     confidence: 'High',
     publication_status: 'Internal only'
   },
   {
-    evidence_id: 'evd_batch1_instantly_prc_enterprise',
+    evidence_id: 'evd_batch1_instantly_prc_light_ann',
+    entity_type: 'Pricing',
+    entity_id: 'prc_instantly_lightspeed_annual',
+    field_name: 'listed_price',
+    claim_value: '286',
+    claim_type: 'pricing_fact',
+    source_id: 'src_batch1_instantly_pricing',
+    evidence_excerpt: 'Light Speed annual plan is listed at $286/mo (billed annually at $3,432/yr).',
+    verified_at: '2026-11-12',
+    confidence: 'High',
+    publication_status: 'Internal only'
+  },
+  {
+    evidence_id: 'evd_batch1_instantly_prc_ent',
     entity_type: 'Pricing',
     entity_id: 'prc_instantly_enterprise',
     field_name: 'pricing_status',
@@ -1636,13 +2420,92 @@ const fact_evidence = [
     confidence: 'High',
     publication_status: 'Internal only'
   },
-  // Instantly - API & Integrations
+  // Lead Finder Family
+  {
+    evidence_id: 'evd_batch1_instantly_prc_leads_gw_mo',
+    entity_type: 'Pricing',
+    entity_id: 'prc_instantly_leads_growth_monthly',
+    field_name: 'listed_price',
+    claim_value: '47',
+    claim_type: 'pricing_fact',
+    source_id: 'src_batch1_instantly_pricing',
+    evidence_excerpt: 'Lead Finder Growth Leads is listed at $47/month for 1,000 verified search credits.',
+    verified_at: '2026-11-12',
+    confidence: 'High',
+    publication_status: 'Internal only'
+  },
+  {
+    evidence_id: 'evd_batch1_instantly_prc_leads_gw_ann',
+    entity_type: 'Pricing',
+    entity_id: 'prc_instantly_leads_growth_annual',
+    field_name: 'listed_price',
+    claim_value: '37.6',
+    claim_type: 'pricing_fact',
+    source_id: 'src_batch1_instantly_pricing',
+    evidence_excerpt: 'Lead Finder Growth Leads annual plan is listed at $37.60/month (billed annually at $451.20/yr).',
+    verified_at: '2026-11-12',
+    confidence: 'High',
+    publication_status: 'Internal only'
+  },
+  {
+    evidence_id: 'evd_batch1_instantly_prc_leads_ss_mo',
+    entity_type: 'Pricing',
+    entity_id: 'prc_instantly_leads_supersonic_monthly',
+    field_name: 'listed_price',
+    claim_value: '97',
+    claim_type: 'pricing_fact',
+    source_id: 'src_batch1_instantly_pricing',
+    evidence_excerpt: 'Lead Finder Supersonic Leads is listed at $97/month for 4,500 verified search credits.',
+    verified_at: '2026-11-12',
+    confidence: 'High',
+    publication_status: 'Internal only'
+  },
+  {
+    evidence_id: 'evd_batch1_instantly_prc_leads_ss_ann',
+    entity_type: 'Pricing',
+    entity_id: 'prc_instantly_leads_supersonic_annual',
+    field_name: 'listed_price',
+    claim_value: '77.6',
+    claim_type: 'pricing_fact',
+    source_id: 'src_batch1_instantly_pricing',
+    evidence_excerpt: 'Lead Finder Supersonic Leads annual plan is listed at $77.60/month (billed annually at $931.20/yr).',
+    verified_at: '2026-11-12',
+    confidence: 'High',
+    publication_status: 'Internal only'
+  },
+  {
+    evidence_id: 'evd_batch1_instantly_prc_leads_hy_mo',
+    entity_type: 'Pricing',
+    entity_id: 'prc_instantly_leads_hyper_monthly',
+    field_name: 'listed_price',
+    claim_value: '197',
+    claim_type: 'pricing_fact',
+    source_id: 'src_batch1_instantly_pricing',
+    evidence_excerpt: 'Lead Finder Hyper Leads is listed at $197/month for 10,000 verified search credits.',
+    verified_at: '2026-11-12',
+    confidence: 'High',
+    publication_status: 'Internal only'
+  },
+  {
+    evidence_id: 'evd_batch1_instantly_prc_leads_hy_ann',
+    entity_type: 'Pricing',
+    entity_id: 'prc_instantly_leads_hyper_annual',
+    field_name: 'listed_price',
+    claim_value: '157.6',
+    claim_type: 'pricing_fact',
+    source_id: 'src_batch1_instantly_pricing',
+    evidence_excerpt: 'Lead Finder Hyper Leads annual plan is listed at $157.60/month (billed annually at $1,891.20/yr).',
+    verified_at: '2026-11-12',
+    confidence: 'High',
+    publication_status: 'Internal only'
+  },
+  // Instantly Integrations
   {
     evidence_id: 'evd_batch1_instantly_api_001',
     entity_type: 'Integration',
     entity_id: 'int_instantly_api',
     field_name: 'integration_type',
-    claim_value: 'Instantly REST API v2 provides authenticated programmatic access to manage campaigns, leads, and account analytics.',
+    claim_value: 'Instantly REST API v2 provides authenticated programmatic access to manage campaigns, leads, and analytics.',
     claim_type: 'technical_specification',
     source_id: 'src_batch1_instantly_api',
     evidence_excerpt: 'Instantly API v2 documentation outlines REST endpoints for creating and pausing campaigns, adding leads, and querying sender mailbox status.',
@@ -1676,28 +2539,94 @@ const fact_evidence = [
     confidence: 'High',
     publication_status: 'Internal only'
   },
-  // Instantly - India Suitability
+  // Instantly India Suitability Claims
   {
-    evidence_id: 'evd_batch1_instantly_india_001',
+    evidence_id: 'evd_batch1_instantly_india_inr_001',
     entity_type: 'IndiaSuitability',
     entity_id: 'prod_instantly',
     field_name: 'INR_billing_status',
     claim_value: 'unknown',
     claim_type: 'regional_billing',
     source_id: 'src_batch1_instantly_pricing',
-    evidence_excerpt: 'Pricing is listed only in USD. Payments are processed cross-border via international credit card with no published Indian GSTIN invoice workflow.',
+    evidence_excerpt: 'Pricing is listed only in USD. Payments are processed cross-border via international credit card with no published Indian INR checkout option.',
+    verified_at: '2026-11-12',
+    confidence: 'High',
+    publication_status: 'Internal only'
+  },
+  {
+    evidence_id: 'evd_batch1_instantly_india_gst_002',
+    entity_type: 'IndiaSuitability',
+    entity_id: 'prod_instantly',
+    field_name: 'GST_invoice_status',
+    claim_value: 'unknown',
+    claim_type: 'regional_billing',
+    source_id: 'src_batch1_instantly_pricing',
+    evidence_excerpt: 'No provision for recording Indian buyer GSTIN or receiving compliant Indian GST invoices is documented on public pricing pages.',
+    verified_at: '2026-11-12',
+    confidence: 'High',
+    publication_status: 'Internal only'
+  },
+  {
+    evidence_id: 'evd_batch1_instantly_india_supp_003',
+    entity_type: 'IndiaSuitability',
+    entity_id: 'prod_instantly',
+    field_name: 'support_region',
+    claim_value: 'Global distributed support team.',
+    claim_type: 'support_sla',
+    source_id: 'src_batch1_instantly_corporate',
+    evidence_excerpt: 'Customer success and support representatives operate in a distributed global team covering European and North American time zones.',
+    verified_at: '2026-11-12',
+    confidence: 'High',
+    publication_status: 'Internal only'
+  },
+  {
+    evidence_id: 'evd_batch1_instantly_india_hours_004',
+    entity_type: 'IndiaSuitability',
+    entity_id: 'prod_instantly',
+    field_name: 'support_hours',
+    claim_value: '24x7 email ticket and in-app chat support.',
+    claim_type: 'support_sla',
+    source_id: 'src_batch1_instantly_corporate',
+    evidence_excerpt: 'Support is accessible 24/7 via in-app messenger chat and email ticketing queue.',
+    verified_at: '2026-11-12',
+    confidence: 'High',
+    publication_status: 'Internal only'
+  },
+  {
+    evidence_id: 'evd_batch1_instantly_india_cov_005',
+    entity_type: 'IndiaSuitability',
+    entity_id: 'prod_instantly',
+    field_name: 'India_data_coverage',
+    claim_value: 'Not applicable (sales outreach engine).',
+    claim_type: 'capability_statement',
+    source_id: 'src_batch1_instantly_corporate',
+    evidence_excerpt: 'Core product is an outbound engagement engine; Lead Finder database has global coverage without explicit local Indian registry verification.',
+    verified_at: '2026-11-12',
+    confidence: 'High',
+    publication_status: 'Internal only'
+  },
+  {
+    evidence_id: 'evd_batch1_instantly_india_loc_006',
+    entity_type: 'IndiaSuitability',
+    entity_id: 'prod_instantly',
+    field_name: 'local_availability',
+    claim_value: 'Cross-border SaaS (Foreign Entity).',
+    claim_type: 'corporate_identity',
+    source_id: 'src_batch1_instantly_terms',
+    evidence_excerpt: 'Instantly Technologies Inc. is a US corporation contracting cross-border with international customers.',
     verified_at: '2026-11-12',
     confidence: 'High',
     publication_status: 'Internal only'
   },
 
-  // Pabbly Connect - Corporate
+  // --- PABBLY CONNECT ---
+  // Vendor Corporate & Legal
   {
     evidence_id: 'evd_batch1_pabbly_corp_001',
     entity_type: 'Vendor',
     entity_id: 'ven_magnet_brains',
     field_name: 'vendor_name',
-    claim_value: 'Magnet Brains Software Technology Pvt. Ltd. is a bootstrapped Indian software company based in Bhopal, Madhya Pradesh.',
+    claim_value: 'Magnet Brains Software Technology Pvt. Ltd. is an Indian software company based in Bhopal, Madhya Pradesh.',
     claim_type: 'corporate_identity',
     source_id: 'src_batch1_pabbly_terms',
     evidence_excerpt: 'Pabbly Connect is owned and operated by Magnet Brains Software Technology Pvt. Ltd., registered in Bhopal, Madhya Pradesh, India.',
@@ -1705,9 +2634,22 @@ const fact_evidence = [
     confidence: 'High',
     publication_status: 'Internal only'
   },
-  // Pabbly Connect - Product
   {
-    evidence_id: 'evd_batch1_pabbly_prod_001',
+    evidence_id: 'evd_batch1_pabbly_legal_002',
+    entity_type: 'Vendor',
+    entity_id: 'ven_magnet_brains',
+    field_name: 'associated_legal_entities',
+    claim_value: 'MagnetBrains LLC is identified in terms as a co-operating US entity alongside the Indian operating company.',
+    claim_type: 'corporate_identity',
+    source_id: 'src_batch1_pabbly_terms',
+    evidence_excerpt: 'Terms and Conditions state services may be contracted and billed via MagnetBrains LLC (US) or Magnet Brains Software Technology Pvt. Ltd. (India).',
+    verified_at: '2026-11-12',
+    confidence: 'High',
+    publication_status: 'Internal only'
+  },
+  // Product Fields
+  {
+    evidence_id: 'evd_batch1_pabbly_prod_desc',
     entity_type: 'Product',
     entity_id: 'prod_pabbly_connect',
     field_name: 'product_description',
@@ -1719,7 +2661,85 @@ const fact_evidence = [
     confidence: 'High',
     publication_status: 'Internal only'
   },
-  // Pabbly Connect - Pricing
+  {
+    evidence_id: 'evd_batch1_pabbly_prod_usecases',
+    entity_type: 'Product',
+    entity_id: 'prod_pabbly_connect',
+    field_name: 'primary_use_cases',
+    claim_value: 'Multi-step app automation, webhook ingestion and routing, CRM lead synchronization, automated billing triggers, and e-commerce processing.',
+    claim_type: 'capability_statement',
+    source_id: 'src_batch1_pabbly_product',
+    evidence_excerpt: 'Connect forms, CRMs, payment gateways, and spreadsheets into automated multi-step event triggers without manual code.',
+    verified_at: '2026-11-12',
+    confidence: 'High',
+    publication_status: 'Internal only'
+  },
+  {
+    evidence_id: 'evd_batch1_pabbly_prod_segments',
+    entity_type: 'Product',
+    entity_id: 'prod_pabbly_connect',
+    field_name: 'target_customer_segments',
+    claim_value: 'Early-stage startups, growth companies, agencies, and automation consultants seeking cost-effective Zapier alternatives.',
+    claim_type: 'capability_statement',
+    source_id: 'src_batch1_pabbly_product',
+    evidence_excerpt: 'Popular among digital marketing agencies, e-commerce stores, bootstrapped startups, and automation freelancers.',
+    verified_at: '2026-11-12',
+    confidence: 'High',
+    publication_status: 'Internal only'
+  },
+  {
+    evidence_id: 'evd_batch1_pabbly_prod_deploy',
+    entity_type: 'Product',
+    entity_id: 'prod_pabbly_connect',
+    field_name: 'deployment_type',
+    claim_value: 'Cloud / SaaS iPaaS platform.',
+    claim_type: 'technical_specification',
+    source_id: 'src_batch1_pabbly_product',
+    evidence_excerpt: 'Pabbly Connect is hosted in the cloud, managing webhook listeners and execution workers on automated cloud infrastructure.',
+    verified_at: '2026-11-12',
+    confidence: 'High',
+    publication_status: 'Internal only'
+  },
+  {
+    evidence_id: 'evd_batch1_pabbly_prod_api_status',
+    entity_type: 'Product',
+    entity_id: 'prod_pabbly_connect',
+    field_name: 'API_status',
+    claim_value: 'No API / Undocumented (platform provides webhook endpoints, not a public REST API for workflow management).',
+    claim_type: 'technical_specification',
+    source_id: 'src_batch1_pabbly_docs',
+    evidence_excerpt: 'Developer documentation covers webhook trigger formats and custom app connectors, but does not provide an external platform management API.',
+    verified_at: '2026-11-12',
+    confidence: 'High',
+    publication_status: 'Internal only'
+  },
+  {
+    evidence_id: 'evd_batch1_pabbly_prod_free_status',
+    entity_type: 'Product',
+    entity_id: 'prod_pabbly_connect',
+    field_name: 'free_plan_status',
+    claim_value: 'Perpetual free tier offering 100 tasks/month.',
+    claim_type: 'capability_statement',
+    source_id: 'src_batch1_pabbly_pricing',
+    evidence_excerpt: 'Free plan: $0 per month with 100 tasks renewed monthly, unlimited workflows, and free internal tasks.',
+    verified_at: '2026-11-12',
+    confidence: 'High',
+    publication_status: 'Internal only'
+  },
+  {
+    evidence_id: 'evd_batch1_pabbly_prod_trial_status',
+    entity_type: 'Product',
+    entity_id: 'prod_pabbly_connect',
+    field_name: 'trial_status',
+    claim_value: 'Free trial available via free plan signup.',
+    claim_type: 'capability_statement',
+    source_id: 'src_batch1_pabbly_pricing',
+    evidence_excerpt: 'Sign up for free without a credit card to immediately build workflows and test integrations with 100 free tasks.',
+    verified_at: '2026-11-12',
+    confidence: 'High',
+    publication_status: 'Internal only'
+  },
+  // Pabbly Pricing Plans Evidence (Unique per plan)
   {
     evidence_id: 'evd_batch1_pabbly_prc_free',
     entity_type: 'Pricing',
@@ -1734,45 +2754,84 @@ const fact_evidence = [
     publication_status: 'Internal only'
   },
   {
-    evidence_id: 'evd_batch1_pabbly_prc_std',
+    evidence_id: 'evd_batch1_pabbly_prc_std_mo',
     entity_type: 'Pricing',
     entity_id: 'prc_pabbly_standard_monthly',
     field_name: 'listed_price',
     claim_value: '19',
     claim_type: 'pricing_fact',
     source_id: 'src_batch1_pabbly_pricing',
-    evidence_excerpt: 'Standard plan: $19/mo billed monthly or $16/mo billed annually ($192/yr). Includes 12,000 tasks/month and unlimited workflows.',
+    evidence_excerpt: 'Standard monthly plan is listed at $19/mo for 12,000 tasks/month and unlimited workflows.',
     verified_at: '2026-11-12',
     confidence: 'High',
     publication_status: 'Internal only'
   },
   {
-    evidence_id: 'evd_batch1_pabbly_prc_pro',
+    evidence_id: 'evd_batch1_pabbly_prc_std_ann',
+    entity_type: 'Pricing',
+    entity_id: 'prc_pabbly_standard_annual',
+    field_name: 'listed_price',
+    claim_value: '16',
+    claim_type: 'pricing_fact',
+    source_id: 'src_batch1_pabbly_pricing',
+    evidence_excerpt: 'Standard annual plan is listed at $16/mo (billed annually at $192/yr) for 12,000 tasks/month.',
+    verified_at: '2026-11-12',
+    confidence: 'High',
+    publication_status: 'Internal only'
+  },
+  {
+    evidence_id: 'evd_batch1_pabbly_prc_pro_mo',
     entity_type: 'Pricing',
     entity_id: 'prc_pabbly_pro_monthly',
     field_name: 'listed_price',
     claim_value: '39',
     claim_type: 'pricing_fact',
     source_id: 'src_batch1_pabbly_pricing',
-    evidence_excerpt: 'Pro plan: $39/mo billed monthly or $33/mo billed annually ($396/yr). Includes 24,000 tasks/month and unlimited workflows.',
+    evidence_excerpt: 'Pro monthly plan is listed at $39/mo for 24,000 tasks/month and multi-step workflows.',
     verified_at: '2026-11-12',
     confidence: 'High',
     publication_status: 'Internal only'
   },
   {
-    evidence_id: 'evd_batch1_pabbly_prc_ult',
+    evidence_id: 'evd_batch1_pabbly_prc_pro_ann',
+    entity_type: 'Pricing',
+    entity_id: 'prc_pabbly_pro_annual',
+    field_name: 'listed_price',
+    claim_value: '33',
+    claim_type: 'pricing_fact',
+    source_id: 'src_batch1_pabbly_pricing',
+    evidence_excerpt: 'Pro annual plan is listed at $33/mo (billed annually at $396/yr) for 24,000 tasks/month.',
+    verified_at: '2026-11-12',
+    confidence: 'High',
+    publication_status: 'Internal only'
+  },
+  {
+    evidence_id: 'evd_batch1_pabbly_prc_ult_mo',
     entity_type: 'Pricing',
     entity_id: 'prc_pabbly_ultimate_monthly',
     field_name: 'listed_price',
     claim_value: '79',
     claim_type: 'pricing_fact',
     source_id: 'src_batch1_pabbly_pricing',
-    evidence_excerpt: 'Ultimate plan: $79/mo billed monthly or $66/mo billed annually ($792/yr). Includes 50,000 tasks/month and auto-retry workflow recovery.',
+    evidence_excerpt: 'Ultimate monthly plan is listed at $79/mo for 50,000 tasks/month, auto-retry, and folder management.',
     verified_at: '2026-11-12',
     confidence: 'High',
     publication_status: 'Internal only'
   },
-  // Pabbly Connect - API & Integrations
+  {
+    evidence_id: 'evd_batch1_pabbly_prc_ult_ann',
+    entity_type: 'Pricing',
+    entity_id: 'prc_pabbly_ultimate_annual',
+    field_name: 'listed_price',
+    claim_value: '66',
+    claim_type: 'pricing_fact',
+    source_id: 'src_batch1_pabbly_pricing',
+    evidence_excerpt: 'Ultimate annual plan is listed at $66/mo (billed annually at $792/yr) for 50,000 tasks/month.',
+    verified_at: '2026-11-12',
+    confidence: 'High',
+    publication_status: 'Internal only'
+  },
+  // Pabbly Integrations
   {
     evidence_id: 'evd_batch1_pabbly_int_001',
     entity_type: 'Integration',
@@ -1812,22 +2871,88 @@ const fact_evidence = [
     confidence: 'High',
     publication_status: 'Internal only'
   },
-  // Pabbly Connect - India Suitability
+  // Pabbly India Suitability Claims
   {
-    evidence_id: 'evd_batch1_pabbly_india_001',
+    evidence_id: 'evd_batch1_pabbly_india_inr_001',
     entity_type: 'IndiaSuitability',
     entity_id: 'prod_pabbly_connect',
     field_name: 'INR_billing_status',
     claim_value: 'confirmed',
     claim_type: 'regional_billing',
+    source_id: 'src_batch1_pabbly_pricing',
+    evidence_excerpt: 'Direct INR domestic payment options via UPI, net banking, and Indian debit/credit cards are available for Indian buyers.',
+    verified_at: '2026-11-12',
+    confidence: 'High',
+    publication_status: 'Internal only'
+  },
+  {
+    evidence_id: 'evd_batch1_pabbly_india_gst_002',
+    entity_type: 'IndiaSuitability',
+    entity_id: 'prod_pabbly_connect',
+    field_name: 'GST_invoice_status',
+    claim_value: 'confirmed',
+    claim_type: 'regional_billing',
     source_id: 'src_batch1_pabbly_terms',
-    evidence_excerpt: 'Magnet Brains Software Technology Pvt. Ltd. operates directly in India, accepts INR payments via domestic UPI and netbanking, and issues valid GST invoices.',
+    evidence_excerpt: 'Magnet Brains Software Technology Pvt. Ltd. provides GST tax invoices carrying the customer GSTIN upon checkout.',
+    verified_at: '2026-11-12',
+    confidence: 'High',
+    publication_status: 'Internal only'
+  },
+  {
+    evidence_id: 'evd_batch1_pabbly_india_supp_003',
+    entity_type: 'IndiaSuitability',
+    entity_id: 'prod_pabbly_connect',
+    field_name: 'support_region',
+    claim_value: 'India / APAC (headquarters in Bhopal, Madhya Pradesh).',
+    claim_type: 'support_sla',
+    source_id: 'src_batch1_pabbly_corporate',
+    evidence_excerpt: 'Core customer support team and engineering staff are based at corporate offices in Bhopal, Madhya Pradesh, India.',
+    verified_at: '2026-11-12',
+    confidence: 'High',
+    publication_status: 'Internal only'
+  },
+  {
+    evidence_id: 'evd_batch1_pabbly_india_hours_004',
+    entity_type: 'IndiaSuitability',
+    entity_id: 'prod_pabbly_connect',
+    field_name: 'support_hours',
+    claim_value: '24x5 IST business hours.',
+    claim_type: 'support_sla',
+    source_id: 'src_batch1_pabbly_corporate',
+    evidence_excerpt: 'Support forum and ticketing response queues operate during standard Indian business hours (IST).',
+    verified_at: '2026-11-12',
+    confidence: 'High',
+    publication_status: 'Internal only'
+  },
+  {
+    evidence_id: 'evd_batch1_pabbly_india_cov_005',
+    entity_type: 'IndiaSuitability',
+    entity_id: 'prod_pabbly_connect',
+    field_name: 'India_data_coverage',
+    claim_value: 'Not applicable (integration iPaaS).',
+    claim_type: 'capability_statement',
+    source_id: 'src_batch1_pabbly_product',
+    evidence_excerpt: 'Pabbly Connect is an event routing platform that does not maintain or license contact database records.',
+    verified_at: '2026-11-12',
+    confidence: 'High',
+    publication_status: 'Internal only'
+  },
+  {
+    evidence_id: 'evd_batch1_pabbly_india_loc_006',
+    entity_type: 'IndiaSuitability',
+    entity_id: 'prod_pabbly_connect',
+    field_name: 'local_availability',
+    claim_value: 'Direct Indian Legal Entity (Magnet Brains Software Technology Pvt. Ltd.).',
+    claim_type: 'corporate_identity',
+    source_id: 'src_batch1_pabbly_terms',
+    evidence_excerpt: 'Magnet Brains Software Technology Pvt. Ltd. is an incorporated Indian entity executing contracts with Indian customers.',
     verified_at: '2026-11-12',
     confidence: 'High',
     publication_status: 'Internal only'
   },
 
-  // Mixpanel - Corporate
+  // --- MIXPANEL ---
+  // Vendor Corporate & Legal
   {
     evidence_id: 'evd_batch1_mixpanel_corp_001',
     entity_type: 'Vendor',
@@ -1841,9 +2966,9 @@ const fact_evidence = [
     confidence: 'High',
     publication_status: 'Internal only'
   },
-  // Mixpanel - Product
+  // Product Fields
   {
-    evidence_id: 'evd_batch1_mixpanel_prod_001',
+    evidence_id: 'evd_batch1_mixpanel_prod_desc',
     entity_type: 'Product',
     entity_id: 'prod_mixpanel',
     field_name: 'product_description',
@@ -1855,7 +2980,85 @@ const fact_evidence = [
     confidence: 'High',
     publication_status: 'Internal only'
   },
-  // Mixpanel - Pricing
+  {
+    evidence_id: 'evd_batch1_mixpanel_prod_usecases',
+    entity_type: 'Product',
+    entity_id: 'prod_mixpanel',
+    field_name: 'primary_use_cases',
+    claim_value: 'User journey funnels, cohort retention, feature adoption, session replay analysis, and A/B test impact tracking.',
+    claim_type: 'capability_statement',
+    source_id: 'src_batch1_mixpanel_corporate',
+    evidence_excerpt: 'Analyze user funnels, measure product release adoption, track long-term retention cohorts, and inspect qualitative session replays.',
+    verified_at: '2026-11-12',
+    confidence: 'High',
+    publication_status: 'Internal only'
+  },
+  {
+    evidence_id: 'evd_batch1_mixpanel_prod_segments',
+    entity_type: 'Product',
+    entity_id: 'prod_mixpanel',
+    field_name: 'target_customer_segments',
+    claim_value: 'Early-stage startups, growth scaleups, mid-market product teams, and enterprise digital organizations.',
+    claim_type: 'capability_statement',
+    source_id: 'src_batch1_mixpanel_corporate',
+    evidence_excerpt: 'Used by tech startups from launch to enterprise digital teams analyzing millions of monthly events.',
+    verified_at: '2026-11-12',
+    confidence: 'High',
+    publication_status: 'Internal only'
+  },
+  {
+    evidence_id: 'evd_batch1_mixpanel_prod_deploy',
+    entity_type: 'Product',
+    entity_id: 'prod_mixpanel',
+    field_name: 'deployment_type',
+    claim_value: 'Cloud / SaaS analytical platform with global ingestion endpoints.',
+    claim_type: 'technical_specification',
+    source_id: 'src_batch1_mixpanel_corporate',
+    evidence_excerpt: 'Mixpanel is hosted in scalable cloud environments with dedicated US and EU data residency storage options.',
+    verified_at: '2026-11-12',
+    confidence: 'High',
+    publication_status: 'Internal only'
+  },
+  {
+    evidence_id: 'evd_batch1_mixpanel_prod_api_status',
+    entity_type: 'Product',
+    entity_id: 'prod_mixpanel',
+    field_name: 'API_status',
+    claim_value: 'Documented Public API covering Ingestion, JQL Query, and Raw Data Export.',
+    claim_type: 'technical_specification',
+    source_id: 'src_batch1_mixpanel_docs',
+    evidence_excerpt: 'Developer documentation provides REST APIs for high-volume event ingestion, raw event exports, and analytical queries.',
+    verified_at: '2026-11-12',
+    confidence: 'High',
+    publication_status: 'Internal only'
+  },
+  {
+    evidence_id: 'evd_batch1_mixpanel_prod_free_status',
+    entity_type: 'Product',
+    entity_id: 'prod_mixpanel',
+    field_name: 'free_plan_status',
+    claim_value: 'Available (perpetual free plan for up to 1,000,000 monthly events or 1k MTUs).',
+    claim_type: 'capability_statement',
+    source_id: 'src_batch1_mixpanel_pricing',
+    evidence_excerpt: 'Free plan: $0 per month with up to 1,000,000 events/month, unlimited data history, and core reports.',
+    verified_at: '2026-11-12',
+    confidence: 'High',
+    publication_status: 'Internal only'
+  },
+  {
+    evidence_id: 'evd_batch1_mixpanel_prod_trial_status',
+    entity_type: 'Product',
+    entity_id: 'prod_mixpanel',
+    field_name: 'trial_status',
+    claim_value: 'Free trial of Growth features available upon evaluation request.',
+    claim_type: 'capability_statement',
+    source_id: 'src_batch1_mixpanel_pricing',
+    evidence_excerpt: 'Evaluate Growth features with trial access for higher event volumes and custom alerts.',
+    verified_at: '2026-11-12',
+    confidence: 'High',
+    publication_status: 'Internal only'
+  },
+  // Mixpanel Pricing Plans Evidence (Unique per plan)
   {
     evidence_id: 'evd_batch1_mixpanel_prc_free',
     entity_type: 'Pricing',
@@ -1864,44 +3067,109 @@ const fact_evidence = [
     claim_value: '0',
     claim_type: 'pricing_fact',
     source_id: 'src_batch1_mixpanel_pricing',
-    evidence_excerpt: 'Free plan: $0 per month with up to 20 million monthly events (or 1,000 monthly tracked users) and unlimited data history.',
+    evidence_excerpt: 'Free plan: $0 per month with up to 1,000,000 monthly events (or 1,000 monthly tracked users) and unlimited data history.',
     verified_at: '2026-11-12',
     confidence: 'High',
     publication_status: 'Internal only'
   },
   {
-    evidence_id: 'evd_batch1_mixpanel_prc_growth',
+    evidence_id: 'evd_batch1_mixpanel_prc_growth_10k_mo',
     entity_type: 'Pricing',
-    entity_id: 'prc_mixpanel_growth_monthly',
+    entity_id: 'prc_mixpanel_growth_10k_monthly',
     field_name: 'listed_price',
     claim_value: '28',
     claim_type: 'pricing_fact',
     source_id: 'src_batch1_mixpanel_pricing',
-    evidence_excerpt: 'Growth plan: Starts at $28/mo billed monthly or $20/mo billed annually ($240/yr) for 10,000 events/MTUs. Scales with event volume.',
+    evidence_excerpt: 'Growth tier baseline slider: Starts at $28/mo billed monthly for 10,000 monthly events.',
     verified_at: '2026-11-12',
     confidence: 'High',
     publication_status: 'Internal only'
   },
   {
-    evidence_id: 'evd_batch1_mixpanel_prc_enterprise',
+    evidence_id: 'evd_batch1_mixpanel_prc_growth_10k_ann',
+    entity_type: 'Pricing',
+    entity_id: 'prc_mixpanel_growth_10k_annual',
+    field_name: 'listed_price',
+    claim_value: '20',
+    claim_type: 'pricing_fact',
+    source_id: 'src_batch1_mixpanel_pricing',
+    evidence_excerpt: 'Growth tier baseline slider: Starts at $20/mo (billed annually at $240/yr) for 10,000 monthly events.',
+    verified_at: '2026-11-12',
+    confidence: 'High',
+    publication_status: 'Internal only'
+  },
+  {
+    evidence_id: 'evd_batch1_mixpanel_prc_growth_100k_mo',
+    entity_type: 'Pricing',
+    entity_id: 'prc_mixpanel_growth_100k_monthly',
+    field_name: 'listed_price',
+    claim_value: '42',
+    claim_type: 'pricing_fact',
+    source_id: 'src_batch1_mixpanel_pricing',
+    evidence_excerpt: 'Growth slider example: 100,000 monthly events is listed at $42/mo billed monthly.',
+    verified_at: '2026-11-12',
+    confidence: 'High',
+    publication_status: 'Internal only'
+  },
+  {
+    evidence_id: 'evd_batch1_mixpanel_prc_growth_100k_ann',
+    entity_type: 'Pricing',
+    entity_id: 'prc_mixpanel_growth_100k_annual',
+    field_name: 'listed_price',
+    claim_value: '30',
+    claim_type: 'pricing_fact',
+    source_id: 'src_batch1_mixpanel_pricing',
+    evidence_excerpt: 'Growth slider example: 100,000 monthly events is listed at $30/mo (billed annually at $360/yr).',
+    verified_at: '2026-11-12',
+    confidence: 'High',
+    publication_status: 'Internal only'
+  },
+  {
+    evidence_id: 'evd_batch1_mixpanel_prc_growth_1m_mo',
+    entity_type: 'Pricing',
+    entity_id: 'prc_mixpanel_growth_1m_monthly',
+    field_name: 'listed_price',
+    claim_value: '125',
+    claim_type: 'pricing_fact',
+    source_id: 'src_batch1_mixpanel_pricing',
+    evidence_excerpt: 'Growth slider example: 1,000,000 monthly events is listed at $125/mo billed monthly.',
+    verified_at: '2026-11-12',
+    confidence: 'High',
+    publication_status: 'Internal only'
+  },
+  {
+    evidence_id: 'evd_batch1_mixpanel_prc_growth_1m_ann',
+    entity_type: 'Pricing',
+    entity_id: 'prc_mixpanel_growth_1m_annual',
+    field_name: 'listed_price',
+    claim_value: '88',
+    claim_type: 'pricing_fact',
+    source_id: 'src_batch1_mixpanel_pricing',
+    evidence_excerpt: 'Growth slider example: 1,000,000 monthly events is listed at $88/mo (billed annually at $1,056/yr).',
+    verified_at: '2026-11-12',
+    confidence: 'High',
+    publication_status: 'Internal only'
+  },
+  {
+    evidence_id: 'evd_batch1_mixpanel_prc_ent',
     entity_type: 'Pricing',
     entity_id: 'prc_mixpanel_enterprise',
     field_name: 'pricing_status',
     claim_value: 'Custom / quote-based',
     claim_type: 'pricing_fact',
     source_id: 'src_batch1_mixpanel_pricing',
-    evidence_excerpt: 'Enterprise plan features custom volume pricing (starting at ~$10,000/yr), advanced data governance, automated data pipelines, and SSO.',
+    evidence_excerpt: 'Enterprise plan features custom volume pricing, advanced data governance, automated data pipelines, and SSO/SAML.',
     verified_at: '2026-11-12',
     confidence: 'High',
     publication_status: 'Internal only'
   },
-  // Mixpanel - API & Integrations
+  // Mixpanel Integrations
   {
     evidence_id: 'evd_batch1_mixpanel_api_001',
     entity_type: 'Integration',
     entity_id: 'int_mixpanel_ingestion_api',
     field_name: 'integration_type',
-    claim_value: 'Mixpanel provides a high-throughput HTTP Ingestion API for server-side and client-side event tracking.',
+    claim_value: 'Mixpanel Ingestion API provides high-throughput HTTP POST event tracking.',
     claim_type: 'technical_specification',
     source_id: 'src_batch1_mixpanel_docs',
     evidence_excerpt: 'Mixpanel Ingestion API accepts batch event payloads via HTTP POST with project token authentication.',
@@ -1948,16 +3216,81 @@ const fact_evidence = [
     confidence: 'High',
     publication_status: 'Internal only'
   },
-  // Mixpanel - India Suitability
+  // Mixpanel India Suitability Claims
   {
-    evidence_id: 'evd_batch1_mixpanel_india_001',
+    evidence_id: 'evd_batch1_mixpanel_india_inr_001',
     entity_type: 'IndiaSuitability',
     entity_id: 'prod_mixpanel',
     field_name: 'INR_billing_status',
     claim_value: 'unknown',
     claim_type: 'regional_billing',
     source_id: 'src_batch1_mixpanel_pricing',
-    evidence_excerpt: 'Pricing is listed strictly in USD. Cross-border card and wire payments accepted; no published domestic INR pricing or GSTIN invoice mechanism.',
+    evidence_excerpt: 'Pricing is listed strictly in USD. Cross-border international card and wire payments are accepted; no published domestic INR pricing.',
+    verified_at: '2026-11-12',
+    confidence: 'High',
+    publication_status: 'Internal only'
+  },
+  {
+    evidence_id: 'evd_batch1_mixpanel_india_gst_002',
+    entity_type: 'IndiaSuitability',
+    entity_id: 'prod_mixpanel',
+    field_name: 'GST_invoice_status',
+    claim_value: 'unknown',
+    claim_type: 'regional_billing',
+    source_id: 'src_batch1_mixpanel_pricing',
+    evidence_excerpt: 'No self-serve Indian GSTIN invoice capture or B2B tax invoice mechanism is published on public pricing pages.',
+    verified_at: '2026-11-12',
+    confidence: 'High',
+    publication_status: 'Internal only'
+  },
+  {
+    evidence_id: 'evd_batch1_mixpanel_india_supp_003',
+    entity_type: 'IndiaSuitability',
+    entity_id: 'prod_mixpanel',
+    field_name: 'support_region',
+    claim_value: 'Global coverage across US, Europe, and APAC (Singapore office).',
+    claim_type: 'support_sla',
+    source_id: 'src_batch1_mixpanel_corporate',
+    evidence_excerpt: 'Mixpanel operates global support hubs in San Francisco, New York, London, and Singapore to handle regional inquiries.',
+    verified_at: '2026-11-12',
+    confidence: 'High',
+    publication_status: 'Internal only'
+  },
+  {
+    evidence_id: 'evd_batch1_mixpanel_india_hours_004',
+    entity_type: 'IndiaSuitability',
+    entity_id: 'prod_mixpanel',
+    field_name: 'support_hours',
+    claim_value: '24x5 IST business hours.',
+    claim_type: 'support_sla',
+    source_id: 'src_batch1_mixpanel_corporate',
+    evidence_excerpt: 'Customer support operates continuously across worldwide regional business hours from Sunday evening through Friday.',
+    verified_at: '2026-11-12',
+    confidence: 'High',
+    publication_status: 'Internal only'
+  },
+  {
+    evidence_id: 'evd_batch1_mixpanel_india_cov_005',
+    entity_type: 'IndiaSuitability',
+    entity_id: 'prod_mixpanel',
+    field_name: 'India_data_coverage',
+    claim_value: 'Not applicable (first-party product analytics platform).',
+    claim_type: 'capability_statement',
+    source_id: 'src_batch1_mixpanel_corporate',
+    evidence_excerpt: 'Captures first-party behavioral telemetry instrumented directly by application developers.',
+    verified_at: '2026-11-12',
+    confidence: 'High',
+    publication_status: 'Internal only'
+  },
+  {
+    evidence_id: 'evd_batch1_mixpanel_india_loc_006',
+    entity_type: 'IndiaSuitability',
+    entity_id: 'prod_mixpanel',
+    field_name: 'local_availability',
+    claim_value: 'Cross-border SaaS (Foreign Entity).',
+    claim_type: 'corporate_identity',
+    source_id: 'src_batch1_mixpanel_terms',
+    evidence_excerpt: 'Mixpanel, Inc. is a US Delaware entity contracting directly with international customers.',
     verified_at: '2026-11-12',
     confidence: 'High',
     publication_status: 'Internal only'
@@ -1973,7 +3306,7 @@ fs.writeFileSync(path.join(targetDir, 'india_suitability.json'), JSON.stringify(
 fs.writeFileSync(path.join(targetDir, 'evidence_sources.json'), JSON.stringify(evidence_sources, null, 2) + '\n');
 fs.writeFileSync(path.join(targetDir, 'fact_evidence.json'), JSON.stringify(fact_evidence, null, 2) + '\n');
 
-console.log('Successfully generated 7 JSON dataset files in:', targetDir);
+console.log('Successfully generated canonical JSON dataset in:', targetDir);
 console.log({
   vendors: vendors.length,
   products: products.length,

@@ -6,6 +6,22 @@
     "headquarters_country": "US",
     "company_type": "Public",
     "vendor_status": "Active",
+    "associated_legal_entities": [
+      {
+        "entity_name": "Freshworks Inc.",
+        "jurisdiction": "US",
+        "registered_address": "San Mateo, California, USA",
+        "entity_role": "Parent company",
+        "evidence_reference": "evd_batch1_freshworks_corp_001"
+      },
+      {
+        "entity_name": "Freshworks Technologies India Pvt. Ltd.",
+        "jurisdiction": "IN",
+        "registered_address": "Chennai, Tamil Nadu, India",
+        "entity_role": "Operating entity",
+        "evidence_reference": "evd_batch1_freshworks_legal_002"
+      }
+    ],
     "source_reference": "evd_batch1_freshworks_corp_001"
   },
   {
@@ -15,6 +31,15 @@
     "headquarters_country": "US",
     "company_type": "Private / VC-backed",
     "vendor_status": "Active",
+    "associated_legal_entities": [
+      {
+        "entity_name": "Clay Software, Inc.",
+        "jurisdiction": "US",
+        "registered_address": "New York, NY, USA",
+        "entity_role": "Contracting entity",
+        "evidence_reference": "evd_batch1_clay_corp_001"
+      }
+    ],
     "source_reference": "evd_batch1_clay_corp_001"
   },
   {
@@ -24,6 +49,15 @@
     "headquarters_country": "US",
     "company_type": "Private / VC-backed",
     "vendor_status": "Active",
+    "associated_legal_entities": [
+      {
+        "entity_name": "Instantly Technologies Inc.",
+        "jurisdiction": "US",
+        "registered_address": "San Francisco, California, USA",
+        "entity_role": "Contracting entity",
+        "evidence_reference": "evd_batch1_instantly_corp_001"
+      }
+    ],
     "source_reference": "evd_batch1_instantly_corp_001"
   },
   {
@@ -33,6 +67,22 @@
     "headquarters_country": "IN",
     "company_type": "Bootstrapped",
     "vendor_status": "Active",
+    "associated_legal_entities": [
+      {
+        "entity_name": "MagnetBrains LLC",
+        "jurisdiction": "US",
+        "registered_address": "United States",
+        "entity_role": "Undisclosed / Joint",
+        "evidence_reference": "evd_batch1_pabbly_legal_002"
+      },
+      {
+        "entity_name": "Magnet Brains Software Technology Pvt. Ltd.",
+        "jurisdiction": "IN",
+        "registered_address": "Bhopal, Madhya Pradesh, India",
+        "entity_role": "Operating entity",
+        "evidence_reference": "evd_batch1_pabbly_corp_001"
+      }
+    ],
     "source_reference": "evd_batch1_pabbly_corp_001"
   },
   {
@@ -42,6 +92,15 @@
     "headquarters_country": "US",
     "company_type": "Private / VC-backed",
     "vendor_status": "Active",
+    "associated_legal_entities": [
+      {
+        "entity_name": "Mixpanel, Inc.",
+        "jurisdiction": "US",
+        "registered_address": "San Francisco, California, USA",
+        "entity_role": "Contracting entity",
+        "evidence_reference": "evd_batch1_mixpanel_corp_001"
+      }
+    ],
     "source_reference": "evd_batch1_mixpanel_corp_001"
   }
 ]

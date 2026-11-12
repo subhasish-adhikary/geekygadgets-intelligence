@@ -7,7 +7,15 @@
     "support_hours": "24x5 IST business hours",
     "India_data_coverage": "Not applicable",
     "local_availability": "Direct Indian Legal Entity",
-    "evidence_reference": "evd_batch1_freshsales_india_001"
+    "evidence_reference": "evd_batch1_freshsales_india_inr_001",
+    "evidence_references": [
+      "evd_batch1_freshsales_india_inr_001",
+      "evd_batch1_freshsales_india_gst_002",
+      "evd_batch1_freshsales_india_supp_003",
+      "evd_batch1_freshsales_india_hours_004",
+      "evd_batch1_freshsales_india_cov_005",
+      "evd_batch1_freshsales_india_loc_006"
+    ]
   },
   {
     "product_id": "prod_clay",
@@ -17,7 +25,15 @@
     "support_hours": "US business hours (EST)",
     "India_data_coverage": "Moderate (Global aggregation with India samples)",
     "local_availability": "Cross-border SaaS (Foreign Entity)",
-    "evidence_reference": "evd_batch1_clay_india_001"
+    "evidence_reference": "evd_batch1_clay_india_inr_001",
+    "evidence_references": [
+      "evd_batch1_clay_india_inr_001",
+      "evd_batch1_clay_india_gst_002",
+      "evd_batch1_clay_india_supp_003",
+      "evd_batch1_clay_india_hours_004",
+      "evd_batch1_clay_india_cov_005",
+      "evd_batch1_clay_india_loc_006"
+    ]
   },
   {
     "product_id": "prod_instantly",
@@ -27,7 +43,15 @@
     "support_hours": "24x7 email ticket",
     "India_data_coverage": "Not applicable",
     "local_availability": "Cross-border SaaS (Foreign Entity)",
-    "evidence_reference": "evd_batch1_instantly_india_001"
+    "evidence_reference": "evd_batch1_instantly_india_inr_001",
+    "evidence_references": [
+      "evd_batch1_instantly_india_inr_001",
+      "evd_batch1_instantly_india_gst_002",
+      "evd_batch1_instantly_india_supp_003",
+      "evd_batch1_instantly_india_hours_004",
+      "evd_batch1_instantly_india_cov_005",
+      "evd_batch1_instantly_india_loc_006"
+    ]
   },
   {
     "product_id": "prod_pabbly_connect",
@@ -37,7 +61,15 @@
     "support_hours": "24x5 IST business hours",
     "India_data_coverage": "Not applicable",
     "local_availability": "Direct Indian Legal Entity",
-    "evidence_reference": "evd_batch1_pabbly_india_001"
+    "evidence_reference": "evd_batch1_pabbly_india_inr_001",
+    "evidence_references": [
+      "evd_batch1_pabbly_india_inr_001",
+      "evd_batch1_pabbly_india_gst_002",
+      "evd_batch1_pabbly_india_supp_003",
+      "evd_batch1_pabbly_india_hours_004",
+      "evd_batch1_pabbly_india_cov_005",
+      "evd_batch1_pabbly_india_loc_006"
+    ]
   },
   {
     "product_id": "prod_mixpanel",
@@ -47,6 +79,14 @@
     "support_hours": "24x5 IST business hours",
     "India_data_coverage": "Not applicable",
     "local_availability": "Cross-border SaaS (Foreign Entity)",
-    "evidence_reference": "evd_batch1_mixpanel_india_001"
+    "evidence_reference": "evd_batch1_mixpanel_india_inr_001",
+    "evidence_references": [
+      "evd_batch1_mixpanel_india_inr_001",
+      "evd_batch1_mixpanel_india_gst_002",
+      "evd_batch1_mixpanel_india_supp_003",
+      "evd_batch1_mixpanel_india_hours_004",
+      "evd_batch1_mixpanel_india_cov_005",
+      "evd_batch1_mixpanel_india_loc_006"
+    ]
   }
 ]

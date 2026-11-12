@@ -19,7 +19,7 @@
     "source_id": "src_batch1_freshsales_pricing",
     "hostname": "www.freshworks.com",
     "source_category": "Official Vendor Info",
-    "exact_source_url": "https://www.freshworks.com/crm/sales/pricing/",
+    "exact_source_url": "https://www.freshworks.com/crm/pricing/",
     "accessed_on": "2026-11-12",
     "source_permission_status": "approved_manual_only"
   },
@@ -52,6 +52,22 @@
     "hostname": "www.clay.com",
     "source_category": "Official Vendor Info",
     "exact_source_url": "https://www.clay.com/pricing",
+    "accessed_on": "2026-11-12",
+    "source_permission_status": "approved_manual_only"
+  },
+  {
+    "source_id": "src_batch1_clay_faq_features",
+    "hostname": "www.clay.com",
+    "source_category": "Official Vendor Info",
+    "exact_source_url": "https://www.clay.com/faq/what-features-are-included-in-the-new-plans-how-do-i-pick-the-right-plan",
+    "accessed_on": "2026-11-12",
+    "source_permission_status": "approved_manual_only"
+  },
+  {
+    "source_id": "src_batch1_clay_faq_cost",
+    "hostname": "www.clay.com",
+    "source_category": "Official Vendor Info",
+    "exact_source_url": "https://www.clay.com/faq/how-much-does-it-cost",
     "accessed_on": "2026-11-12",
     "source_permission_status": "approved_manual_only"
   },

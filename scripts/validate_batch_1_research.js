@@ -5,8 +5,8 @@
  * Validation script for Phase 1.2.3 Batch 1 Manual Product Profiling and Structured Research Dataset.
  * Repository: subhasish-adhikary/geekygadgets-intelligence
  *
- * Enforces schema compliance, foreign key integrity, Source Register alignment,
- * canonical taxonomies, and Zero-PII / Draft status constraints.
+ * Enforces schema compliance, foreign key integrity, dynamic Source Register alignment,
+ * canonical taxonomies, evidence-backed claims, zero-PII, and Draft / Internal-only status.
  */
 
 const fs = require('fs');
@@ -89,7 +89,7 @@ const validCurrencies = new Set(['USD', 'INR', 'EUR', 'GBP', null]);
 const validBillingIntervals = new Set(['Monthly', 'Annual', 'Quarterly', 'Usage-based', 'One-time', 'Not applicable']);
 const validBillingBases = new Set(['Per User / Per Seat', 'Per Account', 'Per Volume / Usage Metric', 'Flat Rate', 'Custom']);
 const validTaxTreatments = new Set(['Tax Exclusive', 'Tax Inclusive', 'GST Documented / Added at Checkout', 'Unknown']);
-const validPricingStatuses = new Set(['Publicly listed', 'Custom / quote-based', 'Unavailable', 'Unknown', 'Not applicable']);
+const validPricingStatuses = new Set(['Publicly listed', 'Custom / quote-based', 'Requires verification', 'Unavailable', 'Unknown', 'Not applicable']);
 const validIntegrationTypes = new Set(['Native integration', 'API access', 'Webhook support', 'Third-party connector', 'Unverified compatibility']);
 const validDirectionalities = new Set(['Inbound', 'Outbound', 'Bi-directional', 'Event-triggered', 'Unknown']);
 const validVerificationStatuses = new Set(['Verified', 'Vendor-claimed', 'Community-reported', 'Unverified']);
@@ -142,15 +142,36 @@ const validPublicationStatuses = new Set([
   'Excluded'
 ]);
 
-// 3. ID Sets for referential integrity
-const vendorIds = new Set();
-const productIds = new Set();
-const pricingIds = new Set();
-const integrationIds = new Set();
-const sourceIds = new Set();
-const evidenceIds = new Set();
+// 3. Strict Calendar Date Validator
+function isValidCalendarDate(dateStr) {
+  if (typeof dateStr !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return false;
+  const [year, month, day] = dateStr.split('-').map(Number);
+  const date = new Date(year, month - 1, day);
+  return date.getFullYear() === year && date.getMonth() === month - 1 && date.getDate() === day;
+}
 
-// 4. Verify Brevo Exclusion
+// 4. Strict Zero-PII Scan across all files and fields
+const emailRegex = /[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/;
+const phoneRegex = /\b(?:\+?\d{1,3}[-.\s]?)?\(?\d{3}\)?[-.\s]?\d{3}[-.\s]?\d{4}\b/;
+
+function scanForPII(obj, pathLabel) {
+  if (typeof obj === 'string') {
+    assert(!emailRegex.test(obj), `PII violation: Possible email address found in ${pathLabel}: "${obj.substring(0, 80)}"`);
+    assert(!phoneRegex.test(obj), `PII violation: Possible phone number found in ${pathLabel}: "${obj.substring(0, 80)}"`);
+  } else if (Array.isArray(obj)) {
+    obj.forEach((item, idx) => scanForPII(item, `${pathLabel}[${idx}]`));
+  } else if (obj !== null && typeof obj === 'object') {
+    for (const [k, v] of Object.entries(obj)) {
+      scanForPII(v, `${pathLabel}.${k}`);
+    }
+  }
+}
+
+for (const [fileName, fileData] of Object.entries(data)) {
+  scanForPII(fileData, fileName);
+}
+
+// 5. Brevo Exclusion Verification
 for (const [filename, list] of Object.entries(data)) {
   const jsonStr = JSON.stringify(list).toLowerCase();
   assert(
@@ -159,55 +180,85 @@ for (const [filename, list] of Object.entries(data)) {
   );
 }
 
-// 5. Read Source Register to get registered hostnames
+// 6. Dynamically parse docs/SOURCE_REGISTER.md for registered hostnames
+assert(fs.existsSync(sourceRegisterPath), `SOURCE_REGISTER.md not found at ${sourceRegisterPath}`);
 const sourceRegisterContent = fs.readFileSync(sourceRegisterPath, 'utf8');
-const registeredHostnames = new Set();
-const hostnameRegex = /\|\s*\d+\s*\|\s*`([a-z0-9.-]+)`\s*\|/gi;
-let match;
-while ((match = hostnameRegex.exec(sourceRegisterContent)) !== null) {
-  registeredHostnames.add(match[1].toLowerCase());
+const registeredHostnames = new Map();
+const backtick = String.fromCharCode(96);
+
+const registerLines = sourceRegisterContent.split(/\r?\n/);
+for (const line of registerLines) {
+  const parts = line.split('|').map(s => s.trim());
+  // Section 6 table has format: | # | Source Hostname | Owner | Category | ... | Final Source Decision |
+  if (parts.length >= 12 && /^\d+$/.test(parts[1])) {
+    const hostname = parts[2].replaceAll(backtick, '').toLowerCase();
+    const determination = parts[11].replaceAll(backtick, '').toLowerCase();
+    registeredHostnames.set(hostname, determination);
+  }
 }
 
-// Also parse section 2 and 6 hostnames
-const explicitHostnames = [
-  'www.freshworks.com',
-  'developer.freshsales.io',
-  'www.clay.com',
-  'docs.clay.com',
-  'university.clay.com',
-  'developers.clay.com',
-  'instantly.ai',
-  'developer.instantly.ai',
-  'www.pabbly.com',
-  'docs.pabbly.com',
-  'mixpanel.com',
-  'developer.mixpanel.com',
-  'docs.mixpanel.com'
-];
-explicitHostnames.forEach(h => registeredHostnames.add(h));
+assert(
+  registeredHostnames.size >= 37,
+  `Expected at least 37 registered hostnames in docs/SOURCE_REGISTER.md, dynamically parsed ${registeredHostnames.size}`
+);
 
-// 6. Validate Evidence Sources
+// 7. Track IDs for Referential Integrity
+const vendorIds = new Set();
+const productIds = new Set();
+const pricingIds = new Set();
+const integrationIds = new Set();
+const sourceIds = new Set();
+const evidenceIds = new Set();
+
+const factEvidenceMap = new Map();
+const evidenceSourcesMap = new Map();
+
+// 8. Validate Evidence Sources
 evidenceSources.forEach((src, idx) => {
   assert(src.source_id && !sourceIds.has(src.source_id), `Duplicate or missing source_id in evidence_sources[${idx}]: ${src.source_id}`);
   sourceIds.add(src.source_id);
+  evidenceSourcesMap.set(src.source_id, src);
 
   assert(src.hostname, `Missing hostname in source ${src.source_id}`);
+  const hostnameLower = src.hostname.toLowerCase();
   assert(
-    registeredHostnames.has(src.hostname.toLowerCase()),
-    `Source ${src.source_id} hostname '${src.hostname}' is not registered in docs/SOURCE_REGISTER.md`
+    registeredHostnames.has(hostnameLower),
+    `Source ${src.source_id} hostname '${src.hostname}' is not dynamically registered in docs/SOURCE_REGISTER.md`
+  );
+
+  const registeredDetermination = registeredHostnames.get(hostnameLower);
+  assert(
+    registeredDetermination === 'approved_manual_only',
+    `Source ${src.source_id} hostname '${src.hostname}' has determination '${registeredDetermination}', expected 'approved_manual_only'`
   );
 
   assert(validSourceCategories.has(src.source_category), `Invalid source_category in ${src.source_id}: ${src.source_category}`);
   assert(validSourcePermissionStatuses.has(src.source_permission_status), `Invalid source_permission_status in ${src.source_id}: ${src.source_permission_status}`);
   assert(src.source_permission_status === 'approved_manual_only', `Batch 1 sources must be 'approved_manual_only', got '${src.source_permission_status}' in ${src.source_id}`);
   assert(/^https?:\/\/.+/.test(src.exact_source_url), `Invalid exact_source_url in ${src.source_id}: ${src.exact_source_url}`);
-  assert(/^\d{4}-\d{2}-\d{2}$/.test(src.accessed_on), `Invalid accessed_on date format in ${src.source_id}: ${src.accessed_on}`);
+
+  // URL hostname must match declared hostname
+  try {
+    const urlObj = new URL(src.exact_source_url);
+    assert(
+      urlObj.hostname.toLowerCase() === hostnameLower,
+      `Source ${src.source_id} URL hostname '${urlObj.hostname}' does not match declared hostname '${src.hostname}'`
+    );
+  } catch (err) {
+    errors.push(`Source ${src.source_id} has unparseable exact_source_url: ${err.message}`);
+  }
+
+  assert(
+    isValidCalendarDate(src.accessed_on),
+    `Invalid or impossible calendar date in accessed_on for ${src.source_id}: ${src.accessed_on}`
+  );
 });
 
-// 7. Validate Fact Evidence
+// 9. Validate Fact Evidence
 factEvidence.forEach((evd, idx) => {
   assert(evd.evidence_id && !evidenceIds.has(evd.evidence_id), `Duplicate or missing evidence_id in fact_evidence[${idx}]: ${evd.evidence_id}`);
   evidenceIds.add(evd.evidence_id);
+  factEvidenceMap.set(evd.evidence_id, evd);
 
   assert(validEntityTypes.has(evd.entity_type), `Invalid entity_type in ${evd.evidence_id}: ${evd.entity_type}`);
   assert(validClaimTypes.has(evd.claim_type), `Invalid claim_type in ${evd.evidence_id}: ${evd.claim_type}`);
@@ -220,16 +271,13 @@ factEvidence.forEach((evd, idx) => {
     evd.publication_status === 'Internal only',
     `All Batch 1 claims must have publication_status = 'Internal only', got '${evd.publication_status}' in ${evd.evidence_id}`
   );
-  assert(/^\d{4}-\d{2}-\d{2}$/.test(evd.verified_at), `Invalid verified_at date in ${evd.evidence_id}: ${evd.verified_at}`);
-
-  // PII checks
-  const piiRegex = /[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/;
-  if (piiRegex.test(evd.claim_value) || piiRegex.test(evd.evidence_excerpt)) {
-    errors.push(`Possible PII (email address) detected in ${evd.evidence_id}`);
-  }
+  assert(
+    isValidCalendarDate(evd.verified_at),
+    `Invalid or impossible calendar date in verified_at for ${evd.evidence_id}: ${evd.verified_at}`
+  );
 });
 
-// 8. Validate Vendors
+// 10. Validate Vendors
 assert(vendors.length === 5, `Expected exactly 5 vendors, found ${vendors.length}`);
 vendors.forEach((ven, idx) => {
   assert(ven.vendor_id && !vendorIds.has(ven.vendor_id), `Duplicate or missing vendor_id in vendors[${idx}]: ${ven.vendor_id}`);
@@ -240,10 +288,31 @@ vendors.forEach((ven, idx) => {
   assert(ven.headquarters_country, `Missing headquarters_country in ${ven.vendor_id}`);
   assert(validCompanyTypes.has(ven.company_type), `Invalid company_type in ${ven.vendor_id}: ${ven.company_type}`);
   assert(validVendorStatuses.has(ven.vendor_status), `Invalid vendor_status in ${ven.vendor_id}: ${ven.vendor_status}`);
+
+  // Associated legal entities check
+  assert(Array.isArray(ven.associated_legal_entities) && ven.associated_legal_entities.length > 0, `Missing associated_legal_entities in vendor ${ven.vendor_id}`);
+
+  // Evidence resolution
   assert(evidenceIds.has(ven.source_reference), `Unresolved source_reference in vendor ${ven.vendor_id}: ${ven.source_reference}`);
+  const venEvd = factEvidenceMap.get(ven.source_reference);
+  if (venEvd) {
+    assert(venEvd.entity_type === 'Vendor', `Vendor ${ven.vendor_id} source_reference must have entity_type 'Vendor', got '${venEvd.entity_type}'`);
+    assert(venEvd.entity_id === ven.vendor_id, `Vendor ${ven.vendor_id} source_reference entity_id '${venEvd.entity_id}' does not match vendor_id`);
+
+    // Source matching vendor domain
+    const src = evidenceSourcesMap.get(venEvd.source_id);
+    if (src) {
+      const venWebHost = new URL(ven.official_website).hostname.replace(/^www\./, '');
+      const srcHost = src.hostname.replace(/^www\./, '');
+      assert(
+        srcHost.includes(venWebHost) || venWebHost.includes(srcHost) || src.hostname.includes('freshsales.io') || src.hostname.includes('pabbly.com'),
+        `Vendor ${ven.vendor_id} source hostname '${src.hostname}' does not match vendor website '${ven.official_website}'`
+      );
+    }
+  }
 });
 
-// 9. Validate Products
+// 11. Validate Products
 assert(products.length === 5, `Expected exactly 5 products, found ${products.length}`);
 const expectedProductSlugs = new Set(['freshsales', 'clay', 'instantly', 'pabbly-connect', 'mixpanel']);
 const foundSlugs = new Set();
@@ -275,14 +344,25 @@ products.forEach((prod, idx) => {
   assert(validApiStatuses.has(prod.API_status), `Invalid API_status in ${prod.product_id}: ${prod.API_status}`);
   assert(validFreePlanStatuses.has(prod.free_plan_status), `Invalid free_plan_status in ${prod.product_id}: ${prod.free_plan_status}`);
   assert(validTrialStatuses.has(prod.trial_status), `Invalid trial_status in ${prod.product_id}: ${prod.trial_status}`);
+
+  // Material fields evidence check: verify evidence exists for product's core properties
+  const prodEvidences = factEvidence.filter(e => e.entity_type === 'Product' && e.entity_id === prod.product_id);
+  assert(
+    prodEvidences.length >= 5,
+    `Product ${prod.product_id} must have supporting evidence for its material fields (found ${prodEvidences.length})`
+  );
 });
 
 for (const slug of expectedProductSlugs) {
   assert(foundSlugs.has(slug), `Missing expected Batch 1 product slug: ${slug}`);
 }
 
-// 10. Validate Pricing Plans
+// 12. Validate Pricing Plans
 assert(pricingPlans.length >= 15, `Expected comprehensive pricing plans, found ${pricingPlans.length}`);
+const pricingEvidencePlanIds = new Set(
+  factEvidence.filter(e => e.entity_type === 'Pricing').map(e => e.entity_id)
+);
+
 pricingPlans.forEach((plan, idx) => {
   assert(plan.pricing_id && !pricingIds.has(plan.pricing_id), `Duplicate or missing pricing_id in pricing_plans[${idx}]: ${plan.pricing_id}`);
   pricingIds.add(plan.pricing_id);
@@ -294,9 +374,18 @@ pricingPlans.forEach((plan, idx) => {
   assert(validTaxTreatments.has(plan.tax_treatment), `Invalid tax_treatment in ${plan.pricing_id}: ${plan.tax_treatment}`);
   assert(validPricingStatuses.has(plan.pricing_status), `Invalid pricing_status in ${plan.pricing_id}: ${plan.pricing_status}`);
   assert(/^https?:\/\/.+/.test(plan.pricing_source), `Invalid pricing_source URL in ${plan.pricing_id}: ${plan.pricing_source}`);
-  assert(/^\d{4}-\d{2}-\d{2}$/.test(plan.verification_date), `Invalid verification_date in ${plan.pricing_id}: ${plan.verification_date}`);
+  assert(
+    isValidCalendarDate(plan.verification_date),
+    `Invalid or impossible calendar date in verification_date for ${plan.pricing_id}: ${plan.verification_date}`
+  );
 
-  // Minimum seats rule: nullable integer >= 1 or null
+  // Check 1: Every pricing plan must have at least one corresponding Pricing evidence record
+  assert(
+    pricingEvidencePlanIds.has(plan.pricing_id),
+    `Pricing plan ${plan.pricing_id} (${plan.plan_name}) lacks corresponding Pricing evidence record in fact_evidence.json`
+  );
+
+  // Check 4: minimum_seats must be null unless an explicit documented minimum is present. Never default to 1.
   if (plan.minimum_seats !== null) {
     assert(
       Number.isInteger(plan.minimum_seats) && plan.minimum_seats >= 1,
@@ -304,8 +393,19 @@ pricingPlans.forEach((plan, idx) => {
     );
   }
 
-  // Pricing status integrity rules
-  if (plan.pricing_status === 'Custom / quote-based' || plan.pricing_status === 'Unavailable' || plan.pricing_status === 'Unknown') {
+  // Check 5: tax_treatment must be Unknown unless supported by explicit tax evidence
+  if (plan.tax_treatment !== 'Unknown') {
+    const taxEvd = factEvidence.find(
+      e => e.entity_id === plan.pricing_id && (e.claim_type === 'regional_billing' || e.claim_value.toLowerCase().includes('tax') || e.claim_value.toLowerCase().includes('gst'))
+    );
+    assert(
+      taxEvd !== undefined,
+      `tax_treatment in ${plan.pricing_id} is '${plan.tax_treatment}' but lacks explicit supporting tax evidence`
+    );
+  }
+
+  // Check 3: Active price supported; Custom / quote-based or Requires verification must have listed_price: null
+  if (plan.pricing_status === 'Custom / quote-based' || plan.pricing_status === 'Requires verification' || plan.pricing_status === 'Unavailable' || plan.pricing_status === 'Unknown') {
     assert(
       plan.listed_price === null,
       `If pricing_status is '${plan.pricing_status}', listed_price must be null in ${plan.pricing_id} (actual: ${plan.listed_price})`
@@ -320,7 +420,15 @@ pricingPlans.forEach((plan, idx) => {
   }
 });
 
-// 11. Validate Integrations
+// Check 2: Every Pricing evidence record must point to an existing pricing plan
+factEvidence.filter(e => e.entity_type === 'Pricing').forEach(evd => {
+  assert(
+    pricingIds.has(evd.entity_id),
+    `Pricing evidence ${evd.evidence_id} references non-existent pricing_id: ${evd.entity_id}`
+  );
+});
+
+// 13. Validate Integrations
 integrations.forEach((intg, idx) => {
   assert(intg.integration_id && !integrationIds.has(intg.integration_id), `Duplicate or missing integration_id in integrations[${idx}]: ${intg.integration_id}`);
   integrationIds.add(intg.integration_id);
@@ -329,10 +437,22 @@ integrations.forEach((intg, idx) => {
   assert(validIntegrationTypes.has(intg.integration_type), `Invalid integration_type in ${intg.integration_id}: ${intg.integration_type}`);
   assert(validDirectionalities.has(intg.directionality), `Invalid directionality in ${intg.integration_id}: ${intg.directionality}`);
   assert(validVerificationStatuses.has(intg.verification_status), `Invalid verification_status in ${intg.integration_id}: ${intg.verification_status}`);
+
+  // Check 8: Every integration record must have matching evidence with Verified or Vendor-claimed status
+  assert(
+    intg.verification_status === 'Verified' || intg.verification_status === 'Vendor-claimed',
+    `Integration ${intg.integration_id} must have verification_status 'Verified' or 'Vendor-claimed', got '${intg.verification_status}'`
+  );
+
   assert(evidenceIds.has(intg.evidence_reference), `Unresolved evidence_reference in integration ${intg.integration_id}: ${intg.evidence_reference}`);
+  const intgEvd = factEvidenceMap.get(intg.evidence_reference);
+  if (intgEvd) {
+    assert(intgEvd.entity_type === 'Integration', `Integration ${intg.integration_id} evidence_reference must have entity_type 'Integration', got '${intgEvd.entity_type}'`);
+    assert(intgEvd.entity_id === intg.integration_id, `Integration ${intg.integration_id} evidence_reference entity_id '${intgEvd.entity_id}' does not match integration_id`);
+  }
 });
 
-// 12. Validate India Suitability
+// 14. Validate India Suitability
 assert(indiaSuitability.length === 5, `Expected exactly 5 India suitability records, found ${indiaSuitability.length}`);
 const indiaCoveredProducts = new Set();
 indiaSuitability.forEach((ind, idx) => {
@@ -344,10 +464,26 @@ indiaSuitability.forEach((ind, idx) => {
   assert(validGstInvoiceStatuses.has(ind.GST_invoice_status), `Invalid GST_invoice_status in ${ind.product_id}: ${ind.GST_invoice_status}`);
   assert(validIndiaDataCoverage.has(ind.India_data_coverage), `Invalid India_data_coverage in ${ind.product_id}: ${ind.India_data_coverage}`);
   assert(validLocalAvailabilities.has(ind.local_availability), `Invalid local_availability in ${ind.product_id}: ${ind.local_availability}`);
+
+  // Check 6: Every India suitability field must have field-level evidence claims
+  assert(
+    Array.isArray(ind.evidence_references) && ind.evidence_references.length >= 6,
+    `India suitability for ${ind.product_id} must have evidence_references array with at least 6 field-level claims`
+  );
+
+  ind.evidence_references.forEach(refId => {
+    assert(evidenceIds.has(refId), `Unresolved evidence reference in india_suitability.evidence_references for ${ind.product_id}: ${refId}`);
+    const refEvd = factEvidenceMap.get(refId);
+    if (refEvd) {
+      assert(refEvd.entity_type === 'IndiaSuitability', `Evidence ${refId} referenced in India suitability must have entity_type 'IndiaSuitability', got '${refEvd.entity_type}'`);
+      assert(refEvd.entity_id === ind.product_id, `Evidence ${refId} referenced in India suitability must have entity_id '${ind.product_id}', got '${refEvd.entity_id}'`);
+    }
+  });
+
   assert(evidenceIds.has(ind.evidence_reference), `Unresolved evidence_reference in india_suitability for ${ind.product_id}: ${ind.evidence_reference}`);
 });
 
-// 13. Validate Fact Evidence Entity References
+// 15. Cross-Entity Evidence Integrity (Check 9)
 factEvidence.forEach(evd => {
   if (evd.entity_type === 'Vendor') {
     assert(vendorIds.has(evd.entity_id), `fact_evidence ${evd.evidence_id} references non-existent vendor_id: ${evd.entity_id}`);
@@ -370,6 +506,7 @@ console.log(`Integrations mapped:        ${integrations.length}`);
 console.log(`India suitability records:  ${indiaSuitability.length}`);
 console.log(`Evidence sources accessed:  ${evidenceSources.length}`);
 console.log(`Fact claims verified:       ${factEvidence.length}`);
+console.log(`Dynamic Hostnames parsed:   ${registeredHostnames.size}`);
 
 if (warnings.length > 0) {
   console.log(`\nWarnings (${warnings.length}):`);
