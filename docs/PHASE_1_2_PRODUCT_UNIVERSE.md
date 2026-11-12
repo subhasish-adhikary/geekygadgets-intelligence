@@ -83,7 +83,7 @@ The table below compiles all 30 candidates across all 17 required research dimen
 | `cand_crm_004` | **LeadSquared** | MarketXpander Services Pvt. Ltd. | CRM and Revenue Operations | High-velocity lead management, field sales tracking, and intake workflow automation | Growth, Mid-Market, Enterprise | `https://www.leadsquared.com/sales-execution-crm/` | `https://www.leadsquared.com/pricing/` | `https://apidocs.leadsquared.com/` | `www.leadsquared.com` | `Pending assessment` | `Custom / quote-based` (Tiers listed, per-user pricing quote-led) | `Confirmed` (Bengaluru HQ, domestic contracting entity; specific GST invoice and INR billing terms quote-negotiated) | Indian sales execution CRM platform deployed in high-volume pipeline and field sales environments. | Public pricing transparency is low; exact plan rates require sales engagement. | `Retain` | 2026-11-11 |
 | `cand_crm_005` | **Pipedrive** | Pipedrive Inc. | CRM and Revenue Operations | Activity-based visual pipeline management, sales forecasting, and deal progression | Startup, Growth, Agency | `https://www.pipedrive.com/` | `https://www.pipedrive.com/en/pricing` | `https://developers.pipedrive.com/docs/api/v1` | `www.pipedrive.com` | `Pending assessment` | `Publicly listed` | `Unknown` (USD/EUR billing; Indian entity presence not documented on website) | Visual activity-based sales CRM evaluated by small sales teams and digital agencies. | Lacks native marketing automation without third-party integrations or add-ons. | `Retain` | 2026-11-11 |
 | `cand_pro_001` | **Apollo.io** | ZenProspect, Inc. dba Apollo.io | Prospecting and Enrichment | B2B lead search, contact data enrichment, firmographic filters, and integrated cadence dialer | Startup, Growth, Mid-Market, Agency | `https://www.apollo.io/` | `https://www.apollo.io/pricing` | `https://docs.apollo.io/` | `www.apollo.io` | `Registered` (`approved_manual_only`) | `Publicly listed` | `Vendor-claimed` (Global contact database includes Indian business profiles; USD billing) | Category seed; B2B prospecting database with integrated search filters and email sequencing. | Export credits separate from mobile credits; Indian contact accuracy varies by industry. | `Retain` | 2026-11-11 |
-| `cand_pro_002` | **Clay** | Clay Software, Inc. | Prospecting and Enrichment | Waterfall data enrichment, automated outbound list building, and AI-assisted data cleansing | Growth, Scaleup, Agency | `https://www.clay.com/` | `https://www.clay.com/pricing` | `https://docs.clay.com/` | `www.clay.com` | `Pending assessment` | `Publicly listed` (Credit-based tiers) | `Unknown` (US SaaS entity, USD billing; adoption observed in agency outbound workflows) | Waterfall data enrichment platform aggregating multiple contact providers for outbound list building. | High consumption rate of credits on multi-vendor waterfalls can cause cost volatility. | `Retain` | 2026-11-11 |
+| `cand_pro_002` | **Clay** | Clay Software, Inc. | Prospecting and Enrichment | Waterfall data enrichment, automated outbound list building, and AI-assisted data cleansing | Growth, Scaleup, Agency | `https://www.clay.com/` | `https://www.clay.com/pricing` | `https://docs.clay.com/` | `www.clay.com` | `Pending assessment` | `Publicly listed` (Credit-based tiers) | `Unknown` (US SaaS entity, USD billing; adoption observed in agency outbound workflows) | Waterfall data enrichment platform aggregating multiple contact providers for outbound list building. Supported by an authenticated workspace-scoped Public API and CLI (documented at developers.clay.com). | High consumption rate of credits on multi-vendor waterfalls can cause cost volatility; Public API is workspace-scoped and requires active account credentials. | `Retain` | 2026-11-11 |
 | `cand_pro_003` | **Lusha** | Lusha Systems Inc. | Prospecting and Enrichment | Direct-dial phone number and verified B2B email enrichment via browser extension and API | Startup, Growth, Mid-Market | `https://www.lusha.com/` | `https://www.lusha.com/pricing/` | `https://www.lusha.com/docs/` | `www.lusha.com` | `Pending assessment` | `Publicly listed` | `Unknown` (USD billing; international data coverage with partial Indian executive coverage) | Contact discovery platform focusing on direct dials and B2B email addresses via browser extension and API. | Enterprise plans require sales calls; phone accuracy in Indian domestic market requires validation. | `Retain` | 2026-11-11 |
 | `cand_pro_004` | **Hunter.io** | Hunter Web Services, Inc. | Prospecting and Enrichment | Domain email pattern search, professional email address verification, and sender warmup | Startup, Growth, Agency | `https://hunter.io/` | `https://hunter.io/pricing` | `https://hunter.io/api-documentation` | `hunter.io` | `Pending assessment` | `Publicly listed` (Free tier + paid monthly/annual) | `Unknown` (EUR/USD billing; US/European entity; widely used by tech teams for domain verification) | Deterministic email pattern search and SMTP address verification platform. | Does not provide direct mobile phone numbers or deep firmographic intent data. | `Retain` | 2026-11-11 |
 | `cand_pro_005` | **ZoomInfo** | ZoomInfo Technologies LLC | Prospecting and Enrichment | Enterprise firmographic intelligence, buying intent signals, org charts, and contact data | Mid-Market, Enterprise | `https://www.zoominfo.com/` | `https://www.zoominfo.com/pricing` | `https://api-docs.zoominfo.com/` | `www.zoominfo.com` | `Pending assessment` | `Custom / quote-based` | `Unknown` (Global enterprise sales motion, high annual minimum contract values) | Enterprise B2B intelligence benchmark for US/global firmographics and org-chart intent data. | Opaque pricing with strict multi-year annual contract commitments; inaccessible for early startups. | `Retain` | 2026-11-11 |
@@ -123,7 +123,7 @@ Core function: Centralizing customer records, deal progression, revenue forecast
 ### 4.2 Prospecting and Enrichment (5 Candidates)
 Core function: Sourcing verified B2B buyer profiles, direct dials, company firmographics, and data hygiene.
 1. **Apollo.io** (`cand_pro_001`): Seed product. Broad global contact database with bundled sequencing and self-serve credit pricing.
-2. **Clay** (`cand_pro_002`): Waterfall enrichment platform aggregating multiple contact providers for automated outbound list building.
+2. **Clay** (`cand_pro_002`): Waterfall enrichment platform aggregating multiple contact providers for automated outbound list building. Supported by an authenticated workspace-scoped Public API and CLI (`developers.clay.com`).
 3. **Lusha** (`cand_pro_003`): Direct-dial and email enrichment platform via browser extension and API.
 4. **Hunter.io** (`cand_pro_004`): Deterministic domain email search and SMTP verification platform.
 5. **ZoomInfo** (`cand_pro_005`): Enterprise B2B intelligence benchmark for US/global firmographics and org-chart intent data.
@@ -191,16 +191,19 @@ All six seed products from Phase 1.1 were re-evaluated against the mandatory eli
 
 In strict compliance with [`docs/SOURCE_REGISTER.md`](./SOURCE_REGISTER.md), candidate eligibility does not confer automated extraction rights. Furthermore, subdomains and documentation portals do **not** automatically inherit permissions from their parent root domains.
 
-Standard URL parsing across all three URL fields (Product URL, Pricing URL, API / Docs URL) across all 30 candidate products reveals **53 unique hostnames**:
+Standard URL parsing across all three URL fields (Product URL, Pricing URL, API / Docs URL) across all 30 candidate products plus canonical documentation destinations reveals **56 unique hostnames**:
 - **7 existing registered source hostnames** (governed under Source Register Section 6).
 - **2 existing approved subdomain mappings** (governed under Source Register Section 1.4).
-- **44 hostnames requiring source assessment (Pending assessment):**
-  - **23 new primary product / pricing hostnames**.
-  - **21 additional documentation / API portal hostnames**.
+- **15 Batch 1 assessed hostnames** (governed under [`docs/PHASE_1_2_2_BATCH_1_SOURCE_ASSESSMENT.md`](./PHASE_1_2_2_BATCH_1_SOURCE_ASSESSMENT.md)):
+  - **13 assessed as `approved_manual_only`** for public marketing and documentation pages.
+  - **2 assessed as `unknown`** (`www.brevo.com`, `developers.brevo.com` pending verified access to official Terms of Use).
+- **32 hostnames requiring source assessment for Batches 2–4 (Pending assessment):**
+  - **17 primary product / pricing hostnames**.
+  - **15 additional documentation / API portal hostnames**.
 
 > [!IMPORTANT]
 > **Source Assessment Policy for Unassessed Hostnames:**  
-> All 44 unassessed hostnames below are classified as **`Pending source assessment`**. None of these hostnames are approved for automated extraction or scraping. Their research status is restricted to manual, browser-based inspection until a formal assessment is completed under [`docs/SOURCE_REGISTER.md`](./SOURCE_REGISTER.md).
+> All 32 unassessed hostnames for Batches 2–4 are classified as **`Pending source assessment`**. None of these hostnames are approved for automated extraction or scraping. Their research status is restricted to manual, browser-based inspection until a formal assessment is completed under [`docs/SOURCE_REGISTER.md`](./SOURCE_REGISTER.md).
 
 ### 6.1 Existing Registered Hostnames & Approved Subdomains (9 Hostnames)
 
@@ -216,61 +219,71 @@ Standard URL parsing across all three URL fields (Product URL, Pricing URL, API 
 | 8 | `www.make.com` | Product, Pricing, API/Docs | Make (`cand_wrk_001`) | Registered (`approved_manual_only`) |
 | 9 | `posthog.com` | Product, Pricing, API/Docs | PostHog (`cand_ana_001`) | Registered (`approved_manual_only`) |
 
-### 6.2 New Primary Product & Pricing Hostnames (23 Hostnames — Pending Source Assessment)
+### 6.2 New Primary Product & Pricing Hostnames (23 Hostnames)
 
 | # | Exact Hostname | Hostname Role | Associated Product | Canonical Category | Governance Status |
 |---|---|---|---|---|---|
-| 1 | `www.freshworks.com` | Product, Pricing | Freshsales (`cand_crm_003`) | CRM and Revenue Operations | Pending source assessment |
-| 2 | `www.leadsquared.com` | Product, Pricing | LeadSquared (`cand_crm_004`) | CRM and Revenue Operations | Pending source assessment |
-| 3 | `www.pipedrive.com` | Product, Pricing | Pipedrive (`cand_crm_005`) | CRM and Revenue Operations | Pending source assessment |
-| 4 | `www.clay.com` | Product, Pricing | Clay (`cand_pro_002`) | Prospecting and Enrichment | Pending source assessment |
-| 5 | `www.lusha.com` | Product, Pricing, API/Docs | Lusha (`cand_pro_003`) | Prospecting and Enrichment | Pending source assessment |
-| 6 | `hunter.io` | Product, Pricing, API/Docs | Hunter.io (`cand_pro_004`) | Prospecting and Enrichment | Pending source assessment |
-| 7 | `www.zoominfo.com` | Product, Pricing | ZoomInfo (`cand_pro_005`) | Prospecting and Enrichment | Pending source assessment |
-| 8 | `instantly.ai` | Product, Pricing | Instantly (`cand_out_002`) | Sales Engagement and Outbound | Pending source assessment |
-| 9 | `www.lemlist.com` | Product, Pricing | Lemlist (`cand_out_003`) | Sales Engagement and Outbound | Pending source assessment |
-| 10 | `www.saleshandy.com` | Product, Pricing | Saleshandy (`cand_out_004`) | Sales Engagement and Outbound | Pending source assessment |
-| 11 | `www.outreach.io` | Product, Pricing | Outreach (`cand_out_005`) | Sales Engagement and Outbound | Pending source assessment |
-| 12 | `www.activecampaign.com` | Product, Pricing | ActiveCampaign (`cand_mkt_002`) | Marketing Automation and ABM | Pending source assessment |
-| 13 | `www.brevo.com` | Product, Pricing | Brevo (`cand_mkt_003`) | Marketing Automation and ABM | Pending source assessment |
-| 14 | `webengage.com` | Product, Pricing | WebEngage (`cand_mkt_004`) | Marketing Automation and ABM | Pending source assessment |
-| 15 | `www.factors.ai` | Product, Pricing | Factors.ai (`cand_mkt_005`) | Marketing Automation and ABM | Pending source assessment |
-| 16 | `zapier.com` | Product, Pricing | Zapier (`cand_wrk_002`) | Workflow Automation | Pending source assessment |
-| 17 | `n8n.io` | Product, Pricing | n8n (`cand_wrk_003`) | Workflow Automation | Pending source assessment |
-| 18 | `www.pabbly.com` | Product, Pricing | Pabbly Connect (`cand_wrk_004`) | Workflow Automation | Pending source assessment |
-| 19 | `www.workato.com` | Product, Pricing | Workato (`cand_wrk_005`) | Workflow Automation | Pending source assessment |
-| 20 | `mixpanel.com` | Product, Pricing | Mixpanel (`cand_ana_002`) | Analytics and Attribution | Pending source assessment |
-| 21 | `amplitude.com` | Product, Pricing | Amplitude (`cand_ana_003`) | Analytics and Attribution | Pending source assessment |
-| 22 | `plausible.io` | Product, Pricing, API/Docs | Plausible Analytics (`cand_ana_004`) | Analytics and Attribution | Pending source assessment |
-| 23 | `www.june.so` | Product, Pricing | June.so (`cand_ana_005`) | Analytics and Attribution | Pending source assessment |
+| 1 | `www.freshworks.com` | Product, Pricing | Freshsales (`cand_crm_003`) | CRM and Revenue Operations | Assessed in Batch 1 (`approved_manual_only`) |
+| 2 | `www.leadsquared.com` | Product, Pricing | LeadSquared (`cand_crm_004`) | CRM and Revenue Operations | Pending source assessment (Batches 2–4) |
+| 3 | `www.pipedrive.com` | Product, Pricing | Pipedrive (`cand_crm_005`) | CRM and Revenue Operations | Pending source assessment (Batches 2–4) |
+| 4 | `www.clay.com` | Product, Pricing | Clay (`cand_pro_002`) | Prospecting and Enrichment | Assessed in Batch 1 (`approved_manual_only`) |
+| 5 | `www.lusha.com` | Product, Pricing, API/Docs | Lusha (`cand_pro_003`) | Prospecting and Enrichment | Pending source assessment (Batches 2–4) |
+| 6 | `hunter.io` | Product, Pricing, API/Docs | Hunter.io (`cand_pro_004`) | Prospecting and Enrichment | Pending source assessment (Batches 2–4) |
+| 7 | `www.zoominfo.com` | Product, Pricing | ZoomInfo (`cand_pro_005`) | Prospecting and Enrichment | Pending source assessment (Batches 2–4) |
+| 8 | `instantly.ai` | Product, Pricing | Instantly (`cand_out_002`) | Sales Engagement and Outbound | Assessed in Batch 1 (`approved_manual_only`) |
+| 9 | `www.lemlist.com` | Product, Pricing | Lemlist (`cand_out_003`) | Sales Engagement and Outbound | Pending source assessment (Batches 2–4) |
+| 10 | `www.saleshandy.com` | Product, Pricing | Saleshandy (`cand_out_004`) | Sales Engagement and Outbound | Pending source assessment (Batches 2–4) |
+| 11 | `www.outreach.io` | Product, Pricing | Outreach (`cand_out_005`) | Sales Engagement and Outbound | Pending source assessment (Batches 2–4) |
+| 12 | `www.activecampaign.com` | Product, Pricing | ActiveCampaign (`cand_mkt_002`) | Marketing Automation and ABM | Pending source assessment (Batches 2–4) |
+| 13 | `www.brevo.com` | Product, Pricing | Brevo (`cand_mkt_003`) | Marketing Automation and ABM | Assessed in Batch 1 (`unknown` — terms verification pending) |
+| 14 | `webengage.com` | Product, Pricing | WebEngage (`cand_mkt_004`) | Marketing Automation and ABM | Pending source assessment (Batches 2–4) |
+| 15 | `www.factors.ai` | Product, Pricing | Factors.ai (`cand_mkt_005`) | Marketing Automation and ABM | Pending source assessment (Batches 2–4) |
+| 16 | `zapier.com` | Product, Pricing | Zapier (`cand_wrk_002`) | Workflow Automation | Pending source assessment (Batches 2–4) |
+| 17 | `n8n.io` | Product, Pricing | n8n (`cand_wrk_003`) | Workflow Automation | Pending source assessment (Batches 2–4) |
+| 18 | `www.pabbly.com` | Product, Pricing | Pabbly Connect (`cand_wrk_004`) | Workflow Automation | Assessed in Batch 1 (`approved_manual_only`) |
+| 19 | `www.workato.com` | Product, Pricing | Workato (`cand_wrk_005`) | Workflow Automation | Pending source assessment (Batches 2–4) |
+| 20 | `mixpanel.com` | Product, Pricing | Mixpanel (`cand_ana_002`) | Analytics and Attribution | Assessed in Batch 1 (`approved_manual_only`) |
+| 21 | `amplitude.com` | Product, Pricing | Amplitude (`cand_ana_003`) | Analytics and Attribution | Pending source assessment (Batches 2–4) |
+| 22 | `plausible.io` | Product, Pricing, API/Docs | Plausible Analytics (`cand_ana_004`) | Analytics and Attribution | Pending source assessment (Batches 2–4) |
+| 23 | `www.june.so` | Product, Pricing | June.so (`cand_ana_005`) | Analytics and Attribution | Pending source assessment (Batches 2–4) |
 
-### 6.3 Additional Documentation & API Portal Hostnames (21 Hostnames — Pending Source Assessment)
+### 6.3 Additional Documentation & API Portal Hostnames (21 Hostnames)
 
 | # | Exact Hostname | Hostname Role | Parent Vendor | Associated Product | Governance Status |
 |---|---|---|---|---|---|
 | 1 | `developers.hubspot.com` | API / Developer Docs | HubSpot, Inc. | HubSpot CRM (`cand_crm_002`) | Pending source assessment (subdomain mapping required) |
-| 2 | `developer.freshsales.io` | API Reference Portal | Freshworks Inc. | Freshsales (`cand_crm_003`) | Pending source assessment (subdomain mapping required) |
+| 2 | `developer.freshsales.io` | API Reference Portal | Freshworks Inc. | Freshsales (`cand_crm_003`) | Assessed in Batch 1 (`approved_manual_only`) |
 | 3 | `apidocs.leadsquared.com` | API Docs Portal | MarketXpander Services Pvt. Ltd. | LeadSquared (`cand_crm_004`) | Pending source assessment (subdomain mapping required) |
 | 4 | `developers.pipedrive.com` | Developer Documentation | Pipedrive Inc. | Pipedrive (`cand_crm_005`) | Pending source assessment (subdomain mapping required) |
-| 5 | `docs.clay.com` | Product Documentation | Clay Software, Inc. | Clay (`cand_pro_002`) | Pending source assessment (subdomain mapping required) |
+| 5 | `docs.clay.com` | Product Documentation | Clay Software, Inc. | Clay (`cand_pro_002`) | Assessed in Batch 1 (`approved_manual_only`; redirects to `university.clay.com`) |
 | 6 | `api-docs.zoominfo.com` | API Documentation | ZoomInfo Technologies LLC | ZoomInfo (`cand_pro_005`) | Pending source assessment (subdomain mapping required) |
-| 7 | `developer.instantly.ai` | API Documentation | Instantly Technologies Inc. | Instantly (`cand_out_002`) | Pending source assessment (subdomain mapping required) |
+| 7 | `developer.instantly.ai` | API Documentation | Instantly Technologies Inc. | Instantly (`cand_out_002`) | Assessed in Batch 1 (`approved_manual_only`) |
 | 8 | `developer.lemlist.com` | Developer Documentation | lempire SAS | Lemlist (`cand_out_003`) | Pending source assessment (subdomain mapping required) |
 | 9 | `open-api.saleshandy.com` | Swagger API Reference | Saleshandy Inc. | Saleshandy (`cand_out_004`) | Pending source assessment (subdomain mapping required) |
 | 10 | `api.outreach.io` | REST API Documentation | Outreach, Inc. | Outreach (`cand_out_005`) | Pending source assessment (subdomain mapping required) |
 | 11 | `developers.activecampaign.com` | Developer Documentation | ActiveCampaign, LLC | ActiveCampaign (`cand_mkt_002`) | Pending source assessment (subdomain mapping required) |
-| 12 | `developers.brevo.com` | Developer Portal | Brevo SAS | Brevo (`cand_mkt_003`) | Pending source assessment (subdomain mapping required) |
+| 12 | `developers.brevo.com` | Developer Portal | Brevo SAS | Brevo (`cand_mkt_003`) | Assessed in Batch 1 (`unknown` — terms verification pending) |
 | 13 | `docs.webengage.com` | REST API Documentation | Webklipper Technologies Pvt. Ltd. | WebEngage (`cand_mkt_004`) | Pending source assessment (subdomain mapping required) |
 | 14 | `docs.factors.ai` | Integration Documentation | Factors.ai Inc. | Factors.ai (`cand_mkt_005`) | Pending source assessment (subdomain mapping required) |
 | 15 | `platform.zapier.com` | Developer Platform Docs | Zapier Inc. | Zapier (`cand_wrk_002`) | Pending source assessment (subdomain mapping required) |
 | 16 | `docs.n8n.io` | Documentation & API | n8n GmbH | n8n (`cand_wrk_003`) | Pending source assessment (subdomain mapping required) |
-| 17 | `docs.pabbly.com` | Webhook Integration Guide | Magnet Brains Software Technology Pvt. Ltd. | Pabbly Connect (`cand_wrk_004`) | Pending source assessment (subdomain mapping required) |
+| 17 | `docs.pabbly.com` | Webhook Integration Guide | Magnet Brains Software Technology Pvt. Ltd. | Pabbly Connect (`cand_wrk_004`) | Assessed in Batch 1 (`approved_manual_only`) |
 | 18 | `docs.workato.com` | Documentation Portal | Workato, Inc. | Workato (`cand_wrk_005`) | Pending source assessment (subdomain mapping required) |
-| 19 | `developer.mixpanel.com` | Developer Documentation | Mixpanel, Inc. | Mixpanel (`cand_ana_002`) | Pending source assessment (subdomain mapping required) |
+| 19 | `developer.mixpanel.com` | Developer Documentation | Mixpanel, Inc. | Mixpanel (`cand_ana_002`) | Assessed in Batch 1 (`approved_manual_only`; redirects to `docs.mixpanel.com`) |
 | 20 | `www.amplitude.com` | Developer Documentation | Amplitude, Inc. | Amplitude (`cand_ana_003`) | Pending source assessment (subdomain mapping required) |
 | 21 | `help.june.so` | Help Center Article | June Technology Inc. | June.so (`cand_ana_005`) | Pending source assessment (subdomain mapping required) |
 
-*Summary Reconciliation:* 7 registered + 2 approved subdomains + 23 new primary hostnames + 21 documentation hostnames = **53 unique hostnames reconciled**.
+### 6.4 Canonical Documentation Destinations & Dedicated Portals (3 Hostnames)
+
+To ensure no hostnames are silently dropped or merged with parent domains, canonical destinations and dedicated developer portals discovered during Batch 1 assessment are independently registered:
+
+| # | Exact Hostname | Hostname Role | Parent Vendor | Associated Product | Governance Status |
+|---|---|---|---|---|---|
+| 1 | `university.clay.com` | Product Learning / Tutorial Portal | Clay Software, Inc. | Clay (`cand_pro_002`) | Assessed in Batch 1 (`approved_manual_only`) |
+| 2 | `developers.clay.com` | Developer Platform & Public API / CLI Docs | Clay Software, Inc. | Clay (`cand_pro_002`) | Assessed in Batch 1 (`approved_manual_only`) |
+| 3 | `docs.mixpanel.com` | Developer & API Documentation Portal | Mixpanel, Inc. | Mixpanel (`cand_ana_002`) | Assessed in Batch 1 (`approved_manual_only`) |
+
+*Summary Reconciliation:* 7 registered + 2 approved subdomains + 23 primary hostnames + 21 documentation hostnames + 3 canonical destinations = **56 unique hostnames reconciled**.
 
 ---
 
@@ -287,9 +300,9 @@ Standard URL parsing across all three URL fields (Product URL, Pricing URL, API 
 *Key Takeaway:* **80% of the candidate universe (24/30) publishes self-serve pricing tables**, ensuring that initial budget comparisons can be grounded in mathematical facts rather than speculation.
 
 ### 7.2 Programmatic Interface & API Coverage
-In accordance with review standards, public documentation is distinguished from open public data access, reconciling across all 30 candidate products (28 + 2 = 30):
-- **Authenticated Account-Holder APIs (28 / 30 products):** Require active user credentials, API keys, or OAuth 2.0 tokens to access data within the customer's authenticated workspace (e.g., Zoho CRM OAuth v6, Freshsales API key header, HubSpot Private App tokens, PostHog project keys). None of these APIs grant rights for competitive intelligence or public market data extraction.
-- **Webhook-Based Integration Architectures (2 / 30 products):** `Clay` (`cand_pro_002`) and `Pabbly Connect` (`cand_wrk_004`) prioritize HTTP webhook listeners, payload ingestion endpoints, router modules, and table triggers. Pabbly Connect's documentation (`docs.pabbly.com`) is explicitly classified as webhook-based integration documentation rather than a dedicated public REST API.
+In accordance with review standards, public documentation is distinguished from open public data access, reconciling across all 30 candidate products (29 + 1 = 30):
+- **Authenticated Account-Holder APIs (29 / 30 products):** Require active user credentials, API keys, or OAuth 2.0 tokens to access data within the customer's authenticated workspace (e.g. Zoho CRM OAuth v6, Freshsales API key header, HubSpot Private App tokens, PostHog project keys, and Clay Public API & CLI at `developers.clay.com` for workspace tables, routines, and audiences). None of these APIs grant rights for competitive intelligence or public market data extraction.
+- **Webhook-Based Integration Architectures (1 / 30 products):** `Pabbly Connect` (`cand_wrk_004`) prioritizes webhook-based integration documentation (`docs.pabbly.com`) and HTTP POST triggers rather than a dedicated public REST API.
 - **Public Data Extraction APIs (0 / 30 products):** Zero products offer unauthenticated, unrestricted public data querying. All automated extraction remains prohibited under the Source Register.
 
 ### 7.3 Integration Ecosystem Statements (Research Hypotheses)
@@ -344,20 +357,22 @@ In accordance with [`docs/RESEARCH_DATA_DICTIONARY.md`](./RESEARCH_DATA_DICTIONA
 1. **Enterprise Pricing Opacity:** Five products (`LeadSquared`, `ZoomInfo`, `Outreach`, `WebEngage`, `Workato`) utilize quote-based enterprise pricing. Exact tier figures will remain `null` in the database until primary quotes or enterprise contracts are documented.
 2. **Indian Tax Invoicing Verification on Cross-Border SaaS:** For US/EU vendors (`Clay`, `Instantly`, `Customer.io`, `HubSpot`), public pricing pages do not document whether invoices carry customer GSTINs for Indian Input Tax Credit (ITC) or are processed as overseas B2C export services. This requires empirical checkout verification in Phase 1.3.
 3. **Adoption Signal Evidentiary Weight:** Observations of tools in hiring posts or practitioner articles indicate team familiarity; they do **not** prove widespread internal stack adoption or commercial satisfaction.
-4. **All 44 Unassessed Hostnames Pending Review:** No automated monitoring or scraping will be deployed. All Phase 1.2 data acquisition remains 100% manual.
+4. **Unassessed Hostnames Pending Review:** Following Batch 1 source assessment under [`docs/PHASE_1_2_2_BATCH_1_SOURCE_ASSESSMENT.md`](./PHASE_1_2_2_BATCH_1_SOURCE_ASSESSMENT.md) (15 hostnames assessed), the remaining 32 hostnames for Batches 2–4 remain strictly pending review. Zero automated monitoring or scraping will be deployed. All Phase 1.2 data acquisition remains 100% manual.
 
 ---
 
 ## 11. Recommended Sequencing for Batch 1 Manual Research
 
-To expand the research dataset systematically from the 6 seed products to the full 30 products, research should proceed in **four structured batches of 6 products each** (one product from each canonical category per batch).
+To expand the research dataset systematically from the 6 seed products to the full 30 products, research proceeds in **four structured batches of 6 products each** (one product from each canonical category per batch).
 
-### Proposed Batch 1 Candidates (One Product Per Category):
-1. **CRM and Revenue Operations:** `Freshsales` (`cand_crm_003`) — Validates Indian operating entity, INR pricing toggle, and native telephony.
-2. **Prospecting and Enrichment:** `Clay` (`cand_pro_002`) — Evaluates modern waterfall enrichment and credit consumption models.
-3. **Sales Engagement and Outbound:** `Instantly` (`cand_out_002`) — Benchmarks flat-rate multi-inbox outbound against seed product Smartlead.
-4. **Marketing Automation and ABM:** `Brevo` (`cand_mkt_003`) — Validates dual-entity tax invoicing (Brevo SAS vs. Brevo CRM Solutions Ltd), WhatsApp API, and INR pricing.
-5. **Workflow Automation:** `Pabbly Connect` (`cand_wrk_004`) — Evaluates Indian domestic entity automation pricing, webhook triggers, and 2,000+ integration modules (vendor-claimed).
-6. **Analytics and Attribution:** `Mixpanel` (`cand_ana_002`) — Compares self-serve event-based MTU pricing against PostHog's usage tiers.
+### Batch 1 Candidate Cohort (Phase 1.2.2 Source Assessment Underway):
+1. **CRM and Revenue Operations:** `Freshsales` (`cand_crm_003`) — Validates Indian operating entity, INR pricing toggle, and native telephony. (Assessed: `approved_manual_only`)
+2. **Prospecting and Enrichment:** `Clay` (`cand_pro_002`) — Evaluates modern waterfall enrichment and credit consumption models. Supported by authenticated Public API/CLI at `developers.clay.com`. (Assessed: `approved_manual_only`)
+3. **Sales Engagement and Outbound:** `Instantly` (`cand_out_002`) — Benchmarks flat-rate multi-inbox outbound against seed product Smartlead. (Assessed: `approved_manual_only` with competitive-use caveat)
+4. **Marketing Automation and ABM:** `Brevo` (`cand_mkt_003`) — Dual-entity billing and multichannel messaging. **Status: UNRESOLVED (`unknown`) pending verified access to official Terms of Use (`www.brevo.com/legal/termsofuse/`).**
+5. **Workflow Automation:** `Pabbly Connect` (`cand_wrk_004`) — Evaluates Indian domestic entity automation pricing, webhook triggers, and 2,000+ integration modules (vendor-claimed). (Assessed: `approved_manual_only`)
+6. **Analytics and Attribution:** `Mixpanel` (`cand_ana_002`) — Compares self-serve event-based MTU pricing against PostHog's usage tiers. (Assessed: `approved_manual_only`)
 
-Batch 1 will expand the structured research dataset from 6 to 12 fully evidenced profiles across all six canonical categories.
+> [!IMPORTANT]
+> **Batch 1 Research Execution Condition:**  
+> In accordance with [`docs/PHASE_1_2_2_BATCH_1_SOURCE_ASSESSMENT.md`](./PHASE_1_2_2_BATCH_1_SOURCE_ASSESSMENT.md), detailed manual research profiling for Batch 1 cannot proceed unrestricted until Brevo's official Terms of Use are inspected and verified, newly added canonical documentation hosts are validated, and the Batch 1 research scope is formally approved.

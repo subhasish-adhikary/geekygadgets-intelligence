@@ -154,11 +154,17 @@ For Phase 0 (Task 1 Scaffold), **no environment variables or secrets are require
 
 ## Current project state
 
-**Stage:** Phase 0 (Application Foundation) and Phase 1.1 (Public-Source-First Research Foundation) complete and merged into `main`. The research foundation is established by the Public Source Register (`docs/SOURCE_REGISTER.md`), the Research Data Dictionary (`docs/RESEARCH_DATA_DICTIONARY.md`), and the 6-product sample research dataset (`docs/SAMPLE_RESEARCH_DATASET.md`).
+**Stage:** Phase 0 (Application Foundation) and Phase 1.1 (Public-Source-First Research Foundation) complete and merged into `main`. Phase 1.2.1 Product Universe & Research Cohort Definition is complete and merged into `main` (`docs/PHASE_1_2_PRODUCT_UNIVERSE.md`), establishing the 30-product candidate cohort across the six canonical GTM categories.
 
-**Active task:** Phase 1.2 Product Universe & Research Cohort Definition (`docs/PHASE_1_2_PRODUCT_UNIVERSE.md`). The research universe establishes exactly 30 candidate B2B GTM software products balanced across the six canonical categories (5 products per category), retaining the 6 seed profiles and mapping 24 additional candidates with vendor provenance, official URLs, exact hostnames, and preliminary pricing models.
+**Active task:** Phase 1.2.2 Batch 1 Source Assessment and Documentation Remediation (`docs/PHASE_1_2_2_BATCH_1_SOURCE_ASSESSMENT.md`). Legal, contractual, and technical source permission assessment across the 12 original hostnames and observed canonical destinations for the six Batch 1 candidate products (Freshsales, Clay, Instantly, Brevo, Pabbly Connect, Mixpanel). Brevo remains unresolved (`unknown`) pending official terms verification and verified access to its Terms of Use (`www.brevo.com/legal/termsofuse/`).
 
-**Next step:** Execute manual research batch 1 (6 candidate profiles, 1 per category: Freshsales, Clay, Instantly, Brevo, Pabbly Connect, Mixpanel) to expand the structured evidence dataset before creating the India B2B SaaS GTM Stack and Software Evidence Map. Database provisioning and authentication remain deferred until the evidence model and product-data scope are validated.
+**Next permitted action:**
+1. Complete Brevo's applicable terms assessment.
+2. Independently validate any newly added canonical documentation hosts.
+3. Formally approve the Batch 1 manual research scope.
+4. Only then begin detailed manual profiling.
+
+Unrestricted execution of detailed product profiles, database provisioning, and automated extraction pipelines remain deferred.
 
 ## License
 
