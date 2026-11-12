@@ -35,22 +35,24 @@ Allowed dimension states: `Allowed`, `Restricted`, `Permission required`, `Prohi
 
 ### 1.3 Source Decision Taxonomy & Reconciled Inventory
 Every evaluated source hostname receives one of five explicit determinations:
-- `approved_automated`: Hostname explicitly permits rate-limited automated polling of public documentation under published terms and affirmative licences.
+- `approved_automated`: A hostname for which at least one explicitly scoped automated collection method has affirmative permission under applicable terms or an affirmative licence. The exact method, endpoints, purpose, rate limit and allowed data use must be documented in its six-dimensional permission matrix. (Note: Approval for automated monitoring does not imply approval for automated extraction; approval for an API does not imply permission to scrape the website; approval for a public RSS feed does not imply permission to extract full article text; approval must be scoped strictly to the documented source and collection method.)
 - `approved_manual_only`: Hostname is approved for human researcher inspection; automated scraping is contractually restricted, technically blocked, or operationally unsuited.
 - `permission_required`: Source requires a commercial developer agreement, written consent, or authenticated API licence prior to automated querying.
 - `prohibited`: Source explicitly prohibits data extraction in its Terms of Service, utilizes anti-bot challenges, or presents unacceptable legal/privacy risk.
 - `unknown`: Terms or robots directives are ambiguous or unverified; default posture is to treat as restricted.
 
-#### Reconciled Hostname Inventory (35 Unique Source Hostnames)
-The assessed inventory comprises **35 unique source hostnames** (20 baseline hostnames + 15 Batch 1 hostnames, including 3 canonical documentation destinations):
+#### Reconciled Hostname Inventory (37 Unique Source Hostnames)
+The assessed inventory comprises **37 unique source hostnames** (20 baseline hostnames + 2 existing approved subdomain mappings + 15 Batch 1 hostnames, including 3 canonical documentation destinations):
 
 | Category | Total Hostnames | `approved_automated` | `approved_manual_only` | `permission_required` | `prohibited` | `unknown` |
 |---|---|---|---|---|---|---|
-| **Category A: Official Vendor Info** | 22 | 0 | 20 | 0 | 0 | 2 (`www.brevo.com`, `developers.brevo.com`) |
+| **Category A: Official Vendor Info** | 24 | 0 | 22 | 0 | 0 | 2 (`www.brevo.com`, `developers.brevo.com`) |
 | **Category B: Technology Adoption Signals** | 5 | 0 | 5 | 0 | 0 | 0 |
 | **Category C: Buyer-Pain & Tech Limitations** | 4 | 0 | 2 | 2 (`github.com`, `reddit.com`) | 0 | 0 |
 | **Category D: Category Research & Directories** | 4 | 0 | 0 | 0 | 4 (`g2`, `capterra`, `trustradius`, `linkedin`) | 0 |
-| **Total** | **35** | **0** | **27** | **2** | **4** | **2** |
+| **Total** | **37** | **0** | **29** | **2** | **4** | **2** |
+
+Category A comprises 24 exact hostnames: 7 original official vendor hostnames (`www.zoho.com`, `www.apollo.io`, `www.smartlead.ai`, `customer.io`, `www.make.com`, `posthog.com`, `www.hubspot.com`), 2 approved subdomain mappings (`docs.apollo.io`, `api.smartlead.ai`), and 15 Batch 1 original and canonical hostnames (`www.freshworks.com`, `developer.freshsales.io`, `www.clay.com`, `docs.clay.com`, `university.clay.com`, `developers.clay.com`, `instantly.ai`, `developer.instantly.ai`, `www.brevo.com`, `developers.brevo.com`, `www.pabbly.com`, `docs.pabbly.com`, `mixpanel.com`, `developer.mixpanel.com`, `docs.mixpanel.com`). The two Brevo hostnames remain `unknown` pending official terms verification.
 
 ### 1.4 Approved Subdomain Mappings
 To maintain deterministic hostname resolution without losing granular domain provenance or silently merging distinct hostnames into root domains, official documentation and API subdomains are explicitly registered in the mapping below:
@@ -63,7 +65,7 @@ To maintain deterministic hostname resolution without losing granular domain pro
 **Deterministic Hostname Validation Rule:**
 1. Parse every `exact_source_url` using a standard URL parser (e.g. `new URL(url).hostname`).
 2. Extract the exact hostname.
-3. Compare the extracted hostname against the 20 primary registered source hostnames or the explicitly approved subdomain mappings above.
+3. Compare the extracted hostname against the 37 registered source records in the comprehensive decision register (Section 6), with the two legacy subdomain mappings (`docs.apollo.io`, `api.smartlead.ai`) explicitly recognized as first-class registered records.
 4. Check the hostname's permission status.
 5. Reject unregistered hostnames. Do not rely on substring matching or silent root-domain merging.
 
@@ -73,9 +75,9 @@ To maintain deterministic hostname resolution without losing granular domain pro
 
 ---
 
-## 2. Category A: Official Software & Vendor Information (22 Hostnames)
+## 2. Category A: Official Software & Vendor Information (24 Hostnames)
 
-Official vendor hostnames provide primary, documented facts regarding positioning, feature capabilities, pricing tiers, API specifications, and regional billing.
+Official vendor hostnames provide primary, documented facts regarding positioning, feature capabilities, pricing tiers, API specifications, and regional billing. Category A includes 24 exact hostnames across the 6 Phase 1.1 seed products, their 2 approved documentation subdomains (`docs.apollo.io`, `api.smartlead.ai`), and the 15 hostnames evaluated in Batch 1.
 
 ### 2.1 `www.zoho.com`
 - **Hostname:** `www.zoho.com`
@@ -290,19 +292,25 @@ Official vendor hostnames provide primary, documented facts regarding positionin
   - Pricing: `https://www.freshworks.com/crm/sales/pricing/`
   - Terms of Service: `https://www.freshworks.com/terms/`
   - Robots.txt: `https://www.freshworks.com/robots.txt`
-- **Terms of Service Analysis:** Freshworks Terms of Service (effective April 1, 2026) restrict the use of Freshworks Technology for competitive intelligence and benchmarking. However, public marketing and pricing pages are accessible to the public without authentication. Manual browsing and factual note-taking are permissible, provided no customer account or workspace is used for competitive research.
+- **Terms of Service Analysis:** Section 5 of Freshworks Terms of Service (effective April 1, 2026) restricts "Customers" from using "Freshworks Technology" (which includes websites and published website content) for competitive intelligence and benchmarking. However, GeekyGadgets Intelligence does not access an authenticated Freshworks customer account or workspace, nor does it invoke the Freshsales API. Whether and how this Customer restriction applies to unauthenticated public-page visitors remains an unresolved legal question. Furthermore, there is an established legal distinction between human factual observation (recording prices and features) and copying protected creative or proprietary content. Accordingly, `approved_manual_only` is retained strictly as a limited operational research classification, accompanied by an explicit contractual-scope caveat.
 - **Robots.txt Analysis:** Standard path exclusions for internal search, tracking endpoints, and user account consoles; public product and pricing routes are crawlable.
-- **Access Controls:** Public pricing, plan comparisons, and feature matrices are openly accessible.
+- **Access Controls & Technical Environment:** Cloudflare CDN is present; standard-browser requests succeed cleanly without challenges (no active anti-bot challenge was encountered). Public pricing, plan comparisons, and feature matrices are openly accessible without authentication.
 - **Official API / Feed:** None on this hostname (see `developer.freshsales.io`).
 - **Permission Matrix:**
-  - *Manual Research:* `Allowed` (Public pages only)
+  - *Manual Research:* `Allowed` (Public pages only; subject to contractual-scope caveat)
   - *Public API Access:* `Not applicable`
   - *Automated Monitoring:* `Restricted` (Contractual restriction on competitive scraping)
   - *Automated Extraction:* `Prohibited`
-  - *Factual Storage:* `Allowed` (Original factual pricing and feature notes)
-  - *Commercial Republication:* `Restricted` (Comparative editorial analysis; no brand asset reproduction)
+  - *Factual Storage:* `Allowed` (Discrete original factual observations of pricing and feature availability only)
+  - *Commercial Republication:* `Restricted` (Comparative editorial analysis; legal review required before commercial comparative publication)
 - **Final Source Decision:** `approved_manual_only`
-- **Operational Condition:** Manual research for public pricing and plan specifications only. Zero automated extraction.
+- **Operational Conditions & Safeguards:**
+  1. Do not create or use a Freshworks customer account for competitive research.
+  2. Do not invoke Freshsales APIs.
+  3. Do not collect customer CRM data.
+  4. Do not reproduce substantial website or documentation content.
+  5. Require legal review before relying on comparative publication derived from Freshworks material.
+  *(This classification does not assert that Freshworks terms affirmatively authorize competitive research on public pages.)*
 - **Last Verified Date:** 2026-11-12
 
 ### 2.9 `developer.freshsales.io`
@@ -313,7 +321,7 @@ Official vendor hostnames provide primary, documented facts regarding positionin
   - API Reference: `https://developer.freshsales.io/api/`
   - Developer Terms: `https://www.freshworks.com/terms/`
   - Robots.txt: `https://developer.freshsales.io/robots.txt`
-- **Terms of Service Analysis:** Developer documentation is publicly readable. API endpoints require customer authentication (`Authorization: Token token=<api_key>`). Calling the API for competitive research or harvesting CRM records is prohibited under Freshworks terms.
+- **Terms of Service Analysis:** Developer documentation is publicly readable. However, invoking documented REST API endpoints requires customer authentication (`Authorization: Token token=<api_key>`). Freshworks terms restrict Customer use of APIs for competitive benchmarking or harvesting CRM records. GeekyGadgets will not provision an API token or execute API calls against Freshsales endpoints.
 - **Robots.txt Analysis:** Documentation paths are accessible.
 - **Access Controls:** Public documentation is open; API calls require account token.
 - **Official API / Feed:** Freshsales REST API.
@@ -323,11 +331,11 @@ Official vendor hostnames provide primary, documented facts regarding positionin
   - *Contractual Conditions:* Freshworks Terms of Service.
 - **Permission Matrix:**
   - *Manual Research:* `Allowed` (Inspecting public API schemas, parameters, and rate limits)
-  - *Public API Access:* `Permission required` (Requires active customer account API key)
+  - *Public API Access:* `Permission required` (Requires active customer account API key; not used for research)
   - *Automated Monitoring:* `Restricted`
   - *Automated Extraction:* `Prohibited`
   - *Factual Storage:* `Allowed` (Documented endpoint names, limits, and authentication types)
-  - *Commercial Republication:* `Restricted`
+  - *Commercial Republication:* `Restricted` (Subject to Freshworks legal caveat)
 - **Final Source Decision:** `approved_manual_only`
 - **Operational Condition:** Manual inspection of public API documentation only. Zero API calls executed against Freshsales endpoints for research.
 - **Last Verified Date:** 2026-11-12
@@ -343,7 +351,7 @@ Official vendor hostnames provide primary, documented facts regarding positionin
   - Robots.txt: `https://www.clay.com/robots.txt`
 - **Terms of Service Analysis:** Clay Terms of Service (updated November 1, 2026) impose strict contractual restrictions: users and subscribers may not use the Services, Marketplace Data, or Outputs to develop, train, or improve any competing data service, directory, enrichment product, or dataset. Browsing public marketing and pricing pages is permissible, but platform data, marketplace records, or outputs may not be used in research.
 - **Robots.txt Analysis:** Disallows search, application app endpoints (`/app/*`), and onboarding funnels.
-- **Access Controls:** Public pricing and feature marketing accessible without login.
+- **Access Controls & Technical Environment:** Webflow hosting with Cloudflare CDN; public pricing and feature marketing accessible without login via standard browsers.
 - **Official API / Feed:** None on this hostname (see `developers.clay.com`).
 - **Permission Matrix:**
   - *Manual Research:* `Allowed` (Public pages only; substantial service-data restrictions)
@@ -410,17 +418,17 @@ Official vendor hostnames provide primary, documented facts regarding positionin
   - Developer Platform: `https://developers.clay.com/`
   - Terms of Service: `https://www.clay.com/terms`
   - Robots.txt: `https://developers.clay.com/robots.txt`
-- **Terms of Service Analysis:** Clay provides a documented Public API and CLI for workspace operations (Searches, Routines, Tables, Audiences, Signals). All API calls require an authenticated user API key and are strictly scoped to the customer's workspace. Developer terms strictly forbid using the API to extract data for competitive intelligence or external dataset compilation.
+- **Terms of Service Analysis:** Clay provides a documented Public API and CLI for programmatic workspace operations (Searches, Routines, Tables, Audiences, Signals). All API calls require an authenticated user API key or personal access token and are strictly scoped to the customer's workspace. (Note: Clay provides free tiers with starter credits, so operations are not restricted solely to paid tiers, but all API access requires account-scoped authentication.) Developer terms strictly forbid using the API or its outputs to extract data for competitive intelligence or external dataset compilation.
 - **Robots.txt Analysis:** Public documentation paths open for indexing.
 - **Access Controls:** Public documentation open. API endpoints require `X-Clay-Api-Key` authentication.
 - **Official API / Feed:** Clay Public API & CLI.
-  - *Authentication:* Clay API Key (`X-Clay-Api-Key`).
+  - *Authentication:* Clay API Key (`X-Clay-Api-Key`) or personal access token.
   - *Permitted Purpose:* Workspace table, audience, and workflow synchronization; **does not support public research or market data extraction**.
   - *Rate Limits:* Enforced per workspace.
   - *Contractual Conditions:* Clay Terms of Service.
 - **Permission Matrix:**
   - *Manual Research:* `Allowed` (Reading public API schemas, CLI commands, and technical specifications)
-  - *Public API Access:* `Permission required` (Requires active Clay paid workspace API key)
+  - *Public API Access:* `Permission required` (Requires active Clay workspace account credentials)
   - *Automated Monitoring:* `Restricted`
   - *Automated Extraction:* `Prohibited`
   - *Factual Storage:* `Allowed` (API architecture, CLI capabilities, and rate limit facts)
@@ -438,17 +446,17 @@ Official vendor hostnames provide primary, documented facts regarding positionin
   - Pricing: `https://instantly.ai/pricing`
   - Terms of Service: `https://instantly.ai/terms`
   - Robots.txt: `https://instantly.ai/robots.txt`
-- **Terms of Service Analysis:** Instantly Terms of Service (updated November 10, 2026) state in Section 4 that subscribers may not use the Platform or Service for competitive analysis, benchmarking, or developing a competing product. Browsing public marketing and pricing pages is permissible, but creating an account, running warmup, connecting mailboxes, or accessing Lead Finder data for research is strictly prohibited.
+- **Terms of Service Analysis:** Section 4 of Instantly Terms of Service (updated November 10, 2026) restricts "Subscribers" from using the Platform or Service for competitive analysis, benchmarking, or developing a competing product. A clear legal distinction exists between contractual restrictions governing subscribers/authenticated service usage and the separate activity of an unauthenticated visitor manually reviewing publicly accessible marketing and pricing pages. GeekyGadgets Intelligence will not create an Instantly account, connect mailboxes, access Lead Finder, use warmup services, or invoke authenticated API endpoints. The subscriber restriction must not be presented as an unequivocal ban on unauthenticated public visitors, but commercial comparative publication requires ongoing legal review.
 - **Robots.txt Analysis:** Excludes application paths (`/app/*`), login, and redirect query strings.
-- **Access Controls:** Public marketing and pricing pages are open.
+- **Access Controls & Technical Environment:** Cloudflare CDN is present; public marketing and pricing pages are accessible via standard web browser.
 - **Official API / Feed:** None on this hostname (see `developer.instantly.ai`).
 - **Permission Matrix:**
-  - *Manual Research:* `Allowed` (Public pages only; competitive-use legal caveat applies)
+  - *Manual Research:* `Allowed` (Public pages only; subscriber restrictions noted)
   - *Public API Access:* `Not applicable`
   - *Automated Monitoring:* `Restricted`
   - *Automated Extraction:* `Prohibited`
   - *Factual Storage:* `Allowed` (Documented tier costs, active lead counts, and mailbox allowances)
-  - *Commercial Republication:* `Restricted` (Flagged for ongoing legal review)
+  - *Commercial Republication:* `Restricted` (Flagged for legal review prior to commercial publication)
 - **Final Source Decision:** `approved_manual_only`
 - **Operational Condition:** Manual public pricing inspection only. Strictly barred from creating an account or accessing Lead Finder/warmup service data.
 - **Last Verified Date:** 2026-11-12
@@ -461,7 +469,7 @@ Official vendor hostnames provide primary, documented facts regarding positionin
   - API Reference: `https://developer.instantly.ai/`
   - Terms of Service: `https://instantly.ai/terms`
   - Robots.txt: `https://developer.instantly.ai/robots.txt`
-- **Terms Analysis:** Public documentation describes REST API v2 endpoints for campaigns, analytics, accounts, and leads. API endpoints require account authentication (`Authorization: Bearer <api_key>`). Utilizing API credentials to extract campaign or platform performance benchmarks for commercial publication is prohibited.
+- **Terms Analysis:** Public documentation describes REST API v2 endpoints for campaigns, analytics, accounts, and leads. API endpoints require account authentication (`Authorization: Bearer <api_key>`). Utilizing API credentials to extract campaign or platform performance benchmarks for commercial publication is restricted under subscriber terms. GeekyGadgets will not provision tokens or call the API.
 - **Robots.txt Analysis:** Standard developer portal; public routes are crawlable.
 - **Access Controls:** Public documentation is open; API calls require subscriber token.
 - **Official API / Feed:** Instantly REST API v2.
@@ -471,11 +479,11 @@ Official vendor hostnames provide primary, documented facts regarding positionin
   - *Contractual Conditions:* Instantly Terms of Service.
 - **Permission Matrix:**
   - *Manual Research:* `Allowed` (Documenting endpoint schemas, webhook payloads, and authentication models)
-  - *Public API Access:* `Permission required` (Requires active customer account token)
+  - *Public API Access:* `Permission required` (Requires active customer account token; not used for research)
   - *Automated Monitoring:* `Restricted`
   - *Automated Extraction:* `Prohibited`
   - *Factual Storage:* `Allowed` (API version, endpoint types, and rate limit documentation)
-  - *Commercial Republication:* `Restricted`
+  - *Commercial Republication:* `Restricted` (Flagged for legal review prior to commercial publication)
 - **Final Source Decision:** `approved_manual_only`
 - **Operational Condition:** Manual inspection of public API v2 specifications only.
 - **Last Verified Date:** 2026-11-12
@@ -491,16 +499,24 @@ Official vendor hostnames provide primary, documented facts regarding positionin
   - Robots.txt: `https://www.brevo.com/robots.txt`
 - **Terms of Service Analysis:** UNRESOLVED. During initial assessment, the canonical Terms of Use page at `www.brevo.com/legal/termsofuse/` could not be reliably retrieved and parsed due to dynamic geo-redirects and bot barriers. Under project governance, permission cannot be inferred from `robots.txt` or extrapolated from third-party summaries. Therefore, official contractual access terms remain unverified.
 - **Robots.txt Analysis:** Accessible; disallows internal search, customer login, and tracking parameters.
-- **Access Controls:** Public website accessible via browser.
+- **Access Controls & Technical Environment:** Cloudflare enterprise protection with dynamic locale switching (`/en/`, `/fr/`, `/in/`); automated access to legal terms encountered challenges during initial evaluation.
 - **Official API / Feed:** None on this hostname (see `developers.brevo.com`).
 - **Permission Matrix:**
   - *Manual Research:* `Unknown` (Pending verified retrieval of Terms of Use)
   - *Public API Access:* `Not applicable`
-  - *Automated Monitoring:* `Prohibited`
-  - *Automated Extraction:* `Prohibited`
+  - *Automated Monitoring:* `Unknown`
+  - *Automated Extraction:* `Unknown`
   - *Factual Storage:* `Unknown`
   - *Commercial Republication:* `Unknown`
 - **Final Source Decision:** `unknown`
+- **Internal Project Restrictions (GeekyGadgets Risk Governance):**
+  Independent of Brevo's unverified contractual posture, project governance enforces strict operational restrictions:
+  - No automated monitoring will be performed.
+  - No automated extraction will be performed.
+  - No authenticated API calls will be made.
+  - No detailed Brevo profiling will begin.
+  - No Brevo facts will be published until terms verification is complete.
+  *(These restrictions reflect internal risk management, not confirmed contractual prohibitions by Brevo.)*
 - **Operational Condition:** BLOCKED. Status remains `unknown` until official Terms of Use are inspected and verified.
 - **Last Verified Date:** 2026-11-12
 
@@ -512,7 +528,7 @@ Official vendor hostnames provide primary, documented facts regarding positionin
   - API Reference: `https://developers.brevo.com/docs`
   - Terms of Service: `https://www.brevo.com/legal/termsofuse/`
   - Robots.txt: `https://developers.brevo.com/robots.txt`
-- **Terms of Service Analysis:** UNRESOLVED. Governed by the parent legal agreement as `www.brevo.com`. Developer portal outlines REST API v3, API-key authentication, and tiered rate limits, but the overarching contractual conditions remain pending verification.
+- **Terms of Service Analysis:** UNRESOLVED. Governed by the parent legal agreement as `www.brevo.com`. Developer portal outlines REST API v3, API-key authentication, and tiered rate limits, but the overarching contractual conditions remain pending verification. Technical authentication requirements do not equate to contractual permission for research.
 - **Robots.txt Analysis:** Public documentation paths open.
 - **Access Controls:** ReadMe-hosted developer portal; documentation is publicly readable.
 - **Official API / Feed:** Brevo REST API v3.
@@ -522,12 +538,18 @@ Official vendor hostnames provide primary, documented facts regarding positionin
   - *Contractual Conditions:* Brevo Terms of Use (verification pending).
 - **Permission Matrix:**
   - *Manual Research:* `Unknown` (Pending terms verification)
-  - *Public API Access:* `Permission required`
-  - *Automated Monitoring:* `Prohibited`
-  - *Automated Extraction:* `Prohibited`
+  - *Public API Access:* `Unknown pending terms verification`
+  - *Automated Monitoring:* `Unknown`
+  - *Automated Extraction:* `Unknown`
   - *Factual Storage:* `Unknown`
   - *Commercial Republication:* `Unknown`
 - **Final Source Decision:** `unknown`
+- **Internal Project Restrictions (GeekyGadgets Risk Governance):**
+  - No automated monitoring will be performed.
+  - No automated extraction will be performed.
+  - No authenticated API calls will be made.
+  - No detailed Brevo profiling will begin.
+  - No Brevo facts will be published until terms verification is complete.
 - **Operational Condition:** BLOCKED. Status remains `unknown` until parent terms are verified.
 - **Last Verified Date:** 2026-11-12
 
@@ -930,47 +952,49 @@ Category directories and review platforms represent direct commercial competitor
 
 ---
 
-## 6. Comprehensive Six-Dimension Source Decision Register (35 Hostnames)
+## 6. Comprehensive Six-Dimension Source Decision Register (37 Hostnames)
 
-The table below reconciles all 35 evaluated hostnames across all six individual permission dimensions and records their final determinations:
+The table below reconciles all 37 evaluated hostnames across all six individual permission dimensions and records their final determinations:
 
 | # | Source Hostname | Owner | Category | Manual Research | Public API | Auto Monitoring | Auto Extraction | Fact Storage | Commercial Republication | Final Source Decision |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 1 | `www.zoho.com` | Zoho Corporation | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
 | 2 | `www.apollo.io` | ZenProspect, Inc. | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
-| 3 | `www.smartlead.ai` | 521 Products Pty Ltd | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
-| 4 | `customer.io` | Peaberry Software | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
-| 5 | `www.make.com` | Celonis SE / Make | Official Vendor | Allowed | Permission required | Prohibited | Prohibited | Allowed | Restricted | `approved_manual_only` |
-| 6 | `posthog.com` | PostHog, Inc. | Official Vendor | Allowed | Restricted | Restricted | Permission required | Allowed | Restricted | `approved_manual_only` |
-| 7 | `www.hubspot.com` | HubSpot, Inc. | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
-| 8 | `boards.greenhouse.io` | Greenhouse Software | Adoption Signals | Allowed | Permission required | Prohibited | Prohibited | Allowed | Restricted | `approved_manual_only` |
-| 9 | `jobs.lever.co` | Lever / Employ Inc. | Adoption Signals | Allowed | Permission required | Prohibited | Prohibited | Allowed | Restricted | `approved_manual_only` |
-| 10 | `www.chargebee.com` | Chargebee Inc. | Adoption Signals | Allowed | Not applicable | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
-| 11 | `www.browserstack.com` | BrowserStack Inc. | Adoption Signals | Allowed | Not applicable | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
-| 12 | `saasboomi.org` | SaaSBoomi | Adoption Signals | Allowed | Allowed | Allowed | Permission required | Allowed | Restricted | `approved_manual_only` |
-| 13 | `community.hubspot.com`| HubSpot, Inc. | Buyer-Pain Signals | Allowed | Not applicable | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
-| 14 | `github.com` | GitHub / Microsoft | Tech Limitations | Allowed | Allowed | Allowed | Prohibited | Allowed | Restricted | `permission_required` |
-| 15 | `news.ycombinator.com` | Y Combinator | Buyer-Pain Signals | Allowed | Allowed | Allowed | Prohibited | Allowed | Restricted | `approved_manual_only` |
-| 16 | `www.reddit.com` | Reddit, Inc. | Buyer-Pain Signals | Allowed | Permission required | Prohibited | Prohibited | Allowed | Restricted | `permission_required` |
-| 17 | `www.trustradius.com` | TrustRadius, Inc. | Category Directory | Restricted | Not applicable | Prohibited | Prohibited | Prohibited | Prohibited | `prohibited` |
-| 18 | `www.g2.com` | G2.com, Inc. | Category Directory | Restricted | Permission required | Prohibited | Prohibited | Prohibited | Prohibited | `prohibited` |
-| 19 | `www.capterra.com` | Gartner, Inc. | Category Directory | Restricted | Permission required | Prohibited | Prohibited | Prohibited | Prohibited | `prohibited` |
-| 20 | `www.linkedin.com` | LinkedIn / MSFT | Category Directory | Restricted | Permission required | Prohibited | Prohibited | Prohibited | Prohibited | `prohibited` |
-| 21 | `www.freshworks.com` | Freshworks Inc. | Official Vendor | Allowed | Not applicable | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
-| 22 | `developer.freshsales.io` | Freshworks Inc. | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
-| 23 | `www.clay.com` | Clay Software, Inc. | Official Vendor | Allowed | Not applicable | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
-| 24 | `docs.clay.com` | Clay Software, Inc. | Official Vendor | Allowed | Not applicable | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
-| 25 | `university.clay.com` | Clay Software, Inc. | Official Vendor | Allowed | Not applicable | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
-| 26 | `developers.clay.com` | Clay Software, Inc. | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
-| 27 | `instantly.ai` | Instantly Technologies | Official Vendor | Allowed | Not applicable | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
-| 28 | `developer.instantly.ai` | Instantly Technologies | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
-| 29 | `www.brevo.com` | Brevo SAS | Official Vendor | Unknown | Not applicable | Prohibited | Prohibited | Unknown | Unknown | `unknown` |
-| 30 | `developers.brevo.com` | Brevo SAS | Official Vendor | Unknown | Permission required | Prohibited | Prohibited | Unknown | Unknown | `unknown` |
-| 31 | `www.pabbly.com` | Magnet Brains Software | Official Vendor | Allowed | Not applicable | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
-| 32 | `docs.pabbly.com` | Magnet Brains Software | Official Vendor | Allowed | Not applicable | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
-| 33 | `mixpanel.com` | Mixpanel, Inc. | Official Vendor | Allowed | Not applicable | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
-| 34 | `developer.mixpanel.com` | Mixpanel, Inc. | Official Vendor | Allowed | Not applicable | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
-| 35 | `docs.mixpanel.com` | Mixpanel, Inc. | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
+| 3 | `docs.apollo.io` | ZenProspect, Inc. | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
+| 4 | `www.smartlead.ai` | 521 Products Pty Ltd | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
+| 5 | `api.smartlead.ai` | 521 Products Pty Ltd | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
+| 6 | `customer.io` | Peaberry Software | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
+| 7 | `www.make.com` | Celonis SE / Make | Official Vendor | Allowed | Permission required | Prohibited | Prohibited | Allowed | Restricted | `approved_manual_only` |
+| 8 | `posthog.com` | PostHog, Inc. | Official Vendor | Allowed | Restricted | Restricted | Permission required | Allowed | Restricted | `approved_manual_only` |
+| 9 | `www.hubspot.com` | HubSpot, Inc. | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
+| 10 | `boards.greenhouse.io` | Greenhouse Software | Adoption Signals | Allowed | Permission required | Prohibited | Prohibited | Allowed | Restricted | `approved_manual_only` |
+| 11 | `jobs.lever.co` | Lever / Employ Inc. | Adoption Signals | Allowed | Permission required | Prohibited | Prohibited | Allowed | Restricted | `approved_manual_only` |
+| 12 | `www.chargebee.com` | Chargebee Inc. | Adoption Signals | Allowed | Not applicable | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
+| 13 | `www.browserstack.com` | BrowserStack Inc. | Adoption Signals | Allowed | Not applicable | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
+| 14 | `saasboomi.org` | SaaSBoomi | Adoption Signals | Allowed | Allowed | Allowed | Permission required | Allowed | Restricted | `approved_manual_only` |
+| 15 | `community.hubspot.com`| HubSpot, Inc. | Buyer-Pain Signals | Allowed | Not applicable | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
+| 16 | `github.com` | GitHub / Microsoft | Tech Limitations | Allowed | Allowed | Allowed | Prohibited | Allowed | Restricted | `permission_required` |
+| 17 | `news.ycombinator.com` | Y Combinator | Buyer-Pain Signals | Allowed | Allowed | Allowed | Prohibited | Allowed | Restricted | `approved_manual_only` |
+| 18 | `www.reddit.com` | Reddit, Inc. | Buyer-Pain Signals | Allowed | Permission required | Prohibited | Prohibited | Allowed | Restricted | `permission_required` |
+| 19 | `www.trustradius.com` | TrustRadius, Inc. | Category Directory | Restricted | Not applicable | Prohibited | Prohibited | Prohibited | Prohibited | `prohibited` |
+| 20 | `www.g2.com` | G2.com, Inc. | Category Directory | Restricted | Permission required | Prohibited | Prohibited | Prohibited | Prohibited | `prohibited` |
+| 21 | `www.capterra.com` | Gartner, Inc. | Category Directory | Restricted | Permission required | Prohibited | Prohibited | Prohibited | Prohibited | `prohibited` |
+| 22 | `www.linkedin.com` | LinkedIn / MSFT | Category Directory | Restricted | Permission required | Prohibited | Prohibited | Prohibited | Prohibited | `prohibited` |
+| 23 | `www.freshworks.com` | Freshworks Inc. | Official Vendor | Allowed | Not applicable | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
+| 24 | `developer.freshsales.io` | Freshworks Inc. | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
+| 25 | `www.clay.com` | Clay Software, Inc. | Official Vendor | Allowed | Not applicable | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
+| 26 | `docs.clay.com` | Clay Software, Inc. | Official Vendor | Allowed | Not applicable | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
+| 27 | `university.clay.com` | Clay Software, Inc. | Official Vendor | Allowed | Not applicable | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
+| 28 | `developers.clay.com` | Clay Software, Inc. | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
+| 29 | `instantly.ai` | Instantly Technologies | Official Vendor | Allowed | Not applicable | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
+| 30 | `developer.instantly.ai` | Instantly Technologies | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
+| 31 | `www.brevo.com` | Brevo SAS | Official Vendor | Unknown | Not applicable | Unknown | Unknown | Unknown | Unknown | `unknown` |
+| 32 | `developers.brevo.com` | Brevo SAS | Official Vendor | Unknown | Unknown pending terms verification | Unknown | Unknown | Unknown | Unknown | `unknown` |
+| 33 | `www.pabbly.com` | Magnet Brains Software | Official Vendor | Allowed | Not applicable | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
+| 34 | `docs.pabbly.com` | Magnet Brains Software | Official Vendor | Allowed | Not applicable | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
+| 35 | `mixpanel.com` | Mixpanel, Inc. | Official Vendor | Allowed | Not applicable | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
+| 36 | `developer.mixpanel.com` | Mixpanel, Inc. | Official Vendor | Allowed | Not applicable | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
+| 37 | `docs.mixpanel.com` | Mixpanel, Inc. | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
 
 ### 6.1 API Governance Register (Programmatic Interfaces)
 An approved API or syndication feed does not grant permission for general website scraping. The table below documents the interface type, eligible users, authentication requirements, permitted purposes, and whether each interface supports public research or requires separate commercial approval:
@@ -1004,20 +1028,11 @@ An approved API or syndication feed does not grant permission for general websit
 | `www.capterra.com` | Gartner Vendor API | Vendor Portal API | Client vendors with Gartner contract | Client Vendor Credentials | Vendor listing management for contracted vendors only. | Contract quota | **No** — Contracted vendors only. | Yes (vendor contract) | Gartner Terms of Use prohibit directory copying and review harvesting. |
 | `www.linkedin.com` | LinkedIn Partner APIs | Commercial Partner API | Enterprise partners under formal LinkedIn agreement | Enterprise Partner OAuth 2.0 | Enterprise hiring and marketing integrations under a formal partner contract; open scraping is barred. | Enterprise contract quota | **No** — Enterprise partner integrations only; scraping, crawling, and competitive data harvesting are strictly barred. | Yes (formal partner agreement) | LinkedIn User Agreement Section 8.2 bans scraping, crawlers, and automated bots. |
 | `developer.freshsales.io` | Freshsales REST API | Account-Holder API | Registered Freshworks account holders | Freshsales API Key header | CRM data integration and custom synchronization for account holders; competitive research barred. | 100–250 req/min based on plan | **No** — Account-holder integration only; not authorised for competitive intelligence or public market research. | Yes | Freshworks Terms of Service. |
-| `developers.clay.com` | Clay Public API & CLI | Account-Holder API | Active Clay paid workspace users | Clay API Key (`X-Clay-Api-Key`) | Workspace table, audience, and routine management; competitive scraping, harvesting, or dataset compilation prohibited. | Enforced per workspace | **No** — Workspace-scoped operations only; does not authorise external market research or public data extraction. | Yes | Clay Terms of Service. |
+| `developers.clay.com` | Clay Public API & CLI | Account-Holder API | Active Clay workspace users (free or paid) | Clay API Key (`X-Clay-Api-Key`) or personal access token | Workspace table, audience, and routine management; competitive scraping, harvesting, or dataset compilation prohibited. | Enforced per workspace | **No** — Workspace-scoped operations only; does not authorise external market research or public data extraction. | Yes | Clay Terms of Service. |
 | `developer.instantly.ai` | Instantly REST API v2 | Account-Holder API | Active Instantly account subscribers | User Bearer Token (Active account) | Campaign, lead, and mailbox management within subscriber account; competitive benchmarking prohibited. | ~10 req/s | **No** — Subscriber campaign operations only; not authorised for public market research. | Yes | Instantly Terms of Service. |
-| `developers.brevo.com` | Brevo REST API v3 | Account-Holder API | Registered Brevo account holders | API Key (v3) / OAuth 2.0 | Multichannel transactional and marketing workflow sync for account holders. | Tiered hourly quotas | **No** — Account-holder integration only; overall terms verification pending. | Yes | Brevo Terms of Use (verification pending). |
+| `developers.brevo.com` | Brevo REST API v3 | Account-Holder API | Registered Brevo account holders | API Key (v3) / OAuth 2.0 | Multichannel transactional and marketing workflow sync for account holders. | Tiered hourly quotas | **No** — Account-holder integration only; overall terms verification pending. | Yes | Brevo Terms of Use (verification pending; internal project restrictions prohibit research calls). |
 | `docs.pabbly.com` | Pabbly Connect Webhook Guide | Webhook Documentation | Third-party developers & app builders | None (Documentation portal) | Building webhook-based connectors and integrating applications into Pabbly workflows. **Not a public REST API.** | N/A | **No** — Webhook integration guide only; no public data extraction API exists. | No | Pabbly Terms and Conditions. |
 | `docs.mixpanel.com` | Mixpanel Ingestion & Query APIs | Account-Holder API | Authenticated project admins / service accounts | Project Token (Ingestion) / Service Account Secret (Query) | Behavioral event capture and cohort analysis within customer project; extracting competitive benchmarks prohibited. | Strict concurrency & query limits | **No** — Project-scoped analytics only; competitive data compilation prohibited. | Yes | Mixpanel Terms of Use. |
-| `boards.greenhouse.io` | Greenhouse Harvest API | Employer-Only ATS API | Hiring employers with Greenhouse contract | Harvest API Key (Hiring employer only) | ATS job posting and applicant workflow sync for the employing organisation only; third-party research scraping barred. | Restricted to employer quota | **No** — Employer ATS operations only; public third-party research not permitted. | Yes (employer contract) | Commercial customer contract required; public third-party scraping barred. |
-| `jobs.lever.co` | Lever Postings API | Employer-Only ATS API | Hiring employers with Lever account | Lever API Key (Account holder only) | ATS workflow integration for the employing organisation; third-party research barred. | Restricted to account quota | **No** — Employer ATS operations only. | Yes (employer contract) | Account holder agreement required; public scraping barred. |
-| `saasboomi.org` | SaaSBoomi Public RSS Feed | Official Public Feed | Anyone | None | Community article syndication and reading. Full-text mass extraction of all articles requires explicit permission. | Standard HTTP caching | **Yes (via RSS)** — Polling public RSS for new article metadata is permitted with attribution; bulk full-text extraction is not. | No (attribution required) | Open non-profit community initiative; full-text mass extraction requires permission. |
-| `github.com` | GitHub REST/GraphQL API | Official Public API | Any registered developer (PAT recommended) | Optional (PAT recommended for higher limits) | Querying public repository metadata, issue titles, bug reports, and open releases. HTML scraping of github.com pages is strictly barred even when API is in use. | 60 req/hr (anon), 5,000 req/hr (auth) | **Yes** — Querying public repository data, open issues, and releases is permitted under GitHub API Terms (rate limits and Acceptable Use Policies apply). | No (GitHub API Terms apply; public data) | GitHub Acceptable Use Policies; HTML scraping of `github.com` is strictly barred. |
-| `news.ycombinator.com` | Hacker News Firebase API | Official Public Feed | Anyone | None | Reading public stories, comments, and top items via the official Firebase endpoint. HTML screen-scraping is discouraged in favour of the API. | Polite rate-limited polling | **Yes** — Reading public stories and comments via the official Firebase API is permitted. | No | Hacker News API Guidelines; HTML scraping discouraged in favour of the official API. |
-| `www.reddit.com` | Reddit Data API | Commercial Partner API | Registered OAuth 2.0 developers; commercial research requires Enterprise agreement | Registered OAuth 2.0 Client | Approved application integrations; commercial research or bulk data aggregation requires a separate Enterprise Reddit Data API agreement. | 100 requests/minute | **No** — Standard API access does not permit commercial research or data aggregation; Enterprise agreement required. | Yes (Enterprise Data API agreement) | Reddit Developer Terms; unauthorized scraping or data harvesting is strictly barred. |
-| `www.g2.com` | G2 Vendor Portal API | Vendor Portal API | Paying vendors listed on G2 | Vendor API Credentials (Paying vendors only) | Vendor review notification management; competitor intelligence, public directory scraping, or comparative research barred. | Enterprise contract quota | **No** — Paying vendors only; competitive or public research use is explicitly barred by G2 Terms Section 8. | Yes (vendor contract) | G2 Terms of Use Section 8 explicitly bars competitive scraping and crawling. |
-| `www.capterra.com` | Gartner Vendor API | Vendor Portal API | Client vendors with Gartner contract | Client Vendor Credentials | Vendor listing management for contracted vendors only. | Contract quota | **No** — Contracted vendors only. | Yes (vendor contract) | Gartner Terms of Use prohibit directory copying and review harvesting. |
-| `www.linkedin.com` | LinkedIn Partner APIs | Commercial Partner API | Enterprise partners under formal LinkedIn agreement | Enterprise Partner OAuth 2.0 | Enterprise hiring and marketing integrations under a formal partner contract; open scraping is barred. | Enterprise contract quota | **No** — Enterprise partner integrations only; scraping, crawling, and competitive data harvesting are strictly barred. | Yes (formal partner agreement) | LinkedIn User Agreement Section 8.2 bans scraping, crawlers, and automated bots. |
 
 ---
 

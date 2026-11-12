@@ -25,9 +25,20 @@ Batch 1 evaluates six candidate products representing each of the six canonical 
 Across the 12 original product, pricing, and documentation hostnames plus 3 observed canonical destinations:
 - **13 Hostnames Approved for Manual Research (`approved_manual_only`):** Human browser inspection and original factual note-taking are permitted on public-facing marketing, pricing, and documentation pages only.
 - **2 Hostnames Unresolved / Pending Verification (`unknown`):** `www.brevo.com` and `developers.brevo.com` cannot be approved because the official Terms of Use page (`www.brevo.com/legal/termsofuse/`) could not be reliably inspected during the initial assessment. Permission cannot be inferred from robots.txt or other Brevo domains.
-- **0 Hostnames Approved for Automated Scraping (`approved_automated`):** Automated extraction, HTML scraping, and programmatic DOM parsing remain strictly prohibited across all assessed sources.
-- **0 Hostnames Approved for Unrestricted Automated Monitoring:** Automated monitoring is restricted to lightweight, rate-limited HTTP HEAD checks where explicitly authorized by API terms, but is prohibited across all general marketing websites.
-- **Service Data & Competitive Scraping Bars:** Absolute bans apply to using authenticated customer accounts, workspace datasets, marketplace outputs, or API result sets for competitive intelligence across Freshsales, Clay, Instantly, and Mixpanel.
+- **Zero Hostnames Approved for Automated Extraction:** Automated extraction, HTML scraping, and programmatic DOM parsing remain strictly prohibited across all assessed sources.
+- **Zero Hostnames Approved for Automated Monitoring Under Project Assessment:** Automated monitoring is restricted; project policy blocks automation until a specific source and method receive affirmative approval.
+- **Brevo Source-Level Permission Remains Unknown:** All six operational dimensions for Brevo are classified as `Unknown` pending official terms verification. Internal project policy independently restricts all automated polling, extraction, and API calls during this unresolved period.
+- **Service Data & Competitive Scraping Bars:** Absolute contractual bans apply to using authenticated customer accounts, workspace datasets, marketplace outputs, or API result sets for competitive intelligence across Freshsales, Clay, Instantly, and Mixpanel.
+
+> [!IMPORTANT]
+> **Operational Definition of `approved_automated`:**  
+> A hostname receives `approved_automated` only when at least one explicitly scoped automated collection method has affirmative permission under applicable terms or an affirmative licence. The exact method, endpoints, purpose, rate limit, and allowed data use must be documented in its six-dimensional permission matrix.  
+> *Core distinctions:*  
+> 1. Approval for automated monitoring does not imply approval for automated extraction.  
+> 2. Approval for an official API does not imply permission to scrape the website.  
+> 3. Approval for a public RSS feed does not imply permission to extract full article text.  
+> 4. Approval must be strictly scoped to the documented source and collection method.  
+> Currently, **zero** assessed Batch 1 hostnames hold `approved_automated` status.
 
 > [!IMPORTANT]
 > **Operational Stop Condition for Batch 1:**  
@@ -99,19 +110,25 @@ Canonical permission values: `Allowed`, `Restricted`, `Permission required`, `Pr
   - Pricing: `https://www.freshworks.com/crm/sales/pricing/`
   - Terms of Service: `https://www.freshworks.com/terms/`
   - Robots.txt: `https://www.freshworks.com/robots.txt`
-- **Terms Analysis:** Freshworks Terms of Service (effective April 1, 2026) prohibit the use of Freshworks Technology for competitive intelligence, benchmarking, or creating a competing product. However, public marketing and pricing pages are freely exposed to the public. Manual inspection of public pricing tables and feature tiers does not violate terms, provided no authenticated account is used for competitive research.
+- **Terms Analysis:** Section 5 of Freshworks Terms of Service (effective April 1, 2026) restricts "Customers" from using "Freshworks Technology" (defined to include websites and published website content) for competitive intelligence and benchmarking. However, GeekyGadgets Intelligence does not access an authenticated Freshworks customer account or workspace, nor does it invoke the Freshsales API. Whether and how this Customer restriction applies to unauthenticated public-page visitors remains an unresolved legal question. Furthermore, there is an established legal distinction between human factual observation (recording prices and features) and copying protected creative or proprietary content. Accordingly, `approved_manual_only` is retained strictly as a limited operational research classification, accompanied by an explicit contractual-scope caveat.
 - **Robots.txt Analysis:** Standard disallows for internal search, tracking endpoints, and user account consoles. Public marketing paths (`/crm/sales/*`) are accessible.
-- **Technical & Access Controls:** Cloudflare CDN protection active; standard HTTP browser requests succeed without challenges.
+- **Technical & Access Controls:** Cloudflare CDN protection active; standard HTTP browser requests succeed without challenges (no active anti-bot challenge was encountered).
 - **Programmatic Interface:** N/A (Marketing and pricing portal).
 - **Permission Matrix:**
-  - *Manual Research:* `Allowed` (Public pages only)
+  - *Manual Research:* `Allowed` (Public pages only; subject to contractual-scope caveat)
   - *Public API Access:* `Not applicable`
   - *Automated Monitoring:* `Restricted`
   - *Automated Extraction:* `Prohibited`
   - *Factual Storage:* `Allowed` (Original factual pricing and feature notes)
-  - *Commercial Republication:* `Restricted` (Comparative editorial analysis; no brand asset copying)
+  - *Commercial Republication:* `Restricted` (Comparative editorial analysis; legal review required before commercial comparative publication)
 - **Final Decision:** `approved_manual_only`
-- **Operational Boundary:** Manual browser inspection of public pricing and plan specifications only. No automated crawling or scraping.
+- **Operational Boundary & Conditions:**
+  1. Do not create or use a Freshworks customer account for competitive research.
+  2. Do not invoke Freshsales APIs.
+  3. Do not collect customer CRM data.
+  4. Do not reproduce substantial website or documentation content.
+  5. Require legal review before relying on comparative publication derived from Freshworks material.
+  *(This classification does not assert that Freshworks terms affirmatively authorize competitive research on public pages.)*
 
 #### 4.1.2 `developer.freshsales.io`
 - **Hostname:** `developer.freshsales.io`
@@ -121,17 +138,17 @@ Canonical permission values: `Allowed`, `Restricted`, `Permission required`, `Pr
   - API Reference: `https://developer.freshsales.io/api/`
   - Developer Terms: `https://www.freshworks.com/terms/`
   - Robots.txt: `https://developer.freshsales.io/robots.txt`
-- **Terms Analysis:** Developer documentation is publicly readable. However, invoking the documented REST API endpoints requires active account credentials (`Authorization: Token token=<api_key>`). Calling the API for competitive research or harvesting customer CRM data is strictly prohibited under Freshworks terms.
+- **Terms Analysis:** Developer documentation is publicly readable. However, invoking documented REST API endpoints requires customer authentication (`Authorization: Token token=<api_key>`). Calling the API for competitive research or harvesting CRM records is prohibited under Freshworks terms. GeekyGadgets will not provision an API token or execute API calls against Freshsales endpoints.
 - **Robots.txt Analysis:** Minimal disallows; public documentation paths are crawlable by search engines.
 - **Technical & Access Controls:** Public documentation is open. API endpoints require account authentication and enforce per-minute and daily rate limits based on CRM plan tiers (e.g. 100 calls/min for Growth, 250 calls/min for Enterprise).
 - **Programmatic Interface:** Account-Holder REST API. Requires active API key. Permitted for account data sync; **does not support public research or external data extraction**.
 - **Permission Matrix:**
   - *Manual Research:* `Allowed` (Inspecting public API schemas, parameter types, and rate limits)
-  - *Public API Access:* `Permission required` (Requires active customer account API key)
+  - *Public API Access:* `Permission required` (Requires active customer account API key; not used for research)
   - *Automated Monitoring:* `Restricted`
   - *Automated Extraction:* `Prohibited`
   - *Factual Storage:* `Allowed` (Factual endpoint names, limits, and authentication types)
-  - *Commercial Republication:* `Restricted`
+  - *Commercial Republication:* `Restricted` (Subject to Freshworks legal caveat)
 - **Final Decision:** `approved_manual_only`
 - **Operational Boundary:** Manual inspection of public API documentation only. Zero API calls executed against Freshsales endpoints for research.
 
@@ -211,13 +228,13 @@ Canonical permission values: `Allowed`, `Restricted`, `Permission required`, `Pr
   - Developer Portal: `https://developers.clay.com/`
   - Terms of Service: `https://www.clay.com/terms`
   - Robots.txt: `https://developers.clay.com/robots.txt`
-- **Terms Analysis:** Clay provides a documented **Public API and CLI** for programmatic workspace interactions (Searches, Routines, Tables, Audiences, and Signals). However, all API operations require an authenticated user API key and are strictly scoped to the customer's workspace. Clay Developer Terms strictly forbid using the API to extract data for competitive intelligence or external dataset compilation.
+- **Terms Analysis:** Clay provides a documented **Public API and CLI** for programmatic workspace interactions (Searches, Routines, Tables, Audiences, and Signals). All API operations require an authenticated user API key or personal access token and are strictly scoped to the customer's workspace. (Note: Clay provides free tiers with starter credits, so operations are not restricted solely to paid tiers, but all API access requires account-scoped authentication.) Clay Developer Terms strictly forbid using the API to extract data for competitive intelligence or external dataset compilation.
 - **Robots.txt Analysis:** Public documentation paths open for indexing.
 - **Technical & Access Controls:** Public documentation open. API endpoints require `X-Clay-Api-Key` authentication and are rate-limited per workspace.
 - **Programmatic Interface:** Account-Holder REST API & CLI. Authenticated and workspace-scoped. **Does not support public research or market data extraction.**
 - **Permission Matrix:**
   - *Manual Research:* `Allowed` (Reading public API schemas, CLI commands, and technical specifications)
-  - *Public API Access:* `Permission required` (Requires active Clay paid workspace API key)
+  - *Public API Access:* `Permission required` (Requires active Clay workspace account credentials)
   - *Automated Monitoring:* `Restricted`
   - *Automated Extraction:* `Prohibited`
   - *Factual Storage:* `Allowed` (API architecture, CLI capabilities, and rate limit facts)
@@ -238,11 +255,11 @@ Canonical permission values: `Allowed`, `Restricted`, `Permission required`, `Pr
   - Pricing: `https://instantly.ai/pricing`
   - Terms of Service: `https://instantly.ai/terms`
   - Robots.txt: `https://instantly.ai/robots.txt`
-- **Terms Analysis:** Instantly Terms of Service (updated November 10, 2026) state in Section 4 that subscribers may not use the Platform or Service for competitive analysis, benchmarking, or developing a competing product. Furthermore, all data, algorithms, and outputs generated through the Service are proprietary. Browsing public marketing and pricing pages is permissible, but creating an account, running warmup, connecting mailboxes, or accessing Lead Finder data for research is strictly prohibited.
+- **Terms Analysis:** Section 4 of Instantly Terms of Service (updated November 10, 2026) states that subscribers may not use the Platform or Service for competitive analysis, benchmarking, or developing a competing product. A clear legal distinction exists between contractual restrictions governing subscribers/authenticated service usage and the separate activity of an unauthenticated visitor manually reviewing publicly accessible marketing and pricing pages. GeekyGadgets Intelligence will not create an Instantly account, connect mailboxes, access Lead Finder, use warmup services, or invoke authenticated API endpoints. The subscriber restriction must not be presented as an unequivocal ban on unauthenticated public visitors, but commercial comparative publication requires ongoing legal review.
 - **Robots.txt Analysis:** Excludes application paths (`/app/*`), login, and redirect query strings.
-- **Technical & Access Controls:** Protected by Cloudflare WAF. Public pricing page is accessible.
+- **Technical & Access Controls:** Cloudflare CDN is present; public marketing and pricing pages are accessible via standard web browser.
 - **Permission Matrix:**
-  - *Manual Research:* `Allowed` (Public pages only; competitive-use legal caveat applies)
+  - *Manual Research:* `Allowed` (Public pages only; subscriber restrictions noted)
   - *Public API Access:* `Not applicable`
   - *Automated Monitoring:* `Restricted`
   - *Automated Extraction:* `Prohibited`
@@ -259,13 +276,13 @@ Canonical permission values: `Allowed`, `Restricted`, `Permission required`, `Pr
   - API Reference: `https://developer.instantly.ai/`
   - Terms of Service: `https://instantly.ai/terms`
   - Robots.txt: `https://developer.instantly.ai/robots.txt`
-- **Terms Analysis:** Public documentation describes REST API v2 endpoints for campaigns, analytics, accounts, and leads. API endpoints require account authentication (`Authorization: Bearer <api_key>`). Utilizing API credentials to extract campaign or platform performance benchmarks for commercial publication is prohibited.
+- **Terms Analysis:** Public documentation describes REST API v2 endpoints for campaigns, analytics, accounts, and leads. API endpoints require account authentication (`Authorization: Bearer <api_key>`). Utilizing API credentials to extract campaign or platform performance benchmarks for commercial publication is prohibited under subscriber terms. GeekyGadgets will not provision tokens or call the API.
 - **Robots.txt Analysis:** Standard developer documentation portal; public routes crawlable.
 - **Technical & Access Controls:** Public documentation open. API requests require customer bearer tokens.
 - **Programmatic Interface:** Account-Holder REST API (API v2). Scoped to user campaigns; **does not support public research**.
 - **Permission Matrix:**
   - *Manual Research:* `Allowed` (Documenting endpoint schemas, webhook payloads, and authentication models)
-  - *Public API Access:* `Permission required` (Requires active customer account token)
+  - *Public API Access:* `Permission required` (Requires active customer account token; not used for research)
   - *Automated Monitoring:* `Restricted`
   - *Automated Extraction:* `Prohibited`
   - *Factual Storage:* `Allowed` (API version, endpoint types, and rate limit documentation)
@@ -288,15 +305,23 @@ Canonical permission values: `Allowed`, `Restricted`, `Permission required`, `Pr
   - Robots.txt: `https://www.brevo.com/robots.txt`
 - **Terms Analysis:** **UNRESOLVED.** During the initial assessment, the canonical Terms of Use page at `www.brevo.com/legal/termsofuse/` could not be reliably retrieved and parsed due to geo-redirects and dynamic rendering controls. Under project governance, permission cannot be inferred from `robots.txt` or extrapolated from third-party summaries. Therefore, official contractual access terms remain unverified.
 - **Robots.txt Analysis:** Accessible; disallows internal search, customer login, and tracking parameters.
-- **Technical & Access Controls:** Cloudflare enterprise protection with dynamic locale switching (`/en/`, `/fr/`, `/in/`).
+- **Technical & Access Controls:** Cloudflare enterprise protection with dynamic locale switching (`/en/`, `/fr/`, `/in/`); automated access to legal terms encountered challenges during initial evaluation.
 - **Permission Matrix:**
   - *Manual Research:* `Unknown` (Pending verified retrieval of Terms of Use)
   - *Public API Access:* `Not applicable`
-  - *Automated Monitoring:* `Prohibited`
-  - *Automated Extraction:* `Prohibited`
+  - *Automated Monitoring:* `Unknown`
+  - *Automated Extraction:* `Unknown`
   - *Factual Storage:* `Unknown`
   - *Commercial Republication:* `Unknown`
 - **Final Decision:** `unknown`
+- **Internal Project Restrictions (GeekyGadgets Risk Governance):**
+  Independent of Brevo's unverified contractual posture, project governance enforces strict operational restrictions:
+  - No automated monitoring will be performed.
+  - No automated extraction will be performed.
+  - No authenticated API calls will be made.
+  - No detailed Brevo profiling will begin.
+  - No Brevo facts will be published until terms verification is complete.
+  *(These restrictions reflect internal risk management, not confirmed contractual prohibitions by Brevo.)*
 - **Operational Boundary:** **BLOCKED.** No research data or product profile may be finalized until official Terms of Use are inspected and verified.
 
 #### 4.4.2 `developers.brevo.com`
@@ -307,18 +332,24 @@ Canonical permission values: `Allowed`, `Restricted`, `Permission required`, `Pr
   - API Reference: `https://developers.brevo.com/docs`
   - Terms of Service: `https://www.brevo.com/legal/termsofuse/`
   - Robots.txt: `https://developers.brevo.com/robots.txt`
-- **Terms Analysis:** **UNRESOLVED.** Governed by the same parent legal agreement as `www.brevo.com`. Developer portal outlines REST API v3, API-key authentication, and tiered rate limits, but the overarching contractual conditions remain pending verification.
+- **Terms Analysis:** **UNRESOLVED.** Governed by the same parent legal agreement as `www.brevo.com`. Developer portal outlines REST API v3, API-key authentication, and tiered rate limits, but the overarching contractual conditions remain pending verification. Technical authentication requirements do not equate to contractual permission for research.
 - **Robots.txt Analysis:** Public documentation paths open.
 - **Technical & Access Controls:** ReadMe-hosted developer portal; documentation is publicly readable.
 - **Programmatic Interface:** Account-Holder REST API v3. Requires active account API key.
 - **Permission Matrix:**
   - *Manual Research:* `Unknown` (Pending terms verification)
-  - *Public API Access:* `Permission required`
-  - *Automated Monitoring:* `Prohibited`
-  - *Automated Extraction:* `Prohibited`
+  - *Public API Access:* `Unknown pending terms verification`
+  - *Automated Monitoring:* `Unknown`
+  - *Automated Extraction:* `Unknown`
   - *Factual Storage:* `Unknown`
   - *Commercial Republication:* `Unknown`
 - **Final Decision:** `unknown`
+- **Internal Project Restrictions (GeekyGadgets Risk Governance):**
+  - No automated monitoring will be performed.
+  - No automated extraction will be performed.
+  - No authenticated API calls will be made.
+  - No detailed Brevo profiling will begin.
+  - No Brevo facts will be published until terms verification is complete.
 - **Operational Boundary:** **BLOCKED.** Status remains `unknown` until parent terms are verified.
 
 ---
@@ -452,8 +483,8 @@ The table below reconciles all 15 evaluated hostnames across all six operational
 | 6 | `developers.clay.com` | Clay | Developer Platform / API | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
 | 7 | `instantly.ai` | Instantly | Product & Pricing | Allowed | Not applicable | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
 | 8 | `developer.instantly.ai` | Instantly | API Docs Portal | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
-| 9 | `www.brevo.com` | Brevo | Product & Pricing | **Unknown** | Not applicable | Prohibited | Prohibited | **Unknown** | **Unknown** | `unknown` |
-| 10 | `developers.brevo.com` | Brevo | Developer Portal | **Unknown** | Permission required | Prohibited | Prohibited | **Unknown** | **Unknown** | `unknown` |
+| 9 | `www.brevo.com` | Brevo | Product & Pricing | Unknown | Not applicable | Unknown | Unknown | Unknown | Unknown | `unknown` |
+| 10 | `developers.brevo.com` | Brevo | Developer Portal | Unknown | Unknown pending terms verification | Unknown | Unknown | Unknown | Unknown | `unknown` |
 | 11 | `www.pabbly.com` | Pabbly Connect | Product & Pricing | Allowed | Not applicable | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
 | 12 | `docs.pabbly.com` | Pabbly Connect | Webhook Integration Guide | Allowed | Not applicable | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
 | 13 | `mixpanel.com` | Mixpanel | Product & Pricing | Allowed | Not applicable | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
