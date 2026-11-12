@@ -1,0 +1,52 @@
+[
+  {
+    "product_id": "prod_freshsales",
+    "INR_billing_status": "confirmed",
+    "GST_invoice_status": "confirmed",
+    "support_region": "India / APAC",
+    "support_hours": "24x5 IST business hours",
+    "India_data_coverage": "Not applicable",
+    "local_availability": "Direct Indian Legal Entity",
+    "evidence_reference": "evd_batch1_freshsales_india_001"
+  },
+  {
+    "product_id": "prod_clay",
+    "INR_billing_status": "unknown",
+    "GST_invoice_status": "unknown",
+    "support_region": "US-East & Europe",
+    "support_hours": "US business hours (EST)",
+    "India_data_coverage": "Moderate (Global aggregation with India samples)",
+    "local_availability": "Cross-border SaaS (Foreign Entity)",
+    "evidence_reference": "evd_batch1_clay_india_001"
+  },
+  {
+    "product_id": "prod_instantly",
+    "INR_billing_status": "unknown",
+    "GST_invoice_status": "unknown",
+    "support_region": "Global",
+    "support_hours": "24x7 email ticket",
+    "India_data_coverage": "Not applicable",
+    "local_availability": "Cross-border SaaS (Foreign Entity)",
+    "evidence_reference": "evd_batch1_instantly_india_001"
+  },
+  {
+    "product_id": "prod_pabbly_connect",
+    "INR_billing_status": "confirmed",
+    "GST_invoice_status": "confirmed",
+    "support_region": "India / APAC",
+    "support_hours": "24x5 IST business hours",
+    "India_data_coverage": "Not applicable",
+    "local_availability": "Direct Indian Legal Entity",
+    "evidence_reference": "evd_batch1_pabbly_india_001"
+  },
+  {
+    "product_id": "prod_mixpanel",
+    "INR_billing_status": "unknown",
+    "GST_invoice_status": "unknown",
+    "support_region": "Global",
+    "support_hours": "24x5 IST business hours",
+    "India_data_coverage": "Not applicable",
+    "local_availability": "Cross-border SaaS (Foreign Entity)",
+    "evidence_reference": "evd_batch1_mixpanel_india_001"
+  }
+]

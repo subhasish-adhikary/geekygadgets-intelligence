@@ -126,7 +126,7 @@ Records structured, plan-level commercial packaging. Pricing facts must reflect 
 | `currency` | Enum | Yes | ISO 4217 code (`INR`, `USD`, `EUR`, `GBP`, `null`) | Currency in which the price is explicitly listed on official pricing pages. |
 | `billing_interval` | Enum | Yes | `Monthly`, `Annual`, `Quarterly`, `Usage-based`, `One-time`, `Not applicable` | Invoicing frequency. If an annual discount exists, record both as separate plan records. |
 | `billing_basis` | Enum | Yes | `Per User / Per Seat`, `Per Account`, `Per Volume / Usage Metric`, `Flat Rate`, `Custom` | Dimension of charging (e.g. per active user, per 1,000 email credits, per 10k operations). |
-| `minimum_seats` | Integer | Yes | Integer $\ge 1$ (default 1) | Mandatory seat minimums required to purchase the plan. |
+| `minimum_seats` | Integer \| null | No | Positive integer $\ge 1$, or `null` if undisclosed / not documented | Mandatory seat minimums required to purchase the plan. Must be `null` if the vendor does not publish an explicit seat minimum; do not assume a default of 1. |
 | `usage_limits` | String | No | Free text (e.g. "100,000 operations/month", "5,000 active contacts") | Documented quantitative operational allowances included in base tier. |
 | `annual_commitment` | Boolean | Yes | `true`, `false`, `null` | Whether an upfront annual contract commitment is mandatory. |
 | `tax_treatment` | Enum | Yes | `Tax Exclusive`, `Tax Inclusive`, `GST Documented / Added at Checkout`, `Unknown` | How tax/VAT/GST is calculated relative to the listed figure. |
@@ -181,7 +181,7 @@ Evaluates the practical operational friction Indian B2B companies encounter when
 | `GST_invoice_status` | Enum | Yes | `confirmed`, `vendor-claimed`, `unknown`, `not_applicable` | Whether the vendor provides a valid GST-compliant tax invoice carrying the customer's GSTIN for input tax credit. |
 | `support_region` | String | Yes | Free text (e.g. "India / APAC", "US-East & Europe", "Global") | Documented regional coverage of technical support teams. |
 | `support_hours` | String | Yes | Free text (e.g. "24x5 IST business hours", "US business hours (EST) only", "24x7 email ticket") | Documented operational hours and SLA coverage in Indian Standard Time (IST). |
-| `India_data_coverage` | Enum | Yes | `High (Direct local registers)`, `Moderate (Global aggregation with India samples)`, `Low / Negligible`, `Not applicable` | Depth and accuracy of India-specific records (applicable primarily to Prospecting & Enrichment). |
+| `India_data_coverage` | Enum | Yes | `High (Direct local registers)`, `Moderate (Global aggregation with India samples)`, `Low / Negligible`, `Not applicable`, `Unknown` | Depth and accuracy of India-specific records (applicable primarily to Prospecting & Enrichment). Must be set to `Unknown` when coverage is not disclosed or cannot be verified. |
 | `local_availability` | Enum | Yes | `Direct Indian Legal Entity`, `Cross-border SaaS (Foreign Entity)`, `Domestic Reseller / Partner only`, `Unknown` | Legal entity structure through which contracting occurs. |
 | `evidence_reference` | String | Yes | Foreign key to `evidence_id` | Evidence verifying billing, tax, or operational claims. |
 

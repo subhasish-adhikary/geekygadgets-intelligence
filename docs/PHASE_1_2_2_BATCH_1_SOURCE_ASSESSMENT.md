@@ -2,7 +2,7 @@
 
 **Document:** `docs/PHASE_1_2_2_BATCH_1_SOURCE_ASSESSMENT.md`  
 **Assessment Date:** 12 November 2026  
-**Status:** Underway (Brevo Unresolved — Terms Verification Required)  
+**Status:** Complete (Brevo Unresolved — Terms Verification Required)  
 **Scope:** Legal, contractual, and technical evaluation of 12 original hostnames and 3 canonical documentation destinations across the initial six Batch 1 candidate products.  
 **Applicable Policy:** [`docs/SOURCE_REGISTER.md`](./SOURCE_REGISTER.md) & [`docs/RESEARCH_DATA_DICTIONARY.md`](./RESEARCH_DATA_DICTIONARY.md)
 

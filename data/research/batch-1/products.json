@@ -1,0 +1,159 @@
+[
+  {
+    "product_id": "prod_freshsales",
+    "vendor_id": "ven_freshworks",
+    "product_name": "Freshsales",
+    "slug": "freshsales",
+    "primary_category": "CRM and Revenue Operations",
+    "secondary_category": [
+      "pipeline-management",
+      "contact-management",
+      "ai-deal-insights",
+      "sales-automation"
+    ],
+    "product_url": "https://www.freshworks.com/crm/sales/",
+    "product_description": "Cloud CRM platform delivering contact management, visual sales pipelines, predictive AI deal scoring, and built-in multichannel communication for B2B sales teams.",
+    "primary_use_cases": [
+      "Lead and contact management",
+      "Deal pipeline tracking",
+      "Sales email and phone communication",
+      "AI-assisted deal scoring",
+      "Revenue forecasting"
+    ],
+    "target_customer_segments": [
+      "Early-stage Startup",
+      "Growth / Scaleup",
+      "Mid-Market"
+    ],
+    "deployment_type": "Cloud / SaaS",
+    "API_status": "Documented Public API",
+    "free_plan_status": "Available",
+    "trial_status": "Free Trial Available"
+  },
+  {
+    "product_id": "prod_clay",
+    "vendor_id": "ven_clay",
+    "product_name": "Clay",
+    "slug": "clay",
+    "primary_category": "Prospecting and Enrichment",
+    "secondary_category": [
+      "waterfall-enrichment",
+      "outbound-personalization",
+      "lead-scoring",
+      "b2b-data-orchestration"
+    ],
+    "product_url": "https://www.clay.com",
+    "product_description": "Data orchestration and waterfall enrichment platform combining 75+ data providers into a spreadsheet UI with automated AI research agents to source, enrich, and score outbound sales leads.",
+    "primary_use_cases": [
+      "Waterfall contact enrichment",
+      "Account and lead scoring",
+      "Automated prospect research via AI",
+      "CRM data cleansing and enrichment",
+      "Personalized outbound message generation"
+    ],
+    "target_customer_segments": [
+      "Early-stage Startup",
+      "Growth / Scaleup",
+      "Mid-Market",
+      "Agency"
+    ],
+    "deployment_type": "Cloud / SaaS",
+    "API_status": "Documented Public API",
+    "free_plan_status": "Available",
+    "trial_status": "Free Trial Available"
+  },
+  {
+    "product_id": "prod_instantly",
+    "vendor_id": "ven_instantly",
+    "product_name": "Instantly",
+    "slug": "instantly",
+    "primary_category": "Sales Engagement and Outbound",
+    "secondary_category": [
+      "cold-email",
+      "email-warmup",
+      "deliverability-optimization",
+      "b2b-lead-database"
+    ],
+    "product_url": "https://instantly.ai",
+    "product_description": "Sales engagement and cold email outreach platform featuring unlimited sender account connections, automated email warmup, deliverability monitoring, and built-in B2B lead finder credits.",
+    "primary_use_cases": [
+      "Multi-inbox cold email campaigns",
+      "Automated email deliverability warmup",
+      "Sales pipeline lead management",
+      "B2B contact list sourcing via Lead Finder",
+      "Unified master inbox for reply handling"
+    ],
+    "target_customer_segments": [
+      "Early-stage Startup",
+      "Growth / Scaleup",
+      "Agency"
+    ],
+    "deployment_type": "Cloud / SaaS",
+    "API_status": "Documented Public API",
+    "free_plan_status": "Unavailable",
+    "trial_status": "Free Trial Available"
+  },
+  {
+    "product_id": "prod_pabbly_connect",
+    "vendor_id": "ven_magnet_brains",
+    "product_name": "Pabbly Connect",
+    "slug": "pabbly-connect",
+    "primary_category": "Workflow Automation",
+    "secondary_category": [
+      "ipaas",
+      "webhook-automation",
+      "no-code-integration",
+      "cross-app-routing"
+    ],
+    "product_url": "https://www.pabbly.com/connect/",
+    "product_description": "Cloud integration and workflow automation platform enabling users to connect disparate web apps via automated multi-step workflows, webhooks, and routers with no task charges for internal steps.",
+    "primary_use_cases": [
+      "Multi-step app workflow automation",
+      "Webhook data ingestion and routing",
+      "Lead data synchronization between marketing tools and CRMs",
+      "Automated billing and invoicing triggers",
+      "E-commerce order event processing"
+    ],
+    "target_customer_segments": [
+      "Early-stage Startup",
+      "Growth / Scaleup",
+      "Agency"
+    ],
+    "deployment_type": "Cloud / SaaS",
+    "API_status": "No API / Undocumented",
+    "free_plan_status": "Available",
+    "trial_status": "Free Trial Available"
+  },
+  {
+    "product_id": "prod_mixpanel",
+    "vendor_id": "ven_mixpanel",
+    "product_name": "Mixpanel",
+    "slug": "mixpanel",
+    "primary_category": "Analytics and Attribution",
+    "secondary_category": [
+      "product-analytics",
+      "event-tracking",
+      "funnel-analysis",
+      "cohort-retention"
+    ],
+    "product_url": "https://mixpanel.com",
+    "product_description": "Product analytics platform enabling engineering, product, and growth teams to track user interactions, analyze retention funnels, build behavioural cohorts, and test conversion impact across web and mobile applications.",
+    "primary_use_cases": [
+      "User journey and funnel conversion analysis",
+      "Cohort retention and churn tracking",
+      "Feature adoption measurement",
+      "Session replay and qualitative product analysis",
+      "A/B test impact analysis"
+    ],
+    "target_customer_segments": [
+      "Early-stage Startup",
+      "Growth / Scaleup",
+      "Mid-Market",
+      "Enterprise"
+    ],
+    "deployment_type": "Cloud / SaaS",
+    "API_status": "Documented Public API",
+    "free_plan_status": "Available",
+    "trial_status": "Free Trial Available"
+  }
+]

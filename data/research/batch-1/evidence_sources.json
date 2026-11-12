@@ -1,0 +1,186 @@
+[
+  {
+    "source_id": "src_batch1_freshworks_corporate",
+    "hostname": "www.freshworks.com",
+    "source_category": "Official Vendor Info",
+    "exact_source_url": "https://www.freshworks.com/",
+    "accessed_on": "2026-11-12",
+    "source_permission_status": "approved_manual_only"
+  },
+  {
+    "source_id": "src_batch1_freshsales_product",
+    "hostname": "www.freshworks.com",
+    "source_category": "Official Vendor Info",
+    "exact_source_url": "https://www.freshworks.com/crm/sales/",
+    "accessed_on": "2026-11-12",
+    "source_permission_status": "approved_manual_only"
+  },
+  {
+    "source_id": "src_batch1_freshsales_pricing",
+    "hostname": "www.freshworks.com",
+    "source_category": "Official Vendor Info",
+    "exact_source_url": "https://www.freshworks.com/crm/sales/pricing/",
+    "accessed_on": "2026-11-12",
+    "source_permission_status": "approved_manual_only"
+  },
+  {
+    "source_id": "src_batch1_freshsales_api",
+    "hostname": "developer.freshsales.io",
+    "source_category": "Official Vendor Info",
+    "exact_source_url": "https://developer.freshsales.io/api/",
+    "accessed_on": "2026-11-12",
+    "source_permission_status": "approved_manual_only"
+  },
+  {
+    "source_id": "src_batch1_freshworks_terms",
+    "hostname": "www.freshworks.com",
+    "source_category": "Official Vendor Info",
+    "exact_source_url": "https://www.freshworks.com/terms/",
+    "accessed_on": "2026-11-12",
+    "source_permission_status": "approved_manual_only"
+  },
+  {
+    "source_id": "src_batch1_clay_corporate",
+    "hostname": "www.clay.com",
+    "source_category": "Official Vendor Info",
+    "exact_source_url": "https://www.clay.com/",
+    "accessed_on": "2026-11-12",
+    "source_permission_status": "approved_manual_only"
+  },
+  {
+    "source_id": "src_batch1_clay_pricing",
+    "hostname": "www.clay.com",
+    "source_category": "Official Vendor Info",
+    "exact_source_url": "https://www.clay.com/pricing",
+    "accessed_on": "2026-11-12",
+    "source_permission_status": "approved_manual_only"
+  },
+  {
+    "source_id": "src_batch1_clay_developers",
+    "hostname": "developers.clay.com",
+    "source_category": "Official Vendor Info",
+    "exact_source_url": "https://developers.clay.com",
+    "accessed_on": "2026-11-12",
+    "source_permission_status": "approved_manual_only"
+  },
+  {
+    "source_id": "src_batch1_clay_terms",
+    "hostname": "www.clay.com",
+    "source_category": "Official Vendor Info",
+    "exact_source_url": "https://www.clay.com/terms",
+    "accessed_on": "2026-11-12",
+    "source_permission_status": "approved_manual_only"
+  },
+  {
+    "source_id": "src_batch1_clay_university",
+    "hostname": "university.clay.com",
+    "source_category": "Official Vendor Info",
+    "exact_source_url": "https://university.clay.com",
+    "accessed_on": "2026-11-12",
+    "source_permission_status": "approved_manual_only"
+  },
+  {
+    "source_id": "src_batch1_instantly_corporate",
+    "hostname": "instantly.ai",
+    "source_category": "Official Vendor Info",
+    "exact_source_url": "https://instantly.ai",
+    "accessed_on": "2026-11-12",
+    "source_permission_status": "approved_manual_only"
+  },
+  {
+    "source_id": "src_batch1_instantly_pricing",
+    "hostname": "instantly.ai",
+    "source_category": "Official Vendor Info",
+    "exact_source_url": "https://instantly.ai/pricing",
+    "accessed_on": "2026-11-12",
+    "source_permission_status": "approved_manual_only"
+  },
+  {
+    "source_id": "src_batch1_instantly_api",
+    "hostname": "developer.instantly.ai",
+    "source_category": "Official Vendor Info",
+    "exact_source_url": "https://developer.instantly.ai/api-v2",
+    "accessed_on": "2026-11-12",
+    "source_permission_status": "approved_manual_only"
+  },
+  {
+    "source_id": "src_batch1_instantly_terms",
+    "hostname": "instantly.ai",
+    "source_category": "Official Vendor Info",
+    "exact_source_url": "https://instantly.ai/terms",
+    "accessed_on": "2026-11-12",
+    "source_permission_status": "approved_manual_only"
+  },
+  {
+    "source_id": "src_batch1_pabbly_corporate",
+    "hostname": "www.pabbly.com",
+    "source_category": "Official Vendor Info",
+    "exact_source_url": "https://www.pabbly.com/",
+    "accessed_on": "2026-11-12",
+    "source_permission_status": "approved_manual_only"
+  },
+  {
+    "source_id": "src_batch1_pabbly_product",
+    "hostname": "www.pabbly.com",
+    "source_category": "Official Vendor Info",
+    "exact_source_url": "https://www.pabbly.com/connect/",
+    "accessed_on": "2026-11-12",
+    "source_permission_status": "approved_manual_only"
+  },
+  {
+    "source_id": "src_batch1_pabbly_pricing",
+    "hostname": "www.pabbly.com",
+    "source_category": "Official Vendor Info",
+    "exact_source_url": "https://www.pabbly.com/connect/pricing/",
+    "accessed_on": "2026-11-12",
+    "source_permission_status": "approved_manual_only"
+  },
+  {
+    "source_id": "src_batch1_pabbly_docs",
+    "hostname": "docs.pabbly.com",
+    "source_category": "Official Vendor Info",
+    "exact_source_url": "https://docs.pabbly.com",
+    "accessed_on": "2026-11-12",
+    "source_permission_status": "approved_manual_only"
+  },
+  {
+    "source_id": "src_batch1_pabbly_terms",
+    "hostname": "www.pabbly.com",
+    "source_category": "Official Vendor Info",
+    "exact_source_url": "https://www.pabbly.com/terms-conditions/",
+    "accessed_on": "2026-11-12",
+    "source_permission_status": "approved_manual_only"
+  },
+  {
+    "source_id": "src_batch1_mixpanel_corporate",
+    "hostname": "mixpanel.com",
+    "source_category": "Official Vendor Info",
+    "exact_source_url": "https://mixpanel.com",
+    "accessed_on": "2026-11-12",
+    "source_permission_status": "approved_manual_only"
+  },
+  {
+    "source_id": "src_batch1_mixpanel_pricing",
+    "hostname": "mixpanel.com",
+    "source_category": "Official Vendor Info",
+    "exact_source_url": "https://mixpanel.com/pricing/",
+    "accessed_on": "2026-11-12",
+    "source_permission_status": "approved_manual_only"
+  },
+  {
+    "source_id": "src_batch1_mixpanel_docs",
+    "hostname": "docs.mixpanel.com",
+    "source_category": "Official Vendor Info",
+    "exact_source_url": "https://docs.mixpanel.com",
+    "accessed_on": "2026-11-12",
+    "source_permission_status": "approved_manual_only"
+  },
+  {
+    "source_id": "src_batch1_mixpanel_terms",
+    "hostname": "mixpanel.com",
+    "source_category": "Official Vendor Info",
+    "exact_source_url": "https://mixpanel.com/legal/terms-of-use/",
+    "accessed_on": "2026-11-12",
+    "source_permission_status": "approved_manual_only"
+  }
+]
