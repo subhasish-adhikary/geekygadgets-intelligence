@@ -25,20 +25,15 @@ Batch 1 evaluates six candidate products representing each of the six canonical 
 Across the 12 original product, pricing, and documentation hostnames plus 3 observed canonical destinations:
 - **13 Hostnames Approved for Manual Research (`approved_manual_only`):** Human browser inspection and original factual note-taking are permitted on public-facing marketing, pricing, and documentation pages only.
 - **2 Hostnames Unresolved / Pending Verification (`unknown`):** `www.brevo.com` and `developers.brevo.com` cannot be approved because the official Terms of Use page (`www.brevo.com/legal/termsofuse/`) could not be reliably inspected during the initial assessment. Permission cannot be inferred from robots.txt or other Brevo domains.
-- **Zero Hostnames Approved for Automated Extraction:** Automated extraction, HTML scraping, and programmatic DOM parsing remain strictly prohibited across all assessed sources.
-- **Zero Hostnames Approved for Automated Monitoring Under Project Assessment:** Automated monitoring is restricted; project policy blocks automation until a specific source and method receive affirmative approval.
+- **0 Approved Automated Website Collection Methods (`approved_automated`):** Automated website collection, HTML scraping, and programmatic DOM parsing remain strictly prohibited across all assessed sources.
+- **0 Approved Automated Extraction Methods Under Current Batch 1 Project Policy.**
+- **0 Approved Automated Monitoring Methods Under Current Batch 1 Project Policy.**
 - **Brevo Source-Level Permission Remains Unknown:** All six operational dimensions for Brevo are classified as `Unknown` pending official terms verification. Internal project policy independently restricts all automated polling, extraction, and API calls during this unresolved period.
 - **Service Data & Competitive Scraping Bars:** Absolute contractual bans apply to using authenticated customer accounts, workspace datasets, marketplace outputs, or API result sets for competitive intelligence across Freshsales, Clay, Instantly, and Mixpanel.
 
 > [!IMPORTANT]
-> **Operational Definition of `approved_automated`:**  
-> A hostname receives `approved_automated` only when at least one explicitly scoped automated collection method has affirmative permission under applicable terms or an affirmative licence. The exact method, endpoints, purpose, rate limit, and allowed data use must be documented in its six-dimensional permission matrix.  
-> *Core distinctions:*  
-> 1. Approval for automated monitoring does not imply approval for automated extraction.  
-> 2. Approval for an official API does not imply permission to scrape the website.  
-> 3. Approval for a public RSS feed does not imply permission to extract full article text.  
-> 4. Approval must be strictly scoped to the documented source and collection method.  
-> Currently, **zero** assessed Batch 1 hostnames hold `approved_automated` status.
+> **Operational Definition of `approved_automated` vs. API/Feed Governance:**  
+> `approved_automated` applies to automated collection of public website content, such as page monitoring or extraction, when the exact method and scope are affirmatively permitted. Permission to use an official API or RSS/feed endpoint is assessed separately in the API Governance Register and does not automatically approve automated website monitoring or extraction. A hostname can remain `approved_manual_only` for website research while a separately documented API/feed method is permitted for a narrow purpose. An authenticated account-holder API is not a public research API, and no website scraping permission is ever inferred from API access. Currently, **zero** assessed Batch 1 hostnames hold `approved_automated` status.
 
 > [!IMPORTANT]
 > **Operational Stop Condition for Batch 1:**  

@@ -34,9 +34,9 @@ To prevent collapsing disparate permissions into a single approval, every source
 Allowed dimension states: `Allowed`, `Restricted`, `Permission required`, `Prohibited`, `Unknown`, `Not applicable`.
 
 ### 1.3 Source Decision Taxonomy & Reconciled Inventory
-Every evaluated source hostname receives one of five explicit determinations:
-- `approved_automated`: A hostname for which at least one explicitly scoped automated collection method has affirmative permission under applicable terms or an affirmative licence. The exact method, endpoints, purpose, rate limit and allowed data use must be documented in its six-dimensional permission matrix. (Note: Approval for automated monitoring does not imply approval for automated extraction; approval for an API does not imply permission to scrape the website; approval for a public RSS feed does not imply permission to extract full article text; approval must be scoped strictly to the documented source and collection method.)
-- `approved_manual_only`: Hostname is approved for human researcher inspection; automated scraping is contractually restricted, technically blocked, or operationally unsuited.
+Every evaluated source hostname receives one of five explicit determinations governing automated website collection:
+- `approved_automated`: Hostname-level approval for automated collection of public website content, such as page monitoring or extraction, when the exact method and scope are affirmatively permitted under applicable terms or an affirmative licence. (Important distinctions: Permission to use an official API or RSS/feed endpoint is assessed separately in the API Governance Register; API or RSS/feed permission does not automatically approve automated website monitoring or extraction. A hostname can remain `approved_manual_only` or `permission_required` for website research while a separately documented API/feed method is permitted for a narrow purpose. An authenticated account-holder API is not a public research API, and no website scraping permission is ever inferred from API access.)
+- `approved_manual_only`: Hostname is approved for human researcher inspection; automated website extraction and scraping are contractually restricted, technically blocked, or operationally unsuited. An approved official API or RSS feed (documented in Section 6.1) does not grant permission for automated website scraping.
 - `permission_required`: Source requires a commercial developer agreement, written consent, or authenticated API licence prior to automated querying.
 - `prohibited`: Source explicitly prohibits data extraction in its Terms of Service, utilizes anti-bot challenges, or presents unacceptable legal/privacy risk.
 - `unknown`: Terms or robots directives are ambiguous or unverified; default posture is to treat as restricted.
@@ -48,11 +48,17 @@ The assessed inventory comprises **37 unique source hostnames** (20 baseline hos
 |---|---|---|---|---|---|---|
 | **Category A: Official Vendor Info** | 24 | 0 | 22 | 0 | 0 | 2 (`www.brevo.com`, `developers.brevo.com`) |
 | **Category B: Technology Adoption Signals** | 5 | 0 | 5 | 0 | 0 | 0 |
-| **Category C: Buyer-Pain & Tech Limitations** | 4 | 0 | 2 | 2 (`github.com`, `reddit.com`) | 0 | 0 |
-| **Category D: Category Research & Directories** | 4 | 0 | 0 | 0 | 4 (`g2`, `capterra`, `trustradius`, `linkedin`) | 0 |
+| **Category C: Buyer-Pain & Tech Limitations** | 4 | 0 | 2 | 2 (`github.com`, `www.reddit.com`) | 0 | 0 |
+| **Category D: Category Research & Directories** | 4 | 0 | 0 | 0 | 4 (`www.g2.com`, `www.capterra.com`, `www.trustradius.com`, `www.linkedin.com`) | 0 |
 | **Total** | **37** | **0** | **29** | **2** | **4** | **2** |
 
 Category A comprises 24 exact hostnames: 7 original official vendor hostnames (`www.zoho.com`, `www.apollo.io`, `www.smartlead.ai`, `customer.io`, `www.make.com`, `posthog.com`, `www.hubspot.com`), 2 approved subdomain mappings (`docs.apollo.io`, `api.smartlead.ai`), and 15 Batch 1 original and canonical hostnames (`www.freshworks.com`, `developer.freshsales.io`, `www.clay.com`, `docs.clay.com`, `university.clay.com`, `developers.clay.com`, `instantly.ai`, `developer.instantly.ai`, `www.brevo.com`, `developers.brevo.com`, `www.pabbly.com`, `docs.pabbly.com`, `mixpanel.com`, `developer.mixpanel.com`, `docs.mixpanel.com`). The two Brevo hostnames remain `unknown` pending official terms verification.
+
+**Taxonomy Reconciliation: Hostname-Level Decision vs. API/Feed Governance:**
+- `saasboomi.org` is classified as `approved_manual_only` at the hostname level because automated full-text website extraction is restricted by community policy, even though polling its official public RSS feed for article metadata is permitted (`Supports Public Research: Yes (via RSS)` in Section 6.1).
+- `news.ycombinator.com` is classified as `approved_manual_only` at the hostname level because HTML screen-scraping of website pages is barred, while querying its official public Firebase REST API is permitted (`Supports Public Research: Yes` in Section 6.1).
+- `github.com` is classified as `permission_required` at the hostname level because automated scraping of web pages is strictly prohibited, while querying public repository metadata requires and is governed by GitHub REST/GraphQL API terms and personal access tokens (`Supports Public Research: Yes` in Section 6.1).
+- In all cases, API or feed access is strictly method-specific and does not confer hostname-level `approved_automated` status for website extraction.
 
 ### 1.4 Approved Subdomain Mappings
 To maintain deterministic hostname resolution without losing granular domain provenance or silently merging distinct hostnames into root domains, official documentation and API subdomains are explicitly registered in the mapping below:
