@@ -39,6 +39,9 @@ jobs:
       - name: Research Validation Regression Tests
         run: node scripts/test_research_validation.js
 
+      - name: Public Signals Pilot Dataset Validation
+        run: node scripts/validate_public_signals_pilot.js
+
       - name: Lint checks
         run: npm run lint
 
