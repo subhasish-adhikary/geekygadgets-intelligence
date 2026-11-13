@@ -1,0 +1,192 @@
+[
+  {
+    "integration_id": "int_freshsales_gmail",
+    "product_id": "prod_freshsales",
+    "target_system": "Google Workspace / Gmail",
+    "integration_type": "Native integration",
+    "directionality": "Bi-directional",
+    "plan_dependency": "All tiers (Free, Growth, Pro, Enterprise)",
+    "verification_status": "Verified",
+    "evidence_reference": "evd_batch1_freshsales_int_gmail"
+  },
+  {
+    "integration_id": "int_freshsales_outlook",
+    "product_id": "prod_freshsales",
+    "target_system": "Microsoft 365 / Outlook",
+    "integration_type": "Native integration",
+    "directionality": "Bi-directional",
+    "plan_dependency": "All tiers (Free, Growth, Pro, Enterprise)",
+    "verification_status": "Verified",
+    "evidence_reference": "evd_batch1_freshsales_int_outlook"
+  },
+  {
+    "integration_id": "int_freshsales_webhooks",
+    "product_id": "prod_freshsales",
+    "target_system": "HTTP Webhook Endpoints",
+    "integration_type": "Webhook support",
+    "directionality": "Outbound",
+    "plan_dependency": "Pro and Enterprise tiers only",
+    "verification_status": "Verified",
+    "evidence_reference": "evd_batch1_freshsales_int_webhooks"
+  },
+  {
+    "integration_id": "int_clay_hubspot",
+    "product_id": "prod_clay",
+    "target_system": "HubSpot CRM",
+    "integration_type": "Native integration",
+    "directionality": "Bi-directional",
+    "plan_dependency": "All paid tiers (Starter/Launch and above)",
+    "verification_status": "Verified",
+    "evidence_reference": "evd_batch1_clay_int_hubspot"
+  },
+  {
+    "integration_id": "int_clay_salesforce",
+    "product_id": "prod_clay",
+    "target_system": "Salesforce CRM",
+    "integration_type": "Native integration",
+    "directionality": "Bi-directional",
+    "plan_dependency": "Pro and Enterprise tiers only",
+    "verification_status": "Verified",
+    "evidence_reference": "evd_batch1_clay_int_salesforce"
+  },
+  {
+    "integration_id": "int_clay_smartlead",
+    "product_id": "prod_clay",
+    "target_system": "Smartlead",
+    "integration_type": "Native integration",
+    "directionality": "Outbound",
+    "plan_dependency": "All tiers (Free, Starter, Explorer, Pro)",
+    "verification_status": "Verified",
+    "evidence_reference": "evd_batch1_clay_int_smartlead"
+  },
+  {
+    "integration_id": "int_clay_webhooks",
+    "product_id": "prod_clay",
+    "target_system": "HTTP Webhook Endpoints",
+    "integration_type": "Webhook support",
+    "directionality": "Bi-directional",
+    "plan_dependency": "Explorer / Growth tiers and above",
+    "verification_status": "Verified",
+    "evidence_reference": "evd_batch1_clay_int_webhooks"
+  },
+  {
+    "integration_id": "int_instantly_api",
+    "product_id": "prod_instantly",
+    "target_system": "Instantly REST API v2",
+    "integration_type": "API access",
+    "directionality": "Bi-directional",
+    "plan_dependency": "Hypergrowth and Enterprise tiers only",
+    "verification_status": "Verified",
+    "evidence_reference": "evd_batch1_instantly_int_api"
+  },
+  {
+    "integration_id": "int_instantly_webhooks",
+    "product_id": "prod_instantly",
+    "target_system": "HTTP Webhook Endpoints",
+    "integration_type": "Webhook support",
+    "directionality": "Outbound",
+    "plan_dependency": "All outreach tiers (Growth, Hypergrowth, Light Speed)",
+    "verification_status": "Verified",
+    "evidence_reference": "evd_batch1_instantly_int_webhooks"
+  },
+  {
+    "integration_id": "int_instantly_hubspot",
+    "product_id": "prod_instantly",
+    "target_system": "HubSpot CRM",
+    "integration_type": "Native integration",
+    "directionality": "Bi-directional",
+    "plan_dependency": "Hypergrowth and Enterprise tiers only",
+    "verification_status": "Verified",
+    "evidence_reference": "evd_batch1_instantly_int_hubspot"
+  },
+  {
+    "integration_id": "int_pabbly_webhooks",
+    "product_id": "prod_pabbly_connect",
+    "target_system": "Universal HTTP Webhooks",
+    "integration_type": "Webhook support",
+    "directionality": "Bi-directional",
+    "plan_dependency": "All tiers (Free, Standard, Pro, Ultimate)",
+    "verification_status": "Verified",
+    "evidence_reference": "evd_batch1_pabbly_int_webhooks"
+  },
+  {
+    "integration_id": "int_pabbly_googlesheets",
+    "product_id": "prod_pabbly_connect",
+    "target_system": "Google Sheets",
+    "integration_type": "Native integration",
+    "directionality": "Bi-directional",
+    "plan_dependency": "All tiers (Free, Standard, Pro, Ultimate)",
+    "verification_status": "Verified",
+    "evidence_reference": "evd_batch1_pabbly_int_googlesheets"
+  },
+  {
+    "integration_id": "int_pabbly_razorpay",
+    "product_id": "prod_pabbly_connect",
+    "target_system": "Razorpay Payment Gateway",
+    "integration_type": "Native integration",
+    "directionality": "Inbound",
+    "plan_dependency": "All tiers (Free, Standard, Pro, Ultimate)",
+    "verification_status": "Verified",
+    "evidence_reference": "evd_batch1_pabbly_int_razorpay"
+  },
+  {
+    "integration_id": "int_mixpanel_ingestion_api",
+    "product_id": "prod_mixpanel",
+    "target_system": "Mixpanel Ingestion API",
+    "integration_type": "API access",
+    "directionality": "Inbound",
+    "plan_dependency": "All tiers (Free, Growth, Enterprise)",
+    "verification_status": "Verified",
+    "evidence_reference": "evd_batch1_mixpanel_int_ingestion"
+  },
+  {
+    "integration_id": "int_mixpanel_export_api",
+    "product_id": "prod_mixpanel",
+    "target_system": "Mixpanel Raw Data Export API",
+    "integration_type": "API access",
+    "directionality": "Outbound",
+    "plan_dependency": "All tiers (Free, Growth, Enterprise)",
+    "verification_status": "Verified",
+    "evidence_reference": "evd_batch1_mixpanel_int_export"
+  },
+  {
+    "integration_id": "int_mixpanel_snowflake",
+    "product_id": "prod_mixpanel",
+    "target_system": "Snowflake Data Warehouse",
+    "integration_type": "Native integration",
+    "directionality": "Outbound",
+    "plan_dependency": "Enterprise tier or Data Pipelines add-on",
+    "verification_status": "Verified",
+    "evidence_reference": "evd_batch1_mixpanel_int_snowflake"
+  },
+  {
+    "integration_id": "int_mixpanel_slack",
+    "product_id": "prod_mixpanel",
+    "target_system": "Slack",
+    "integration_type": "Native integration",
+    "directionality": "Outbound",
+    "plan_dependency": "All tiers (Free, Growth, Enterprise)",
+    "verification_status": "Verified",
+    "evidence_reference": "evd_batch1_mixpanel_int_slack"
+  },
+  {
+    "integration_id": "int_freshsales_api_access",
+    "product_id": "prod_freshsales",
+    "target_system": "Freshsales REST API",
+    "integration_type": "API access",
+    "directionality": "Bi-directional",
+    "plan_dependency": "All paid tiers (Growth, Pro, Enterprise)",
+    "verification_status": "Verified",
+    "evidence_reference": "evd_batch1_freshsales_int_api"
+  },
+  {
+    "integration_id": "int_clay_api_access",
+    "product_id": "prod_clay",
+    "target_system": "Clay Developer API",
+    "integration_type": "API access",
+    "directionality": "Bi-directional",
+    "plan_dependency": "All paid tiers (Explorer/Growth and above)",
+    "verification_status": "Verified",
+    "evidence_reference": "evd_batch1_clay_int_api"
+  }
+]

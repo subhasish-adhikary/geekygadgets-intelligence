@@ -154,15 +154,15 @@ For Phase 0 (Task 1 Scaffold), **no environment variables or secrets are require
 
 ## Current project state
 
-**Stage:** Phase 0 (Application Foundation) and Phase 1.1 (Public-Source-First Research Foundation) complete and merged into `main`. Phase 1.2.1 Product Universe & Research Cohort Definition is complete and merged into `main` (`docs/PHASE_1_2_PRODUCT_UNIVERSE.md`), establishing the 30-product candidate cohort across the six canonical GTM categories.
+**Stage:** Phase 0 (Application Foundation) and Phase 1.1 (Public-Source-First Research Foundation) complete and merged into `main`. Phase 1.2.1 Product Universe & Research Cohort Definition is complete and merged into `main` (`docs/PHASE_1_2_PRODUCT_UNIVERSE.md`), establishing the 30-product candidate cohort across the six canonical GTM categories. Phase 1.2.2 Batch 1 Source Assessment (`docs/PHASE_1_2_2_BATCH_1_SOURCE_ASSESSMENT.md`) is complete across 15 hostnames, resulting in 13 hostnames approved for manual research (`approved_manual_only`) and 2 unresolved hostnames (`www.brevo.com` and `developers.brevo.com` classified as `unknown` pending terms verification). Completing the assessment records source boundaries but does not grant blanket automated or republication permissions.
 
-**Active task:** Phase 1.2.2 Batch 1 Source Assessment and Documentation Remediation (`docs/PHASE_1_2_2_BATCH_1_SOURCE_ASSESSMENT.md`). Legal, contractual, and technical source permission assessment across the 12 original hostnames and observed canonical destinations for the six Batch 1 candidate products (Freshsales, Clay, Instantly, Brevo, Pabbly Connect, Mixpanel). Brevo remains unresolved (`unknown`) pending official terms verification and verified access to its Terms of Use (`www.brevo.com/legal/termsofuse/`).
+**Active task:** Phase 1.2.3 Batch 1 Manual Product Profiling and Structured Research Dataset (`docs/PHASE_1_2_3_BATCH_1_MANUAL_PRODUCT_PROFILES.md` and `data/research/batch-1/`). Controlled, claim-level manual profiling underway for five approved Batch 1 products (Freshsales, Clay, Instantly, Pabbly Connect, Mixpanel) under strictly manual public browser observation. Brevo is strictly blocked and excluded from profiling pending official terms access and review. All claims are classified as `Internal only` draft research.
 
 **Next permitted action:**
-1. Complete Brevo's applicable terms assessment.
-2. Independently validate any newly added canonical documentation hosts.
-3. Formally approve the Batch 1 manual research scope.
-4. Only then begin detailed manual profiling.
+1. Complete manual product profiling and machine-readable data generation for the five approved Batch 1 products.
+2. Complete data validation using the standalone research validator script.
+3. Keep Brevo profiling blocked until its Terms of Use (`www.brevo.com/legal/termsofuse/`) can be verified.
+4. Database migrations, application UI consumption, and public release of research profiles remain deferred.
 
 Unrestricted execution of detailed product profiles, database provisioning, and automated extraction pipelines remain deferred.
 

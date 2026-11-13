@@ -1,0 +1,112 @@
+[
+  {
+    "product_id": "prod_freshsales",
+    "legal_contracting_entity": "Freshworks Technologies India Pvt. Ltd. (Domestic) / Freshworks Inc. (Cross-border)",
+    "INR_billing_status": "confirmed",
+    "GST_invoice_status": "confirmed",
+    "support_region": "India / APAC",
+    "support_hours": "24x5 IST business hours",
+    "India_data_coverage": "Not applicable",
+    "data_residency_options": "Unknown",
+    "local_availability": "Direct Indian Legal Entity",
+    "evidence_reference": "evd_batch1_freshsales_ind_inr",
+    "evidence_references": [
+      "evd_batch1_freshsales_ind_entity",
+      "evd_batch1_freshsales_ind_inr",
+      "evd_batch1_freshsales_ind_gst",
+      "evd_batch1_freshsales_ind_sreg",
+      "evd_batch1_freshsales_ind_shours",
+      "evd_batch1_freshsales_ind_data",
+      "evd_batch1_freshsales_ind_res",
+      "evd_batch1_freshsales_ind_loc"
+    ]
+  },
+  {
+    "product_id": "prod_clay",
+    "legal_contracting_entity": "Clay Software, Inc. (Delaware)",
+    "INR_billing_status": "unknown",
+    "GST_invoice_status": "unknown",
+    "support_region": "US-East & Europe",
+    "support_hours": "US business hours (EST)",
+    "India_data_coverage": "Moderate (Global aggregation with India samples)",
+    "data_residency_options": "None / US data centers only",
+    "local_availability": "Cross-border SaaS (Foreign Entity)",
+    "evidence_reference": "evd_batch1_clay_ind_inr",
+    "evidence_references": [
+      "evd_batch1_clay_ind_entity",
+      "evd_batch1_clay_ind_inr",
+      "evd_batch1_clay_ind_gst",
+      "evd_batch1_clay_ind_sreg",
+      "evd_batch1_clay_ind_shours",
+      "evd_batch1_clay_ind_data",
+      "evd_batch1_clay_ind_res",
+      "evd_batch1_clay_ind_loc"
+    ]
+  },
+  {
+    "product_id": "prod_instantly",
+    "legal_contracting_entity": "Instantly Technologies Inc. (Delaware)",
+    "INR_billing_status": "unknown",
+    "GST_invoice_status": "unknown",
+    "support_region": "Global",
+    "support_hours": "24x7 email ticket",
+    "India_data_coverage": "Not applicable",
+    "data_residency_options": "None / US data centers only",
+    "local_availability": "Cross-border SaaS (Foreign Entity)",
+    "evidence_reference": "evd_batch1_instantly_ind_inr",
+    "evidence_references": [
+      "evd_batch1_instantly_ind_entity",
+      "evd_batch1_instantly_ind_inr",
+      "evd_batch1_instantly_ind_gst",
+      "evd_batch1_instantly_ind_sreg",
+      "evd_batch1_instantly_ind_shours",
+      "evd_batch1_instantly_ind_data",
+      "evd_batch1_instantly_ind_res",
+      "evd_batch1_instantly_ind_loc"
+    ]
+  },
+  {
+    "product_id": "prod_pabbly_connect",
+    "legal_contracting_entity": "Magnet Brains Software Technology Pvt. Ltd. (Domestic) / MagnetBrains LLC (International)",
+    "INR_billing_status": "confirmed",
+    "GST_invoice_status": "confirmed",
+    "support_region": "India / APAC",
+    "support_hours": "24x5 IST business hours",
+    "India_data_coverage": "Not applicable",
+    "data_residency_options": "Unknown",
+    "local_availability": "Direct Indian Legal Entity",
+    "evidence_reference": "evd_batch1_pabbly_ind_inr",
+    "evidence_references": [
+      "evd_batch1_pabbly_ind_entity",
+      "evd_batch1_pabbly_ind_inr",
+      "evd_batch1_pabbly_ind_gst",
+      "evd_batch1_pabbly_ind_sreg",
+      "evd_batch1_pabbly_ind_shours",
+      "evd_batch1_pabbly_ind_data",
+      "evd_batch1_pabbly_ind_res",
+      "evd_batch1_pabbly_ind_loc"
+    ]
+  },
+  {
+    "product_id": "prod_mixpanel",
+    "legal_contracting_entity": "Mixpanel, Inc. (Delaware)",
+    "INR_billing_status": "unknown",
+    "GST_invoice_status": "unknown",
+    "support_region": "Global",
+    "support_hours": "24x5 IST business hours",
+    "India_data_coverage": "Not applicable",
+    "data_residency_options": "None / US and EU residency options only",
+    "local_availability": "Cross-border SaaS (Foreign Entity)",
+    "evidence_reference": "evd_batch1_mixpanel_ind_inr",
+    "evidence_references": [
+      "evd_batch1_mixpanel_ind_entity",
+      "evd_batch1_mixpanel_ind_inr",
+      "evd_batch1_mixpanel_ind_gst",
+      "evd_batch1_mixpanel_ind_sreg",
+      "evd_batch1_mixpanel_ind_shours",
+      "evd_batch1_mixpanel_ind_data",
+      "evd_batch1_mixpanel_ind_res",
+      "evd_batch1_mixpanel_ind_loc"
+    ]
+  }
+]

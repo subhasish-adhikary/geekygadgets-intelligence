@@ -1,0 +1,106 @@
+[
+  {
+    "vendor_id": "ven_freshworks",
+    "vendor_name": "Freshworks Inc.",
+    "official_website": "https://www.freshworks.com",
+    "headquarters_country": "US",
+    "company_type": "Public",
+    "vendor_status": "Active",
+    "associated_legal_entities": [
+      {
+        "entity_name": "Freshworks Inc.",
+        "jurisdiction": "US",
+        "registered_address": "San Mateo, California, USA",
+        "entity_role": "Parent company",
+        "evidence_reference": "evd_batch1_freshworks_legal_us"
+      },
+      {
+        "entity_name": "Freshworks Technologies India Pvt. Ltd.",
+        "jurisdiction": "IN",
+        "registered_address": "Chennai, Tamil Nadu, India",
+        "entity_role": "Operating entity",
+        "evidence_reference": "evd_batch1_freshworks_legal_in"
+      }
+    ],
+    "source_reference": "evd_batch1_freshworks_corp_001"
+  },
+  {
+    "vendor_id": "ven_clay",
+    "vendor_name": "Clay Software, Inc.",
+    "official_website": "https://www.clay.com",
+    "headquarters_country": "US",
+    "company_type": "Private / VC-backed",
+    "vendor_status": "Active",
+    "associated_legal_entities": [
+      {
+        "entity_name": "Clay Software, Inc.",
+        "jurisdiction": "US",
+        "registered_address": "New York, NY, USA",
+        "entity_role": "Contracting entity",
+        "evidence_reference": "evd_batch1_clay_legal_us"
+      }
+    ],
+    "source_reference": "evd_batch1_clay_corp_001"
+  },
+  {
+    "vendor_id": "ven_instantly",
+    "vendor_name": "Instantly Technologies Inc.",
+    "official_website": "https://instantly.ai",
+    "headquarters_country": "US",
+    "company_type": "Private / VC-backed",
+    "vendor_status": "Active",
+    "associated_legal_entities": [
+      {
+        "entity_name": "Instantly Technologies Inc.",
+        "jurisdiction": "US",
+        "registered_address": "San Francisco, CA, USA",
+        "entity_role": "Contracting entity",
+        "evidence_reference": "evd_batch1_instantly_legal_us"
+      }
+    ],
+    "source_reference": "evd_batch1_instantly_corp_001"
+  },
+  {
+    "vendor_id": "ven_magnet_brains",
+    "vendor_name": "Magnet Brains Software Technology Pvt. Ltd.",
+    "official_website": "https://www.pabbly.com",
+    "headquarters_country": "IN",
+    "company_type": "Bootstrapped",
+    "vendor_status": "Active",
+    "associated_legal_entities": [
+      {
+        "entity_name": "Magnet Brains Software Technology Pvt. Ltd.",
+        "jurisdiction": "IN",
+        "registered_address": "Bhopal, Madhya Pradesh, India",
+        "entity_role": "Operating entity",
+        "evidence_reference": "evd_batch1_pabbly_legal_in"
+      },
+      {
+        "entity_name": "MagnetBrains LLC",
+        "jurisdiction": "US",
+        "registered_address": "16192 Coastal Hwy, Lewes, DE 19958, USA",
+        "entity_role": "Contracting entity",
+        "evidence_reference": "evd_batch1_pabbly_legal_us"
+      }
+    ],
+    "source_reference": "evd_batch1_pabbly_corp_001"
+  },
+  {
+    "vendor_id": "ven_mixpanel",
+    "vendor_name": "Mixpanel, Inc.",
+    "official_website": "https://mixpanel.com",
+    "headquarters_country": "US",
+    "company_type": "Private / VC-backed",
+    "vendor_status": "Active",
+    "associated_legal_entities": [
+      {
+        "entity_name": "Mixpanel, Inc.",
+        "jurisdiction": "US",
+        "registered_address": "San Francisco, CA, USA",
+        "entity_role": "Contracting entity",
+        "evidence_reference": "evd_batch1_mixpanel_legal_us"
+      }
+    ],
+    "source_reference": "evd_batch1_mixpanel_corp_001"
+  }
+]

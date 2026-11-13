@@ -22,8 +22,8 @@ Dates are planning targets, not delivery guarantees.
 - [x] Create a source register and review access, terms, robots directives, permitted use, and personal-data exposure before automation (Phase 1.1 complete; see `docs/SOURCE_REGISTER.md`).
 - [x] Test the evidence schema manually across the six agreed GTM categories (Phase 1.1 complete; see `docs/RESEARCH_DATA_DICTIONARY.md` and 6 sample profiles in `docs/SAMPLE_RESEARCH_DATASET.md`).
 - [x] Define the 30-product candidate research universe across the six canonical categories (Phase 1.2.1 complete; see `docs/PHASE_1_2_PRODUCT_UNIVERSE.md`).
-- [ ] Conduct Batch 1 source permission assessment across 12 product, pricing, and documentation hostnames plus canonical destinations (Phase 1.2.2 underway; see `docs/PHASE_1_2_2_BATCH_1_SOURCE_ASSESSMENT.md`; Brevo unresolved pending terms verification).
-- [ ] Build a controlled public-source dataset covering candidate products, official pricing/docs, integration evidence, and India-market attributes (Phase 1.2 research batches).
+- [x] Conduct Batch 1 source permission assessment across 12 product, pricing, and documentation hostnames plus canonical destinations (Phase 1.2.2 complete; see `docs/PHASE_1_2_2_BATCH_1_SOURCE_ASSESSMENT.md`; 13 hostnames approved for manual research, Brevo unresolved with 2 hostnames remaining `unknown` pending terms verification).
+- [ ] Build a controlled public-source dataset covering candidate products, official pricing/docs, integration evidence, and India-market attributes (Phase 1.2.3 Batch 1 manual product profiling underway for five approved products: Freshsales, Clay, Instantly, Pabbly Connect, Mixpanel; Brevo blocked; see `docs/PHASE_1_2_3_BATCH_1_MANUAL_PRODUCT_PROFILES.md` and `data/research/batch-1/`).
 - [ ] Collect permitted public adoption signals from company-owned job pages, case studies, technical write-ups, and procurement records. Label signal types and limitations.
 - [ ] Capture recurring buyer-pain and workflow signals from permitted public sources.
 - [ ] Produce an India B2B SaaS GTM Stack and Software Evidence Map with methodology and confidence labels.
