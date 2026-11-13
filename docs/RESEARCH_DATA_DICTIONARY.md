@@ -2,8 +2,8 @@
 
 **Document:** `docs/RESEARCH_DATA_DICTIONARY.md`  
 **Phase:** Phase 1.1: Public-Source-First Research Foundation  
-**Version:** 1.3.0  
-**Date Established:** 11 November 2026  
+**Version:** 1.4.0 (Eight-Dimension India Suitability & Legal Entity Evidence Expansion)  
+**Date Established:** 13 November 2026  
 **Status:** Draft for Review (PR #5 — Phase 1.1 Final Review)  
 **Scope:** Defines the minimum practical research data schema, entity structures, field definitions, allowed values, validation constraints, and evidence attribution standards for GeekyGadgets Intelligence.
 
@@ -173,19 +173,21 @@ Maps factual interoperability between tools, explicitly categorising the technic
 
 ### 3.5 Entity 5: India-Market Suitability (`india_suitability`)
 
-Evaluates the practical operational friction Indian B2B companies encounter when procuring and deploying the software.
+Evaluates the practical operational friction Indian B2B companies encounter when procuring and deploying the software across eight discrete operational dimensions.
 
 | Field Name | Type | Required | Allowed Values / Format | Description & Validation Rules |
 |---|---|---|---|---|
 | `product_id` | String | Yes | Foreign key to `products.product_id` | Associated product. (1:1 relationship). |
+| `legal_contracting_entity` | String | Yes | Free text (e.g. "Freshworks Technologies India Pvt. Ltd. (Domestic) / Freshworks Inc. (Cross-border)", "Unknown") | Documented corporate entity entering into commercial agreements with Indian customers. Must never be inferred from general corporate presence or local offices. |
 | `INR_billing_status` | Enum | Yes | `confirmed`, `vendor-claimed`, `unknown`, `not_applicable` | Whether the vendor accepts direct payment in Indian Rupees (INR) via domestic gateways/cards. |
-| `GST_invoice_status` | Enum | Yes | `confirmed`, `vendor-claimed`, `unknown`, `not_applicable` | Whether the vendor provides a valid GST-compliant tax invoice carrying the customer's GSTIN for input tax credit. |
+| `GST_invoice_status` | Enum | Yes | `confirmed`, `vendor-claimed`, `unknown`, `not_applicable` | Whether the vendor provides a valid GST-compliant tax invoice carrying the customer's GSTIN for input tax credit. Must never be inferred from having an Indian office. |
 | `support_region` | String | Yes | Free text (e.g. "India / APAC", "US-East & Europe", "Global") | Documented regional coverage of technical support teams. |
-| `support_hours` | String | Yes | Free text (e.g. "24x5 IST business hours", "US business hours (EST) only", "24x7 email ticket") | Documented operational hours and SLA coverage in Indian Standard Time (IST). |
+| `support_hours` | String | Yes | Free text (e.g. "24x5 IST business hours", "US business hours (EST)", "24x7 email ticket") | Documented operational hours and SLA coverage in Indian Standard Time (IST). Must never be inferred from geographic headquarters. |
 | `India_data_coverage` | Enum | Yes | `High (Direct local registers)`, `Moderate (Global aggregation with India samples)`, `Low / Negligible`, `Not applicable`, `Unknown` | Depth and accuracy of India-specific records (applicable primarily to Prospecting & Enrichment). Must be set to `Unknown` when coverage is not disclosed or cannot be verified. |
+| `data_residency_options` | String | Yes | Free text (e.g. "None / US data centers only", "AWS APAC (Mumbai)", "Unknown") | Documented in-country data residency options. Must never be inferred from APAC infrastructure or global cloud availability. |
 | `local_availability` | Enum | Yes | `Direct Indian Legal Entity`, `Cross-border SaaS (Foreign Entity)`, `Domestic Reseller / Partner only`, `Unknown` | Legal entity structure through which contracting occurs. |
 | `evidence_reference` | String | Yes | Foreign key to `evidence_id` | Primary evidence verifying corporate billing or tax claims. |
-| `evidence_references` | Array<String> | Yes | List of foreign keys to `evidence_id` | Comprehensive array of claim-level evidence IDs supporting each individual field (`INR_billing_status`, `GST_invoice_status`, `support_region`, `support_hours`, `India_data_coverage`, `local_availability`). |
+| `evidence_references` | Array<String> | Yes | Array of exactly 8 foreign keys to `evidence_id` | Comprehensive array of claim-level evidence IDs supporting each of the eight individual fields (`legal_contracting_entity`, `INR_billing_status`, `GST_invoice_status`, `support_region`, `support_hours`, `India_data_coverage`, `data_residency_options`, `local_availability`). |
 
 > [!WARNING]
 > **No Synthetic Scores:**  

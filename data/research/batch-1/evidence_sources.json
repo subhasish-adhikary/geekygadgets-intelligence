@@ -3,200 +3,225 @@
     "source_id": "src_batch1_freshworks_corporate",
     "hostname": "www.freshworks.com",
     "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
     "exact_source_url": "https://www.freshworks.com/",
     "accessed_on": "2026-11-12",
-    "source_permission_status": "approved_manual_only"
+    "notes": "Official corporate overview and global office disclosures."
   },
   {
     "source_id": "src_batch1_freshsales_product",
     "hostname": "www.freshworks.com",
     "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
     "exact_source_url": "https://www.freshworks.com/crm/sales/",
     "accessed_on": "2026-11-12",
-    "source_permission_status": "approved_manual_only"
+    "notes": "Canonical Freshsales product landing page detailing core features, pipelines, and AI capabilities."
   },
   {
     "source_id": "src_batch1_freshsales_pricing",
     "hostname": "www.freshworks.com",
     "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
     "exact_source_url": "https://www.freshworks.com/crm/pricing/",
     "accessed_on": "2026-11-12",
-    "source_permission_status": "approved_manual_only"
+    "notes": "Canonical Freshsales pricing overview documenting Free, Growth, Pro, and Enterprise tiers."
   },
   {
     "source_id": "src_batch1_freshsales_api",
     "hostname": "developer.freshsales.io",
     "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
     "exact_source_url": "https://developer.freshsales.io/api/",
     "accessed_on": "2026-11-12",
-    "source_permission_status": "approved_manual_only"
+    "notes": "Official REST API documentation for Freshsales Suite."
   },
   {
     "source_id": "src_batch1_freshworks_terms",
     "hostname": "www.freshworks.com",
     "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
     "exact_source_url": "https://www.freshworks.com/terms/",
     "accessed_on": "2026-11-12",
-    "source_permission_status": "approved_manual_only"
+    "notes": "Freshworks Terms of Service documenting corporate entities, governing law, and user restrictions."
   },
   {
     "source_id": "src_batch1_clay_corporate",
     "hostname": "www.clay.com",
     "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
     "exact_source_url": "https://www.clay.com/",
     "accessed_on": "2026-11-12",
-    "source_permission_status": "approved_manual_only"
+    "notes": "Official Clay homepage describing waterfall enrichment and data orchestration."
   },
   {
     "source_id": "src_batch1_clay_pricing",
     "hostname": "www.clay.com",
     "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
     "exact_source_url": "https://www.clay.com/pricing",
     "accessed_on": "2026-11-12",
-    "source_permission_status": "approved_manual_only"
+    "notes": "Official pricing page showing self-serve plans (Free, Starter, Explorer, Pro, Enterprise)."
+  },
+  {
+    "source_id": "src_batch1_clay_faq_pricing",
+    "hostname": "www.clay.com",
+    "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
+    "exact_source_url": "https://www.clay.com/faq/how-much-does-it-cost",
+    "accessed_on": "2026-11-12",
+    "notes": "Official FAQ documenting Launch and Growth plans, Actions vs Data Credits pricing."
   },
   {
     "source_id": "src_batch1_clay_faq_features",
     "hostname": "www.clay.com",
     "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
     "exact_source_url": "https://www.clay.com/faq/what-features-are-included-in-the-new-plans-how-do-i-pick-the-right-plan",
     "accessed_on": "2026-11-12",
-    "source_permission_status": "approved_manual_only"
-  },
-  {
-    "source_id": "src_batch1_clay_faq_cost",
-    "hostname": "www.clay.com",
-    "source_category": "Official Vendor Info",
-    "exact_source_url": "https://www.clay.com/faq/how-much-does-it-cost",
-    "accessed_on": "2026-11-12",
-    "source_permission_status": "approved_manual_only"
+    "notes": "Official FAQ explaining Launch and Growth allowances, Actions vs Data Credits mechanics."
   },
   {
     "source_id": "src_batch1_clay_developers",
     "hostname": "developers.clay.com",
     "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
     "exact_source_url": "https://developers.clay.com",
     "accessed_on": "2026-11-12",
-    "source_permission_status": "approved_manual_only"
+    "notes": "Developer documentation for Clay REST API, CLI, and custom provider integrations."
   },
   {
     "source_id": "src_batch1_clay_terms",
     "hostname": "www.clay.com",
     "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
     "exact_source_url": "https://www.clay.com/terms",
     "accessed_on": "2026-11-12",
-    "source_permission_status": "approved_manual_only"
+    "notes": "Clay Terms of Service specifying corporate entity and data usage restrictions."
   },
   {
     "source_id": "src_batch1_clay_university",
     "hostname": "university.clay.com",
     "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
     "exact_source_url": "https://university.clay.com",
     "accessed_on": "2026-11-12",
-    "source_permission_status": "approved_manual_only"
+    "notes": "Official learning portal covering Clay 101, waterfall configuration, and integrations."
   },
   {
     "source_id": "src_batch1_instantly_corporate",
     "hostname": "instantly.ai",
     "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
     "exact_source_url": "https://instantly.ai",
     "accessed_on": "2026-11-12",
-    "source_permission_status": "approved_manual_only"
+    "notes": "Official Instantly homepage and platform capabilities overview."
   },
   {
     "source_id": "src_batch1_instantly_pricing",
     "hostname": "instantly.ai",
     "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
     "exact_source_url": "https://instantly.ai/pricing",
     "accessed_on": "2026-11-12",
-    "source_permission_status": "approved_manual_only"
+    "notes": "Official pricing page detailing Outreach (Sending & Warmup) and Credits (Lead Finder) plans."
   },
   {
     "source_id": "src_batch1_instantly_api",
     "hostname": "developer.instantly.ai",
     "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
     "exact_source_url": "https://developer.instantly.ai/api-v2",
     "accessed_on": "2026-11-12",
-    "source_permission_status": "approved_manual_only"
+    "notes": "Official documentation for Instantly REST API v2."
   },
   {
     "source_id": "src_batch1_instantly_terms",
     "hostname": "instantly.ai",
     "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
     "exact_source_url": "https://instantly.ai/terms",
     "accessed_on": "2026-11-12",
-    "source_permission_status": "approved_manual_only"
+    "notes": "Instantly Terms of Service documenting corporate identity and usage rules."
   },
   {
     "source_id": "src_batch1_pabbly_corporate",
     "hostname": "www.pabbly.com",
     "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
     "exact_source_url": "https://www.pabbly.com/",
     "accessed_on": "2026-11-12",
-    "source_permission_status": "approved_manual_only"
+    "notes": "Official Pabbly group homepage and corporate presence."
   },
   {
     "source_id": "src_batch1_pabbly_product",
     "hostname": "www.pabbly.com",
     "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
     "exact_source_url": "https://www.pabbly.com/connect/",
     "accessed_on": "2026-11-12",
-    "source_permission_status": "approved_manual_only"
+    "notes": "Canonical Pabbly Connect product page detailing workflow triggers, routers, and internal free tasks."
   },
   {
     "source_id": "src_batch1_pabbly_pricing",
     "hostname": "www.pabbly.com",
     "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
     "exact_source_url": "https://www.pabbly.com/connect/pricing/",
     "accessed_on": "2026-11-12",
-    "source_permission_status": "approved_manual_only"
+    "notes": "Pabbly Connect pricing tiers (Free, Standard, Pro, Ultimate) and non-debiting internal task policy."
   },
   {
     "source_id": "src_batch1_pabbly_docs",
     "hostname": "docs.pabbly.com",
     "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
     "exact_source_url": "https://docs.pabbly.com",
     "accessed_on": "2026-11-12",
-    "source_permission_status": "approved_manual_only"
+    "notes": "Documentation portal guiding webhook configuration and custom application integrations."
   },
   {
     "source_id": "src_batch1_pabbly_terms",
     "hostname": "www.pabbly.com",
     "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
     "exact_source_url": "https://www.pabbly.com/terms-conditions/",
     "accessed_on": "2026-11-12",
-    "source_permission_status": "approved_manual_only"
+    "notes": "Terms of Service documenting Indian and US operating entities (Magnet Brains Software Technology Pvt. Ltd. and MagnetBrains LLC)."
   },
   {
     "source_id": "src_batch1_mixpanel_corporate",
     "hostname": "mixpanel.com",
     "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
     "exact_source_url": "https://mixpanel.com",
     "accessed_on": "2026-11-12",
-    "source_permission_status": "approved_manual_only"
+    "notes": "Mixpanel corporate homepage and analytics overview."
   },
   {
     "source_id": "src_batch1_mixpanel_pricing",
     "hostname": "mixpanel.com",
     "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
     "exact_source_url": "https://mixpanel.com/pricing/",
     "accessed_on": "2026-11-12",
-    "source_permission_status": "approved_manual_only"
+    "notes": "Mixpanel pricing overview detailing Free plan (1M events/mo) and Growth event-volume slider."
   },
   {
     "source_id": "src_batch1_mixpanel_docs",
     "hostname": "docs.mixpanel.com",
     "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
     "exact_source_url": "https://docs.mixpanel.com",
     "accessed_on": "2026-11-12",
-    "source_permission_status": "approved_manual_only"
+    "notes": "Official technical documentation for Ingestion, Query, and Raw Data Export APIs."
   },
   {
     "source_id": "src_batch1_mixpanel_terms",
     "hostname": "mixpanel.com",
     "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
     "exact_source_url": "https://mixpanel.com/legal/terms-of-use/",
     "accessed_on": "2026-11-12",
-    "source_permission_status": "approved_manual_only"
+    "notes": "Mixpanel Terms of Use specifying Delaware corporate identity and project telemetry limitations."
   }
 ]

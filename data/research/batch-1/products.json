@@ -17,7 +17,7 @@
       "Lead and contact management",
       "Deal pipeline tracking",
       "Sales email and phone communication",
-      "AI-assisted deal scoring",
+      "AI-assisted deal scoring (Freddy AI)",
       "Revenue forecasting"
     ],
     "target_customer_segments": [
@@ -47,7 +47,7 @@
     "primary_use_cases": [
       "Waterfall contact enrichment",
       "Account and lead scoring",
-      "Automated prospect research via AI",
+      "Automated prospect research via AI (Claygent)",
       "CRM data cleansing and enrichment",
       "Personalized outbound message generation"
     ],

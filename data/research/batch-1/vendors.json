@@ -12,14 +12,14 @@
         "jurisdiction": "US",
         "registered_address": "San Mateo, California, USA",
         "entity_role": "Parent company",
-        "evidence_reference": "evd_batch1_freshworks_corp_001"
+        "evidence_reference": "evd_batch1_freshworks_legal_us"
       },
       {
         "entity_name": "Freshworks Technologies India Pvt. Ltd.",
         "jurisdiction": "IN",
         "registered_address": "Chennai, Tamil Nadu, India",
         "entity_role": "Operating entity",
-        "evidence_reference": "evd_batch1_freshworks_legal_002"
+        "evidence_reference": "evd_batch1_freshworks_legal_in"
       }
     ],
     "source_reference": "evd_batch1_freshworks_corp_001"
@@ -37,7 +37,7 @@
         "jurisdiction": "US",
         "registered_address": "New York, NY, USA",
         "entity_role": "Contracting entity",
-        "evidence_reference": "evd_batch1_clay_corp_001"
+        "evidence_reference": "evd_batch1_clay_legal_us"
       }
     ],
     "source_reference": "evd_batch1_clay_corp_001"
@@ -53,9 +53,9 @@
       {
         "entity_name": "Instantly Technologies Inc.",
         "jurisdiction": "US",
-        "registered_address": "San Francisco, California, USA",
+        "registered_address": "San Francisco, CA, USA",
         "entity_role": "Contracting entity",
-        "evidence_reference": "evd_batch1_instantly_corp_001"
+        "evidence_reference": "evd_batch1_instantly_legal_us"
       }
     ],
     "source_reference": "evd_batch1_instantly_corp_001"
@@ -69,18 +69,18 @@
     "vendor_status": "Active",
     "associated_legal_entities": [
       {
-        "entity_name": "MagnetBrains LLC",
-        "jurisdiction": "US",
-        "registered_address": "United States",
-        "entity_role": "Undisclosed / Joint",
-        "evidence_reference": "evd_batch1_pabbly_legal_002"
-      },
-      {
         "entity_name": "Magnet Brains Software Technology Pvt. Ltd.",
         "jurisdiction": "IN",
         "registered_address": "Bhopal, Madhya Pradesh, India",
         "entity_role": "Operating entity",
-        "evidence_reference": "evd_batch1_pabbly_corp_001"
+        "evidence_reference": "evd_batch1_pabbly_legal_in"
+      },
+      {
+        "entity_name": "MagnetBrains LLC",
+        "jurisdiction": "US",
+        "registered_address": "16192 Coastal Hwy, Lewes, DE 19958, USA",
+        "entity_role": "Contracting entity",
+        "evidence_reference": "evd_batch1_pabbly_legal_us"
       }
     ],
     "source_reference": "evd_batch1_pabbly_corp_001"
@@ -96,9 +96,9 @@
       {
         "entity_name": "Mixpanel, Inc.",
         "jurisdiction": "US",
-        "registered_address": "San Francisco, California, USA",
+        "registered_address": "San Francisco, CA, USA",
         "entity_role": "Contracting entity",
-        "evidence_reference": "evd_batch1_mixpanel_corp_001"
+        "evidence_reference": "evd_batch1_mixpanel_legal_us"
       }
     ],
     "source_reference": "evd_batch1_mixpanel_corp_001"

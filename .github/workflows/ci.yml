@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: ["main", "feature/*"]
+    branches: ["main", "feature/*", "research/*"]
   pull_request:
     branches: ["main"]
 
@@ -28,6 +28,17 @@ jobs:
       - name: Install dependencies (clean)
         run: npm ci
 
+      - name: Research Dataset Generation & Reproducibility Check
+        run: |
+          node scripts/generate_batch_1_research.js
+          git diff --exit-code -- data/research/batch-1
+
+      - name: Research Dataset Validation
+        run: node scripts/validate_batch_1_research.js
+
+      - name: Research Validation Regression Tests
+        run: node scripts/test_research_validation.js
+
       - name: Lint checks
         run: npm run lint
 
@@ -39,4 +50,3 @@ jobs:
 
       - name: Production build
         run: npm run build
-
