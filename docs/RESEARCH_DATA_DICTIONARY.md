@@ -248,7 +248,7 @@ Represents an individual verifiable claim extracted from an evidence source.
 | `entity_id` | String | Yes | Identifier of target entity | Foreign key to the specific record. |
 | `field_name` | String | Yes | e.g. `listed_price`, `INR_billing_status`, `API_status` | Specific attribute being verified. |
 | `claim_value` | String | Yes | Free text | Exact value or assertion made in the source. |
-| `claim_type` | Enum | Yes | `corporate_identity`, `pricing_fact`, `capability_statement`, `technical_specification`, `support_sla`, `integration_evidence`, `regional_billing`, `customer_reference`, `vendor_engineering_reference` | Functional nature of the claim (canonical enum). |
+| `claim_type` | Enum | Yes | `corporate_identity`, `pricing_fact`, `capability_statement`, `technical_specification`, `support_sla`, `integration_evidence`, `regional_billing`, `customer_reference`, `vendor_engineering_reference`, `public_adoption_signal` | Functional nature of the claim (canonical enum). See Section 4.3 for adoption-specific claims. |
 | `source_id` | String | Yes | Foreign key to `evidence_sources.source_id` | Source document supporting this claim. |
 | `evidence_excerpt` | String | Yes | Max 300 characters | Brief verbatim excerpt or concise source-grounded paraphrase showing context. |
 | `verified_at` | Date | Yes | `YYYY-MM-DD` | Date of human verification. |
@@ -278,6 +278,10 @@ Every fact entered into the research database must be evaluated against the foll
 - **Medium Confidence:** Fact is backed by official vendor marketing pages or credible public case studies, but lacks technical documentation or direct verification.
 - **Low Confidence:** Fact relies on third-party mentions, legacy blog posts (>12 months old), or ambiguous job listing keywords. Kept internal.
 - **Unknown Confidence:** Conflicting or absent public records.
+
+### 4.3 Adoption-Specific Claim Type (`public_adoption_signal`)
+
+The `public_adoption_signal` claim type represents evidence of an observable public signal regarding a named product or software competency (e.g. from an official career portal vacancy, engineering retrospective, or community architecture write-up), rather than proof of active deployment. It documents an observable public signal regarding candidate competency expectations, operational tooling, or architectural integration rather than proof of active, uniform company-wide deployment or enterprise contract status.
 
 ---
 

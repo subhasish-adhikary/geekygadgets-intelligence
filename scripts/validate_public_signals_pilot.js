@@ -10,13 +10,31 @@
 const fs = require('fs');
 const path = require('path');
 
-function validatePilotDataset(baseDir) {
+function isValidCalendarDate(dateStr) {
+  if (typeof dateStr !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) {
+    return false;
+  }
+  const [yearStr, monthStr, dayStr] = dateStr.split('-');
+  const year = parseInt(yearStr, 10);
+  const month = parseInt(monthStr, 10);
+  const day = parseInt(dayStr, 10);
+
+  if (month < 1 || month > 12) return false;
+  if (day < 1 || day > 31) return false;
+
+  const date = new Date(Date.UTC(year, month - 1, day));
+  return date.getUTCFullYear() === year &&
+         date.getUTCMonth() === month - 1 &&
+         date.getUTCDate() === day;
+}
+
+function validatePilotDataset(baseDir, overrides = {}) {
   const errors = [];
   const warnings = [];
 
-  const pilotDir = path.join(baseDir, 'data', 'research', 'public-signals-pilot');
-  const batch1Dir = path.join(baseDir, 'data', 'research', 'batch-1');
-  const sourceRegisterPath = path.join(baseDir, 'docs', 'SOURCE_REGISTER.md');
+  const pilotDir = overrides.pilotDir || path.join(baseDir, 'data', 'research', 'public-signals-pilot');
+  const batch1Dir = overrides.batch1Dir || path.join(baseDir, 'data', 'research', 'batch-1');
+  const sourceRegisterPath = overrides.sourceRegisterPath || path.join(baseDir, 'docs', 'SOURCE_REGISTER.md');
 
   // 1. Verify existence of required pilot files
   const requiredFiles = ['public_technology_signals.json', 'evidence_sources.json', 'fact_evidence.json'];
@@ -31,17 +49,17 @@ function validatePilotDataset(baseDir) {
   // Parse JSON files
   let signals, sources, evidence;
   try {
-    signals = JSON.parse(fs.readFileSync(path.join(pilotDir, 'public_technology_signals.json'), 'utf8'));
+    signals = overrides.signals || JSON.parse(fs.readFileSync(path.join(pilotDir, 'public_technology_signals.json'), 'utf8'));
   } catch (err) {
     errors.push(`Failed to parse public_technology_signals.json: ${err.message}`);
   }
   try {
-    sources = JSON.parse(fs.readFileSync(path.join(pilotDir, 'evidence_sources.json'), 'utf8'));
+    sources = overrides.sources || JSON.parse(fs.readFileSync(path.join(pilotDir, 'evidence_sources.json'), 'utf8'));
   } catch (err) {
     errors.push(`Failed to parse evidence_sources.json: ${err.message}`);
   }
   try {
-    evidence = JSON.parse(fs.readFileSync(path.join(pilotDir, 'fact_evidence.json'), 'utf8'));
+    evidence = overrides.evidence || JSON.parse(fs.readFileSync(path.join(pilotDir, 'fact_evidence.json'), 'utf8'));
   } catch (err) {
     errors.push(`Failed to parse fact_evidence.json: ${err.message}`);
   }
@@ -58,26 +76,25 @@ function validatePilotDataset(baseDir) {
     }
   }
 
-  // Permitted hostnames specifically authorized for Phase 1.3.1 pilot
-  const authorizedPilotHostnames = new Set([
-    'boards.greenhouse.io',
-    'jobs.lever.co',
-    'www.chargebee.com',
-    'www.browserstack.com',
-    'saasboomi.org'
-  ]);
-
-  // Canonical categories enum
-  const validCategories = new Set([
+  // Canonical product categories enum from docs/RESEARCH_DATA_DICTIONARY.md (Section 2)
+  const validProductCategories = new Set([
     'CRM and Revenue Operations',
     'Prospecting and Enrichment',
     'Sales Engagement and Outbound',
     'Marketing Automation and ABM',
-    'Workflow Automation and Integration',
-    'Analytics, Attribution and PLG'
+    'Workflow Automation',
+    'Analytics and Attribution'
   ]);
 
-  // Valid signal types enum
+  // Valid source categories enum from docs/RESEARCH_DATA_DICTIONARY.md (Entity 7A)
+  const validSourceCategories = new Set([
+    'Official Vendor Info',
+    'Public Adoption Signal',
+    'Public Buyer Pain',
+    'Category Research'
+  ]);
+
+  // Valid signal types enum from docs/RESEARCH_DATA_DICTIONARY.md (Entity 6)
   const validSignalTypes = new Set([
     'Hiring requirement',
     'Public customer deployment',
@@ -87,11 +104,28 @@ function validatePilotDataset(baseDir) {
     'Other publicly disclosed evidence'
   ]);
 
+  // Valid claim types enum from docs/RESEARCH_DATA_DICTIONARY.md (Entity 7B + Section 4.3 extension)
+  const validClaimTypes = new Set([
+    'corporate_identity',
+    'pricing_fact',
+    'capability_statement',
+    'technical_specification',
+    'support_sla',
+    'integration_evidence',
+    'regional_billing',
+    'customer_reference',
+    'vendor_engineering_reference',
+    'public_adoption_signal'
+  ]);
+
   // Valid confidence levels
   const validConfidence = new Set(['High', 'Medium', 'Low', 'Unknown']);
 
   // 3. Validate Evidence Sources
   const sourceIds = new Set();
+  const sourceUrls = new Set();
+  const sourceById = new Map();
+
   for (const s of sources) {
     if (!s.source_id || !/^src_[a-z0-9_]+$/.test(s.source_id)) {
       errors.push(`Invalid source_id format: ${s.source_id}`);
@@ -100,10 +134,14 @@ function validatePilotDataset(baseDir) {
       errors.push(`Duplicate source_id detected: ${s.source_id}`);
     }
     sourceIds.add(s.source_id);
+    sourceById.set(s.source_id, s);
 
-    if (!authorizedPilotHostnames.has(s.hostname)) {
-      errors.push(`Source ${s.source_id} uses unapproved hostname for pilot: ${s.hostname}`);
+    if (!validSourceCategories.has(s.source_category)) {
+      errors.push(`Source ${s.source_id} has invalid source_category: '${s.source_category}'. Must be one of: ${Array.from(validSourceCategories).join(', ')}`);
+    } else if (s.source_category !== 'Public Adoption Signal') {
+      errors.push(`Source ${s.source_id} source_category must be 'Public Adoption Signal', got '${s.source_category}'`);
     }
+
     if (!registeredHostnames.has(s.hostname)) {
       errors.push(`Source ${s.source_id} hostname not found in SOURCE_REGISTER.md: ${s.hostname}`);
     }
@@ -113,12 +151,17 @@ function validatePilotDataset(baseDir) {
       if (u.hostname !== s.hostname) {
         errors.push(`Source ${s.source_id} URL hostname ${u.hostname} does not match declared hostname ${s.hostname}`);
       }
+      sourceUrls.add(s.exact_source_url);
     } catch {
       errors.push(`Source ${s.source_id} has malformed exact_source_url: ${s.exact_source_url}`);
     }
 
     if (s.source_permission_status !== 'approved_manual_only') {
-      errors.push(`Source ${s.source_id} permission status must be approved_manual_only`);
+      errors.push(`Source ${s.source_id} permission status must be approved_manual_only, got '${s.source_permission_status}'`);
+    }
+
+    if (!s.accessed_on || !isValidCalendarDate(s.accessed_on)) {
+      errors.push(`Source ${s.source_id} has missing or invalid accessed_on calendar date: '${s.accessed_on}'`);
     }
   }
 
@@ -126,6 +169,7 @@ function validatePilotDataset(baseDir) {
   const signalIds = new Set();
   const organisations = new Set();
   const signalTypesObserved = new Set();
+  const signalById = new Map();
 
   for (const sig of signals) {
     if (!sig.signal_id || !/^sig_[a-z0-9_]+$/.test(sig.signal_id)) {
@@ -135,6 +179,7 @@ function validatePilotDataset(baseDir) {
       errors.push(`Duplicate signal_id detected: ${sig.signal_id}`);
     }
     signalIds.add(sig.signal_id);
+    signalById.set(sig.signal_id, sig);
 
     if (!sig.organisation_name || typeof sig.organisation_name !== 'string') {
       errors.push(`Signal ${sig.signal_id} missing organisation_name`);
@@ -147,13 +192,13 @@ function validatePilotDataset(baseDir) {
     }
 
     if (!validSignalTypes.has(sig.signal_type)) {
-      errors.push(`Signal ${sig.signal_id} has invalid signal_type: ${sig.signal_type}`);
+      errors.push(`Signal ${sig.signal_id} has invalid signal_type: '${sig.signal_type}'. Allowed values: ${Array.from(validSignalTypes).join(', ')}`);
     } else {
       signalTypesObserved.add(sig.signal_type);
     }
 
-    if (!validCategories.has(sig.product_category)) {
-      errors.push(`Signal ${sig.signal_id} has invalid product_category: ${sig.product_category}`);
+    if (!validProductCategories.has(sig.product_category)) {
+      errors.push(`Signal ${sig.signal_id} has invalid canonical product_category: '${sig.product_category}'. Allowed values: ${Array.from(validProductCategories).join(', ')}`);
     }
 
     if (!validConfidence.has(sig.confidence)) {
@@ -161,17 +206,30 @@ function validatePilotDataset(baseDir) {
     }
 
     if (!sig.limitations || typeof sig.limitations !== 'string' || sig.limitations.length < 20) {
-      errors.push(`Signal ${sig.signal_id} missing required explanatory limitations disclaimer`);
+      errors.push(`Signal ${sig.signal_id} missing required explanatory limitations disclaimer (min 20 chars)`);
     }
 
     if (sig.publication_status !== 'Internal only') {
       errors.push(`Signal ${sig.signal_id} publication_status must be 'Internal only', got '${sig.publication_status}'`);
     }
 
+    if (!sig.observation_date || !isValidCalendarDate(sig.observation_date)) {
+      errors.push(`Signal ${sig.signal_id} observation_date must be valid YYYY-MM-DD calendar date: '${sig.observation_date}'`);
+    }
+
+    if (sig.source_date !== null && !isValidCalendarDate(sig.source_date)) {
+      errors.push(`Signal ${sig.signal_id} source_date must be null or valid YYYY-MM-DD calendar date: '${sig.source_date}'`);
+    }
+
+    // Verify signal source_url matches an exact source in evidence_sources.json
+    if (!sourceUrls.has(sig.source_url)) {
+      errors.push(`Signal ${sig.signal_id} source_url '${sig.source_url}' does not match any exact_source_url in evidence_sources.json`);
+    }
+
     try {
       const u = new URL(sig.source_url);
-      if (!authorizedPilotHostnames.has(u.hostname)) {
-        errors.push(`Signal ${sig.signal_id} source_url uses unauthorized hostname: ${u.hostname}`);
+      if (!registeredHostnames.has(u.hostname)) {
+        errors.push(`Signal ${sig.signal_id} source_url uses unregistered hostname: ${u.hostname}`);
       }
     } catch {
       errors.push(`Signal ${sig.signal_id} has malformed source_url: ${sig.source_url}`);
@@ -205,16 +263,39 @@ function validatePilotDataset(baseDir) {
       errors.push(`Evidence ${evd.evidence_id} references non-existent source_id: ${evd.source_id}`);
     }
 
-    if (!evd.evidence_excerpt || evd.evidence_excerpt.length > 300) {
+    // Verify signal-to-source linkage consistency
+    const refSignal = signalById.get(evd.entity_id);
+    const refSource = sourceById.get(evd.source_id);
+    if (refSignal && refSource && refSignal.source_url !== refSource.exact_source_url) {
+      errors.push(`Evidence ${evd.evidence_id} linkage mismatch: signal ${evd.entity_id} source_url ('${refSignal.source_url}') does not match source ${evd.source_id} exact_source_url ('${refSource.exact_source_url}')`);
+    }
+
+    if (!validClaimTypes.has(evd.claim_type)) {
+      errors.push(`Evidence ${evd.evidence_id} has invalid claim_type: '${evd.claim_type}'. Allowed values: ${Array.from(validClaimTypes).join(', ')}`);
+    } else if (evd.claim_type !== 'public_adoption_signal') {
+      errors.push(`Evidence ${evd.evidence_id} claim_type must be 'public_adoption_signal', got '${evd.claim_type}'`);
+    }
+
+    if (!evd.evidence_excerpt || typeof evd.evidence_excerpt !== 'string' || evd.evidence_excerpt.length > 300) {
       errors.push(`Evidence ${evd.evidence_id} excerpt exceeds 300 characters or is empty (length: ${evd.evidence_excerpt?.length})`);
     }
 
     if (evd.publication_status !== 'Internal only') {
-      errors.push(`Evidence ${evd.evidence_id} publication_status must be 'Internal only'`);
+      errors.push(`Evidence ${evd.evidence_id} publication_status must be 'Internal only', got '${evd.publication_status}'`);
     }
 
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(evd.verification_date)) {
-      errors.push(`Evidence ${evd.evidence_id} verification_date must be YYYY-MM-DD: ${evd.verification_date}`);
+    // Check for legacy verification_date field
+    if ('verification_date' in evd) {
+      errors.push(`Evidence ${evd.evidence_id} uses legacy 'verification_date'. Field must be renamed to 'verified_at'`);
+    }
+
+    // Check verified_at field
+    if (!evd.verified_at || !isValidCalendarDate(evd.verified_at)) {
+      errors.push(`Evidence ${evd.evidence_id} verified_at must be valid YYYY-MM-DD calendar date: '${evd.verified_at}'`);
+    }
+
+    if (!validConfidence.has(evd.confidence)) {
+      errors.push(`Evidence ${evd.evidence_id} has invalid confidence: '${evd.confidence}'`);
     }
   }
 
@@ -230,7 +311,6 @@ function validatePilotDataset(baseDir) {
   const phoneRegex = /(?:\+?\d{1,3}[-.\s]?)?\(?\d{3}\)?[-.\s]?\d{3}[-.\s]?\d{4}/g;
 
   function scanPii(obj, fileLabel) {
-    // Strip URLs and path tokens before scanning for phone numbers
     const textWithoutUrls = JSON.stringify(obj).replace(/https?:\/\/[^\s",]+/g, '');
     const emails = textWithoutUrls.match(emailRegex) || [];
     const validEmails = emails.filter(e => !e.endsWith('@example.com') && !e.includes('git@'));

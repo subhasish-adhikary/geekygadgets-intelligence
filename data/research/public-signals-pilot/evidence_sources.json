@@ -1,110 +1,65 @@
 [
   {
-    "source_id": "src_sig_lever_sprinto_demandgen",
-    "hostname": "jobs.lever.co",
-    "source_category": "Adoption Signals",
-    "source_permission_status": "approved_manual_only",
-    "exact_source_url": "https://jobs.lever.co/sprinto/a7c1b52e-062e-4b92-8051-51923cb8d29b",
-    "accessed_on": "2026-11-13",
-    "notes": "Public job posting for Demand Generation Specialist at Sprinto in Bengaluru, India."
-  },
-  {
     "source_id": "src_sig_lever_sprinto_bdrmgr",
     "hostname": "jobs.lever.co",
-    "source_category": "Adoption Signals",
+    "source_category": "Public Adoption Signal",
     "source_permission_status": "approved_manual_only",
-    "exact_source_url": "https://jobs.lever.co/sprinto/6d24f0c1-3f18-4a94-912c-7b0b63b821a4",
+    "exact_source_url": "https://jobs.lever.co/Sprinto/bf5d036b-62ae-41d4-873c-6df3d2f69dce",
     "accessed_on": "2026-11-13",
-    "notes": "Public job posting for BDR Manager at Sprinto in Bengaluru, India."
+    "notes": "Public job posting for BDR Manager at Sprinto in Bengaluru, India requiring comfort with HubSpot and outbound sequencing tools."
   },
   {
     "source_id": "src_sig_lever_neuron7_solarch",
     "hostname": "jobs.lever.co",
-    "source_category": "Adoption Signals",
+    "source_category": "Public Adoption Signal",
     "source_permission_status": "approved_manual_only",
-    "exact_source_url": "https://jobs.lever.co/neuron7/8f921a40-3b91-4c72-91f8-085e6834b921",
+    "exact_source_url": "https://jobs.lever.co/neuron7/334c2ee0-2d8a-4c35-a65b-31b7f1c74fc4",
     "accessed_on": "2026-11-13",
-    "notes": "Public job posting for Solution Architect at Neuron7.ai in Bengaluru, India."
+    "notes": "Public job posting for Solution Architect at Neuron7.ai in Bengaluru, India requiring Salesforce Field Service expertise for client solution delivery."
   },
   {
     "source_id": "src_sig_gh_ethos_workflow",
     "hostname": "boards.greenhouse.io",
-    "source_category": "Adoption Signals",
+    "source_category": "Public Adoption Signal",
     "source_permission_status": "approved_manual_only",
     "exact_source_url": "https://boards.greenhouse.io/ethos/jobs/5278142004",
     "accessed_on": "2026-11-13",
-    "notes": "Public job posting for Workflow Automation Analyst at Ethos Life in Bangalore, India."
-  },
-  {
-    "source_id": "src_sig_gh_ethos_salesops",
-    "hostname": "boards.greenhouse.io",
-    "source_category": "Adoption Signals",
-    "source_permission_status": "approved_manual_only",
-    "exact_source_url": "https://boards.greenhouse.io/ethos/jobs/5267324004",
-    "accessed_on": "2026-11-13",
-    "notes": "Public job posting for Sales Strategy & Operations Manager at Ethos Life in Bangalore, India."
-  },
-  {
-    "source_id": "src_sig_gh_singlestore_plgmgr",
-    "hostname": "boards.greenhouse.io",
-    "source_category": "Adoption Signals",
-    "source_permission_status": "approved_manual_only",
-    "exact_source_url": "https://boards.greenhouse.io/singlestore/jobs/5319821004",
-    "accessed_on": "2026-11-13",
-    "notes": "Public job posting for Manager, PLG & Growth at SingleStore in Bangalore, India."
+    "notes": "Public job posting for Workflow Automation Analyst at Ethos Life in Bangalore, India requiring workflow automation with Zapier and n8n."
   },
   {
     "source_id": "src_sig_gh_opswat_mktgops",
     "hostname": "boards.greenhouse.io",
-    "source_category": "Adoption Signals",
+    "source_category": "Public Adoption Signal",
     "source_permission_status": "approved_manual_only",
     "exact_source_url": "https://boards.greenhouse.io/opswat/jobs/4412958004",
     "accessed_on": "2026-11-13",
-    "notes": "Public job posting for Marketing Operations Coordinator at OPSWAT in India."
+    "notes": "Public job posting for Marketing Operations Coordinator at OPSWAT in India specifying marketing asset management and campaign deployment in HubSpot."
   },
   {
     "source_id": "src_sig_gh_glean_sfdev",
     "hostname": "boards.greenhouse.io",
-    "source_category": "Adoption Signals",
+    "source_category": "Public Adoption Signal",
     "source_permission_status": "approved_manual_only",
     "exact_source_url": "https://boards.greenhouse.io/glean/jobs/4392812005",
     "accessed_on": "2026-11-13",
-    "notes": "Public job posting for Salesforce Developer at Glean Technologies in Bangalore, India."
+    "notes": "Public job posting for Salesforce Developer at Glean Technologies in Bangalore, India requiring Apex/LWC development and GTM integrations on Salesforce."
   },
   {
     "source_id": "src_sig_gh_mixpanel_cva",
     "hostname": "boards.greenhouse.io",
-    "source_category": "Adoption Signals",
+    "source_category": "Public Adoption Signal",
     "source_permission_status": "approved_manual_only",
     "exact_source_url": "https://boards.greenhouse.io/mixpanel/jobs/5239102004",
     "accessed_on": "2026-11-13",
-    "notes": "Public job posting for Customer Value Architect at Mixpanel in Bengaluru, India."
+    "notes": "Public job posting for Customer Value Architect at Mixpanel in Bengaluru, India describing client architecture advisory and schema design for Mixpanel analytics implementations."
   },
   {
     "source_id": "src_sig_saasboomi_techstack",
     "hostname": "saasboomi.org",
-    "source_category": "Adoption Signals",
+    "source_category": "Public Adoption Signal",
     "source_permission_status": "approved_manual_only",
-    "exact_source_url": "https://saasboomi.org/blog/our-saas-tech-stack/",
+    "exact_source_url": "https://saasboomi.org/saas/build/how-we-got-almost-got-every-tool-of-our-saas-stock-free/",
     "accessed_on": "2026-11-13",
-    "notes": "Founder-authored technical retrospective detailing early-stage SaaS stack at OSlash on SaaSBoomi blog."
-  },
-  {
-    "source_id": "src_sig_chargebee_careers",
-    "hostname": "www.chargebee.com",
-    "source_category": "Adoption Signals",
-    "source_permission_status": "approved_manual_only",
-    "exact_source_url": "https://www.chargebee.com/careers/",
-    "accessed_on": "2026-11-13",
-    "notes": "Official Chargebee career portal detailing integration engineering specifications in Chennai and Bengaluru."
-  },
-  {
-    "source_id": "src_sig_browserstack_careers",
-    "hostname": "www.browserstack.com",
-    "source_category": "Adoption Signals",
-    "source_permission_status": "approved_manual_only",
-    "exact_source_url": "https://www.browserstack.com/careers",
-    "accessed_on": "2026-11-13",
-    "notes": "Official BrowserStack career specifications for enterprise account management roles in Mumbai, India."
+    "notes": "Founder-authored technical retrospective published on SaaSBoomi describing DemandWork's early-stage startup stack utilizing Airtable for customer interactions and CRM workflows."
   }
 ]
