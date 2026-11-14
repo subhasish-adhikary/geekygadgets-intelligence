@@ -1,10 +1,10 @@
 # Public Source Register & Data Permission Assessment
 
 **Document:** `docs/SOURCE_REGISTER.md`  
-**Phase:** Phase 1.1 & Phase 1.2: Public-Source-First Research Foundation & Batch 1 Source Assessment  
-**Version:** 1.3.0 (Batch 1 Source Assessment Integration)  
-**Date Evaluated:** 12 November 2026  
-**Status:** Underway (Batch 1 Assessed; Brevo Unresolved Pending Terms Verification)  
+**Phase:** Phase 1 & Phase 2: Public-Source-First Research Foundation & Phase 2 Source Permission Assessment  
+**Version:** 1.4.0 (Phase 2 Source Permission Assessment Integration)  
+**Date Evaluated:** 14 November 2026  
+**Status:** Active / Phase 2 Preparation Underway (30-Product Universe Assessed; Brevo Retained Gated Pending Terms Verification; Factors Legacy Docs Unknown)  
 **Scope:** Legal, contractual, and technical evaluation of candidate public data source hostnames across official software vendors, technology adoption signals, buyer-pain discussions, and category research platforms.
 
 ---
@@ -41,18 +41,18 @@ Every evaluated source hostname receives one of five explicit determinations gov
 - `prohibited`: Source explicitly prohibits data extraction in its Terms of Service, utilizes anti-bot challenges, or presents unacceptable legal/privacy risk.
 - `unknown`: Terms or robots directives are ambiguous or unverified; default posture is to treat as restricted.
 
-#### Reconciled Hostname Inventory (41 Unique Source Hostnames)
-The assessed inventory comprises **41 unique source hostnames** (20 baseline hostnames + 2 approved subdomain mappings + 15 Batch 1 hostnames + 4 Batch 2 verified technical documentation destinations):
+#### Reconciled Hostname Inventory (77 Unique Source Hostnames)
+The assessed inventory comprises **77 unique source hostnames** (41 baseline & Phase 1 hostnames + 36 Phase 2 candidate and canonical destination hostnames):
 
 | Category | Total Hostnames | `approved_automated` | `approved_manual_only` | `permission_required` | `prohibited` | `unknown` |
 |---|---|---|---|---|---|---|
-| **Category A: Official Vendor Info** | 28 | 0 | 26 | 0 | 0 | 2 (`www.brevo.com`, `developers.brevo.com`) |
+| **Category A: Official Vendor Info** | 64 | 0 | 61 | 0 | 0 | 3 (`www.brevo.com`, `developers.brevo.com`, `docs.factors.ai`) |
 | **Category B: Technology Adoption Signals** | 5 | 0 | 5 | 0 | 0 | 0 |
 | **Category C: Buyer-Pain & Tech Limitations** | 4 | 0 | 2 | 2 (`github.com`, `www.reddit.com`) | 0 | 0 |
 | **Category D: Category Research & Directories** | 4 | 0 | 0 | 0 | 4 (`www.g2.com`, `www.capterra.com`, `www.trustradius.com`, `www.linkedin.com`) | 0 |
-| **Total** | **41** | **0** | **33** | **2** | **4** | **2** |
+| **Total** | **77** | **0** | **68** | **2** | **4** | **3** |
 
-Category A comprises 28 exact hostnames: 7 original official vendor hostnames (`www.zoho.com`, `www.apollo.io`, `www.smartlead.ai`, `customer.io`, `www.make.com`, `posthog.com`, `www.hubspot.com`), 2 approved subdomain mappings (`docs.apollo.io`, `api.smartlead.ai`), 15 Batch 1 original and canonical hostnames (`www.freshworks.com`, `developer.freshsales.io`, `www.clay.com`, `docs.clay.com`, `university.clay.com`, `developers.clay.com`, `instantly.ai`, `developer.instantly.ai`, `www.brevo.com`, `developers.brevo.com`, `www.pabbly.com`, `docs.pabbly.com`, `mixpanel.com`, `developer.mixpanel.com`, `docs.mixpanel.com`), and 4 Batch 2 verified technical documentation destinations (`help.zoho.com`, `knowledge.apollo.io`, `helpcenter.smartlead.ai`, `apps.make.com`). The two Brevo hostnames remain `unknown` pending official terms verification.
+Category A comprises 64 exact hostnames: 28 original/Phase 1 official vendor hostnames, plus 36 Phase 2 candidate and canonical destination hostnames across CRM, Prospecting, Outbound, Marketing Automation, Workflow, and Analytics. Three hostnames remain `unknown`: `www.brevo.com` and `developers.brevo.com` (due to broad intelligent agent restrictions and scraping bans in Brevo Terms of Use Section 5.4 and 8.2), and `docs.factors.ai` (due to SSL certificate mismatch and HTTP 404, with active documentation canonically hosted at `help.factors.ai`).
 
 **Taxonomy Reconciliation: Hostname-Level Decision vs. API/Feed Governance:**
 - `saasboomi.org` is classified as `approved_manual_only` at the hostname level because automated full-text website extraction is restricted by community policy, even though polling its official public RSS feed for article metadata is permitted (`Supports Public Research: Yes (via RSS)` in Section 6.1).
@@ -71,19 +71,19 @@ To maintain deterministic hostname resolution without losing granular domain pro
 **Deterministic Hostname Validation Rule:**
 1. Parse every `exact_source_url` using a standard URL parser (e.g. `new URL(url).hostname`).
 2. Extract the exact hostname.
-3. Compare the extracted hostname against the 37 registered source records in the comprehensive decision register (Section 6), with the two legacy subdomain mappings (`docs.apollo.io`, `api.smartlead.ai`) explicitly recognized as first-class registered records.
+3. Compare the extracted hostname against the 77 registered source records in the comprehensive decision register (Section 6), with all official documentation and API subdomains explicitly recognized as first-class registered records.
 4. Check the hostname's permission status.
 5. Reject unregistered hostnames. Do not rely on substring matching or silent root-domain merging.
 
 > [!IMPORTANT]
 > **Operational Policy for Initial 30 Products:**  
-> All profiling for the initial 30 software products will be conducted **100% manually** by human researchers. Zero automated web scraping or crawler infrastructure will be built or run during Phase 1.1.
+> All profiling for the initial 30 software products will be conducted **100% manually** by human researchers. Zero automated web scraping or crawler infrastructure will be built or run during Phase 1 and Phase 2.
 
 ---
 
-## 2. Category A: Official Software & Vendor Information (24 Hostnames)
+## 2. Category A: Official Software & Vendor Information (64 Hostnames)
 
-Official vendor hostnames provide primary, documented facts regarding positioning, feature capabilities, pricing tiers, API specifications, and regional billing. Category A includes 24 exact hostnames across the 6 Phase 1.1 seed products, their 2 approved documentation subdomains (`docs.apollo.io`, `api.smartlead.ai`), and the 15 hostnames evaluated in Batch 1.
+Official vendor hostnames provide primary, documented facts regarding positioning, feature capabilities, pricing tiers, API specifications, and regional billing. Category A includes 64 exact hostnames across the 30-product candidate universe and their canonical documentation destinations.
 
 ### 2.1 `www.zoho.com`
 - **Hostname:** `www.zoho.com`
@@ -785,6 +785,852 @@ Official vendor hostnames provide primary, documented facts regarding positionin
 - **Operational Condition:** Manual browser inspection of individual app module directories only.
 - **Last Verified Date:** 2026-11-14
 
+### 2.27 `developers.hubspot.com`
+- **Hostname:** `developers.hubspot.com`
+- **Source Owner:** HubSpot, Inc. (Cambridge, MA, USA)
+- **Source Category:** Category A — Official Vendor Information
+- **Exact URLs:**
+  - Developer Docs: `https://developers.hubspot.com/docs/`
+  - Terms of Service: `https://legal.hubspot.com/terms-of-service`
+  - Developer Terms: `https://legal.hubspot.com/developer-terms`
+  - Robots.txt: `https://developers.hubspot.com/robots.txt`
+- **Terms Analysis:** Governed by HubSpot Terms of Service Section 4.2 and Developer Terms. Prohibits automated web scraping. Developer Terms govern API integration with customer portals; API access does not authorise scraping public documentation or marketing pages.
+- **Robots.txt Analysis:** Disallows search endpoints and internal app paths; allows documentation indexing.
+- **Access Controls:** Publicly readable developer documentation.
+- **Official API / Feed:** HubSpot Developer APIs (see Section 6.1). Requires Private App token or OAuth 2.0; does not support public research.
+- **Permission Matrix:**
+  - *Manual Research:* `Allowed` (Human browser inspection of API reference documentation)
+  - *Public API Access:* `Permission required` (Private App / OAuth token for customer portal; no public research API)
+  - *Automated Monitoring:* `Restricted`
+  - *Automated Extraction:* `Prohibited` (Explicit terms prohibition)
+  - *Factual Storage:* `Allowed` (Internal research use)
+  - *Commercial Republication:* `Restricted` (Original editorial synthesis)
+- **Final Source Decision:** `approved_manual_only`
+- **Operational Condition:** Manual inspection of published developer documentation only. Zero automated scraping.
+- **Last Verified Date:** 2026-11-14
+
+### 2.28 `www.leadsquared.com`
+- **Hostname:** `www.leadsquared.com`
+- **Source Owner:** MarketXpander Services Pvt. Ltd. (Bengaluru, Karnataka, India)
+- **Source Category:** Category A — Official Vendor Information
+- **Exact URLs:**
+  - Product: `https://www.leadsquared.com/sales-execution-crm/`
+  - Pricing: `https://www.leadsquared.com/pricing/`
+  - Terms of Service: `https://www.leadsquared.com/terms-of-service/`
+  - Robots.txt: `https://www.leadsquared.com/robots.txt`
+- **Terms Analysis:** Terms of Service Section 5.1 prohibits copying, crawling, scraping, or caching any content on the site or service without express written permission. Domestic Indian contracting entity.
+- **Robots.txt & Technical Analysis:** Cloudflare WAF bot management blocks non-browser automated requests (HTTP 403). Standard human browser navigation succeeds normally.
+- **Access Controls:** Public marketing and pricing overview pages open to standard web browsers.
+- **Official API / Feed:** None on this hostname (see `apidocs.leadsquared.com`).
+- **Permission Matrix:**
+  - *Manual Research:* `Allowed` (Human browser navigation)
+  - *Public API Access:* `Permission required` (Access Key + Secret Key for customer tenant)
+  - *Automated Monitoring:* `Prohibited` (Cloudflare anti-bot blocks automated requests)
+  - *Automated Extraction:* `Prohibited` (Contractually barred and technically blocked)
+  - *Factual Storage:* `Allowed` (Internal research use)
+  - *Commercial Republication:* `Restricted`
+- **Final Source Decision:** `approved_manual_only`
+- **Operational Condition:** Manual research conducted 100% in standard desktop browser sessions. Zero automated polling or scraping.
+- **Last Verified Date:** 2026-11-14
+
+### 2.29 `apidocs.leadsquared.com`
+- **Hostname:** `apidocs.leadsquared.com`
+- **Source Owner:** MarketXpander Services Pvt. Ltd.
+- **Source Category:** Category A — Official Vendor Information
+- **Exact URLs:**
+  - Documentation: `https://apidocs.leadsquared.com/`
+  - Terms of Service: `https://www.leadsquared.com/terms-of-service/`
+  - Robots.txt: `https://apidocs.leadsquared.com/robots.txt`
+- **Terms Analysis:** Governed by LeadSquared Terms of Service. Outlines REST API endpoints for leads, activities, and tasks. Requires tenant Access Key and Secret Key.
+- **Robots.txt Analysis:** Documentation routes are crawlable.
+- **Access Controls:** Publicly readable API documentation portal.
+- **Official API / Feed:** LeadSquared REST API.
+- **Permission Matrix:**
+  - *Manual Research:* `Allowed` (Human review of technical documentation)
+  - *Public API Access:* `Permission required` (Requires active tenant access credentials)
+  - *Automated Monitoring:* `Restricted`
+  - *Automated Extraction:* `Prohibited`
+  - *Factual Storage:* `Allowed` (Internal technical specifications)
+  - *Commercial Republication:* `Restricted`
+- **Final Source Decision:** `approved_manual_only`
+- **Operational Condition:** Manual review of API parameters, rate limits, and endpoint specifications only.
+- **Last Verified Date:** 2026-11-14
+
+### 2.30 `www.pipedrive.com`
+- **Hostname:** `www.pipedrive.com`
+- **Source Owner:** Pipedrive Inc. (New York, NY, USA / Tallinn, Estonia)
+- **Source Category:** Category A — Official Vendor Information
+- **Exact URLs:**
+  - Product: `https://www.pipedrive.com/`
+  - Pricing: `https://www.pipedrive.com/en/pricing`
+  - Terms of Service: `https://www.pipedrive.com/en/terms-of-service`
+  - Robots.txt: `https://www.pipedrive.com/robots.txt`
+- **Terms Analysis:** Pipedrive Terms Section 6.2 strictly forbids using spiders, robots, or other automated tools to scrape, harvest, or index data from the website or service.
+- **Robots.txt Analysis:** Disallows app and login paths; allows public product and pricing pages.
+- **Access Controls:** Public marketing and pricing pages accessible without authentication.
+- **Official API / Feed:** None on this hostname (see `developers.pipedrive.com`).
+- **Permission Matrix:**
+  - *Manual Research:* `Allowed` (Manual browser inspection)
+  - *Public API Access:* `Permission required` (API Token / OAuth for account holders)
+  - *Automated Monitoring:* `Restricted`
+  - *Automated Extraction:* `Prohibited` (Explicit terms prohibition)
+  - *Factual Storage:* `Allowed`
+  - *Commercial Republication:* `Restricted`
+- **Final Source Decision:** `approved_manual_only`
+- **Operational Condition:** Manual browser inspection of public pricing tiers and feature tables only.
+- **Last Verified Date:** 2026-11-14
+
+### 2.31 `developers.pipedrive.com`
+- **Hostname:** `developers.pipedrive.com`
+- **Source Owner:** Pipedrive Inc.
+- **Source Category:** Category A — Official Vendor Information
+- **Exact URLs:**
+  - Developer Docs: `https://developers.pipedrive.com/docs/api/v1`
+  - Developer Terms: `https://www.pipedrive.com/en/developer-terms-of-service`
+  - Robots.txt: `https://developers.pipedrive.com/robots.txt`
+- **Terms Analysis:** Developer Terms govern marketplace apps and integrations. API endpoints require account API token or OAuth 2.0. Competitive scraping barred.
+- **Robots.txt Analysis:** Documentation open for search indexing.
+- **Access Controls:** Publicly readable developer documentation.
+- **Official API / Feed:** Pipedrive API v1 (see Section 6.1).
+- **Permission Matrix:**
+  - *Manual Research:* `Allowed` (Human review of documented endpoints)
+  - *Public API Access:* `Permission required` (Account holder API token)
+  - *Automated Monitoring:* `Restricted`
+  - *Automated Extraction:* `Prohibited`
+  - *Factual Storage:* `Allowed`
+  - *Commercial Republication:* `Restricted`
+- **Final Source Decision:** `approved_manual_only`
+- **Operational Condition:** Manual inspection of public API v1 endpoints and rate limit specifications only.
+- **Last Verified Date:** 2026-11-14
+
+### 2.32 `www.lusha.com`
+- **Hostname:** `www.lusha.com`
+- **Source Owner:** Lusha Systems Inc. (Boston, MA, USA / Tel Aviv, Israel)
+- **Source Category:** Category A — Official Vendor Information
+- **Exact URLs:**
+  - Product: `https://www.lusha.com/`
+  - Pricing: `https://www.lusha.com/pricing/`
+  - API Docs: `https://www.lusha.com/docs/`
+  - Terms of Service: `https://www.lusha.com/legal/terms_and_conditions/`
+  - Robots.txt: `https://www.lusha.com/robots.txt`
+- **Terms Analysis:** Terms of Service Section 4 prohibit using automated systems or software to extract data from the website for commercial purposes without prior written consent.
+- **Robots.txt Analysis:** Disallows `/dashboard/*`, `/app/*`, and internal query paths; allows marketing and documentation routes.
+- **Access Controls:** Public marketing, pricing, and API documentation openly accessible.
+- **Official API / Feed:** Lusha API (Account-Holder API; credit-based; does not support public research).
+- **Permission Matrix:**
+  - *Manual Research:* `Allowed` (Browser review of public plans and documentation)
+  - *Public API Access:* `Permission required` (Paid API subscription)
+  - *Automated Monitoring:* `Restricted`
+  - *Automated Extraction:* `Prohibited` (Contractually prohibited)
+  - *Factual Storage:* `Allowed`
+  - *Commercial Republication:* `Restricted`
+- **Final Source Decision:** `approved_manual_only`
+- **Operational Condition:** Manual browser review of credit packages, plan features, and API documentation.
+- **Last Verified Date:** 2026-11-14
+
+### 2.33 `hunter.io`
+- **Hostname:** `hunter.io`
+- **Source Owner:** Hunter Web Services, Inc. (Delaware, USA / Paris, France)
+- **Source Category:** Category A — Official Vendor Information
+- **Exact URLs:**
+  - Product: `https://hunter.io/`
+  - Pricing: `https://hunter.io/pricing`
+  - API Docs: `https://hunter.io/api-documentation`
+  - Terms of Service: `https://hunter.io/terms-of-service`
+  - Robots.txt: `https://hunter.io/robots.txt`
+- **Terms Analysis:** Terms of Service prohibit scraping, automated extraction, or reverse engineering of the service. API documentation outlines search and verification endpoints requiring API keys.
+- **Robots.txt Analysis:** Disallows user dashboards and search query exports; allows public documentation and pricing.
+- **Access Controls:** Public pricing and API documentation open.
+- **Official API / Feed:** Hunter.io API v2 (Account-Holder API; API key required; account-quota enforced; does not support public research).
+- **Permission Matrix:**
+  - *Manual Research:* `Allowed` (Human review of public documentation)
+  - *Public API Access:* `Permission required` (Account API key)
+  - *Automated Monitoring:* `Restricted`
+  - *Automated Extraction:* `Prohibited`
+  - *Factual Storage:* `Allowed`
+  - *Commercial Republication:* `Restricted`
+- **Final Source Decision:** `approved_manual_only`
+- **Operational Condition:** Manual inspection of public pricing tiers and API reference guides only.
+- **Last Verified Date:** 2026-11-14
+
+### 2.34 `www.zoominfo.com`
+- **Hostname:** `www.zoominfo.com`
+- **Source Owner:** ZoomInfo Technologies LLC (Vancouver, WA, USA)
+- **Source Category:** Category A — Official Vendor Information
+- **Exact URLs:**
+  - Product: `https://www.zoominfo.com/`
+  - Pricing: `https://www.zoominfo.com/pricing`
+  - Terms of Service: `https://www.zoominfo.com/about-zoominfo/terms-of-service`
+  - Robots.txt: `https://www.zoominfo.com/robots.txt`
+- **Terms Analysis:** Terms of Service strictly forbid data scraping, robotic crawling, caching, or compiling competitive directories. Cloudflare bot management active.
+- **Robots.txt Analysis:** Broad disallows across directory searches, people profiles, and internal assets.
+- **Access Controls:** Marketing pages open to browsers; bot detection blocks automated crawlers.
+- **Official API / Feed:** None on this hostname (see `api-docs.zoominfo.com`).
+- **Permission Matrix:**
+  - *Manual Research:* `Allowed` (Browser review of marketing overview)
+  - *Public API Access:* `Permission required`
+  - *Automated Monitoring:* `Prohibited` (Cloudflare anti-bot blocks automated requests)
+  - *Automated Extraction:* `Prohibited` (Explicit terms prohibition)
+  - *Factual Storage:* `Allowed`
+  - *Commercial Republication:* `Restricted`
+- **Final Source Decision:** `approved_manual_only`
+- **Operational Condition:** Manual browser inspection of published product capabilities only.
+- **Last Verified Date:** 2026-11-14
+
+### 2.35 `api-docs.zoominfo.com`
+- **Hostname:** `api-docs.zoominfo.com`
+- **Source Owner:** ZoomInfo Technologies LLC
+- **Source Category:** Category A — Official Vendor Information
+- **Exact URLs:**
+  - Documentation: `https://api-docs.zoominfo.com/`
+  - Terms of Service: `https://www.zoominfo.com/about-zoominfo/terms-of-service`
+  - Robots.txt: `https://api-docs.zoominfo.com/robots.txt`
+- **Terms Analysis:** Governed by ZoomInfo Enterprise API License Agreements and Terms of Service. API access requires enterprise contracts and credentials.
+- **Robots.txt Analysis:** Documentation indexable; app endpoints restricted.
+- **Access Controls:** Public developer portal documentation is readable.
+- **Official API / Feed:** ZoomInfo Enterprise API (Account-Holder API; enterprise credentials required; does not support public research).
+- **Permission Matrix:**
+  - *Manual Research:* `Allowed` (Human review of technical documentation)
+  - *Public API Access:* `Permission required` (Enterprise contract credentials)
+  - *Automated Monitoring:* `Prohibited`
+  - *Automated Extraction:* `Prohibited`
+  - *Factual Storage:* `Allowed`
+  - *Commercial Republication:* `Restricted`
+- **Final Source Decision:** `approved_manual_only`
+- **Operational Condition:** Manual review of enterprise API specifications and integration options.
+- **Last Verified Date:** 2026-11-14
+
+### 2.36 `www.lemlist.com`
+- **Hostname:** `www.lemlist.com`
+- **Source Owner:** lempire SAS (Paris, France)
+- **Source Category:** Category A — Official Vendor Information
+- **Exact URLs:**
+  - Product: `https://www.lemlist.com/`
+  - Pricing: `https://www.lemlist.com/pricing`
+  - Terms of Service: `https://www.lemlist.com/terms`
+  - Robots.txt: `https://www.lemlist.com/robots.txt`
+- **Terms Analysis:** Terms of Service prohibit automated data harvesting, scraping, or using the site to develop competing products.
+- **Robots.txt Analysis:** Excludes app endpoints (`/app/*`); allows public marketing and pricing.
+- **Access Controls:** Public marketing and pricing pages accessible via standard browser.
+- **Official API / Feed:** None on this hostname (see `developer.lemlist.com`).
+- **Permission Matrix:**
+  - *Manual Research:* `Allowed` (Human browser inspection)
+  - *Public API Access:* `Permission required` (Account API key)
+  - *Automated Monitoring:* `Restricted`
+  - *Automated Extraction:* `Prohibited`
+  - *Factual Storage:* `Allowed`
+  - *Commercial Republication:* `Restricted`
+- **Final Source Decision:** `approved_manual_only`
+- **Operational Condition:** Manual browser review of per-seat plan pricing and multichannel features.
+- **Last Verified Date:** 2026-11-14
+
+### 2.37 `developer.lemlist.com`
+- **Hostname:** `developer.lemlist.com`
+- **Source Owner:** lempire SAS
+- **Source Category:** Category A — Official Vendor Information
+- **Exact URLs:**
+  - Documentation: `https://developer.lemlist.com/`
+  - Terms of Service: `https://www.lemlist.com/terms`
+  - Robots.txt: `https://developer.lemlist.com/robots.txt`
+- **Terms Analysis:** Outlines REST API for campaigns, leads, and unsubscribes. Requires user API key.
+- **Robots.txt Analysis:** Documentation paths accessible.
+- **Access Controls:** Publicly readable developer documentation.
+- **Official API / Feed:** Lemlist REST API.
+- **Permission Matrix:**
+  - *Manual Research:* `Allowed` (Human review of technical endpoints)
+  - *Public API Access:* `Permission required` (Requires active user API key)
+  - *Automated Monitoring:* `Restricted`
+  - *Automated Extraction:* `Prohibited`
+  - *Factual Storage:* `Allowed`
+  - *Commercial Republication:* `Restricted`
+- **Final Source Decision:** `approved_manual_only`
+- **Operational Condition:** Manual inspection of public API parameters and webhook schemas only.
+- **Last Verified Date:** 2026-11-14
+
+### 2.38 `www.saleshandy.com`
+- **Hostname:** `www.saleshandy.com`
+- **Source Owner:** Saleshandy Inc. (Wilmington, DE, USA / Ahmedabad, Gujarat, India)
+- **Source Category:** Category A — Official Vendor Information
+- **Exact URLs:**
+  - Product: `https://www.saleshandy.com/`
+  - Pricing: `https://www.saleshandy.com/pricing/`
+  - Terms of Service: `https://www.saleshandy.com/terms-of-service/`
+  - Robots.txt: `https://www.saleshandy.com/robots.txt`
+- **Terms Analysis:** Terms of Service forbid using automated means, scrapers, or bots to harvest data from the site. Billing processed via Paddle.com Market Ltd as Merchant of Record in USD.
+- **Robots.txt Analysis:** Disallows `/app/*` and user session routes; allows public marketing and pricing.
+- **Access Controls:** Public pricing accessible without login.
+- **Official API / Feed:** None on this hostname (see `open-api.saleshandy.com`).
+- **Permission Matrix:**
+  - *Manual Research:* `Allowed` (Human browser inspection)
+  - *Public API Access:* `Permission required` (Account API key)
+  - *Automated Monitoring:* `Restricted`
+  - *Automated Extraction:* `Prohibited`
+  - *Factual Storage:* `Allowed`
+  - *Commercial Republication:* `Restricted`
+- **Final Source Decision:** `approved_manual_only`
+- **Operational Condition:** Manual browser review of pricing plans, email sending limits, and warmup features.
+- **Last Verified Date:** 2026-11-14
+
+### 2.39 `open-api.saleshandy.com`
+- **Hostname:** `open-api.saleshandy.com`
+- **Source Owner:** Saleshandy Inc.
+- **Source Category:** Category A — Official Vendor Information
+- **Exact URLs:**
+  - Swagger Documentation: `https://open-api.saleshandy.com/api-doc/`
+  - Terms of Service: `https://www.saleshandy.com/terms-of-service/`
+  - Robots.txt: `https://open-api.saleshandy.com/robots.txt`
+- **Terms Analysis:** Governed by Saleshandy terms. Hosts interactive Swagger UI documentation for REST API. API calls require account API key.
+- **Robots.txt Analysis:** Documentation root `/` returns 404; `/api-doc` redirects 301 to `/api-doc/` serving active Swagger documentation.
+- **Access Controls:** Public Swagger UI documentation accessible.
+- **Official API / Feed:** Saleshandy REST API.
+- **Permission Matrix:**
+  - *Manual Research:* `Allowed` (Human review of Swagger UI documentation)
+  - *Public API Access:* `Permission required` (Account API key)
+  - *Automated Monitoring:* `Restricted`
+  - *Automated Extraction:* `Prohibited`
+  - *Factual Storage:* `Allowed`
+  - *Commercial Republication:* `Restricted`
+- **Final Source Decision:** `approved_manual_only`
+- **Operational Condition:** Manual inspection of public Swagger endpoint schemas at `/api-doc/`.
+- **Last Verified Date:** 2026-11-14
+
+### 2.40 `www.outreach.io`
+- **Hostname:** `www.outreach.io`
+- **Source Owner:** Outreach, Inc. (Seattle, WA, USA)
+- **Source Category:** Category A — Official Vendor Information
+- **Exact URLs:**
+  - Product Home: `https://www.outreach.io/`
+  - Pricing: `https://www.outreach.io/pricing`
+  - Terms of Service: `https://www.outreach.io/terms-of-service`
+  - Robots.txt: `https://www.outreach.io/robots.txt`
+- **Terms & Technical Analysis:** Governed by Outreach Terms of Service. Issues HTTP 301 Moved Permanently redirecting all web traffic to `https://www.outreach.ai/`. Registered as an active canonical redirector.
+- **Access Controls:** Public HTTP redirect.
+- **Official API / Feed:** None on this hostname (see `developers.outreach.io`).
+- **Permission Matrix:**
+  - *Manual Research:* `Allowed` (Follows canonical redirect to `www.outreach.ai`)
+  - *Public API Access:* `Not applicable`
+  - *Automated Monitoring:* `Restricted`
+  - *Automated Extraction:* `Prohibited`
+  - *Factual Storage:* `Allowed`
+  - *Commercial Republication:* `Restricted`
+- **Final Source Decision:** `approved_manual_only`
+- **Operational Condition:** Registered as an active canonical redirector.
+- **Last Verified Date:** 2026-11-14
+
+### 2.41 `www.outreach.ai`
+- **Hostname:** `www.outreach.ai`
+- **Source Owner:** Outreach, Inc. (Seattle, WA, USA)
+- **Source Category:** Category A — Official Vendor Information
+- **Exact URLs:**
+  - Canonical Product Home: `https://www.outreach.ai/`
+  - Canonical Pricing: `https://www.outreach.ai/pricing`
+  - Terms of Service: `https://www.outreach.ai/terms-of-service`
+  - Robots.txt: `https://www.outreach.ai/robots.txt`
+- **Terms Analysis:** Terms of Service Section 4 strictly prohibit copying, reverse engineering, or using automated scraping tools on the website or service. Quote-based enterprise pricing.
+- **Robots.txt Analysis:** Disallows app consoles (`/app/*`), login endpoints, and tracking paths; allows public marketing pages.
+- **Access Controls:** Public marketing pages viewable via standard web browser.
+- **Official API / Feed:** None on this hostname (see `developers.outreach.io`).
+- **Permission Matrix:**
+  - *Manual Research:* `Allowed` (Human browser review)
+  - *Public API Access:* `Permission required` (Enterprise contract credentials)
+  - *Automated Monitoring:* `Restricted`
+  - *Automated Extraction:* `Prohibited`
+  - *Factual Storage:* `Allowed`
+  - *Commercial Republication:* `Restricted`
+- **Final Source Decision:** `approved_manual_only`
+- **Operational Condition:** Manual browser review of enterprise sales platform capabilities and packaging.
+- **Last Verified Date:** 2026-11-14
+
+### 2.42 `api.outreach.io`
+- **Hostname:** `api.outreach.io`
+- **Source Owner:** Outreach, Inc.
+- **Source Category:** Category A — Official Vendor Information
+- **Exact URLs:**
+  - Documentation URL: `https://api.outreach.io/api/v2/docs`
+  - Redirect Destination: `https://developers.outreach.io/api/`
+  - Robots.txt: `https://api.outreach.io/robots.txt`
+- **Terms & Technical Analysis:** Governed by Outreach terms. Issues HTTP 301 Moved Permanently redirecting incoming requests to `https://developers.outreach.io/api/`.
+- **Access Controls:** Public HTTP redirect.
+- **Official API / Feed:** None on this hostname.
+- **Permission Matrix:**
+  - *Manual Research:* `Allowed` (Follows canonical redirect to `developers.outreach.io`)
+  - *Public API Access:* `Not applicable`
+  - *Automated Monitoring:* `Restricted`
+  - *Automated Extraction:* `Prohibited`
+  - *Factual Storage:* `Allowed`
+  - *Commercial Republication:* `Restricted`
+- **Final Source Decision:** `approved_manual_only`
+- **Operational Condition:** Registered as an active canonical redirector.
+- **Last Verified Date:** 2026-11-14
+
+### 2.43 `developers.outreach.io`
+- **Hostname:** `developers.outreach.io`
+- **Source Owner:** Outreach, Inc.
+- **Source Category:** Category A — Official Vendor Information
+- **Exact URLs:**
+  - Developer Portal: `https://developers.outreach.io/`
+  - API Reference: `https://developers.outreach.io/api/`
+  - Developer Terms: `https://developers.outreach.io/terms`
+  - Robots.txt: `https://developers.outreach.io/robots.txt`
+- **Terms Analysis:** Governed by Outreach Developer Terms. Documents REST API v2 and webhooks. Requires OAuth 2.0 application credentials. Automated extraction of documentation prohibited.
+- **Robots.txt Analysis:** Documentation paths accessible.
+- **Access Controls:** Publicly readable developer documentation.
+- **Official API / Feed:** Outreach REST API (Account-Holder API; OAuth 2.0 required; does not support public research).
+- **Permission Matrix:**
+  - *Manual Research:* `Allowed` (Human review of technical documentation)
+  - *Public API Access:* `Permission required` (OAuth 2.0 application token)
+  - *Automated Monitoring:* `Restricted`
+  - *Automated Extraction:* `Prohibited`
+  - *Factual Storage:* `Allowed`
+  - *Commercial Republication:* `Restricted`
+- **Final Source Decision:** `approved_manual_only`
+- **Operational Condition:** Manual inspection of public API v2 specifications only.
+- **Last Verified Date:** 2026-11-14
+
+### 2.44 `www.activecampaign.com`
+- **Hostname:** `www.activecampaign.com`
+- **Source Owner:** ActiveCampaign, LLC (Chicago, IL, USA)
+- **Source Category:** Category A — Official Vendor Information
+- **Exact URLs:**
+  - Product: `https://www.activecampaign.com/`
+  - Pricing: `https://www.activecampaign.com/pricing`
+  - Terms of Service: `https://www.activecampaign.com/legal/terms-of-service`
+  - Robots.txt: `https://www.activecampaign.com/robots.txt`
+- **Terms Analysis:** Terms of Service Section 4 prohibit using crawlers, spiders, scrapers, or other automated mechanisms to access or harvest website content.
+- **Robots.txt Analysis:** Disallows app consoles (`/app/*`), login endpoints, and tracking paths; allows public marketing and pricing.
+- **Access Controls:** Public marketing and pricing pages accessible via standard browser.
+- **Official API / Feed:** None on this hostname (see `developers.activecampaign.com`).
+- **Permission Matrix:**
+  - *Manual Research:* `Allowed` (Human browser review)
+  - *Public API Access:* `Permission required` (Account API key)
+  - *Automated Monitoring:* `Restricted`
+  - *Automated Extraction:* `Prohibited`
+  - *Factual Storage:* `Allowed`
+  - *Commercial Republication:* `Restricted`
+- **Final Source Decision:** `approved_manual_only`
+- **Operational Condition:** Manual browser review of contact-tier pricing and automation features.
+- **Last Verified Date:** 2026-11-14
+
+### 2.45 `developers.activecampaign.com`
+- **Hostname:** `developers.activecampaign.com`
+- **Source Owner:** ActiveCampaign, LLC
+- **Source Category:** Category A — Official Vendor Information
+- **Exact URLs:**
+  - API Reference: `https://developers.activecampaign.com/reference`
+  - Terms of Service: `https://www.activecampaign.com/legal/terms-of-service`
+  - Robots.txt: `https://developers.activecampaign.com/robots.txt`
+- **Terms Analysis:** ReadMe-hosted developer portal describing API v3. API requests require Account API Key and account URL. Scraping prohibited.
+- **Robots.txt Analysis:** Documentation open for search indexing.
+- **Access Controls:** Publicly readable developer documentation.
+- **Official API / Feed:** ActiveCampaign API v3 (Account-Holder API; API key required; does not support public research).
+- **Permission Matrix:**
+  - *Manual Research:* `Allowed` (Human review of technical endpoints)
+  - *Public API Access:* `Permission required` (Customer API key)
+  - *Automated Monitoring:* `Restricted`
+  - *Automated Extraction:* `Prohibited`
+  - *Factual Storage:* `Allowed`
+  - *Commercial Republication:* `Restricted`
+- **Final Source Decision:** `approved_manual_only`
+- **Operational Condition:** Manual inspection of published API v3 endpoints and rate limit specifications.
+- **Last Verified Date:** 2026-11-14
+
+### 2.46 `webengage.com`
+- **Hostname:** `webengage.com`
+- **Source Owner:** Webklipper Technologies Pvt. Ltd. (Mumbai, Maharashtra, India)
+- **Source Category:** Category A — Official Vendor Information
+- **Exact URLs:**
+  - Product: `https://webengage.com/`
+  - Pricing: `https://webengage.com/pricing/`
+  - Terms of Service: `https://webengage.com/terms-of-service/`
+  - Robots.txt: `https://webengage.com/robots.txt`
+- **Terms Analysis:** Terms of Service prohibit scraping, automated crawling, or reverse engineering of the website and services. Domestic Indian contracting entity. Sales-led custom pricing based on MAU.
+- **Robots.txt Analysis:** Disallows `/dashboard/*` and user session routes; allows public marketing pages.
+- **Access Controls:** Public product overview pages viewable without authentication.
+- **Official API / Feed:** None on this hostname (see `docs.webengage.com`).
+- **Permission Matrix:**
+  - *Manual Research:* `Allowed` (Human browser review)
+  - *Public API Access:* `Permission required` (Enterprise contract credentials)
+  - *Automated Monitoring:* `Restricted`
+  - *Automated Extraction:* `Prohibited`
+  - *Factual Storage:* `Allowed`
+  - *Commercial Republication:* `Restricted`
+- **Final Source Decision:** `approved_manual_only`
+- **Operational Condition:** Manual browser inspection of product capabilities and packaging models.
+- **Last Verified Date:** 2026-11-14
+
+### 2.47 `docs.webengage.com`
+- **Hostname:** `docs.webengage.com`
+- **Source Owner:** Webklipper Technologies Pvt. Ltd.
+- **Source Category:** Category A — Official Vendor Information
+- **Exact URLs:**
+  - Documentation Home: `https://docs.webengage.com/docs`
+  - REST API Docs: `https://docs.webengage.com/docs/rest-api`
+  - Terms of Service: `https://webengage.com/terms-of-service/`
+  - Robots.txt: `https://docs.webengage.com/robots.txt`
+- **Terms Analysis:** Governed by WebEngage terms. Documents REST API endpoints for user tracking, event capture, and omnichannel messaging. Requires License Code and API Key.
+- **Robots.txt Analysis:** Documentation open for indexing.
+- **Access Controls:** Public documentation portal accessible without credentials.
+- **Official API / Feed:** WebEngage REST API (Account-Holder API; license code + API key required; does not support public research).
+- **Permission Matrix:**
+  - *Manual Research:* `Allowed` (Human review of technical documentation)
+  - *Public API Access:* `Permission required` (License code + API key)
+  - *Automated Monitoring:* `Restricted`
+  - *Automated Extraction:* `Prohibited`
+  - *Factual Storage:* `Allowed`
+  - *Commercial Republication:* `Restricted`
+- **Final Source Decision:** `approved_manual_only`
+- **Operational Condition:** Manual review of REST API schemas and SDK integration guides only.
+- **Last Verified Date:** 2026-11-14
+
+### 2.48 `www.factors.ai`
+- **Hostname:** `www.factors.ai`
+- **Source Owner:** Factors.ai Inc. (Sunnyvale, CA, USA / Bengaluru, Karnataka, India)
+- **Source Category:** Category A — Official Vendor Information
+- **Exact URLs:**
+  - Product: `https://www.factors.ai/`
+  - Pricing: `https://www.factors.ai/pricing`
+  - Terms of Service: `https://www.factors.ai/terms-of-service`
+  - Robots.txt: `https://www.factors.ai/robots.txt`
+- **Terms Analysis:** Terms of Service Section 4 prohibit using bots, spiders, or automated scripts to scrape or monitor content.
+- **Robots.txt Analysis:** Standard marketing site rules; allows public routes.
+- **Access Controls:** Public marketing and pricing pages accessible via browser.
+- **Official API / Feed:** None on this hostname (see `help.factors.ai`).
+- **Permission Matrix:**
+  - *Manual Research:* `Allowed` (Human browser review)
+  - *Public API Access:* `Permission required` (Account token)
+  - *Automated Monitoring:* `Restricted`
+  - *Automated Extraction:* `Prohibited`
+  - *Factual Storage:* `Allowed`
+  - *Commercial Republication:* `Restricted`
+- **Final Source Decision:** `approved_manual_only`
+- **Operational Condition:** Manual browser review of visitor identification tiers and pricing features.
+- **Last Verified Date:** 2026-11-14
+
+### 2.49 `docs.factors.ai`
+- **Hostname:** `docs.factors.ai`
+- **Source Owner:** Factors.ai Inc.
+- **Source Category:** Category A — Official Vendor Information
+- **Exact URLs:**
+  - Legacy Docs URL: `https://docs.factors.ai/`
+- **Technical Status:** **TECHNICAL FAILURE / UNKNOWN.** During technical verification, `https://docs.factors.ai/` failed SSL certificate validation (`ERR_CERT_COMMON_NAME_INVALID`, certificate valid only for `DNS:api-prod.factors.ai`) and returned HTTP 404. Factors.ai active documentation has moved canonically to `help.factors.ai` (Intercom-hosted knowledge base).
+- **Permission Matrix:**
+  - *Manual Research:* `Unknown`
+  - *Public API Access:* `Unknown`
+  - *Automated Monitoring:* `Unknown`
+  - *Automated Extraction:* `Unknown`
+  - *Factual Storage:* `Unknown`
+  - *Commercial Republication:* `Unknown`
+- **Final Source Decision:** `unknown`
+- **Operational Condition:** BLOCKED. Do not cite `docs.factors.ai` for research evidence. All Factors.ai technical documentation must be cited from `help.factors.ai`.
+- **Last Verified Date:** 2026-11-14
+
+### 2.50 `help.factors.ai`
+- **Hostname:** `help.factors.ai`
+- **Source Owner:** Factors.ai Inc.
+- **Source Category:** Category A — Official Vendor Information
+- **Exact URLs:**
+  - Canonical Help & Docs: `https://help.factors.ai/`
+  - Terms of Service: `https://www.factors.ai/terms-of-service`
+  - Robots.txt: `https://help.factors.ai/robots.txt`
+- **Terms Analysis:** Governed by Factors.ai Terms of Service. Intercom-hosted knowledge base documenting SDK setup, tracking scripts, and integrations (HubSpot, Salesforce, LinkedIn).
+- **Robots.txt Analysis:** Help articles crawlable.
+- **Access Controls:** Publicly accessible knowledge base.
+- **Official API / Feed:** Factors.ai Tracking & Integration Guide (Account-Holder SDK/API; project token required; does not support public research).
+- **Permission Matrix:**
+  - *Manual Research:* `Allowed` (Human browser review of setup guides)
+  - *Public API Access:* `Permission required` (Project token)
+  - *Automated Monitoring:* `Restricted`
+  - *Automated Extraction:* `Prohibited`
+  - *Factual Storage:* `Allowed`
+  - *Commercial Republication:* `Restricted`
+- **Final Source Decision:** `approved_manual_only`
+- **Operational Condition:** Manual inspection of canonical integration articles and setup guides.
+- **Last Verified Date:** 2026-11-14
+
+### 2.51 `zapier.com`
+- **Hostname:** `zapier.com`
+- **Source Owner:** Zapier, Inc. (San Francisco, CA, USA)
+- **Source Category:** Category A — Official Vendor Information
+- **Exact URLs:**
+  - Product: `https://zapier.com/`
+  - Pricing: `https://zapier.com/pricing`
+  - Terms of Service: `https://zapier.com/legal/terms-of-service`
+  - Robots.txt: `https://zapier.com/robots.txt`
+- **Terms Analysis:** Terms of Service Section 5 ban spiders, robots, crawlers, and automated tools for copying, monitoring, or scraping content.
+- **Robots.txt Analysis:** Disallows user app consoles (`/app/*`) and internal query strings; allows public pricing and marketing.
+- **Access Controls:** Public pricing tables accessible via standard browser.
+- **Official API / Feed:** None on this hostname (see `docs.zapier.com`).
+- **Permission Matrix:**
+  - *Manual Research:* `Allowed` (Human browser inspection)
+  - *Public API Access:* `Permission required` (Developer token)
+  - *Automated Monitoring:* `Restricted`
+  - *Automated Extraction:* `Prohibited`
+  - *Factual Storage:* `Allowed`
+  - *Commercial Republication:* `Restricted`
+- **Final Source Decision:** `approved_manual_only`
+- **Operational Condition:** Manual browser inspection of self-serve task pricing and feature tiers only.
+- **Last Verified Date:** 2026-11-14
+
+### 2.52 `platform.zapier.com`
+- **Hostname:** `platform.zapier.com`
+- **Source Owner:** Zapier, Inc.
+- **Source Category:** Category A — Official Vendor Information
+- **Exact URLs:**
+  - Legacy Platform URL: `https://platform.zapier.com/`
+  - Redirect Destination: `https://docs.zapier.com/platform/`
+  - Robots.txt: `https://platform.zapier.com/robots.txt`
+- **Terms & Technical Analysis:** Governed by Zapier terms. Issues HTTP 301 Moved Permanently redirecting to `https://docs.zapier.com/platform/`. Registered as an active canonical redirector.
+- **Access Controls:** Public HTTP redirect.
+- **Official API / Feed:** None on this hostname.
+- **Permission Matrix:**
+  - *Manual Research:* `Allowed` (Follows canonical redirect to `docs.zapier.com`)
+  - *Public API Access:* `Not applicable`
+  - *Automated Monitoring:* `Restricted`
+  - *Automated Extraction:* `Prohibited`
+  - *Factual Storage:* `Allowed`
+  - *Commercial Republication:* `Restricted`
+- **Final Source Decision:** `approved_manual_only`
+- **Operational Condition:** Registered as an active canonical redirector.
+- **Last Verified Date:** 2026-11-14
+
+### 2.53 `docs.zapier.com`
+- **Hostname:** `docs.zapier.com`
+- **Source Owner:** Zapier, Inc.
+- **Source Category:** Category A — Official Vendor Information
+- **Exact URLs:**
+  - Documentation Platform: `https://docs.zapier.com/`
+  - Platform Developer Docs: `https://docs.zapier.com/platform/`
+  - Platform Developer Terms: `https://zapier.com/legal/platform-developer-terms`
+  - Robots.txt: `https://docs.zapier.com/robots.txt`
+- **Terms Analysis:** Mintlify-hosted canonical documentation platform. Developer terms govern creating public/private integrations; automated scraping of documentation is barred.
+- **Robots.txt Analysis:** Documentation paths accessible for search indexing.
+- **Access Controls:** Public documentation portal open to browser inspection.
+- **Official API / Feed:** Zapier Platform CLI & Partner API (Account-Holder CLI/API; developer authentication required; does not support public research).
+- **Permission Matrix:**
+  - *Manual Research:* `Allowed` (Human review of developer documentation)
+  - *Public API Access:* `Permission required` (Developer token)
+  - *Automated Monitoring:* `Restricted`
+  - *Automated Extraction:* `Prohibited`
+  - *Factual Storage:* `Allowed`
+  - *Commercial Republication:* `Restricted`
+- **Final Source Decision:** `approved_manual_only`
+- **Operational Condition:** Manual review of integration architecture, CLI specifications, and connector schemas only.
+- **Last Verified Date:** 2026-11-14
+
+### 2.54 `n8n.io`
+- **Hostname:** `n8n.io`
+- **Source Owner:** n8n GmbH (Berlin, Germany)
+- **Source Category:** Category A — Official Vendor Information
+- **Exact URLs:**
+  - Product: `https://n8n.io/`
+  - Pricing: `https://n8n.io/pricing`
+  - Terms: `https://n8n.io/terms/`
+  - Robots.txt: `https://n8n.io/robots.txt`
+- **Terms Analysis:** Website terms govern cloud services and prohibit malicious crawling and automated scraping. Fair-code Sustainable Use License governs source code.
+- **Robots.txt Analysis:** Allows marketing and pricing; disallows internal demo paths.
+- **Access Controls:** Public marketing and cloud pricing accessible.
+- **Official API / Feed:** None on this hostname (see `docs.n8n.io`).
+- **Permission Matrix:**
+  - *Manual Research:* `Allowed` (Human browser inspection)
+  - *Public API Access:* `Permission required` (Instance API key)
+  - *Automated Monitoring:* `Restricted`
+  - *Automated Extraction:* `Prohibited`
+  - *Factual Storage:* `Allowed`
+  - *Commercial Republication:* `Restricted`
+- **Final Source Decision:** `approved_manual_only`
+- **Operational Condition:** Manual browser inspection of self-hosted vs cloud pricing and workflow capabilities.
+- **Last Verified Date:** 2026-11-14
+
+### 2.55 `docs.n8n.io`
+- **Hostname:** `docs.n8n.io`
+- **Source Owner:** n8n GmbH
+- **Source Category:** Category A — Official Vendor Information
+- **Exact URLs:**
+  - Documentation: `https://docs.n8n.io/`
+  - Public API Docs: `https://docs.n8n.io/api/`
+  - Terms: `https://n8n.io/terms/`
+  - Robots.txt: `https://docs.n8n.io/robots.txt`
+- **Terms Analysis:** Documents n8n node ecosystem, self-hosting guides, and public REST API for instance management. API calls require instance API key.
+- **Robots.txt Analysis:** Documentation routes are crawlable.
+- **Access Controls:** Public documentation portal openly accessible.
+- **Official API / Feed:** n8n Public REST API (Account-Holder API; instance API key required; does not support public research).
+- **Permission Matrix:**
+  - *Manual Research:* `Allowed` (Human review of technical node docs)
+  - *Public API Access:* `Permission required` (Instance API key)
+  - *Automated Monitoring:* `Restricted`
+  - *Automated Extraction:* `Prohibited`
+  - *Factual Storage:* `Allowed`
+  - *Commercial Republication:* `Restricted`
+- **Final Source Decision:** `approved_manual_only`
+- **Operational Condition:** Manual inspection of published node documentation and execution protocols.
+- **Last Verified Date:** 2026-11-14
+
+### 2.56 `www.workato.com`
+- **Hostname:** `www.workato.com`
+- **Source Owner:** Workato, Inc. (Mountain View, CA, USA)
+- **Source Category:** Category A — Official Vendor Information
+- **Exact URLs:**
+  - Product: `https://www.workato.com/`
+  - Pricing: `https://www.workato.com/pricing`
+  - Terms of Service: `https://www.workato.com/terms_of_service`
+  - Robots.txt: `https://www.workato.com/robots.txt`
+- **Terms Analysis:** Terms of Service Section 4 prohibit using robots, spiders, scrapers, or other automated means to access the services. Enterprise sales-led pricing.
+- **Robots.txt Analysis:** Disallows internal product paths and demo consoles; allows public marketing pages.
+- **Access Controls:** Public marketing pages open to standard browsers.
+- **Official API / Feed:** None on this hostname (see `docs.workato.com`).
+- **Permission Matrix:**
+  - *Manual Research:* `Allowed` (Human browser review)
+  - *Public API Access:* `Permission required` (Enterprise contract credentials)
+  - *Automated Monitoring:* `Restricted`
+  - *Automated Extraction:* `Prohibited`
+  - *Factual Storage:* `Allowed`
+  - *Commercial Republication:* `Restricted`
+- **Final Source Decision:** `approved_manual_only`
+- **Operational Condition:** Manual browser review of enterprise iPaaS capabilities and recipe packaging.
+- **Last Verified Date:** 2026-11-14
+
+### 2.57 `docs.workato.com`
+- **Hostname:** `docs.workato.com`
+- **Source Owner:** Workato, Inc.
+- **Source Category:** Category A — Official Vendor Information
+- **Exact URLs:**
+  - Documentation Home: `https://docs.workato.com/`
+  - Terms of Service: `https://www.workato.com/terms_of_service`
+  - Robots.txt: `https://docs.workato.com/robots.txt`
+- **Terms Analysis:** Enterprise documentation detailing connectors, recipe design, and Platform API. Governed by Workato terms.
+- **Robots.txt Analysis:** Documentation paths accessible.
+- **Access Controls:** Public documentation portal open to browser inspection.
+- **Official API / Feed:** Workato Platform API (Account-Holder API; enterprise API platform token required; does not support public research).
+- **Permission Matrix:**
+  - *Manual Research:* `Allowed` (Human review of technical documentation)
+  - *Public API Access:* `Permission required` (Enterprise platform token)
+  - *Automated Monitoring:* `Restricted`
+  - *Automated Extraction:* `Prohibited`
+  - *Factual Storage:* `Allowed`
+  - *Commercial Republication:* `Restricted`
+- **Final Source Decision:** `approved_manual_only`
+- **Operational Condition:** Manual inspection of connector documentation, trigger types, and governance controls.
+- **Last Verified Date:** 2026-11-14
+
+### 2.58 `amplitude.com`
+- **Hostname:** `amplitude.com`
+- **Source Owner:** Amplitude, Inc. (San Francisco, CA, USA)
+- **Source Category:** Category A — Official Vendor Information
+- **Exact URLs:**
+  - Product: `https://amplitude.com/`
+  - Pricing: `https://amplitude.com/pricing`
+  - Terms of Service: `https://amplitude.com/terms`
+  - Robots.txt: `https://amplitude.com/robots.txt`
+- **Terms Analysis:** Terms of Service Section 4 ban reverse engineering, copying, modifying, and automated scraping.
+- **Robots.txt Analysis:** Disallows app consoles (`/analytics/*`), onboarding paths, and internal APIs; allows public marketing and pricing.
+- **Access Controls:** Public marketing and starter plan pricing open to standard browsers.
+- **Official API / Feed:** None on this hostname (see `www.amplitude.com`).
+- **Permission Matrix:**
+  - *Manual Research:* `Allowed` (Human browser review)
+  - *Public API Access:* `Permission required` (Project API credentials)
+  - *Automated Monitoring:* `Restricted`
+  - *Automated Extraction:* `Prohibited`
+  - *Factual Storage:* `Allowed`
+  - *Commercial Republication:* `Restricted`
+- **Final Source Decision:** `approved_manual_only`
+- **Operational Condition:** Manual browser review of event pricing tiers and behavioral analysis capabilities.
+- **Last Verified Date:** 2026-11-14
+
+### 2.59 `www.amplitude.com`
+- **Hostname:** `www.amplitude.com`
+- **Source Owner:** Amplitude, Inc.
+- **Source Category:** Category A — Official Vendor Information
+- **Exact URLs:**
+  - Documentation Home: `https://www.amplitude.com/docs`
+  - API Reference: `https://www.amplitude.com/docs/apis`
+  - Terms of Service: `https://amplitude.com/terms`
+  - Robots.txt: `https://www.amplitude.com/robots.txt`
+- **Terms Analysis:** Amplitude serves developer documentation on `www.amplitude.com` over Next.js/Vercel infrastructure. Outlines HTTP API v2, SDKs, and Export APIs requiring Project API Key and Secret Key. Scraping prohibited.
+- **Robots.txt Analysis:** Documentation paths crawlable.
+- **Access Controls:** Public developer documentation open.
+- **Official API / Feed:** Amplitude HTTP API v2 (Account-Holder API; project API key + secret key required; does not support public research).
+- **Permission Matrix:**
+  - *Manual Research:* `Allowed` (Human review of technical documentation)
+  - *Public API Access:* `Permission required` (Project API key + secret key)
+  - *Automated Monitoring:* `Restricted`
+  - *Automated Extraction:* `Prohibited`
+  - *Factual Storage:* `Allowed`
+  - *Commercial Republication:* `Restricted`
+- **Final Source Decision:** `approved_manual_only`
+- **Operational Condition:** Manual inspection of HTTP API v2 specifications, rate limits, and ingestion quotas.
+- **Last Verified Date:** 2026-11-14
+
+### 2.60 `plausible.io`
+- **Hostname:** `plausible.io`
+- **Source Owner:** Plausible Insights OÜ (Tallinn, Estonia)
+- **Source Category:** Category A — Official Vendor Information
+- **Exact URLs:**
+  - Product & Pricing: `https://plausible.io/#pricing`
+  - Stats API: `https://plausible.io/docs/stats-api`
+  - Terms of Service: `https://plausible.io/terms`
+  - Robots.txt: `https://plausible.io/robots.txt`
+- **Terms Analysis:** Terms of Service govern open-source and cloud analytics. Commercial scraping of site visitor dashboards is barred. Stats API requires site owner API key.
+- **Robots.txt Analysis:** Public marketing and documentation accessible; disallows customer analytics dashboards (`/stats/*`).
+- **Access Controls:** Public pricing and documentation accessible via standard browser.
+- **Official API / Feed:** Plausible Stats API (Account-Holder API; site owner API key required; does not support public research).
+- **Permission Matrix:**
+  - *Manual Research:* `Allowed` (Human browser review)
+  - *Public API Access:* `Permission required` (Site owner API key)
+  - *Automated Monitoring:* `Restricted`
+  - *Automated Extraction:* `Prohibited`
+  - *Factual Storage:* `Allowed`
+  - *Commercial Republication:* `Restricted`
+- **Final Source Decision:** `approved_manual_only`
+- **Operational Condition:** Manual review of pageview-based pricing tiers, data privacy terms, and Stats API documentation.
+- **Last Verified Date:** 2026-11-14
+
+### 2.61 `www.june.so`
+- **Hostname:** `www.june.so`
+- **Source Owner:** June Technology Inc. (San Francisco, CA, USA)
+- **Source Category:** Category A — Official Vendor Information
+- **Exact URLs:**
+  - Product & Pricing: `https://www.june.so/pricing`
+  - Terms of Service: `https://www.june.so/terms`
+  - Robots.txt: `https://www.june.so/robots.txt`
+- **Terms Analysis:** Terms of Service restrict unauthorized data extraction, bot scraping, and account credential sharing.
+- **Robots.txt Analysis:** Disallows app consoles (`/app/*`) and user reports; allows public marketing and pricing.
+- **Access Controls:** Public marketing and pricing pages accessible via standard browser.
+- **Official API / Feed:** None on this hostname (see `help.june.so`).
+- **Permission Matrix:**
+  - *Manual Research:* `Allowed` (Human browser review)
+  - *Public API Access:* `Permission required` (Account API key)
+  - *Automated Monitoring:* `Restricted`
+  - *Automated Extraction:* `Prohibited`
+  - *Factual Storage:* `Allowed`
+  - *Commercial Republication:* `Restricted`
+- **Final Source Decision:** `approved_manual_only`
+- **Operational Condition:** Manual browser inspection of active company pricing tiers and feature entitlements.
+- **Last Verified Date:** 2026-11-14
+
+### 2.62 `help.june.so`
+- **Hostname:** `help.june.so`
+- **Source Owner:** June Technology Inc.
+- **Source Category:** Category A — Official Vendor Information
+- **Exact URLs:**
+  - Help Center Home: `https://help.june.so/`
+  - API Documentation: `https://help.june.so/en/articles/9832226-api-documentation`
+  - Terms of Service: `https://www.june.so/terms`
+  - Robots.txt: `https://help.june.so/robots.txt`
+- **Terms Analysis:** Intercom-hosted help center describing June API endpoints and SDKs for tracking events and users. Governed by June terms.
+- **Robots.txt Analysis:** Help articles crawlable.
+- **Access Controls:** Public help center documentation accessible.
+- **Official API / Feed:** June API / SDK (Account-Holder API; write key required; does not support public research).
+- **Permission Matrix:**
+  - *Manual Research:* `Allowed` (Human review of help center articles)
+  - *Public API Access:* `Permission required` (Account API key)
+  - *Automated Monitoring:* `Restricted`
+  - *Automated Extraction:* `Prohibited`
+  - *Factual Storage:* `Allowed`
+  - *Commercial Republication:* `Restricted`
+- **Final Source Decision:** `approved_manual_only`
+- **Operational Condition:** Manual inspection of public help articles detailing API endpoints and integration steps.
+- **Last Verified Date:** 2026-11-14
+
 ---
 
 ## 3. Category B: Public Technology Adoption Signals (5 Hostnames)
@@ -1057,9 +1903,9 @@ Category directories and review platforms represent direct commercial competitor
 
 ---
 
-## 6. Comprehensive Six-Dimension Source Decision Register (37 Hostnames)
+## 6. Comprehensive Six-Dimension Source Decision Register (77 Hostnames)
 
-The table below reconciles all 37 evaluated hostnames across all six individual permission dimensions and records their final determinations:
+The table below reconciles all 77 evaluated hostnames across all six individual permission dimensions and records their final determinations:
 
 | # | Source Hostname | Owner | Category | Manual Research | Public API | Auto Monitoring | Auto Extraction | Fact Storage | Commercial Republication | Final Source Decision |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -1104,6 +1950,42 @@ The table below reconciles all 37 evaluated hostnames across all six individual 
 | 39 | `knowledge.apollo.io` | ZenProspect, Inc. | Official Vendor | Allowed | Not applicable | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
 | 40 | `helpcenter.smartlead.ai` | 521 Products Pty Ltd | Official Vendor | Allowed | Not applicable | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
 | 41 | `apps.make.com` | Celonis SE / Make | Official Vendor | Allowed | Not applicable | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
+| 42 | `developers.hubspot.com` | HubSpot, Inc. | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
+| 43 | `www.leadsquared.com` | MarketXpander Services | Official Vendor | Allowed | Permission required | Prohibited | Prohibited | Allowed | Restricted | `approved_manual_only` |
+| 44 | `apidocs.leadsquared.com` | MarketXpander Services | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
+| 45 | `www.pipedrive.com` | Pipedrive Inc. | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
+| 46 | `developers.pipedrive.com` | Pipedrive Inc. | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
+| 47 | `www.lusha.com` | Lusha Systems Inc. | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
+| 48 | `hunter.io` | Hunter Web Services, Inc. | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
+| 49 | `www.zoominfo.com` | ZoomInfo Technologies LLC | Official Vendor | Allowed | Permission required | Prohibited | Prohibited | Allowed | Restricted | `approved_manual_only` |
+| 50 | `api-docs.zoominfo.com` | ZoomInfo Technologies LLC | Official Vendor | Allowed | Permission required | Prohibited | Prohibited | Allowed | Restricted | `approved_manual_only` |
+| 51 | `www.lemlist.com` | Lemlist SAS | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
+| 52 | `developer.lemlist.com` | Lemlist SAS | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
+| 53 | `www.saleshandy.com` | Saleshandy Inc. | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
+| 54 | `open-api.saleshandy.com` | Saleshandy Inc. | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
+| 55 | `www.outreach.io` | Outreach, Inc. | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
+| 56 | `www.outreach.ai` | Outreach, Inc. | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
+| 57 | `api.outreach.io` | Outreach, Inc. | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
+| 58 | `developers.outreach.io` | Outreach, Inc. | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
+| 59 | `www.activecampaign.com` | ActiveCampaign, LLC | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
+| 60 | `developers.activecampaign.com` | ActiveCampaign, LLC | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
+| 61 | `webengage.com` | Webklipper Technologies | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
+| 62 | `docs.webengage.com` | Webklipper Technologies | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
+| 63 | `www.factors.ai` | Factors.ai Inc. | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
+| 64 | `docs.factors.ai` | Factors.ai Inc. | Official Vendor | Unknown | Unknown | Unknown | Unknown | Unknown | Unknown | `unknown` |
+| 65 | `help.factors.ai` | Factors.ai Inc. | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
+| 66 | `zapier.com` | Zapier, Inc. | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
+| 67 | `platform.zapier.com` | Zapier, Inc. | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
+| 68 | `docs.zapier.com` | Zapier, Inc. | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
+| 69 | `n8n.io` | n8n GmbH | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
+| 70 | `docs.n8n.io` | n8n GmbH | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
+| 71 | `www.workato.com` | Workato, Inc. | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
+| 72 | `docs.workato.com` | Workato, Inc. | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
+| 73 | `amplitude.com` | Amplitude, Inc. | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
+| 74 | `www.amplitude.com` | Amplitude, Inc. | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
+| 75 | `plausible.io` | Plausible Insights OÜ | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
+| 76 | `www.june.so` | June Technology Inc. | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
+| 77 | `help.june.so` | June Technology Inc. | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
 
 ### 6.1 API Governance Register (Programmatic Interfaces)
 An approved API or syndication feed does not grant permission for general website scraping. The table below documents the interface type, eligible users, authentication requirements, permitted purposes, and whether each interface supports public research or requires separate commercial approval:
@@ -1142,6 +2024,24 @@ An approved API or syndication feed does not grant permission for general websit
 | `developers.brevo.com` | Brevo REST API v3 | Account-Holder API | Registered Brevo account holders | API Key (v3) / OAuth 2.0 | Multichannel transactional and marketing workflow sync for account holders. | Tiered hourly quotas | **No** — Account-holder integration only; overall terms verification pending. | Yes | Brevo Terms of Use (verification pending; internal project restrictions prohibit research calls). |
 | `docs.pabbly.com` | Pabbly Connect Webhook Guide | Webhook Documentation | Third-party developers & app builders | None (Documentation portal) | Building webhook-based connectors and integrating applications into Pabbly workflows. **Not a public REST API.** | N/A | **No** — Webhook integration guide only; no public data extraction API exists. | No | Pabbly Terms and Conditions. |
 | `docs.mixpanel.com` | Mixpanel Ingestion & Query APIs | Account-Holder API | Authenticated project admins / service accounts | Project Token (Ingestion) / Service Account Secret (Query) | Behavioral event capture and cohort analysis within customer project; extracting competitive benchmarks prohibited. | Strict concurrency & query limits | **No** — Project-scoped analytics only; competitive data compilation prohibited. | Yes | Mixpanel Terms of Use. |
+| `developers.hubspot.com` | HubSpot Developer APIs | Account-Holder API | Registered HubSpot developers (Private App or OAuth) | Private App Access Token / OAuth 2.0 | CRM data synchronization and custom integrations for authenticated portals; competitive directory harvesting barred. | 100–150 req / 10s | **No** — Authenticated portal integrations only; directory harvesting barred. | Yes | HubSpot Developer Terms of Use; directory scraping barred. |
+| `apidocs.leadsquared.com` | LeadSquared REST API | Account-Holder API | Active LeadSquared tenant users | Access Key + Secret Key (Tenant account) | Lead management and activity integration within customer tenant; competitive scraping prohibited. | Per tenant limits | **No** — Tenant operations only; competitive intelligence harvesting barred. | Yes | LeadSquared Terms of Service; Cloudflare bot protection on marketing pages. |
+| `developers.pipedrive.com` | Pipedrive API v1 | Account-Holder API | Registered Pipedrive developers / users | API Token or OAuth 2.0 | CRM deal and pipeline management for account holders; scraping barred. | Tiered per plan (20–80 req/2s) | **No** — Account-holder operations only; not authorized for public research. | Yes | Pipedrive Developer Terms of Service. |
+| `www.lusha.com` | Lusha API | Account-Holder API | Paid API credit subscribers | API Key (Paid API subscription) | Contact enrichment workflow integration for subscribers; directory harvesting barred. | Enforced by credit quota | **No** — Subscriber enrichment only; bulk harvesting barred. | Yes | Lusha Terms of Service. |
+| `hunter.io` | Hunter.io API v2 | Account-Holder API | Registered Hunter users / subscribers | API Key (Registered account) | Email verification and domain search within account search quotas; public research scraping barred. | Tiered plan limits (10–500 req/min) | **No** — Account-holder search operations only; not authorized for public research. | Yes | Hunter Terms of Service. |
+| `api-docs.zoominfo.com` | ZoomInfo Enterprise API | Account-Holder API | Enterprise contract holders | Enterprise Client ID + Secret / PKI | Enterprise data enrichment within contracted terms; competitor intelligence and public scraping barred. | Contract quota | **No** — Enterprise contract holders only; competitive intelligence strictly barred. | Yes | ZoomInfo Enterprise API Terms & License Agreement. |
+| `developer.lemlist.com` | Lemlist REST API | Account-Holder API | Active Lemlist subscribers | User API Key (Active account) | Campaign and lead synchronization for subscribers; competitive data compilation prohibited. | ~100 req/min | **No** — Subscriber campaign management only. | Yes | Lemlist Terms of Service. |
+| `open-api.saleshandy.com` | Saleshandy REST API | Account-Holder API | Active Saleshandy account holders | User API Key / Bearer Token | Email sequence, campaign, and lead operations within customer account; competitive research barred. | Enforced per account | **No** — Account-holder campaign operations only. | Yes | Saleshandy Terms of Service. |
+| `developers.outreach.io` | Outreach REST API | Account-Holder API | Enterprise Outreach customers and partners | OAuth 2.0 Application Credentials | Sales execution and sequence management within customer workspace; public research barred. | Tiered enterprise quota | **No** — Customer workspace operations only. | Yes | Outreach Developer Terms of Service. |
+| `developers.activecampaign.com` | ActiveCampaign API v3 | Account-Holder API | Active ActiveCampaign account holders | API Key header (`Api-Token`) | Marketing automation contact and journey management for account holders; competitive scraping barred. | 5 requests/sec | **No** — Account-holder marketing workflow operations only. | Yes | ActiveCampaign Developer Terms & Terms of Service. |
+| `docs.webengage.com` | WebEngage REST API | Account-Holder API | Enterprise WebEngage customers | License Code + API Key header | User profile tracking and omnichannel messaging within client account; competitive intelligence barred. | Enterprise SLA quota | **No** — Client account operations only. | Yes | WebEngage Terms of Service. |
+| `help.factors.ai` | Factors.ai Tracking & Integration API | Account-Holder API | Registered Factors.ai project accounts | Project Token / API Key | Web visitor tracking and account deanonymization integration for account holders. | Account quota | **No** — Customer project tracking only. | Yes | Factors.ai Terms of Service. |
+| `docs.zapier.com` | Zapier Platform CLI & Partner API | Account-Holder API | Registered Zapier integration developers | Deploy Key / User Session Token | Custom app connector building and directory integration; public research extraction barred. | Enforced per integration | **No** — Integration developer operations only. | Yes | Zapier Platform Developer Terms. |
+| `docs.n8n.io` | n8n Public REST API | Account-Holder API | Self-hosted or cloud instance owners | Instance API Key (`X-N8N-API-KEY`) | Workflow, execution, and credential management within instance; public research barred. | Instance configured | **No** — Instance administration only. | Yes | n8n Terms & Sustainable Use License. |
+| `docs.workato.com` | Workato Platform API | Account-Holder API | Enterprise Workato workspace admins | Enterprise Platform API Token | Recipe deployment and team workspace management for enterprise subscribers. | Enterprise contract quota | **No** — Enterprise subscriber operations only. | Yes | Workato Terms of Service. |
+| `www.amplitude.com` | Amplitude HTTP API v2 | Account-Holder API | Authenticated Amplitude project admins | API Key + Secret Key (Basic Auth) | Behavioral event ingestion and cohort analysis for customer project. | Tiered plan limits | **No** — Customer event ingestion only; competitive intelligence barred. | Yes | Amplitude Terms of Service. |
+| `plausible.io` | Plausible Stats API | Account-Holder API | Active Plausible site owners | Site Owner API Token (Bearer) | Dashboard stats querying and custom reporting for authenticated site owners. | 600 req/hour | **No** — Authenticated site analytics only. | Yes | Plausible Terms of Service. |
+| `help.june.so` | June API / SDK | Account-Holder API | Active June workspace users | Workspace Write Key / Bearer Token | User event capture and company cohort synchronization for account holders. | Enforced per workspace | **No** — Workspace event analytics only. | Yes | June Terms of Service. |
 
 ---
 
