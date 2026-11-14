@@ -172,7 +172,7 @@ For Phase 0 (Task 1 Scaffold), **no environment variables or secrets are require
 
 **Next permitted action:**
 1. Review and validate the Phase 2.0.1 Cohort Reconciliation and Source Permission Assessment pull request.
-2. Advance to Phase 2 Batch 3 manual product profiling (CRM and Prospecting: 6 candidates) under `approved_manual_only` terms.
+2. Begin Batch 3 only for candidates whose Manual Research and Factual Storage dimensions are both cleared. LeadSquared and Lusha remain paused for structured fact capture pending written permission or a documented terms/legal review.
 3. Retain Brevo profiling block until Terms of Use (Section 5.4 / 8.2) restrictions are resolved or an alternate candidate is designated.
 4. Database provisioning, automated scraping, and public release of incomplete profiles remain deferred.
 
