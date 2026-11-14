@@ -50,6 +50,17 @@ jobs:
       - name: Public Signals Validation Regression Tests
         run: node scripts/test_public_signals_validation.js
 
+      - name: Buyer-Pain Pilot Dataset Generation & Reproducibility Check
+        run: |
+          node scripts/generate_buyer_pain_pilot.js
+          git diff --exit-code -- data/research/buyer-pain-pilot
+
+      - name: Buyer-Pain Pilot Dataset Validation
+        run: node scripts/validate_buyer_pain_pilot.js
+
+      - name: Buyer-Pain Validation Regression Tests
+        run: node scripts/test_buyer_pain_validation.js
+
       - name: Lint checks
         run: npm run lint
 

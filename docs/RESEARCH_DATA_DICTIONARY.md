@@ -245,16 +245,46 @@ Represents an individual verifiable claim extracted from an evidence source.
 | Field Name | Type | Required | Allowed Values / Format | Description |
 |---|---|---|---|---|
 | `evidence_id` | String | Yes | `evd_[a-z0-9_]+` | Unique claim-level evidence identifier. |
-| `entity_type` | Enum | Yes | `Vendor`, `Product`, `Pricing`, `Integration`, `IndiaSuitability`, `PublicSignal` | Target entity containing the supported field. |
+| `entity_type` | Enum | Yes | `Vendor`, `Product`, `Pricing`, `Integration`, `IndiaSuitability`, `PublicSignal`, `PublicBuyerPain` | Target entity containing the supported field. |
 | `entity_id` | String | Yes | Identifier of target entity | Foreign key to the specific record. |
-| `field_name` | String | Yes | e.g. `listed_price`, `INR_billing_status`, `API_status` | Specific attribute being verified. |
+| `field_name` | String | Yes | e.g. `listed_price`, `INR_billing_status`, `API_status`, `problem_summary` | Specific attribute being verified. |
 | `claim_value` | String | Yes | Free text | Exact value or assertion made in the source. |
-| `claim_type` | Enum | Yes | `corporate_identity`, `pricing_fact`, `capability_statement`, `technical_specification`, `support_sla`, `integration_evidence`, `regional_billing`, `customer_reference`, `vendor_engineering_reference`, `public_adoption_signal` | Functional nature of the claim (canonical enum). See Section 4.3 for adoption-specific claims. |
+| `claim_type` | Enum | Yes | `corporate_identity`, `pricing_fact`, `capability_statement`, `technical_specification`, `support_sla`, `integration_evidence`, `regional_billing`, `customer_reference`, `vendor_engineering_reference`, `public_adoption_signal`, `public_buyer_pain` | Functional nature of the claim (canonical enum). See Section 4.3 for adoption signals and Section 4.4 for buyer-pain claims. |
 | `source_id` | String | Yes | Foreign key to `evidence_sources.source_id` | Source document supporting this claim. |
 | `evidence_excerpt` | String | Yes | Max 300 characters | Brief verbatim excerpt or concise source-grounded paraphrase showing context. |
 | `verified_at` | Date | Yes | `YYYY-MM-DD` | Date of human verification. |
 | `confidence` | Enum | Yes | `High`, `Medium`, `Low`, `Unknown` | Confidence grade per Section 4. |
 | `publication_status` | Enum | Yes | `Approved for publication`, `Public with caveat`, `Requires verification`, `Internal only`, `Excluded` | Editorial gate status (canonical enum). |
+
+---
+
+### 3.8 Entity 8: Public Buyer-Pain Signals (`public_buyer_pain_signals`)
+
+Stores publicly observable, verifiable indicators of recurring operational problems, workflow bottlenecks, and technical limitations reported by B2B software buyers, administrators, and engineering practitioners.
+
+| Field Name | Type | Required | Allowed Values / Format | Description & Validation Rules |
+|---|---|---|---|---|
+| `pain_signal_id` | String | Yes | `bps_[a-z0-9_]+` | Unique buyer-pain signal record identifier. |
+| `problem_category` | Enum | Yes | `CRM and Revenue Operations`, `Prospecting and Enrichment`, `Sales Engagement and Outbound`, `Marketing Automation and ABM`, `Workflow Automation`, `Analytics and Attribution`, `Cross-Category / Unclassified` | Canonical problem classification matching GTM functional domains. |
+| `problem_summary` | String | Yes | Free text (max 255 chars) | Concise summary of the specific operational problem or technical failure. |
+| `affected_workflow` | String | Yes | Free text (e.g. "Contact Deduplication", "Lead Routing", "Webhook Delivery") | Specific business or technical workflow impacted. |
+| `affected_product_name` | String | No | Free text or null (e.g. "HubSpot (edition unspecified)", "Salesforce", "Apollo.io") | Named software product, if explicitly identified in the observation. Null if generic or cross-tool. |
+| `affected_product_category` | Enum | No | One of the 6 standard categories, or null | Standardized category of the affected product, if applicable. |
+| `source_type` | Enum | Yes | `Vendor Community Forum`, `Open Source Issue Tracker`, `Technology Community Discussion`, `Community Discussion Forum` | Format and governance tier of the observing platform. |
+| `geographic_scope` | Enum | Yes | `India-specific`, `Other named region`, `Global or unspecified`, `Unknown` | Explicit geographic scope established by the source. Never inferred from usernames or writing style. |
+| `explicit_reported_impact` | String | No | Free text or null | Explicit operational impact stated in the source (e.g. "Spam placement", "Data loss", "409 crash"). |
+| `source_url` | URL | Yes | `https://...` | Exact canonical URL of the thread, issue, or discussion post. |
+| `source_date` | Date | No | `YYYY-MM-DD` | Date of original publication, if documented. |
+| `observation_date` | Date | Yes | `YYYY-MM-DD` | Date when the researcher recorded and validated the signal. |
+| `confidence` | Enum | Yes | `High`, `Medium`, `Low`, `Unknown` | Degree of confidence based on evidence specificity and reproducibility. |
+| `limitations` | String | Yes | Free text (min 20 chars) | **Mandatory disclaimer** explaining what the observation does and does not establish. |
+| `publication_status` | Enum | Yes | `Approved for publication`, `Public with caveat`, `Requires verification`, `Internal only`, `Excluded` | Editorial gate status (canonical publication-status enum). All pilot records are strictly `Internal only`. |
+
+> [!CAUTION]
+> **Buyer-Pain Interpretation Safeguards:**
+> - A public complaint, bug report, or discussion thread does **not** prove widespread market prevalence or establish overall customer dissatisfaction.
+> - An individual observation must **never** be used to infer an entire company's software expenditure, internal tool stack, or purchasing intent.
+> - **Zero PII Requirement:** Never record usernames, author profiles, email addresses, phone numbers, or employee identities. All observations must use concise, original paraphrases.
 
 ---
 
@@ -284,6 +314,10 @@ Every fact entered into the research database must be evaluated against the foll
 
 The `public_adoption_signal` claim type represents evidence of an observable public signal regarding a named product or software competency (e.g. from an official career portal vacancy, engineering retrospective, or community architecture write-up), rather than proof of active deployment. It documents an observable public signal regarding candidate competency expectations, operational tooling, or architectural integration rather than proof of active, uniform company-wide deployment or enterprise contract status.
 
+### 4.4 Buyer-Pain-Specific Claim Type (`public_buyer_pain`)
+
+The `public_buyer_pain` claim type documents an observable public report of operational friction, technical failure, connector breakdown, or workflow limitation (e.g. from an approved vendor support forum, open-source issue tracker, or practitioner discussion). It provides evidence that an operational problem occurs in real-world environments, but does **not** establish vendor market share, product churn rates, or company-wide dissatisfaction.
+
 ---
 
 ## 5. Schema Integrity & Validation Rules
@@ -307,5 +341,6 @@ When executing research and populating sample or production datasets, researcher
 |---|---|---|---|
 | `1.0.0` | 10 Nov 2026 | Phase 1.1 Foundation | Initial research schema specification covering six core entities and evidence model. |
 | `1.4.0` | 13 Nov 2026 | PR #5 / Batch 1 Scope | Expanded eight-dimension India-market suitability attributes and nested legal entity evidence structures. |
-| `1.4.1` | 14 Nov 2026 | PR #10 / Phase 1.3.1 Pilot | Additive research-schema extension adding `public_adoption_signal` to `claim_type` enum (Entity 7B) with dedicated Section 4.3 specification; distinguishes observable public hiring/competency signals from verified internal stack deployment. Awaiting final acceptance via PR #10. |
+| `1.4.1` | 14 Nov 2026 | PR #10 / Phase 1.3.1 Pilot | Additive research-schema extension adding `public_adoption_signal` to `claim_type` enum (Entity 7B) with dedicated Section 4.3 specification; distinguishes observable public hiring/competency signals from verified internal stack deployment. Accepted via PR #10. |
+| `1.5.0` | 14 Nov 2026 | PR #11 / Phase 1.3.2 Buyer-Pain Pilot | Additive research-schema extension adding `PublicBuyerPain` to `entity_type` enum and `public_buyer_pain` to `claim_type` enum (Entity 7B) with dedicated Section 4.4 specification and Entity 8 schema (`public_buyer_pain_signals`). Documents operational friction without inferring vendor market share or company purchasing intent. Awaiting review via PR #11. |
 

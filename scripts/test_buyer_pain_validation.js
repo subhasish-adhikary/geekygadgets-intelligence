@@ -1,0 +1,323 @@
+#!/usr/bin/env node
+/* eslint-disable @typescript-eslint/no-require-imports */
+
+/**
+ * Regression Test Suite for Buyer-Pain Pilot Validation
+ * Repository: subhasish-adhikary/geekygadgets-intelligence
+ * Branch: research/phase-1.3.2-public-buyer-pain-pilot
+ *
+ * Verifies that validateBuyerPainDataset catches negative anomalies, schema deviations,
+ * taxonomy misalignments, date errors, linkage mismatches, and PII leaks.
+ * Includes canonical taxonomy drift protection against docs/RESEARCH_DATA_DICTIONARY.md.
+ */
+
+const fs = require('fs');
+const path = require('path');
+const { validateBuyerPainDataset, parseCanonicalDataDictionary } = require('./validate_buyer_pain_pilot');
+
+const baseDir = path.resolve(__dirname, '..');
+const pilotDir = path.join(baseDir, 'data', 'research', 'buyer-pain-pilot');
+const dictPath = path.join(baseDir, 'docs', 'RESEARCH_DATA_DICTIONARY.md');
+
+function loadCanonical() {
+  return {
+    signals: JSON.parse(fs.readFileSync(path.join(pilotDir, 'buyer_pain_signals.json'), 'utf8')),
+    sources: JSON.parse(fs.readFileSync(path.join(pilotDir, 'evidence_sources.json'), 'utf8')),
+    evidence: JSON.parse(fs.readFileSync(path.join(pilotDir, 'fact_evidence.json'), 'utf8'))
+  };
+}
+
+let passedTests = 0;
+let totalTests = 0;
+
+function runTest(testName, mutateFn, expectedErrorSubstring) {
+  totalTests++;
+  const data = loadCanonical();
+  mutateFn(data);
+
+  const result = validateBuyerPainDataset(baseDir, {
+    signals: data.signals,
+    sources: data.sources,
+    evidence: data.evidence
+  });
+
+  if (result.passed) {
+    console.error(`✗ [FAIL] ${testName}: Validator unexpectedly passed!`);
+    return false;
+  }
+
+  const matched = result.errors.some(e => e.toLowerCase().includes(expectedErrorSubstring.toLowerCase()));
+  if (!matched) {
+    console.error(`✗ [FAIL] ${testName}: Expected error containing "${expectedErrorSubstring}", but got:`);
+    result.errors.forEach(e => console.error(`    - ${e}`));
+    return false;
+  }
+
+  console.log(`✓ [PASS] ${testName}`);
+  passedTests++;
+  return true;
+}
+
+console.log('=== Running Buyer-Pain Validation Regression Test Suite ===\n');
+
+// Baseline
+const baseline = validateBuyerPainDataset(baseDir);
+if (!baseline.passed) {
+  console.error('Baseline canonical dataset failed validation:', baseline.errors);
+  process.exit(1);
+}
+console.log('✓ Baseline check PASSED: Canonical buyer-pain pilot dataset is valid with 0 errors.\n');
+
+// 0. Taxonomy Drift Protection Tests
+totalTests++;
+try {
+  const enums = parseCanonicalDataDictionary(dictPath);
+  const expectedCategories = [
+    'CRM and Revenue Operations',
+    'Prospecting and Enrichment',
+    'Sales Engagement and Outbound',
+    'Marketing Automation and ABM',
+    'Workflow Automation',
+    'Analytics and Attribution'
+  ];
+  const expectedSourceCategories = [
+    'Official Vendor Info',
+    'Public Adoption Signal',
+    'Public Buyer Pain',
+    'Category Research'
+  ];
+  const expectedProblemCategories = [
+    'CRM and Revenue Operations',
+    'Prospecting and Enrichment',
+    'Sales Engagement and Outbound',
+    'Marketing Automation and ABM',
+    'Workflow Automation',
+    'Analytics and Attribution',
+    'Cross-Category / Unclassified'
+  ];
+  const expectedSourceTypes = [
+    'Vendor Community Forum',
+    'Open Source Issue Tracker',
+    'Technology Community Discussion',
+    'Community Discussion Forum'
+  ];
+  const expectedGeographicScopes = [
+    'India-specific',
+    'Other named region',
+    'Global or unspecified',
+    'Unknown'
+  ];
+  const expectedClaimTypes = [
+    'corporate_identity',
+    'pricing_fact',
+    'capability_statement',
+    'technical_specification',
+    'support_sla',
+    'integration_evidence',
+    'regional_billing',
+    'customer_reference',
+    'vendor_engineering_reference',
+    'public_adoption_signal',
+    'public_buyer_pain'
+  ];
+
+  for (const c of expectedCategories) {
+    if (!enums.categories.has(c)) {
+      throw new Error(`Data Dictionary missing canonical category: ${c}`);
+    }
+  }
+  for (const s of expectedSourceCategories) {
+    if (!enums.sourceCategories.has(s)) {
+      throw new Error(`Data Dictionary missing canonical source_category: ${s}`);
+    }
+  }
+  for (const p of expectedProblemCategories) {
+    if (!enums.problemCategories.has(p)) {
+      throw new Error(`Data Dictionary missing canonical problem_category: ${p}`);
+    }
+  }
+  for (const st of expectedSourceTypes) {
+    if (!enums.sourceTypes.has(st)) {
+      throw new Error(`Data Dictionary missing canonical source_type: ${st}`);
+    }
+  }
+  for (const gs of expectedGeographicScopes) {
+    if (!enums.geographicScopes.has(gs)) {
+      throw new Error(`Data Dictionary missing canonical geographic_scope: ${gs}`);
+    }
+  }
+  for (const ct of expectedClaimTypes) {
+    if (!enums.claimTypes.has(ct)) {
+      throw new Error(`Data Dictionary missing canonical claim_type: ${ct}`);
+    }
+  }
+  if (!enums.entityTypes.has('PublicBuyerPain')) {
+    throw new Error('Data Dictionary missing entity_type: PublicBuyerPain');
+  }
+
+  console.log('✓ [PASS] Test 0: Canonical taxonomy drift check passed against Data Dictionary');
+  passedTests++;
+} catch (err) {
+  console.error(`✗ [FAIL] Test 0: Canonical taxonomy drift error: ${err.message}`);
+}
+
+// 1. Invalid Problem Category
+runTest(
+  'Test 1: Reject invalid problem_category in signal',
+  data => { data.signals[0].problem_category = 'Unknown Operational Friction'; },
+  'invalid problem_category'
+);
+
+// 2. Invalid Affected Product Category
+runTest(
+  'Test 2: Reject invalid affected_product_category in signal',
+  data => { data.signals[0].affected_product_category = 'NonExistent Category'; },
+  'invalid affected_product_category'
+);
+
+// 3. Invalid Geographic Scope
+runTest(
+  'Test 3: Reject invalid geographic_scope in signal',
+  data => { data.signals[0].geographic_scope = 'North America Regional'; },
+  'invalid geographic_scope'
+);
+
+// 4. Invalid Source Type
+runTest(
+  'Test 4: Reject invalid source_type in signal',
+  data => { data.signals[0].source_type = 'Personal Blog Post'; },
+  'invalid source_type'
+);
+
+// 5. Unregistered Hostname in Evidence Sources
+runTest(
+  'Test 5: Reject unregistered hostname in evidence source',
+  data => {
+    data.sources[0].hostname = 'unauthorized-forum.xyz';
+    data.sources[0].exact_source_url = 'https://unauthorized-forum.xyz/thread/123';
+    data.signals[0].source_url = 'https://unauthorized-forum.xyz/thread/123';
+  },
+  'hostname not found in SOURCE_REGISTER.md'
+);
+
+// 6. Source URL Mismatch between Signal and Source
+runTest(
+  'Test 6: Reject signal source_url not matching evidence_sources.json',
+  data => { data.signals[0].source_url = 'https://community.hubspot.com/t/nonexistent-thread/999999'; },
+  'does not match any exact_source_url'
+);
+
+// 7. Missing or Invalid verified_at in Fact Evidence
+runTest(
+  'Test 7: Reject missing verified_at in fact_evidence',
+  data => { delete data.evidence[0].verified_at; },
+  'verified_at must be valid YYYY-MM-DD'
+);
+
+// 8. Invalid Calendar Date (e.g. Feb 30)
+runTest(
+  'Test 8: Reject invalid calendar date (e.g. 2026-02-30) in observation_date',
+  data => { data.signals[0].observation_date = '2026-02-30'; },
+  'observation_date must be valid YYYY-MM-DD'
+);
+
+// 9. Non-Internal Publication Status in Signal
+runTest(
+  'Test 9: Reject non-internal publication_status in signal',
+  data => { data.signals[0].publication_status = 'Approved for publication'; },
+  'publication_status must be \'Internal only\''
+);
+
+// 10. Non-Internal Publication Status in Fact Evidence
+runTest(
+  'Test 10: Reject non-internal publication_status in fact_evidence',
+  data => { data.evidence[0].publication_status = 'Public with caveat'; },
+  'publication_status must be \'Internal only\''
+);
+
+// 11. Automated Email PII Detection
+runTest(
+  'Test 11: Detect email PII in problem_summary',
+  data => { data.signals[0].problem_summary += ' Reported by admin@b2bcompany.in in review.'; },
+  'PII Alert: Email address detected'
+);
+
+// 12. Automated Phone Number PII Detection
+runTest(
+  'Test 12: Detect phone number PII pattern in limitations',
+  data => { data.signals[0].limitations += ' Contact support at +1 (555) 234-5678 for details.'; },
+  'PII Alert: Phone number pattern detected'
+);
+
+// 13. Excerpt Exceeding 300 Characters
+runTest(
+  'Test 13: Reject evidence_excerpt exceeding 300 characters',
+  data => { data.evidence[0].evidence_excerpt = 'x'.repeat(301); },
+  'excerpt exceeds 300 characters'
+);
+
+// 14. Limitations Disclaimer Shorter than 20 Characters
+runTest(
+  'Test 14: Reject limitations shorter than 20 characters',
+  data => { data.signals[0].limitations = 'Too short.'; },
+  'missing required explanatory limitations disclaimer (min 20 chars)'
+);
+
+// 15. Duplicate Pain Signal ID
+runTest(
+  'Test 15: Reject duplicate pain_signal_id',
+  data => { data.signals[1].pain_signal_id = data.signals[0].pain_signal_id; },
+  'duplicate pain_signal_id'
+);
+
+// 16. Duplicate Evidence Source ID
+runTest(
+  'Test 16: Reject duplicate source_id in evidence_sources',
+  data => { data.sources[1].source_id = data.sources[0].source_id; },
+  'duplicate source_id'
+);
+
+// 17. Rejection of Legacy verification_date Field
+runTest(
+  'Test 17: Reject legacy verification_date field in fact_evidence',
+  data => { data.evidence[0].verification_date = '2026-11-14'; },
+  'legacy \'verification_date\''
+);
+
+// 18. Unmatched Signal Entity Reference in Evidence
+runTest(
+  'Test 18: Reject fact_evidence referencing non-existent signal entity_id',
+  data => { data.evidence[0].entity_id = 'bps_nonexistent_signal_999'; },
+  'references non-existent signal entity_id'
+);
+
+// 19. Signal with Missing Fact Evidence Linkage
+runTest(
+  'Test 19: Reject signal with no linked fact_evidence',
+  data => { data.evidence = data.evidence.filter(e => e.entity_id !== data.signals[0].pain_signal_id); },
+  'has no corresponding fact_evidence record'
+);
+
+// 20. Invalid Claim Type in Fact Evidence
+runTest(
+  'Test 20: Reject invalid claim_type in buyer-pain fact_evidence',
+  data => { data.evidence[0].claim_type = 'pricing_fact'; },
+  'claim_type must be \'public_buyer_pain\''
+);
+
+// 21. Invalid Entity Type in Fact Evidence
+runTest(
+  'Test 21: Reject invalid entity_type in buyer-pain fact_evidence',
+  data => { data.evidence[0].entity_type = 'Product'; },
+  'entity_type must be \'PublicBuyerPain\''
+);
+
+console.log(`\n=== Regression Suite Summary: ${passedTests} / ${totalTests} tests PASSED ===`);
+
+if (passedTests !== totalTests) {
+  console.error(`FAILURE: ${totalTests - passedTests} tests failed.`);
+  process.exit(1);
+} else {
+  console.log('All regression tests completed successfully.\n');
+  process.exit(0);
+}

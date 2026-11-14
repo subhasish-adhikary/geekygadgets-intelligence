@@ -1,0 +1,272 @@
+[
+  {
+    "source_id": "src_bps_hubspot_unmerge",
+    "hostname": "community.hubspot.com",
+    "source_category": "Public Buyer Pain",
+    "source_permission_status": "approved_manual_only",
+    "exact_source_url": "https://community.hubspot.com/t/how-to-un-merge-contacts/14028",
+    "accessed_on": "2026-11-14",
+    "notes": "HubSpot Community idea thread discussing the irreversible nature of contact merges and the absence of a native unmerge mechanism."
+  },
+  {
+    "source_id": "src_bps_hubspot_assoc_limit",
+    "hostname": "community.hubspot.com",
+    "source_category": "Public Buyer Pain",
+    "source_permission_status": "approved_manual_only",
+    "exact_source_url": "https://community.hubspot.com/t/increase-association-limit-per-record-in-custom-object/48645",
+    "accessed_on": "2026-11-14",
+    "notes": "HubSpot Community thread detailing limits on custom object associations and hard lifetime limits on contact merge operations."
+  },
+  {
+    "source_id": "src_bps_hubspot_custom_obj_report",
+    "hostname": "community.hubspot.com",
+    "source_category": "Public Buyer Pain",
+    "source_permission_status": "approved_manual_only",
+    "exact_source_url": "https://community.hubspot.com/t/custom-object-reporting-limited-capabilities/88644",
+    "accessed_on": "2026-11-14",
+    "notes": "HubSpot Community discussion regarding functional reporting gaps when aggregating multi-object relationships involving custom objects."
+  },
+  {
+    "source_id": "src_bps_hubspot_merge_webhook",
+    "hostname": "community.hubspot.com",
+    "source_category": "Public Buyer Pain",
+    "source_permission_status": "approved_manual_only",
+    "exact_source_url": "https://community.hubspot.com/t/merging-contacts-does-not-fire-webhooks-for-properties-that-are-changed/11421",
+    "accessed_on": "2026-11-14",
+    "notes": "HubSpot Developer Forum thread detailing how contact merges fail to trigger property-change webhook subscriptions."
+  },
+  {
+    "source_id": "src_bps_hubspot_workflow_merge_trigger",
+    "hostname": "community.hubspot.com",
+    "source_category": "Public Buyer Pain",
+    "source_permission_status": "approved_manual_only",
+    "exact_source_url": "https://community.hubspot.com/t/webhooks-to-trigger-on-merge/37412",
+    "accessed_on": "2026-11-14",
+    "notes": "HubSpot Community feature request thread highlighting the inability of workflow automation engines to enroll records on merge events."
+  },
+  {
+    "source_id": "src_bps_github_n8n_webhook",
+    "hostname": "github.com",
+    "source_category": "Public Buyer Pain",
+    "source_permission_status": "permission_required",
+    "exact_source_url": "https://github.com/n8n-io/n8n/issues/23051",
+    "accessed_on": "2026-11-14",
+    "notes": "GitHub public issue report on n8n webhook nodes experiencing registration drops and execution hangs in complex workflows."
+  },
+  {
+    "source_id": "src_bps_github_n8n_salesforce",
+    "hostname": "github.com",
+    "source_category": "Public Buyer Pain",
+    "source_permission_status": "permission_required",
+    "exact_source_url": "https://github.com/n8n-io/n8n/issues/31948",
+    "accessed_on": "2026-11-14",
+    "notes": "GitHub public issue report on n8n Salesforce action nodes triggering redundant auth requests and exhausting daily API quotas."
+  },
+  {
+    "source_id": "src_bps_github_airbyte_hubspot_crash",
+    "hostname": "github.com",
+    "source_category": "Public Buyer Pain",
+    "source_permission_status": "permission_required",
+    "exact_source_url": "https://github.com/airbytehq/airbyte/issues/74716",
+    "accessed_on": "2026-11-14",
+    "notes": "GitHub public issue report documenting Airbyte HubSpot destination batch sync crashes caused by unhandled 409 conflict errors."
+  },
+  {
+    "source_id": "src_bps_github_airbyte_token_expiry",
+    "hostname": "github.com",
+    "source_category": "Public Buyer Pain",
+    "source_permission_status": "permission_required",
+    "exact_source_url": "https://github.com/airbytehq/airbyte/issues/62467",
+    "accessed_on": "2026-11-14",
+    "notes": "GitHub public issue report regarding Airbyte HubSpot source connector OAuth token expiration during long-running association syncs."
+  },
+  {
+    "source_id": "src_bps_github_airbyte_salesforce_drift",
+    "hostname": "github.com",
+    "source_category": "Public Buyer Pain",
+    "source_permission_status": "permission_required",
+    "exact_source_url": "https://github.com/airbytehq/airbyte/issues/77627",
+    "accessed_on": "2026-11-14",
+    "notes": "GitHub public issue report regarding silent record dropping in Airbyte Salesforce source incremental streams following schema drift."
+  },
+  {
+    "source_id": "src_bps_github_hubspot_sdk_leak",
+    "hostname": "github.com",
+    "source_category": "Public Buyer Pain",
+    "source_permission_status": "permission_required",
+    "exact_source_url": "https://github.com/HubSpot/hubspot-api-nodejs/issues/657",
+    "accessed_on": "2026-11-14",
+    "notes": "GitHub public issue report on Node.js memory leaks from uncollected HTTP agent handles when instantiating HubSpot API clients."
+  },
+  {
+    "source_id": "src_bps_github_posthog_person_race",
+    "hostname": "github.com",
+    "source_category": "Public Buyer Pain",
+    "source_permission_status": "permission_required",
+    "exact_source_url": "https://github.com/PostHog/posthog/issues/20187",
+    "accessed_on": "2026-11-14",
+    "notes": "GitHub public issue report detailing ClickHouse race conditions during concurrent person profile merges in PostHog ingestion pipeline."
+  },
+  {
+    "source_id": "src_bps_github_posthog_distinct_id_spike",
+    "hostname": "github.com",
+    "source_category": "Public Buyer Pain",
+    "source_permission_status": "permission_required",
+    "exact_source_url": "https://github.com/PostHog/posthog/issues/120326",
+    "accessed_on": "2026-11-14",
+    "notes": "GitHub public issue report on batch ingestion workers dropping distinct_id associations during high-throughput event spikes."
+  },
+  {
+    "source_id": "src_bps_yc_email_auth_crackdown",
+    "hostname": "news.ycombinator.com",
+    "source_category": "Public Buyer Pain",
+    "source_permission_status": "approved_manual_only",
+    "exact_source_url": "https://news.ycombinator.com/item?id=39888383",
+    "accessed_on": "2026-11-14",
+    "notes": "Hacker News practitioner discussion on technical enforcement of SPF, DKIM, and DMARC by major mailbox providers degrading cold outreach."
+  },
+  {
+    "source_id": "src_bps_yc_webhook_resilience",
+    "hostname": "news.ycombinator.com",
+    "source_category": "Public Buyer Pain",
+    "source_permission_status": "approved_manual_only",
+    "exact_source_url": "https://news.ycombinator.com/item?id=37514801",
+    "accessed_on": "2026-11-14",
+    "notes": "Hacker News engineering thread on systemic reliability deficits in B2B SaaS webhook delivery architectures and lack of idempotency."
+  },
+  {
+    "source_id": "src_bps_yc_reverse_etl_limits",
+    "hostname": "news.ycombinator.com",
+    "source_category": "Public Buyer Pain",
+    "source_permission_status": "approved_manual_only",
+    "exact_source_url": "https://news.ycombinator.com/item?id=29188544",
+    "accessed_on": "2026-11-14",
+    "notes": "Hacker News discussion regarding warehouse-to-CRM sync bottlenecks caused by restrictive destination REST API rate and concurrency limits."
+  },
+  {
+    "source_id": "src_bps_yc_webhook_monitoring",
+    "hostname": "news.ycombinator.com",
+    "source_category": "Public Buyer Pain",
+    "source_permission_status": "approved_manual_only",
+    "exact_source_url": "https://news.ycombinator.com/item?id=27528202",
+    "accessed_on": "2026-11-14",
+    "notes": "Hacker News discussion on lack of failure alerting and dead-letter queue transparency in point-to-point SaaS integrations."
+  },
+  {
+    "source_id": "src_bps_yc_india_emandate",
+    "hostname": "news.ycombinator.com",
+    "source_category": "Public Buyer Pain",
+    "source_permission_status": "approved_manual_only",
+    "exact_source_url": "https://news.ycombinator.com/item?id=29587752",
+    "accessed_on": "2026-11-14",
+    "notes": "Hacker News thread on Indian Reserve Bank of India (RBI) e-mandate and card tokenization rules disrupting recurring SaaS renewals."
+  },
+  {
+    "source_id": "src_bps_reddit_apollo_bounce",
+    "hostname": "www.reddit.com",
+    "source_category": "Public Buyer Pain",
+    "source_permission_status": "permission_required",
+    "exact_source_url": "https://www.reddit.com/r/SaaS/comments/1r1ntpp/we_got_tired_of_40_bounce_rates_from_apollo_so_we/",
+    "accessed_on": "2026-11-14",
+    "notes": "Reddit r/SaaS practitioner discussion on data staleness and high email bounce rates experienced when prospecting via Apollo.io."
+  },
+  {
+    "source_id": "src_bps_reddit_clay_credit_cost",
+    "hostname": "www.reddit.com",
+    "source_category": "Public Buyer Pain",
+    "source_permission_status": "permission_required",
+    "exact_source_url": "https://www.reddit.com/r/techsales/comments/1sahaaq/how_are_you_managing_enrichment_costs_with_clay/",
+    "accessed_on": "2026-11-14",
+    "notes": "Reddit r/techsales discussion regarding compounding credit consumption and unpredictable billing in Clay waterfall enrichment tables."
+  },
+  {
+    "source_id": "src_bps_reddit_clay_waterfall_maint",
+    "hostname": "www.reddit.com",
+    "source_category": "Public Buyer Pain",
+    "source_permission_status": "permission_required",
+    "exact_source_url": "https://www.reddit.com/r/SalesOperations/comments/1uyd558/best_clay_alternatives_for_waterfall_enrichment/",
+    "accessed_on": "2026-11-14",
+    "notes": "Reddit r/SalesOperations discussion evaluating operational maintenance overhead and cost burdens of complex Clay waterfall tables."
+  },
+  {
+    "source_id": "src_bps_reddit_apollo_catchall",
+    "hostname": "www.reddit.com",
+    "source_category": "Public Buyer Pain",
+    "source_permission_status": "permission_required",
+    "exact_source_url": "https://www.reddit.com/r/UseApolloIo/comments/1ok7jn8/what_rcoldemail_got_wrong_about_apollos_email/",
+    "accessed_on": "2026-11-14",
+    "notes": "Reddit r/UseApolloIo thread regarding the technical inability of native email verification tools to validate catch-all corporate domains."
+  },
+  {
+    "source_id": "src_bps_reddit_google_yahoo_rules",
+    "hostname": "www.reddit.com",
+    "source_category": "Public Buyer Pain",
+    "source_permission_status": "permission_required",
+    "exact_source_url": "https://www.reddit.com/r/sales/comments/17x41iv/google_and_yahoo_cracking_down_on_bulk_senders/",
+    "accessed_on": "2026-11-14",
+    "notes": "Reddit r/sales thread on Google and Yahoo bulk sender policy enforcement and 0.3% spam complaint thresholds altering outbound practices."
+  },
+  {
+    "source_id": "src_bps_reddit_domain_burn",
+    "hostname": "www.reddit.com",
+    "source_category": "Public Buyer Pain",
+    "source_permission_status": "permission_required",
+    "exact_source_url": "https://www.reddit.com/r/SaaS/comments/1gchi5a/burned_domain_name_all_emails_goes_to_spam_how_to/",
+    "accessed_on": "2026-11-14",
+    "notes": "Reddit r/SaaS thread detailing sender domain reputation destruction resulting from cold outbound sequences without root domain isolation."
+  },
+  {
+    "source_id": "src_bps_reddit_warmup_detection",
+    "hostname": "www.reddit.com",
+    "source_category": "Public Buyer Pain",
+    "source_permission_status": "permission_required",
+    "exact_source_url": "https://www.reddit.com/r/email/comments/1ard1bg/did_google_and_yahoo_just_kill_cold_email/",
+    "accessed_on": "2026-11-14",
+    "notes": "Reddit r/email discussion regarding algorithmic detection of automated peer-to-peer warmup pools by Google Workspace and Microsoft 365."
+  },
+  {
+    "source_id": "src_bps_reddit_mta_discrepancy",
+    "hostname": "www.reddit.com",
+    "source_category": "Public Buyer Pain",
+    "source_permission_status": "permission_required",
+    "exact_source_url": "https://www.reddit.com/r/marketing/comments/1l8s7xy/multi_touch_attribution_especially_lastclick/",
+    "accessed_on": "2026-11-14",
+    "notes": "Reddit r/marketing discussion on discrepancies between ad platform walled-garden conversion reporting and CRM closed-loop revenue records."
+  },
+  {
+    "source_id": "src_bps_reddit_lifecycle_corruption",
+    "hostname": "www.reddit.com",
+    "source_category": "Public Buyer Pain",
+    "source_permission_status": "permission_required",
+    "exact_source_url": "https://www.reddit.com/r/revops/comments/1xikp47/attribution_platforms_what_to_look_out_for/",
+    "accessed_on": "2026-11-14",
+    "notes": "Reddit r/revops thread analyzing how irregular sales rep CRM stage updates and skipped lifecycle transitions corrupt attribution modeling."
+  },
+  {
+    "source_id": "src_bps_reddit_dark_social",
+    "hostname": "www.reddit.com",
+    "source_category": "Public Buyer Pain",
+    "source_permission_status": "permission_required",
+    "exact_source_url": "https://www.reddit.com/r/b2bmarketing/comments/1r3y461/how_do_you_handle_marketing_analytics_when/",
+    "accessed_on": "2026-11-14",
+    "notes": "Reddit r/b2bmarketing thread discussing technical inability of web analytics and UTM parameters to measure private community word-of-mouth."
+  },
+  {
+    "source_id": "src_bps_reddit_salesforce_round_robin",
+    "hostname": "www.reddit.com",
+    "source_category": "Public Buyer Pain",
+    "source_permission_status": "permission_required",
+    "exact_source_url": "https://www.reddit.com/r/salesforce/comments/1i3pd08/has_anyone_found_a_good_way_to_build_round_robin/",
+    "accessed_on": "2026-11-14",
+    "notes": "Reddit r/salesforce thread detailing failures and distribution skews in record-triggered flows when assigning mass-imported inbound leads."
+  },
+  {
+    "source_id": "src_bps_reddit_lead_routing_drop",
+    "hostname": "www.reddit.com",
+    "source_category": "Public Buyer Pain",
+    "source_permission_status": "permission_required",
+    "exact_source_url": "https://www.reddit.com/r/revops/comments/1xsep8d/how_do_you_know_your_lead_routing_actually_worked/",
+    "accessed_on": "2026-11-14",
+    "notes": "Reddit r/revops discussion on silent lead losses where conflicting criteria between marketing tools and CRM assign leads to unmonitored queues."
+  }
+]
