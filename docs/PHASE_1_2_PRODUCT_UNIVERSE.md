@@ -191,7 +191,7 @@ All six seed products from Phase 1.1 were re-evaluated against the mandatory eli
 
 In strict compliance with [`docs/SOURCE_REGISTER.md`](./SOURCE_REGISTER.md), candidate eligibility does not confer automated extraction rights. Furthermore, subdomains and documentation portals do **not** automatically inherit permissions from their parent root domains.
 
-Standard URL parsing across all three URL fields (Product URL, Pricing URL, API / Docs URL) across all 30 candidate products plus canonical documentation destinations, technology adoption signals, buyer-pain sources, and category directories reconciles across **77 unique hostnames** (governed under Source Register v1.4.0 and documented in [`docs/PHASE_2_SOURCE_ASSESSMENT.md`](./PHASE_2_SOURCE_ASSESSMENT.md)):
+Standard URL parsing across all three URL fields (Product URL, Pricing URL, API / Docs URL) across all 30 candidate products plus canonical documentation destinations, technology adoption signals, buyer-pain sources, and category directories reconciles across **77 unique hostnames** (governed under Source Register v1.4.1 and documented in [`docs/PHASE_2_SOURCE_ASSESSMENT.md`](./PHASE_2_SOURCE_ASSESSMENT.md)):
 - **64 Category A Official Vendor hostnames** (61 `approved_manual_only`, 3 `unknown` [`www.brevo.com`, `developers.brevo.com`, `docs.factors.ai`]).
 - **5 Category B Technology Adoption Signal hostnames** (5 `approved_manual_only`).
 - **4 Category C Buyer-Pain & Tech Limitation hostnames** (2 `approved_manual_only`, 2 `permission_required` [`github.com`, `www.reddit.com`]).
@@ -211,7 +211,7 @@ Standard URL parsing across all three URL fields (Product URL, Pricing URL, API 
 | **Category D: Category Research & Directories** | 4 | 0 | 0 | 0 | 4 (`www.g2.com`, `www.capterra.com`, `www.trustradius.com`, `www.linkedin.com`) | 0 |
 | **Total** | **77** | **0** | **68** | **2** | **4** | **3** |
 
-*Summary Reconciliation:* Full hostname inventory, terms analysis, robots directives, and six-dimension matrices are established in [`docs/SOURCE_REGISTER.md`](./SOURCE_REGISTER.md) (v1.4.0).
+*Summary Reconciliation:* Full hostname inventory, terms analysis, robots directives, and six-dimension matrices are established in [`docs/SOURCE_REGISTER.md`](./SOURCE_REGISTER.md) (v1.4.1).
 
 ---
 
