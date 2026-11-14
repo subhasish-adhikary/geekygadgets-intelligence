@@ -37,7 +37,7 @@ Dates are planning targets, not delivery guarantees.
 
 ## Phase 2: Data foundation
 **Target:** 25 November–8 December
-- [x] Reconcile 30-product candidate universe, assess source permissions across candidate product/pricing/docs hostnames, and establish phased batch plan (Phase 2.0.1 complete; see `docs/PHASE_2_SOURCE_ASSESSMENT.md`, `docs/PHASE_2_COHORT_STATUS_AND_BATCH_PLAN.md`, and `docs/SOURCE_REGISTER.md` v1.4.0; 77 hostnames registered, 10 profiles complete, 19 eligible for assessment across Batches 3–5, Brevo gated).
+- [ ] Reconcile 30-product candidate universe, assess source permissions across candidate product/pricing/docs hostnames, and establish phased batch plan (Phase 2.0.1 implementation submitted in open PR #13 and awaiting review/merge; see `docs/PHASE_2_SOURCE_ASSESSMENT.md`, `docs/PHASE_2_COHORT_STATUS_AND_BATCH_PLAN.md`, and `docs/SOURCE_REGISTER.md` v1.4.1; 77 hostnames registered, 10 profiles complete, 19 eligible for assessment across Batches 3–5, Brevo gated).
 - [ ] Define categories and taxonomy.
 - [ ] Define vendor, product, plan, integration, and evidence schema.
 - [ ] Curate 30 products.
