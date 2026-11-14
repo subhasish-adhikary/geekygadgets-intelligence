@@ -250,6 +250,179 @@ const evidenceSources = [
     exact_source_url: 'https://www.make.com/terms-and-conditions',
     accessed_on: '2026-11-14',
     notes: 'Official Make Terms and Conditions documenting Celonis SE and Integromat s.r.o. legal entities.'
+  },
+
+  // Dedicated Official Integration & Contracting Sources
+  {
+    source_id: 'src_batch2_zoho_contracting_entities',
+    hostname: 'www.zoho.com',
+    source_category: 'Official Vendor Info',
+    source_permission_status: 'approved_manual_only',
+    exact_source_url: 'https://www.zoho.com/legal/zoho-contracting-entities.html',
+    accessed_on: '2026-11-14',
+    notes: 'Official Zoho contracting entities directory detailing regional contracting entities and governing law.'
+  },
+  {
+    source_id: 'src_batch2_zoho_google_apps',
+    hostname: 'www.zoho.com',
+    source_category: 'Official Vendor Info',
+    source_permission_status: 'approved_manual_only',
+    exact_source_url: 'https://www.zoho.com/crm/google-apps/',
+    accessed_on: '2026-11-14',
+    notes: 'Official Zoho CRM product page for Google Workspace integration.'
+  },
+  {
+    source_id: 'src_batch2_zoho_ms365',
+    hostname: 'www.zoho.com',
+    source_category: 'Official Vendor Info',
+    source_permission_status: 'approved_manual_only',
+    exact_source_url: 'https://www.zoho.com/crm/office-365-integration.html',
+    accessed_on: '2026-11-14',
+    notes: 'Official Zoho CRM integration guide for Microsoft 365 Outlook, calendar, and contacts.'
+  },
+  {
+    source_id: 'src_batch2_zoho_slack_help',
+    hostname: 'help.zoho.com',
+    source_category: 'Official Vendor Info',
+    source_permission_status: 'approved_manual_only',
+    exact_source_url: 'https://help.zoho.com/portal/en/kb/crm/extensions/team-collaboration/articles/slack-crm-integration',
+    accessed_on: '2026-11-14',
+    notes: 'Official Zoho CRM Knowledge Base guide for Slack team collaboration extension.'
+  },
+  {
+    source_id: 'src_batch2_zoho_books_help',
+    hostname: 'www.zoho.com',
+    source_category: 'Official Vendor Info',
+    source_permission_status: 'approved_manual_only',
+    exact_source_url: 'https://www.zoho.com/in/books/help/integrations/crm-integration.html',
+    accessed_on: '2026-11-14',
+    notes: 'Official Zoho Books documentation for Zoho CRM integration.'
+  },
+  {
+    source_id: 'src_batch2_apollo_salesforce_help',
+    hostname: 'knowledge.apollo.io',
+    source_category: 'Official Vendor Info',
+    source_permission_status: 'approved_manual_only',
+    exact_source_url: 'https://knowledge.apollo.io/hc/en-us/articles/4414356051725-Integrate-Salesforce-with-Apollo',
+    accessed_on: '2026-11-14',
+    notes: 'Official Apollo Knowledge Base guide for bi-directional Salesforce CRM integration.'
+  },
+  {
+    source_id: 'src_batch2_apollo_hubspot_help',
+    hostname: 'knowledge.apollo.io',
+    source_category: 'Official Vendor Info',
+    source_permission_status: 'approved_manual_only',
+    exact_source_url: 'https://knowledge.apollo.io/hc/en-us/articles/4416619021837-Integrate-HubSpot-with-Apollo',
+    accessed_on: '2026-11-14',
+    notes: 'Official Apollo Knowledge Base guide for bi-directional HubSpot CRM integration.'
+  },
+  {
+    source_id: 'src_batch2_apollo_gmail_help',
+    hostname: 'knowledge.apollo.io',
+    source_category: 'Official Vendor Info',
+    source_permission_status: 'approved_manual_only',
+    exact_source_url: 'https://knowledge.apollo.io/hc/en-us/articles/4414356064781-Connect-Your-Gmail-Account-to-Apollo',
+    accessed_on: '2026-11-14',
+    notes: 'Official Apollo Knowledge Base guide for connecting Gmail accounts.'
+  },
+  {
+    source_id: 'src_batch2_smartlead_hubspot_help',
+    hostname: 'helpcenter.smartlead.ai',
+    source_category: 'Official Vendor Info',
+    source_permission_status: 'approved_manual_only',
+    exact_source_url: 'https://helpcenter.smartlead.ai/en/articles/127-how-to-set-up-hubspot-integration-with-smartlead',
+    accessed_on: '2026-11-14',
+    notes: 'Official Smartlead Help Center guide for setting up HubSpot integration.'
+  },
+  {
+    source_id: 'src_batch2_smartlead_webhooks_docs',
+    hostname: 'api.smartlead.ai',
+    source_category: 'Official Vendor Info',
+    source_permission_status: 'approved_manual_only',
+    exact_source_url: 'https://api.smartlead.ai/reference/webhook-settings',
+    accessed_on: '2026-11-14',
+    notes: 'Official Smartlead API documentation for webhook event notifications.'
+  },
+  {
+    source_id: 'src_batch2_customerio_segment_docs',
+    hostname: 'customer.io',
+    source_category: 'Official Vendor Info',
+    source_permission_status: 'approved_manual_only',
+    exact_source_url: 'https://customer.io/docs/integrations/sources/segment/',
+    accessed_on: '2026-11-14',
+    notes: 'Official Customer.io documentation for Segment data source integration.'
+  },
+  {
+    source_id: 'src_batch2_customerio_mixpanel_docs',
+    hostname: 'customer.io',
+    source_category: 'Official Vendor Info',
+    source_permission_status: 'approved_manual_only',
+    exact_source_url: 'https://customer.io/docs/integrations/destinations/mixpanel/',
+    accessed_on: '2026-11-14',
+    notes: 'Official Customer.io documentation for Mixpanel reporting destination.'
+  },
+  {
+    source_id: 'src_batch2_customerio_webhooks_docs',
+    hostname: 'customer.io',
+    source_category: 'Official Vendor Info',
+    source_permission_status: 'approved_manual_only',
+    exact_source_url: 'https://customer.io/docs/journeys/webhooks/',
+    accessed_on: '2026-11-14',
+    notes: 'Official Customer.io documentation for webhook action campaign nodes.'
+  },
+  {
+    source_id: 'src_batch2_customerio_snowflake_docs',
+    hostname: 'customer.io',
+    source_category: 'Official Vendor Info',
+    source_permission_status: 'approved_manual_only',
+    exact_source_url: 'https://customer.io/docs/integrations/data-warehouses/snowflake/',
+    accessed_on: '2026-11-14',
+    notes: 'Official Customer.io documentation for Snowflake data warehouse sync.'
+  },
+  {
+    source_id: 'src_batch2_make_app_sheets',
+    hostname: 'apps.make.com',
+    source_category: 'Official Vendor Info',
+    source_permission_status: 'approved_manual_only',
+    exact_source_url: 'https://apps.make.com/google-sheets',
+    accessed_on: '2026-11-14',
+    notes: 'Official Make module documentation for Google Sheets triggers and actions.'
+  },
+  {
+    source_id: 'src_batch2_make_app_slack',
+    hostname: 'apps.make.com',
+    source_category: 'Official Vendor Info',
+    source_permission_status: 'approved_manual_only',
+    exact_source_url: 'https://apps.make.com/slack',
+    accessed_on: '2026-11-14',
+    notes: 'Official Make module documentation for Slack messaging and channel automation.'
+  },
+  {
+    source_id: 'src_batch2_make_app_airtable',
+    hostname: 'apps.make.com',
+    source_category: 'Official Vendor Info',
+    source_permission_status: 'approved_manual_only',
+    exact_source_url: 'https://apps.make.com/airtable',
+    accessed_on: '2026-11-14',
+    notes: 'Official Make module documentation for Airtable record triggers and actions.'
+  },
+  {
+    source_id: 'src_batch2_make_app_hubspot',
+    hostname: 'apps.make.com',
+    source_category: 'Official Vendor Info',
+    source_permission_status: 'approved_manual_only',
+    exact_source_url: 'https://apps.make.com/hubspot-crm',
+    accessed_on: '2026-11-14',
+    notes: 'Official Make module documentation for HubSpot CRM modules.'
+  },
+  {
+    source_id: 'src_batch2_make_app_webhooks',
+    hostname: 'apps.make.com',
+    source_category: 'Official Vendor Info',
+    source_permission_status: 'approved_manual_only',
+    exact_source_url: 'https://apps.make.com/webhooks',
+    accessed_on: '2026-11-14',
+    notes: 'Official Make module documentation for Custom Webhooks instant triggers and responses.'
   }
 ];
 
@@ -267,7 +440,7 @@ const vendors = [
         entity_name: 'Zoho Corporation Pvt. Ltd.',
         jurisdiction: 'India',
         registered_address: 'Estella IT Park, Garuda Blossom, Vallancheri, Chengalpattu, Tamil Nadu 603202, India',
-        entity_role: 'Operating entity',
+        entity_role: 'Contracting entity',
         evidence_reference: 'evd_batch2_zoho_legal_in'
       },
       {
@@ -1078,7 +1251,7 @@ const pricingPlans = [
   }
 ];
 
-// 5. Integrations (25 integrations with canonical target_product_or_service, plan_dependency, API_documentation_url)
+// 5. Integrations (23 integrations with data_flow_direction, trigger_model, plan_dependency, API_documentation_url)
 const integrations = [
   // Zoho CRM
   {
@@ -1088,8 +1261,10 @@ const integrations = [
     target_product_name: 'Google Workspace',
     integration_type: 'Native integration',
     directionality: 'Bi-directional',
+    data_flow_direction: 'Bi-directional',
+    trigger_model: 'Mixed',
     plan_dependency: 'All plans',
-    API_documentation_url: 'https://www.zoho.com/crm/developer/docs/api/v6/',
+    API_documentation_url: 'https://www.zoho.com/crm/google-apps/',
     verification_status: 'Verified',
     evidence_reference: 'evd_batch2_zohocrm_int_google'
   },
@@ -1100,8 +1275,10 @@ const integrations = [
     target_product_name: 'Microsoft 365',
     integration_type: 'Native integration',
     directionality: 'Bi-directional',
+    data_flow_direction: 'Bi-directional',
+    trigger_model: 'Mixed',
     plan_dependency: 'All plans',
-    API_documentation_url: 'https://www.zoho.com/crm/developer/docs/api/v6/',
+    API_documentation_url: 'https://www.zoho.com/crm/office-365-integration.html',
     verification_status: 'Verified',
     evidence_reference: 'evd_batch2_zohocrm_int_ms365'
   },
@@ -1111,9 +1288,11 @@ const integrations = [
     target_product_or_service: 'Slack',
     target_product_name: 'Slack',
     integration_type: 'Native integration',
-    directionality: 'Event-triggered',
+    directionality: 'Bi-directional',
+    data_flow_direction: 'Bi-directional',
+    trigger_model: 'Event',
     plan_dependency: 'Standard and above',
-    API_documentation_url: 'https://www.zoho.com/crm/developer/docs/api/v6/',
+    API_documentation_url: 'https://help.zoho.com/portal/en/kb/crm/extensions/team-collaboration/articles/slack-crm-integration',
     verification_status: 'Verified',
     evidence_reference: 'evd_batch2_zohocrm_int_slack'
   },
@@ -1123,7 +1302,9 @@ const integrations = [
     target_product_or_service: 'Zapier',
     target_product_name: 'Zapier',
     integration_type: 'Third-party connector',
-    directionality: 'Event-triggered',
+    directionality: 'Scenario-dependent',
+    data_flow_direction: 'Scenario-dependent',
+    trigger_model: 'Event',
     plan_dependency: 'All plans',
     API_documentation_url: null,
     verification_status: 'Vendor-claimed',
@@ -1136,8 +1317,10 @@ const integrations = [
     target_product_name: 'Zoho Books / Finance Suite',
     integration_type: 'Native integration',
     directionality: 'Bi-directional',
+    data_flow_direction: 'Bi-directional',
+    trigger_model: 'Event',
     plan_dependency: 'Standard and above',
-    API_documentation_url: 'https://www.zoho.com/crm/developer/docs/api/v6/',
+    API_documentation_url: 'https://www.zoho.com/in/books/help/integrations/crm-integration.html',
     verification_status: 'Verified',
     evidence_reference: 'evd_batch2_zohocrm_int_finance'
   },
@@ -1150,8 +1333,10 @@ const integrations = [
     target_product_name: 'Salesforce',
     integration_type: 'Native integration',
     directionality: 'Bi-directional',
+    data_flow_direction: 'Bi-directional',
+    trigger_model: 'Mixed',
     plan_dependency: 'Professional and Organization',
-    API_documentation_url: 'https://docs.apollo.io/',
+    API_documentation_url: 'https://knowledge.apollo.io/hc/en-us/articles/4414356051725-Integrate-Salesforce-with-Apollo',
     verification_status: 'Verified',
     evidence_reference: 'evd_batch2_apollo_int_salesforce'
   },
@@ -1162,8 +1347,10 @@ const integrations = [
     target_product_name: 'HubSpot',
     integration_type: 'Native integration',
     directionality: 'Bi-directional',
+    data_flow_direction: 'Bi-directional',
+    trigger_model: 'Mixed',
     plan_dependency: 'Basic, Professional, Organization',
-    API_documentation_url: 'https://docs.apollo.io/',
+    API_documentation_url: 'https://knowledge.apollo.io/hc/en-us/articles/4416619021837-Integrate-HubSpot-with-Apollo',
     verification_status: 'Verified',
     evidence_reference: 'evd_batch2_apollo_int_hubspot'
   },
@@ -1174,8 +1361,10 @@ const integrations = [
     target_product_name: 'Gmail',
     integration_type: 'Native integration',
     directionality: 'Bi-directional',
+    data_flow_direction: 'Bi-directional',
+    trigger_model: 'Event',
     plan_dependency: 'All plans',
-    API_documentation_url: 'https://docs.apollo.io/',
+    API_documentation_url: 'https://knowledge.apollo.io/hc/en-us/articles/4414356064781-Connect-Your-Gmail-Account-to-Apollo',
     verification_status: 'Verified',
     evidence_reference: 'evd_batch2_apollo_int_gmail'
   },
@@ -1186,6 +1375,8 @@ const integrations = [
     target_product_name: 'Zapier',
     integration_type: 'Third-party connector',
     directionality: 'Outbound',
+    data_flow_direction: 'Outbound',
+    trigger_model: 'Event',
     plan_dependency: 'All paid plans',
     API_documentation_url: null,
     verification_status: 'Vendor-claimed',
@@ -1199,9 +1390,11 @@ const integrations = [
     target_product_or_service: 'HubSpot',
     target_product_name: 'HubSpot',
     integration_type: 'Native integration',
-    directionality: 'Event-triggered',
+    directionality: 'Bi-directional',
+    data_flow_direction: 'Bi-directional',
+    trigger_model: 'Event',
     plan_dependency: 'Pro and Custom plans',
-    API_documentation_url: 'https://api.smartlead.ai/reference/',
+    API_documentation_url: 'https://helpcenter.smartlead.ai/en/articles/127-how-to-set-up-hubspot-integration-with-smartlead',
     verification_status: 'Verified',
     evidence_reference: 'evd_batch2_smartlead_int_hubspot'
   },
@@ -1212,6 +1405,8 @@ const integrations = [
     target_product_name: 'Zapier',
     integration_type: 'Third-party connector',
     directionality: 'Outbound',
+    data_flow_direction: 'Outbound',
+    trigger_model: 'Event',
     plan_dependency: 'Pro and Custom plans',
     API_documentation_url: null,
     verification_status: 'Vendor-claimed',
@@ -1223,9 +1418,11 @@ const integrations = [
     target_product_or_service: 'Custom Webhooks',
     target_product_name: 'Custom Webhooks',
     integration_type: 'Webhook support',
-    directionality: 'Event-triggered',
+    directionality: 'Outbound',
+    data_flow_direction: 'Outbound',
+    trigger_model: 'Event',
     plan_dependency: 'Pro and Custom plans',
-    API_documentation_url: 'https://api.smartlead.ai/reference/',
+    API_documentation_url: 'https://api.smartlead.ai/reference/webhook-settings',
     verification_status: 'Verified',
     evidence_reference: 'evd_batch2_smartlead_int_webhooks'
   },
@@ -1236,6 +1433,8 @@ const integrations = [
     target_product_name: 'Make',
     integration_type: 'Third-party connector',
     directionality: 'Outbound',
+    data_flow_direction: 'Outbound',
+    trigger_model: 'Event',
     plan_dependency: 'Pro and Custom plans',
     API_documentation_url: null,
     verification_status: 'Vendor-claimed',
@@ -1250,8 +1449,10 @@ const integrations = [
     target_product_name: 'Segment',
     integration_type: 'Native integration',
     directionality: 'Inbound',
+    data_flow_direction: 'Inbound',
+    trigger_model: 'Event',
     plan_dependency: 'All plans',
-    API_documentation_url: 'https://customer.io/docs/api/',
+    API_documentation_url: 'https://customer.io/docs/integrations/sources/segment/',
     verification_status: 'Verified',
     evidence_reference: 'evd_batch2_customerio_int_segment'
   },
@@ -1262,8 +1463,10 @@ const integrations = [
     target_product_name: 'Mixpanel',
     integration_type: 'Native integration',
     directionality: 'Outbound',
+    data_flow_direction: 'Outbound',
+    trigger_model: 'Event',
     plan_dependency: 'All plans',
-    API_documentation_url: 'https://customer.io/docs/api/',
+    API_documentation_url: 'https://customer.io/docs/integrations/destinations/mixpanel/',
     verification_status: 'Verified',
     evidence_reference: 'evd_batch2_customerio_int_mixpanel'
   },
@@ -1273,7 +1476,9 @@ const integrations = [
     target_product_or_service: 'Zapier',
     target_product_name: 'Zapier',
     integration_type: 'Third-party connector',
-    directionality: 'Event-triggered',
+    directionality: 'Scenario-dependent',
+    data_flow_direction: 'Scenario-dependent',
+    trigger_model: 'Event',
     plan_dependency: 'All plans',
     API_documentation_url: null,
     verification_status: 'Vendor-claimed',
@@ -1285,9 +1490,11 @@ const integrations = [
     target_product_or_service: 'Custom Webhooks',
     target_product_name: 'Custom Webhooks',
     integration_type: 'Webhook support',
-    directionality: 'Event-triggered',
+    directionality: 'Outbound',
+    data_flow_direction: 'Outbound',
+    trigger_model: 'Event',
     plan_dependency: 'All plans',
-    API_documentation_url: 'https://customer.io/docs/api/',
+    API_documentation_url: 'https://customer.io/docs/journeys/webhooks/',
     verification_status: 'Verified',
     evidence_reference: 'evd_batch2_customerio_int_webhooks'
   },
@@ -1298,8 +1505,10 @@ const integrations = [
     target_product_name: 'Snowflake Data Warehouse',
     integration_type: 'Native integration',
     directionality: 'Outbound',
+    data_flow_direction: 'Outbound',
+    trigger_model: 'Scheduled',
     plan_dependency: 'Premium and Enterprise only',
-    API_documentation_url: 'https://customer.io/docs/api/',
+    API_documentation_url: 'https://customer.io/docs/integrations/data-warehouses/snowflake/',
     verification_status: 'Verified',
     evidence_reference: 'evd_batch2_customerio_int_snowflake'
   },
@@ -1311,9 +1520,11 @@ const integrations = [
     target_product_or_service: 'Google Sheets',
     target_product_name: 'Google Sheets',
     integration_type: 'Native integration',
-    directionality: 'Event-triggered',
+    directionality: 'Scenario-dependent',
+    data_flow_direction: 'Scenario-dependent',
+    trigger_model: 'Event',
     plan_dependency: 'All plans',
-    API_documentation_url: 'https://www.make.com/en/help/tools/make-api',
+    API_documentation_url: 'https://apps.make.com/google-sheets',
     verification_status: 'Verified',
     evidence_reference: 'evd_batch2_make_int_sheets'
   },
@@ -1323,9 +1534,11 @@ const integrations = [
     target_product_or_service: 'Slack',
     target_product_name: 'Slack',
     integration_type: 'Native integration',
-    directionality: 'Event-triggered',
+    directionality: 'Scenario-dependent',
+    data_flow_direction: 'Scenario-dependent',
+    trigger_model: 'Event',
     plan_dependency: 'All plans',
-    API_documentation_url: 'https://www.make.com/en/help/tools/make-api',
+    API_documentation_url: 'https://apps.make.com/slack',
     verification_status: 'Verified',
     evidence_reference: 'evd_batch2_make_int_slack'
   },
@@ -1335,9 +1548,11 @@ const integrations = [
     target_product_or_service: 'Airtable',
     target_product_name: 'Airtable',
     integration_type: 'Native integration',
-    directionality: 'Event-triggered',
+    directionality: 'Scenario-dependent',
+    data_flow_direction: 'Scenario-dependent',
+    trigger_model: 'Event',
     plan_dependency: 'All plans',
-    API_documentation_url: 'https://www.make.com/en/help/tools/make-api',
+    API_documentation_url: 'https://apps.make.com/airtable',
     verification_status: 'Verified',
     evidence_reference: 'evd_batch2_make_int_airtable'
   },
@@ -1347,9 +1562,11 @@ const integrations = [
     target_product_or_service: 'HubSpot',
     target_product_name: 'HubSpot',
     integration_type: 'Native integration',
-    directionality: 'Event-triggered',
+    directionality: 'Scenario-dependent',
+    data_flow_direction: 'Scenario-dependent',
+    trigger_model: 'Event',
     plan_dependency: 'All plans',
-    API_documentation_url: 'https://www.make.com/en/help/tools/make-api',
+    API_documentation_url: 'https://apps.make.com/hubspot-crm',
     verification_status: 'Verified',
     evidence_reference: 'evd_batch2_make_int_hubspot'
   },
@@ -1359,9 +1576,11 @@ const integrations = [
     target_product_or_service: 'Custom Webhooks',
     target_product_name: 'Custom Webhooks',
     integration_type: 'Webhook support',
-    directionality: 'Event-triggered',
+    directionality: 'Scenario-dependent',
+    data_flow_direction: 'Scenario-dependent',
+    trigger_model: 'Event',
     plan_dependency: 'All plans',
-    API_documentation_url: 'https://www.make.com/en/help/tools/make-api',
+    API_documentation_url: 'https://apps.make.com/webhooks',
     verification_status: 'Verified',
     evidence_reference: 'evd_batch2_make_int_webhooks'
   }
@@ -1510,10 +1729,10 @@ addEvidence({
   entity_type: 'Vendor',
   entity_id: 'ven_zoho',
   field_name: 'associated_legal_entities',
-  claim_value: 'Operating entity: Zoho Corporation Pvt. Ltd., Chennai, Tamil Nadu, India.',
+  claim_value: 'Contracting entity (India): Zoho Corporation Pvt. Ltd., Chengalpattu / Chennai, Tamil Nadu, India.',
   claim_type: 'corporate_identity',
-  source_id: 'src_batch2_zoho_terms',
-  evidence_excerpt: 'If you are an entity incorporated in India, you are contracting with Zoho Corporation Private Limited, Estella IT Park, Chengalpattu District, Tamil Nadu, India.',
+  source_id: 'src_batch2_zoho_contracting_entities',
+  evidence_excerpt: 'If you are located in India, your contracting entity is Zoho Corporation Private Limited, Estella IT Park, Chengalpattu District, Tamil Nadu, India.',
   confidence: 'High'
 });
 addEvidence({
@@ -1521,10 +1740,10 @@ addEvidence({
   entity_type: 'Vendor',
   entity_id: 'ven_zoho',
   field_name: 'associated_legal_entities',
-  claim_value: 'Contracting entity: Zoho Corporation, Pleasanton, California, USA.',
+  claim_value: 'Contracting entity (US & North America): Zoho Corporation, Pleasanton, California, USA.',
   claim_type: 'corporate_identity',
-  source_id: 'src_batch2_zoho_terms',
-  evidence_excerpt: 'If you are an entity incorporated outside of India, you are contracting with Zoho Corporation, 4141 Hacienda Drive, Pleasanton, California 94588, USA.',
+  source_id: 'src_batch2_zoho_contracting_entities',
+  evidence_excerpt: 'If you are located in the United States, your contracting entity is Zoho Corporation, 4141 Hacienda Drive, Pleasanton, California 94588, USA.',
   confidence: 'High'
 });
 
@@ -1775,17 +1994,17 @@ pricingPlans.forEach(plan => {
 const integrationExcerpts = {
   // Zoho CRM
   int_zohocrm_google_workspace: {
-    source: 'src_batch2_zoho_api',
+    source: 'src_batch2_zoho_google_apps',
     excerpt: 'Sync emails, events, and contacts seamlessly with Google Workspace. Integrate Gmail and Google Calendar directly inside Zoho CRM.',
     confidence: 'High'
   },
   int_zohocrm_microsoft_365: {
-    source: 'src_batch2_zoho_api',
+    source: 'src_batch2_zoho_ms365',
     excerpt: 'Bi-directional synchronization for Microsoft 365 Outlook email, calendar events, and contacts within your Zoho CRM workspace.',
     confidence: 'High'
   },
   int_zohocrm_slack: {
-    source: 'src_batch2_zoho_api',
+    source: 'src_batch2_zoho_slack_help',
     excerpt: 'Get instant lead and deal notifications in Slack channels, and search CRM records directly using slash commands.',
     confidence: 'High'
   },
@@ -1795,24 +2014,24 @@ const integrationExcerpts = {
     confidence: 'Medium'
   },
   int_zohocrm_zoho_finance: {
-    source: 'src_batch2_zoho_api',
+    source: 'src_batch2_zoho_books_help',
     excerpt: 'Native integration with Zoho Books and Zoho Invoice to view invoices, estimates, and customer payment status directly on CRM contacts.',
     confidence: 'High'
   },
 
   // Apollo.io
   int_apollo_salesforce: {
-    source: 'src_batch2_apollo_api',
+    source: 'src_batch2_apollo_salesforce_help',
     excerpt: 'Two-way synchronization between Apollo and Salesforce enables automatic contact, lead, and account mapping, activity logging, and bidirectional enrichment.',
     confidence: 'High'
   },
   int_apollo_hubspot: {
-    source: 'src_batch2_apollo_api',
+    source: 'src_batch2_apollo_hubspot_help',
     excerpt: 'Connect HubSpot to Apollo for automatic two-way data sync. Push enriched contacts and pull CRM stages, deals, and activity histories.',
     confidence: 'High'
   },
   int_apollo_gmail: {
-    source: 'src_batch2_apollo_api',
+    source: 'src_batch2_apollo_gmail_help',
     excerpt: 'Connect Google mailboxes to Apollo to deliver personal sequences, track email opens, log replies, and manage sending account rotation.',
     confidence: 'High'
   },
@@ -1824,7 +2043,7 @@ const integrationExcerpts = {
 
   // Smartlead.ai
   int_smartlead_hubspot: {
-    source: 'src_batch2_smartlead_api',
+    source: 'src_batch2_smartlead_hubspot_help',
     excerpt: 'Connect HubSpot to Smartlead to sync reply statuses, create new deals, and update contact properties automatically when leads respond.',
     confidence: 'High'
   },
@@ -1834,7 +2053,7 @@ const integrationExcerpts = {
     confidence: 'Medium'
   },
   int_smartlead_webhooks: {
-    source: 'src_batch2_smartlead_api',
+    source: 'src_batch2_smartlead_webhooks_docs',
     excerpt: 'Smartlead webhooks send real-time HTTP POST notifications for email sent, opened, link clicked, lead replied, and email bounced events.',
     confidence: 'High'
   },
@@ -1846,12 +2065,12 @@ const integrationExcerpts = {
 
   // Customer.io
   int_customerio_segment: {
-    source: 'src_batch2_customerio_api',
+    source: 'src_batch2_customerio_segment_docs',
     excerpt: 'Ingest user identities, attributes, and track events in real time from Segment into Customer.io via our native Segment destination.',
     confidence: 'High'
   },
   int_customerio_mixpanel: {
-    source: 'src_batch2_customerio_api',
+    source: 'src_batch2_customerio_mixpanel_docs',
     excerpt: 'Customer.io automatically syncs email, SMS, and push delivery and conversion events downstream into Mixpanel for cohort analysis.',
     confidence: 'High'
   },
@@ -1861,39 +2080,39 @@ const integrationExcerpts = {
     confidence: 'Medium'
   },
   int_customerio_webhooks: {
-    source: 'src_batch2_customerio_api',
+    source: 'src_batch2_customerio_webhooks_docs',
     excerpt: 'Customer.io webhook action nodes allow users to send HTTP POST requests with Liquid-templated event payloads to external endpoints.',
     confidence: 'High'
   },
   int_customerio_snowflake: {
-    source: 'src_batch2_customerio_api',
+    source: 'src_batch2_customerio_snowflake_docs',
     excerpt: 'Direct data warehouse synchronization exports message delivery and event interaction tables directly into customer Snowflake instances.',
     confidence: 'High'
   },
 
   // Make
   int_make_google_sheets: {
-    source: 'src_batch2_make_api',
+    source: 'src_batch2_make_app_sheets',
     excerpt: 'The Make Google Sheets module supports watching rows, adding rows, updating cells, and performing batch formula calculations.',
     confidence: 'High'
   },
   int_make_slack: {
-    source: 'src_batch2_make_api',
+    source: 'src_batch2_make_app_slack',
     excerpt: 'Make modules for Slack allow posting channel messages, creating channels, sending direct messages, and listening for message reactions.',
     confidence: 'High'
   },
   int_make_airtable: {
-    source: 'src_batch2_make_api',
+    source: 'src_batch2_make_app_airtable',
     excerpt: 'Integration modules in Make allow watching new records, creating records, searching tables, and updating cell fields in Airtable.',
     confidence: 'High'
   },
   int_make_hubspot: {
-    source: 'src_batch2_make_api',
+    source: 'src_batch2_make_app_hubspot',
     excerpt: 'Automate HubSpot CRM operations with Make modules to create contacts, update deals, watch pipeline stage changes, and manage company records.',
     confidence: 'High'
   },
   int_make_webhooks: {
-    source: 'src_batch2_make_api',
+    source: 'src_batch2_make_app_webhooks',
     excerpt: 'Custom webhook triggers in Make listen for incoming HTTP POST/GET requests to initiate real-time scenarios without scheduled polling delays.',
     confidence: 'High'
   }
@@ -1906,7 +2125,7 @@ integrations.forEach(intg => {
     entity_type: 'Integration',
     entity_id: intg.integration_id,
     field_name: 'integration_type',
-    claim_value: `${intg.target_product_or_service} integration type: ${intg.integration_type}. Directionality: ${intg.directionality}.`,
+    claim_value: `${intg.target_product_or_service} integration type: ${intg.integration_type}. Data flow: ${intg.data_flow_direction}. Directionality: ${intg.directionality}. Trigger model: ${intg.trigger_model}.`,
     claim_type: 'integration_evidence',
     source_id: iMeta.source,
     evidence_excerpt: iMeta.excerpt,

@@ -32,10 +32,10 @@ The structured research artifacts generated in `data/research/batch-2/` comprise
 - **Pricing Plans:** 35 granular pricing plan records (monthly, annual, volume tiers, seat minimums, and custom enterprise plans)
 - **Integrations:** 23 native, API, webhook, and third-party connector records (18 `Verified`, 5 `Vendor-claimed`)
 - **India Suitability:** 5 discrete multi-dimensional assessments covering all 8 required operational dimensions (supported by 40 field-level evidence claims and 5 primary records)
-- **Evidence Sources:** 25 canonical URLs across 7 approved canonical hostnames (`www.zoho.com`, `www.apollo.io`, `docs.apollo.io`, `www.smartlead.ai`, `api.smartlead.ai`, `customer.io`, `www.make.com`)
+- **Evidence Sources:** 44 canonical URLs across 11 approved canonical hostnames (`www.zoho.com`, `www.apollo.io`, `docs.apollo.io`, `www.smartlead.ai`, `api.smartlead.ai`, `customer.io`, `www.make.com`, `help.zoho.com`, `knowledge.apollo.io`, `helpcenter.smartlead.ai`, `apps.make.com`)
 - **Fact Claims:** 125 claim-level evidence records with genuine verbatim excerpts ($\le 300$ characters) and strictly valid calendar dates
 - **Confidence Calibration:** 84 `High` (67.2%), 41 `Medium` (32.8%), 0 `Low`, 0 `Unknown` (no blanket high confidence; unconfirmed regional statuses and vendor-claimed integrations calibrated to Medium)
-- **Evidence Audit Manifest:** Governed by [`docs/BATCH_2_EVIDENCE_AUDIT_MANIFEST.md`](./BATCH_2_EVIDENCE_AUDIT_MANIFEST.md) tracking all 127 evidence entries (111 `Verified against source`, 14 `Partially supported`, 2 `Unsupported` [removed from active dataset]).
+- **Evidence Audit Manifest:** Governed by [`docs/BATCH_2_EVIDENCE_AUDIT_MANIFEST.md`](./BATCH_2_EVIDENCE_AUDIT_MANIFEST.md) tracking all 127 evidence entries (110 `Verified against source` [84 High, 26 Medium], 15 `Partially supported` [15 Medium], 2 `Unsupported` [2 Low, removed from active dataset]). Evidence type breakdown: 110 Verbatim, 15 Source-grounded paraphrase (active), 2 Source-grounded paraphrase (removed).
 
 All 125 active claim-level records carry `publication_status = "Internal only"`. This research is an internal baseline and is not cleared for commercial public release or front-end presentation.
 
@@ -58,7 +58,7 @@ GeekyGadgets Intelligence adheres to a strict **public-source-first, evidence-be
 ## 3. Scope & Source Restrictions
 
 ### 3.1 Approved Hostnames Used
-All research was conducted exclusively across the 7 approved hostnames registered in `docs/SOURCE_REGISTER.md`:
+All research was conducted exclusively across the 11 approved hostnames registered in `docs/SOURCE_REGISTER.md`:
 1. `www.zoho.com` (`approved_manual_only`)
 2. `www.apollo.io` (`approved_manual_only`)
 3. `docs.apollo.io` (`approved_manual_only`)
@@ -66,14 +66,18 @@ All research was conducted exclusively across the 7 approved hostnames registere
 5. `api.smartlead.ai` (`approved_manual_only`)
 6. `customer.io` (`approved_manual_only`)
 7. `www.make.com` (`approved_manual_only`)
+8. `help.zoho.com` (`approved_manual_only`)
+9. `knowledge.apollo.io` (`approved_manual_only`)
+10. `helpcenter.smartlead.ai` (`approved_manual_only`)
+11. `apps.make.com` (`approved_manual_only`)
 
 | Product | Approved Hostnames Used | Operational Restrictions |
 |---|---|---|
-| **Zoho CRM** | `www.zoho.com` | Public pages only; no account creation; zero API calls; Terms of Service Section 4 robot restriction respected. |
-| **Apollo.io** | `www.apollo.io`<br>`docs.apollo.io` | Public documentation and pricing only; no subscriber database harvesting; directory scraping prohibited under User Agreement. |
-| **Smartlead.ai** | `www.smartlead.ai`<br>`api.smartlead.ai` | Public marketing/pricing/ReadMe docs only; no mailbox connections; subscriber terms respected. |
+| **Zoho CRM** | `www.zoho.com`<br>`help.zoho.com` | Public pages only; no account creation; zero API calls; Terms of Service Section 4 robot restriction respected. |
+| **Apollo.io** | `www.apollo.io`<br>`docs.apollo.io`<br>`knowledge.apollo.io` | Public documentation and pricing only; no subscriber database harvesting; directory scraping prohibited under User Agreement. |
+| **Smartlead.ai** | `www.smartlead.ai`<br>`api.smartlead.ai`<br>`helpcenter.smartlead.ai` | Public marketing/pricing/ReadMe docs only; no mailbox connections; subscriber terms respected. |
 | **Customer.io** | `customer.io` | Public docs, pricing, and case studies only; no workspace creation; Track API/App API boundaries observed. |
-| **Make** | `www.make.com` | Public documentation and pricing only; Cloudflare bot protection active on web pages; standard browser navigation only. |
+| **Make** | `www.make.com`<br>`apps.make.com` | Public documentation and pricing only; Cloudflare bot protection active on web pages; standard browser navigation only. |
 
 ---
 
@@ -87,8 +91,8 @@ All research was conducted exclusively across the 7 approved hostnames registere
 - **Vendor ID:** `ven_zoho`
 - **Vendor Name:** Zoho Corporation Pvt. Ltd.
 - **Corporate Entities:** Bootstrapped enterprise software corporation founded and headquartered in Chennai, Tamil Nadu, India, operating globally with international subsidiaries including Zoho Corporation (Pleasanton, California, USA).
-  - Operating Domestic Entity: `Zoho Corporation Pvt. Ltd.`, Chengalpattu / Chennai, Tamil Nadu, India (backed by `evd_batch2_zoho_legal_in`).
-  - International Contracting Entity: `Zoho Corporation`, Pleasanton, California, USA (backed by `evd_batch2_zoho_legal_us`).
+  - Contracting Entity (India): `Zoho Corporation Pvt. Ltd.`, Chengalpattu / Chennai, Tamil Nadu, India (contracting entity for customers located in India, governed by Indian law, backed by `evd_batch2_zoho_legal_in`).
+  - Contracting Entity (US & North America): `Zoho Corporation`, Pleasanton, California, USA (contracting entity for customers located in the United States and North America, governed by California law, backed by `evd_batch2_zoho_legal_us`). Both cite official contracting directory: `https://www.zoho.com/legal/zoho-contracting-entities.html`.
 - **Official Website:** `https://www.zoho.com/`
 - **Company Type:** Bootstrapped
 - **Operational Status:** Active
@@ -139,11 +143,11 @@ Observed on canonical pricing URL `https://www.zoho.com/crm/zohocrm-pricing.html
 #### E. API & Technical Integrations
 - **Documented API:** Zoho CRM REST API v6 (`https://www.zoho.com/crm/developer/docs/api/v6/`), authenticated via OAuth 2.0.
 - **Native Integrations:**
-  - `int_zohocrm_google_workspace`: Google Workspace (Bi-directional contact, calendar, and Gmail sync; backed by `evd_batch2_zohocrm_int_google`).
-  - `int_zohocrm_microsoft_365`: Microsoft 365 (Bi-directional Outlook mail and calendar sync; backed by `evd_batch2_zohocrm_int_ms365`).
-  - `int_zohocrm_slack`: Slack (Event-triggered deal notifications, slash command lookups; backed by `evd_batch2_zohocrm_int_slack`).
-  - `int_zohocrm_zapier`: Zapier (Event-triggered third-party connector for custom triggers and actions; backed by `evd_batch2_zohocrm_int_zapier`, Vendor-claimed).
-  - `int_zohocrm_zoho_finance`: Zoho Books / Finance Suite (Bi-directional native invoice, estimate, and payment sync; backed by `evd_batch2_zohocrm_int_finance`).
+  - `int_zohocrm_google_workspace`: Google Workspace (Data flow: Bi-directional, trigger model: Mixed [contact, calendar, and Gmail sync]; backed by `evd_batch2_zohocrm_int_google`).
+  - `int_zohocrm_microsoft_365`: Microsoft 365 (Data flow: Bi-directional, trigger model: Mixed [Outlook mail and calendar sync]; backed by `evd_batch2_zohocrm_int_ms365`).
+  - `int_zohocrm_slack`: Slack (Data flow: Bi-directional [outbound alert notifications + inbound slash command lookups], trigger model: Event; backed by `evd_batch2_zohocrm_int_slack`).
+  - `int_zohocrm_zapier`: Zapier (Data flow: Scenario-dependent, trigger model: Event third-party connector for custom triggers and actions; backed by `evd_batch2_zohocrm_int_zapier`, Vendor-claimed).
+  - `int_zohocrm_zoho_finance`: Zoho Books / Finance Suite (Data flow: Bi-directional, trigger model: Mixed [native invoice, estimate, and payment sync]; backed by `evd_batch2_zohocrm_int_finance`).
 
 #### F. India-Market Suitability (Eight Dimensions)
 1. **Legal Contracting Entity:** `Zoho Corporation Pvt. Ltd.` (backed by `evd_batch2_zohocrm_ind_entity`).
@@ -211,10 +215,10 @@ Observed on canonical pricing URL `https://www.apollo.io/pricing` (verified 2026
 #### E. API & Technical Integrations
 - **Documented API:** Apollo REST API (`https://docs.apollo.io/`), authenticated via API key headers.
 - **Native Integrations:**
-  - `int_apollo_salesforce`: Salesforce CRM (Bi-directional enrichment sync, lead push; backed by `evd_batch2_apollo_int_salesforce`).
-  - `int_apollo_hubspot`: HubSpot CRM (Bi-directional deal and contact sync; backed by `evd_batch2_apollo_int_hubspot`).
-  - `int_apollo_gmail`: Gmail (Bi-directional email sequence delivery and tracking; backed by `evd_batch2_apollo_int_gmail`).
-  - `int_apollo_zapier`: Zapier (Outbound trigger connector; backed by `evd_batch2_apollo_int_zapier`).
+  - `int_apollo_salesforce`: Salesforce CRM (Data flow: Bi-directional, trigger model: Event [enrichment sync, lead push]; backed by `evd_batch2_apollo_int_salesforce`).
+  - `int_apollo_hubspot`: HubSpot CRM (Data flow: Bi-directional, trigger model: Event [deal and contact sync]; backed by `evd_batch2_apollo_int_hubspot`).
+  - `int_apollo_gmail`: Gmail (Data flow: Bi-directional, trigger model: Event [email sequence delivery and tracking]; backed by `evd_batch2_apollo_int_gmail`).
+  - `int_apollo_zapier`: Zapier (Data flow: Outbound, trigger model: Event connector; backed by `evd_batch2_apollo_int_zapier`).
 - **Removed Candidate Integration:**
   - *LinkedIn Sales Navigator (`int_apollo_linkedin` / `evd_batch2_apollo_int_linkedin`):* Removed following source-fidelity audit. Apollo's Chrome extension DOM overlay is an end-user client injection rather than a formal native integration with LinkedIn's platform. Documented as `Unsupported` in Section 3 of `docs/BATCH_2_EVIDENCE_AUDIT_MANIFEST.md`.
 
@@ -283,10 +287,10 @@ Observed on canonical pricing URL `https://www.smartlead.ai/pricing` (verified 2
 #### E. API & Technical Integrations
 - **Documented API:** ReadMe-hosted REST API (`https://api.smartlead.ai/reference/`), authenticated via API key parameter.
 - **Native Integrations:**
-  - `int_smartlead_hubspot`: HubSpot CRM (Event-triggered contact and reply status push; backed by `evd_batch2_smartlead_int_hubspot`).
-  - `int_smartlead_zapier`: Zapier (Outbound trigger connector; backed by `evd_batch2_smartlead_int_zapier`).
-  - `int_smartlead_webhooks`: Custom Webhooks (Event-triggered HTTP POST for opens, clicks, replies, bounces; backed by `evd_batch2_smartlead_int_webhooks`).
-  - `int_smartlead_make`: Make (Outbound workflow connector; backed by `evd_batch2_smartlead_int_make`).
+  - `int_smartlead_hubspot`: HubSpot CRM (Data flow: Bi-directional [syncs reply statuses and deals downstream into HubSpot; syncs prospects from HubSpot into Smartlead campaigns], trigger model: Event; backed by `evd_batch2_smartlead_int_hubspot`).
+  - `int_smartlead_zapier`: Zapier (Data flow: Outbound, trigger model: Event connector; backed by `evd_batch2_smartlead_int_zapier`).
+  - `int_smartlead_webhooks`: Custom Webhooks (Data flow: Outbound, trigger model: Event HTTP POST for opens, clicks, replies, bounces; backed by `evd_batch2_smartlead_int_webhooks`).
+  - `int_smartlead_make`: Make (Data flow: Outbound, trigger model: Event workflow connector; backed by `evd_batch2_smartlead_int_make`).
 - **Removed Candidate Integration:**
   - *Clay (`int_smartlead_clay` / `evd_batch2_smartlead_int_clay`):* Removed following source-fidelity audit. Clay calling Smartlead's public REST API (`POST /campaigns/{id}/leads`) confuses third-party ingestion via public API with a native Smartlead integration. Documented as `Unsupported` in Section 3 of `docs/BATCH_2_EVIDENCE_AUDIT_MANIFEST.md`.
 
@@ -356,11 +360,11 @@ Observed on canonical pricing URL `https://customer.io/pricing/` (verified 2026-
   - Track API: High-throughput HTTP API for capturing user attributes and events (`https://customer.io/docs/api/`).
   - App API: Management API for journeys, messages, and exports.
 - **Native Integrations:**
-  - `int_customerio_segment`: Segment CDP (Inbound event stream ingestion; backed by `evd_batch2_customerio_int_segment`).
-  - `int_customerio_mixpanel`: Mixpanel (Outbound message interaction event sync; backed by `evd_batch2_customerio_int_mixpanel`).
-  - `int_customerio_zapier`: Zapier (Event-triggered third-party connector; backed by `evd_batch2_customerio_int_zapier`, Vendor-claimed).
-  - `int_customerio_webhooks`: Custom Webhooks (Event-triggered delivery, delivery failure, and webhook action nodes; backed by `evd_batch2_customerio_int_webhooks`).
-  - `int_customerio_snowflake`: Snowflake Data Warehouse (Outbound direct sync for reporting; backed by `evd_batch2_customerio_int_snowflake`).
+  - `int_customerio_segment`: Segment CDP (Data flow: Inbound, trigger model: Event stream ingestion; backed by `evd_batch2_customerio_int_segment`).
+  - `int_customerio_mixpanel`: Mixpanel (Data flow: Outbound, trigger model: Event message interaction sync; backed by `evd_batch2_customerio_int_mixpanel`).
+  - `int_customerio_zapier`: Zapier (Data flow: Scenario-dependent, trigger model: Event third-party connector; backed by `evd_batch2_customerio_int_zapier`, Vendor-claimed).
+  - `int_customerio_webhooks`: Custom Webhooks (Data flow: Outbound, trigger model: Event delivery, failure, and webhook action nodes; backed by `evd_batch2_customerio_int_webhooks`).
+  - `int_customerio_snowflake`: Snowflake Data Warehouse (Data flow: Outbound, trigger model: Scheduled direct sync for reporting; backed by `evd_batch2_customerio_int_snowflake`).
 
 #### F. India-Market Suitability (Eight Dimensions)
 1. **Legal Contracting Entity:** `Peaberry Software, Inc.` (backed by `evd_batch2_customerio_ind_entity`).
@@ -430,12 +434,12 @@ Observed on canonical pricing URL `https://www.make.com/en/pricing` (verified 20
 #### E. API & Technical Integrations
 - **Documented API:** Make REST API (`https://www.make.com/en/help/tools/make-api`), authenticated via personal API tokens.
 - **Native Integrations:**
-  - `int_make_google_sheets`: Google Sheets (Event-triggered row watch, create, and update; backed by `evd_batch2_make_int_sheets`).
-  - `int_make_slack`: Slack (Event-triggered message post, channel listen, and reaction triggers; backed by `evd_batch2_make_int_slack`).
-  - `int_make_airtable`: Airtable (Event-triggered record watch and scenario actions; backed by `evd_batch2_make_int_airtable`).
-  - `int_make_hubspot`: HubSpot CRM (Event-triggered deal, contact, and company automation; backed by `evd_batch2_make_int_hubspot`).
-  - `int_make_webhooks`: Custom Webhooks (Event-triggered HTTP request listeners and webhook responses; backed by `evd_batch2_make_int_webhooks`).
-  *(Note on Integration Directionality: Make scenarios execute based on trigger modules and action modules. Individual scenarios are event-driven rather than continuous autonomous bi-directional database synchronization without separate reciprocal scenario configurations).*
+  - `int_make_google_sheets`: Google Sheets (Data flow: Scenario-dependent, trigger model: Event row watch, create, and update; backed by `evd_batch2_make_int_sheets`).
+  - `int_make_slack`: Slack (Data flow: Scenario-dependent, trigger model: Event message post, channel listen, and reaction triggers; backed by `evd_batch2_make_int_slack`).
+  - `int_make_airtable`: Airtable (Data flow: Scenario-dependent, trigger model: Event record watch and scenario actions; backed by `evd_batch2_make_int_airtable`).
+  - `int_make_hubspot`: HubSpot CRM (Data flow: Scenario-dependent, trigger model: Event deal, contact, and company automation; backed by `evd_batch2_make_int_hubspot`).
+  - `int_make_webhooks`: Custom Webhooks (Data flow: Scenario-dependent, trigger model: Event HTTP request listeners and webhook responses; backed by `evd_batch2_make_int_webhooks`).
+  *(Note on Integration Directionality: Make scenarios execute based on trigger modules and action modules. Individual scenarios are classified as `Scenario-dependent` data flow with an `Event` trigger model rather than continuous autonomous bi-directional database synchronization without separate reciprocal scenario configurations).*
 
 #### F. India-Market Suitability (Eight Dimensions)
 1. **Legal Contracting Entity:** `Celonis SE` (backed by `evd_batch2_make_ind_entity`).
@@ -465,20 +469,25 @@ Observed on canonical pricing URL `https://www.make.com/en/pricing` (verified 20
 
 ## 6. API and Integration Architecture Findings
 
-Across Batch 2, three primary architectural patterns emerge:
+Across Batch 2, integrations are characterized by a formal architectural separation between **data flow direction** and **execution trigger model**:
+
+- **Data Flow Direction (`data_flow_direction`):** Categorizes the trajectory of information payload movement: `Inbound` (external data into product), `Outbound` (product data dispatched downstream), `Bi-directional` (two-way synchronization of entities/records), `Scenario-dependent` (routing governed by custom multi-step automation logic), or `Unknown`.
+- **Execution Trigger Model (`trigger_model`):** Categorizes how integration execution is initiated: `Event` (instant webhooks or message bus events), `Polling` (periodic scheduled query intervals), `Scheduled` (cron-like batches), `Manual` (user-initiated actions), `Mixed` (combination of event listening and background reconciliation), or `Unknown`.
+
+Three primary architectural patterns emerge:
 
 1. **Enterprise CRM Hub (Zoho CRM):**
    - High-granularity OAuth 2.0 REST API v6 supporting deep record relationships, custom modules, and workflow trigger webhooks.
    - Serves as the central system of record for deal stages, client accounts, and revenue tracking.
-   - Built-in bi-directional native connectors for Google Workspace, Microsoft 365, and Zoho Finance Suite.
+   - Built-in bi-directional native connectors for Google Workspace, Microsoft 365, and Zoho Finance Suite operating under a mixed continuous reconciliation and event model.
 
 2. **Data-Enrichment & Outbound Delivery Engines (Apollo.io & Smartlead.ai):**
-   - Apollo combines search API capabilities with sequence execution, passing enriched contacts downstream to CRMs or outbound dispatchers.
-   - Smartlead emphasizes webhook-driven, asynchronous event handling (dispatches on email opened, link clicked, reply received) to trigger CRM updates and pipeline progression without polling.
+   - Apollo combines search API capabilities with sequence execution, passing enriched contacts downstream to CRMs via bi-directional event sync.
+   - Smartlead emphasizes webhook-driven, asynchronous event handling (dispatches on email opened, link clicked, reply received) to trigger CRM updates and pipeline progression without polling, alongside a bi-directional event integration with HubSpot.
 
 3. **Event-Driven Messaging & iPaaS Orchestration (Customer.io & Make):**
    - Customer.io separates event ingestion (Track API) from campaign orchestration (App API), processing streaming user behavioral events.
-   - Make operates as the universal glue layer, connecting webhooks and REST APIs across disparate systems using visual execution graphs, data routers, and error-handling directives.
+   - Make operates as the universal glue layer, connecting webhooks and REST APIs across disparate systems using visual execution graphs. Individual scenarios are classified as `Scenario-dependent` data flow with an `Event` trigger model rather than autonomous continuous database synchronization.
 
 ---
 
@@ -533,10 +542,10 @@ The five products profiled in Batch 2 represent a cohesive, end-to-end B2B GTM s
 - All 7 JSON files generated in `data/research/batch-2/` are verified via `scripts/validate_batch_2_research.js`.
 - Price amounts match verbatim claim-level evidence strings deterministically ($XX.XX format).
 - India suitability records cover all 8 required dimensions without duplicate or reused evidence references.
-- All 25 evidence sources point to approved hostnames in `docs/SOURCE_REGISTER.md`.
+- All 44 evidence sources point to approved hostnames in `docs/SOURCE_REGISTER.md`.
 
 ### 9.2 Automated Negative Regression Tests
-The validation suite `scripts/test_batch_2_validation.js` executes 39 comprehensive negative tests verifying rejection of:
+The validation suite `scripts/test_batch_2_validation.js` executes 47 comprehensive negative tests verifying rejection of:
 1. Price tampering without evidence update
 2. Evidence claim tampering without record update
 3. Support hours mismatch
@@ -576,6 +585,14 @@ The validation suite `scripts/test_batch_2_validation.js` executes 39 comprehens
 37. Manifest entry marked `Partially supported` having `High` confidence in `fact_evidence.json`
 38. Manifest entry marked `Unsupported` appearing in active `fact_evidence.json`
 39. Manifest entry with invalid manual reviewer status
+40. Invalid integration data flow direction enum (`data_flow_direction`)
+41. Invalid integration execution trigger model enum (`trigger_model`)
+42. Manifest Section 1 summary count mismatch against row totals
+43. Missing removed-evidence entry in Section 3
+44. Duplicate unsupported evidence entry in Section 3
+45. Wrong evidence type for a Verified manifest entry (`Source-grounded paraphrase` instead of `Verbatim`)
+46. Source URL mismatch between manifest entry and registered evidence source
+47. Research report status totals mismatch against manifest audit counts
 
 ---
 

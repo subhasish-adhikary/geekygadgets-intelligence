@@ -154,7 +154,9 @@ Maps factual interoperability between tools, explicitly categorising the technic
 | `product_id` | String | Yes | Foreign key to `products.product_id` | Source product offering or initiating the connection. |
 | `target_product_or_service` | String | Yes | Free text (e.g. "HubSpot CRM", "Google Sheets", "Slack") | Target software platform, database, or API service. |
 | `integration_type` | Enum | Yes | `Native integration`, `API access`, `Webhook support`, `Third-party connector`, `Unverified compatibility` | **Strict mechanism classification.** See definition below. |
-| `directionality` | Enum | Yes | `Inbound`, `Outbound`, `Bi-directional`, `Event-triggered`, `Unknown` | Data flow synchronization direction. |
+| `directionality` | Enum | Yes | `Inbound`, `Outbound`, `Bi-directional`, `Scenario-dependent`, `Unknown` | Data flow synchronization direction (retained as canonical alias to `data_flow_direction`). |
+| `data_flow_direction` | Enum | Yes | `Inbound`, `Outbound`, `Bi-directional`, `Scenario-dependent`, `Unknown` | Formal data flow synchronization direction between connected platforms. |
+| `trigger_model` | Enum | Yes | `Event`, `Polling`, `Scheduled`, `Manual`, `Mixed`, `Unknown` | Execution trigger model governing how data exchange is initiated. |
 | `plan_dependency` | String | Yes | Free text (e.g. "All plans", "Requires Professional tier or higher") | Minimum subscription plan required to access the integration. |
 | `API_documentation_url` | URL | No | `https://...` | Official technical documentation or setup guide URL. |
 | `verification_status` | Enum | Yes | `Verified`, `Vendor-claimed`, `Community-reported`, `Unverified` | Degree of validation. `Verified` indicates that official vendor technical documentation, schemas, or integration guides explicitly describe the integration; it does **not** imply hands-on runtime testing. `Vendor-claimed` indicates stated in marketing copy without technical setup guides. |

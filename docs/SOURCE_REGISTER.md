@@ -41,18 +41,18 @@ Every evaluated source hostname receives one of five explicit determinations gov
 - `prohibited`: Source explicitly prohibits data extraction in its Terms of Service, utilizes anti-bot challenges, or presents unacceptable legal/privacy risk.
 - `unknown`: Terms or robots directives are ambiguous or unverified; default posture is to treat as restricted.
 
-#### Reconciled Hostname Inventory (37 Unique Source Hostnames)
-The assessed inventory comprises **37 unique source hostnames** (20 baseline hostnames + 2 existing approved subdomain mappings + 15 Batch 1 hostnames, including 3 canonical documentation destinations):
+#### Reconciled Hostname Inventory (41 Unique Source Hostnames)
+The assessed inventory comprises **41 unique source hostnames** (20 baseline hostnames + 2 approved subdomain mappings + 15 Batch 1 hostnames + 4 Batch 2 verified technical documentation destinations):
 
 | Category | Total Hostnames | `approved_automated` | `approved_manual_only` | `permission_required` | `prohibited` | `unknown` |
 |---|---|---|---|---|---|---|
-| **Category A: Official Vendor Info** | 24 | 0 | 22 | 0 | 0 | 2 (`www.brevo.com`, `developers.brevo.com`) |
+| **Category A: Official Vendor Info** | 28 | 0 | 26 | 0 | 0 | 2 (`www.brevo.com`, `developers.brevo.com`) |
 | **Category B: Technology Adoption Signals** | 5 | 0 | 5 | 0 | 0 | 0 |
 | **Category C: Buyer-Pain & Tech Limitations** | 4 | 0 | 2 | 2 (`github.com`, `www.reddit.com`) | 0 | 0 |
 | **Category D: Category Research & Directories** | 4 | 0 | 0 | 0 | 4 (`www.g2.com`, `www.capterra.com`, `www.trustradius.com`, `www.linkedin.com`) | 0 |
-| **Total** | **37** | **0** | **29** | **2** | **4** | **2** |
+| **Total** | **41** | **0** | **33** | **2** | **4** | **2** |
 
-Category A comprises 24 exact hostnames: 7 original official vendor hostnames (`www.zoho.com`, `www.apollo.io`, `www.smartlead.ai`, `customer.io`, `www.make.com`, `posthog.com`, `www.hubspot.com`), 2 approved subdomain mappings (`docs.apollo.io`, `api.smartlead.ai`), and 15 Batch 1 original and canonical hostnames (`www.freshworks.com`, `developer.freshsales.io`, `www.clay.com`, `docs.clay.com`, `university.clay.com`, `developers.clay.com`, `instantly.ai`, `developer.instantly.ai`, `www.brevo.com`, `developers.brevo.com`, `www.pabbly.com`, `docs.pabbly.com`, `mixpanel.com`, `developer.mixpanel.com`, `docs.mixpanel.com`). The two Brevo hostnames remain `unknown` pending official terms verification.
+Category A comprises 28 exact hostnames: 7 original official vendor hostnames (`www.zoho.com`, `www.apollo.io`, `www.smartlead.ai`, `customer.io`, `www.make.com`, `posthog.com`, `www.hubspot.com`), 2 approved subdomain mappings (`docs.apollo.io`, `api.smartlead.ai`), 15 Batch 1 original and canonical hostnames (`www.freshworks.com`, `developer.freshsales.io`, `www.clay.com`, `docs.clay.com`, `university.clay.com`, `developers.clay.com`, `instantly.ai`, `developer.instantly.ai`, `www.brevo.com`, `developers.brevo.com`, `www.pabbly.com`, `docs.pabbly.com`, `mixpanel.com`, `developer.mixpanel.com`, `docs.mixpanel.com`), and 4 Batch 2 verified technical documentation destinations (`help.zoho.com`, `knowledge.apollo.io`, `helpcenter.smartlead.ai`, `apps.make.com`). The two Brevo hostnames remain `unknown` pending official terms verification.
 
 **Taxonomy Reconciliation: Hostname-Level Decision vs. API/Feed Governance:**
 - `saasboomi.org` is classified as `approved_manual_only` at the hostname level because automated full-text website extraction is restricted by community policy, even though polling its official public RSS feed for article metadata is permitted (`Supports Public Research: Yes (via RSS)` in Section 6.1).
@@ -686,6 +686,104 @@ Official vendor hostnames provide primary, documented facts regarding positionin
 - **Operational Condition:** Manual inspection of published developer documentation only.
 - **Last Verified Date:** 2026-11-12
 
+### 2.23 `help.zoho.com`
+- **Hostname:** `help.zoho.com`
+- **Source Owner:** Zoho Corporation Pvt. Ltd. / Zoho Corporation
+- **Source Category:** Category A — Official Vendor Information
+- **Exact URLs:**
+  - Slack Integration KB: `https://help.zoho.com/portal/en/kb/crm/extensions/team-collaboration/articles/slack-crm-integration`
+  - Terms of Service: `https://www.zoho.com/terms.html`
+  - Robots.txt: `https://help.zoho.com/robots.txt`
+- **Terms Analysis:** Governed by Zoho Terms of Service (`https://www.zoho.com/terms.html`). Section 4 restricts automated scraping, copying, or indexing.
+- **Robots.txt Analysis:** Disallows search queries, session endpoints, and ticketing consoles; allows public knowledge base articles.
+- **Access Controls:** Public knowledge base and extension guides accessible without authentication.
+- **Official API / Feed:** None on this hostname (see `www.zoho.com` for REST API v6).
+- **Permission Matrix:**
+  - *Manual Research:* `Allowed` (Human browser inspection of official integration setups and extension guides)
+  - *Public API Access:* `Not applicable`
+  - *Automated Monitoring:* `Restricted`
+  - *Automated Extraction:* `Prohibited`
+  - *Factual Storage:* `Allowed` (Factual integration setup steps, directionality, and capability claims)
+  - *Commercial Republication:* `Restricted`
+- **Final Source Decision:** `approved_manual_only`
+- **Operational Condition:** Manual research via standard web browser. Zero automated scraping.
+- **Last Verified Date:** 2026-11-14
+
+### 2.24 `knowledge.apollo.io`
+- **Hostname:** `knowledge.apollo.io`
+- **Source Owner:** ZenProspect, Inc. dba Apollo.io
+- **Source Category:** Category A — Official Vendor Information
+- **Exact URLs:**
+  - Salesforce Integration Guide: `https://knowledge.apollo.io/hc/en-us/articles/4414356051725-Integrate-Salesforce-with-Apollo`
+  - HubSpot Integration Guide: `https://knowledge.apollo.io/hc/en-us/articles/4416619021837-Integrate-HubSpot-with-Apollo`
+  - Gmail Mailbox Connection Guide: `https://knowledge.apollo.io/hc/en-us/articles/4414356064781-Connect-Your-Gmail-Account-to-Apollo`
+  - Terms of Service: `https://www.apollo.io/terms`
+  - Robots.txt: `https://knowledge.apollo.io/robots.txt`
+- **Terms Analysis:** Governed by Apollo Terms of Service. Prohibits automated harvesting, scraping, or indexing of content.
+- **Robots.txt Analysis:** Standard Zendesk-hosted knowledge base directives; public help center articles crawlable.
+- **Access Controls:** Publicly accessible documentation; no account required for viewing.
+- **Official API / Feed:** None on this hostname (see `docs.apollo.io`).
+- **Permission Matrix:**
+  - *Manual Research:* `Allowed` (Official integration configuration guides and technical requirements)
+  - *Public API Access:* `Not applicable`
+  - *Automated Monitoring:* `Restricted`
+  - *Automated Extraction:* `Prohibited`
+  - *Factual Storage:* `Allowed` (Factual sync settings, directionality, and plan prerequisites)
+  - *Commercial Republication:* `Restricted`
+- **Final Source Decision:** `approved_manual_only`
+- **Operational Condition:** Manual inspection of published integration articles only.
+- **Last Verified Date:** 2026-11-14
+
+### 2.25 `helpcenter.smartlead.ai`
+- **Hostname:** `helpcenter.smartlead.ai`
+- **Source Owner:** 521 Products Pty Ltd
+- **Source Category:** Category A — Official Vendor Information
+- **Exact URLs:**
+  - HubSpot Integration Guide: `https://helpcenter.smartlead.ai/en/articles/127-how-to-set-up-hubspot-integration-with-smartlead`
+  - Terms of Service: `https://www.smartlead.ai/new-terms-and-conditions`
+  - Robots.txt: `https://helpcenter.smartlead.ai/robots.txt`
+- **Terms Analysis:** Governed by Smartlead Terms & Conditions. Website content protected; automated crawling restricted.
+- **Robots.txt Analysis:** Intercom/custom help center; allows public help articles.
+- **Access Controls:** Publicly readable setup guides.
+- **Official API / Feed:** None on this hostname (see `api.smartlead.ai`).
+- **Permission Matrix:**
+  - *Manual Research:* `Allowed` (Official setup documentation and lead sync workflow guides)
+  - *Public API Access:* `Not applicable`
+  - *Automated Monitoring:* `Restricted`
+  - *Automated Extraction:* `Prohibited`
+  - *Factual Storage:* `Allowed` (Factual CRM mapping, bi-directional sync rules, and triggers)
+  - *Commercial Republication:* `Restricted`
+- **Final Source Decision:** `approved_manual_only`
+- **Operational Condition:** Manual research of help center articles. No automated extraction.
+- **Last Verified Date:** 2026-11-14
+
+### 2.26 `apps.make.com`
+- **Hostname:** `apps.make.com`
+- **Source Owner:** Celonis SE / Make
+- **Source Category:** Category A — Official Vendor Information
+- **Exact URLs:**
+  - Google Sheets App Docs: `https://apps.make.com/google-sheets`
+  - Slack App Docs: `https://apps.make.com/slack`
+  - Airtable App Docs: `https://apps.make.com/airtable`
+  - HubSpot CRM App Docs: `https://apps.make.com/hubspot-crm`
+  - Webhooks App Docs: `https://apps.make.com/webhooks`
+  - Terms of Service: `https://www.make.com/terms-and-conditions`
+  - Robots.txt: `https://apps.make.com/robots.txt`
+- **Terms Analysis:** Governed by Celonis / Make Terms of Use. Web scraping and automated data harvesting prohibited.
+- **Robots.txt & Technical Blocks:** Protected by Cloudflare bot management (automated non-browser requests receive HTTP 403).
+- **Access Controls:** Public app directory and module documentation open to standard browsers.
+- **Official API / Feed:** None on this hostname (see `www.make.com`).
+- **Permission Matrix:**
+  - *Manual Research:* `Allowed` (Inspecting trigger/action modules, scenario configurations, and supported endpoints)
+  - *Public API Access:* `Not applicable`
+  - *Automated Monitoring:* `Prohibited` (Blocked by Cloudflare)
+  - *Automated Extraction:* `Prohibited`
+  - *Factual Storage:* `Allowed` (Factual module lists, scenario dependencies, and trigger specifications)
+  - *Commercial Republication:* `Restricted`
+- **Final Source Decision:** `approved_manual_only`
+- **Operational Condition:** Manual browser inspection of individual app module directories only.
+- **Last Verified Date:** 2026-11-14
+
 ---
 
 ## 3. Category B: Public Technology Adoption Signals (5 Hostnames)
@@ -1001,6 +1099,10 @@ The table below reconciles all 37 evaluated hostnames across all six individual 
 | 35 | `mixpanel.com` | Mixpanel, Inc. | Official Vendor | Allowed | Not applicable | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
 | 36 | `developer.mixpanel.com` | Mixpanel, Inc. | Official Vendor | Allowed | Not applicable | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
 | 37 | `docs.mixpanel.com` | Mixpanel, Inc. | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
+| 38 | `help.zoho.com` | Zoho Corporation | Official Vendor | Allowed | Not applicable | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
+| 39 | `knowledge.apollo.io` | ZenProspect, Inc. | Official Vendor | Allowed | Not applicable | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
+| 40 | `helpcenter.smartlead.ai` | 521 Products Pty Ltd | Official Vendor | Allowed | Not applicable | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
+| 41 | `apps.make.com` | Celonis SE / Make | Official Vendor | Allowed | Not applicable | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
 
 ### 6.1 API Governance Register (Programmatic Interfaces)
 An approved API or syndication feed does not grant permission for general website scraping. The table below documents the interface type, eligible users, authentication requirements, permitted purposes, and whether each interface supports public research or requires separate commercial approval:

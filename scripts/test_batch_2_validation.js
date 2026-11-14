@@ -18,11 +18,12 @@ const baseDir = path.join(__dirname, '..');
 const canonicalDir = path.join(baseDir, 'data', 'research', 'batch-2');
 const sourceRegisterPath = path.join(baseDir, 'docs', 'SOURCE_REGISTER.md');
 const manifestPath = path.join(baseDir, 'docs', 'BATCH_2_EVIDENCE_AUDIT_MANIFEST.md');
+const defaultReportPath = path.join(baseDir, 'docs', 'PHASE_1_2_3_BATCH_2_MANUAL_PRODUCT_PROFILES.md');
 
 console.log('=== Running Batch 2 Research Validation Regression Test Suite ===\n');
 
 // 1. Verify that canonical dataset passes cleanly
-const baselineResult = validateDataset(canonicalDir, sourceRegisterPath, manifestPath);
+const baselineResult = validateDataset(canonicalDir, sourceRegisterPath, manifestPath, defaultReportPath);
 if (!baselineResult.passed) {
   console.error('CRITICAL: Canonical dataset failed baseline validation!');
   baselineResult.errors.forEach(e => console.error(`  - ${e}`));
@@ -36,7 +37,7 @@ const tempRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'batch2-regression-'));
 let passedTests = 0;
 let failedTests = 0;
 
-function runNegativeTest(testId, description, modifierFn, expectedErrorMatcher, manifestModifierFn = null) {
+function runNegativeTest(testId, description, modifierFn, expectedErrorMatcher, manifestModifierFn = null, reportModifierFn = null) {
   const caseDir = path.join(tempRoot, `case-${testId}`);
   fs.mkdirSync(caseDir, { recursive: true });
 
@@ -74,8 +75,16 @@ function runNegativeTest(testId, description, modifierFn, expectedErrorMatcher, 
     fs.writeFileSync(targetManifestPath, modifiedManifest, 'utf8');
   }
 
+  let targetReportPath = defaultReportPath;
+  if (reportModifierFn) {
+    const rawReport = fs.readFileSync(defaultReportPath, 'utf8');
+    const modifiedReport = reportModifierFn(rawReport);
+    targetReportPath = path.join(caseDir, 'PHASE_1_2_3_BATCH_2_MANUAL_PRODUCT_PROFILES.md');
+    fs.writeFileSync(targetReportPath, modifiedReport, 'utf8');
+  }
+
   // Run validation on corrupted copy
-  const result = validateDataset(caseDir, sourceRegisterPath, targetManifestPath);
+  const result = validateDataset(caseDir, sourceRegisterPath, targetManifestPath, targetReportPath);
 
   if (result.passed) {
     console.error(`✗ [FAIL] Test ${testId}: ${description} - Validator incorrectly ACCEPTED corrupted dataset!`);
@@ -156,8 +165,9 @@ try {
     (data) => {
       const intg = data['integrations.json'].find(i => i.integration_id === 'int_zohocrm_google_workspace');
       intg.directionality = 'Inbound';
+      intg.data_flow_direction = 'Inbound';
     },
-    /directionality 'Inbound' is not reflected in evidence/i
+    /directionality, data flow or trigger model is not reflected in evidence claim_value/i
   );
 
   // Scenario 6: Changing target customer segments without updating product evidence
@@ -534,6 +544,98 @@ try {
     )
   );
 
+  // Scenario 40: Invalid integration data_flow_direction enum
+  runNegativeTest(
+    40,
+    'Invalid integration data_flow_direction enum',
+    (data) => {
+      const intg = data['integrations.json'][0];
+      intg.data_flow_direction = 'InvalidFlowDirection';
+    },
+    /Invalid data_flow_direction in int_zohocrm_google_workspace: InvalidFlowDirection/i
+  );
+
+  // Scenario 41: Invalid integration trigger_model enum
+  runNegativeTest(
+    41,
+    'Invalid integration trigger_model enum',
+    (data) => {
+      const intg = data['integrations.json'][0];
+      intg.trigger_model = 'InvalidTrigger';
+    },
+    /Invalid trigger_model in int_zohocrm_google_workspace: InvalidTrigger/i
+  );
+
+  // Scenario 42: Manifest Section 1 summary count mismatch
+  runNegativeTest(
+    42,
+    'Manifest Section 1 summary count mismatch',
+    null,
+    /Manifest Section 1 states 111 Verified against source, but table has 110/i,
+    (raw) => raw.replace(
+      '- **Verified against source:** 110 claims',
+      '- **Verified against source:** 111 claims'
+    )
+  );
+
+  // Scenario 43: Missing removed-evidence entry in Section 3
+  runNegativeTest(
+    43,
+    'Missing removed-evidence entry in Section 3',
+    null,
+    /Expected exactly 2 removed unsupported manifest entries, found 1|Missing expected removed evidence entry evd_batch2_apollo_int_linkedin/i,
+    (raw) => raw.replace(/\| `evd_batch2_apollo_int_linkedin` \|[^\n]*\n/, '')
+  );
+
+  // Scenario 44: Duplicate unsupported entry in Section 3
+  runNegativeTest(
+    44,
+    'Duplicate unsupported entry in Section 3',
+    null,
+    /Duplicate removed\/unsupported manifest entry for evidence ID: evd_batch2_apollo_int_linkedin/i,
+    (raw) => {
+      const match = raw.match(/\| `evd_batch2_apollo_int_linkedin` \|[^\n]*\n/);
+      return raw.replace(match[0], match[0] + match[0]);
+    }
+  );
+
+  // Scenario 45: Wrong evidence type for a Verified manifest entry
+  runNegativeTest(
+    45,
+    'Wrong evidence type for a Verified manifest entry',
+    null,
+    /Verified evidence evd_batch2_zoho_corp_primary must have evidence type 'Verbatim', got 'Source-grounded paraphrase'/i,
+    (raw) => raw.replace(
+      '| `evd_batch2_zoho_corp_primary` | Vendor | `ven_zoho` | https://www.zoho.com/ | About Zoho - Global Corporate Headquarters | Verbatim | Verified against source | High |',
+      '| `evd_batch2_zoho_corp_primary` | Vendor | `ven_zoho` | https://www.zoho.com/ | About Zoho - Global Corporate Headquarters | Source-grounded paraphrase | Verified against source | High |'
+    )
+  );
+
+  // Scenario 46: Source URL mismatch between manifest and evidence source
+  runNegativeTest(
+    46,
+    'Source URL mismatch between manifest and evidence source',
+    null,
+    /Source URL mismatch for manifest entry evd_batch2_zoho_legal_in/i,
+    (raw) => raw.replace(
+      'https://www.zoho.com/legal/zoho-contracting-entities.html',
+      'https://www.zoho.com/wrong-url.html'
+    )
+  );
+
+  // Scenario 47: Research report status totals mismatch
+  runNegativeTest(
+    47,
+    'Research report status totals mismatch',
+    null,
+    /Research report states 111 Verified against source, expected 110/i,
+    null,
+    (raw) => raw.replace(
+      '110 `Verified against source`',
+      '111 `Verified against source`'
+    )
+  );
+
 } finally {
   // Clean up temporary directory
   try {
@@ -553,6 +655,6 @@ if (failedTests > 0) {
   process.exit(1);
 }
 
-console.log('\nAll 39 regression tests PASSED successfully!');
+console.log('\nAll 47 regression tests PASSED successfully!');
 process.exit(0);
 

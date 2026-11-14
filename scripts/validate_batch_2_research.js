@@ -17,11 +17,13 @@ const defaultBaseDir = path.join(__dirname, '..');
 const defaultResearchDir = path.join(defaultBaseDir, 'data', 'research', 'batch-2');
 const defaultSourceRegisterPath = path.join(defaultBaseDir, 'docs', 'SOURCE_REGISTER.md');
 const defaultManifestPath = path.join(defaultBaseDir, 'docs', 'BATCH_2_EVIDENCE_AUDIT_MANIFEST.md');
+const defaultReportPath = path.join(defaultBaseDir, 'docs', 'PHASE_1_2_3_BATCH_2_MANUAL_PRODUCT_PROFILES.md');
 
 function validateDataset(
   researchDir = defaultResearchDir,
   sourceRegisterPath = defaultSourceRegisterPath,
-  manifestPath = defaultManifestPath
+  manifestPath = defaultManifestPath,
+  reportPath = defaultReportPath
 ) {
   const errors = [];
   const warnings = [];
@@ -94,7 +96,9 @@ function validateDataset(
   const validTaxTreatments = new Set(['Tax Exclusive', 'Tax Inclusive', 'GST Documented / Added at Checkout', 'Unknown']);
   const validPricingStatuses = new Set(['Publicly listed', 'Custom / quote-based', 'Requires verification', 'Unavailable', 'Unknown', 'Not applicable']);
   const validIntegrationTypes = new Set(['Native integration', 'API access', 'Webhook support', 'Third-party connector', 'Unverified compatibility']);
-  const validDirectionalities = new Set(['Inbound', 'Outbound', 'Bi-directional', 'Event-triggered', 'Unknown']);
+  const validDataFlowDirections = new Set(['Inbound', 'Outbound', 'Bi-directional', 'Scenario-dependent', 'Unknown']);
+  const validTriggerModels = new Set(['Event', 'Polling', 'Scheduled', 'Manual', 'Mixed', 'Unknown']);
+  const validDirectionalities = new Set(['Inbound', 'Outbound', 'Bi-directional', 'Scenario-dependent', 'Unknown']);
   const validVerificationStatuses = new Set(['Verified', 'Vendor-claimed', 'Community-reported', 'Unverified']);
   const validEntityRoles = new Set([
     'Contracting entity',
@@ -166,8 +170,9 @@ function validateDataset(
 
   function scanForPII(obj, pathLabel) {
     if (typeof obj === 'string') {
-      assert(!emailRegex.test(obj), `PII violation: Possible email address found in ${pathLabel}: "${obj.substring(0, 80)}"`);
-      assert(!phoneRegex.test(obj), `PII violation: Possible phone number found in ${pathLabel}: "${obj.substring(0, 80)}"`);
+      const textToScan = obj.replace(/https?:\/\/[^\s",]+/g, '');
+      assert(!emailRegex.test(textToScan), `PII violation: Possible email address found in ${pathLabel}: "${obj.substring(0, 80)}"`);
+      assert(!phoneRegex.test(textToScan), `PII violation: Possible phone number found in ${pathLabel}: "${obj.substring(0, 80)}"`);
     } else if (Array.isArray(obj)) {
       obj.forEach((item, idx) => scanForPII(item, `${pathLabel}[${idx}]`));
     } else if (obj !== null && typeof obj === 'object') {
@@ -610,6 +615,33 @@ function validateDataset(
     assert(productIds.has(intg.product_id), `Unresolved product_id in integration ${intg.integration_id}: ${intg.product_id}`);
     assert(validIntegrationTypes.has(intg.integration_type), `Invalid integration_type in ${intg.integration_id}: ${intg.integration_type}`);
     assert(validDirectionalities.has(intg.directionality), `Invalid directionality in ${intg.integration_id}: ${intg.directionality}`);
+    assert(validDataFlowDirections.has(intg.data_flow_direction), `Invalid data_flow_direction in ${intg.integration_id}: ${intg.data_flow_direction}`);
+    assert(validTriggerModels.has(intg.trigger_model), `Invalid trigger_model in ${intg.integration_id}: ${intg.trigger_model}`);
+    assert(
+      intg.directionality === intg.data_flow_direction,
+      `Integration ${intg.integration_id} directionality '${intg.directionality}' must match data_flow_direction '${intg.data_flow_direction}'`
+    );
+
+    // Make integrations must be Scenario-dependent
+    if (intg.product_id === 'prod_make') {
+      assert(
+        intg.data_flow_direction === 'Scenario-dependent',
+        `Make integration ${intg.integration_id} data_flow_direction must be 'Scenario-dependent', got '${intg.data_flow_direction}'`
+      );
+    }
+
+    // Smartlead HubSpot integration must be Bi-directional and Event
+    if (intg.integration_id === 'int_smartlead_hubspot') {
+      assert(
+        intg.data_flow_direction === 'Bi-directional',
+        `Smartlead HubSpot integration data_flow_direction must be 'Bi-directional', got '${intg.data_flow_direction}'`
+      );
+      assert(
+        intg.trigger_model === 'Event',
+        `Smartlead HubSpot integration trigger_model must be 'Event', got '${intg.trigger_model}'`
+      );
+    }
+
     assert(validVerificationStatuses.has(intg.verification_status), `Invalid verification_status in ${intg.integration_id}: ${intg.verification_status}`);
     assert(
       intg.verification_status === 'Verified' || intg.verification_status === 'Vendor-claimed',
@@ -637,12 +669,14 @@ function validateDataset(
       assert(intgEvd.entity_id === intg.integration_id, `Integration ${intg.integration_id} evidence_reference entity_id '${intgEvd.entity_id}' does not match integration_id`);
 
       assert(
-        intgEvd.claim_value.includes(`Directionality: ${intg.directionality}`) || intgEvd.claim_value.includes(intg.directionality),
-        `Integration ${intg.integration_id} directionality '${intg.directionality}' is not reflected in evidence claim_value: "${intgEvd.claim_value}"`
+        intgEvd.claim_value.includes(`Data flow: ${intg.data_flow_direction}`) &&
+        intgEvd.claim_value.includes(`Directionality: ${intg.directionality}`) &&
+        intgEvd.claim_value.includes(`Trigger model: ${intg.trigger_model}`),
+        `Integration ${intg.integration_id} directionality, data flow or trigger model is not reflected in evidence claim_value: "${intgEvd.claim_value}"`
       );
 
       // Bi-directional sync evidence check
-      if (intg.directionality === 'Bi-directional') {
+      if (intg.directionality === 'Bi-directional' || intg.data_flow_direction === 'Bi-directional') {
         const dirText = `${intgEvd.claim_value} ${intgEvd.evidence_excerpt}`.toLowerCase();
         assert(
           dirText.includes('bi-directional') || dirText.includes('two-way') || dirText.includes('push and pull'),
@@ -834,6 +868,35 @@ function validateDataset(
     const activeManifestMap = new Map();
     const removedManifestMap = new Map();
 
+    // Section 1 Summary Parsing
+    const verifiedSummaryMatch = manifestContent.match(/\*\*Verified against source:\*\*\s*(\d+)\s*claims/i);
+    const partiallySupportedSummaryMatch = manifestContent.match(/\*\*Partially supported:\*\*\s*(\d+)\s*claims/i);
+    const unsupportedSummaryMatch = manifestContent.match(/\*\*Unsupported[^:]*:\*\*\s*(\d+)\s*claims/i);
+    const unableToVerifySummaryMatch = manifestContent.match(/\*\*Unable to verify:\*\*\s*(\d+)\s*claims/i);
+    const totalLedgerSummaryMatch = manifestContent.match(/\*\*Total Ledger Tracked:\*\*\s*(\d+)\s*claims\s*\(\s*(\d+)\s*active/i);
+
+    assert(verifiedSummaryMatch !== null, 'Manifest Section 1 lacks Verified against source count summary');
+    assert(partiallySupportedSummaryMatch !== null, 'Manifest Section 1 lacks Partially supported count summary');
+    assert(unsupportedSummaryMatch !== null, 'Manifest Section 1 lacks Unsupported count summary');
+    assert(totalLedgerSummaryMatch !== null, 'Manifest Section 1 lacks Total Ledger Tracked count summary');
+
+    const statedVerifiedCount = verifiedSummaryMatch ? parseInt(verifiedSummaryMatch[1], 10) : null;
+    const statedPartiallySupportedCount = partiallySupportedSummaryMatch ? parseInt(partiallySupportedSummaryMatch[1], 10) : null;
+    const statedUnsupportedCount = unsupportedSummaryMatch ? parseInt(unsupportedSummaryMatch[1], 10) : null;
+    const statedUnableToVerifyCount = unableToVerifySummaryMatch ? parseInt(unableToVerifySummaryMatch[1], 10) : null;
+    const statedTotalLedgerCount = totalLedgerSummaryMatch ? parseInt(totalLedgerSummaryMatch[1], 10) : null;
+    const statedActiveCount = totalLedgerSummaryMatch ? parseInt(totalLedgerSummaryMatch[2], 10) : null;
+
+    let verifiedCount = 0;
+    let partiallySupportedCount = 0;
+    let unsupportedCount = 0;
+    let unableToVerifyCount = 0;
+
+    let verifiedHighCount = 0;
+    let verifiedMedCount = 0;
+    let partialMedCount = 0;
+    let unsupportedLowCount = 0;
+
     for (const line of manifestLines) {
       const match = line.match(/^\|\s*`?(evd_[a-zA-Z0-9_]+)`?\s*\|\s*([^|]+)\|\s*`?([^|`]+)`?\s*\|\s*([^|]+)\|\s*([^|]+)\|\s*([^|]+)\|\s*([^|]+)\|\s*([^|]+)\|\s*([^|]+)\|/);
       if (match) {
@@ -858,14 +921,41 @@ function validateDataset(
           `Invalid evidence type '${entry.evidenceType}' for manifest entry ${entry.evdId}`
         );
 
+        if (entry.reviewerStatus === 'Verified against source') {
+          verifiedCount++;
+          if (entry.confidence === 'High') verifiedHighCount++;
+          if (entry.confidence === 'Medium') verifiedMedCount++;
+          assert(
+            entry.evidenceType === 'Verbatim',
+            `Verified evidence ${entry.evdId} must have evidence type 'Verbatim', got '${entry.evidenceType}'`
+          );
+        } else if (entry.reviewerStatus === 'Partially supported') {
+          partiallySupportedCount++;
+          if (entry.confidence === 'Medium') partialMedCount++;
+          assert(
+            entry.evidenceType === 'Source-grounded paraphrase',
+            `Partially supported evidence ${entry.evdId} must have evidence type 'Source-grounded paraphrase', got '${entry.evidenceType}'`
+          );
+        } else if (entry.reviewerStatus === 'Unsupported') {
+          unsupportedCount++;
+          if (entry.confidence === 'Low') unsupportedLowCount++;
+          assert(
+            entry.evidenceType === 'Source-grounded paraphrase',
+            `Unsupported evidence ${entry.evdId} must have evidence type 'Source-grounded paraphrase', got '${entry.evidenceType}'`
+          );
+        } else if (entry.reviewerStatus === 'Unable to verify') {
+          unableToVerifyCount++;
+        }
+
         if (entry.reviewerStatus === 'Unsupported') {
+          assert(!removedManifestMap.has(entry.evdId), `Duplicate removed/unsupported manifest entry for evidence ID: ${entry.evdId}`);
           removedManifestMap.set(entry.evdId, entry);
           assert(
             !factEvidenceMap.has(entry.evdId),
             `Unsupported evidence ${entry.evdId} must not be present in active fact_evidence.json`
           );
         } else {
-          assert(!activeManifestMap.has(entry.evdId), `Duplicate manifest entry for evidence ID: ${entry.evdId}`);
+          assert(!activeManifestMap.has(entry.evdId), `Duplicate active manifest entry for evidence ID: ${entry.evdId}`);
           activeManifestMap.set(entry.evdId, entry);
 
           assert(
@@ -916,10 +1006,123 @@ function validateDataset(
       );
     });
 
+    // Exact count verifications
+    assert(
+      activeManifestMap.size === 125,
+      `Expected exactly 125 active manifest entries, found ${activeManifestMap.size}`
+    );
+    assert(
+      removedManifestMap.size === 2,
+      `Expected exactly 2 removed unsupported manifest entries, found ${removedManifestMap.size}`
+    );
+    assert(
+      removedManifestMap.has('evd_batch2_apollo_int_linkedin'),
+      'Missing expected removed evidence entry evd_batch2_apollo_int_linkedin in Section 3'
+    );
+    assert(
+      removedManifestMap.has('evd_batch2_smartlead_int_clay'),
+      'Missing expected removed evidence entry evd_batch2_smartlead_int_clay in Section 3'
+    );
     assert(
       activeManifestMap.size === factEvidence.length,
       `Manifest active count (${activeManifestMap.size}) does not match fact_evidence count (${factEvidence.length})`
     );
+    assert(
+      activeManifestMap.size + removedManifestMap.size === 127,
+      `Total manifest ledger entries (${activeManifestMap.size + removedManifestMap.size}) must equal 127`
+    );
+
+    // Status counts verification
+    assert(
+      verifiedCount === 110,
+      `Expected 110 Verified against source entries, found ${verifiedCount}`
+    );
+    assert(
+      partiallySupportedCount === 15,
+      `Expected 15 Partially supported entries, found ${partiallySupportedCount}`
+    );
+    assert(
+      unsupportedCount === 2,
+      `Expected 2 Unsupported entries, found ${unsupportedCount}`
+    );
+    assert(
+      unableToVerifyCount === 0,
+      `Expected 0 Unable to verify entries, found ${unableToVerifyCount}`
+    );
+
+    // Confidence distribution verification
+    assert(
+      verifiedHighCount === 84,
+      `Expected 84 High confidence Verified entries, found ${verifiedHighCount}`
+    );
+    assert(
+      verifiedMedCount === 26,
+      `Expected 26 Medium confidence Verified entries, found ${verifiedMedCount}`
+    );
+    assert(
+      partialMedCount === 15,
+      `Expected 15 Medium confidence Partially supported entries, found ${partialMedCount}`
+    );
+    assert(
+      unsupportedLowCount === 2,
+      `Expected 2 Low confidence Unsupported entries, found ${unsupportedLowCount}`
+    );
+
+    // Section 1 summary text consistency
+    assert(
+      statedVerifiedCount === verifiedCount,
+      `Manifest Section 1 states ${statedVerifiedCount} Verified against source, but table has ${verifiedCount}`
+    );
+    assert(
+      statedPartiallySupportedCount === partiallySupportedCount,
+      `Manifest Section 1 states ${statedPartiallySupportedCount} Partially supported, but table has ${partiallySupportedCount}`
+    );
+    assert(
+      statedUnsupportedCount === unsupportedCount,
+      `Manifest Section 1 states ${statedUnsupportedCount} Unsupported, but table has ${unsupportedCount}`
+    );
+    assert(
+      statedUnableToVerifyCount === unableToVerifyCount,
+      `Manifest Section 1 states ${statedUnableToVerifyCount} Unable to verify, but table has ${unableToVerifyCount}`
+    );
+    assert(
+      statedTotalLedgerCount === activeManifestMap.size + removedManifestMap.size,
+      `Manifest Section 1 states ${statedTotalLedgerCount} Total Ledger Tracked, but table has ${activeManifestMap.size + removedManifestMap.size}`
+    );
+    assert(
+      statedActiveCount === activeManifestMap.size,
+      `Manifest Section 1 states ${statedActiveCount} active, but table has ${activeManifestMap.size}`
+    );
+
+    // Report status totals verification
+    if (reportPath && fs.existsSync(reportPath)) {
+      const reportContent = fs.readFileSync(reportPath, 'utf8');
+      const reportVerifiedMatch = reportContent.match(/(\d+)\s+`?Verified against source`?/i);
+      const reportPartialMatch = reportContent.match(/(\d+)\s+`?Partially supported`?/i);
+      const reportUnsupportedMatch = reportContent.match(/(\d+)\s+`?Unsupported`?/i);
+
+      if (reportVerifiedMatch) {
+        const reportVerified = parseInt(reportVerifiedMatch[1], 10);
+        assert(
+          reportVerified === verifiedCount,
+          `Research report states ${reportVerified} Verified against source, expected ${verifiedCount}`
+        );
+      }
+      if (reportPartialMatch) {
+        const reportPartial = parseInt(reportPartialMatch[1], 10);
+        assert(
+          reportPartial === partiallySupportedCount,
+          `Research report states ${reportPartial} Partially supported, expected ${partiallySupportedCount}`
+        );
+      }
+      if (reportUnsupportedMatch) {
+        const reportUnsupported = parseInt(reportUnsupportedMatch[1], 10);
+        assert(
+          reportUnsupported === unsupportedCount,
+          `Research report states ${reportUnsupported} Unsupported, expected ${unsupportedCount}`
+        );
+      }
+    }
   } else {
     assert(false, `Audit manifest file not found at ${manifestPath}`);
   }
