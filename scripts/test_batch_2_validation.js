@@ -337,6 +337,148 @@ try {
     /All Batch 2 claims must have publication_status = 'Internal only'/i
   );
 
+  // Scenario 23: Synthetic generated excerpts (artificial template pattern in evidence_excerpt)
+  runNegativeTest(
+    23,
+    'Synthetic generated excerpts with artificial template pattern',
+    (data) => {
+      data['fact_evidence.json'][0].evidence_excerpt = 'Official technical documentation confirms the integration setup.';
+    },
+    /Synthetic template pattern detected/i
+  );
+
+  // Scenario 24: Unsupported integration directionality (Bi-directional without two-way sync evidence)
+  runNegativeTest(
+    24,
+    'Unsupported integration directionality (Bi-directional without two-way sync evidence)',
+    (data) => {
+      const intg = data['integrations.json'].find(i => i.integration_id === 'int_smartlead_webhooks');
+      intg.directionality = 'Bi-directional';
+    },
+    /Bi-directional integration .* lacks documented two-way sync evidence/i
+  );
+
+  // Scenario 25: Incorrect native vs third-party mechanism (Native claiming Zapier connector)
+  runNegativeTest(
+    25,
+    'Incorrect native vs third-party mechanism (Native integration using third-party connector in evidence)',
+    (data) => {
+      const intg = data['integrations.json'].find(i => i.integration_id === 'int_customerio_zapier');
+      intg.integration_type = 'Native integration';
+    },
+    /Native integration .* incorrectly uses third-party connector mechanism/i
+  );
+
+  // Scenario 26: Missing plan dependency in integration
+  runNegativeTest(
+    26,
+    'Missing plan dependency in integration',
+    (data) => {
+      const intg = data['integrations.json'][0];
+      delete intg.plan_dependency;
+    },
+    /Missing plan_dependency in integration/i
+  );
+
+  // Scenario 27: India field linked to evidence for a different field
+  runNegativeTest(
+    27,
+    'India field linked to evidence for a different field (mismatched dimension coverage)',
+    (data) => {
+      const ind = data['india_suitability.json'].find(i => i.product_id === 'prod_zoho_crm');
+      ind.evidence_references[1] = 'evd_batch2_zoho_ind_hours';
+    },
+    /Duplicate evidence references detected|lacks evidence covering dimension 'INR_billing_status'/i
+  );
+
+  // Scenario 28: Unsupported tax treatment on foreign vendor (GST Documented on overseas entity)
+  runNegativeTest(
+    28,
+    'Unsupported tax treatment on foreign vendor (GST Documented on overseas entity)',
+    (data) => {
+      const plan = data['pricing_plans.json'].find(p => p.product_id === 'prod_apollo');
+      plan.tax_treatment = 'GST Documented / Added at Checkout';
+    },
+    /Unsupported tax treatment: 'GST Documented \/ Added at Checkout'/i
+  );
+
+  // Scenario 29: Missing canonical vendor entity role
+  runNegativeTest(
+    29,
+    'Missing canonical vendor entity role in associated_legal_entities',
+    (data) => {
+      const ven = data['vendors.json'][0];
+      delete ven.associated_legal_entities[0].entity_role;
+    },
+    /Invalid or missing entity_role in associated_legal_entities/i
+  );
+
+  // Scenario 30: Missing canonical pricing field (annual_commitment)
+  runNegativeTest(
+    30,
+    'Missing canonical pricing field (annual_commitment)',
+    (data) => {
+      const plan = data['pricing_plans.json'][0];
+      delete plan.annual_commitment;
+    },
+    /Missing or non-boolean annual_commitment in pricing plan/i
+  );
+
+  // Scenario 31: Missing canonical pricing field (usage_limits)
+  runNegativeTest(
+    31,
+    'Missing canonical pricing field (usage_limits)',
+    (data) => {
+      const plan = data['pricing_plans.json'][0];
+      delete plan.usage_limits;
+    },
+    /Missing or empty usage_limits in pricing plan/i
+  );
+
+  // Scenario 32: Missing canonical integration field (target_product_or_service)
+  runNegativeTest(
+    32,
+    'Missing canonical integration field (target_product_or_service)',
+    (data) => {
+      const intg = data['integrations.json'][0];
+      delete intg.target_product_or_service;
+    },
+    /Missing target_product_or_service in integration/i
+  );
+
+  // Scenario 33: False High confidence on weak/unavailable evidence (Vendor-claimed integration with High confidence)
+  runNegativeTest(
+    33,
+    'False High confidence on weak/unavailable evidence (Vendor-claimed integration with High confidence)',
+    (data) => {
+      const evd = data['fact_evidence.json'].find(e => e.evidence_id === 'evd_batch2_customerio_int_zapier');
+      evd.confidence = 'High';
+    },
+    /Vendor-claimed integration .* cannot have High confidence/i
+  );
+
+  // Scenario 34: False High confidence on unconfirmed India dimension (Unknown INR billing with High confidence)
+  runNegativeTest(
+    34,
+    'False High confidence on unconfirmed India dimension (Unknown INR billing with High confidence)',
+    (data) => {
+      const evd = data['fact_evidence.json'].find(e => e.evidence_id === 'evd_batch2_apollo_ind_inr');
+      evd.confidence = 'High';
+    },
+    /India suitability dimension 'INR_billing_status' is 'unknown' for prod_apollo and cannot have High confidence/i
+  );
+
+  // Scenario 35: Misattributed local data coverage on CRM / first-party workflow platform
+  runNegativeTest(
+    35,
+    'Misattributed local data coverage on CRM / first-party workflow platform',
+    (data) => {
+      const ind = data['india_suitability.json'].find(i => i.product_id === 'prod_customerio');
+      ind.India_data_coverage = 'Moderate (Global aggregation with India samples)';
+    },
+    /Product prod_customerio in category 'Marketing Automation and ABM' operates on first-party data; India_data_coverage must be 'Not applicable'/i
+  );
+
 } finally {
   // Clean up temporary directory
   try {
@@ -356,5 +498,6 @@ if (failedTests > 0) {
   process.exit(1);
 }
 
-console.log('\nAll 22 regression tests PASSED successfully!');
+console.log('\nAll 35 regression tests PASSED successfully!');
 process.exit(0);
+

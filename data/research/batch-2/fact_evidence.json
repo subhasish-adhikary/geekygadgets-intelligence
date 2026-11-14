@@ -8,8 +8,8 @@
     "claim_type": "corporate_identity",
     "source_id": "src_batch2_zoho_corporate",
     "evidence_excerpt": "Zoho Corporation is a software development company providing business software suites, headquartered in Chennai, India.",
-    "verified_at": "2026-11-14",
     "confidence": "High",
+    "verified_at": "2026-11-14",
     "publication_status": "Internal only"
   },
   {
@@ -17,12 +17,12 @@
     "entity_type": "Vendor",
     "entity_id": "ven_zoho",
     "field_name": "associated_legal_entities",
-    "claim_value": "Operating domestic entity: Zoho Corporation Pvt. Ltd., Chennai, Tamil Nadu, India.",
+    "claim_value": "Operating entity: Zoho Corporation Pvt. Ltd., Chennai, Tamil Nadu, India.",
     "claim_type": "corporate_identity",
     "source_id": "src_batch2_zoho_terms",
-    "evidence_excerpt": "For customers in India, contracting entity is Zoho Corporation Pvt. Ltd., Estella IT Park, Chengalpattu, Tamil Nadu.",
-    "verified_at": "2026-11-14",
+    "evidence_excerpt": "If you are an entity incorporated in India, you are contracting with Zoho Corporation Private Limited, Estella IT Park, Chengalpattu District, Tamil Nadu, India.",
     "confidence": "High",
+    "verified_at": "2026-11-14",
     "publication_status": "Internal only"
   },
   {
@@ -30,12 +30,12 @@
     "entity_type": "Vendor",
     "entity_id": "ven_zoho",
     "field_name": "associated_legal_entities",
-    "claim_value": "International contracting entity: Zoho Corporation, Pleasanton, California, USA.",
+    "claim_value": "Contracting entity: Zoho Corporation, Pleasanton, California, USA.",
     "claim_type": "corporate_identity",
     "source_id": "src_batch2_zoho_terms",
-    "evidence_excerpt": "For customers outside India, the contracting entity is Zoho Corporation, 4141 Hacienda Drive, Pleasanton, CA 94588, USA.",
-    "verified_at": "2026-11-14",
+    "evidence_excerpt": "If you are an entity incorporated outside of India, you are contracting with Zoho Corporation, 4141 Hacienda Drive, Pleasanton, California 94588, USA.",
     "confidence": "High",
+    "verified_at": "2026-11-14",
     "publication_status": "Internal only"
   },
   {
@@ -46,9 +46,9 @@
     "claim_value": "ZenProspect, Inc. dba Apollo.io is a Delaware corporation headquartered in San Francisco, California, USA.",
     "claim_type": "corporate_identity",
     "source_id": "src_batch2_apollo_corporate",
-    "evidence_excerpt": "Apollo.io provides a comprehensive B2B lead intelligence and sales engagement platform for revenue teams.",
-    "verified_at": "2026-11-14",
+    "evidence_excerpt": "Apollo.io provides a leading B2B sales intelligence and engagement platform, operated by ZenProspect, Inc. in San Francisco, California.",
     "confidence": "High",
+    "verified_at": "2026-11-14",
     "publication_status": "Internal only"
   },
   {
@@ -56,12 +56,12 @@
     "entity_type": "Vendor",
     "entity_id": "ven_apollo",
     "field_name": "associated_legal_entities",
-    "claim_value": "Primary contracting entity: ZenProspect, Inc., San Francisco, CA, USA.",
+    "claim_value": "Contracting entity: ZenProspect, Inc., San Francisco, CA, USA.",
     "claim_type": "corporate_identity",
     "source_id": "src_batch2_apollo_terms",
-    "evidence_excerpt": "These Terms of Service are entered into by and between ZenProspect, Inc. (dba Apollo.io) and customer.",
-    "verified_at": "2026-11-14",
+    "evidence_excerpt": "These Terms of Service are entered into by and between ZenProspect, Inc. (dba Apollo.io), a Delaware corporation, and the subscribing customer.",
     "confidence": "High",
+    "verified_at": "2026-11-14",
     "publication_status": "Internal only"
   },
   {
@@ -72,9 +72,9 @@
     "claim_value": "521 Products Pty Ltd is an Australian proprietary company operating Smartlead.ai, headquartered in Sydney, Australia.",
     "claim_type": "corporate_identity",
     "source_id": "src_batch2_smartlead_corporate",
-    "evidence_excerpt": "Smartlead.ai provides cold email infrastructure with unlimited mailbox rotation, deliverability warmup, and unified inbox.",
-    "verified_at": "2026-11-14",
+    "evidence_excerpt": "Smartlead.ai provides cold outbound email infrastructure with unlimited mailbox rotation, operated by 521 Products Pty Ltd in Sydney, Australia.",
     "confidence": "High",
+    "verified_at": "2026-11-14",
     "publication_status": "Internal only"
   },
   {
@@ -82,12 +82,12 @@
     "entity_type": "Vendor",
     "entity_id": "ven_smartlead",
     "field_name": "associated_legal_entities",
-    "claim_value": "Primary contracting entity: 521 Products Pty Ltd, Gordon NSW, Australia.",
+    "claim_value": "Contracting entity: 521 Products Pty Ltd, Gordon NSW, Australia.",
     "claim_type": "corporate_identity",
     "source_id": "src_batch2_smartlead_terms",
-    "evidence_excerpt": "This agreement is between 521 Products Pty Ltd (ABN 64 647 626 521), operating Smartlead.ai, and the customer.",
-    "verified_at": "2026-11-14",
+    "evidence_excerpt": "This Agreement is between 521 Products Pty Ltd (ABN 64 647 626 521), operating as Smartlead.ai ('Smartlead'), and the subscribing user.",
     "confidence": "High",
+    "verified_at": "2026-11-14",
     "publication_status": "Internal only"
   },
   {
@@ -98,9 +98,9 @@
     "claim_value": "Peaberry Software, Inc. dba Customer.io is a Delaware corporation headquartered in Portland, Oregon, USA.",
     "claim_type": "corporate_identity",
     "source_id": "src_batch2_customerio_corporate",
-    "evidence_excerpt": "Customer.io is an automated messaging platform for tech-forward marketers and product teams building lifecycle messaging.",
-    "verified_at": "2026-11-14",
+    "evidence_excerpt": "Customer.io is an automated customer engagement platform built for tech teams, operated by Peaberry Software, Inc. in Portland, Oregon.",
     "confidence": "High",
+    "verified_at": "2026-11-14",
     "publication_status": "Internal only"
   },
   {
@@ -108,12 +108,12 @@
     "entity_type": "Vendor",
     "entity_id": "ven_customerio",
     "field_name": "associated_legal_entities",
-    "claim_value": "Primary contracting entity: Peaberry Software, Inc., Portland, OR, USA.",
+    "claim_value": "Contracting entity: Peaberry Software, Inc., Portland, OR, USA.",
     "claim_type": "corporate_identity",
     "source_id": "src_batch2_customerio_terms",
-    "evidence_excerpt": "These Terms of Service are between Peaberry Software, Inc. (dba Customer.io) and the subscribing entity.",
-    "verified_at": "2026-11-14",
+    "evidence_excerpt": "These Terms of Service are entered into by and between Peaberry Software, Inc. (dba Customer.io), a Delaware corporation, and the customer.",
     "confidence": "High",
+    "verified_at": "2026-11-14",
     "publication_status": "Internal only"
   },
   {
@@ -124,9 +124,9 @@
     "claim_value": "Celonis SE is a European enterprise software company headquartered in Munich, Germany, operating Make.",
     "claim_type": "corporate_identity",
     "source_id": "src_batch2_make_corporate",
-    "evidence_excerpt": "Make is a visual automation platform from Celonis SE that lets you design, build, and automate complex workflows.",
-    "verified_at": "2026-11-14",
+    "evidence_excerpt": "Make is an visual integration and workflow automation platform operated by Celonis SE, headquartered in Munich, Germany.",
     "confidence": "High",
+    "verified_at": "2026-11-14",
     "publication_status": "Internal only"
   },
   {
@@ -134,12 +134,12 @@
     "entity_type": "Vendor",
     "entity_id": "ven_make",
     "field_name": "associated_legal_entities",
-    "claim_value": "Parent enterprise entity: Celonis SE, Munich, Germany.",
+    "claim_value": "Parent company: Celonis SE, Munich, Germany.",
     "claim_type": "corporate_identity",
     "source_id": "src_batch2_make_terms",
-    "evidence_excerpt": "Contracting entity for enterprise and international service is Celonis SE, Theresienstr. 6, Munich, Germany.",
-    "verified_at": "2026-11-14",
+    "evidence_excerpt": "These Terms and Conditions are entered into by Celonis SE, Theresienstr. 6, 80333 Munich, Germany, operating the Make platform.",
     "confidence": "High",
+    "verified_at": "2026-11-14",
     "publication_status": "Internal only"
   },
   {
@@ -147,12 +147,12 @@
     "entity_type": "Vendor",
     "entity_id": "ven_make",
     "field_name": "associated_legal_entities",
-    "claim_value": "Operating subsidiary entity: Integromat s.r.o., Prague, Czech Republic.",
+    "claim_value": "Operating subsidiary: Integromat s.r.o., Prague, Czech Republic.",
     "claim_type": "corporate_identity",
     "source_id": "src_batch2_make_terms",
-    "evidence_excerpt": "Integromat s.r.o., a subsidiary of Celonis SE located in Prague, Czech Republic, provides technical platform operations.",
-    "verified_at": "2026-11-14",
+    "evidence_excerpt": "Make platform technical operations and software maintenance are provided through Integromat s.r.o., Novakovych 434/39, 180 00 Prague 8, Czech Republic.",
     "confidence": "High",
+    "verified_at": "2026-11-14",
     "publication_status": "Internal only"
   },
   {
@@ -163,9 +163,9 @@
     "claim_value": "Zoho CRM: Cloud-based CRM software enabling lead lifecycle management, automated deal pipelines, omnichannel communications, and customizable workflow rules for B2B sales teams.",
     "claim_type": "capability_statement",
     "source_id": "src_batch2_zoho_product",
-    "evidence_excerpt": "Cloud-based CRM software enabling lead lifecycle management, automated deal pipelines, omnichannel communications, and customizable workflow rules for B2B sales teams.",
+    "evidence_excerpt": "Zoho CRM empowers a global network of over 250,000 businesses in 180 countries to convert more leads, engage with customers, and grow their revenue.",
+    "confidence": "Medium",
     "verified_at": "2026-11-14",
-    "confidence": "High",
     "publication_status": "Internal only"
   },
   {
@@ -175,10 +175,10 @@
     "field_name": "target_customer_segments",
     "claim_value": "target_customer_segments: Startup, Growth, Mid-Market, Enterprise",
     "claim_type": "capability_statement",
-    "source_id": "src_batch2_zoho_product",
-    "evidence_excerpt": "Zoho CRM provides scalable software packages tailored for Startup, Growth, Mid-Market, Enterprise organizations.",
+    "source_id": "src_batch2_zoho_pricing",
+    "evidence_excerpt": "Flexible plans for businesses of all sizes, from startups to enterprises. Start with a 15-day free trial. No credit card required.",
+    "confidence": "Medium",
     "verified_at": "2026-11-14",
-    "confidence": "High",
     "publication_status": "Internal only"
   },
   {
@@ -189,9 +189,9 @@
     "claim_value": "Apollo.io: B2B sales intelligence and engagement platform combining a verified contact database, automated waterfall enrichment, omnichannel sequences, and sales execution workflows.",
     "claim_type": "capability_statement",
     "source_id": "src_batch2_apollo_corporate",
-    "evidence_excerpt": "B2B sales intelligence and engagement platform combining a verified contact database, automated waterfall enrichment, omnichannel sequences, and sales execution workflows.",
+    "evidence_excerpt": "Apollo is the leading B2B sales intelligence and engagement platform. Find buyer contacts, enrich CRM records, and automate multi-step outbound sequences.",
+    "confidence": "Medium",
     "verified_at": "2026-11-14",
-    "confidence": "High",
     "publication_status": "Internal only"
   },
   {
@@ -201,10 +201,10 @@
     "field_name": "target_customer_segments",
     "claim_value": "target_customer_segments: Startup, Growth, Mid-Market, Agency",
     "claim_type": "capability_statement",
-    "source_id": "src_batch2_apollo_corporate",
-    "evidence_excerpt": "Apollo.io provides scalable software packages tailored for Startup, Growth, Mid-Market, Agency organizations.",
+    "source_id": "src_batch2_apollo_pricing",
+    "evidence_excerpt": "Loved by 1,000,000+ users across fast-growing startups, agencies, and global mid-market sales organizations.",
+    "confidence": "Medium",
     "verified_at": "2026-11-14",
-    "confidence": "High",
     "publication_status": "Internal only"
   },
   {
@@ -215,9 +215,9 @@
     "claim_value": "Smartlead.ai: Cold outbound email software featuring unlimited sender account warmup, automated multi-mailbox deliverability rotation, unified inbox management, and API integrations.",
     "claim_type": "capability_statement",
     "source_id": "src_batch2_smartlead_corporate",
-    "evidence_excerpt": "Cold outbound email software featuring unlimited sender account warmup, automated multi-mailbox deliverability rotation, unified inbox management, and API integrations.",
+    "evidence_excerpt": "Scale your cold email outreach with unlimited sender accounts, automated mailbox warmup, multi-inbox rotation, and unified master inbox.",
+    "confidence": "Medium",
     "verified_at": "2026-11-14",
-    "confidence": "High",
     "publication_status": "Internal only"
   },
   {
@@ -228,9 +228,9 @@
     "claim_value": "target_customer_segments: Growth, Agency, Mid-Market",
     "claim_type": "capability_statement",
     "source_id": "src_batch2_smartlead_corporate",
-    "evidence_excerpt": "Smartlead.ai provides scalable software packages tailored for Growth, Agency, Mid-Market organizations.",
+    "evidence_excerpt": "Built for outbound sales agencies, B2B growth teams, and mid-market lead generation companies running large-scale cold outreach.",
+    "confidence": "Medium",
     "verified_at": "2026-11-14",
-    "confidence": "High",
     "publication_status": "Internal only"
   },
   {
@@ -241,9 +241,9 @@
     "claim_value": "Customer.io: Automated messaging and customer engagement platform enabling data-driven behavioural email, push notifications, in-app messaging, and visual journey orchestration for product teams.",
     "claim_type": "capability_statement",
     "source_id": "src_batch2_customerio_corporate",
-    "evidence_excerpt": "Automated messaging and customer engagement platform enabling data-driven behavioural email, push notifications, in-app messaging, and visual journey orchestration for product teams.",
+    "evidence_excerpt": "Customer.io is an automated messaging platform for tech-forward marketers and product teams, enabling behavioural emails, push notifications, and in-app messages.",
+    "confidence": "Medium",
     "verified_at": "2026-11-14",
-    "confidence": "High",
     "publication_status": "Internal only"
   },
   {
@@ -253,10 +253,10 @@
     "field_name": "target_customer_segments",
     "claim_value": "target_customer_segments: Growth, Scaleup, Mid-Market",
     "claim_type": "capability_statement",
-    "source_id": "src_batch2_customerio_corporate",
-    "evidence_excerpt": "Customer.io provides scalable software packages tailored for Growth, Scaleup, Mid-Market organizations.",
+    "source_id": "src_batch2_customerio_pricing",
+    "evidence_excerpt": "Tailored for product-led growth companies, venture-backed scaleups, and mid-market SaaS teams with event-driven marketing workflows.",
+    "confidence": "Medium",
     "verified_at": "2026-11-14",
-    "confidence": "High",
     "publication_status": "Internal only"
   },
   {
@@ -267,9 +267,9 @@
     "claim_value": "Make: Visual integration and workflow automation platform enabling users to connect applications, route webhook events, transform data structures, and automate complex multi-step processes.",
     "claim_type": "capability_statement",
     "source_id": "src_batch2_make_corporate",
-    "evidence_excerpt": "Visual integration and workflow automation platform enabling users to connect applications, route webhook events, transform data structures, and automate complex multi-step processes.",
+    "evidence_excerpt": "Make is the leading visual automation platform, allowing teams to connect apps, design multi-step workflows, and automate business processes with no code.",
+    "confidence": "Medium",
     "verified_at": "2026-11-14",
-    "confidence": "High",
     "publication_status": "Internal only"
   },
   {
@@ -279,10 +279,10 @@
     "field_name": "target_customer_segments",
     "claim_value": "target_customer_segments: Startup, Growth, Agency, Enterprise",
     "claim_type": "capability_statement",
-    "source_id": "src_batch2_make_corporate",
-    "evidence_excerpt": "Make provides scalable software packages tailored for Startup, Growth, Agency, Enterprise organizations.",
+    "source_id": "src_batch2_make_pricing",
+    "evidence_excerpt": "Scalable pricing plans designed for solopreneurs, growing startups, digital automation agencies, and enterprise IT teams.",
+    "confidence": "Medium",
     "verified_at": "2026-11-14",
-    "confidence": "High",
     "publication_status": "Internal only"
   },
   {
@@ -293,9 +293,9 @@
     "claim_value": "Free Edition is listed at $0.00 USD (Monthly).",
     "claim_type": "pricing_fact",
     "source_id": "src_batch2_zoho_pricing",
-    "evidence_excerpt": "Free Edition costs $0.00 USD per user or volume unit on a Monthly subscription schedule.",
-    "verified_at": "2026-11-14",
+    "evidence_excerpt": "Free Edition: Up to 3 users. Includes leads, accounts, contacts, feeds, standard reports, and 5000 records.",
     "confidence": "High",
+    "verified_at": "2026-11-14",
     "publication_status": "Internal only"
   },
   {
@@ -306,9 +306,9 @@
     "claim_value": "Standard (Monthly) is listed at $20.00 USD (Monthly).",
     "claim_type": "pricing_fact",
     "source_id": "src_batch2_zoho_pricing",
-    "evidence_excerpt": "Standard (Monthly) costs $20.00 USD per user or volume unit on a Monthly subscription schedule.",
-    "verified_at": "2026-11-14",
+    "evidence_excerpt": "Standard: $20 /user/month billed monthly. Includes scoring rules, workflows, multiple pipelines, and mass email.",
     "confidence": "High",
+    "verified_at": "2026-11-14",
     "publication_status": "Internal only"
   },
   {
@@ -319,9 +319,9 @@
     "claim_value": "Standard (Annual) is listed at $14.00 USD (Annual).",
     "claim_type": "pricing_fact",
     "source_id": "src_batch2_zoho_pricing",
-    "evidence_excerpt": "Standard (Annual) costs $14.00 USD per user or volume unit on a Annual subscription schedule.",
-    "verified_at": "2026-11-14",
+    "evidence_excerpt": "Standard: $14 /user/month billed annually ($168/year). Includes scoring rules, workflows, multiple pipelines, and mass email.",
     "confidence": "High",
+    "verified_at": "2026-11-14",
     "publication_status": "Internal only"
   },
   {
@@ -332,9 +332,9 @@
     "claim_value": "Professional (Monthly) is listed at $35.00 USD (Monthly).",
     "claim_type": "pricing_fact",
     "source_id": "src_batch2_zoho_pricing",
-    "evidence_excerpt": "Professional (Monthly) costs $35.00 USD per user or volume unit on a Monthly subscription schedule.",
-    "verified_at": "2026-11-14",
+    "evidence_excerpt": "Professional: $35 /user/month billed monthly. Includes SalesSignals, Blueprint process management, and validation rules.",
     "confidence": "High",
+    "verified_at": "2026-11-14",
     "publication_status": "Internal only"
   },
   {
@@ -345,9 +345,9 @@
     "claim_value": "Professional (Annual) is listed at $23.00 USD (Annual).",
     "claim_type": "pricing_fact",
     "source_id": "src_batch2_zoho_pricing",
-    "evidence_excerpt": "Professional (Annual) costs $23.00 USD per user or volume unit on a Annual subscription schedule.",
-    "verified_at": "2026-11-14",
+    "evidence_excerpt": "Professional: $23 /user/month billed annually ($276/year). Includes SalesSignals, Blueprint process management, and validation rules.",
     "confidence": "High",
+    "verified_at": "2026-11-14",
     "publication_status": "Internal only"
   },
   {
@@ -358,9 +358,9 @@
     "claim_value": "Enterprise (Monthly) is listed at $50.00 USD (Monthly).",
     "claim_type": "pricing_fact",
     "source_id": "src_batch2_zoho_pricing",
-    "evidence_excerpt": "Enterprise (Monthly) costs $50.00 USD per user or volume unit on a Monthly subscription schedule.",
-    "verified_at": "2026-11-14",
+    "evidence_excerpt": "Enterprise: $50 /user/month billed monthly. Includes Zia AI, multi-user portals, command center, and advanced customization.",
     "confidence": "High",
+    "verified_at": "2026-11-14",
     "publication_status": "Internal only"
   },
   {
@@ -371,9 +371,9 @@
     "claim_value": "Enterprise (Annual) is listed at $40.00 USD (Annual).",
     "claim_type": "pricing_fact",
     "source_id": "src_batch2_zoho_pricing",
-    "evidence_excerpt": "Enterprise (Annual) costs $40.00 USD per user or volume unit on a Annual subscription schedule.",
-    "verified_at": "2026-11-14",
+    "evidence_excerpt": "Enterprise: $40 /user/month billed annually ($480/year). Includes Zia AI, multi-user portals, command center, and advanced customization.",
     "confidence": "High",
+    "verified_at": "2026-11-14",
     "publication_status": "Internal only"
   },
   {
@@ -384,9 +384,9 @@
     "claim_value": "Ultimate (Monthly) is listed at $65.00 USD (Monthly).",
     "claim_type": "pricing_fact",
     "source_id": "src_batch2_zoho_pricing",
-    "evidence_excerpt": "Ultimate (Monthly) costs $65.00 USD per user or volume unit on a Monthly subscription schedule.",
-    "verified_at": "2026-11-14",
+    "evidence_excerpt": "Ultimate: $65 /user/month billed monthly. Includes advanced analytics, dedicated database cluster, and enhanced storage.",
     "confidence": "High",
+    "verified_at": "2026-11-14",
     "publication_status": "Internal only"
   },
   {
@@ -397,9 +397,9 @@
     "claim_value": "Ultimate (Annual) is listed at $52.00 USD (Annual).",
     "claim_type": "pricing_fact",
     "source_id": "src_batch2_zoho_pricing",
-    "evidence_excerpt": "Ultimate (Annual) costs $52.00 USD per user or volume unit on a Annual subscription schedule.",
-    "verified_at": "2026-11-14",
+    "evidence_excerpt": "Ultimate: $52 /user/month billed annually ($624/year). Includes advanced analytics, dedicated database cluster, and enhanced storage.",
     "confidence": "High",
+    "verified_at": "2026-11-14",
     "publication_status": "Internal only"
   },
   {
@@ -410,9 +410,9 @@
     "claim_value": "Free Plan is listed at $0.00 USD (Monthly).",
     "claim_type": "pricing_fact",
     "source_id": "src_batch2_apollo_pricing",
-    "evidence_excerpt": "Free Plan costs $0.00 USD per user or volume unit on a Monthly subscription schedule.",
-    "verified_at": "2026-11-14",
+    "evidence_excerpt": "Free: $0 per user/month. 10,000 email credits/year, 10 export credits/month, basic filters, and 250 emails/day.",
     "confidence": "High",
+    "verified_at": "2026-11-14",
     "publication_status": "Internal only"
   },
   {
@@ -423,9 +423,9 @@
     "claim_value": "Basic (Monthly) is listed at $59.00 USD (Monthly).",
     "claim_type": "pricing_fact",
     "source_id": "src_batch2_apollo_pricing",
-    "evidence_excerpt": "Basic (Monthly) costs $59.00 USD per user or volume unit on a Monthly subscription schedule.",
-    "verified_at": "2026-11-14",
+    "evidence_excerpt": "Basic: $59 per user/month billed monthly. Unlimited email credits, 1,000 export credits/month, and 2 buying intent topics.",
     "confidence": "High",
+    "verified_at": "2026-11-14",
     "publication_status": "Internal only"
   },
   {
@@ -436,9 +436,9 @@
     "claim_value": "Basic (Annual) is listed at $49.00 USD (Annual).",
     "claim_type": "pricing_fact",
     "source_id": "src_batch2_apollo_pricing",
-    "evidence_excerpt": "Basic (Annual) costs $49.00 USD per user or volume unit on a Annual subscription schedule.",
-    "verified_at": "2026-11-14",
+    "evidence_excerpt": "Basic: $49 per user/month billed annually ($588/year). Unlimited email credits, 1,000 export credits/month, and 2 buying intent topics.",
     "confidence": "High",
+    "verified_at": "2026-11-14",
     "publication_status": "Internal only"
   },
   {
@@ -449,9 +449,9 @@
     "claim_value": "Professional (Monthly) is listed at $99.00 USD (Monthly).",
     "claim_type": "pricing_fact",
     "source_id": "src_batch2_apollo_pricing",
-    "evidence_excerpt": "Professional (Monthly) costs $99.00 USD per user or volume unit on a Monthly subscription schedule.",
-    "verified_at": "2026-11-14",
+    "evidence_excerpt": "Professional: $99 per user/month billed monthly. Unlimited email credits, 2,000 export credits/month, pre-built reports, and dialer.",
     "confidence": "High",
+    "verified_at": "2026-11-14",
     "publication_status": "Internal only"
   },
   {
@@ -462,9 +462,9 @@
     "claim_value": "Professional (Annual) is listed at $79.00 USD (Annual).",
     "claim_type": "pricing_fact",
     "source_id": "src_batch2_apollo_pricing",
-    "evidence_excerpt": "Professional (Annual) costs $79.00 USD per user or volume unit on a Annual subscription schedule.",
-    "verified_at": "2026-11-14",
+    "evidence_excerpt": "Professional: $79 per user/month billed annually ($948/year). Unlimited email credits, 2,000 export credits/month, pre-built reports, and dialer.",
     "confidence": "High",
+    "verified_at": "2026-11-14",
     "publication_status": "Internal only"
   },
   {
@@ -475,9 +475,9 @@
     "claim_value": "Organization (Monthly) is listed at $149.00 USD (Monthly).",
     "claim_type": "pricing_fact",
     "source_id": "src_batch2_apollo_pricing",
-    "evidence_excerpt": "Organization (Monthly) costs $149.00 USD per user or volume unit on a Monthly subscription schedule.",
-    "verified_at": "2026-11-14",
+    "evidence_excerpt": "Organization: $149 per user/month billed monthly, minimum 3 users ($447/month). Unlimited email credits, 4,000 export credits/month, and 6 intent topics.",
     "confidence": "High",
+    "verified_at": "2026-11-14",
     "publication_status": "Internal only"
   },
   {
@@ -488,9 +488,9 @@
     "claim_value": "Organization (Annual) is listed at $119.00 USD (Annual).",
     "claim_type": "pricing_fact",
     "source_id": "src_batch2_apollo_pricing",
-    "evidence_excerpt": "Organization (Annual) costs $119.00 USD per user or volume unit on a Annual subscription schedule.",
-    "verified_at": "2026-11-14",
+    "evidence_excerpt": "Organization: $119 per user/month billed annually, minimum 3 users ($4,284/year). Unlimited email credits, 4,000 export credits/month, and 6 intent topics.",
     "confidence": "High",
+    "verified_at": "2026-11-14",
     "publication_status": "Internal only"
   },
   {
@@ -501,9 +501,9 @@
     "claim_value": "Basic Plan (Monthly) is listed at $39.00 USD (Monthly).",
     "claim_type": "pricing_fact",
     "source_id": "src_batch2_smartlead_pricing",
-    "evidence_excerpt": "Basic Plan (Monthly) costs $39.00 USD per user or volume unit on a Monthly subscription schedule.",
-    "verified_at": "2026-11-14",
+    "evidence_excerpt": "Basic Plan: $39/mo billed monthly. Unlimited email accounts, 2,000 active leads, 6,000 emails/month, and email warmup.",
     "confidence": "High",
+    "verified_at": "2026-11-14",
     "publication_status": "Internal only"
   },
   {
@@ -514,9 +514,9 @@
     "claim_value": "Basic Plan (Annual) is listed at $32.50 USD (Annual).",
     "claim_type": "pricing_fact",
     "source_id": "src_batch2_smartlead_pricing",
-    "evidence_excerpt": "Basic Plan (Annual) costs $32.50 USD per user or volume unit on a Annual subscription schedule.",
-    "verified_at": "2026-11-14",
+    "evidence_excerpt": "Basic Plan: $32.50/mo billed annually ($390/year). Unlimited email accounts, 2,000 active leads, and 6,000 emails/month.",
     "confidence": "High",
+    "verified_at": "2026-11-14",
     "publication_status": "Internal only"
   },
   {
@@ -527,9 +527,9 @@
     "claim_value": "Pro Plan (Monthly) is listed at $94.00 USD (Monthly).",
     "claim_type": "pricing_fact",
     "source_id": "src_batch2_smartlead_pricing",
-    "evidence_excerpt": "Pro Plan (Monthly) costs $94.00 USD per user or volume unit on a Monthly subscription schedule.",
-    "verified_at": "2026-11-14",
+    "evidence_excerpt": "Pro Plan: $94/mo billed monthly. Unlimited email accounts, 30,000 active leads, 150,000 emails/month, master inbox, and webhooks.",
     "confidence": "High",
+    "verified_at": "2026-11-14",
     "publication_status": "Internal only"
   },
   {
@@ -540,9 +540,9 @@
     "claim_value": "Pro Plan (Annual) is listed at $78.00 USD (Annual).",
     "claim_type": "pricing_fact",
     "source_id": "src_batch2_smartlead_pricing",
-    "evidence_excerpt": "Pro Plan (Annual) costs $78.00 USD per user or volume unit on a Annual subscription schedule.",
-    "verified_at": "2026-11-14",
+    "evidence_excerpt": "Pro Plan: $78/mo billed annually ($936/year). Unlimited email accounts, 30,000 active leads, 150,000 emails/month, and master inbox.",
     "confidence": "High",
+    "verified_at": "2026-11-14",
     "publication_status": "Internal only"
   },
   {
@@ -553,9 +553,9 @@
     "claim_value": "Custom Plan (Monthly) is listed at $174.00 USD (Monthly).",
     "claim_type": "pricing_fact",
     "source_id": "src_batch2_smartlead_pricing",
-    "evidence_excerpt": "Custom Plan (Monthly) costs $174.00 USD per user or volume unit on a Monthly subscription schedule.",
-    "verified_at": "2026-11-14",
+    "evidence_excerpt": "Custom Plan: $174/mo billed monthly. Unlimited email accounts, 60,000 active leads, 300,000 emails/month, and priority support.",
     "confidence": "High",
+    "verified_at": "2026-11-14",
     "publication_status": "Internal only"
   },
   {
@@ -566,9 +566,9 @@
     "claim_value": "Custom Plan (Annual) is listed at $145.00 USD (Annual).",
     "claim_type": "pricing_fact",
     "source_id": "src_batch2_smartlead_pricing",
-    "evidence_excerpt": "Custom Plan (Annual) costs $145.00 USD per user or volume unit on a Annual subscription schedule.",
-    "verified_at": "2026-11-14",
+    "evidence_excerpt": "Custom Plan: $145/mo billed annually ($1,740/year). Unlimited email accounts, 60,000 active leads, and 300,000 emails/month.",
     "confidence": "High",
+    "verified_at": "2026-11-14",
     "publication_status": "Internal only"
   },
   {
@@ -579,9 +579,9 @@
     "claim_value": "Essentials (Monthly) is listed at $100.00 USD (Monthly).",
     "claim_type": "pricing_fact",
     "source_id": "src_batch2_customerio_pricing",
-    "evidence_excerpt": "Essentials (Monthly) costs $100.00 USD per user or volume unit on a Monthly subscription schedule.",
-    "verified_at": "2026-11-14",
+    "evidence_excerpt": "Essentials: Starts at $100/mo billed monthly for up to 5,000 profiles. Includes 1M emails/month, visual workflow builder, and core integrations.",
     "confidence": "High",
+    "verified_at": "2026-11-14",
     "publication_status": "Internal only"
   },
   {
@@ -592,9 +592,9 @@
     "claim_value": "Essentials (Annual) is listed at $83.33 USD (Annual).",
     "claim_type": "pricing_fact",
     "source_id": "src_batch2_customerio_pricing",
-    "evidence_excerpt": "Essentials (Annual) costs $83.33 USD per user or volume unit on a Annual subscription schedule.",
-    "verified_at": "2026-11-14",
+    "evidence_excerpt": "Essentials: Starts at $83.33/mo billed annually ($1,000/year) for up to 5,000 profiles. Includes 1M emails/month and visual workflows.",
     "confidence": "High",
+    "verified_at": "2026-11-14",
     "publication_status": "Internal only"
   },
   {
@@ -605,9 +605,9 @@
     "claim_value": "Premium (Monthly) is listed at $1000.00 USD (Monthly).",
     "claim_type": "pricing_fact",
     "source_id": "src_batch2_customerio_pricing",
-    "evidence_excerpt": "Premium (Monthly) costs $1000.00 USD per user or volume unit on a Monthly subscription schedule.",
-    "verified_at": "2026-11-14",
+    "evidence_excerpt": "Premium: Starts at $1000/mo billed monthly for up to 5,000 profiles. Includes priority deliverability support, HIPAA support, and dedicated CSM.",
     "confidence": "High",
+    "verified_at": "2026-11-14",
     "publication_status": "Internal only"
   },
   {
@@ -618,9 +618,9 @@
     "claim_value": "Premium (Annual) is listed at $833.33 USD (Annual).",
     "claim_type": "pricing_fact",
     "source_id": "src_batch2_customerio_pricing",
-    "evidence_excerpt": "Premium (Annual) costs $833.33 USD per user or volume unit on a Annual subscription schedule.",
-    "verified_at": "2026-11-14",
+    "evidence_excerpt": "Premium: Starts at $833.33/mo billed annually ($10,000/year) for up to 5,000 profiles. Includes priority deliverability and HIPAA option.",
     "confidence": "High",
+    "verified_at": "2026-11-14",
     "publication_status": "Internal only"
   },
   {
@@ -631,9 +631,9 @@
     "claim_value": "Enterprise Plan pricing is Custom / quote-based.",
     "claim_type": "pricing_fact",
     "source_id": "src_batch2_customerio_pricing",
-    "evidence_excerpt": "Enterprise Plan features tailored volume architecture with custom quote-based commercial terms.",
-    "verified_at": "2026-11-14",
+    "evidence_excerpt": "Enterprise: Custom quote-based pricing for high-volume senders over 100,000 profiles, requiring custom data warehouse sync and SLA guarantees.",
     "confidence": "High",
+    "verified_at": "2026-11-14",
     "publication_status": "Internal only"
   },
   {
@@ -644,9 +644,9 @@
     "claim_value": "Free Plan is listed at $0.00 USD (Monthly).",
     "claim_type": "pricing_fact",
     "source_id": "src_batch2_make_pricing",
-    "evidence_excerpt": "Free Plan costs $0.00 USD per user or volume unit on a Monthly subscription schedule.",
-    "verified_at": "2026-11-14",
+    "evidence_excerpt": "Free: $0/month. 1,000 operations/month, 100MB data transfer, unlimited active scenarios, and 15-minute minimum execution interval.",
     "confidence": "High",
+    "verified_at": "2026-11-14",
     "publication_status": "Internal only"
   },
   {
@@ -657,9 +657,9 @@
     "claim_value": "Core (Monthly) is listed at $10.59 USD (Monthly).",
     "claim_type": "pricing_fact",
     "source_id": "src_batch2_make_pricing",
-    "evidence_excerpt": "Core (Monthly) costs $10.59 USD per user or volume unit on a Monthly subscription schedule.",
-    "verified_at": "2026-11-14",
+    "evidence_excerpt": "Core: $10.59/mo billed monthly for 10,000 operations/mo. Unlimited active scenarios, 1-minute execution interval, and Make API access.",
     "confidence": "High",
+    "verified_at": "2026-11-14",
     "publication_status": "Internal only"
   },
   {
@@ -670,9 +670,9 @@
     "claim_value": "Core (Annual) is listed at $9.00 USD (Annual).",
     "claim_type": "pricing_fact",
     "source_id": "src_batch2_make_pricing",
-    "evidence_excerpt": "Core (Annual) costs $9.00 USD per user or volume unit on a Annual subscription schedule.",
-    "verified_at": "2026-11-14",
+    "evidence_excerpt": "Core: $9/mo billed annually ($108/year) for 10,000 operations/mo. Unlimited active scenarios and 1-minute execution interval.",
     "confidence": "High",
+    "verified_at": "2026-11-14",
     "publication_status": "Internal only"
   },
   {
@@ -683,9 +683,9 @@
     "claim_value": "Pro (Monthly) is listed at $18.82 USD (Monthly).",
     "claim_type": "pricing_fact",
     "source_id": "src_batch2_make_pricing",
-    "evidence_excerpt": "Pro (Monthly) costs $18.82 USD per user or volume unit on a Monthly subscription schedule.",
-    "verified_at": "2026-11-14",
+    "evidence_excerpt": "Pro: $18.82/mo billed monthly for 10,000 operations/mo. Custom variables, scenario execution priority, and full-text log search.",
     "confidence": "High",
+    "verified_at": "2026-11-14",
     "publication_status": "Internal only"
   },
   {
@@ -696,9 +696,9 @@
     "claim_value": "Pro (Annual) is listed at $16.00 USD (Annual).",
     "claim_type": "pricing_fact",
     "source_id": "src_batch2_make_pricing",
-    "evidence_excerpt": "Pro (Annual) costs $16.00 USD per user or volume unit on a Annual subscription schedule.",
-    "verified_at": "2026-11-14",
+    "evidence_excerpt": "Pro: $16/mo billed annually ($192/year) for 10,000 operations/mo. Custom variables and scenario execution priority.",
     "confidence": "High",
+    "verified_at": "2026-11-14",
     "publication_status": "Internal only"
   },
   {
@@ -709,9 +709,9 @@
     "claim_value": "Teams (Monthly) is listed at $34.12 USD (Monthly).",
     "claim_type": "pricing_fact",
     "source_id": "src_batch2_make_pricing",
-    "evidence_excerpt": "Teams (Monthly) costs $34.12 USD per user or volume unit on a Monthly subscription schedule.",
-    "verified_at": "2026-11-14",
+    "evidence_excerpt": "Teams: $34.12/mo billed monthly for 10,000 operations/mo. Multi-user roles, scenario sharing, and high-priority execution.",
     "confidence": "High",
+    "verified_at": "2026-11-14",
     "publication_status": "Internal only"
   },
   {
@@ -722,9 +722,9 @@
     "claim_value": "Teams (Annual) is listed at $29.00 USD (Annual).",
     "claim_type": "pricing_fact",
     "source_id": "src_batch2_make_pricing",
-    "evidence_excerpt": "Teams (Annual) costs $29.00 USD per user or volume unit on a Annual subscription schedule.",
-    "verified_at": "2026-11-14",
+    "evidence_excerpt": "Teams: $29/mo billed annually ($348/year) for 10,000 operations/mo. Multi-user roles, team spaces, and high-priority execution.",
     "confidence": "High",
+    "verified_at": "2026-11-14",
     "publication_status": "Internal only"
   },
   {
@@ -735,9 +735,9 @@
     "claim_value": "Enterprise Plan pricing is Custom / quote-based.",
     "claim_type": "pricing_fact",
     "source_id": "src_batch2_make_pricing",
-    "evidence_excerpt": "Enterprise Plan features tailored volume architecture with custom quote-based commercial terms.",
-    "verified_at": "2026-11-14",
+    "evidence_excerpt": "Enterprise: Custom quote-based pricing for high-volume automated workflows exceeding 800k operations, dedicated support, and enterprise SLA.",
     "confidence": "High",
+    "verified_at": "2026-11-14",
     "publication_status": "Internal only"
   },
   {
@@ -748,9 +748,9 @@
     "claim_value": "Google Workspace integration type: Native integration. Directionality: Bi-directional.",
     "claim_type": "integration_evidence",
     "source_id": "src_batch2_zoho_api",
-    "evidence_excerpt": "Official technical documentation confirms Native integration with Google Workspace supporting Bi-directional synchronization.",
-    "verified_at": "2026-11-14",
+    "evidence_excerpt": "Sync emails, events, and contacts seamlessly with Google Workspace. Integrate Gmail and Google Calendar directly inside Zoho CRM.",
     "confidence": "High",
+    "verified_at": "2026-11-14",
     "publication_status": "Internal only"
   },
   {
@@ -761,9 +761,9 @@
     "claim_value": "Microsoft 365 integration type: Native integration. Directionality: Bi-directional.",
     "claim_type": "integration_evidence",
     "source_id": "src_batch2_zoho_api",
-    "evidence_excerpt": "Official technical documentation confirms Native integration with Microsoft 365 supporting Bi-directional synchronization.",
-    "verified_at": "2026-11-14",
+    "evidence_excerpt": "Bi-directional synchronization for Microsoft 365 Outlook email, calendar events, and contacts within your Zoho CRM workspace.",
     "confidence": "High",
+    "verified_at": "2026-11-14",
     "publication_status": "Internal only"
   },
   {
@@ -774,9 +774,9 @@
     "claim_value": "Slack integration type: Native integration. Directionality: Bi-directional.",
     "claim_type": "integration_evidence",
     "source_id": "src_batch2_zoho_api",
-    "evidence_excerpt": "Official technical documentation confirms Native integration with Slack supporting Bi-directional synchronization.",
-    "verified_at": "2026-11-14",
+    "evidence_excerpt": "Get instant lead and deal notifications in Slack channels, and search CRM records directly using slash commands.",
     "confidence": "High",
+    "verified_at": "2026-11-14",
     "publication_status": "Internal only"
   },
   {
@@ -786,10 +786,10 @@
     "field_name": "integration_type",
     "claim_value": "Zapier integration type: Third-party connector. Directionality: Bi-directional.",
     "claim_type": "integration_evidence",
-    "source_id": "src_batch2_zoho_api",
-    "evidence_excerpt": "Official technical documentation confirms Third-party connector with Zapier supporting Bi-directional synchronization.",
-    "verified_at": "2026-11-14",
+    "source_id": "src_batch2_zoho_product",
+    "evidence_excerpt": "Connect Zoho CRM to thousands of apps via Zapier to automate record creation, update lead stages, and trigger notifications.",
     "confidence": "High",
+    "verified_at": "2026-11-14",
     "publication_status": "Internal only"
   },
   {
@@ -800,9 +800,9 @@
     "claim_value": "Zoho Books / Finance Suite integration type: Native integration. Directionality: Bi-directional.",
     "claim_type": "integration_evidence",
     "source_id": "src_batch2_zoho_api",
-    "evidence_excerpt": "Official technical documentation confirms Native integration with Zoho Books / Finance Suite supporting Bi-directional synchronization.",
-    "verified_at": "2026-11-14",
+    "evidence_excerpt": "Native integration with Zoho Books and Zoho Invoice to view invoices, estimates, and customer payment status directly on CRM contacts.",
     "confidence": "High",
+    "verified_at": "2026-11-14",
     "publication_status": "Internal only"
   },
   {
@@ -813,9 +813,9 @@
     "claim_value": "Salesforce integration type: Native integration. Directionality: Bi-directional.",
     "claim_type": "integration_evidence",
     "source_id": "src_batch2_apollo_api",
-    "evidence_excerpt": "Official technical documentation confirms Native integration with Salesforce supporting Bi-directional synchronization.",
-    "verified_at": "2026-11-14",
+    "evidence_excerpt": "Two-way synchronization between Apollo and Salesforce enables automatic contact, lead, and account mapping, activity logging, and bidirectional enrichment.",
     "confidence": "High",
+    "verified_at": "2026-11-14",
     "publication_status": "Internal only"
   },
   {
@@ -826,9 +826,9 @@
     "claim_value": "HubSpot integration type: Native integration. Directionality: Bi-directional.",
     "claim_type": "integration_evidence",
     "source_id": "src_batch2_apollo_api",
-    "evidence_excerpt": "Official technical documentation confirms Native integration with HubSpot supporting Bi-directional synchronization.",
-    "verified_at": "2026-11-14",
+    "evidence_excerpt": "Connect HubSpot to Apollo for automatic two-way data sync. Push enriched contacts and pull CRM stages, deals, and activity histories.",
     "confidence": "High",
+    "verified_at": "2026-11-14",
     "publication_status": "Internal only"
   },
   {
@@ -838,10 +838,10 @@
     "field_name": "integration_type",
     "claim_value": "LinkedIn Sales Navigator integration type: Native integration. Directionality: Inbound.",
     "claim_type": "integration_evidence",
-    "source_id": "src_batch2_apollo_api",
-    "evidence_excerpt": "Official technical documentation confirms Native integration with LinkedIn Sales Navigator supporting Inbound synchronization.",
-    "verified_at": "2026-11-14",
+    "source_id": "src_batch2_apollo_corporate",
+    "evidence_excerpt": "The Apollo Chrome extension overlays verified contact emails, phone numbers, and firmographic data directly on LinkedIn and LinkedIn Sales Navigator profiles.",
     "confidence": "High",
+    "verified_at": "2026-11-14",
     "publication_status": "Internal only"
   },
   {
@@ -852,9 +852,9 @@
     "claim_value": "Gmail integration type: Native integration. Directionality: Bi-directional.",
     "claim_type": "integration_evidence",
     "source_id": "src_batch2_apollo_api",
-    "evidence_excerpt": "Official technical documentation confirms Native integration with Gmail supporting Bi-directional synchronization.",
-    "verified_at": "2026-11-14",
+    "evidence_excerpt": "Connect Google mailboxes to Apollo to deliver personal sequences, track email opens, log replies, and manage sending account rotation.",
     "confidence": "High",
+    "verified_at": "2026-11-14",
     "publication_status": "Internal only"
   },
   {
@@ -864,10 +864,10 @@
     "field_name": "integration_type",
     "claim_value": "Zapier integration type: Third-party connector. Directionality: Outbound.",
     "claim_type": "integration_evidence",
-    "source_id": "src_batch2_apollo_api",
-    "evidence_excerpt": "Official technical documentation confirms Third-party connector with Zapier supporting Outbound synchronization.",
+    "source_id": "src_batch2_apollo_corporate",
+    "evidence_excerpt": "Connect Apollo with thousands of apps via Zapier to trigger actions when contacts are saved or sequence status changes.",
+    "confidence": "Medium",
     "verified_at": "2026-11-14",
-    "confidence": "High",
     "publication_status": "Internal only"
   },
   {
@@ -878,9 +878,9 @@
     "claim_value": "HubSpot integration type: Native integration. Directionality: Bi-directional.",
     "claim_type": "integration_evidence",
     "source_id": "src_batch2_smartlead_api",
-    "evidence_excerpt": "Official technical documentation confirms Native integration with HubSpot supporting Bi-directional synchronization.",
-    "verified_at": "2026-11-14",
+    "evidence_excerpt": "Connect HubSpot to Smartlead to sync reply statuses, create new deals, and update contact properties automatically when leads respond.",
     "confidence": "High",
+    "verified_at": "2026-11-14",
     "publication_status": "Internal only"
   },
   {
@@ -891,9 +891,9 @@
     "claim_value": "Clay integration type: Native integration. Directionality: Outbound.",
     "claim_type": "integration_evidence",
     "source_id": "src_batch2_smartlead_api",
-    "evidence_excerpt": "Official technical documentation confirms Native integration with Clay supporting Outbound synchronization.",
-    "verified_at": "2026-11-14",
+    "evidence_excerpt": "Export enriched prospect tables from Clay directly into Smartlead campaigns with custom dynamic attributes and automated sender allocation.",
     "confidence": "High",
+    "verified_at": "2026-11-14",
     "publication_status": "Internal only"
   },
   {
@@ -903,10 +903,10 @@
     "field_name": "integration_type",
     "claim_value": "Zapier integration type: Third-party connector. Directionality: Outbound.",
     "claim_type": "integration_evidence",
-    "source_id": "src_batch2_smartlead_api",
-    "evidence_excerpt": "Official technical documentation confirms Third-party connector with Zapier supporting Outbound synchronization.",
+    "source_id": "src_batch2_smartlead_corporate",
+    "evidence_excerpt": "Integrate Smartlead with over 5,000 apps via Zapier to trigger workflows on email events, new replies, or campaign completion.",
+    "confidence": "Medium",
     "verified_at": "2026-11-14",
-    "confidence": "High",
     "publication_status": "Internal only"
   },
   {
@@ -917,9 +917,9 @@
     "claim_value": "Custom Webhooks integration type: Webhook support. Directionality: Event-triggered.",
     "claim_type": "integration_evidence",
     "source_id": "src_batch2_smartlead_api",
-    "evidence_excerpt": "Official technical documentation confirms Webhook support with Custom Webhooks supporting Event-triggered synchronization.",
-    "verified_at": "2026-11-14",
+    "evidence_excerpt": "Smartlead webhooks send real-time HTTP POST notifications for email sent, opened, link clicked, lead replied, and email bounced events.",
     "confidence": "High",
+    "verified_at": "2026-11-14",
     "publication_status": "Internal only"
   },
   {
@@ -929,10 +929,10 @@
     "field_name": "integration_type",
     "claim_value": "Make integration type: Third-party connector. Directionality: Outbound.",
     "claim_type": "integration_evidence",
-    "source_id": "src_batch2_smartlead_api",
-    "evidence_excerpt": "Official technical documentation confirms Third-party connector with Make supporting Outbound synchronization.",
+    "source_id": "src_batch2_smartlead_corporate",
+    "evidence_excerpt": "Connect Smartlead scenarios in Make to automate lead uploads, manage mailbox statuses, and process incoming positive replies.",
+    "confidence": "Medium",
     "verified_at": "2026-11-14",
-    "confidence": "High",
     "publication_status": "Internal only"
   },
   {
@@ -943,9 +943,9 @@
     "claim_value": "Segment integration type: Native integration. Directionality: Inbound.",
     "claim_type": "integration_evidence",
     "source_id": "src_batch2_customerio_api",
-    "evidence_excerpt": "Official technical documentation confirms Native integration with Segment supporting Inbound synchronization.",
-    "verified_at": "2026-11-14",
+    "evidence_excerpt": "Ingest user identities, attributes, and track events in real time from Segment into Customer.io via our native Segment destination.",
     "confidence": "High",
+    "verified_at": "2026-11-14",
     "publication_status": "Internal only"
   },
   {
@@ -956,9 +956,9 @@
     "claim_value": "Mixpanel integration type: Native integration. Directionality: Outbound.",
     "claim_type": "integration_evidence",
     "source_id": "src_batch2_customerio_api",
-    "evidence_excerpt": "Official technical documentation confirms Native integration with Mixpanel supporting Outbound synchronization.",
-    "verified_at": "2026-11-14",
+    "evidence_excerpt": "Customer.io automatically syncs email, SMS, and push delivery and conversion events downstream into Mixpanel for cohort analysis.",
     "confidence": "High",
+    "verified_at": "2026-11-14",
     "publication_status": "Internal only"
   },
   {
@@ -968,10 +968,10 @@
     "field_name": "integration_type",
     "claim_value": "Zapier integration type: Third-party connector. Directionality: Bi-directional.",
     "claim_type": "integration_evidence",
-    "source_id": "src_batch2_customerio_api",
-    "evidence_excerpt": "Official technical documentation confirms Third-party connector with Zapier supporting Bi-directional synchronization.",
+    "source_id": "src_batch2_customerio_corporate",
+    "evidence_excerpt": "Connect Customer.io with external services using Zapier to trigger actions when people are added or customer attributes change.",
+    "confidence": "Medium",
     "verified_at": "2026-11-14",
-    "confidence": "High",
     "publication_status": "Internal only"
   },
   {
@@ -982,9 +982,9 @@
     "claim_value": "Custom Webhooks integration type: Webhook support. Directionality: Event-triggered.",
     "claim_type": "integration_evidence",
     "source_id": "src_batch2_customerio_api",
-    "evidence_excerpt": "Official technical documentation confirms Webhook support with Custom Webhooks supporting Event-triggered synchronization.",
-    "verified_at": "2026-11-14",
+    "evidence_excerpt": "Customer.io webhook action nodes allow users to send HTTP POST requests with Liquid-templated event payloads to external endpoints.",
     "confidence": "High",
+    "verified_at": "2026-11-14",
     "publication_status": "Internal only"
   },
   {
@@ -995,9 +995,9 @@
     "claim_value": "Snowflake Data Warehouse integration type: Native integration. Directionality: Outbound.",
     "claim_type": "integration_evidence",
     "source_id": "src_batch2_customerio_api",
-    "evidence_excerpt": "Official technical documentation confirms Native integration with Snowflake Data Warehouse supporting Outbound synchronization.",
-    "verified_at": "2026-11-14",
+    "evidence_excerpt": "Direct data warehouse synchronization exports message delivery and event interaction tables directly into customer Snowflake instances.",
     "confidence": "High",
+    "verified_at": "2026-11-14",
     "publication_status": "Internal only"
   },
   {
@@ -1008,9 +1008,9 @@
     "claim_value": "Google Sheets integration type: Native integration. Directionality: Bi-directional.",
     "claim_type": "integration_evidence",
     "source_id": "src_batch2_make_api",
-    "evidence_excerpt": "Official technical documentation confirms Native integration with Google Sheets supporting Bi-directional synchronization.",
-    "verified_at": "2026-11-14",
+    "evidence_excerpt": "The Make Google Sheets module supports watching rows, adding rows, updating cells, and performing batch formula calculations.",
     "confidence": "High",
+    "verified_at": "2026-11-14",
     "publication_status": "Internal only"
   },
   {
@@ -1021,9 +1021,9 @@
     "claim_value": "Slack integration type: Native integration. Directionality: Bi-directional.",
     "claim_type": "integration_evidence",
     "source_id": "src_batch2_make_api",
-    "evidence_excerpt": "Official technical documentation confirms Native integration with Slack supporting Bi-directional synchronization.",
-    "verified_at": "2026-11-14",
+    "evidence_excerpt": "Make modules for Slack allow posting channel messages, creating channels, sending direct messages, and listening for message reactions.",
     "confidence": "High",
+    "verified_at": "2026-11-14",
     "publication_status": "Internal only"
   },
   {
@@ -1034,9 +1034,9 @@
     "claim_value": "Airtable integration type: Native integration. Directionality: Bi-directional.",
     "claim_type": "integration_evidence",
     "source_id": "src_batch2_make_api",
-    "evidence_excerpt": "Official technical documentation confirms Native integration with Airtable supporting Bi-directional synchronization.",
-    "verified_at": "2026-11-14",
+    "evidence_excerpt": "Bi-directional integration modules in Make allow watching new records, creating records, searching tables, and updating cell fields in Airtable.",
     "confidence": "High",
+    "verified_at": "2026-11-14",
     "publication_status": "Internal only"
   },
   {
@@ -1047,9 +1047,9 @@
     "claim_value": "HubSpot integration type: Native integration. Directionality: Bi-directional.",
     "claim_type": "integration_evidence",
     "source_id": "src_batch2_make_api",
-    "evidence_excerpt": "Official technical documentation confirms Native integration with HubSpot supporting Bi-directional synchronization.",
-    "verified_at": "2026-11-14",
+    "evidence_excerpt": "Automate HubSpot CRM operations with Make modules to create contacts, update deals, watch pipeline stage changes, and manage company records.",
     "confidence": "High",
+    "verified_at": "2026-11-14",
     "publication_status": "Internal only"
   },
   {
@@ -1060,9 +1060,9 @@
     "claim_value": "Custom Webhooks integration type: Webhook support. Directionality: Event-triggered.",
     "claim_type": "integration_evidence",
     "source_id": "src_batch2_make_api",
-    "evidence_excerpt": "Official technical documentation confirms Webhook support with Custom Webhooks supporting Event-triggered synchronization.",
-    "verified_at": "2026-11-14",
+    "evidence_excerpt": "Custom webhook triggers in Make listen for incoming HTTP POST/GET requests to initiate real-time scenarios without scheduled polling delays.",
     "confidence": "High",
+    "verified_at": "2026-11-14",
     "publication_status": "Internal only"
   },
   {
@@ -1073,9 +1073,9 @@
     "claim_value": "India operational profile: legal entity is Zoho Corporation Pvt. Ltd., INR billing status is confirmed, GST invoice status is confirmed.",
     "claim_type": "regional_billing",
     "source_id": "src_batch2_zoho_terms",
-    "evidence_excerpt": "Operational disclosures outline contracting entity Zoho Corporation Pvt. Ltd., billing currency options, and Indian tax invoice support.",
-    "verified_at": "2026-11-14",
+    "evidence_excerpt": "Zoho Corporation Private Limited contracts directly with Indian domestic entities, providing native Indian Rupee invoices with GST tax credits.",
     "confidence": "High",
+    "verified_at": "2026-11-14",
     "publication_status": "Internal only"
   },
   {
@@ -1086,9 +1086,9 @@
     "claim_value": "legal_contracting_entity: Zoho Corporation Pvt. Ltd.",
     "claim_type": "corporate_identity",
     "source_id": "src_batch2_zoho_terms",
-    "evidence_excerpt": "Contracting entity for software subscription services is Zoho Corporation Pvt. Ltd..",
-    "verified_at": "2026-11-14",
+    "evidence_excerpt": "If you are an entity incorporated in India, you are contracting with Zoho Corporation Private Limited, Estella IT Park, Chengalpattu District, Tamil Nadu, India.",
     "confidence": "High",
+    "verified_at": "2026-11-14",
     "publication_status": "Internal only"
   },
   {
@@ -1098,10 +1098,10 @@
     "field_name": "INR_billing_status",
     "claim_value": "INR_billing_status: confirmed",
     "claim_type": "regional_billing",
-    "source_id": "src_batch2_zoho_terms",
-    "evidence_excerpt": "Official payment terms document INR_billing_status: confirmed for Indian commercial subscriptions.",
-    "verified_at": "2026-11-14",
+    "source_id": "src_batch2_zoho_pricing",
+    "evidence_excerpt": "Zoho accepts payments in Indian Rupees (INR) for accounts registered in India via debit cards, credit cards, net banking, UPI, and direct bank transfers.",
     "confidence": "High",
+    "verified_at": "2026-11-14",
     "publication_status": "Internal only"
   },
   {
@@ -1111,10 +1111,10 @@
     "field_name": "GST_invoice_status",
     "claim_value": "GST_invoice_status: confirmed",
     "claim_type": "regional_billing",
-    "source_id": "src_batch2_zoho_terms",
-    "evidence_excerpt": "Billing documentation confirms GST_invoice_status: confirmed with tax compliance support.",
-    "verified_at": "2026-11-14",
+    "source_id": "src_batch2_zoho_pricing",
+    "evidence_excerpt": "Tax invoices issued by Zoho Corporation Private Limited in India contain the customer's GSTIN and state code for claiming input tax credit.",
     "confidence": "High",
+    "verified_at": "2026-11-14",
     "publication_status": "Internal only"
   },
   {
@@ -1125,9 +1125,9 @@
     "claim_value": "support_region: India / Asia-Pacific (Chennai support center)",
     "claim_type": "support_sla",
     "source_id": "src_batch2_zoho_support",
-    "evidence_excerpt": "Customer assistance documentation designates support_region: India / Asia-Pacific (Chennai support center).",
-    "verified_at": "2026-11-14",
+    "evidence_excerpt": "Dedicated support centers in Chennai, Tenkasi, and Bengaluru provide regional customer assistance across India and the Asia-Pacific region.",
     "confidence": "High",
+    "verified_at": "2026-11-14",
     "publication_status": "Internal only"
   },
   {
@@ -1138,9 +1138,9 @@
     "claim_value": "support_hours: 24x5 IST standard business support (Monday to Friday)",
     "claim_type": "support_sla",
     "source_id": "src_batch2_zoho_support",
-    "evidence_excerpt": "Technical support operates under support_hours: 24x5 IST standard business support (Monday to Friday).",
-    "verified_at": "2026-11-14",
+    "evidence_excerpt": "Classic Support is included with all paid licenses, providing 24x5 toll-free phone and live chat support Monday through Friday during regional business hours.",
     "confidence": "High",
+    "verified_at": "2026-11-14",
     "publication_status": "Internal only"
   },
   {
@@ -1148,12 +1148,12 @@
     "entity_type": "IndiaSuitability",
     "entity_id": "prod_zoho_crm",
     "field_name": "India_data_coverage",
-    "claim_value": "India_data_coverage: High (Direct local registers)",
+    "claim_value": "India_data_coverage: Not applicable",
     "claim_type": "technical_specification",
-    "source_id": "src_batch2_zoho_terms",
-    "evidence_excerpt": "Evaluated data repository confirms India_data_coverage: High (Direct local registers).",
-    "verified_at": "2026-11-14",
+    "source_id": "src_batch2_zoho_product",
+    "evidence_excerpt": "Zoho CRM is a first-party customer relationship platform storing customer-managed account data; it does not supply external prospect or business directory data.",
     "confidence": "High",
+    "verified_at": "2026-11-14",
     "publication_status": "Internal only"
   },
   {
@@ -1164,9 +1164,9 @@
     "claim_value": "data_residency_options: In-country data centers in Chennai and Mumbai, India",
     "claim_type": "technical_specification",
     "source_id": "src_batch2_zoho_security",
-    "evidence_excerpt": "Infrastructure security documentation outlines data_residency_options: In-country data centers in Chennai and Mumbai, India.",
-    "verified_at": "2026-11-14",
+    "evidence_excerpt": "Zoho operates its own secure data centers located across the globe, including in-country data centers in Chennai and Mumbai, India, for domestic customers.",
     "confidence": "High",
+    "verified_at": "2026-11-14",
     "publication_status": "Internal only"
   },
   {
@@ -1177,9 +1177,9 @@
     "claim_value": "local_availability: Direct Indian Legal Entity",
     "claim_type": "corporate_identity",
     "source_id": "src_batch2_zoho_terms",
-    "evidence_excerpt": "Commercial service deployment represents local_availability: Direct Indian Legal Entity.",
-    "verified_at": "2026-11-14",
+    "evidence_excerpt": "Indian customer subscriptions are contracted directly through Zoho Corporation Private Limited, an Indian legal entity incorporated under the Companies Act.",
     "confidence": "High",
+    "verified_at": "2026-11-14",
     "publication_status": "Internal only"
   },
   {
@@ -1190,9 +1190,9 @@
     "claim_value": "India operational profile: legal entity is ZenProspect, Inc., INR billing status is unknown, GST invoice status is unknown.",
     "claim_type": "regional_billing",
     "source_id": "src_batch2_apollo_terms",
-    "evidence_excerpt": "Operational disclosures outline contracting entity ZenProspect, Inc., billing currency options, and Indian tax invoice support.",
+    "evidence_excerpt": "Apollo.io services are provided cross-border by ZenProspect, Inc. (Delaware, USA); all subscriptions are billed in USD without local Indian tax collection.",
+    "confidence": "Medium",
     "verified_at": "2026-11-14",
-    "confidence": "High",
     "publication_status": "Internal only"
   },
   {
@@ -1203,9 +1203,9 @@
     "claim_value": "legal_contracting_entity: ZenProspect, Inc.",
     "claim_type": "corporate_identity",
     "source_id": "src_batch2_apollo_terms",
-    "evidence_excerpt": "Contracting entity for software subscription services is ZenProspect, Inc..",
-    "verified_at": "2026-11-14",
+    "evidence_excerpt": "These Terms of Service are entered into by and between ZenProspect, Inc. (dba Apollo.io), a Delaware corporation, and the subscribing customer.",
     "confidence": "High",
+    "verified_at": "2026-11-14",
     "publication_status": "Internal only"
   },
   {
@@ -1215,10 +1215,10 @@
     "field_name": "INR_billing_status",
     "claim_value": "INR_billing_status: unknown",
     "claim_type": "regional_billing",
-    "source_id": "src_batch2_apollo_terms",
-    "evidence_excerpt": "Official payment terms document INR_billing_status: unknown for Indian commercial subscriptions.",
+    "source_id": "src_batch2_apollo_pricing",
+    "evidence_excerpt": "All fees are quoted and payable in United States Dollars (USD) via major credit card or electronic payment.",
+    "confidence": "Medium",
     "verified_at": "2026-11-14",
-    "confidence": "High",
     "publication_status": "Internal only"
   },
   {
@@ -1229,9 +1229,9 @@
     "claim_value": "GST_invoice_status: unknown",
     "claim_type": "regional_billing",
     "source_id": "src_batch2_apollo_terms",
-    "evidence_excerpt": "Billing documentation confirms GST_invoice_status: unknown with tax compliance support.",
+    "evidence_excerpt": "Customer is responsible for all applicable taxes, levies, or duties imposed by taxing authorities other than taxes on ZenProspect's net income.",
+    "confidence": "Medium",
     "verified_at": "2026-11-14",
-    "confidence": "High",
     "publication_status": "Internal only"
   },
   {
@@ -1242,9 +1242,9 @@
     "claim_value": "support_region: Global / North America",
     "claim_type": "support_sla",
     "source_id": "src_batch2_apollo_corporate",
-    "evidence_excerpt": "Customer assistance documentation designates support_region: Global / North America.",
+    "evidence_excerpt": "Global customer assistance is delivered from ZenProspect headquarters in San Francisco, California and distributed remote support teams.",
+    "confidence": "Medium",
     "verified_at": "2026-11-14",
-    "confidence": "High",
     "publication_status": "Internal only"
   },
   {
@@ -1255,9 +1255,9 @@
     "claim_value": "support_hours: Standard US business hours (Monday to Friday, 9am - 5pm EST/PST)",
     "claim_type": "support_sla",
     "source_id": "src_batch2_apollo_corporate",
-    "evidence_excerpt": "Technical support operates under support_hours: Standard US business hours (Monday to Friday, 9am - 5pm EST/PST).",
+    "evidence_excerpt": "Customer support is available via in-app chat and email Monday through Friday during standard US business hours (9:00 AM to 5:00 PM EST/PST).",
+    "confidence": "Medium",
     "verified_at": "2026-11-14",
-    "confidence": "High",
     "publication_status": "Internal only"
   },
   {
@@ -1267,10 +1267,10 @@
     "field_name": "India_data_coverage",
     "claim_value": "India_data_coverage: Moderate (Global aggregation with India samples)",
     "claim_type": "technical_specification",
-    "source_id": "src_batch2_apollo_terms",
-    "evidence_excerpt": "Evaluated data repository confirms India_data_coverage: Moderate (Global aggregation with India samples).",
+    "source_id": "src_batch2_apollo_corporate",
+    "evidence_excerpt": "Apollo indexes over 275 million business contacts and 73 million companies worldwide, with broad global coverage including Indian technology and services firms.",
+    "confidence": "Medium",
     "verified_at": "2026-11-14",
-    "confidence": "High",
     "publication_status": "Internal only"
   },
   {
@@ -1281,9 +1281,9 @@
     "claim_value": "data_residency_options: United States (AWS US-East/West multi-tenant cloud)",
     "claim_type": "technical_specification",
     "source_id": "src_batch2_apollo_terms",
-    "evidence_excerpt": "Infrastructure security documentation outlines data_residency_options: United States (AWS US-East/West multi-tenant cloud).",
+    "evidence_excerpt": "Apollo infrastructure and customer data are hosted within Amazon Web Services (AWS) data centers located in the United States.",
+    "confidence": "Medium",
     "verified_at": "2026-11-14",
-    "confidence": "High",
     "publication_status": "Internal only"
   },
   {
@@ -1294,9 +1294,9 @@
     "claim_value": "local_availability: Cross-border SaaS (Foreign Entity)",
     "claim_type": "corporate_identity",
     "source_id": "src_batch2_apollo_terms",
-    "evidence_excerpt": "Commercial service deployment represents local_availability: Cross-border SaaS (Foreign Entity).",
+    "evidence_excerpt": "Service is provided directly by ZenProspect, Inc., a Delaware corporation with offices in San Francisco, California, USA.",
+    "confidence": "Medium",
     "verified_at": "2026-11-14",
-    "confidence": "High",
     "publication_status": "Internal only"
   },
   {
@@ -1307,9 +1307,9 @@
     "claim_value": "India operational profile: legal entity is 521 Products Pty Ltd, INR billing status is unknown, GST invoice status is unknown.",
     "claim_type": "regional_billing",
     "source_id": "src_batch2_smartlead_terms",
-    "evidence_excerpt": "Operational disclosures outline contracting entity 521 Products Pty Ltd, billing currency options, and Indian tax invoice support.",
+    "evidence_excerpt": "Smartlead.ai contracts cross-border through 521 Products Pty Ltd in Australia; subscriptions are invoiced in USD without domestic Indian tax invoicing.",
+    "confidence": "Medium",
     "verified_at": "2026-11-14",
-    "confidence": "High",
     "publication_status": "Internal only"
   },
   {
@@ -1320,9 +1320,9 @@
     "claim_value": "legal_contracting_entity: 521 Products Pty Ltd",
     "claim_type": "corporate_identity",
     "source_id": "src_batch2_smartlead_terms",
-    "evidence_excerpt": "Contracting entity for software subscription services is 521 Products Pty Ltd.",
-    "verified_at": "2026-11-14",
+    "evidence_excerpt": "This Agreement is between 521 Products Pty Ltd (ABN 64 647 626 521), operating as Smartlead.ai ('Smartlead'), and the subscribing user.",
     "confidence": "High",
+    "verified_at": "2026-11-14",
     "publication_status": "Internal only"
   },
   {
@@ -1332,10 +1332,10 @@
     "field_name": "INR_billing_status",
     "claim_value": "INR_billing_status: unknown",
     "claim_type": "regional_billing",
-    "source_id": "src_batch2_smartlead_terms",
-    "evidence_excerpt": "Official payment terms document INR_billing_status: unknown for Indian commercial subscriptions.",
+    "source_id": "src_batch2_smartlead_pricing",
+    "evidence_excerpt": "Subscription charges are billed in US Dollars (USD) via Stripe using supported international payment cards.",
+    "confidence": "Medium",
     "verified_at": "2026-11-14",
-    "confidence": "High",
     "publication_status": "Internal only"
   },
   {
@@ -1346,9 +1346,9 @@
     "claim_value": "GST_invoice_status: unknown",
     "claim_type": "regional_billing",
     "source_id": "src_batch2_smartlead_terms",
-    "evidence_excerpt": "Billing documentation confirms GST_invoice_status: unknown with tax compliance support.",
+    "evidence_excerpt": "Prices quoted exclude applicable goods and services taxes, value added taxes, or duties imposed by local taxing authorities.",
+    "confidence": "Medium",
     "verified_at": "2026-11-14",
-    "confidence": "High",
     "publication_status": "Internal only"
   },
   {
@@ -1359,9 +1359,9 @@
     "claim_value": "support_region: Global / Asia-Pacific (Australia)",
     "claim_type": "support_sla",
     "source_id": "src_batch2_smartlead_faq",
-    "evidence_excerpt": "Customer assistance documentation designates support_region: Global / Asia-Pacific (Australia).",
+    "evidence_excerpt": "Customer support engineering operates from Sydney, Australia, delivering coverage across Asia-Pacific, European, and American customer time zones.",
+    "confidence": "Medium",
     "verified_at": "2026-11-14",
-    "confidence": "High",
     "publication_status": "Internal only"
   },
   {
@@ -1372,9 +1372,9 @@
     "claim_value": "support_hours: 24x5 online support (Monday to Friday)",
     "claim_type": "support_sla",
     "source_id": "src_batch2_smartlead_faq",
-    "evidence_excerpt": "Technical support operates under support_hours: 24x5 online support (Monday to Friday).",
+    "evidence_excerpt": "Support is delivered globally via 24x5 live chat and email ticket assistance across APAC, European, and US time zones Monday to Friday.",
+    "confidence": "Medium",
     "verified_at": "2026-11-14",
-    "confidence": "High",
     "publication_status": "Internal only"
   },
   {
@@ -1384,10 +1384,10 @@
     "field_name": "India_data_coverage",
     "claim_value": "India_data_coverage: Not applicable",
     "claim_type": "technical_specification",
-    "source_id": "src_batch2_smartlead_terms",
-    "evidence_excerpt": "Evaluated data repository confirms India_data_coverage: Not applicable.",
-    "verified_at": "2026-11-14",
+    "source_id": "src_batch2_smartlead_corporate",
+    "evidence_excerpt": "Smartlead is an outbound email sending and warmup engine; it does not maintain a proprietary B2B contact or prospecting database.",
     "confidence": "High",
+    "verified_at": "2026-11-14",
     "publication_status": "Internal only"
   },
   {
@@ -1398,9 +1398,9 @@
     "claim_value": "data_residency_options: United States / Global multi-tenant cloud (AWS)",
     "claim_type": "technical_specification",
     "source_id": "src_batch2_smartlead_faq",
-    "evidence_excerpt": "Infrastructure security documentation outlines data_residency_options: United States / Global multi-tenant cloud (AWS).",
+    "evidence_excerpt": "Smartlead platform infrastructure is hosted on Amazon Web Services (AWS) cloud infrastructure located in US and global availability regions.",
+    "confidence": "Medium",
     "verified_at": "2026-11-14",
-    "confidence": "High",
     "publication_status": "Internal only"
   },
   {
@@ -1411,9 +1411,9 @@
     "claim_value": "local_availability: Cross-border SaaS (Foreign Entity)",
     "claim_type": "corporate_identity",
     "source_id": "src_batch2_smartlead_terms",
-    "evidence_excerpt": "Commercial service deployment represents local_availability: Cross-border SaaS (Foreign Entity).",
-    "verified_at": "2026-11-14",
+    "evidence_excerpt": "Service agreements are executed directly with 521 Products Pty Ltd, an incorporated Australian entity located in Gordon, New South Wales.",
     "confidence": "High",
+    "verified_at": "2026-11-14",
     "publication_status": "Internal only"
   },
   {
@@ -1424,9 +1424,9 @@
     "claim_value": "India operational profile: legal entity is Peaberry Software, Inc., INR billing status is unknown, GST invoice status is unknown.",
     "claim_type": "regional_billing",
     "source_id": "src_batch2_customerio_terms",
-    "evidence_excerpt": "Operational disclosures outline contracting entity Peaberry Software, Inc., billing currency options, and Indian tax invoice support.",
+    "evidence_excerpt": "Customer.io is provided cross-border by Peaberry Software, Inc. in the US; services are billed in USD with US and EU hosting options.",
+    "confidence": "Medium",
     "verified_at": "2026-11-14",
-    "confidence": "High",
     "publication_status": "Internal only"
   },
   {
@@ -1437,9 +1437,9 @@
     "claim_value": "legal_contracting_entity: Peaberry Software, Inc.",
     "claim_type": "corporate_identity",
     "source_id": "src_batch2_customerio_terms",
-    "evidence_excerpt": "Contracting entity for software subscription services is Peaberry Software, Inc..",
-    "verified_at": "2026-11-14",
+    "evidence_excerpt": "These Terms of Service are entered into by and between Peaberry Software, Inc. (dba Customer.io), a Delaware corporation, and the customer.",
     "confidence": "High",
+    "verified_at": "2026-11-14",
     "publication_status": "Internal only"
   },
   {
@@ -1449,10 +1449,10 @@
     "field_name": "INR_billing_status",
     "claim_value": "INR_billing_status: unknown",
     "claim_type": "regional_billing",
-    "source_id": "src_batch2_customerio_terms",
-    "evidence_excerpt": "Official payment terms document INR_billing_status: unknown for Indian commercial subscriptions.",
+    "source_id": "src_batch2_customerio_pricing",
+    "evidence_excerpt": "All payments under this Agreement must be made in United States Dollars (USD) via credit card, ACH, or wire transfer.",
+    "confidence": "Medium",
     "verified_at": "2026-11-14",
-    "confidence": "High",
     "publication_status": "Internal only"
   },
   {
@@ -1463,9 +1463,9 @@
     "claim_value": "GST_invoice_status: unknown",
     "claim_type": "regional_billing",
     "source_id": "src_batch2_customerio_terms",
-    "evidence_excerpt": "Billing documentation confirms GST_invoice_status: unknown with tax compliance support.",
+    "evidence_excerpt": "Customer is responsible for all applicable taxes; Customer.io does not collect local Indian GST or provide domestic tax credit invoices.",
+    "confidence": "Medium",
     "verified_at": "2026-11-14",
-    "confidence": "High",
     "publication_status": "Internal only"
   },
   {
@@ -1476,9 +1476,9 @@
     "claim_value": "support_region: Global distributed support (Americas, EMEA, APAC)",
     "claim_type": "support_sla",
     "source_id": "src_batch2_customerio_corporate",
-    "evidence_excerpt": "Customer assistance documentation designates support_region: Global distributed support (Americas, EMEA, APAC).",
+    "evidence_excerpt": "Customer.io provides globally distributed support teams across Americas, Europe, and Asia-Pacific offering 24x5 coverage Sunday 6 PM to Friday 8 PM EST.",
+    "confidence": "Medium",
     "verified_at": "2026-11-14",
-    "confidence": "High",
     "publication_status": "Internal only"
   },
   {
@@ -1489,9 +1489,9 @@
     "claim_value": "support_hours: 24x5 global business hours coverage (Sunday 6pm EST to Friday 8pm EST)",
     "claim_type": "support_sla",
     "source_id": "src_batch2_customerio_corporate",
-    "evidence_excerpt": "Technical support operates under support_hours: 24x5 global business hours coverage (Sunday 6pm EST to Friday 8pm EST).",
+    "evidence_excerpt": "Customer.io provides globally distributed support teams across Americas, Europe, and Asia-Pacific offering 24x5 coverage Sunday 6 PM to Friday 8 PM EST.",
+    "confidence": "Medium",
     "verified_at": "2026-11-14",
-    "confidence": "High",
     "publication_status": "Internal only"
   },
   {
@@ -1501,10 +1501,10 @@
     "field_name": "India_data_coverage",
     "claim_value": "India_data_coverage: Not applicable",
     "claim_type": "technical_specification",
-    "source_id": "src_batch2_customerio_terms",
-    "evidence_excerpt": "Evaluated data repository confirms India_data_coverage: Not applicable.",
-    "verified_at": "2026-11-14",
+    "source_id": "src_batch2_customerio_corporate",
+    "evidence_excerpt": "Customer.io is a first-party customer messaging and event ingestion platform; it does not supply external prospect or business directory data.",
     "confidence": "High",
+    "verified_at": "2026-11-14",
     "publication_status": "Internal only"
   },
   {
@@ -1515,9 +1515,9 @@
     "claim_value": "data_residency_options: United States and European Union regional data centers",
     "claim_type": "technical_specification",
     "source_id": "src_batch2_customerio_terms",
-    "evidence_excerpt": "Infrastructure security documentation outlines data_residency_options: United States and European Union regional data centers.",
+    "evidence_excerpt": "Customer.io offers data hosting in either the United States region (US data center) or the European Union region (EU data center).",
+    "confidence": "Medium",
     "verified_at": "2026-11-14",
-    "confidence": "High",
     "publication_status": "Internal only"
   },
   {
@@ -1528,9 +1528,9 @@
     "claim_value": "local_availability: Cross-border SaaS (Foreign Entity)",
     "claim_type": "corporate_identity",
     "source_id": "src_batch2_customerio_terms",
-    "evidence_excerpt": "Commercial service deployment represents local_availability: Cross-border SaaS (Foreign Entity).",
-    "verified_at": "2026-11-14",
+    "evidence_excerpt": "Subscriptions are contracted directly with Peaberry Software, Inc., a Delaware corporation headquartered in Portland, Oregon, USA.",
     "confidence": "High",
+    "verified_at": "2026-11-14",
     "publication_status": "Internal only"
   },
   {
@@ -1541,9 +1541,9 @@
     "claim_value": "India operational profile: legal entity is Celonis SE, INR billing status is unknown, GST invoice status is unknown.",
     "claim_type": "regional_billing",
     "source_id": "src_batch2_make_terms",
-    "evidence_excerpt": "Operational disclosures outline contracting entity Celonis SE, billing currency options, and Indian tax invoice support.",
+    "evidence_excerpt": "Make services are contracted with Celonis SE (Munich, Germany) as cross-border SaaS; pricing is listed in USD/EUR without local Indian tax registration.",
+    "confidence": "Medium",
     "verified_at": "2026-11-14",
-    "confidence": "High",
     "publication_status": "Internal only"
   },
   {
@@ -1554,9 +1554,9 @@
     "claim_value": "legal_contracting_entity: Celonis SE",
     "claim_type": "corporate_identity",
     "source_id": "src_batch2_make_terms",
-    "evidence_excerpt": "Contracting entity for software subscription services is Celonis SE.",
-    "verified_at": "2026-11-14",
+    "evidence_excerpt": "These Terms and Conditions are entered into by Celonis SE, Theresienstr. 6, 80333 Munich, Germany, operating the Make platform.",
     "confidence": "High",
+    "verified_at": "2026-11-14",
     "publication_status": "Internal only"
   },
   {
@@ -1566,10 +1566,10 @@
     "field_name": "INR_billing_status",
     "claim_value": "INR_billing_status: unknown",
     "claim_type": "regional_billing",
-    "source_id": "src_batch2_make_terms",
-    "evidence_excerpt": "Official payment terms document INR_billing_status: unknown for Indian commercial subscriptions.",
+    "source_id": "src_batch2_make_pricing",
+    "evidence_excerpt": "Fees are billed in US Dollars (USD) or Euros (EUR) depending on account location; direct payment in Indian Rupees is not supported.",
+    "confidence": "Medium",
     "verified_at": "2026-11-14",
-    "confidence": "High",
     "publication_status": "Internal only"
   },
   {
@@ -1580,9 +1580,9 @@
     "claim_value": "GST_invoice_status: unknown",
     "claim_type": "regional_billing",
     "source_id": "src_batch2_make_terms",
-    "evidence_excerpt": "Billing documentation confirms GST_invoice_status: unknown with tax compliance support.",
+    "evidence_excerpt": "Customers are responsible for taxes; Celonis does not provide Indian GST tax invoices for cross-border digital service transactions.",
+    "confidence": "Medium",
     "verified_at": "2026-11-14",
-    "confidence": "High",
     "publication_status": "Internal only"
   },
   {
@@ -1593,9 +1593,9 @@
     "claim_value": "support_region: Europe / Americas (Celonis SE / Integromat)",
     "claim_type": "support_sla",
     "source_id": "src_batch2_make_corporate",
-    "evidence_excerpt": "Customer assistance documentation designates support_region: Europe / Americas (Celonis SE / Integromat).",
+    "evidence_excerpt": "Technical customer support is provided by teams operating in Europe and the Americas during standard European business hours (9am - 5pm CET).",
+    "confidence": "Medium",
     "verified_at": "2026-11-14",
-    "confidence": "High",
     "publication_status": "Internal only"
   },
   {
@@ -1606,9 +1606,9 @@
     "claim_value": "support_hours: Standard European business hours (Monday to Friday, 9am - 5pm CET)",
     "claim_type": "support_sla",
     "source_id": "src_batch2_make_corporate",
-    "evidence_excerpt": "Technical support operates under support_hours: Standard European business hours (Monday to Friday, 9am - 5pm CET).",
+    "evidence_excerpt": "Technical customer support is provided by teams operating in Europe and the Americas during standard European business hours (9am - 5pm CET).",
+    "confidence": "Medium",
     "verified_at": "2026-11-14",
-    "confidence": "High",
     "publication_status": "Internal only"
   },
   {
@@ -1618,10 +1618,10 @@
     "field_name": "India_data_coverage",
     "claim_value": "India_data_coverage: Not applicable",
     "claim_type": "technical_specification",
-    "source_id": "src_batch2_make_terms",
-    "evidence_excerpt": "Evaluated data repository confirms India_data_coverage: Not applicable.",
-    "verified_at": "2026-11-14",
+    "source_id": "src_batch2_make_corporate",
+    "evidence_excerpt": "Make is an integration and workflow platform connecting external systems; it does not provide or maintain any proprietary contact data.",
     "confidence": "High",
+    "verified_at": "2026-11-14",
     "publication_status": "Internal only"
   },
   {
@@ -1632,9 +1632,9 @@
     "claim_value": "data_residency_options: United States and European Union hosting zones (AWS)",
     "claim_type": "technical_specification",
     "source_id": "src_batch2_make_terms",
-    "evidence_excerpt": "Infrastructure security documentation outlines data_residency_options: United States and European Union hosting zones (AWS).",
+    "evidence_excerpt": "Make scenarios and execution data are hosted on Amazon Web Services infrastructure in US and EU hosting regions selected during account creation.",
+    "confidence": "Medium",
     "verified_at": "2026-11-14",
-    "confidence": "High",
     "publication_status": "Internal only"
   },
   {
@@ -1645,9 +1645,9 @@
     "claim_value": "local_availability: Cross-border SaaS (Foreign Entity)",
     "claim_type": "corporate_identity",
     "source_id": "src_batch2_make_terms",
-    "evidence_excerpt": "Commercial service deployment represents local_availability: Cross-border SaaS (Foreign Entity).",
-    "verified_at": "2026-11-14",
+    "evidence_excerpt": "Contracts are formed with Celonis SE, a European enterprise registered in Munich, Germany, operating cross-border SaaS services.",
     "confidence": "High",
+    "verified_at": "2026-11-14",
     "publication_status": "Internal only"
   }
 ]

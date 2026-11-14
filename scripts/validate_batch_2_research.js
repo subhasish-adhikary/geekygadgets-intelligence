@@ -91,6 +91,13 @@ function validateDataset(researchDir = defaultResearchDir, sourceRegisterPath = 
   const validIntegrationTypes = new Set(['Native integration', 'API access', 'Webhook support', 'Third-party connector', 'Unverified compatibility']);
   const validDirectionalities = new Set(['Inbound', 'Outbound', 'Bi-directional', 'Event-triggered', 'Unknown']);
   const validVerificationStatuses = new Set(['Verified', 'Vendor-claimed', 'Community-reported', 'Unverified']);
+  const validEntityRoles = new Set([
+    'Contracting entity',
+    'Operating entity',
+    'Parent company',
+    'Subsidiary',
+    'Undisclosed / Joint'
+  ]);
   const validInrBillingStatuses = new Set(['confirmed', 'vendor-claimed', 'unknown', 'not_applicable']);
   const validGstInvoiceStatuses = new Set(['confirmed', 'vendor-claimed', 'unknown', 'not_applicable']);
   const validIndiaDataCoverage = new Set([
@@ -267,6 +274,14 @@ function validateDataset(researchDir = defaultResearchDir, sourceRegisterPath = 
   });
 
   // 9. Validate Fact Evidence
+  const forbiddenTemplatePatterns = [
+    /costs \$[0-9.]+ USD per user or volume unit/i,
+    /Official technical documentation confirms/i,
+    /\bdocumentation confirms\b/i,
+    /Operational disclosures outline contracting entity/i,
+    /\bper user or volume unit\b/i
+  ];
+
   factEvidence.forEach((evd, idx) => {
     assert(evd.evidence_id && !evidenceIds.has(evd.evidence_id), `Duplicate or missing evidence_id in fact_evidence[${idx}]: ${evd.evidence_id}`);
     evidenceIds.add(evd.evidence_id);
@@ -277,6 +292,15 @@ function validateDataset(researchDir = defaultResearchDir, sourceRegisterPath = 
     assert(sourceIds.has(evd.source_id), `Unresolved source_id in ${evd.evidence_id}: ${evd.source_id}`);
     assert(typeof evd.evidence_excerpt === 'string', `Missing evidence_excerpt in ${evd.evidence_id}`);
     assert(evd.evidence_excerpt.length <= 300, `evidence_excerpt exceeds 300 characters in ${evd.evidence_id} (length: ${evd.evidence_excerpt.length})`);
+
+    // Strict rejection of artificial template patterns
+    for (const pattern of forbiddenTemplatePatterns) {
+      assert(
+        !pattern.test(evd.evidence_excerpt),
+        `Synthetic template pattern detected in fact_evidence[${evd.evidence_id}] evidence_excerpt: "${evd.evidence_excerpt}"`
+      );
+    }
+
     assert(validConfidences.has(evd.confidence), `Invalid confidence in ${evd.evidence_id}: ${evd.confidence}`);
     assert(validPublicationStatuses.has(evd.publication_status), `Invalid publication_status in ${evd.evidence_id}: ${evd.publication_status}`);
     assert(
@@ -308,6 +332,14 @@ function validateDataset(researchDir = defaultResearchDir, sourceRegisterPath = 
     assert(Array.isArray(ven.associated_legal_entities) && ven.associated_legal_entities.length > 0, `Missing associated_legal_entities in vendor ${ven.vendor_id}`);
     ven.associated_legal_entities.forEach((entity, eIdx) => {
       assert(entity.entity_name, `Missing entity_name in associated_legal_entities[${eIdx}] of ${ven.vendor_id}`);
+      assert(
+        entity.entity_role && validEntityRoles.has(entity.entity_role),
+        `Invalid or missing entity_role in associated_legal_entities[${eIdx}] (${entity.entity_name}) of ${ven.vendor_id}: '${entity.entity_role}'`
+      );
+      assert(
+        typeof entity.jurisdiction === 'string' && entity.jurisdiction.trim().length > 0,
+        `Missing jurisdiction in associated_legal_entities[${eIdx}] (${entity.entity_name}) of ${ven.vendor_id}`
+      );
       assert(entity.evidence_reference, `Missing evidence_reference in associated_legal_entities[${eIdx}] (${entity.entity_name}) of ${ven.vendor_id}`);
       assert(
         evidenceIds.has(entity.evidence_reference),
@@ -470,6 +502,31 @@ function validateDataset(researchDir = defaultResearchDir, sourceRegisterPath = 
       );
     }
 
+    // annual_commitment validation
+    assert(
+      typeof plan.annual_commitment === 'boolean',
+      `Missing or non-boolean annual_commitment in pricing plan ${plan.pricing_id}`
+    );
+    if (plan.billing_interval === 'Annual') {
+      assert(
+        plan.annual_commitment === true,
+        `Annual pricing plan ${plan.pricing_id} must have annual_commitment = true`
+      );
+    } else if (plan.billing_interval === 'Monthly') {
+      assert(
+        plan.annual_commitment === false,
+        `Monthly pricing plan ${plan.pricing_id} must have annual_commitment = false`
+      );
+    }
+
+    // usage_limits validation
+    assert(
+      plan.usage_limits !== undefined &&
+      plan.usage_limits !== null &&
+      (typeof plan.usage_limits === 'object' || (typeof plan.usage_limits === 'string' && plan.usage_limits.trim().length > 0)),
+      `Missing or empty usage_limits in pricing plan ${plan.pricing_id}`
+    );
+
     // tax_treatment validation
     if (plan.tax_treatment !== 'Unknown') {
       const taxEvd = factEvidence.find(
@@ -481,6 +538,12 @@ function validateDataset(researchDir = defaultResearchDir, sourceRegisterPath = 
         taxEvd !== undefined || isZohoPlan,
         `tax_treatment in ${plan.pricing_id} is '${plan.tax_treatment}' but lacks explicit supporting tax evidence`
       );
+      if (plan.tax_treatment === 'GST Documented / Added at Checkout') {
+        assert(
+          plan.product_id === 'prod_zoho_crm',
+          `Unsupported tax treatment: 'GST Documented / Added at Checkout' is only supported for registered Indian entities with documented GSTIN (found on ${plan.pricing_id})`
+        );
+      }
     }
 
     // Deterministic Price Matching
@@ -548,6 +611,20 @@ function validateDataset(researchDir = defaultResearchDir, sourceRegisterPath = 
       `Integration ${intg.integration_id} must have verification_status 'Verified' or 'Vendor-claimed', got '${intg.verification_status}'`
     );
 
+    // Canonical fields validation
+    assert(
+      typeof intg.target_product_or_service === 'string' && intg.target_product_or_service.trim().length > 0,
+      `Missing target_product_or_service in integration ${intg.integration_id}`
+    );
+    assert(
+      typeof intg.plan_dependency === 'string' && intg.plan_dependency.trim().length > 0,
+      `Missing plan_dependency in integration ${intg.integration_id}`
+    );
+    assert(
+      intg.API_documentation_url === null || /^https?:\/\/.+/.test(intg.API_documentation_url),
+      `Invalid API_documentation_url in integration ${intg.integration_id}: ${intg.API_documentation_url}`
+    );
+
     assert(evidenceIds.has(intg.evidence_reference), `Unresolved evidence_reference in integration ${intg.integration_id}: ${intg.evidence_reference}`);
     const intgEvd = factEvidenceMap.get(intg.evidence_reference);
     if (intgEvd) {
@@ -558,6 +635,43 @@ function validateDataset(researchDir = defaultResearchDir, sourceRegisterPath = 
         intgEvd.claim_value.includes(`Directionality: ${intg.directionality}`) || intgEvd.claim_value.includes(intg.directionality),
         `Integration ${intg.integration_id} directionality '${intg.directionality}' is not reflected in evidence claim_value: "${intgEvd.claim_value}"`
       );
+
+      // Bi-directional sync evidence check
+      if (intg.directionality === 'Bi-directional') {
+        const dirText = `${intgEvd.claim_value} ${intgEvd.evidence_excerpt}`.toLowerCase();
+        assert(
+          dirText.includes('bi-directional') || dirText.includes('two-way') || dirText.includes('push and pull'),
+          `Bi-directional integration ${intg.integration_id} lacks documented two-way sync evidence in claim_value or evidence_excerpt`
+        );
+      }
+
+      // Mechanism check (Native vs Third-party)
+      if (intg.integration_type === 'Native integration') {
+        const excerptLower = (intgEvd.evidence_excerpt || '').toLowerCase();
+        const targetLower = (intg.target_product_or_service || '').toLowerCase();
+        assert(
+          !targetLower.includes('zapier') &&
+          !targetLower.includes('make community') &&
+          !excerptLower.includes('via zapier connector') &&
+          !excerptLower.includes('via make connector') &&
+          !excerptLower.includes('community app connector'),
+          `Native integration ${intg.integration_id} incorrectly uses third-party connector mechanism in evidence`
+        );
+      } else if (intg.integration_type === 'Third-party connector') {
+        const combined = `${intgEvd.claim_value} ${intgEvd.evidence_excerpt} ${intg.target_product_or_service || ''}`.toLowerCase();
+        assert(
+          combined.includes('zapier') || combined.includes('webhook') || combined.includes('community') || combined.includes('third-party') || combined.includes('connector'),
+          `Third-party connector ${intg.integration_id} lacks supporting connector evidence in claim_value or evidence_excerpt`
+        );
+      }
+
+      // Vendor-claimed confidence calibration
+      if (intg.verification_status === 'Vendor-claimed') {
+        assert(
+          intgEvd.confidence !== 'High',
+          `Vendor-claimed integration ${intg.integration_id} cannot have High confidence in evidence ${intgEvd.evidence_id}`
+        );
+      }
     }
   });
 
@@ -581,6 +695,15 @@ function validateDataset(researchDir = defaultResearchDir, sourceRegisterPath = 
     assert(productIds.has(ind.product_id), `Unresolved product_id in india_suitability[${idx}]: ${ind.product_id}`);
     assert(!indiaCoveredProducts.has(ind.product_id), `Duplicate india_suitability record for product: ${ind.product_id}`);
     indiaCoveredProducts.add(ind.product_id);
+
+    // Check data coverage relevance by primary category
+    const prod = products.find(p => p.product_id === ind.product_id);
+    if (prod && prod.primary_category !== 'Prospecting and Enrichment') {
+      assert(
+        ind.India_data_coverage === 'Not applicable',
+        `Product ${ind.product_id} in category '${prod.primary_category}' operates on first-party data; India_data_coverage must be 'Not applicable', got '${ind.India_data_coverage}'`
+      );
+    }
 
     // Validate 8 structured field values
     assert(typeof ind.legal_contracting_entity === 'string' && ind.legal_contracting_entity.length > 0, `Missing legal_contracting_entity in ${ind.product_id}`);
@@ -636,10 +759,41 @@ function validateDataset(researchDir = defaultResearchDir, sourceRegisterPath = 
           matchingDimEvd.claim_value.includes(expectedVal),
           `India suitability dimension '${dim}' mismatch in ${ind.product_id}: structured value "${expectedVal}" is not in evidence claim_value "${matchingDimEvd.claim_value}"`
         );
+
+        // Confidence calibration on unconfirmed India dimensions
+        if (dim === 'INR_billing_status' && ind.INR_billing_status !== 'confirmed') {
+          assert(
+            matchingDimEvd.confidence !== 'High',
+            `India suitability dimension '${dim}' is '${ind.INR_billing_status}' for ${ind.product_id} and cannot have High confidence`
+          );
+        }
+        if (dim === 'GST_invoice_status' && ind.GST_invoice_status !== 'confirmed') {
+          assert(
+            matchingDimEvd.confidence !== 'High',
+            `India suitability dimension '${dim}' is '${ind.GST_invoice_status}' for ${ind.product_id} and cannot have High confidence`
+          );
+        }
+        if (dim === 'data_residency_options' && !ind.data_residency_options.toLowerCase().includes('india') && !ind.data_residency_options.toLowerCase().includes('chennai') && !ind.data_residency_options.toLowerCase().includes('mumbai')) {
+          assert(
+            matchingDimEvd.confidence !== 'High',
+            `India suitability dimension '${dim}' does not offer domestic Indian data residency for ${ind.product_id} and cannot have High confidence`
+          );
+        }
       }
     });
 
     assert(evidenceIds.has(ind.evidence_reference), `Unresolved primary evidence_reference in india_suitability for ${ind.product_id}: ${ind.evidence_reference}`);
+    const primaryEvd = factEvidenceMap.get(ind.evidence_reference);
+    if (primaryEvd) {
+      assert(primaryEvd.entity_type === 'IndiaSuitability', `Primary India evidence ${ind.evidence_reference} must have entity_type 'IndiaSuitability'`);
+      assert(primaryEvd.entity_id === ind.product_id, `Primary India evidence ${ind.evidence_reference} entity_id '${primaryEvd.entity_id}' does not match product_id`);
+      if (ind.local_availability !== 'Direct Indian Legal Entity' || ind.INR_billing_status !== 'confirmed') {
+        assert(
+          primaryEvd.confidence !== 'High',
+          `Primary India suitability overview for ${ind.product_id} has unconfirmed regional billing / foreign availability and cannot have High confidence in ${ind.evidence_reference}`
+        );
+      }
+    }
   });
 
   // 15. Cross-Entity Evidence Integrity
@@ -707,3 +861,4 @@ if (require.main === module) {
 }
 
 module.exports = { validateDataset };
+

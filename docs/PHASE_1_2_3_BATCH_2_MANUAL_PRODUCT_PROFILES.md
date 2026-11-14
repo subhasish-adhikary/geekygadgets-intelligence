@@ -30,10 +30,11 @@ The structured research artifacts generated in `data/research/batch-2/` comprise
 - **Vendors:** 5 corporate entities evaluated (with multi-entity corporate hierarchies, registered jurisdictions, official addresses, and verified legal entity evidence references)
 - **Products:** 5 software tools profiled across canonical categories with material field evidence
 - **Pricing Plans:** 35 granular pricing plan records (monthly, annual, volume tiers, seat minimums, and custom enterprise plans)
-- **Integrations:** 25 verified native, API, webhook, and third-party connector records (`Verified`)
+- **Integrations:** 25 native, API, webhook, and third-party connector records (21 `Verified`, 4 `Vendor-claimed`)
 - **India Suitability:** 5 discrete multi-dimensional assessments covering all 8 required operational dimensions (supported by 40 field-level evidence claims and 5 primary records)
 - **Evidence Sources:** 25 canonical URLs across 7 approved canonical hostnames (`www.zoho.com`, `www.apollo.io`, `docs.apollo.io`, `www.smartlead.ai`, `api.smartlead.ai`, `customer.io`, `www.make.com`)
-- **Fact Claims:** 127 claim-level evidence records with verbatim excerpts ($\le 300$ characters) and strictly valid calendar dates
+- **Fact Claims:** 127 claim-level evidence records with genuine verbatim excerpts ($\le 300$ characters) and strictly valid calendar dates
+- **Confidence Calibration:** 87 `High` (68.5%), 40 `Medium` (31.5%), 0 `Low`, 0 `Unknown` (no blanket high confidence; unconfirmed regional statuses calibrated to Medium)
 
 All 127 claim-level records carry `publication_status = "Internal only"`. This research is an internal baseline and is not cleared for commercial public release or front-end presentation.
 
@@ -531,29 +532,42 @@ The five products profiled in Batch 2 represent a cohesive, end-to-end B2B GTM s
 - All 25 evidence sources point to approved hostnames in `docs/SOURCE_REGISTER.md`.
 
 ### 9.2 Automated Negative Regression Tests
-The validation suite `scripts/test_batch_2_validation.js` executes 22 negative tests verifying rejection of:
-- Price tampering without evidence update
-- Evidence claim tampering without record update
-- Support hours mismatch
-- Reused India evidence IDs
-- Directionality mismatch
-- Customer segment mismatch
-- Broken legal entity evidence links
-- Unregistered pricing source hostnames
-- Source category mismatches
-- Duplicate pricing evidence records
-- Missing evidence records
-- Invalid foreign keys
-- Public plans with null prices
-- Unknown source hostnames
-- Prohibited source permissions
-- Duplicate evidence IDs
-- Wrong evidence entity types
-- Missing India dimensions
-- Empty legal entity evidence references
-- Invalid calendar dates (e.g. February 31)
-- Brevo inclusion violations
-- Non-internal publication statuses
+The validation suite `scripts/test_batch_2_validation.js` executes 35 comprehensive negative tests verifying rejection of:
+1. Price tampering without evidence update
+2. Evidence claim tampering without record update
+3. Support hours mismatch
+4. Reused India evidence IDs within a product
+5. Directionality mismatch
+6. Customer segment mismatch
+7. Broken nested legal entity evidence links
+8. Unregistered pricing source hostnames
+9. Source category mismatches against Source Register
+10. Duplicate pricing evidence records
+11. Missing evidence records for pricing plans
+12. Invalid foreign keys (vendor_id)
+13. Public plans with null prices
+14. Unknown source hostnames
+15. Prohibited source permissions
+16. Duplicate evidence IDs
+17. Wrong evidence entity types
+18. Missing India dimensions (<8 dimensions)
+19. Empty legal entity evidence references
+20. Invalid calendar dates (e.g. February 31)
+21. Brevo inclusion violations
+22. Non-internal publication statuses
+23. Synthetic generated excerpts with artificial template patterns
+24. Unsupported integration directionality (Bi-directional without two-way sync evidence)
+25. Incorrect native vs third-party mechanism (Native claiming Zapier connector)
+26. Missing plan dependency in integration
+27. India field linked to evidence for a different field (mismatched dimension coverage)
+28. Unsupported tax treatment on foreign vendor (GST Documented on overseas entity)
+29. Missing canonical vendor entity role in associated_legal_entities
+30. Missing canonical pricing field (`annual_commitment`)
+31. Missing canonical pricing field (`usage_limits`)
+32. Missing canonical integration field (`target_product_or_service`)
+33. False High confidence on weak/unavailable evidence (Vendor-claimed integration with High confidence)
+34. False High confidence on unconfirmed India dimension (Unknown INR billing with High confidence)
+35. Misattributed local data coverage on CRM / first-party workflow platform
 
 ---
 
@@ -571,3 +585,4 @@ The validation suite `scripts/test_batch_2_validation.js` executes 22 negative t
 Phase 1.2.3 Batch 2 successfully expands the GeekyGadgets Intelligence research dataset with five complete, highly validated product profiles across CRM, Prospecting, Sales Engagement, Marketing Automation, and Workflow Automation.
 
 Together with Batch 1 (`Freshsales`, `Clay`, `Instantly`, `Pabbly Connect`, `Mixpanel`), the research database now encompasses **10 fully profiled B2B GTM products** supported by 277 fact claims, 79 pricing plans, and 44 verified integrations.
+
