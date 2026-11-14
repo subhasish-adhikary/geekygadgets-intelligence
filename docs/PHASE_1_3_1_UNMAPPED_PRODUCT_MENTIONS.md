@@ -54,11 +54,11 @@ Salesforce was observed across two distinct organizations in Bengaluru, reflecti
 #### Observational Context in Pilot:
 1. **DemandWork (`sig_demandwork_airtable_001`):**
    - **Source:** SaaSBoomi Build Guide (`https://saasboomi.org/saas/build/how-we-got-almost-got-every-tool-of-our-saas-stock-free/`, dated `2024-02-12`).
-   - **What the Source Explicitly Establishes:** Ankit Pansari's technical retrospective on SaaSBoomi describes DemandWork's early-stage startup stack, documenting that the founding team used Airtable under community partner perks to manage initial customer interactions and CRM workflows without enterprise CRM licensing overhead.
+   - **What the Source Explicitly Establishes:** A published SaaSBoomi account of a DemandWork-labelled early-stage startup stack describing the team's historical use of Airtable under community partner perks to manage initial customer interactions and CRM workflows without enterprise CRM licensing overhead.
    - **What the Source Does NOT Establish:**
      - The publisher's website (`saasboomi.org`) is **not** DemandWork's website; `organisation_website` remains `null`.
-     - The source does **not** establish DemandWork's historical India operating presence, corporate registration location, or continuity with current operating entities.
-     - The author's co-founder affiliation with OSlash does **not** establish that the documented stack belonged to OSlash; DemandWork and OSlash remain separate entities.
+     - The source does **not** independently authenticate the retrospective or establish DemandWork's corporate registration, operating location, or current continuity; confidence is maintained as `Medium`.
+     - The author's co-founder affiliation with OSlash introduces author-affiliation ambiguity; it does **not** establish that the documented stack belonged to OSlash, nor does it warrant an unqualified claim that it is an independently authenticated first-party corporate retrospective. DemandWork and OSlash are treated as distinct entities.
      - It represents a historical point-in-time reflection from early-stage bootstrapping, not verified active enterprise deployment.
 
 ---
@@ -71,7 +71,7 @@ Salesforce was observed across two distinct organizations in Bengaluru, reflecti
 - **Why No Product Record Was Created:** No official source assessment has been conducted for `segment.com` or Twilio documentation, and no verified direct integration claim exists within the pilot cohort.
 
 #### Observational Context in Pilot:
-1. **DemandWork / SaaSBoomi Retrospective:**
+1. **DemandWork / SaaSBoomi Account:**
    - **Source:** SaaSBoomi Build Guide (`https://saasboomi.org/saas/build/how-we-got-almost-got-every-tool-of-our-saas-stock-free/`, dated `2024-02-12`).
    - **What the Source Explicitly Establishes:** Segment is mentioned alongside AWS and Microsoft Azure in a narrative describing startup credit acquisition programs that provided heavy discounts or free allowances to early-stage teams.
    - **What the Source Does NOT Establish:**
@@ -86,7 +86,7 @@ Salesforce was observed across two distinct organizations in Bengaluru, reflecti
 | Product Mention | Pilot Record Status | Reason for Omission from Core Dataset | Recommended Phase 2 Action |
 |---|---|---|---|
 | **Salesforce** | Documented as 2 hiring signals (`sig_neuron7_salesforce_001`, `sig_glean_salesforce_001`) | Not in 30-product candidate universe; complex multi-cloud enterprise incumbent. | Review for Phase 2 "Enterprise CRM & Platform Incumbents" cohort. |
-| **Airtable** | Documented as 1 implementation reference (`sig_demandwork_airtable_001`) | Horizontal no-code database; DemandWork India location unestablished. | Evaluate under future "No-Code Operations & Internal Tools" expansion. |
+| **Airtable** | Documented as 1 implementation reference (`sig_demandwork_airtable_001`) | Horizontal no-code database; DemandWork India location unestablished; author-affiliation ambiguity noted. | Evaluate under future "No-Code Operations & Internal Tools" expansion. |
 | **Segment (Twilio)** | Catalogued in this report only (0 signal records) | Startup program mention only; lacks technical deployment or architecture evidence. | Defer until Customer Data Platforms (CDP) category is formally scoped. |
 
 ---
@@ -97,3 +97,4 @@ Salesforce was observed across two distinct organizations in Bengaluru, reflecti
 - [`docs/RESEARCH_DATA_DICTIONARY.md`](./RESEARCH_DATA_DICTIONARY.md): Canonical Schema & Taxonomy Specification.
 - [`docs/PHASE_1_2_PRODUCT_UNIVERSE.md`](./PHASE_1_2_PRODUCT_UNIVERSE.md): 30-Product Candidate Cohort.
 - [`docs/SOURCE_REGISTER.md`](./SOURCE_REGISTER.md): Assessed Hostnames & Permission Matrix.
+

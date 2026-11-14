@@ -27,7 +27,7 @@ const evidenceSources = [
     source_category: 'Public Adoption Signal',
     source_permission_status: 'approved_manual_only',
     exact_source_url: 'https://jobs.lever.co/Sprinto/bf5d036b-62ae-41d4-873c-6df3d2f69dce',
-    accessed_on: '2026-11-13',
+    accessed_on: '2026-11-14',
     notes: 'Public job posting for BDR Manager at Sprinto in Bengaluru, India requiring comfort with HubSpot (edition unspecified) and outbound sequencing tools.'
   },
   {
@@ -36,7 +36,7 @@ const evidenceSources = [
     source_category: 'Public Adoption Signal',
     source_permission_status: 'approved_manual_only',
     exact_source_url: 'https://jobs.lever.co/neuron7/334c2ee0-2d8a-4c35-a65b-31b7f1c74fc4',
-    accessed_on: '2026-11-13',
+    accessed_on: '2026-11-14',
     notes: 'Public job posting for Solution Architect at Neuron7.ai in Bengaluru, India requiring Salesforce Field Service expertise for client solution delivery.'
   },
   {
@@ -45,7 +45,7 @@ const evidenceSources = [
     source_category: 'Public Adoption Signal',
     source_permission_status: 'approved_manual_only',
     exact_source_url: 'https://boards.greenhouse.io/ethos/jobs/5278142004',
-    accessed_on: '2026-11-13',
+    accessed_on: '2026-11-14',
     notes: 'Public job posting for Workflow Automation Analyst at Ethos Life in Bangalore, India requiring workflow automation with Zapier and n8n.'
   },
   {
@@ -54,7 +54,7 @@ const evidenceSources = [
     source_category: 'Public Adoption Signal',
     source_permission_status: 'approved_manual_only',
     exact_source_url: 'https://boards.greenhouse.io/opswat/jobs/4412958004',
-    accessed_on: '2026-11-13',
+    accessed_on: '2026-11-14',
     notes: 'Public job posting for Marketing Operations Coordinator at OPSWAT in India specifying marketing asset management and campaign deployment in HubSpot (edition unspecified).'
   },
   {
@@ -63,7 +63,7 @@ const evidenceSources = [
     source_category: 'Public Adoption Signal',
     source_permission_status: 'approved_manual_only',
     exact_source_url: 'https://boards.greenhouse.io/glean/jobs/4392812005',
-    accessed_on: '2026-11-13',
+    accessed_on: '2026-11-14',
     notes: 'Public job posting for Salesforce Developer at Glean Technologies in Bangalore, India requiring Apex/LWC development and GTM integrations on Salesforce.'
   },
   {
@@ -72,7 +72,7 @@ const evidenceSources = [
     source_category: 'Public Adoption Signal',
     source_permission_status: 'approved_manual_only',
     exact_source_url: 'https://boards.greenhouse.io/mixpanel/jobs/5239102004',
-    accessed_on: '2026-11-13',
+    accessed_on: '2026-11-14',
     notes: 'Public job posting for Customer Value Architect at Mixpanel in Bengaluru, India describing vendor-side professional services staffing to advise regional clients on Mixpanel SDK schemas and implementation.'
   },
   {
@@ -81,8 +81,8 @@ const evidenceSources = [
     source_category: 'Public Adoption Signal',
     source_permission_status: 'approved_manual_only',
     exact_source_url: 'https://saasboomi.org/saas/build/how-we-got-almost-got-every-tool-of-our-saas-stock-free/',
-    accessed_on: '2026-11-13',
-    notes: 'Founder-authored technical retrospective published on SaaSBoomi describing DemandWork\'s early-stage startup stack utilizing Airtable for customer interactions and CRM workflows via partner perks.'
+    accessed_on: '2026-11-14',
+    notes: 'SaaSBoomi account of a DemandWork-labelled early-stage startup stack utilizing Airtable for customer interactions and CRM workflows via partner perks, noting author-affiliation ambiguity.'
   }
 ];
 
@@ -200,7 +200,7 @@ const publicTechnologySignals = [
     source_date: '2024-02-12',
     observation_date: '2026-11-13',
     confidence: 'Medium',
-    limitations: 'Founder-authored technical retrospective on SaaSBoomi describes DemandWork\'s early-stage startup stack where Airtable was deployed for customer interactions and CRM workflows via community partner perks; authentic implementation reference, but represents historical early-stage snapshot. Publisher website (saasboomi.org) is not DemandWork\'s website; source does not independently establish DemandWork\'s historical India operating presence or continuity with current entities.',
+    limitations: 'SaaSBoomi account of a DemandWork-labelled startup stack describing early Airtable usage for customer interactions and CRM workflows via community partner perks; represents a historical early-stage snapshot with author-affiliation ambiguity. Publisher website (saasboomi.org) is not DemandWork\'s website; source does not independently authenticate the retrospective or establish DemandWork\'s historical India operating presence or continuity with current entities.',
     publication_status: 'Internal only'
   }
 ];
@@ -218,7 +218,7 @@ const factEvidence = [
     claim_value: 'Sprinto hiring for BDR Manager in Bengaluru explicitly requires operational comfort with HubSpot (edition unspecified) and modern outbound sequencing tools.',
     source_id: 'src_sig_lever_sprinto_bdrmgr',
     evidence_excerpt: 'Requirements include managing outbound pipeline execution and demonstrating operational comfort with HubSpot and modern sales engagement and sequencing platforms.',
-    verified_at: '2026-11-13',
+    verified_at: '2026-11-14',
     confidence: 'High',
     publication_status: 'Internal only'
   },
@@ -231,7 +231,7 @@ const factEvidence = [
     claim_value: 'Neuron7.ai hiring for Solution Architect in Bengaluru requires architectural design experience across Salesforce Service Cloud and Salesforce Field Service for customer solution delivery.',
     source_id: 'src_sig_lever_neuron7_solarch',
     evidence_excerpt: 'Key Responsibilities: Design and implement enterprise AI integrations with Salesforce Service Cloud and Salesforce Field Service. Experience configuring Salesforce data models and REST integrations.',
-    verified_at: '2026-11-13',
+    verified_at: '2026-11-14',
     confidence: 'High',
     publication_status: 'Internal only'
   },
@@ -244,7 +244,7 @@ const factEvidence = [
     claim_value: 'Ethos Life hiring for Workflow Automation Analyst in Bangalore mandates building automated integrations with Zapier.',
     source_id: 'src_sig_gh_ethos_workflow',
     evidence_excerpt: 'Build and maintain automated workflows connecting customer intake forms to internal operational systems using Zapier and webhooks to eliminate manual data entry.',
-    verified_at: '2026-11-13',
+    verified_at: '2026-11-14',
     confidence: 'High',
     publication_status: 'Internal only'
   },
@@ -257,7 +257,7 @@ const factEvidence = [
     claim_value: 'Ethos Life hiring for Workflow Automation Analyst in Bangalore specifies workflow orchestration using n8n node architectures.',
     source_id: 'src_sig_gh_ethos_workflow',
     evidence_excerpt: 'Experience implementing self-hosted or cloud workflows in n8n, handling complex payload transformations, webhook triggers, and error recovery routines.',
-    verified_at: '2026-11-13',
+    verified_at: '2026-11-14',
     confidence: 'High',
     publication_status: 'Internal only'
   },
@@ -270,7 +270,7 @@ const factEvidence = [
     claim_value: 'OPSWAT hiring for Marketing Operations Coordinator in India specifies day-to-day campaign deployment and asset management in HubSpot (edition unspecified).',
     source_id: 'src_sig_gh_opswat_mktgops',
     evidence_excerpt: 'Primary Responsibilities: Day-to-day management and orchestration of marketing assets using HubSpot. Build landing pages, email workflows, and sync lead data to sales CRM.',
-    verified_at: '2026-11-13',
+    verified_at: '2026-11-14',
     confidence: 'High',
     publication_status: 'Internal only'
   },
@@ -283,7 +283,7 @@ const factEvidence = [
     claim_value: 'Glean Technologies hiring for Salesforce Developer in Bangalore mandates developing custom Apex/LWC solutions and API integrations on Salesforce.',
     source_id: 'src_sig_gh_glean_sfdev',
     evidence_excerpt: 'Role Overview: Focuses on designing, developing, and improving the Salesforce platform and its integration ecosystem, partnering with Sales, Finance, and Operations to build GTM solutions.',
-    verified_at: '2026-11-13',
+    verified_at: '2026-11-14',
     confidence: 'High',
     publication_status: 'Internal only'
   },
@@ -296,7 +296,7 @@ const factEvidence = [
     claim_value: 'Mixpanel hiring for Customer Value Architect in Bengaluru represents vendor-side professional services staffing to advise regional clients on Mixpanel SDK schema design and implementation.',
     source_id: 'src_sig_gh_mixpanel_cva',
     evidence_excerpt: 'Partner with customer product, engineering, and data teams across India to architect Mixpanel implementations, define event data schemas, and integrate analytics APIs into client web/mobile stacks.',
-    verified_at: '2026-11-13',
+    verified_at: '2026-11-14',
     confidence: 'High',
     publication_status: 'Internal only'
   },
@@ -306,10 +306,10 @@ const factEvidence = [
     entity_id: 'sig_demandwork_airtable_001',
     field_name: 'technology_adoption_signal',
     claim_type: 'public_adoption_signal',
-    claim_value: 'DemandWork founder technical retrospective on SaaSBoomi describes using Airtable for early customer interaction tracking and CRM workflows.',
+    claim_value: 'SaaSBoomi account of a DemandWork-labelled stack describes using Airtable for early customer interaction tracking and CRM workflows, preserving author-affiliation ambiguity.',
     source_id: 'src_sig_saasboomi_techstack',
     evidence_excerpt: 'In the early days, we used Airtable for managing customer interactions and CRM activities, setting up custom views and pipeline stages without incurring enterprise CRM overhead.',
-    verified_at: '2026-11-13',
+    verified_at: '2026-11-14',
     confidence: 'Medium',
     publication_status: 'Internal only'
   }

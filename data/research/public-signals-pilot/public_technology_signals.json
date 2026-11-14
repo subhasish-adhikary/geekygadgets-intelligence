@@ -108,7 +108,7 @@
     "source_date": "2024-02-12",
     "observation_date": "2026-11-13",
     "confidence": "Medium",
-    "limitations": "Founder-authored technical retrospective on SaaSBoomi describes DemandWork's early-stage startup stack where Airtable was deployed for customer interactions and CRM workflows via community partner perks; authentic implementation reference, but represents historical early-stage snapshot. Publisher website (saasboomi.org) is not DemandWork's website; source does not independently establish DemandWork's historical India operating presence or continuity with current entities.",
+    "limitations": "SaaSBoomi account of a DemandWork-labelled startup stack describing early Airtable usage for customer interactions and CRM workflows via community partner perks; represents a historical early-stage snapshot with author-affiliation ambiguity. Publisher website (saasboomi.org) is not DemandWork's website; source does not independently authenticate the retrospective or establish DemandWork's historical India operating presence or continuity with current entities.",
     "publication_status": "Internal only"
   }
 ]

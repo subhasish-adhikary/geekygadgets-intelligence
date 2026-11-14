@@ -86,6 +86,14 @@ try {
     'Public Buyer Pain',
     'Category Research'
   ];
+  const expectedSignalTypes = [
+    'Hiring requirement',
+    'Public customer deployment',
+    'Vendor-reported customer',
+    'Technical implementation reference',
+    'Procurement record',
+    'Other publicly disclosed evidence'
+  ];
   const expectedClaimTypes = [
     'corporate_identity',
     'pricing_fact',
@@ -109,6 +117,12 @@ try {
   for (const sc of expectedSourceCategories) {
     if (!enums.sourceCategories.has(sc)) {
       console.error(`Taxonomy Drift: Source category missing from Data Dictionary: ${sc}`);
+      driftFound = true;
+    }
+  }
+  for (const st of expectedSignalTypes) {
+    if (!enums.signalTypes.has(st)) {
+      console.error(`Taxonomy Drift: Signal type missing from Data Dictionary: ${st}`);
       driftFound = true;
     }
   }

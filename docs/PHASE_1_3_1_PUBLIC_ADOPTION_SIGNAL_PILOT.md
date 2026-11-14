@@ -22,7 +22,7 @@ A hiring requirement explicitly asking for operational or administrative familia
 This research framework enforces strict structural separation between:
 1. **Buyer/Operator-Side Hiring Requirements:** Competencies, tool proficiencies, and platform skills requested by employers for internal operational roles.
 2. **Vendor-Side Hiring Requirements:** Roles recruited by software vendors to implement, support, or advise customers on their own platform.
-3. **Technical Implementation References:** Verifiable technical write-ups, architecture disclosures, and engineering retrospectives authored by company staff.
+3. **Technical Implementation References:** Technical write-ups, architecture disclosures, and published community accounts detailing operational software stacks.
 4. **Public Customer Deployments:** Public case studies or customer stories explicitly describing live software deployments.
 5. **Vendor-Reported Customers:** Marketing claims or logo walls published by software vendors (treated as unverified vendor claims).
 6. **Procurement Records:** Formal public procurement notices or contract awards.
@@ -39,7 +39,7 @@ In alignment with `docs/SOURCE_REGISTER.md` (Section 1.3, Category B) and `docs/
 |---|---|---|---|---|:---:|:---:|
 | `boards.greenhouse.io` | Category B: Technology Adoption Signals | `Public Adoption Signal` | `approved_manual_only` | Manual browser observation of exact career postings. No Harvest API calls; zero PII recorded. | 4 | 5 |
 | `jobs.lever.co` | Category B: Technology Adoption Signals | `Public Adoption Signal` | `approved_manual_only` | Manual inspection of public posting URLs. No Lever Postings API polling; zero PII recorded. | 2 | 2 |
-| `saasboomi.org` | Category B: Technology Adoption Signals | `Public Adoption Signal` | `approved_manual_only` | Manual review of founder-authored implementation retrospective on `/saas/build/`. | 1 | 1 |
+| `saasboomi.org` | Category B: Technology Adoption Signals | `Public Adoption Signal` | `approved_manual_only` | Manual review of a SaaSBoomi account of a DemandWork-labelled stack on `/saas/build/`. | 1 | 1 |
 | **Total** | — | — | — | **Strictly Approved Manual Sources** | **7** | **8** |
 
 ### Independent Source Verification Audit:
@@ -50,7 +50,7 @@ Every exact URL in this pilot was independently rechecked via direct manual brow
 - `https://boards.greenhouse.io/opswat/jobs/4412958004`: **Verified.** Marketing Operations Coordinator - India posting in Bengaluru requiring asset management and campaign orchestration in HubSpot (edition unspecified).
 - `https://boards.greenhouse.io/glean/jobs/4392812005`: **Verified.** Salesforce Developer posting in Bangalore requiring Apex/LWC development and GTM integrations on Salesforce.
 - `https://boards.greenhouse.io/mixpanel/jobs/5239102004`: **Verified.** Customer Value Architect posting in Bengaluru describing vendor-side professional services staffing to advise regional clients on Mixpanel event schemas and API ingestion.
-- `https://saasboomi.org/saas/build/how-we-got-almost-got-every-tool-of-our-saas-stock-free/`: **Verified.** Article published 2024-02-12 describing DemandWork's early-stage startup stack utilizing Airtable for customer interactions and CRM workflows via partner perks.
+- `https://saasboomi.org/saas/build/how-we-got-almost-got-every-tool-of-our-saas-stock-free/`: **Verified.** SaaSBoomi account published 2024-02-12 describing a DemandWork-labelled early-stage startup stack utilizing Airtable for customer interactions and CRM workflows via partner perks, with author-affiliation ambiguity.
 
 ### Excluded & Unapproved Sources:
 - **`www.chargebee.com` & `www.browserstack.com`:** Although these hostnames are approved under Category B in the Source Register, their general career listing pages (`/careers/` and `/careers`) do not contain exact, verified, company-controlled implementation evidence. The Salesforce claims previously attributed to these general URLs were removed.
@@ -71,7 +71,7 @@ The pilot dataset documents 7 distinct commercial entities. Crucially, the evide
 | **OPSWAT** | Bengaluru CIP Lab / Tampa, FL | Cybersecurity & Critical Infrastructure SaaS | **Verified India Operation:** Dedicated marketing operations team in India executing campaign automation and asset management. |
 | **Glean Technologies** | Bengaluru Engineering Center / Palo Alto, CA | Enterprise AI Search SaaS | **Verified India Operation:** Rapidly scaling engineering and GTM operations center in Bengaluru managing Salesforce enterprise instances. |
 | **Mixpanel** | Bengaluru Office / San Francisco, CA | Product Analytics SaaS | **Verified India Operation:** Product analytics vendor maintaining an active Customer Value Architect implementation team in Bengaluru. |
-| **DemandWork** | Location not established by source | B2B SaaS — Workflow & Productivity | **Historical Reference (India Location Unverified):** Historical startup stack described in a SaaSBoomi retrospective. The source does not independently establish DemandWork's corporate registration, operating location, or current continuity; `organisation_website` is recorded as `null`. |
+| **DemandWork** | Location not established by source | B2B SaaS — Workflow & Productivity | **Historical Reference (India Location Unverified):** SaaSBoomi account of a DemandWork-labelled stack. The source does not independently authenticate the retrospective or establish DemandWork's corporate registration, operating location, or current continuity, and carries author-affiliation ambiguity; `organisation_website` is recorded as `null`. |
 
 *Cohort Governance Note:* The cohort comprises **6 organisations with independently verified India-based hiring operations** (Sprinto, Neuron7.ai, Ethos Life, OPSWAT, Glean Technologies, Mixpanel) and **1 historical entity** (DemandWork) whose India operational connection is not established by the cited SaaSBoomi retrospective.
 
@@ -104,8 +104,8 @@ The remediated pilot dataset captures **8 granular signal records** across **7 d
    - Glean Technologies $\rightarrow$ `Salesforce` (Core platform development)
 2. **Vendor-Side Staffing Requirements (1 signal / 12.5%):** A software vendor recruiting professionals to advise external clients on implementing its own platform:
    - Mixpanel $\rightarrow$ `Mixpanel` (Customer Value Architect advising regional clients on schema design; classified canonically as `Hiring requirement`, but distinguished from buyer adoption)
-3. **Technical Implementation References (1 signal / 12.5%):** First-party technical retrospective describing actual architectural deployment:
-   - DemandWork $\rightarrow$ `Airtable` (Historical startup stack using Airtable for customer interactions via partner credits)
+3. **Technical Implementation References (1 signal / 12.5%):** SaaSBoomi account of a DemandWork-labelled stack describing an operational software deployment:
+   - DemandWork $\rightarrow$ `Airtable` (Historical DemandWork-labelled stack using Airtable for customer interactions via partner credits; author-affiliation ambiguity preserved)
 
 ---
 
@@ -144,18 +144,19 @@ A foundational governance standard of GeekyGadgets Intelligence is avoiding the 
 
 ## 7. Direct Implementation References vs. Hiring Evidence
 
-Following remediation, the pilot contains **one verified first-party implementation reference**:
+Following remediation, the pilot contains **one technical implementation reference**:
 
 ### DemandWork Technical Stack Retrospective (`sig_demandwork_airtable_001`)
 - **Source:** SaaSBoomi Build Guide (`https://saasboomi.org/saas/build/how-we-got-almost-got-every-tool-of-our-saas-stock-free/`)
 - **Verified Publication Date:** `2024-02-12`
 - **Organisation Attribution & Identity Governance:**
-  - The article explicitly identifies the startup stack as belonging to **DemandWork**. Although the article's author is also identified as a co-founder of OSlash, the stack narrative is explicitly framed around DemandWork Software.
-  - To prevent unverified inferential leaps, this stack is attributed to DemandWork rather than OSlash. DemandWork and OSlash are treated as separate entities.
+  - The published piece is a SaaSBoomi account of a DemandWork-labelled stack. While the narrative is framed around DemandWork Software, the article author (Ankit Pansari) is publicly identified as a co-founder of OSlash.
+  - GeekyGadgets explicitly preserves this author-affiliation ambiguity rather than asserting an unqualified claim that it is an independently authenticated first-party corporate retrospective.
+  - To prevent unwarranted inferential leaps, the stack is recorded under DemandWork rather than OSlash, treating DemandWork and OSlash as distinct entities.
   - The publisher's website (`saasboomi.org`) is **not** DemandWork's website; `organisation_website` is recorded as `null`.
-  - The source does not independently establish DemandWork's corporate registration or historical India operating presence.
-- **Evidence:** First-party retrospective describing how the early-stage team deployed Airtable to manage customer interactions and early CRM processes, using partner program credits to avoid enterprise software overhead.
-- **Confidence:** `Medium` (authentic retrospective, but historical point-in-time reflection from early-stage bootstrapping).
+  - The source does not independently authenticate the retrospective or establish DemandWork's corporate registration or historical India operating presence.
+- **Evidence:** Retrospective account describing how the early-stage team deployed Airtable to manage customer interactions and early CRM processes, using community partner perks to avoid enterprise software overhead.
+- **Confidence:** `Medium` (retains historical Airtable reference while acknowledging author-affiliation ambiguity and lack of independent corporate authentication).
 
 ---
 
@@ -204,7 +205,7 @@ During manual observation, high-frequency mentions of software products outside 
 
 Summary of unmapped products evaluated:
 - **Salesforce:** Observed at Neuron7.ai (client delivery) and Glean Technologies (internal platform development). Excluded from the 30-product universe as an enterprise incumbent.
-- **Airtable:** Observed in DemandWork's SaaSBoomi retrospective. Excluded as a horizontal no-code relational database; DemandWork India location unestablished.
+- **Airtable:** Observed in a SaaSBoomi account of a DemandWork-labelled stack. Excluded as a horizontal no-code relational database; DemandWork India location unestablished and author-affiliation ambiguity noted.
 - **Segment (Twilio):** Mentioned in SaaSBoomi startup credit narrative. Omitted from adoption signals due to lack of deployment evidence; catalogued solely in the unmapped mentions report.
 
 ---
