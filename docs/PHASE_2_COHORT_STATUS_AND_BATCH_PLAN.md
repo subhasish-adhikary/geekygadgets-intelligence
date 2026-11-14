@@ -110,7 +110,7 @@ To ensure meticulous source verification and schema compliance without overloadi
   5. `cand_pro_004` — **Hunter.io** (Domain search and email verification)
   6. `cand_pro_005` — **ZoomInfo** (Global enterprise firmographic intelligence benchmark)
 - **Hostnames Assessed:** 9 hostnames (`www.hubspot.com`, `developers.hubspot.com`, `www.leadsquared.com`, `apidocs.leadsquared.com`, `www.pipedrive.com`, `developers.pipedrive.com`, `www.lusha.com`, `hunter.io`, `www.zoominfo.com`, `api-docs.zoominfo.com`).
-- **Research Complexity:** LeadSquared and ZoomInfo utilize quote-based enterprise pricing with Cloudflare bot detection; research must be 100% manual.
+- **Research Complexity:** LeadSquared and ZoomInfo have quote-based enterprise pricing; automated access controls must not be bypassed. LeadSquared also has a factual-storage hold under Terms of Service Section 5.1. Lusha has a separate factual-storage hold under Terms and Conditions Section 4. Both remain in the planning cohort, but no structured product, pricing, integration, or evidence records may be created from those vendors until written permission or a documented terms/legal review clears the proposed factual note-taking. Lusha contact-directory and person-level data are excluded in all cases. The other four candidates may proceed only within their documented source scope.
 
 ### 3.2 Batch 4: Outbound Sales and Marketing Automation Cohort (6 Products)
 - **Target Functional Scope:** Cold outbound sequencing, multichannel deliverability, lifecycle messaging, and ABM attribution.
@@ -171,7 +171,9 @@ To ensure meticulous source verification and schema compliance without overloadi
 
 ### 5.1 Batch Entry Criteria
 Before research on any batch begins:
-- All required hostnames must be formally registered with `approved_manual_only` status in `docs/SOURCE_REGISTER.md`.
+- All required hostnames must be formally registered with the appropriate hostname-level status in `docs/SOURCE_REGISTER.md`.
+- The specific `Manual Research` dimension must permit the proposed human inspection, and the specific `Factual Storage` dimension must be `Allowed` for every fact to be persisted. `approved_manual_only` alone is not sufficient authorization to copy or store facts.
+- Where factual storage is `Permission required` or `Unknown`, pause the affected vendor's structured profile and evidence records until written permission or a documented terms/legal review clears the exact activity. At the time of this plan, LeadSquared and Lusha are on this hold.
 - Canonical destination hostnames must be confirmed for all redirecting URLs.
 - The research branch must be cleanly branched from the latest `main` commit in an isolated worktree.
 - Root workspace and unrelated uncommitted files must be strictly preserved.
