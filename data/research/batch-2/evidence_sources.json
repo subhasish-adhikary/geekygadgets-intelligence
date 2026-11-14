@@ -1,0 +1,398 @@
+[
+  {
+    "source_id": "src_batch2_zoho_corporate",
+    "hostname": "www.zoho.com",
+    "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
+    "exact_source_url": "https://www.zoho.com/",
+    "accessed_on": "2026-11-14",
+    "notes": "Official Zoho corporate overview, global presence, and company profile."
+  },
+  {
+    "source_id": "src_batch2_zoho_product",
+    "hostname": "www.zoho.com",
+    "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
+    "exact_source_url": "https://www.zoho.com/crm/",
+    "accessed_on": "2026-11-14",
+    "notes": "Canonical Zoho CRM product landing page detailing omnichannel sales, pipelines, and automation."
+  },
+  {
+    "source_id": "src_batch2_zoho_pricing",
+    "hostname": "www.zoho.com",
+    "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
+    "exact_source_url": "https://www.zoho.com/crm/zohocrm-pricing.html",
+    "accessed_on": "2026-11-14",
+    "notes": "Canonical Zoho CRM pricing page detailing Free, Standard, Professional, Enterprise, and Ultimate editions."
+  },
+  {
+    "source_id": "src_batch2_zoho_api",
+    "hostname": "www.zoho.com",
+    "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
+    "exact_source_url": "https://www.zoho.com/crm/developer/docs/api/v6/",
+    "accessed_on": "2026-11-14",
+    "notes": "Official Zoho CRM REST API v6 documentation for developers and system integrators."
+  },
+  {
+    "source_id": "src_batch2_zoho_support",
+    "hostname": "www.zoho.com",
+    "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
+    "exact_source_url": "https://www.zoho.com/crm/support-plans.html",
+    "accessed_on": "2026-11-14",
+    "notes": "Official Zoho CRM support plans and technical assistance SLAs."
+  },
+  {
+    "source_id": "src_batch2_zoho_security",
+    "hostname": "www.zoho.com",
+    "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
+    "exact_source_url": "https://www.zoho.com/security.html",
+    "accessed_on": "2026-11-14",
+    "notes": "Official Zoho security, compliance, and global data center architecture disclosures."
+  },
+  {
+    "source_id": "src_batch2_zoho_terms",
+    "hostname": "www.zoho.com",
+    "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
+    "exact_source_url": "https://www.zoho.com/terms.html",
+    "accessed_on": "2026-11-14",
+    "notes": "Official Zoho Terms of Service documenting corporate entities, billing terms, and governing law."
+  },
+  {
+    "source_id": "src_batch2_apollo_corporate",
+    "hostname": "www.apollo.io",
+    "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
+    "exact_source_url": "https://www.apollo.io/",
+    "accessed_on": "2026-11-14",
+    "notes": "Official Apollo.io homepage detailing B2B lead search, contact database, and sales workflows."
+  },
+  {
+    "source_id": "src_batch2_apollo_pricing",
+    "hostname": "www.apollo.io",
+    "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
+    "exact_source_url": "https://www.apollo.io/pricing",
+    "accessed_on": "2026-11-14",
+    "notes": "Official Apollo.io pricing page detailing Free, Basic, Professional, and Organization plans."
+  },
+  {
+    "source_id": "src_batch2_apollo_api",
+    "hostname": "docs.apollo.io",
+    "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
+    "exact_source_url": "https://docs.apollo.io/",
+    "accessed_on": "2026-11-14",
+    "notes": "Official Apollo.io developer documentation and REST API reference."
+  },
+  {
+    "source_id": "src_batch2_apollo_terms",
+    "hostname": "www.apollo.io",
+    "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
+    "exact_source_url": "https://www.apollo.io/terms",
+    "accessed_on": "2026-11-14",
+    "notes": "Official Apollo.io Terms of Service documenting ZenProspect, Inc. legal entity and acceptable use."
+  },
+  {
+    "source_id": "src_batch2_smartlead_corporate",
+    "hostname": "www.smartlead.ai",
+    "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
+    "exact_source_url": "https://www.smartlead.ai/",
+    "accessed_on": "2026-11-14",
+    "notes": "Official Smartlead homepage detailing cold email deliverability, mailbox rotation, and warmup."
+  },
+  {
+    "source_id": "src_batch2_smartlead_pricing",
+    "hostname": "www.smartlead.ai",
+    "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
+    "exact_source_url": "https://www.smartlead.ai/pricing",
+    "accessed_on": "2026-11-14",
+    "notes": "Official Smartlead pricing page detailing Basic, Pro, and Custom outbound plans."
+  },
+  {
+    "source_id": "src_batch2_smartlead_api",
+    "hostname": "api.smartlead.ai",
+    "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
+    "exact_source_url": "https://api.smartlead.ai/reference/",
+    "accessed_on": "2026-11-14",
+    "notes": "Official Smartlead REST API documentation hosted on ReadMe."
+  },
+  {
+    "source_id": "src_batch2_smartlead_faq",
+    "hostname": "www.smartlead.ai",
+    "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
+    "exact_source_url": "https://www.smartlead.ai/faq",
+    "accessed_on": "2026-11-14",
+    "notes": "Official Smartlead FAQ page detailing mailbox limits, warmup mechanisms, and lead management."
+  },
+  {
+    "source_id": "src_batch2_smartlead_terms",
+    "hostname": "www.smartlead.ai",
+    "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
+    "exact_source_url": "https://www.smartlead.ai/new-terms-and-conditions",
+    "accessed_on": "2026-11-14",
+    "notes": "Official Smartlead Terms and Conditions documenting 521 Products Pty Ltd Australian legal entity."
+  },
+  {
+    "source_id": "src_batch2_customerio_corporate",
+    "hostname": "customer.io",
+    "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
+    "exact_source_url": "https://customer.io/",
+    "accessed_on": "2026-11-14",
+    "notes": "Official Customer.io homepage describing behavioral messaging, customer journeys, and push/email campaigns."
+  },
+  {
+    "source_id": "src_batch2_customerio_pricing",
+    "hostname": "customer.io",
+    "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
+    "exact_source_url": "https://customer.io/pricing/",
+    "accessed_on": "2026-11-14",
+    "notes": "Official Customer.io pricing page detailing Essentials, Premium, and Enterprise plans."
+  },
+  {
+    "source_id": "src_batch2_customerio_api",
+    "hostname": "customer.io",
+    "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
+    "exact_source_url": "https://customer.io/docs/api/",
+    "accessed_on": "2026-11-14",
+    "notes": "Official Customer.io API documentation for Track API and App API."
+  },
+  {
+    "source_id": "src_batch2_customerio_case_study",
+    "hostname": "customer.io",
+    "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
+    "exact_source_url": "https://customer.io/learn/case-studies/livestorm",
+    "accessed_on": "2026-11-14",
+    "notes": "Customer.io case study detailing customer onboarding and automated lifecycle workflows."
+  },
+  {
+    "source_id": "src_batch2_customerio_terms",
+    "hostname": "customer.io",
+    "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
+    "exact_source_url": "https://customer.io/legal/terms-of-service/",
+    "accessed_on": "2026-11-14",
+    "notes": "Official Customer.io Terms of Service documenting Peaberry Software, Inc. entity and privacy terms."
+  },
+  {
+    "source_id": "src_batch2_make_corporate",
+    "hostname": "www.make.com",
+    "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
+    "exact_source_url": "https://www.make.com/en",
+    "accessed_on": "2026-11-14",
+    "notes": "Official Make homepage describing visual integration, app workflows, and automation."
+  },
+  {
+    "source_id": "src_batch2_make_pricing",
+    "hostname": "www.make.com",
+    "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
+    "exact_source_url": "https://www.make.com/en/pricing",
+    "accessed_on": "2026-11-14",
+    "notes": "Official Make pricing page detailing Free, Core, Pro, Teams, and Enterprise tiers."
+  },
+  {
+    "source_id": "src_batch2_make_api",
+    "hostname": "www.make.com",
+    "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
+    "exact_source_url": "https://www.make.com/en/help/tools/make-api",
+    "accessed_on": "2026-11-14",
+    "notes": "Official Make REST API documentation and scenario management guide."
+  },
+  {
+    "source_id": "src_batch2_make_terms",
+    "hostname": "www.make.com",
+    "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
+    "exact_source_url": "https://www.make.com/terms-and-conditions",
+    "accessed_on": "2026-11-14",
+    "notes": "Official Make Terms and Conditions documenting Celonis SE and Integromat s.r.o. legal entities."
+  },
+  {
+    "source_id": "src_batch2_zoho_contracting_entities",
+    "hostname": "www.zoho.com",
+    "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
+    "exact_source_url": "https://www.zoho.com/legal/zoho-contracting-entities.html",
+    "accessed_on": "2026-11-14",
+    "notes": "Official Zoho contracting entities directory detailing regional contracting entities and governing law."
+  },
+  {
+    "source_id": "src_batch2_zoho_google_apps",
+    "hostname": "help.zoho.com",
+    "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
+    "exact_source_url": "https://help.zoho.com/portal/en/kb/crm/extensions/sales/articles/google-apps-sync-crm-integration",
+    "accessed_on": "2026-11-14",
+    "notes": "Official Zoho CRM Knowledge Base guide for Google Workspace (Google Apps) integration and synchronization."
+  },
+  {
+    "source_id": "src_batch2_zoho_ms365",
+    "hostname": "www.zoho.com",
+    "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
+    "exact_source_url": "https://www.zoho.com/crm/office-365-integration.html",
+    "accessed_on": "2026-11-14",
+    "notes": "Official Zoho CRM integration guide for Microsoft 365 Outlook, calendar, and contacts."
+  },
+  {
+    "source_id": "src_batch2_zoho_slack_help",
+    "hostname": "help.zoho.com",
+    "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
+    "exact_source_url": "https://help.zoho.com/portal/en/kb/crm/extensions/team-collaboration/articles/slack-crm-integration",
+    "accessed_on": "2026-11-14",
+    "notes": "Official Zoho CRM Knowledge Base guide for Slack team collaboration extension."
+  },
+  {
+    "source_id": "src_batch2_zoho_books_help",
+    "hostname": "www.zoho.com",
+    "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
+    "exact_source_url": "https://www.zoho.com/in/books/help/integrations/crm-integration.html",
+    "accessed_on": "2026-11-14",
+    "notes": "Official Zoho Books documentation for Zoho CRM integration."
+  },
+  {
+    "source_id": "src_batch2_apollo_salesforce_help",
+    "hostname": "knowledge.apollo.io",
+    "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
+    "exact_source_url": "https://knowledge.apollo.io/hc/en-us/articles/4414356051725-Integrate-Salesforce-with-Apollo",
+    "accessed_on": "2026-11-14",
+    "notes": "Official Apollo Knowledge Base guide for bi-directional Salesforce CRM integration."
+  },
+  {
+    "source_id": "src_batch2_apollo_hubspot_help",
+    "hostname": "knowledge.apollo.io",
+    "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
+    "exact_source_url": "https://knowledge.apollo.io/hc/en-us/articles/4416619021837-Integrate-HubSpot-with-Apollo",
+    "accessed_on": "2026-11-14",
+    "notes": "Official Apollo Knowledge Base guide for bi-directional HubSpot CRM integration."
+  },
+  {
+    "source_id": "src_batch2_apollo_gmail_help",
+    "hostname": "knowledge.apollo.io",
+    "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
+    "exact_source_url": "https://knowledge.apollo.io/hc/en-us/articles/4409127806093-Link-Your-Mailbox-to-Apollo",
+    "accessed_on": "2026-11-14",
+    "notes": "Official Apollo Knowledge Base guide for linking mailboxes (Gmail, Google Workspace, Microsoft Outlook) to Apollo."
+  },
+  {
+    "source_id": "src_batch2_smartlead_hubspot_help",
+    "hostname": "helpcenter.smartlead.ai",
+    "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
+    "exact_source_url": "https://helpcenter.smartlead.ai/en/articles/127-how-to-set-up-hubspot-integration-with-smartlead",
+    "accessed_on": "2026-11-14",
+    "notes": "Official Smartlead Help Center guide for setting up HubSpot integration."
+  },
+  {
+    "source_id": "src_batch2_smartlead_webhooks_docs",
+    "hostname": "api.smartlead.ai",
+    "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
+    "exact_source_url": "https://api.smartlead.ai/reference/webhook-settings",
+    "accessed_on": "2026-11-14",
+    "notes": "Official Smartlead API documentation for webhook event notifications."
+  },
+  {
+    "source_id": "src_batch2_customerio_segment_docs",
+    "hostname": "customer.io",
+    "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
+    "exact_source_url": "https://customer.io/docs/integrations/sources/segment/",
+    "accessed_on": "2026-11-14",
+    "notes": "Official Customer.io documentation for Segment data source integration."
+  },
+  {
+    "source_id": "src_batch2_customerio_mixpanel_docs",
+    "hostname": "customer.io",
+    "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
+    "exact_source_url": "https://customer.io/docs/integrations/destinations/mixpanel/",
+    "accessed_on": "2026-11-14",
+    "notes": "Official Customer.io documentation for Mixpanel reporting destination."
+  },
+  {
+    "source_id": "src_batch2_customerio_webhooks_docs",
+    "hostname": "customer.io",
+    "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
+    "exact_source_url": "https://customer.io/docs/journeys/webhooks/",
+    "accessed_on": "2026-11-14",
+    "notes": "Official Customer.io documentation for webhook action campaign nodes."
+  },
+  {
+    "source_id": "src_batch2_customerio_snowflake_docs",
+    "hostname": "customer.io",
+    "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
+    "exact_source_url": "https://customer.io/docs/integrations/data-warehouses/snowflake/",
+    "accessed_on": "2026-11-14",
+    "notes": "Official Customer.io documentation for Snowflake data warehouse sync."
+  },
+  {
+    "source_id": "src_batch2_make_app_sheets",
+    "hostname": "apps.make.com",
+    "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
+    "exact_source_url": "https://apps.make.com/google-sheets",
+    "accessed_on": "2026-11-14",
+    "notes": "Official Make module documentation for Google Sheets triggers and actions."
+  },
+  {
+    "source_id": "src_batch2_make_app_slack",
+    "hostname": "apps.make.com",
+    "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
+    "exact_source_url": "https://apps.make.com/slack",
+    "accessed_on": "2026-11-14",
+    "notes": "Official Make module documentation for Slack messaging and channel automation."
+  },
+  {
+    "source_id": "src_batch2_make_app_airtable",
+    "hostname": "apps.make.com",
+    "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
+    "exact_source_url": "https://apps.make.com/airtable",
+    "accessed_on": "2026-11-14",
+    "notes": "Official Make module documentation for Airtable record triggers and actions."
+  },
+  {
+    "source_id": "src_batch2_make_app_hubspot",
+    "hostname": "apps.make.com",
+    "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
+    "exact_source_url": "https://apps.make.com/hubspotcrm",
+    "accessed_on": "2026-11-14",
+    "notes": "Official Make module documentation for HubSpot CRM modules."
+  },
+  {
+    "source_id": "src_batch2_make_app_webhooks",
+    "hostname": "apps.make.com",
+    "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
+    "exact_source_url": "https://apps.make.com/webhooks",
+    "accessed_on": "2026-11-14",
+    "notes": "Official Make module documentation for Custom Webhooks instant triggers and responses."
+  }
+]

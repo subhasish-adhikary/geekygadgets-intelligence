@@ -1,11 +1,11 @@
 # Research Data Dictionary & Schema Specification
 
 **Document:** `docs/RESEARCH_DATA_DICTIONARY.md`  
-**Phase:** Phase 1.3.2: Public Buyer-Pain Signals Pilot  
-**Version:** 1.5.2 (Research Integrity, Provenance & Metadata Verification Extension)  
+**Phase:** Consolidated Research Schema (Phase 1.2.3 Batch 2 & Phase 1.3.2 Buyer-Pain Pilot)  
+**Version:** 1.5.3 (Consolidated Integration Flow, Execution Trigger, Evidence Fidelity & Buyer-Pain Schema)  
 **Date Established:** 13 November 2026  
 **Last Updated:** 14 November 2026  
-**Status:** Active Research Schema Under Review (PR #11 — Phase 1.3.2 Buyer-Pain Pilot)  
+**Status:** Consolidated Canonical Research Data Dictionary (PR #12 additions accepted into main; PR #11 buyer-pain additions remain under review)  
 **Scope:** Defines the minimum practical research data schema, entity structures, field definitions, allowed values, validation constraints, and evidence attribution standards for GeekyGadgets Intelligence.
 
 ---
@@ -90,6 +90,13 @@ Captures the legal and commercial entity that owns, develops, and contracts the 
 | `associated_legal_entities` | Array<Object> | No | List of entity objects | Multi-entity corporate structures documented in public terms (e.g. parent, contracting, operating entities). Each object contains: `entity_name` (String), `jurisdiction` (String, e.g. "US", "IN"), `registered_address` (String \| null), `entity_role` (Enum: `Contracting entity`, `Operating entity`, `Parent company`, `Subsidiary`, `Undisclosed / Joint`), and `evidence_reference` (String, foreign key to `fact_evidence.evidence_id`). |
 | `source_reference` | String | Yes | Foreign key to `evidence_id` | Documented source verifying corporate identity and legal jurisdiction. |
 
+> [!NOTE]
+> **Regional Contracting Entities & Geography Precision:**  
+> Where a vendor publishes a regional contracting entities directory (e.g. Zoho Corporation at `https://www.zoho.com/legal/zoho-contracting-entities.html`), entries must accurately document specific jurisdictions without unsupported blanket aggregations:
+> - `Zoho Corporation Private Limited`: India & Russian Federation.
+> - `Zoho Corporation`: United States, Puerto Rico and US Minor Outlying Islands (governed by California law; do not use unsupported labels like "US & North America").
+> - `Zoho Canada Corporation`: Canada & Caribbean.
+
 ---
 
 ### 3.2 Entity 2: Product (`products`)
@@ -154,7 +161,9 @@ Maps factual interoperability between tools, explicitly categorising the technic
 | `product_id` | String | Yes | Foreign key to `products.product_id` | Source product offering or initiating the connection. |
 | `target_product_or_service` | String | Yes | Free text (e.g. "HubSpot CRM", "Google Sheets", "Slack") | Target software platform, database, or API service. |
 | `integration_type` | Enum | Yes | `Native integration`, `API access`, `Webhook support`, `Third-party connector`, `Unverified compatibility` | **Strict mechanism classification.** See definition below. |
-| `directionality` | Enum | Yes | `Inbound`, `Outbound`, `Bi-directional`, `Event-triggered`, `Unknown` | Data flow synchronization direction. |
+| `directionality` | Enum | Yes | `Inbound`, `Outbound`, `Bi-directional`, `Scenario-dependent`, `Unknown` | Data flow synchronization direction (retained as canonical alias to `data_flow_direction`). |
+| `data_flow_direction` | Enum | Yes | `Inbound`, `Outbound`, `Bi-directional`, `Scenario-dependent`, `Unknown` | Formal data flow synchronization direction between connected platforms. |
+| `trigger_model` | Enum | Yes | `Event`, `Polling`, `Scheduled`, `Manual`, `Mixed`, `Unknown` | Execution trigger model governing how data exchange is initiated. |
 | `plan_dependency` | String | Yes | Free text (e.g. "All plans", "Requires Professional tier or higher") | Minimum subscription plan required to access the integration. |
 | `API_documentation_url` | URL | No | `https://...` | Official technical documentation or setup guide URL. |
 | `verification_status` | Enum | Yes | `Verified`, `Vendor-claimed`, `Community-reported`, `Unverified` | Degree of validation. `Verified` indicates that official vendor technical documentation, schemas, or integration guides explicitly describe the integration; it does **not** imply hands-on runtime testing. `Vendor-claimed` indicates stated in marketing copy without technical setup guides. |
@@ -169,6 +178,16 @@ Maps factual interoperability between tools, explicitly categorising the technic
 > - `Unverified compatibility`: Vendor mentions interoperability without providing technical documentation, schemas, or guides.
 > 
 > *Rule:* Two products possessing public APIs does **not** constitute an integration.
+>
+> **Trigger Models & Make App Modules Defined:**
+> - `Event`: Real-time push / instant webhook or streaming notification triggered by an event without scheduled polling delays (e.g. Make Custom Webhooks instant trigger, Smartlead reply webhook, Segment real-time event stream).
+> - `Polling`: Periodic scheduled query / checking of an external endpoint for state changes (e.g. Make Google Sheets "Watch Rows" module running on an ACID polling schedule).
+> - `Scheduled`: Batch synchronization occurring at fixed schedule or time intervals (e.g. Customer.io Snowflake Data Warehouse scheduled batch export).
+> - `Manual`: Manually triggered execution by explicit user action in UI or script.
+> - `Mixed`: Combines multiple mechanisms (e.g. instant event webhooks + periodic background polling/sync, or Make modules supporting both instant webhook triggers and scheduled polling triggers alongside action modules, such as Slack, Airtable, or HubSpot).
+> - `Unknown`: Mechanism not documented or indeterminate.
+>
+> *Make App Module Logic:* Make scenarios connect external systems through modular nodes. An integration record reflects `Mixed` when both instant triggers (event webhooks) and scheduled polling triggers or action modules are supported; `Polling` when watching changes via periodic interval queries (e.g. Google Sheets); and `Event` for instant Custom Webhooks.
 
 ---
 
@@ -254,7 +273,7 @@ Represents an individual verifiable claim extracted from an evidence source.
 | `entity_id` | String | Yes | Identifier of target entity | Foreign key to the specific record. |
 | `field_name` | String | Yes | e.g. `listed_price`, `INR_billing_status`, `API_status`, `problem_summary` | Specific attribute being verified. |
 | `claim_value` | String | Yes | Free text | Exact value or assertion made in the source. |
-| `claim_type` | Enum | Yes | `corporate_identity`, `pricing_fact`, `capability_statement`, `technical_specification`, `support_sla`, `integration_evidence`, `regional_billing`, `customer_reference`, `vendor_engineering_reference`, `public_adoption_signal`, `public_buyer_pain` | Functional nature of the claim (canonical enum). See Section 4.3 for adoption signals and Section 4.4 for buyer-pain claims. |
+| `claim_type` | Enum | Yes | `corporate_identity`, `pricing_fact`, `capability_statement`, `technical_specification`, `support_sla`, `integration_evidence`, `regional_billing`, `customer_reference`, `vendor_engineering_reference`, `public_adoption_signal`, `public_buyer_pain` | Functional nature of the claim (canonical enum). See Section 4.3 for adoption signals and Section 4.5 for buyer-pain claims. |
 | `source_id` | String | Yes | Foreign key to `evidence_sources.source_id` | Source document supporting this claim. |
 | `evidence_excerpt` | String | Yes | Max 300 characters | Brief verbatim excerpt or concise source-grounded paraphrase showing context. |
 | `verified_at` | Date | Yes | `YYYY-MM-DD` | Date of human verification. |
@@ -320,11 +339,28 @@ Every fact entered into the research database must be evaluated against the foll
 
 The `public_adoption_signal` claim type represents evidence of an observable public signal regarding a named product or software competency (e.g. from an official career portal vacancy, engineering retrospective, or community architecture write-up), rather than proof of active deployment. It documents an observable public signal regarding candidate competency expectations, operational tooling, or architectural integration rather than proof of active, uniform company-wide deployment or enterprise contract status.
 
-### 4.4 Buyer-Pain-Specific Claim Type (`public_buyer_pain`)
+### 4.4 Evidence Type vs. Manual Reviewer Status Decoupling
+
+Reviewer status and evidence type represent orthogonal, independent evaluation dimensions:
+
+1. **Manual Reviewer Status (`reviewer_status`):** Evaluates factual accuracy and degree of claim support against the cited source documentation:
+   - `Verified against source`: Claim is completely and unambiguously supported by the cited source documentation.
+   - `Partially supported`: Claim is directionally supported or synthesized from multiple parameters, but lacks explicit documentation for a specific nuance.
+   - `Unsupported`: Claim is contradicted, unproven, or misattributes platform capabilities (must be removed from the active machine-readable research dataset).
+   - `Unable to verify`: Source is unavailable, paywalled, or indeterminate.
+
+2. **Evidence Type (`evidence_type`):** Evaluates excerpt formatting and textual fidelity:
+   - `Verbatim`: Excerpt accurately and word-for-word reproduces source text from the cited documentation.
+   - `Source-grounded paraphrase`: Excerpt accurately summarizes, combines, or rephrases source content without fabricating facts or altering meaning.
+
+> [!IMPORTANT]
+> **Decoupling Rule:** Reviewer status and evidence type are independent dimensions. A claim may be fully `Verified against source` with a concise `Source-grounded paraphrase`. Conversely, a `Verbatim` quote may only partially support a synthesized claim. Validators and audit ledgers must never conflate `Verified against source` with `Verbatim`.
+
+### 4.5 Buyer-Pain-Specific Claim Type (`public_buyer_pain`)
 
 The `public_buyer_pain` claim type documents an observable public report of operational friction, technical failure, connector breakdown, or workflow limitation (e.g. from an approved vendor support forum, open-source issue tracker, or practitioner discussion). It provides evidence that an operational problem occurs in real-world environments, but does **not** establish vendor market share, product churn rates, or company-wide dissatisfaction.
 
-### 4.5 Buyer-Pain Evidence Classifications & Confidence Model
+### 4.6 Buyer-Pain Evidence Classifications & Confidence Model
 
 To ensure strict evidentiary calibration and avoid misrepresenting open-source software defect reports or general architectural discussions as direct commercial buyer complaints, every buyer-pain observation must carry an explicit `evidence_classification`:
 
@@ -366,4 +402,5 @@ When executing research and populating sample or production datasets, researcher
 | `1.5.0` | 14 Nov 2026 | PR #11 / Phase 1.3.2 Buyer-Pain Pilot | Additive research-schema extension adding `PublicBuyerPain` to `entity_type` enum and `public_buyer_pain` to `claim_type` enum (Entity 7B) with dedicated Section 4.4 specification and Entity 8 schema (`public_buyer_pain_signals`). Documents operational friction without inferring vendor market share or company purchasing intent. Awaiting review via PR #11. |
 | `1.5.1` | 14 Nov 2026 | PR #11 Remediation | Research integrity and provenance remediation: extended Entity 7A with `access_method`, `research_use_permission`, `reuse_restriction`, and `source_verification_status`; extended Entity 8 with controlled `evidence_classification` enum; added Section 4.5 confidence calibration rules distinguishing buyer complaints from technical defects and regulatory context. |
 | `1.5.2` | 14 Nov 2026 | PR #11 Final Integrity Patch | Reconciled source provenance: added `metadata_verification_method` to Entity 7A to distinguish content collection (`manual_browser_review`) from date/metadata verification (`authoritative_api_lookup` vs `unverified_static_inspection`); updated header to Phase 1.3.2 / PR #11; aligned recurrence taxonomy, date audit, and claim-level excerpts. |
+| `1.5.3` | 14 Nov 2026 | PR #11 / Main Synchronization | Consolidated canonical research data dictionary following PR #12 merge into main: integrated formal integration data flow direction (`data_flow_direction`) and execution trigger models (`trigger_model`), reviewer status vs evidence type orthogonal decoupling (Section 4.4), regional contracting entity precision for Zoho jurisdictions, with additive public buyer-pain schema extensions (Entity 7A/7B, Entity 8, Sections 4.5 and 4.6). PR #12 merged into main; PR #11 remains under review. |
 
