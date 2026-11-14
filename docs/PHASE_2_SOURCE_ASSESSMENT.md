@@ -72,8 +72,11 @@ Permissions are never collapsed into a single boolean approval. Each hostname is
 - **Public Accessibility $\neq$ Automated Permission:** A 200 OK HTTP response or permissive `robots.txt` does not constitute a contractual licence to scrape or bulk-extract data.
 - **Website Terms vs. Product Terms:** Product subscription agreements (governing authenticated app usage) are distinct from website terms of use (governing public marketing and documentation pages).
 - **Account-Holder API $\neq$ Public Research API:** Vendor APIs (e.g. HubSpot Private Apps, Pipedrive API tokens, Zapier developer platform) require user workspace authentication and are intended for CRM/data operations within that workspace. They do **not** authorise competitor intelligence, dataset compilation, or public scraping.
-- **Strict Prohibition on Bypassing Controls:** No automated bypass of Cloudflare Turnstile, AWS WAF, bot challenges, CAPTCHAs, or paywalls is permitted. Where automated requests encounter HTTP 403 (e.g. LeadSquared), research must be conducted 100% manually through a standard human browser.
+- **Strict Prohibition on Bypassing Controls:** No automated bypass of Cloudflare Turnstile, AWS WAF, bot challenges, CAPTCHAs, or paywalls is permitted. Where automated requests encounter HTTP 403 (e.g. LeadSquared), do not retry through alternate clients, proxies, or challenge workarounds.
 - **Zero-PII Compliance:** No personal email addresses, phone numbers, employee names, or recruiter contacts may be collected.
+
+### 2.1 Separate Permission for Browser Viewing and Factual Recording
+`approved_manual_only` is a hostname-level decision about the permitted collection method. It does **not** automatically authorize copying, caching, recording, or retaining facts from that source. The `Factual Storage` dimension must independently be `Allowed` for the exact material being recorded. Where `Factual Storage` is `Permission required` or `Unknown`, do not create product, pricing, integration, or evidence records from that vendor until written permission or a documented terms/legal review confirms that the proposed factual note-taking is within scope. Never store verbatim page content unless separately licensed.
 
 ---
 
@@ -114,13 +117,14 @@ Permissions are never collapsed into a single boolean approval. Each hostname is
 - **Contractual Findings:** Terms of Service Section 5.1 prohibits copying, crawling, scraping, or caching any content on the site or service without express written permission. Domestic Indian contracting entity (MarketXpander Services Pvt. Ltd., Bengaluru).
 - **Technical Observations:** `www.leadsquared.com` returns HTTP 403 to automated scripts/crawlers via Cloudflare WAF bot management; human browser navigation succeeds normally. `apidocs.leadsquared.com` returns HTTP 200.
 - **Six Dimensions:**
-  - Manual Research: `Allowed` (Human browser navigation)
+  - Manual Research: `Allowed` for standard human-browser viewing of public product/pricing pages only; do not download, copy, cache, or reproduce page content
   - Public API Access: `Permission required` (Access Key + Secret Key for customer tenant)
   - Automated Monitoring: `Prohibited` (Cloudflare anti-bot blocks automated requests)
   - Automated Extraction: `Prohibited` (Contractually barred and technically blocked)
-  - Factual Storage: `Allowed` (Internal research use)
+  - Factual Storage: `Permission required` (Terms of Service Section 5.1 broadly restricts copying/caching site or service content. Do not retain source-derived facts or create profile rows until written permission or a documented terms/legal review confirms that the proposed factual note-taking is permitted)
   - Commercial Republication: `Restricted`
-- **Final Determination:** `approved_manual_only`
+- **Final Determination:** `approved_manual_only` (hostname-level human-viewing classification only; it does not clear factual storage)
+- **Operational Hold:** LeadSquared remains in the Batch 3 planning cohort, but structured fact capture is paused pending the clarification above. Do not create product, pricing, integration, or evidence records from LeadSquared sources until the factual-storage gate is cleared.
 
 #### 3. Pipedrive (`cand_crm_005`)
 - **Vendor:** Pipedrive Inc. (New York, NY, USA / Tallinn, Estonia)
@@ -159,13 +163,14 @@ Permissions are never collapsed into a single boolean approval. Each hostname is
 - **Contractual Findings:** Terms and Conditions Section 4 explicitly bans scraping, crawling, or extracting data from Lusha's B2B contact directory or website. Proprietary database protection clauses are strictly enforced.
 - **Technical Observations:** Returns HTTP 200. Robots.txt disallows tracking query strings and search result routes.
 - **Six Dimensions:**
-  - Manual Research: `Allowed` (Public pricing and API docs only; no directory extraction)
+  - Manual Research: `Allowed` only for public product/pricing pages and public API documentation; no account access, contact-directory inspection, contact records, or lead data
   - Public API Access: `Permission required` (Commercial API key for contact enrichment)
   - Automated Monitoring: `Restricted`
   - Automated Extraction: `Prohibited` (Strict prohibition on directory scraping)
-  - Factual Storage: `Allowed` (Plan tiers and documented features)
+  - Factual Storage: `Permission required` (Terms and Conditions Section 4 wording also refers to extraction from the Lusha website. Do not retain source-derived profile facts or create product/pricing/integration records until written permission or a documented terms/legal review confirms that the proposed factual note-taking is within scope)
   - Commercial Republication: `Restricted`
-- **Final Determination:** `approved_manual_only`
+- **Final Determination:** `approved_manual_only` (limited hostname-level viewing classification; it does not clear factual storage or authorize contact-directory data collection)
+- **Operational Hold:** Keep Lusha in the Batch 3 planning ledger, but pause structured fact capture until the factual-storage gate is cleared. Contact-directory and person-level data remain out of scope in all cases.
 
 #### 5. Hunter.io (`cand_pro_004`)
 - **Vendor:** Hunter Web Services, Inc. (Wilmington, DE, USA / Europe)
@@ -179,11 +184,11 @@ Permissions are never collapsed into a single boolean approval. Each hostname is
 - **Contractual Findings:** Terms of Service Section 4 prohibit automated collection, scraping, or harvesting of email data or web pages outside documented API quotas. Account required for verification API.
 - **Technical Observations:** `hunter.io` returns HTTP 200. Clean robots.txt.
 - **Six Dimensions:**
-  - Manual Research: `Allowed`
+  - Manual Research: `Allowed` for public product/pricing pages and public documentation only; no email, contact, or directory data harvesting
   - Public API Access: `Permission required` (API key required for email verification)
   - Automated Monitoring: `Restricted`
   - Automated Extraction: `Prohibited`
-  - Factual Storage: `Allowed`
+  - Factual Storage: `Allowed` for non-personal plan, pricing, and feature facts only; no email or contact data
   - Commercial Republication: `Restricted`
 - **Final Determination:** `approved_manual_only`
 
@@ -199,11 +204,11 @@ Permissions are never collapsed into a single boolean approval. Each hostname is
 - **Contractual Findings:** ZoomInfo Terms of Use Section 3 strictly ban any crawler, spider, robot, or automated technology from accessing, harvesting, or extracting content. ZoomInfo aggressively protects its enterprise intelligence database under US copyright and CFAA claims.
 - **Technical Observations:** Returns HTTP 200. Heavy anti-bot monitoring on search pages.
 - **Six Dimensions:**
-  - Manual Research: `Allowed` (Public marketing and API documentation only)
+  - Manual Research: `Allowed` for public marketing/pricing pages and public API documentation only; no account access, contact-directory inspection, company/contact records, or other database extracts
   - Public API Access: `Permission required` (Enterprise contract and client credentials)
   - Automated Monitoring: `Prohibited` (Active bot mitigation)
   - Automated Extraction: `Prohibited` (Aggressively barred)
-  - Factual Storage: `Allowed` (Documented feature tiers)
+  - Factual Storage: `Allowed` for non-personal documented plan and feature facts only; no person-level/company-level database records
   - Commercial Republication: `Restricted`
 - **Final Determination:** `approved_manual_only`
 
@@ -507,11 +512,11 @@ While ordinary human viewing of public marketing pages is customary for commerci
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | 1 | `www.hubspot.com` | Product & Pricing | HubSpot CRM (`cand_crm_002`) | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
 | 2 | `developers.hubspot.com` | Developer & API Docs | HubSpot CRM (`cand_crm_002`) | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
-| 3 | `www.leadsquared.com` | Product & Pricing | LeadSquared (`cand_crm_004`) | Official Vendor | Allowed | Permission required | Prohibited | Prohibited | Allowed | Restricted | `approved_manual_only` |
-| 4 | `apidocs.leadsquared.com` | API Documentation | LeadSquared (`cand_crm_004`) | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
+| 3 | `www.leadsquared.com` | Product & Pricing | LeadSquared (`cand_crm_004`) | Official Vendor | Allowed (view only) | Permission required | Prohibited | Prohibited | Permission required | Restricted | `approved_manual_only` |
+| 4 | `apidocs.leadsquared.com` | API Documentation | LeadSquared (`cand_crm_004`) | Official Vendor | Allowed (view only) | Permission required | Restricted | Prohibited | Permission required | Restricted | `approved_manual_only` |
 | 5 | `www.pipedrive.com` | Product & Pricing | Pipedrive (`cand_crm_005`) | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
 | 6 | `developers.pipedrive.com` | Developer Portal | Pipedrive (`cand_crm_005`) | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
-| 7 | `www.lusha.com` | Product, Pricing & Docs | Lusha (`cand_pro_003`) | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
+| 7 | `www.lusha.com` | Product, Pricing & Docs | Lusha (`cand_pro_003`) | Official Vendor | Allowed (public pages only) | Permission required | Restricted | Prohibited | Permission required | Restricted | `approved_manual_only` |
 | 8 | `hunter.io` | Product, Pricing & Docs | Hunter.io (`cand_pro_004`) | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
 | 9 | `www.zoominfo.com` | Product & Pricing | ZoomInfo (`cand_pro_005`) | Official Vendor | Allowed | Permission required | Prohibited | Prohibited | Allowed | Restricted | `approved_manual_only` |
 | 10 | `api-docs.zoominfo.com` | API Documentation | ZoomInfo (`cand_pro_005`) | Official Vendor | Allowed | Permission required | Prohibited | Prohibited | Allowed | Restricted | `approved_manual_only` |
