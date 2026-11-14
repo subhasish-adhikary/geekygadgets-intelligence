@@ -79,6 +79,7 @@ function parseCanonicalDataDictionary(dictPath) {
     geographicScopes: new Set(extractFieldEnum('geographic_scope')),
     evidenceClassifications: new Set(extractFieldEnum('evidence_classification')),
     accessMethods: new Set(extractFieldEnum('access_method')),
+    metadataVerificationMethods: new Set(extractFieldEnum('metadata_verification_method')),
     researchUsePermissions: new Set(extractFieldEnum('research_use_permission')),
     reuseRestrictions: new Set(extractFieldEnum('reuse_restriction')),
     sourceVerificationStatuses: new Set(extractFieldEnum('source_verification_status')),
@@ -155,11 +156,14 @@ function validateBuyerPainDataset(baseDir, overrides = {}) {
   const validGeographicScopes = canonicalEnums.geographicScopes;
   const validEvidenceClassifications = canonicalEnums.evidenceClassifications;
   const validAccessMethods = canonicalEnums.accessMethods;
+  const validMetadataVerificationMethods = canonicalEnums.metadataVerificationMethods;
   const validResearchUsePermissions = canonicalEnums.researchUsePermissions;
   const validReuseRestrictions = canonicalEnums.reuseRestrictions;
   const validSourceVerificationStatuses = canonicalEnums.sourceVerificationStatuses;
   const validEntityTypes = canonicalEnums.entityTypes;
   const validClaimTypes = canonicalEnums.claimTypes;
+
+  const forbiddenRegex = /(?:50%\s*(?:failure|fail)|(?:failure|fail).*50%|forced.*wire.*transfer)/i;
 
   // Drift safety checks
   if (validProductCategories.size === 0) {
@@ -173,6 +177,9 @@ function validateBuyerPainDataset(baseDir, overrides = {}) {
   }
   if (!validEvidenceClassifications.has('Buyer-reported operational problem')) {
     errors.push("Data Dictionary Drift: 'evidence_classification' enum missing in docs/RESEARCH_DATA_DICTIONARY.md");
+  }
+  if (!validMetadataVerificationMethods.has('authoritative_api_lookup')) {
+    errors.push("Data Dictionary Drift: 'metadata_verification_method' enum missing in docs/RESEARCH_DATA_DICTIONARY.md");
   }
 
   const validConfidence = new Set(['High', 'Medium', 'Low', 'Unknown']);
@@ -220,6 +227,9 @@ function validateBuyerPainDataset(baseDir, overrides = {}) {
     if (!validAccessMethods.has(s.access_method)) {
       errors.push(`Source ${s.source_id} has invalid access_method: '${s.access_method}'. Allowed values: ${Array.from(validAccessMethods).join(', ')}`);
     }
+    if (!validMetadataVerificationMethods.has(s.metadata_verification_method)) {
+      errors.push(`Source ${s.source_id} has invalid metadata_verification_method: '${s.metadata_verification_method}'. Allowed values: ${Array.from(validMetadataVerificationMethods).join(', ')}`);
+    }
     if (!validResearchUsePermissions.has(s.research_use_permission)) {
       errors.push(`Source ${s.source_id} has invalid research_use_permission: '${s.research_use_permission}'. Allowed values: ${Array.from(validResearchUsePermissions).join(', ')}`);
     }
@@ -230,13 +240,47 @@ function validateBuyerPainDataset(baseDir, overrides = {}) {
       errors.push(`Source ${s.source_id} has invalid source_verification_status: '${s.source_verification_status}'. Allowed values: ${Array.from(validSourceVerificationStatuses).join(', ')}`);
     }
 
-    // Source permission and method cross-validation
-    if (s.hostname === 'community.hubspot.com' || s.hostname === 'news.ycombinator.com') {
+    // Source permission and method cross-validation per SOURCE_REGISTER.md
+    if (s.hostname === 'community.hubspot.com') {
       if (s.source_permission_status !== 'approved_manual_only') {
         errors.push(`Source ${s.source_id} (${s.hostname}) permission status must be 'approved_manual_only', got '${s.source_permission_status}'`);
       }
       if (s.access_method !== 'manual_browser_review') {
         errors.push(`Source ${s.source_id} (${s.hostname}) access_method must be 'manual_browser_review', got '${s.access_method}'`);
+      }
+      if (s.metadata_verification_method !== 'unverified_static_inspection') {
+        errors.push(`Source ${s.source_id} (${s.hostname}) metadata_verification_method must be 'unverified_static_inspection', got '${s.metadata_verification_method}'`);
+      }
+      if (s.research_use_permission !== 'allowed_manual_research') {
+        errors.push(`Source ${s.source_id} (${s.hostname}) research_use_permission must be 'allowed_manual_research', got '${s.research_use_permission}'`);
+      }
+    }
+    if (s.hostname === 'news.ycombinator.com') {
+      if (s.source_permission_status !== 'approved_manual_only') {
+        errors.push(`Source ${s.source_id} (${s.hostname}) permission status must be 'approved_manual_only', got '${s.source_permission_status}'`);
+      }
+      if (s.access_method !== 'manual_browser_review') {
+        errors.push(`Source ${s.source_id} (${s.hostname}) access_method must be 'manual_browser_review', got '${s.access_method}'`);
+      }
+      if (s.metadata_verification_method !== 'authoritative_api_lookup') {
+        errors.push(`Source ${s.source_id} (${s.hostname}) metadata_verification_method must be 'authoritative_api_lookup', got '${s.metadata_verification_method}'`);
+      }
+      if (s.research_use_permission !== 'allowed_manual_research') {
+        errors.push(`Source ${s.source_id} (${s.hostname}) research_use_permission must be 'allowed_manual_research', got '${s.research_use_permission}'`);
+      }
+    }
+    if (s.hostname === 'github.com') {
+      if (s.source_permission_status !== 'permission_required') {
+        errors.push(`Source ${s.source_id} (${s.hostname}) permission status must be 'permission_required', got '${s.source_permission_status}'`);
+      }
+      if (s.access_method !== 'manual_browser_review') {
+        errors.push(`Source ${s.source_id} (${s.hostname}) access_method must be 'manual_browser_review', got '${s.access_method}'`);
+      }
+      if (s.metadata_verification_method !== 'authoritative_api_lookup') {
+        errors.push(`Source ${s.source_id} (${s.hostname}) metadata_verification_method must be 'authoritative_api_lookup', got '${s.metadata_verification_method}'`);
+      }
+      if (s.research_use_permission !== 'terms_governed') {
+        errors.push(`Source ${s.source_id} (${s.hostname}) research_use_permission must be 'terms_governed', got '${s.research_use_permission}'`);
       }
     }
     if (s.hostname === 'www.reddit.com') {
@@ -245,6 +289,12 @@ function validateBuyerPainDataset(baseDir, overrides = {}) {
       }
       if (s.source_permission_status !== 'permission_required') {
         errors.push(`Source ${s.source_id} (www.reddit.com) permission status must be 'permission_required', got '${s.source_permission_status}'`);
+      }
+      if (s.metadata_verification_method !== 'unverified_static_inspection') {
+        errors.push(`Source ${s.source_id} (www.reddit.com) metadata_verification_method must be 'unverified_static_inspection', got '${s.metadata_verification_method}'`);
+      }
+      if (s.research_use_permission !== 'terms_governed') {
+        errors.push(`Source ${s.source_id} (www.reddit.com) research_use_permission must be 'terms_governed', got '${s.research_use_permission}'`);
       }
     }
 
@@ -334,6 +384,17 @@ function validateBuyerPainDataset(baseDir, overrides = {}) {
       }
     }
 
+    // Verify date consistency with source metadata_verification_method
+    const linkedSource = sources.find(s => s.exact_source_url === sig.source_url);
+    if (linkedSource) {
+      if (linkedSource.metadata_verification_method === 'unverified_static_inspection' && sig.source_date !== null) {
+        errors.push(`Signal ${sig.pain_signal_id} has source_date '${sig.source_date}', but linked source ${linkedSource.source_id} has metadata_verification_method 'unverified_static_inspection' (source_date must be null)`);
+      }
+      if (linkedSource.metadata_verification_method === 'authoritative_api_lookup' && sig.source_date === null) {
+        errors.push(`Signal ${sig.pain_signal_id} has null source_date, but linked source ${linkedSource.source_id} has metadata_verification_method 'authoritative_api_lookup' (source_date must be a verified YYYY-MM-DD calendar date)`);
+      }
+    }
+
     // Verify signal source_url matches an exact source in evidence_sources.json
     if (!sourceUrls.has(sig.source_url)) {
       errors.push(`Signal ${sig.pain_signal_id} source_url '${sig.source_url}' does not match any exact_source_url in evidence_sources.json`);
@@ -348,11 +409,12 @@ function validateBuyerPainDataset(baseDir, overrides = {}) {
       errors.push(`Signal ${sig.pain_signal_id} has malformed source_url: ${sig.source_url}`);
     }
 
-    // Check for unsupported quantified impact claims in explicit_reported_impact
-    if (sig.explicit_reported_impact) {
-      if (/50%\s*(?:failure|fail)/i.test(sig.explicit_reported_impact) || /(?:failure|fail).*50%/i.test(sig.explicit_reported_impact) || /forced.*wire.*transfer/i.test(sig.explicit_reported_impact)) {
-        errors.push(`Signal ${sig.pain_signal_id} contains unsupported quantified claim in explicit_reported_impact: '${sig.explicit_reported_impact}'`);
-      }
+    // Check for unsupported quantified impact claims in explicit_reported_impact and problem_summary
+    if (sig.explicit_reported_impact && forbiddenRegex.test(sig.explicit_reported_impact)) {
+      errors.push(`Signal ${sig.pain_signal_id} contains unsupported quantified claim in explicit_reported_impact: '${sig.explicit_reported_impact}'`);
+    }
+    if (sig.problem_summary && forbiddenRegex.test(sig.problem_summary)) {
+      errors.push(`Signal ${sig.pain_signal_id} contains unsupported quantified claim in problem_summary: '${sig.problem_summary}'`);
     }
   }
 
@@ -398,6 +460,8 @@ function validateBuyerPainDataset(baseDir, overrides = {}) {
 
     if (!evd.evidence_excerpt || typeof evd.evidence_excerpt !== 'string' || evd.evidence_excerpt.length > 300) {
       errors.push(`Evidence ${evd.evidence_id} excerpt exceeds 300 characters or is empty (length: ${evd.evidence_excerpt?.length})`);
+    } else if (forbiddenRegex.test(evd.evidence_excerpt)) {
+      errors.push(`Evidence ${evd.evidence_id} contains unsupported quantified claim in evidence_excerpt: '${evd.evidence_excerpt}'`);
     }
 
     if (evd.publication_status !== 'Internal only') {

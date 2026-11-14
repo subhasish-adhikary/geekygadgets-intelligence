@@ -1,11 +1,11 @@
 # Research Data Dictionary & Schema Specification
 
 **Document:** `docs/RESEARCH_DATA_DICTIONARY.md`  
-**Phase:** Phase 1.3.1: Public Technology Adoption Signals Pilot  
-**Version:** 1.4.1 (Public Adoption Signal Claim Type Research Extension)  
+**Phase:** Phase 1.3.2: Public Buyer-Pain Signals Pilot  
+**Version:** 1.5.2 (Research Integrity, Provenance & Metadata Verification Extension)  
 **Date Established:** 13 November 2026  
 **Last Updated:** 14 November 2026  
-**Status:** Additive Research Schema Update Awaiting Review (PR #10 — Phase 1.3.1 Adoption Signals Pilot)  
+**Status:** Active Research Schema Under Review (PR #11 — Phase 1.3.2 Buyer-Pain Pilot)  
 **Scope:** Defines the minimum practical research data schema, entity structures, field definitions, allowed values, validation constraints, and evidence attribution standards for GeekyGadgets Intelligence.
 
 ---
@@ -239,6 +239,7 @@ Represents the actual public document, web page, or data sheet accessed.
 | `accessed_on` | Date | Yes | `YYYY-MM-DD` | Calendar date of retrieval. Manual research captures the observation date; sub-second timestamps are omitted to prevent fabricating arbitrary clock times. |
 | `source_permission_status` | Enum | Yes | `approved_automated`, `approved_manual_only`, `permission_required`, `prohibited`, `unknown` | Status determined in Source Register. |
 | `access_method` | Enum | Yes | `manual_browser_review`, `official_public_api`, `licensed_data_feed`, `other_approved_method` | Exact retrieval mechanism employed. Reddit, HubSpot Community, and manual GitHub/HN reviews must state `manual_browser_review`. |
+| `metadata_verification_method` | Enum | Yes | `authoritative_api_lookup`, `manual_browser_review`, `unverified_static_inspection`, `none_null` | Mechanism used to verify publication dates and canonical metadata. GitHub REST API and Hacker News Firebase API queries are recorded as `authoritative_api_lookup`. Reddit and HubSpot Community sources where automated scraping is prohibited and static HTML lacks machine-readable timestamps are recorded as `unverified_static_inspection` with `source_date = null`. |
 | `research_use_permission` | Enum | Yes | `allowed_manual_research`, `terms_governed`, `permission_restricted` | Governance status under Source Register and host terms. |
 | `reuse_restriction` | Enum | Yes | `internal_research_only_no_republication`, `commercial_derivative_restricted` | Mandatory restriction on downstream distribution. All pilot sources are internal only. |
 | `source_verification_status` | Enum | Yes | `verified_canonical_url`, `unverified` | Technical validation status of the exact source URL. |
@@ -364,4 +365,5 @@ When executing research and populating sample or production datasets, researcher
 | `1.4.1` | 14 Nov 2026 | PR #10 / Phase 1.3.1 Pilot | Additive research-schema extension adding `public_adoption_signal` to `claim_type` enum (Entity 7B) with dedicated Section 4.3 specification; distinguishes observable public hiring/competency signals from verified internal stack deployment. Accepted via PR #10. |
 | `1.5.0` | 14 Nov 2026 | PR #11 / Phase 1.3.2 Buyer-Pain Pilot | Additive research-schema extension adding `PublicBuyerPain` to `entity_type` enum and `public_buyer_pain` to `claim_type` enum (Entity 7B) with dedicated Section 4.4 specification and Entity 8 schema (`public_buyer_pain_signals`). Documents operational friction without inferring vendor market share or company purchasing intent. Awaiting review via PR #11. |
 | `1.5.1` | 14 Nov 2026 | PR #11 Remediation | Research integrity and provenance remediation: extended Entity 7A with `access_method`, `research_use_permission`, `reuse_restriction`, and `source_verification_status`; extended Entity 8 with controlled `evidence_classification` enum; added Section 4.5 confidence calibration rules distinguishing buyer complaints from technical defects and regulatory context. |
+| `1.5.2` | 14 Nov 2026 | PR #11 Final Integrity Patch | Reconciled source provenance: added `metadata_verification_method` to Entity 7A to distinguish content collection (`manual_browser_review`) from date/metadata verification (`authoritative_api_lookup` vs `unverified_static_inspection`); updated header to Phase 1.3.2 / PR #11; aligned recurrence taxonomy, date audit, and claim-level excerpts. |
 

@@ -116,6 +116,12 @@ try {
     'licensed_data_feed',
     'other_approved_method'
   ];
+  const expectedMetadataVerificationMethods = [
+    'authoritative_api_lookup',
+    'manual_browser_review',
+    'unverified_static_inspection',
+    'none_null'
+  ];
   const expectedClaimTypes = [
     'corporate_identity',
     'pricing_fact',
@@ -147,6 +153,9 @@ try {
   }
   for (const am of expectedAccessMethods) {
     if (!enums.accessMethods.has(am)) throw new Error(`Data Dictionary missing access_method: ${am}`);
+  }
+  for (const mvm of expectedMetadataVerificationMethods) {
+    if (!enums.metadataVerificationMethods.has(mvm)) throw new Error(`Data Dictionary missing metadata_verification_method: ${mvm}`);
   }
   for (const ct of expectedClaimTypes) {
     if (!enums.claimTypes.has(ct)) throw new Error(`Data Dictionary missing claim_type: ${ct}`);
@@ -369,6 +378,101 @@ runTest(
   'Test 29: Reject invalid entity_type in buyer-pain fact_evidence',
   data => { data.evidence[0].entity_type = 'Product'; },
   'entity_type must be \'PublicBuyerPain\''
+);
+
+// 30. Invalid metadata_verification_method in Source
+runTest(
+  'Test 30: Reject invalid metadata_verification_method in source',
+  data => { data.sources[0].metadata_verification_method = 'automated_crawler_guess'; },
+  'invalid metadata_verification_method'
+);
+
+// 31. Metadata Verification Method Mismatch on Hacker News
+runTest(
+  'Test 31: Reject metadata_verification_method mismatch on Hacker News',
+  data => {
+    const hnSrc = data.sources.find(s => s.hostname === 'news.ycombinator.com');
+    hnSrc.metadata_verification_method = 'unverified_static_inspection';
+  },
+  'metadata_verification_method must be \'authoritative_api_lookup\''
+);
+
+// 32. Source Permission Mismatch on Hacker News
+runTest(
+  'Test 32: Reject source_permission_status mismatch on Hacker News',
+  data => {
+    const hnSrc = data.sources.find(s => s.hostname === 'news.ycombinator.com');
+    hnSrc.source_permission_status = 'permission_required';
+  },
+  'permission status must be \'approved_manual_only\''
+);
+
+// 33. Metadata Verification Method Mismatch on GitHub
+runTest(
+  'Test 33: Reject metadata_verification_method mismatch on GitHub',
+  data => {
+    const ghSrc = data.sources.find(s => s.hostname === 'github.com');
+    ghSrc.metadata_verification_method = 'unverified_static_inspection';
+  },
+  'metadata_verification_method must be \'authoritative_api_lookup\''
+);
+
+// 34. Source Permission Mismatch on GitHub
+runTest(
+  'Test 34: Reject source_permission_status mismatch on GitHub',
+  data => {
+    const ghSrc = data.sources.find(s => s.hostname === 'github.com');
+    ghSrc.source_permission_status = 'approved_manual_only';
+  },
+  'permission status must be \'permission_required\''
+);
+
+// 35. Metadata Verification Method Mismatch on Reddit
+runTest(
+  'Test 35: Reject metadata_verification_method mismatch on Reddit',
+  data => {
+    const redditSrc = data.sources.find(s => s.hostname === 'www.reddit.com');
+    redditSrc.metadata_verification_method = 'authoritative_api_lookup';
+  },
+  'metadata_verification_method must be \'unverified_static_inspection\''
+);
+
+// 36. Unverified Static Inspection Source with Non-Null Source Date
+runTest(
+  'Test 36: Reject non-null source_date for unverified_static_inspection source',
+  data => {
+    const redditSig = data.signals.find(s => s.source_url.includes('reddit.com'));
+    redditSig.source_date = '2026-05-15';
+  },
+  'source_date must be null'
+);
+
+// 37. Authoritative API Lookup Source with Null Source Date
+runTest(
+  'Test 37: Reject null source_date for authoritative_api_lookup source',
+  data => {
+    const ghSig = data.signals.find(s => s.source_url.includes('github.com'));
+    ghSig.source_date = null;
+  },
+  'source_date must be a verified YYYY-MM-DD calendar date'
+);
+
+// 38. Unsupported Quantified Claim in problem_summary
+runTest(
+  'Test 38: Reject unsupported 50% failure rate claim in problem_summary',
+  data => {
+    data.signals[0].problem_summary = 'Enterprise payments fail with over 50% failure rate under e-mandate rules';
+  },
+  'unsupported quantified claim in problem_summary'
+);
+
+// 39. Unsupported Quantified Claim in evidence_excerpt
+runTest(
+  'Test 39: Reject unsupported 50% failure rate claim in evidence_excerpt',
+  data => {
+    data.evidence[0].evidence_excerpt = 'Discussion claims recurring payment failure rates exceed 50% for SaaS companies';
+  },
+  'unsupported quantified claim in evidence_excerpt'
 );
 
 console.log(`\n=== Regression Suite Summary: ${passedTests} / ${totalTests} tests PASSED ===`);

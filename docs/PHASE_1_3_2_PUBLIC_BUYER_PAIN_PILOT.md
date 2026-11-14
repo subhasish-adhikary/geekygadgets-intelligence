@@ -1,8 +1,8 @@
 # Phase 1.3.2: Public Buyer-Pain Signals Pilot Report
 
-**Document Version:** 1.1.0 (Remediated for Research Integrity, Provenance & Evidentiary Calibration)  
+**Document Version:** 1.2.0 (PR #11 Final Integrity Patch)  
 **Date:** 14 November 2026  
-**Status:** Canonical Research Pilot  
+**Status:** Canonical Research Pilot (PR #11 Under Review — Unmerged)  
 **Classification:** Internal only  
 **Repository:** `subhasish-adhikary/geekygadgets-intelligence`  
 **Branch:** `research/phase-1.3.2-public-buyer-pain-pilot`  
@@ -15,13 +15,13 @@
 
 This report establishes the findings of the **Phase 1.3.2 Public Buyer-Pain Signals Pilot**, a controlled, empirical investigation into recurring operational bottlenecks, technical limitations, and architectural friction reported by B2B Go-To-Market (GTM) software buyers, revenue operations practitioners, and software engineers.
 
-Following independent audit feedback on initial pilot assertions, Version 1.1.0 executes a rigorous research remediation:
-1. **Publication Date Audit:** Conducted an authoritative audit of all 30 source dates. Dates confirmed via official developer APIs (GitHub REST API, Hacker News Firebase API) are retained; community threads lacking authoritative static creation timestamps (e.g. Reddit, HubSpot Community) are set to `null` with explicit limitations disclaimers to prevent date guesswork or URL-slug inferences. Researcher observation dates (`2026-11-14`) are preserved separately.
-2. **Provenance Attributes Extension:** Extended source schemas with explicit governance fields (`access_method`, `research_use_permission`, `reuse_restriction`, `source_verification_status`). Confirmed 100% manual browser review across all hostnames; no unauthorized scraping or restricted API usage was employed.
-3. **Evidence Classification:** Introduced a controlled 4-tier classification enum distinguishing direct `Buyer-reported operational problem` (9 signals) from `Technical defect or limitation` (14 signals), `Architectural or practitioner discussion` (5 signals), and `Regulatory or policy context` (2 signals).
-4. **Confidence Recalibration:** Reassessed the previous uniform 30 `High` confidence assignments into a calibrated distribution: **18 High**, **11 Medium**, and **1 Low**, preventing overextended generalizations.
-5. **RBI E-Mandate Regulatory Correction:** Reassessed record `bps_yc_india_emandate_friction`. Removed unsupported assertions regarding "50% SaaS failure rates", forced wire transfers, and involuntary churn. Reclassified the record as `Cross-Category / Unclassified` with `Low` confidence, contextualizing it within historical December 2021 discussions surrounding the initial Card-on-File Tokenization directive, while documenting RBI's consolidated 2026 Digital Payments Framework.
-6. **Conditional Architectural Patterns:** Reframed technical recommendations from universal imperatives into five conditional architectural patterns with explicit trade-offs, operational prerequisites, and simpler alternatives.
+Following the final research integrity review of PR #11, Version 1.2.0 executes a comprehensive audit and remediation:
+1. **Source-to-Claim Alignment:** Re-audited all 30 records against their actual canonical source URLs. Reframed PostHog issue #120326 (`bps_github_posthog_event_association_spike`) to document the actual Workflows push-step Distinct ID token lookup defect resolved via PR #120237 with verified date `2026-10-20`. Re-anchored Hacker News launch discussions (Hightouch item 29188544 on brittle custom sync scripts and manual CSV uploads; Svix item 27528202 on engineering overhead of webhook retries, queue isolation, and recovery; item 39888383 on technical email authentication standards; item 37514801 on webhook failure scenarios).
+2. **Provenance & Verification Reconciliation:** Explicitly distinguished source content collection (`manual_browser_review` across all 30 sources) from metadata verification (`authoritative_api_lookup` for 13 GitHub/HN sources; `unverified_static_inspection` with `source_date = null` for 17 Reddit/HubSpot sources). Extended the canonical schema to Entity 7A in `docs/RESEARCH_DATA_DICTIONARY.md` v1.5.2.
+3. **Reconciled Evidence Classifications:** Directly reconciled dataset totals from the canonical JSON: **15 Technical defects or limitations** (50.0%), **8 Buyer-reported operational problems** (26.7%), **5 Architectural or practitioner discussions** (16.7%), and **2 Regulatory or policy context** records (6.7%).
+4. **Calibrated Confidence Distribution:** Maintained a defensible, non-uniform distribution across all 30 signals: **18 High** (60.0%), **11 Medium** (36.7%), and **1 Low** (3.3%), with zero Unknown.
+5. **RBI Regulatory Context Clarification:** Retained `bps_yc_india_emandate_friction` as low-confidence historical regulatory context (`Cross-Category / Unclassified`). Clearly distinguished RBI e-mandate authentication rules, Card-on-File (CoF) tokenization restrictions, and the 2026 Digital Payments Master Directions, confirming that e-mandate rules do not repeal card data storage prohibitions and that regulatory context alone does not establish SaaS renewal failures or churn.
+6. **Complete Recurrence Accounting:** Accounted for all 30 signals across 5 structured recurrence themes (25 signals) and 5 explicitly documented isolated/unclustered observations, eliminating orphaned records and preventing unsupported market prevalence claims.
 
 ---
 
@@ -51,15 +51,15 @@ Following independent audit feedback on initial pilot assertions, Version 1.1.0 
 ## 3. Data Sourcing & Methodology
 
 ### 3.1 Source Register Compliance & Provenance
-All 30 research sources strictly comply with `docs/SOURCE_REGISTER.md` (Category C: Community Discussions and Practitioner Forums). Every record specifies its exact provenance attributes:
+All 30 research sources strictly comply with `docs/SOURCE_REGISTER.md` (Category C: Community Discussions and Practitioner Forums). To ensure absolute transparency, the data model explicitly decouples content extraction (`access_method: manual_browser_review` for all 30 sources) from metadata verification (`metadata_verification_method`):
 
-| Hostname | Source Register Category | Permission Status | Access Method | Research Use Permission | Reuse Restriction | Signals |
-|---|---|---|---|---|---|---|
-| `community.hubspot.com` | Category C: Vendor Forum | `approved_manual_only` | `manual_browser_review` | `allowed_manual_research` | `internal_research_only_no_republication` | 5 |
-| `github.com` | Category C: Issue Trackers | `permission_required` | `manual_browser_review` | `terms_governed` | `internal_research_only_no_republication` | 8 |
-| `news.ycombinator.com` | Category C: Technology Forum | `approved_manual_only` | `manual_browser_review` | `allowed_manual_research` | `internal_research_only_no_republication` | 5 |
-| `www.reddit.com` | Category C: Practitioner Forum | `permission_required` | `manual_browser_review` | `terms_governed` | `internal_research_only_no_republication` | 12 |
-| **Total** | — | — | — | — | — | **30** |
+| Hostname | Source Register Category | Permission Status | Access Method | Metadata Verification Method | Research Use Permission | Reuse Restriction | Signals |
+|---|---|---|---|---|---|---|---|
+| `community.hubspot.com` | Category C: Vendor Forum | `approved_manual_only` | `manual_browser_review` | `unverified_static_inspection` | `allowed_manual_research` | `internal_research_only_no_republication` | 5 |
+| `github.com` | Category C: Issue Trackers | `permission_required` | `manual_browser_review` | `authoritative_api_lookup` | `terms_governed` | `internal_research_only_no_republication` | 8 |
+| `news.ycombinator.com` | Category C: Technology Forum | `approved_manual_only` | `manual_browser_review` | `authoritative_api_lookup` | `allowed_manual_research` | `internal_research_only_no_republication` | 5 |
+| `www.reddit.com` | Category C: Practitioner Forum | `permission_required` | `manual_browser_review` | `unverified_static_inspection` | `terms_governed` | `internal_research_only_no_republication` | 12 |
+| **Total** | — | — | — | — | — | — | **30** |
 
 ### 3.2 Non-Scraping & Manual Verification Guarantee
 - Zero automated web scrapers, crawlers, headless browsers, or HTML extraction scripts were used.
@@ -117,8 +117,8 @@ Problem Category Distribution (30 Signals):
 └── Cross-Category / Unclassified: 1 signal (3.3%) [RBI e-mandate]
 
 Evidence Classification Distribution (30 Signals):
-├── Technical defect or limitation: 14 signals (46.7%)
-├── Buyer-reported operational problem: 9 signals (30.0%)
+├── Technical defect or limitation: 15 signals (50.0%)
+├── Buyer-reported operational problem: 8 signals (26.7%)
 ├── Architectural or practitioner discussion: 5 signals (16.7%)
 └── Regulatory or policy context: 2 signals (6.7%)
 ```
@@ -135,7 +135,7 @@ Evidence Classification Distribution (30 Signals):
 | Marketing Automation and ABM       | 2             | 6.7%       | Buyer-reported / Architectural             |
 | Cross-Category / Unclassified      | 1             | 3.3%       | Regulatory or policy context (1/1)         |
 +------------------------------------+---------------+------------+--------------------------------------------+
-| Total                              | 30            | 100.0%     | Technical (14), Buyer (9), Arch (5), Reg(2)|
+| Total                              | 30            | 100.0%     | Technical (15), Buyer (8), Arch (5), Reg(2)|
 +------------------------------------+---------------+------------+--------------------------------------------+
 ```
 
@@ -145,13 +145,13 @@ Workflow automation accounts for one-third of the dataset, dominated by **techni
 - **Token Lifecycle in Long Streams:** Airbyte's HubSpot source connector (`bps_github_airbyte_hubspot_token_expiry`) experiences OAuth token expirations during protracted full-refresh association extractions.
 - **Client SDK Memory Leaks:** HubSpot's official Node.js SDK (`bps_github_hubspot_sdk_memory_leak`) suffers from uncollected HTTP agent handles when dynamically instantiated in multi-tenant microservices.
 - **Support-Issue Classification Context:** The n8n webhook execution hang (`bps_github_n8n_webhook_deregistration`) was investigated and closed as a support issue (`closed:support-issue`) rather than a confirmed core product bug. It is calibrated as `Medium` confidence to reflect reported user friction without misrepresenting it as an open product defect.
-- **Webhook Reliability & Idempotency Absence:** Systemic absence of standardized retry policies, dead-letter queues, and idempotency keys in B2B SaaS webhooks (`bps_yc_webhook_delivery_failures`, `bps_yc_unmonitored_webhook_outages`) causes silent data drops across downstream pipelines.
+- **Webhook Delivery Complexity & Reliability:** Architectural discussions on Hacker News highlight the significant engineering burden of building reliable webhook infrastructure (Svix launch item 27528202: `bps_yc_unmonitored_webhook_outages`, covering retries, queue isolation, rate limiting, and recovery) and handling concrete failure scenarios (item 37514801: `bps_yc_webhook_delivery_failures`, addressing network timeouts, out-of-order delivery, and consumer idempotency requirements).
 
 ### 5.2 CRM and Revenue Operations (5 Signals, 16.7%)
 Core CRM friction points span platform limits and data immutability:
 - **Merge Immutability:** In HubSpot (`bps_hubspot_contact_unmerge`), contact merges permanently combine timelines, email logs, and rep notes without a native unmerge mechanism.
 - **Platform Association & Merge Limits:** HubSpot enforces a hard lifetime cap of 250 merges per contact record and strict custom object association limits (`bps_hubspot_association_limits`).
-- **Reverse ETL Concurrency Limits:** Synchronizing modeled data from warehouses into CRMs (`bps_yc_reverse_etl_limits`) throttles against destination REST API concurrency quotas.
+- **Warehouse-to-CRM Sync Burden:** Custom synchronization scripts between data warehouses and CRMs (Hightouch launch item 29188544: `bps_yc_reverse_etl_limits`) impose heavy ongoing engineering maintenance, leaving non-technical business teams dependent on manual CSV exports and uploads.
 - **Flow Bulkification Limits:** Salesforce record-triggered flows (`bps_reddit_flow_round_robin_batch_failure`) encounter governor limits and locking errors during bulk CSV imports.
 
 ### 5.3 Prospecting and Enrichment (4 Signals, 13.3%)
@@ -162,7 +162,7 @@ Dominated by direct **buyer-reported operational problems (3 signals)** and **pr
 
 ### 5.4 Sales Engagement and Outbound (4 Signals, 13.3%)
 Characterized by structural infrastructure and policy disruption:
-- **ISP Policy Enforcement:** Google and Yahoo's 0.3% spam complaint threshold and mandatory SPF/DKIM/DMARC rules (`bps_reddit_google_yahoo_sender_rules`, `bps_yc_email_deliverability_crackdown`) represent external policy context (`High` confidence).
+- **Technical Email Authentication & Inbox Placement:** Mandatory SPF, DKIM, DMARC alignment and one-click unsubscribe enforcement by major mailbox providers (`bps_yc_email_deliverability_crackdown`, `bps_reddit_google_yahoo_sender_rules`) increase infrastructure complexity and trigger severe delivery penalties for non-compliant senders (`High` confidence).
 - **Secondary Domain Burning:** Failure to isolate cold outbound sequences on dedicated secondary domains contaminated primary corporate root domains (`bps_reddit_domain_burn_contamination`, `Medium` confidence).
 - **Warmup Network Detection:** Algorithmic detection of artificial peer-to-peer warmup networks (`bps_reddit_warmup_pool_detection`) invalidates traditional warmup tools (`Medium` confidence).
 
@@ -171,6 +171,7 @@ Fidelity challenges arising from conflicting operational sources:
 - **Ad Platform Self-Attribution Opacity:** Ad networks claim conversions credited to organic or direct channels (`bps_reddit_mta_ad_network_discrepancy`, `Medium` confidence).
 - **Lifecycle Stage Skipping:** Sales reps manually bypassing CRM stages corrupts attribution modeling (`bps_reddit_crm_lifecycle_stage_corruption`, `Medium` confidence).
 - **Analytics Database Concurrency Races:** PostHog on ClickHouse experiences race conditions during concurrent person profile merges (`bps_github_posthog_person_race`, `High` confidence).
+- **Workflows Push Step Token Lookup Defect:** PostHog issue #120326 (`bps_github_posthog_event_association_spike`) documents a closed software defect where the Workflows push step ignored its Distinct ID input and attempted token lookup on the run's person; resolved via PR #120237, verified date 2026-10-20 (`Medium` confidence).
 
 ### 5.6 Marketing Automation and ABM (2 Signals, 6.7%)
 - **Dark Social Blind Spots:** Web analytics and UTM tracking cannot measure buyer conversations in private channels (`bps_reddit_dark_social_tracking_gap`, `Medium` confidence).
@@ -193,15 +194,18 @@ Geographic Scope Breakdown:
 ### 6.1 Audit of Record `bps_yc_india_emandate_friction`
 The previous pilot asserted that "Indian SaaS renewal failure rates exceed 50%" and that Indian buyers were "forced into manual wire transfers and involuntary churn."
 
-An independent re-audit of the primary Hacker News source (`https://news.ycombinator.com/item?id=29587752`, posted 17 December 2021) revealed:
-1. **No Failure Rate Metrics:** The Hacker News thread discusses the impending December 2021/January 2022 implementation deadline of the RBI circular on *Card on File Tokenisation (CoFT)*. It contains zero empirical measurements or verified statistical evidence regarding SaaS payment failure rates.
-2. **Historical Regulatory Context:** The discussion reflects early practitioner uncertainty surrounding the initial RBI circular (DPSS.CO.PD No.1810/02.14.008/2019-20 and Notification Id: 12159) mandating explicit customer consent, Additional Factor Authentication (AFA/OTP) for recurring card debits, and prohibition of merchant card storage.
-3. **Consolidated 2026 Framework:** The Reserve Bank of India has since consolidated and updated its digital payments guidelines under the *Master Directions on Digital Payment Framework / E-mandate (2026)*, superseding several early transitional directives and raising AFA-exemption thresholds for recurring transactions.
+An independent re-audit of the primary Hacker News source (`https://news.ycombinator.com/item?id=29587752`, posted 17 December 2021) and statutory banking directives establishes:
+1. **Absence of Quantitative Telemetry:** The Hacker News thread discusses the impending December 2021 implementation deadline of the RBI circular on *Restriction on Storage of Actual Card Data [Card on File (CoF) Tokenisation]* (Notification Id: 12159). It contains zero empirical measurements, transaction telemetry, or verified statistical evidence regarding SaaS payment failure rates or renewal drop-offs.
+2. **Distinct Regulatory Mandates:**
+   - **Card-on-File (CoF) Storage Restrictions & Tokenisation:** Prohibits merchants, payment gateways, and SaaS applications from storing actual card numbers (PAN) and CVVs on their servers, mandating tokenized references issued by card networks.
+   - **Recurring E-Mandate Authentication Rules:** Distinct directives requiring an Additional Factor of Authentication (AFA / OTP) upon mandate registration, pre-debit notifications (24-48 hours in advance), and specific value thresholds for automatic debit without step-up authentication.
+   - **2026 Consolidated Digital Payments Master Directions:** The Reserve Bank of India updated and consolidated digital payment frameworks in 2026. Crucially, the e-mandate framework governs recurring debit authorizations; it does **not** repeal or relax unrelated card-on-file data storage restrictions.
+3. **Strict Prohibition on Causal Inferences:** Most importantly, public discussion of regulatory compliance burdens must never be extrapolated to assert SaaS subscription billing failure, involuntary churn, or forced wire transfers. Regulatory context establishes compliance complexity, not measured commercial failure.
 4. **Remediation Action:**
    - Removed all unsupported claims regarding 50% failure rates, forced wire transfers, and involuntary churn.
    - Reclassified `problem_category` as `Cross-Category / Unclassified`.
    - Reclassified `evidence_classification` as `Regulatory or policy context`.
-   - Recalibrated `confidence` from `High` to **`Low`**, reflecting that community discussion expresses regulatory uncertainty rather than verified software defect or measured failure metrics.
+   - Recalibrated `confidence` from `High` to **`Low`**, reflecting that community discussion expresses regulatory transition anxiety rather than verified technical defects or measured payment failures.
    - Updated `limitations` disclaimer to explicitly state that the observation reflects historical 2021 discussion and does not establish verified current failure rates.
 
 ---
@@ -245,24 +249,74 @@ Confidence Calibration Distribution:
 
 ---
 
-## 8. Recurrence Methodology & Sample Findings
+## 8. Recurrence Methodology & Complete Reconciled Analysis
 
-To avoid conflating community discussion activity with market-wide prevalence, observations are categorized using controlled recurrence classifications:
-- **`Recurring technical limitation within this sample`:** Reproducible technical defect or protocol limitation documented across multiple independent codebases or issue trackers.
-- **`Repeated observation within this sample`:** Operational friction point observed across independent practitioner accounts on distinct platforms within this sample.
-- **`Potential buyer-pain hypothesis requiring practitioner validation`:** Self-reported practitioner sentiment that represents a credible operational hypothesis but requires primary customer validation.
-- **`Isolated observation`:** Single-source or historically bounded observation.
+### 8.1 Methodological Governance
+To maintain scientific rigor and prevent invalid extrapolations, the recurrence analysis enforces four strict rules:
+1. **Source Document vs. Commercial Buyer Distinction:** Individual issue tickets on GitHub, technical articles, and launch threads represent specific software defects or architectural discussions; they are never described as direct buyer complaints unless authored by an operational user reporting commercial friction.
+2. **Exclusion of Market-Wide Prevalence Claims:** A cluster of observations within a 30-signal qualitative pilot indicates recurring technical friction patterns; it does **not** establish industry-wide prevalence or overall customer satisfaction.
+3. **Complete Signal Accounting:** Every single signal in the 30-record dataset is explicitly accounted for either within a multi-source recurrence theme or as a documented isolated observation.
+4. **Exact Subtotal Reconciliations:** All category and classification subtotals sum cleanly to the exact dataset totals without discrepancies.
+
+### 8.2 Structured Recurrence Themes (25 Signals)
 
 ```
-+------------------------------------+-----------------------------------------------------+---------+-----------+----------+-------+------+------+----------+------------+
-| Theme Description                  | Recurrence Classification                           | Sources | Platforms | Products | Buyer | Tech | Arch | Reg/Pol  | Confidence |
-+------------------------------------+-----------------------------------------------------+---------+-----------+----------+-------+------+------+----------+------------+
-| Connector & Webhook Fragility      | Recurring technical limitation within this sample   | 8       | 3         | 3        | 0     | 6    | 2    | 0        | High       |
-| CRM Immutability & Record Limits   | Repeated observation within this sample             | 5       | 3         | 2        | 1     | 3    | 1    | 0        | Medium     |
-| Mailbox Policies & Deliverability  | Repeated observation within this sample             | 4       | 2         | Generic  | 1     | 1    | 1    | 1        | High       |
-| Prospecting Data & Credit Costs    | Potential buyer-pain hypothesis requiring validation| 4       | 1         | 2        | 3     | 1    | 0    | 0        | Medium     |
-| Attribution Opacity & Stage Skips  | Potential buyer-pain hypothesis requiring validation| 4       | 1         | Generic  | 2     | 0    | 1    | 0        | Medium     |
-+------------------------------------+-----------------------------------------------------+---------+-----------+----------+-------+------+------+----------+------------+
++------------------------------------------------+---------------------------------------------------+---------+-----------+----------------------------------+-------+------+------+---------+------------+
+| Theme Description                              | Recurrence Classification                         | Signals | Platforms | Supporting Signal IDs            | Buyer | Tech | Arch | Reg/Pol | Confidence |
++------------------------------------------------+---------------------------------------------------+---------+-----------+----------------------------------+-------+------+------+---------+------------+
+| Webhook & Connector Integration Fragility      | Recurring technical limitation within this sample | 8       | 3         | bps_github_n8n_webhook_dereg...  | 0     | 6    | 2    | 0       | High (7),  |
+|                                                |                                                   |         |           | bps_github_n8n_salesforce_ses... |       |      |      |         | Med (1)    |
+|                                                |                                                   |         |           | bps_github_airbyte_hubspot_up... |       |      |      |         |            |
+|                                                |                                                   |         |           | bps_github_airbyte_hubspot_to... |       |      |      |         |            |
+|                                                |                                                   |         |           | bps_github_airbyte_salesforce... |       |      |      |         |            |
+|                                                |                                                   |         |           | bps_hubspot_merge_webhook_omi... |       |      |      |         |            |
+|                                                |                                                   |         |           | bps_yc_webhook_delivery_failures |       |      |      |         |            |
+|                                                |                                                   |         |           | bps_yc_unmonitored_webhook_ou... |       |      |      |         |            |
++------------------------------------------------+---------------------------------------------------+---------+-----------+----------------------------------+-------+------+------+---------+------------+
+| CRM Record Immutability, Limits & Routing     | Repeated observation within this sample           | 5       | 3         | bps_hubspot_contact_unmerge      | 2     | 3    | 0    | 0       | High (4),  |
+|                                                |                                                   |         |           | bps_hubspot_association_limits   |       |      |      |         | Med (1)    |
+|                                                |                                                   |         |           | bps_hubspot_workflow_merge_tr... |       |      |      |         |            |
+|                                                |                                                   |         |           | bps_reddit_flow_round_robin_b... |       |      |      |         |            |
+|                                                |                                                   |         |           | bps_reddit_lead_routing_silen... |       |      |      |         |            |
++------------------------------------------------+---------------------------------------------------+---------+-----------+----------------------------------+-------+------+------+---------+------------+
+| Outbound Email Authentication & Deliverability | Repeated observation within this sample           | 4       | 2         | bps_yc_email_deliverability_c... | 1     | 1    | 1    | 1       | High (2),  |
+|                                                |                                                   |         |           | bps_reddit_google_yahoo_sende... |       |      |      |         | Med (2)    |
+|                                                |                                                   |         |           | bps_reddit_domain_burn_contam... |       |      |      |         |            |
+|                                                |                                                   |         |           | bps_reddit_warmup_pool_detect... |       |      |      |         |            |
++------------------------------------------------+---------------------------------------------------+---------+-----------+----------------------------------+-------+------+------+---------+------------+
+| Prospecting Data Decay & Credit Economics      | Potential buyer-pain hypothesis requiring valid.  | 4       | 1         | bps_reddit_apollo_bounce_rates   | 3     | 1    | 0    | 0       | High (1),  |
+|                                                |                                                   |         |           | bps_reddit_clay_dual_credit_cost |       |      |      |         | Med (3)    |
+|                                                |                                                   |         |           | bps_reddit_clay_waterfall_mai... |       |      |      |         |            |
+|                                                |                                                   |         |           | bps_reddit_apollo_catchall_va... |       |      |      |         |            |
++------------------------------------------------+---------------------------------------------------+---------+-----------+----------------------------------+-------+------+------+---------+------------+
+| Attribution Gaps & CRM Stage Corruption        | Potential buyer-pain hypothesis requiring valid.  | 4       | 2         | bps_hubspot_custom_object_rep... | 2     | 1    | 1    | 0       | High (1),  |
+|                                                |                                                   |         |           | bps_reddit_mta_ad_network_dis... |       |      |      |         | Med (3)    |
+|                                                |                                                   |         |           | bps_reddit_crm_lifecycle_stag... |       |      |      |         |            |
+|                                                |                                                   |         |           | bps_reddit_dark_social_tracki... |       |      |      |         |            |
++------------------------------------------------+---------------------------------------------------+---------+-----------+----------------------------------+-------+------+------+---------+------------+
+| Clustered Subtotal                             | —                                                 | 25      | 4         | 25 unique signal records         | 8     | 12   | 4    | 1       | High: 15,  |
+|                                                |                                                   |         |           |                                  |       |      |      |         | Med: 10    |
++------------------------------------------------+---------------------------------------------------+---------+-----------+----------------------------------+-------+------+------+---------+------------+
+```
+
+### 8.3 Isolated and Unclustered Observations (5 Signals)
+
+Five signals capture specialized or standalone observations that do not fit the five recurring multi-source clusters:
+1. **`bps_yc_reverse_etl_rate_limits` (Architectural or practitioner discussion; CRM & RevOps; High confidence):** Hightouch Launch HN item 29188544. Analyzes the engineering burden of maintaining custom warehouse-to-SaaS sync scripts and business team dependency on manual CSV uploads. Kept unclustered from connector bug themes because it represents a broad architectural discussion on data warehousing vs. point-to-point scripts rather than a reproducible connector defect.
+2. **`bps_yc_india_emandate_friction` (Regulatory or policy context; Cross-Category / Unclassified; Low confidence):** Hacker News item 29587752. Documents historical December 2021 practitioner uncertainty regarding the implementation of the RBI Card-on-File Tokenization directive. Kept unclustered due to its unique statutory central bank focus.
+3. **`bps_github_hubspot_sdk_memory_leak` (Technical defect or limitation; Workflow Automation; High confidence):** HubSpot SDK issue #657. Documents Node.js HTTP agent handle leaks in dynamic client instantiations. Unclustered as a specialized code-level client library middleware defect.
+4. **`bps_github_posthog_clickhouse_race_condition` (Technical defect or limitation; Analytics & Attribution; High confidence):** PostHog issue #20187. ClickHouse concurrency race condition during person profile merges. Unclustered as a database-internal distributed concurrency defect.
+5. **`bps_github_posthog_event_association_spike` (Technical defect or limitation; Analytics & Attribution; Medium confidence):** PostHog issue #120326. Closed Workflows push-step defect where the step ignored Distinct ID input during token lookup; resolved via PR #120237, created 2026-10-20. Unclustered as a specific application feature defect.
+
+```
++------------------------------------------------+---------------+------------+-------+------+------+---------+-----------------------------------------+
+| Classification Tier                            | Signals       | Percentage | Buyer | Tech | Arch | Reg/Pol | Confidence Distribution                 |
++------------------------------------------------+---------------+------------+-------+------+------+---------+-----------------------------------------+
+| Clustered Recurrence Themes (5 Themes)         | 25            | 83.3%      | 8     | 12   | 4    | 1       | High: 15, Medium: 10, Low: 0            |
+| Isolated / Unclustered Observations            | 5             | 16.7%      | 0     | 3    | 1    | 1       | High: 3, Medium: 1, Low: 1              |
++------------------------------------------------+---------------+------------+-------+------+------+---------+-----------------------------------------+
+| Grand Total Dataset Accounting                 | 30            | 100.0%     | 8     | 15   | 5    | 2       | High: 18, Medium: 11, Low: 1            |
++------------------------------------------------+---------------+------------+-------+------+------+---------+-----------------------------------------+
 ```
 
 ---
@@ -279,16 +333,19 @@ To avoid conflating community discussion activity with market-wide prevalence, o
 - **Observed Platform Constraint:** The CRM immediately consolidates activity histories, logged emails, and sales notes onto the primary contact record. Because the platform provides no native unmerge action, the secondary contact's independent historical timeline cannot be programmatically restored.
 - **Operational Consequence:** The team is forced to spend manual hours inspecting external email logs and audit histories to manually reconstruct the separated contact record.
 
-### Vignette B: The Reverse ETL Destination Rate Limit Wall (Hypothetical Illustrative Scenario)
-- **Problem Category:** Workflow Automation / CRM
+### Vignette B: The Brittle Warehouse Sync Script & Manual CSV Burden (Hypothetical Illustrative Scenario)
+- **Problem Category:** CRM and Revenue Operations
 - **Ground-Truth Source:** `https://news.ycombinator.com/item?id=29188544`
-- **Scenario:** A data engineering team builds a customer health score in a cloud data warehouse and deploys an automated sync pipeline to update customer records in their transactional CRM every 30 minutes.
-- **Observed Platform Constraint:** During peak operational hours, the bulk batch sync exhausts the CRM's destination REST API concurrent call allocations, triggering HTTP 429 rate limit responses.
-- **Operational Consequence:** The sync pipeline enters backoff retries, delaying account health score updates for several hours while sales representatives conduct renewal conversations using stale metrics.
+- **Scenario:** A growth data team writes custom Python scripts to query user activation scores from a cloud data warehouse and push updated account properties into their CRM (Salesforce).
+- **Observed Platform Constraint:** Frequent CRM field additions, API schema adjustments, and custom object changes turn the script into a high-maintenance operational liability. When engineering resources are diverted to core platform sprints, sync errors halt automated data updates.
+- **Operational Consequence:** Sales representatives conduct customer touchpoints using stale product usage scores, while marketing operations resorts to downloading manual CSV files from warehouse dashboards and uploading them by hand.
 
 ### Vignette C: Primary Domain Contamination (Hypothetical Illustrative Scenario)
 - **Problem Category:** Sales Engagement and Outbound
 - **Ground-Truth Source:** `https://www.reddit.com/r/SaaS/comments/1gchi5a/burned_domain_name_all_emails_goes_to_spam_how_to/`
+- **Scenario:** A sales development team launches an outbound email cadence directly from inboxes provisioned on the company's primary corporate root domain without pre-flight verification or volume throttling.
+- **Observed Platform Constraint:** Recipient spam complaints exceed the 0.3% threshold enforced by major mailbox providers, degrading the domain's sender reputation score.
+- **Operational Consequence:** Transactional communications (including password reset links and billing invoices) sent from the root domain begin routing to prospect and customer spam folders, requiring emergency IT intervention.
 - **Scenario:** A sales development team launches an outbound email cadence directly from inboxes provisioned on the company's primary corporate root domain without pre-flight verification or volume throttling.
 - **Observed Platform Constraint:** Recipient spam complaints exceed the 0.3% threshold enforced by major mailbox providers, degrading the domain's sender reputation score.
 - **Operational Consequence:** Transactional communications (including password reset links and billing invoices) sent from the root domain begin routing to prospect and customer spam folders, requiring emergency IT intervention.
@@ -374,35 +431,35 @@ Rather than prescribing universal infrastructure mandates, the following conditi
 
 The 30 curated buyer-pain signals, their exact canonical sources, and registered provenance attributes are tabulated below:
 
-| Signal ID | Evidence Classification | Problem Category | Conf. | Source Date | Source Hostname | Access Method | Permission Status |
-|---|---|---|---|---|---|---|---|
-| `bps_hubspot_contact_unmerge` | Buyer-reported operational problem | CRM and Revenue Operations | High | `null` | `community.hubspot.com` | `manual_browser_review` | `approved_manual_only` |
-| `bps_hubspot_association_limits` | Technical defect or limitation | CRM and Revenue Operations | High | `null` | `community.hubspot.com` | `manual_browser_review` | `approved_manual_only` |
-| `bps_hubspot_custom_object_reporting` | Technical defect or limitation | Analytics and Attribution | High | `null` | `community.hubspot.com` | `manual_browser_review` | `approved_manual_only` |
-| `bps_hubspot_merge_webhook_omission` | Technical defect or limitation | Workflow Automation | High | `null` | `community.hubspot.com` | `manual_browser_review` | `approved_manual_only` |
-| `bps_hubspot_workflow_merge_triggers` | Technical defect or limitation | Workflow Automation | High | `null` | `community.hubspot.com` | `manual_browser_review` | `approved_manual_only` |
-| `bps_github_n8n_webhook_deregistration` | Technical defect or limitation | Workflow Automation | Med | `2025-12-10` | `github.com` | `manual_browser_review` | `permission_required` |
-| `bps_github_n8n_salesforce_session_leak` | Technical defect or limitation | Workflow Automation | High | `2026-06-09` | `github.com` | `manual_browser_review` | `permission_required` |
-| `bps_github_airbyte_hubspot_upsert_crash` | Technical defect or limitation | Workflow Automation | High | `2026-03-10` | `github.com` | `manual_browser_review` | `permission_required` |
-| `bps_github_airbyte_hubspot_token_expiry` | Technical defect or limitation | Workflow Automation | High | `2025-07-01` | `github.com` | `manual_browser_review` | `permission_required` |
-| `bps_github_airbyte_salesforce_schema_drift` | Technical defect or limitation | Workflow Automation | High | `2026-04-30` | `github.com` | `manual_browser_review` | `permission_required` |
-| `bps_github_hubspot_sdk_memory_leak` | Technical defect or limitation | Workflow Automation | High | `2025-08-25` | `github.com` | `manual_browser_review` | `permission_required` |
-| `bps_github_posthog_clickhouse_race_condition` | Technical defect or limitation | Analytics and Attribution | High | `2024-02-08` | `github.com` | `manual_browser_review` | `permission_required` |
-| `bps_github_posthog_event_association_spike` | Technical defect or limitation | Analytics and Attribution | Med | `null` | `github.com` | `manual_browser_review` | `permission_required` |
-| `bps_yc_email_deliverability_crackdown` | Architectural or practitioner discussion | Sales Engagement and Outbound | High | `2024-03-31` | `news.ycombinator.com` | `manual_browser_review` | `approved_manual_only` |
-| `bps_yc_webhook_delivery_failures` | Architectural or practitioner discussion | Workflow Automation | High | `2023-09-14` | `news.ycombinator.com` | `manual_browser_review` | `approved_manual_only` |
-| `bps_yc_reverse_etl_rate_limits` | Architectural or practitioner discussion | CRM and Revenue Operations | High | `2021-11-11` | `news.ycombinator.com` | `manual_browser_review` | `approved_manual_only` |
-| `bps_yc_unmonitored_webhook_outages` | Architectural or practitioner discussion | Workflow Automation | High | `2021-06-16` | `news.ycombinator.com` | `manual_browser_review` | `approved_manual_only` |
-| `bps_yc_india_emandate_friction` | Regulatory or policy context | Cross-Category / Unclassified | Low | `2021-12-17` | `news.ycombinator.com` | `manual_browser_review` | `approved_manual_only` |
-| `bps_reddit_apollo_bounce_rates` | Buyer-reported operational problem | Prospecting and Enrichment | Med | `null` | `www.reddit.com` | `manual_browser_review` | `permission_required` |
-| `bps_reddit_clay_dual_credit_cost` | Buyer-reported operational problem | Prospecting and Enrichment | Med | `null` | `www.reddit.com` | `manual_browser_review` | `permission_required` |
-| `bps_reddit_clay_waterfall_maintenance` | Buyer-reported operational problem | Prospecting and Enrichment | Med | `null` | `www.reddit.com` | `manual_browser_review` | `permission_required` |
-| `bps_reddit_apollo_catchall_validation` | Technical defect or limitation | Prospecting and Enrichment | High | `null` | `www.reddit.com` | `manual_browser_review` | `permission_required` |
-| `bps_reddit_google_yahoo_sender_rules` | Regulatory or policy context | Sales Engagement and Outbound | High | `null` | `www.reddit.com` | `manual_browser_review` | `permission_required` |
-| `bps_reddit_domain_burn_contamination` | Buyer-reported operational problem | Sales Engagement and Outbound | Med | `null` | `www.reddit.com` | `manual_browser_review` | `permission_required` |
-| `bps_reddit_warmup_pool_detection` | Technical defect or limitation | Sales Engagement and Outbound | Med | `null` | `www.reddit.com` | `manual_browser_review` | `permission_required` |
-| `bps_reddit_mta_ad_network_discrepancy` | Buyer-reported operational problem | Analytics and Attribution | Med | `null` | `www.reddit.com` | `manual_browser_review` | `permission_required` |
-| `bps_reddit_crm_lifecycle_stage_corruption` | Buyer-reported operational problem | CRM and Revenue Operations | Med | `null` | `www.reddit.com` | `manual_browser_review` | `permission_required` |
-| `bps_reddit_dark_social_tracking_gap` | Architectural or practitioner discussion | Marketing Automation and ABM | Med | `null` | `www.reddit.com` | `manual_browser_review` | `permission_required` |
-| `bps_reddit_flow_round_robin_batch_failure` | Technical defect or limitation | CRM and Revenue Operations | High | `null` | `www.reddit.com` | `manual_browser_review` | `permission_required` |
-| `bps_reddit_lead_routing_silent_drop` | Buyer-reported operational problem | Marketing Automation and ABM | Med | `null` | `www.reddit.com` | `manual_browser_review` | `permission_required` |
+| Signal ID | Evidence Classification | Problem Category | Conf. | Source Date | Source Hostname | Access Method | Metadata Verification Method | Permission Status |
+|---|---|---|---|---|---|---|---|---|
+| `bps_hubspot_contact_unmerge` | Buyer-reported operational problem | CRM and Revenue Operations | High | `null` | `community.hubspot.com` | `manual_browser_review` | `unverified_static_inspection` | `approved_manual_only` |
+| `bps_hubspot_association_limits` | Technical defect or limitation | CRM and Revenue Operations | High | `null` | `community.hubspot.com` | `manual_browser_review` | `unverified_static_inspection` | `approved_manual_only` |
+| `bps_hubspot_custom_object_reporting` | Technical defect or limitation | Analytics and Attribution | High | `null` | `community.hubspot.com` | `manual_browser_review` | `unverified_static_inspection` | `approved_manual_only` |
+| `bps_hubspot_merge_webhook_omission` | Technical defect or limitation | Workflow Automation | High | `null` | `community.hubspot.com` | `manual_browser_review` | `unverified_static_inspection` | `approved_manual_only` |
+| `bps_hubspot_workflow_merge_triggers` | Technical defect or limitation | Workflow Automation | High | `null` | `community.hubspot.com` | `manual_browser_review` | `unverified_static_inspection` | `approved_manual_only` |
+| `bps_github_n8n_webhook_deregistration` | Technical defect or limitation | Workflow Automation | Med | `2025-12-10` | `github.com` | `manual_browser_review` | `authoritative_api_lookup` | `permission_required` |
+| `bps_github_n8n_salesforce_session_leak` | Technical defect or limitation | Workflow Automation | High | `2026-06-09` | `github.com` | `manual_browser_review` | `authoritative_api_lookup` | `permission_required` |
+| `bps_github_airbyte_hubspot_upsert_crash` | Technical defect or limitation | Workflow Automation | High | `2026-03-10` | `github.com` | `manual_browser_review` | `authoritative_api_lookup` | `permission_required` |
+| `bps_github_airbyte_hubspot_token_expiry` | Technical defect or limitation | Workflow Automation | High | `2025-07-01` | `github.com` | `manual_browser_review` | `authoritative_api_lookup` | `permission_required` |
+| `bps_github_airbyte_salesforce_schema_drift` | Technical defect or limitation | Workflow Automation | High | `2026-04-30` | `github.com` | `manual_browser_review` | `authoritative_api_lookup` | `permission_required` |
+| `bps_github_hubspot_sdk_memory_leak` | Technical defect or limitation | Workflow Automation | High | `2025-08-25` | `github.com` | `manual_browser_review` | `authoritative_api_lookup` | `permission_required` |
+| `bps_github_posthog_clickhouse_race_condition` | Technical defect or limitation | Analytics and Attribution | High | `2024-02-08` | `github.com` | `manual_browser_review` | `authoritative_api_lookup` | `permission_required` |
+| `bps_github_posthog_event_association_spike` | Technical defect or limitation | Analytics and Attribution | Med | `2026-10-20` | `github.com` | `manual_browser_review` | `authoritative_api_lookup` | `permission_required` |
+| `bps_yc_email_deliverability_crackdown` | Architectural or practitioner discussion | Sales Engagement and Outbound | High | `2024-03-31` | `news.ycombinator.com` | `manual_browser_review` | `authoritative_api_lookup` | `approved_manual_only` |
+| `bps_yc_webhook_delivery_failures` | Architectural or practitioner discussion | Workflow Automation | High | `2023-09-14` | `news.ycombinator.com` | `manual_browser_review` | `authoritative_api_lookup` | `approved_manual_only` |
+| `bps_yc_reverse_etl_rate_limits` | Architectural or practitioner discussion | CRM and Revenue Operations | High | `2021-11-11` | `news.ycombinator.com` | `manual_browser_review` | `authoritative_api_lookup` | `approved_manual_only` |
+| `bps_yc_unmonitored_webhook_outages` | Architectural or practitioner discussion | Workflow Automation | High | `2021-06-16` | `news.ycombinator.com` | `manual_browser_review` | `authoritative_api_lookup` | `approved_manual_only` |
+| `bps_yc_india_emandate_friction` | Regulatory or policy context | Cross-Category / Unclassified | Low | `2021-12-17` | `news.ycombinator.com` | `manual_browser_review` | `authoritative_api_lookup` | `approved_manual_only` |
+| `bps_reddit_apollo_bounce_rates` | Buyer-reported operational problem | Prospecting and Enrichment | Med | `null` | `www.reddit.com` | `manual_browser_review` | `unverified_static_inspection` | `permission_required` |
+| `bps_reddit_clay_dual_credit_cost` | Buyer-reported operational problem | Prospecting and Enrichment | Med | `null` | `www.reddit.com` | `manual_browser_review` | `unverified_static_inspection` | `permission_required` |
+| `bps_reddit_clay_waterfall_maintenance` | Buyer-reported operational problem | Prospecting and Enrichment | Med | `null` | `www.reddit.com` | `manual_browser_review` | `unverified_static_inspection` | `permission_required` |
+| `bps_reddit_apollo_catchall_validation` | Technical defect or limitation | Prospecting and Enrichment | High | `null` | `www.reddit.com` | `manual_browser_review` | `unverified_static_inspection` | `permission_required` |
+| `bps_reddit_google_yahoo_sender_rules` | Regulatory or policy context | Sales Engagement and Outbound | High | `null` | `www.reddit.com` | `manual_browser_review` | `unverified_static_inspection` | `permission_required` |
+| `bps_reddit_domain_burn_contamination` | Buyer-reported operational problem | Sales Engagement and Outbound | Med | `null` | `www.reddit.com` | `manual_browser_review` | `unverified_static_inspection` | `permission_required` |
+| `bps_reddit_warmup_pool_detection` | Technical defect or limitation | Sales Engagement and Outbound | Med | `null` | `www.reddit.com` | `manual_browser_review` | `unverified_static_inspection` | `permission_required` |
+| `bps_reddit_mta_ad_network_discrepancy` | Buyer-reported operational problem | Analytics and Attribution | Med | `null` | `www.reddit.com` | `manual_browser_review` | `unverified_static_inspection` | `permission_required` |
+| `bps_reddit_crm_lifecycle_stage_corruption` | Buyer-reported operational problem | CRM and Revenue Operations | Med | `null` | `www.reddit.com` | `manual_browser_review` | `unverified_static_inspection` | `permission_required` |
+| `bps_reddit_dark_social_tracking_gap` | Architectural or practitioner discussion | Marketing Automation and ABM | Med | `null` | `www.reddit.com` | `manual_browser_review` | `unverified_static_inspection` | `permission_required` |
+| `bps_reddit_flow_round_robin_batch_failure` | Technical defect or limitation | CRM and Revenue Operations | High | `null` | `www.reddit.com` | `manual_browser_review` | `unverified_static_inspection` | `permission_required` |
+| `bps_reddit_lead_routing_silent_drop` | Buyer-reported operational problem | Marketing Automation and ABM | Med | `null` | `www.reddit.com` | `manual_browser_review` | `unverified_static_inspection` | `permission_required` |
