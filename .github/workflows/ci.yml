@@ -39,6 +39,17 @@ jobs:
       - name: Research Validation Regression Tests
         run: node scripts/test_research_validation.js
 
+      - name: Public Signals Pilot Dataset Generation & Reproducibility Check
+        run: |
+          node scripts/generate_public_signals_pilot.js
+          git diff --exit-code -- data/research/public-signals-pilot
+
+      - name: Public Signals Pilot Dataset Validation
+        run: node scripts/validate_public_signals_pilot.js
+
+      - name: Public Signals Validation Regression Tests
+        run: node scripts/test_public_signals_validation.js
+
       - name: Lint checks
         run: npm run lint
 

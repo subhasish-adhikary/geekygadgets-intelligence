@@ -1,10 +1,11 @@
 # Research Data Dictionary & Schema Specification
 
 **Document:** `docs/RESEARCH_DATA_DICTIONARY.md`  
-**Phase:** Phase 1.1: Public-Source-First Research Foundation  
-**Version:** 1.4.0 (Eight-Dimension India Suitability & Legal Entity Evidence Expansion)  
+**Phase:** Phase 1.3.1: Public Technology Adoption Signals Pilot  
+**Version:** 1.4.1 (Public Adoption Signal Claim Type Research Extension)  
 **Date Established:** 13 November 2026  
-**Status:** Draft for Review (PR #5 — Phase 1.1 Final Review)  
+**Last Updated:** 14 November 2026  
+**Status:** Additive Research Schema Update Awaiting Review (PR #10 — Phase 1.3.1 Adoption Signals Pilot)  
 **Scope:** Defines the minimum practical research data schema, entity structures, field definitions, allowed values, validation constraints, and evidence attribution standards for GeekyGadgets Intelligence.
 
 ---
@@ -248,7 +249,7 @@ Represents an individual verifiable claim extracted from an evidence source.
 | `entity_id` | String | Yes | Identifier of target entity | Foreign key to the specific record. |
 | `field_name` | String | Yes | e.g. `listed_price`, `INR_billing_status`, `API_status` | Specific attribute being verified. |
 | `claim_value` | String | Yes | Free text | Exact value or assertion made in the source. |
-| `claim_type` | Enum | Yes | `corporate_identity`, `pricing_fact`, `capability_statement`, `technical_specification`, `support_sla`, `integration_evidence`, `regional_billing`, `customer_reference`, `vendor_engineering_reference` | Functional nature of the claim (canonical enum). |
+| `claim_type` | Enum | Yes | `corporate_identity`, `pricing_fact`, `capability_statement`, `technical_specification`, `support_sla`, `integration_evidence`, `regional_billing`, `customer_reference`, `vendor_engineering_reference`, `public_adoption_signal` | Functional nature of the claim (canonical enum). See Section 4.3 for adoption-specific claims. |
 | `source_id` | String | Yes | Foreign key to `evidence_sources.source_id` | Source document supporting this claim. |
 | `evidence_excerpt` | String | Yes | Max 300 characters | Brief verbatim excerpt or concise source-grounded paraphrase showing context. |
 | `verified_at` | Date | Yes | `YYYY-MM-DD` | Date of human verification. |
@@ -279,6 +280,10 @@ Every fact entered into the research database must be evaluated against the foll
 - **Low Confidence:** Fact relies on third-party mentions, legacy blog posts (>12 months old), or ambiguous job listing keywords. Kept internal.
 - **Unknown Confidence:** Conflicting or absent public records.
 
+### 4.3 Adoption-Specific Claim Type (`public_adoption_signal`)
+
+The `public_adoption_signal` claim type represents evidence of an observable public signal regarding a named product or software competency (e.g. from an official career portal vacancy, engineering retrospective, or community architecture write-up), rather than proof of active deployment. It documents an observable public signal regarding candidate competency expectations, operational tooling, or architectural integration rather than proof of active, uniform company-wide deployment or enterprise contract status.
+
 ---
 
 ## 5. Schema Integrity & Validation Rules
@@ -293,3 +298,14 @@ When executing research and populating sample or production datasets, researcher
 3. **No Phantom Integrations:** A record in `integrations` with `integration_type = 'Native integration'` must cite an official vendor documentation page or in-app integration manual. Mere API availability does not permit this tag.
 4. **Zero-PII Compliance:** Any public signal record containing personal names (e.g. "Job posted by John Doe, Head of Growth"), direct personal contact emails (`john@company.com`), or candidate resumes will be rejected and purged.
 5. **Temporal Freshness:** All evidence records must include a `verified_at` timestamp. Facts older than 180 days must be queued for automated or manual re-verification.
+
+---
+
+## 6. Document Revision History
+
+| Version | Date | Phase / Milestone | Changes & Governance Notes |
+|---|---|---|---|
+| `1.0.0` | 10 Nov 2026 | Phase 1.1 Foundation | Initial research schema specification covering six core entities and evidence model. |
+| `1.4.0` | 13 Nov 2026 | PR #5 / Batch 1 Scope | Expanded eight-dimension India-market suitability attributes and nested legal entity evidence structures. |
+| `1.4.1` | 14 Nov 2026 | PR #10 / Phase 1.3.1 Pilot | Additive research-schema extension adding `public_adoption_signal` to `claim_type` enum (Entity 7B) with dedicated Section 4.3 specification; distinguishes observable public hiring/competency signals from verified internal stack deployment. Awaiting final acceptance via PR #10. |
+
