@@ -692,6 +692,7 @@ Official vendor hostnames provide primary, documented facts regarding positionin
 - **Source Category:** Category A — Official Vendor Information
 - **Exact URLs:**
   - Slack Integration KB: `https://help.zoho.com/portal/en/kb/crm/extensions/team-collaboration/articles/slack-crm-integration`
+  - Google Apps Sync CRM Integration KB: `https://help.zoho.com/portal/en/kb/crm/extensions/sales/articles/google-apps-sync-crm-integration`
   - Terms of Service: `https://www.zoho.com/terms.html`
   - Robots.txt: `https://help.zoho.com/robots.txt`
 - **Terms Analysis:** Governed by Zoho Terms of Service (`https://www.zoho.com/terms.html`). Section 4 restricts automated scraping, copying, or indexing.
@@ -716,7 +717,7 @@ Official vendor hostnames provide primary, documented facts regarding positionin
 - **Exact URLs:**
   - Salesforce Integration Guide: `https://knowledge.apollo.io/hc/en-us/articles/4414356051725-Integrate-Salesforce-with-Apollo`
   - HubSpot Integration Guide: `https://knowledge.apollo.io/hc/en-us/articles/4416619021837-Integrate-HubSpot-with-Apollo`
-  - Gmail Mailbox Connection Guide: `https://knowledge.apollo.io/hc/en-us/articles/4414356064781-Connect-Your-Gmail-Account-to-Apollo`
+  - Link Mailbox Guide: `https://knowledge.apollo.io/hc/en-us/articles/4409127806093-Link-Your-Mailbox-to-Apollo`
   - Terms of Service: `https://www.apollo.io/terms`
   - Robots.txt: `https://knowledge.apollo.io/robots.txt`
 - **Terms Analysis:** Governed by Apollo Terms of Service. Prohibits automated harvesting, scraping, or indexing of content.
@@ -765,7 +766,7 @@ Official vendor hostnames provide primary, documented facts regarding positionin
   - Google Sheets App Docs: `https://apps.make.com/google-sheets`
   - Slack App Docs: `https://apps.make.com/slack`
   - Airtable App Docs: `https://apps.make.com/airtable`
-  - HubSpot CRM App Docs: `https://apps.make.com/hubspot-crm`
+  - HubSpot CRM App Docs: `https://apps.make.com/hubspotcrm`
   - Webhooks App Docs: `https://apps.make.com/webhooks`
   - Terms of Service: `https://www.make.com/terms-and-conditions`
   - Robots.txt: `https://apps.make.com/robots.txt`

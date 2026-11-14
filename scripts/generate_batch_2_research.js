@@ -264,12 +264,12 @@ const evidenceSources = [
   },
   {
     source_id: 'src_batch2_zoho_google_apps',
-    hostname: 'www.zoho.com',
+    hostname: 'help.zoho.com',
     source_category: 'Official Vendor Info',
     source_permission_status: 'approved_manual_only',
-    exact_source_url: 'https://www.zoho.com/crm/google-apps/',
+    exact_source_url: 'https://help.zoho.com/portal/en/kb/crm/extensions/sales/articles/google-apps-sync-crm-integration',
     accessed_on: '2026-11-14',
-    notes: 'Official Zoho CRM product page for Google Workspace integration.'
+    notes: 'Official Zoho CRM Knowledge Base guide for Google Workspace (Google Apps) integration and synchronization.'
   },
   {
     source_id: 'src_batch2_zoho_ms365',
@@ -321,9 +321,9 @@ const evidenceSources = [
     hostname: 'knowledge.apollo.io',
     source_category: 'Official Vendor Info',
     source_permission_status: 'approved_manual_only',
-    exact_source_url: 'https://knowledge.apollo.io/hc/en-us/articles/4414356064781-Connect-Your-Gmail-Account-to-Apollo',
+    exact_source_url: 'https://knowledge.apollo.io/hc/en-us/articles/4409127806093-Link-Your-Mailbox-to-Apollo',
     accessed_on: '2026-11-14',
-    notes: 'Official Apollo Knowledge Base guide for connecting Gmail accounts.'
+    notes: 'Official Apollo Knowledge Base guide for linking mailboxes (Gmail, Google Workspace, Microsoft Outlook) to Apollo.'
   },
   {
     source_id: 'src_batch2_smartlead_hubspot_help',
@@ -411,7 +411,7 @@ const evidenceSources = [
     hostname: 'apps.make.com',
     source_category: 'Official Vendor Info',
     source_permission_status: 'approved_manual_only',
-    exact_source_url: 'https://apps.make.com/hubspot-crm',
+    exact_source_url: 'https://apps.make.com/hubspotcrm',
     accessed_on: '2026-11-14',
     notes: 'Official Make module documentation for HubSpot CRM modules.'
   },
@@ -1264,7 +1264,7 @@ const integrations = [
     data_flow_direction: 'Bi-directional',
     trigger_model: 'Mixed',
     plan_dependency: 'All plans',
-    API_documentation_url: 'https://www.zoho.com/crm/google-apps/',
+    API_documentation_url: 'https://help.zoho.com/portal/en/kb/crm/extensions/sales/articles/google-apps-sync-crm-integration',
     verification_status: 'Verified',
     evidence_reference: 'evd_batch2_zohocrm_int_google'
   },
@@ -1288,8 +1288,8 @@ const integrations = [
     target_product_or_service: 'Slack',
     target_product_name: 'Slack',
     integration_type: 'Native integration',
-    directionality: 'Bi-directional',
-    data_flow_direction: 'Bi-directional',
+    directionality: 'Outbound',
+    data_flow_direction: 'Outbound',
     trigger_model: 'Event',
     plan_dependency: 'Standard and above',
     API_documentation_url: 'https://help.zoho.com/portal/en/kb/crm/extensions/team-collaboration/articles/slack-crm-integration',
@@ -1304,7 +1304,7 @@ const integrations = [
     integration_type: 'Third-party connector',
     directionality: 'Scenario-dependent',
     data_flow_direction: 'Scenario-dependent',
-    trigger_model: 'Event',
+    trigger_model: 'Mixed',
     plan_dependency: 'All plans',
     API_documentation_url: null,
     verification_status: 'Vendor-claimed',
@@ -1318,7 +1318,7 @@ const integrations = [
     integration_type: 'Native integration',
     directionality: 'Bi-directional',
     data_flow_direction: 'Bi-directional',
-    trigger_model: 'Event',
+    trigger_model: 'Mixed',
     plan_dependency: 'Standard and above',
     API_documentation_url: 'https://www.zoho.com/in/books/help/integrations/crm-integration.html',
     verification_status: 'Verified',
@@ -1364,7 +1364,7 @@ const integrations = [
     data_flow_direction: 'Bi-directional',
     trigger_model: 'Event',
     plan_dependency: 'All plans',
-    API_documentation_url: 'https://knowledge.apollo.io/hc/en-us/articles/4414356064781-Connect-Your-Gmail-Account-to-Apollo',
+    API_documentation_url: 'https://knowledge.apollo.io/hc/en-us/articles/4409127806093-Link-Your-Mailbox-to-Apollo',
     verification_status: 'Verified',
     evidence_reference: 'evd_batch2_apollo_int_gmail'
   },
@@ -1376,7 +1376,7 @@ const integrations = [
     integration_type: 'Third-party connector',
     directionality: 'Outbound',
     data_flow_direction: 'Outbound',
-    trigger_model: 'Event',
+    trigger_model: 'Polling',
     plan_dependency: 'All paid plans',
     API_documentation_url: null,
     verification_status: 'Vendor-claimed',
@@ -1406,7 +1406,7 @@ const integrations = [
     integration_type: 'Third-party connector',
     directionality: 'Outbound',
     data_flow_direction: 'Outbound',
-    trigger_model: 'Event',
+    trigger_model: 'Mixed',
     plan_dependency: 'Pro and Custom plans',
     API_documentation_url: null,
     verification_status: 'Vendor-claimed',
@@ -1478,7 +1478,7 @@ const integrations = [
     integration_type: 'Third-party connector',
     directionality: 'Scenario-dependent',
     data_flow_direction: 'Scenario-dependent',
-    trigger_model: 'Event',
+    trigger_model: 'Mixed',
     plan_dependency: 'All plans',
     API_documentation_url: null,
     verification_status: 'Vendor-claimed',
@@ -1522,7 +1522,7 @@ const integrations = [
     integration_type: 'Native integration',
     directionality: 'Scenario-dependent',
     data_flow_direction: 'Scenario-dependent',
-    trigger_model: 'Event',
+    trigger_model: 'Polling',
     plan_dependency: 'All plans',
     API_documentation_url: 'https://apps.make.com/google-sheets',
     verification_status: 'Verified',
@@ -1536,7 +1536,7 @@ const integrations = [
     integration_type: 'Native integration',
     directionality: 'Scenario-dependent',
     data_flow_direction: 'Scenario-dependent',
-    trigger_model: 'Event',
+    trigger_model: 'Mixed',
     plan_dependency: 'All plans',
     API_documentation_url: 'https://apps.make.com/slack',
     verification_status: 'Verified',
@@ -1550,7 +1550,7 @@ const integrations = [
     integration_type: 'Native integration',
     directionality: 'Scenario-dependent',
     data_flow_direction: 'Scenario-dependent',
-    trigger_model: 'Event',
+    trigger_model: 'Mixed',
     plan_dependency: 'All plans',
     API_documentation_url: 'https://apps.make.com/airtable',
     verification_status: 'Verified',
@@ -1564,9 +1564,9 @@ const integrations = [
     integration_type: 'Native integration',
     directionality: 'Scenario-dependent',
     data_flow_direction: 'Scenario-dependent',
-    trigger_model: 'Event',
+    trigger_model: 'Mixed',
     plan_dependency: 'All plans',
-    API_documentation_url: 'https://apps.make.com/hubspot-crm',
+    API_documentation_url: 'https://apps.make.com/hubspotcrm',
     verification_status: 'Verified',
     evidence_reference: 'evd_batch2_make_int_hubspot'
   },
@@ -1576,8 +1576,8 @@ const integrations = [
     target_product_or_service: 'Custom Webhooks',
     target_product_name: 'Custom Webhooks',
     integration_type: 'Webhook support',
-    directionality: 'Scenario-dependent',
-    data_flow_direction: 'Scenario-dependent',
+    directionality: 'Inbound',
+    data_flow_direction: 'Inbound',
     trigger_model: 'Event',
     plan_dependency: 'All plans',
     API_documentation_url: 'https://apps.make.com/webhooks',
@@ -1740,10 +1740,10 @@ addEvidence({
   entity_type: 'Vendor',
   entity_id: 'ven_zoho',
   field_name: 'associated_legal_entities',
-  claim_value: 'Contracting entity (US & North America): Zoho Corporation, Pleasanton, California, USA.',
+  claim_value: 'Contracting entity (United States, Puerto Rico and US Minor Outlying Islands): Zoho Corporation, Pleasanton, California, USA.',
   claim_type: 'corporate_identity',
   source_id: 'src_batch2_zoho_contracting_entities',
-  evidence_excerpt: 'If you are located in the United States, your contracting entity is Zoho Corporation, 4141 Hacienda Drive, Pleasanton, California 94588, USA.',
+  evidence_excerpt: 'If you are located in the United States, Puerto Rico or US Minor Outlying Islands, your contracting entity is Zoho Corporation, 4141 Hacienda Drive, Pleasanton, California 94588, USA.',
   confidence: 'High'
 });
 
@@ -2015,7 +2015,7 @@ const integrationExcerpts = {
   },
   int_zohocrm_zoho_finance: {
     source: 'src_batch2_zoho_books_help',
-    excerpt: 'Native integration with Zoho Books and Zoho Invoice to view invoices, estimates, and customer payment status directly on CRM contacts.',
+    excerpt: 'A two-way sync will be set up, which means that data will be fetched from Zoho CRM into Zoho Books and vice-versa.',
     confidence: 'High'
   },
 
@@ -2027,12 +2027,12 @@ const integrationExcerpts = {
   },
   int_apollo_hubspot: {
     source: 'src_batch2_apollo_hubspot_help',
-    excerpt: 'Connect HubSpot to Apollo for automatic two-way data sync. Push enriched contacts and pull CRM stages, deals, and activity histories.',
+    excerpt: 'This integration enables a bi-directional sync between HubSpot and Apollo. You can push and pull contacts, accounts, and deals, as well as push activities to HubSpot.',
     confidence: 'High'
   },
   int_apollo_gmail: {
     source: 'src_batch2_apollo_gmail_help',
-    excerpt: 'Connect Google mailboxes to Apollo to deliver personal sequences, track email opens, log replies, and manage sending account rotation.',
+    excerpt: 'Link your mailbox to send emails directly from Apollo, automatically log sent and received messages, and track opens and clicks across your outbound sequences.',
     confidence: 'High'
   },
   int_apollo_zapier: {
@@ -2113,7 +2113,7 @@ const integrationExcerpts = {
   },
   int_make_webhooks: {
     source: 'src_batch2_make_app_webhooks',
-    excerpt: 'Custom webhook triggers in Make listen for incoming HTTP POST/GET requests to initiate real-time scenarios without scheduled polling delays.',
+    excerpt: 'Use the Custom webhook module to instantly trigger a scenario from any third-party service. This module generates a unique webhook URL that services call to send data to Make.',
     confidence: 'High'
   }
 };

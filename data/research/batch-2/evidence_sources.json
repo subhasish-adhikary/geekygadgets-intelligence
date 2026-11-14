@@ -235,12 +235,12 @@
   },
   {
     "source_id": "src_batch2_zoho_google_apps",
-    "hostname": "www.zoho.com",
+    "hostname": "help.zoho.com",
     "source_category": "Official Vendor Info",
     "source_permission_status": "approved_manual_only",
-    "exact_source_url": "https://www.zoho.com/crm/google-apps/",
+    "exact_source_url": "https://help.zoho.com/portal/en/kb/crm/extensions/sales/articles/google-apps-sync-crm-integration",
     "accessed_on": "2026-11-14",
-    "notes": "Official Zoho CRM product page for Google Workspace integration."
+    "notes": "Official Zoho CRM Knowledge Base guide for Google Workspace (Google Apps) integration and synchronization."
   },
   {
     "source_id": "src_batch2_zoho_ms365",
@@ -292,9 +292,9 @@
     "hostname": "knowledge.apollo.io",
     "source_category": "Official Vendor Info",
     "source_permission_status": "approved_manual_only",
-    "exact_source_url": "https://knowledge.apollo.io/hc/en-us/articles/4414356064781-Connect-Your-Gmail-Account-to-Apollo",
+    "exact_source_url": "https://knowledge.apollo.io/hc/en-us/articles/4409127806093-Link-Your-Mailbox-to-Apollo",
     "accessed_on": "2026-11-14",
-    "notes": "Official Apollo Knowledge Base guide for connecting Gmail accounts."
+    "notes": "Official Apollo Knowledge Base guide for linking mailboxes (Gmail, Google Workspace, Microsoft Outlook) to Apollo."
   },
   {
     "source_id": "src_batch2_smartlead_hubspot_help",
@@ -382,7 +382,7 @@
     "hostname": "apps.make.com",
     "source_category": "Official Vendor Info",
     "source_permission_status": "approved_manual_only",
-    "exact_source_url": "https://apps.make.com/hubspot-crm",
+    "exact_source_url": "https://apps.make.com/hubspotcrm",
     "accessed_on": "2026-11-14",
     "notes": "Official Make module documentation for HubSpot CRM modules."
   },

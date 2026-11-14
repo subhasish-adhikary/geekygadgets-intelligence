@@ -12,6 +12,7 @@
 const fs = require('fs');
 const path = require('path');
 const os = require('os');
+const assert = require('assert');
 const { validateDataset } = require('./validate_batch_2_research');
 
 const baseDir = path.join(__dirname, '..');
@@ -111,6 +112,62 @@ function runNegativeTest(testId, description, modifierFn, expectedErrorMatcher, 
     console.log(`✓ [PASS] Test ${testId}: ${description}`);
     passedTests++;
   }
+}
+
+function runPositiveTest(testId, description, modifierFn, manifestModifierFn, reportModifierFn) {
+  const caseDir = path.join(tempRoot, `pos_case_${testId}`);
+  fs.mkdirSync(caseDir, { recursive: true });
+
+  const requiredFiles = [
+    'vendors.json',
+    'products.json',
+    'pricing_plans.json',
+    'integrations.json',
+    'india_suitability.json',
+    'evidence_sources.json',
+    'fact_evidence.json'
+  ];
+
+  const data = {};
+  for (const f of requiredFiles) {
+    data[f] = JSON.parse(fs.readFileSync(path.join(canonicalDir, f), 'utf8'));
+  }
+
+  if (modifierFn) {
+    modifierFn(data);
+  }
+
+  for (const f of requiredFiles) {
+    fs.writeFileSync(path.join(caseDir, f), JSON.stringify(data[f], null, 2), 'utf8');
+  }
+
+  let targetManifestPath = manifestPath;
+  if (manifestModifierFn) {
+    const rawManifest = fs.readFileSync(manifestPath, 'utf8');
+    const modifiedManifest = manifestModifierFn(rawManifest);
+    targetManifestPath = path.join(caseDir, 'BATCH_2_EVIDENCE_AUDIT_MANIFEST.md');
+    fs.writeFileSync(targetManifestPath, modifiedManifest, 'utf8');
+  }
+
+  let targetReportPath = defaultReportPath;
+  if (reportModifierFn) {
+    const rawReport = fs.readFileSync(defaultReportPath, 'utf8');
+    const modifiedReport = reportModifierFn(rawReport);
+    targetReportPath = path.join(caseDir, 'PHASE_1_2_3_BATCH_2_MANUAL_PRODUCT_PROFILES.md');
+    fs.writeFileSync(targetReportPath, modifiedReport, 'utf8');
+  }
+
+  const result = validateDataset(caseDir, sourceRegisterPath, targetManifestPath, targetReportPath);
+
+  if (!result.passed) {
+    console.error(`✗ [FAIL] Test ${testId}: ${description} - Validator incorrectly REJECTED valid dataset!`);
+    result.errors.forEach(e => console.error(`    - ${e}`));
+    failedTests++;
+    return;
+  }
+
+  console.log(`✓ [PASS] Test ${testId}: ${description}`);
+  passedTests++;
 }
 
 try {
@@ -516,8 +573,8 @@ try {
     null,
     /Manifest entry evd_batch2_zoho_corp_primary has reviewer status 'Partially supported' and cannot have High confidence/i,
     (raw) => raw.replace(
-      '| `evd_batch2_zoho_corp_primary` | Vendor | `ven_zoho` | https://www.zoho.com/ | About Zoho - Global Corporate Headquarters | Verbatim | Verified against source | High |',
-      '| `evd_batch2_zoho_corp_primary` | Vendor | `ven_zoho` | https://www.zoho.com/ | About Zoho - Global Corporate Headquarters | Verbatim | Partially supported | High |'
+      '| `evd_batch2_zoho_corp_primary` | Vendor | `ven_zoho` | https://www.zoho.com/ | About Zoho - Global Corporate Headquarters | Source-grounded paraphrase | Verified against source | High |',
+      '| `evd_batch2_zoho_corp_primary` | Vendor | `ven_zoho` | https://www.zoho.com/ | About Zoho - Global Corporate Headquarters | Source-grounded paraphrase | Partially supported | High |'
     )
   );
 
@@ -539,8 +596,8 @@ try {
     null,
     /Invalid reviewer status 'Approved' for manifest entry evd_batch2_zoho_corp_primary/i,
     (raw) => raw.replace(
-      '| `evd_batch2_zoho_corp_primary` | Vendor | `ven_zoho` | https://www.zoho.com/ | About Zoho - Global Corporate Headquarters | Verbatim | Verified against source | High |',
-      '| `evd_batch2_zoho_corp_primary` | Vendor | `ven_zoho` | https://www.zoho.com/ | About Zoho - Global Corporate Headquarters | Verbatim | Approved | High |'
+      '| `evd_batch2_zoho_corp_primary` | Vendor | `ven_zoho` | https://www.zoho.com/ | About Zoho - Global Corporate Headquarters | Source-grounded paraphrase | Verified against source | High |',
+      '| `evd_batch2_zoho_corp_primary` | Vendor | `ven_zoho` | https://www.zoho.com/ | About Zoho - Global Corporate Headquarters | Source-grounded paraphrase | Approved | High |'
     )
   );
 
@@ -599,15 +656,15 @@ try {
     }
   );
 
-  // Scenario 45: Wrong evidence type for a Verified manifest entry
+  // Scenario 45: Invalid evidence type for a manifest entry rejected
   runNegativeTest(
     45,
-    'Wrong evidence type for a Verified manifest entry',
+    'Invalid evidence type for a manifest entry rejected',
     null,
-    /Verified evidence evd_batch2_zoho_corp_primary must have evidence type 'Verbatim', got 'Source-grounded paraphrase'/i,
+    /Invalid evidence type 'InvalidType' for manifest entry evd_batch2_zoho_corp_primary/i,
     (raw) => raw.replace(
-      '| `evd_batch2_zoho_corp_primary` | Vendor | `ven_zoho` | https://www.zoho.com/ | About Zoho - Global Corporate Headquarters | Verbatim | Verified against source | High |',
-      '| `evd_batch2_zoho_corp_primary` | Vendor | `ven_zoho` | https://www.zoho.com/ | About Zoho - Global Corporate Headquarters | Source-grounded paraphrase | Verified against source | High |'
+      '| `evd_batch2_zoho_corp_primary` | Vendor | `ven_zoho` | https://www.zoho.com/ | About Zoho - Global Corporate Headquarters | Source-grounded paraphrase | Verified against source | High |',
+      '| `evd_batch2_zoho_corp_primary` | Vendor | `ven_zoho` | https://www.zoho.com/ | About Zoho - Global Corporate Headquarters | InvalidType | Verified against source | High |'
     )
   );
 
@@ -636,6 +693,72 @@ try {
     )
   );
 
+  // Scenario 48: Verified against source + Verbatim accepted (Positive test)
+  runPositiveTest(
+    48,
+    'Verified against source + Verbatim accepted',
+    null,
+    (raw) => {
+      assert(raw.includes('| `evd_batch2_make_int_webhooks` | Integration | `int_make_webhooks` | https://apps.make.com/webhooks | Make Apps - Webhooks Instant Triggers and Responses | Verbatim | Verified against source | High |'));
+      return raw;
+    }
+  );
+
+  // Scenario 49: Verified against source + Source-grounded paraphrase accepted (Positive test)
+  runPositiveTest(
+    49,
+    'Verified against source + Source-grounded paraphrase accepted',
+    null,
+    (raw) => {
+      assert(raw.includes('| `evd_batch2_zoho_corp_primary` | Vendor | `ven_zoho` | https://www.zoho.com/ | About Zoho - Global Corporate Headquarters | Source-grounded paraphrase | Verified against source | High |'));
+      return raw;
+    }
+  );
+
+  // Scenario 50: Partially supported + Source-grounded paraphrase accepted (Positive test)
+  runPositiveTest(
+    50,
+    'Partially supported + Source-grounded paraphrase accepted',
+    null,
+    (raw) => {
+      assert(raw.includes('| `evd_batch2_zohocrm_segments` | Product | `prod_zoho_crm` | https://www.zoho.com/crm/zohocrm-pricing.html | Zoho CRM Pricing - Edition Limits & Add-ons | Source-grounded paraphrase | Partially supported | Medium |'));
+      return raw;
+    }
+  );
+
+  // Scenario 51: Active manifest entry not found in fact_evidence.json rejected
+  runNegativeTest(
+    51,
+    'Active manifest entry not found in fact_evidence.json rejected',
+    (data) => {
+      data['fact_evidence.json'] = data['fact_evidence.json'].filter(e => e.evidence_id !== 'evd_batch2_zoho_corp_primary');
+    },
+    /Active manifest entry evd_batch2_zoho_corp_primary not found in fact_evidence\.json/i
+  );
+
+  // Scenario 52: Unsupported evidence appearing in active fact_evidence.json rejected
+  runNegativeTest(
+    52,
+    'Unsupported evidence appearing in active fact_evidence.json rejected',
+    (data) => {
+      const unsupportedEvd = {
+        evidence_id: 'evd_batch2_smartlead_int_clay',
+        entity_type: 'Integration',
+        entity_id: 'int_smartlead_hubspot',
+        field_name: 'integration_type',
+        claim_value: 'Integration claim',
+        claim_type: 'integration_evidence',
+        source_id: 'src_batch2_smartlead_webhooks_docs',
+        evidence_excerpt: 'Excerpt',
+        verified_at: '2026-11-14',
+        confidence: 'Low',
+        publication_status: 'Internal only'
+      };
+      data['fact_evidence.json'].push(unsupportedEvd);
+    },
+    /Unsupported evidence evd_batch2_smartlead_int_clay must not be present in active fact_evidence\.json/i
+  );
+
 } finally {
   // Clean up temporary directory
   try {
@@ -655,6 +778,6 @@ if (failedTests > 0) {
   process.exit(1);
 }
 
-console.log('\nAll 47 regression tests PASSED successfully!');
+console.log('\nAll 52 regression tests PASSED successfully!');
 process.exit(0);
 

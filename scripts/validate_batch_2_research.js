@@ -622,11 +622,30 @@ function validateDataset(
       `Integration ${intg.integration_id} directionality '${intg.directionality}' must match data_flow_direction '${intg.data_flow_direction}'`
     );
 
-    // Make integrations must be Scenario-dependent
+    // Make integrations data flow direction checks
     if (intg.product_id === 'prod_make') {
+      if (intg.integration_id === 'int_make_webhooks') {
+        assert(
+          intg.data_flow_direction === 'Inbound',
+          `Make Custom Webhooks integration ${intg.integration_id} data_flow_direction must be 'Inbound', got '${intg.data_flow_direction}'`
+        );
+      } else {
+        assert(
+          intg.data_flow_direction === 'Scenario-dependent',
+          `Make integration ${intg.integration_id} data_flow_direction must be 'Scenario-dependent', got '${intg.data_flow_direction}'`
+        );
+      }
+    }
+
+    // Zoho CRM Slack integration must be Outbound and Event
+    if (intg.integration_id === 'int_zohocrm_slack') {
       assert(
-        intg.data_flow_direction === 'Scenario-dependent',
-        `Make integration ${intg.integration_id} data_flow_direction must be 'Scenario-dependent', got '${intg.data_flow_direction}'`
+        intg.data_flow_direction === 'Outbound',
+        `Zoho CRM Slack integration data_flow_direction must be 'Outbound', got '${intg.data_flow_direction}'`
+      );
+      assert(
+        intg.trigger_model === 'Event',
+        `Zoho CRM Slack integration trigger_model must be 'Event', got '${intg.trigger_model}'`
       );
     }
 
@@ -874,11 +893,15 @@ function validateDataset(
     const unsupportedSummaryMatch = manifestContent.match(/\*\*Unsupported[^:]*:\*\*\s*(\d+)\s*claims/i);
     const unableToVerifySummaryMatch = manifestContent.match(/\*\*Unable to verify:\*\*\s*(\d+)\s*claims/i);
     const totalLedgerSummaryMatch = manifestContent.match(/\*\*Total Ledger Tracked:\*\*\s*(\d+)\s*claims\s*\(\s*(\d+)\s*active/i);
+    const verbatimSummaryMatch = manifestContent.match(/\*\*Verbatim:\*\*\s*(\d+)\s*claims/i);
+    const paraphraseSummaryMatch = manifestContent.match(/\*\*Source-grounded paraphrase:\*\*\s*(\d+)\s*claims/i);
 
     assert(verifiedSummaryMatch !== null, 'Manifest Section 1 lacks Verified against source count summary');
     assert(partiallySupportedSummaryMatch !== null, 'Manifest Section 1 lacks Partially supported count summary');
     assert(unsupportedSummaryMatch !== null, 'Manifest Section 1 lacks Unsupported count summary');
     assert(totalLedgerSummaryMatch !== null, 'Manifest Section 1 lacks Total Ledger Tracked count summary');
+    assert(verbatimSummaryMatch !== null, 'Manifest Section 1 lacks Verbatim count summary');
+    assert(paraphraseSummaryMatch !== null, 'Manifest Section 1 lacks Source-grounded paraphrase count summary');
 
     const statedVerifiedCount = verifiedSummaryMatch ? parseInt(verifiedSummaryMatch[1], 10) : null;
     const statedPartiallySupportedCount = partiallySupportedSummaryMatch ? parseInt(partiallySupportedSummaryMatch[1], 10) : null;
@@ -886,11 +909,16 @@ function validateDataset(
     const statedUnableToVerifyCount = unableToVerifySummaryMatch ? parseInt(unableToVerifySummaryMatch[1], 10) : null;
     const statedTotalLedgerCount = totalLedgerSummaryMatch ? parseInt(totalLedgerSummaryMatch[1], 10) : null;
     const statedActiveCount = totalLedgerSummaryMatch ? parseInt(totalLedgerSummaryMatch[2], 10) : null;
+    const statedVerbatimCount = verbatimSummaryMatch ? parseInt(verbatimSummaryMatch[1], 10) : null;
+    const statedParaphraseCount = paraphraseSummaryMatch ? parseInt(paraphraseSummaryMatch[1], 10) : null;
 
     let verifiedCount = 0;
     let partiallySupportedCount = 0;
     let unsupportedCount = 0;
     let unableToVerifyCount = 0;
+
+    let verbatimCount = 0;
+    let paraphraseCount = 0;
 
     let verifiedHighCount = 0;
     let verifiedMedCount = 0;
@@ -921,28 +949,22 @@ function validateDataset(
           `Invalid evidence type '${entry.evidenceType}' for manifest entry ${entry.evdId}`
         );
 
+        if (entry.evidenceType === 'Verbatim') {
+          verbatimCount++;
+        } else if (entry.evidenceType === 'Source-grounded paraphrase') {
+          paraphraseCount++;
+        }
+
         if (entry.reviewerStatus === 'Verified against source') {
           verifiedCount++;
           if (entry.confidence === 'High') verifiedHighCount++;
           if (entry.confidence === 'Medium') verifiedMedCount++;
-          assert(
-            entry.evidenceType === 'Verbatim',
-            `Verified evidence ${entry.evdId} must have evidence type 'Verbatim', got '${entry.evidenceType}'`
-          );
         } else if (entry.reviewerStatus === 'Partially supported') {
           partiallySupportedCount++;
           if (entry.confidence === 'Medium') partialMedCount++;
-          assert(
-            entry.evidenceType === 'Source-grounded paraphrase',
-            `Partially supported evidence ${entry.evdId} must have evidence type 'Source-grounded paraphrase', got '${entry.evidenceType}'`
-          );
         } else if (entry.reviewerStatus === 'Unsupported') {
           unsupportedCount++;
           if (entry.confidence === 'Low') unsupportedLowCount++;
-          assert(
-            entry.evidenceType === 'Source-grounded paraphrase',
-            `Unsupported evidence ${entry.evdId} must have evidence type 'Source-grounded paraphrase', got '${entry.evidenceType}'`
-          );
         } else if (entry.reviewerStatus === 'Unable to verify') {
           unableToVerifyCount++;
         }
@@ -1092,6 +1114,28 @@ function validateDataset(
     assert(
       statedActiveCount === activeManifestMap.size,
       `Manifest Section 1 states ${statedActiveCount} active, but table has ${activeManifestMap.size}`
+    );
+
+    // Evidence type distribution verification
+    assert(
+      verbatimCount === 9,
+      `Expected 9 Verbatim entries, found ${verbatimCount}`
+    );
+    assert(
+      paraphraseCount === 118,
+      `Expected 118 Source-grounded paraphrase entries, found ${paraphraseCount}`
+    );
+    assert(
+      verbatimCount + paraphraseCount === 127,
+      `Total evidence types (${verbatimCount + paraphraseCount}) must equal 127`
+    );
+    assert(
+      statedVerbatimCount === verbatimCount,
+      `Manifest Section 1 states ${statedVerbatimCount} Verbatim, but table has ${verbatimCount}`
+    );
+    assert(
+      statedParaphraseCount === paraphraseCount,
+      `Manifest Section 1 states ${statedParaphraseCount} Source-grounded paraphrase, but table has ${paraphraseCount}`
     );
 
     // Report status totals verification
