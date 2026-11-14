@@ -53,7 +53,7 @@
 ## B. Current Project Snapshot
 
 - **Current `main` Branch SHA:** `cbbf05c268b09848df4a76588b316d4696816dbf`
-- **Last Verified Update:** 14 November 2026, 21:30 IST
+- **Last Verified Update:** 14 November 2026, 22:16 IST (review of PR #13 remediation baseline; latest check details below)
 - **Current Phase & Milestone:** Phase 2: Data Foundation — Milestone Phase 2.0.1: Cohort Reconciliation and Source Permission Assessment
 - **Status Classification Legend:**
   - `Completed and merged` — Fully implemented, peer-reviewed, CI-passed, and merged into `main`.
@@ -77,19 +77,22 @@
   - Branch: `research/phase-2-source-assessment-cohort-plan`
   - Pull Request: [#13 (Phase 2.0.1: Cohort Reconciliation and Source Permission Assessment)](https://github.com/subhasish-adhikary/geekygadgets-intelligence/pull/13)
   - Worktree Path: `C:\Users\subh9\Downloads\geekygadgets\geekygadgets-intelligence-phase-2`
+  - Reviewed PR head before remediation: `cee0da5b4e0eb4f648415d1ec71bfb231521b67c`
+  - Supporting documentation correction commit: `cd81ce978a753405d845d68c1f37064f279ca04e` (this status snapshot is updated in a subsequent commit)
   - Status: `Implemented, awaiting review` (Unmerged)
 - **Latest Verified CI & Deployment Status:**
-  - PR #13 CI Run (ID `43612733604`): **SUCCESS** (All lint, typecheck, Vitest, 4 research validators, 4 regression suites, and Turbopack production build passed)
-  - Main Branch CI Run (ID `43610263297` on `cbbf05c`): **SUCCESS**
-  - Vercel Deployment: Production preview build healthy; zero runtime environment variables required for current scaffold.
+  - PR #13 reviewed baseline commit `cee0da5`: GitHub Actions Run `43613284271` **SUCCESS**; Vercel Preview **READY** at `https://geekygadgets-intelligenc-git-a66136-logicalnerds-9435s-projects.vercel.app/`.
+  - Main Branch CI Run (ID `43610263297` on `cbbf05c`): **SUCCESS**.
+  - Source-permission/documentation amendments are now pushed to the same PR branch and require fresh CI; the baseline checks do not validate those amendments.
 - **Current Product Profile Coverage:** **10 / 30 products (33.3%)**
   - Profiled: 10 products (`Freshsales`, `Clay`, `Instantly`, `Pabbly Connect`, `Mixpanel`, `Zoho CRM`, `Apollo.io`, `Smartlead.ai`, `Customer.io`, `Make`)
-  - Remaining Eligible Candidates: **19 products** (scheduled across Batches 3, 4, and 5)
+  - Remaining Eligible Candidates: **19 products** (scheduled across Batches 3, 4, and 5; individual source dimensions govern whether facts may be recorded)
+  - Additional factual-storage holds: **2 products** (`LeadSquared`, `Lusha`) pending written permission or a documented terms/legal review
   - Gated Candidates: **1 product** (`Brevo`, `cand_mkt_003` — Terms of Use Section 5.4/8.2 restrictions)
 - **Immediate Next Action:**
-  1. Complete peer review and merge PR #13 into `main`.
-  2. Create isolated worktree for Phase 2 Batch 3 manual product profiling (`research/phase-2-batch-3-manual-profiles`).
-  3. Profile the 6 CRM & Prospecting candidates (`HubSpot CRM`, `LeadSquared`, `Pipedrive`, `Lusha`, `Hunter.io`, `ZoomInfo`).
+  1. Complete the final review and merge PR #13 only after the amended head passes fresh CI.
+  2. After merge, create the isolated Phase 2 Batch 3 worktree (`research/phase-2-batch-3-manual-profiles`).
+  3. Begin structured profiling only for candidates whose Manual Research and Factual Storage dimensions are cleared. Keep LeadSquared and Lusha on hold until their factual-storage permissions are clarified.
 
 ---
 
@@ -199,11 +202,11 @@
 | `cand_crm_001` | **Zoho CRM**<br>(Zoho Corporation Pvt. Ltd.) | CRM and Revenue Operations | Batch 2 | Complete | `approved_manual_only` | 5 pricing plans, 5 integrations, 25 evidence claims in `data/research/batch-2/` | None; domestic INR billing & GST confirmed |
 | `cand_crm_002` | **HubSpot CRM**<br>(HubSpot, Inc.) | CRM and Revenue Operations | Batch 3 | Pending | `approved_manual_only` | Not profiled | Developer API requires customer portal token; pricing bundles complex |
 | `cand_crm_003` | **Freshsales**<br>(Freshworks Inc.) | CRM and Revenue Operations | Batch 1 | Complete | `approved_manual_only` | 4 pricing plans, 4 integrations, 26 evidence claims in `data/research/batch-1/` | None; domestic Indian entity, INR pricing confirmed |
-| `cand_crm_004` | **LeadSquared**<br>(MarketXpander Services Pvt. Ltd.) | CRM and Revenue Operations | Batch 3 | Pending | `approved_manual_only` | Not profiled | Cloudflare WAF blocks automated HTTP (403); 100% manual browser research required; quote-based pricing |
+| `cand_crm_004` | **LeadSquared**<br>(MarketXpander Services Pvt. Ltd.) | CRM and Revenue Operations | Batch 3 | Pending | `approved_manual_only` (human viewing only) | Not profiled | Cloudflare WAF blocks automated HTTP (403); ToS Section 5.1 broadly restricts copying/caching; factual storage held pending written permission or documented terms/legal review |
 | `cand_crm_005` | **Pipedrive**<br>(Pipedrive Inc.) | CRM and Revenue Operations | Batch 3 | Pending | `approved_manual_only` | Not profiled | API requires account token; cross-border USD/EUR billing |
 | `cand_pro_001` | **Apollo.io**<br>(ZenProspect, Inc.) | Prospecting and Enrichment | Batch 2 | Complete | `approved_manual_only` | 4 pricing plans, 4 integrations, 24 evidence claims in `data/research/batch-2/` | Export credits separate from mobile credits; USD billing |
 | `cand_pro_002` | **Clay**<br>(Clay Software, Inc.) | Prospecting and Enrichment | Batch 1 | Complete | `approved_manual_only` | 4 pricing plans, 3 integrations, 29 evidence claims in `data/research/batch-1/` | Credit consumption rate volatility; workspace-scoped Public API |
-| `cand_pro_003` | **Lusha**<br>(Lusha Systems Inc.) | Prospecting and Enrichment | Batch 3 | Pending | `approved_manual_only` | Not profiled | API credit-based account only; Indian executive contact accuracy requires validation |
+| `cand_pro_003` | **Lusha**<br>(Lusha Systems Inc.) | Prospecting and Enrichment | Batch 3 | Pending | `approved_manual_only` (public pages only) | Not profiled | Terms Section 4 wording restricts website/contact-directory extraction; factual storage held pending written permission or documented terms/legal review; no contact-level data |
 | `cand_pro_004` | **Hunter.io**<br>(Hunter Web Services, Inc.) | Prospecting and Enrichment | Batch 3 | Pending | `approved_manual_only` | Not profiled | Domain verification only; lacks direct dials |
 | `cand_pro_005` | **ZoomInfo**<br>(ZoomInfo Technologies LLC) | Prospecting and Enrichment | Batch 3 | Pending | `approved_manual_only` | Not profiled | Cloudflare anti-bot active; quote-based enterprise commercials with multi-year commitments |
 | `cand_out_001` | **Smartlead.ai**<br>(521 Products Pty Ltd) | Sales Engagement and Outbound | Batch 2 | Complete | `approved_manual_only` | 4 pricing plans, 5 integrations, 25 evidence claims in `data/research/batch-2/` | Active lead storage tier caps; Australian entity, USD billing |
@@ -231,7 +234,7 @@
 
 ## E. Source-Governance & Hostname Status
 
-In accordance with [`docs/SOURCE_REGISTER.md`](./SOURCE_REGISTER.md) v1.4.0, all data collection operates under strict legal and technical controls.
+In accordance with [`docs/SOURCE_REGISTER.md`](./SOURCE_REGISTER.md) v1.4.1, all data collection operates under strict legal and technical controls.
 
 ### E.1 Reconciled Hostname Inventory (77 Total Unique Hostnames)
 
@@ -262,14 +265,15 @@ In accordance with [`docs/SOURCE_REGISTER.md`](./SOURCE_REGISTER.md) v1.4.0, all
 - **Scope & Deliverables:**
   1. Reconciled 30-product candidate universe against Batch 1 and Batch 2 merged datasets (10 complete, 19 eligible across Batches 3–5, 1 gated: Brevo).
   2. Evaluated 40 hostnames (36 candidate hostnames + 4 canonical destination hostnames) across 6 operational dimensions in [`docs/PHASE_2_SOURCE_ASSESSMENT.md`](./PHASE_2_SOURCE_ASSESSMENT.md).
-  3. Expanded [`docs/SOURCE_REGISTER.md`](./SOURCE_REGISTER.md) (v1.4.0) to 77 registered hostnames (68 `approved_manual_only`, 2 `permission_required`, 4 `prohibited`, 3 `unknown`).
+  3. Expanded [`docs/SOURCE_REGISTER.md`](./SOURCE_REGISTER.md) (v1.4.1) to 77 registered hostnames (68 `approved_manual_only`, 2 `permission_required`, 4 `prohibited`, 3 `unknown`).
   4. Established structured batch execution schedule in [`docs/PHASE_2_COHORT_STATUS_AND_BATCH_PLAN.md`](./PHASE_2_COHORT_STATUS_AND_BATCH_PLAN.md).
   5. Updated [`docs/PHASE_1_2_PRODUCT_UNIVERSE.md`](./PHASE_1_2_PRODUCT_UNIVERSE.md), [`docs/ROADMAP.md`](./ROADMAP.md), and [`README.md`](./README.md).
+  6. Clarified that hostname-level `approved_manual_only` status does not itself clear factual storage; LeadSquared and Lusha remain on separate fact-capture holds pending written permission or a documented terms/legal review.
 - **Verification Results:**
   - Automated dynamic hostname parsing: 77 hostnames parsed with 0 errors across Batch 1 and Batch 2 validators.
   - Regression test suites: 149 / 149 tests passed (Batch 1: 22/22, Batch 2: 52/52, Adoption Signals: 27/27, Buyer Pain: 48/48).
   - Project test suite: ESLint (0 warnings), TypeScript (`tsc --noEmit`), Vitest (9 test files, 27 tests), and Next.js Turbopack build all passed cleanly.
-  - GitHub Actions CI Run `43612733604`: **SUCCESS** (Green).
+  - GitHub Actions CI Run `43613284271` on the reviewed pre-remediation head `cee0da5`: **SUCCESS** (Green); fresh CI is required for the amended head.
 
 ---
 
@@ -382,11 +386,12 @@ In accordance with [`docs/SOURCE_REGISTER.md`](./SOURCE_REGISTER.md) v1.4.0, all
 4. **Zero-PII Compliance:** Never record personal email addresses, mobile phone numbers, or employee names in research datasets.
 5. **Brevo Profiling Gate:** Retain administrative block on Brevo (`cand_mkt_003`) due to Terms of Use Section 5.4 (intelligent agent ban) and Section 8.2 (scraping/recording ban).
 6. **Factors.ai Sourcing Rule:** Citing `docs.factors.ai` is barred due to SSL mismatch and 404; all documentation must be sourced from canonical `help.factors.ai`.
-7. **LeadSquared Manual Research Mandate:** Automated scripts receive HTTP 403 from Cloudflare WAF; research must be conducted 100% in desktop browser sessions.
+7. **LeadSquared Source Restriction:** Automated requests receive HTTP 403 from Cloudflare WAF and must never be bypassed. Human viewing of public product/pricing pages is a separate permission dimension; factual storage remains on hold because ToS Section 5.1 broadly restricts copying/caching pending written permission or documented terms/legal review.
 8. **Decoupled Evidence Model:** Reviewer verification status (`verified_against_source` vs `partially_supported`) is independent of excerpt format (`verbatim` vs `source_grounded_paraphrase`).
 9. **Integration Directionality Rigour:** Integrations may only be labelled `bi-directional` if vendor documentation proves two-way synchronization.
 10. **Independent WordPress Platform:** Legacy WordPress site will not be integrated with, touched, or modified; it remains independent until domain cutover in Phase 7.
 11. **Isolated Worktree Development:** All development occurs in dedicated Git worktrees; root workspace is never reset or modified.
+12. **Lusha Source Restriction:** Restrict any viewing to public product/pricing pages and public documentation. Do not access or extract contact-directory, lead, or person-level records. Factual storage from Lusha sources remains on hold under the broad wording of Terms and Conditions Section 4 until written permission or documented terms/legal review clears the proposed activity.
 
 ---
 
@@ -404,6 +409,7 @@ In accordance with [`docs/SOURCE_REGISTER.md`](./SOURCE_REGISTER.md) v1.4.0, all
 | 14 Nov 2026, 13:10 | Phase 1.2.3: Batch 2 Manual Profiles | Profiled 5 products (Zoho, Apollo, Smartlead, Customer.io, Make); 35 plans, 23 integrations, audit manifest | `data/research/batch-2/*`, `scripts/validate_batch_2_research.js` | 52/52 regression tests passed | `8c2bf0e` | PR #12 | Merged | Vercel preview green | Finalize Buyer-Pain pilot |
 | 14 Nov 2026, 15:27 | Phase 1.3.2: Public Buyer-Pain Pilot | Built dataset of 30 buyer-pain signals, 5 recurrence clusters; resolved merge conflict with PR #12 | `data/research/buyer-pain-pilot/*`, `docs/RESEARCH_DATA_DICTIONARY.md` v1.5.3 | 48/48 regression tests passed | `cbbf05c` | PR #11 | Merged | Vercel preview green (CI #43610263297) | Advance to Phase 2.0.1 |
 | 14 Nov 2026, 21:25 | Phase 2.0.1: Source Assessment & Cohort Plan | Reconciled 30-product universe (10 complete, 19 eligible, 1 gated); evaluated 40 hostnames; expanded Source Register to 77 hostnames; created Batch Plan | `docs/PHASE_2_SOURCE_ASSESSMENT.md`, `docs/PHASE_2_COHORT_STATUS_AND_BATCH_PLAN.md`, `docs/SOURCE_REGISTER.md` v1.4.0 | 149/149 regression tests, full build passed (CI #43612733604) | `89e31d5` | PR #13 | Implemented, awaiting review | Vercel preview green | Review and merge PR #13; begin Batch 3 |
+| 14 Nov 2026, 22:16 | PR #13 Review Remediation | Clarified that manual browser viewing and factual storage are separate permissions; placed LeadSquared and Lusha factual capture on hold pending clarification; refreshed the current status snapshot | `docs/PHASE_2_SOURCE_ASSESSMENT.md`, `docs/SOURCE_REGISTER.md` v1.4.1, `docs/PHASE_2_COHORT_STATUS_AND_BATCH_PLAN.md`, `docs/PHASE_1_2_PRODUCT_UNIVERSE.md`, `docs/ROADMAP.md`, `README.md`, `docs/PROJECT_STATUS.md` | Baseline CI #43613284271 passed on `cee0da5`; remediation commit requires fresh CI | `cd81ce9` (supporting-documents commit; status snapshot follows) | PR #13 | Open, unmerged | Vercel preview on reviewed baseline was Ready; amended-head deployment pending | Re-run validation, complete final review, then decide merge |
 
 ---
 
