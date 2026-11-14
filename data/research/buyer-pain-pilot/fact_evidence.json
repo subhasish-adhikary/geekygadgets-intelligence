@@ -69,12 +69,12 @@
     "entity_type": "PublicBuyerPain",
     "entity_id": "bps_github_n8n_webhook_deregistration",
     "field_name": "problem_summary",
-    "claim_value": "Webhook nodes in complex automated workflows experience intermittent unregistration and execution freezes under high concurrency.",
+    "claim_value": "Webhook node execution hanging in complex workflows reported on issue tracker; issue closed and classified as support query rather than core defect.",
     "claim_type": "public_buyer_pain",
     "source_id": "src_bps_github_n8n_webhook",
-    "evidence_excerpt": "Issue report documents webhook execution hanging and registration drops under high workflow concurrency.",
+    "evidence_excerpt": "Issue report documents webhook execution hanging; closed and classified as support query rather than core defect.",
     "verified_at": "2026-11-14",
-    "confidence": "High",
+    "confidence": "Medium",
     "publication_status": "Internal only"
   },
   {
@@ -165,7 +165,7 @@
     "source_id": "src_bps_github_posthog_distinct_id_spike",
     "evidence_excerpt": "Issue report documents batch ingestion workers decoupling incoming events from distinct_ids during traffic bursts.",
     "verified_at": "2026-11-14",
-    "confidence": "High",
+    "confidence": "Medium",
     "publication_status": "Internal only"
   },
   {
@@ -215,22 +215,22 @@
     "claim_value": "Failure of SaaS platforms to provide alerting dashboards for failed webhook retries leaves integrations broken for extended periods.",
     "claim_type": "public_buyer_pain",
     "source_id": "src_bps_yc_webhook_monitoring",
-    "evidence_excerpt": "Failure of SaaS platforms to provide alerting dashboards for failed webhook retries leaves integrations broken for extended periods.",
+    "evidence_excerpt": "Discussion emphasizes the absence of alerting dashboards for unhandled webhook retry drops in SaaS integrations.",
     "verified_at": "2026-11-14",
     "confidence": "High",
     "publication_status": "Internal only"
   },
   {
-    "evidence_id": "evd_bps_yc_india_rbi_emandate_friction",
+    "evidence_id": "evd_bps_yc_india_emandate_friction",
     "entity_type": "PublicBuyerPain",
-    "entity_id": "bps_yc_india_rbi_emandate_friction",
+    "entity_id": "bps_yc_india_emandate_friction",
     "field_name": "problem_summary",
-    "claim_value": "RBI e-mandate and card tokenization regulations cause widespread failures in automated recurring card billing for global SaaS subscriptions.",
+    "claim_value": "Historical practitioner discussion regarding operational uncertainty and payment processing friction during India's transition to RBI card-on-file tokenization regulations.",
     "claim_type": "public_buyer_pain",
     "source_id": "src_bps_yc_india_emandate",
-    "evidence_excerpt": "Discussion outlines recurring billing failures and manual invoice overhead caused by Indian RBI card tokenization rules.",
+    "evidence_excerpt": "Historical discussion outlines practitioner uncertainty surrounding the initial RBI card-on-file tokenization guidelines.",
     "verified_at": "2026-11-14",
-    "confidence": "High",
+    "confidence": "Low",
     "publication_status": "Internal only"
   },
   {
@@ -238,12 +238,12 @@
     "entity_type": "PublicBuyerPain",
     "entity_id": "bps_reddit_apollo_bounce_rates",
     "field_name": "problem_summary",
-    "claim_value": "High proportion of stale or invalid email addresses in Apollo.io B2B database causes high bounce rates unless secondary verification is used.",
+    "claim_value": "Practitioners report high email bounce rates on Apollo.io contact exports, indicating database staleness unless gated by secondary real-time verification.",
     "claim_type": "public_buyer_pain",
     "source_id": "src_bps_reddit_apollo_bounce",
-    "evidence_excerpt": "Practitioners report 8% to 20%+ bounce rates on Apollo.io contact exports without secondary email verification.",
+    "evidence_excerpt": "Practitioners report elevated bounce rates on Apollo.io contact exports without secondary email verification.",
     "verified_at": "2026-11-14",
-    "confidence": "High",
+    "confidence": "Medium",
     "publication_status": "Internal only"
   },
   {
@@ -256,7 +256,7 @@
     "source_id": "src_bps_reddit_clay_credit_cost",
     "evidence_excerpt": "Users discuss compounding credit burn from combined data and action credits in Clay multi-step tables.",
     "verified_at": "2026-11-14",
-    "confidence": "High",
+    "confidence": "Medium",
     "publication_status": "Internal only"
   },
   {
@@ -269,7 +269,7 @@
     "source_id": "src_bps_reddit_clay_waterfall_maint",
     "evidence_excerpt": "Admins discuss the high maintenance overhead and cost of managing multi-provider waterfall enrichment chains.",
     "verified_at": "2026-11-14",
-    "confidence": "High",
+    "confidence": "Medium",
     "publication_status": "Internal only"
   },
   {
@@ -308,7 +308,7 @@
     "source_id": "src_bps_reddit_domain_burn",
     "evidence_excerpt": "Users document how aggressive outbound sequences burned primary root domains, sending operational emails to spam.",
     "verified_at": "2026-11-14",
-    "confidence": "High",
+    "confidence": "Medium",
     "publication_status": "Internal only"
   },
   {
@@ -318,10 +318,10 @@
     "field_name": "problem_summary",
     "claim_value": "Mailbox providers detect and penalize artificial peer-to-peer email warmup networks, invalidating traditional warmup tools.",
     "claim_type": "public_buyer_pain",
-    "source_id": "src_bps_reddit_warmup_detection",
+    "source_id": "src_bps_reddit_warmup_pool_detection",
     "evidence_excerpt": "Practitioners analyze how mailbox algorithms detect and blacklist artificial peer-to-peer email warmup networks.",
     "verified_at": "2026-11-14",
-    "confidence": "High",
+    "confidence": "Medium",
     "publication_status": "Internal only"
   },
   {
@@ -329,12 +329,12 @@
     "entity_type": "PublicBuyerPain",
     "entity_id": "bps_reddit_mta_ad_network_discrepancy",
     "field_name": "problem_summary",
-    "claim_value": "Ad platform self-attribution models report 1.5x to 2x more conversions than CRM backend records, destroying attribution credibility.",
+    "claim_value": "Ad platform self-attribution models report substantially more conversions than CRM backend records, creating attribution discrepancy.",
     "claim_type": "public_buyer_pain",
     "source_id": "src_bps_reddit_mta_discrepancy",
-    "evidence_excerpt": "Marketers discuss ad network attribution reporting 1.5x-2x more conversions than verified backend CRM revenue.",
+    "evidence_excerpt": "Marketers discuss ad network attribution reporting substantially more conversions than verified backend CRM revenue.",
     "verified_at": "2026-11-14",
-    "confidence": "High",
+    "confidence": "Medium",
     "publication_status": "Internal only"
   },
   {
@@ -347,7 +347,7 @@
     "source_id": "src_bps_reddit_lifecycle_corruption",
     "evidence_excerpt": "RevOps practitioners explain how skipped deal stages and delayed CRM updates invalidate attribution modeling.",
     "verified_at": "2026-11-14",
-    "confidence": "High",
+    "confidence": "Medium",
     "publication_status": "Internal only"
   },
   {
@@ -360,7 +360,7 @@
     "source_id": "src_bps_reddit_dark_social",
     "evidence_excerpt": "Marketers outline the inability of UTMs and web analytics to track B2B buyer conversations in private channels.",
     "verified_at": "2026-11-14",
-    "confidence": "High",
+    "confidence": "Medium",
     "publication_status": "Internal only"
   },
   {
@@ -386,7 +386,7 @@
     "source_id": "src_bps_reddit_lead_routing_drop",
     "evidence_excerpt": "RevOps managers identify scenarios where conflicting routing rules cause inbound leads to sit unnoticed in default queues.",
     "verified_at": "2026-11-14",
-    "confidence": "High",
+    "confidence": "Medium",
     "publication_status": "Internal only"
   }
 ]

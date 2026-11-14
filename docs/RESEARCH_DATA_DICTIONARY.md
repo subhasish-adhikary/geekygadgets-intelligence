@@ -238,6 +238,10 @@ Represents the actual public document, web page, or data sheet accessed.
 | `exact_source_url` | URL | Yes | `https://...` | Full, exact canonical web address accessed. |
 | `accessed_on` | Date | Yes | `YYYY-MM-DD` | Calendar date of retrieval. Manual research captures the observation date; sub-second timestamps are omitted to prevent fabricating arbitrary clock times. |
 | `source_permission_status` | Enum | Yes | `approved_automated`, `approved_manual_only`, `permission_required`, `prohibited`, `unknown` | Status determined in Source Register. |
+| `access_method` | Enum | Yes | `manual_browser_review`, `official_public_api`, `licensed_data_feed`, `other_approved_method` | Exact retrieval mechanism employed. Reddit, HubSpot Community, and manual GitHub/HN reviews must state `manual_browser_review`. |
+| `research_use_permission` | Enum | Yes | `allowed_manual_research`, `terms_governed`, `permission_restricted` | Governance status under Source Register and host terms. |
+| `reuse_restriction` | Enum | Yes | `internal_research_only_no_republication`, `commercial_derivative_restricted` | Mandatory restriction on downstream distribution. All pilot sources are internal only. |
+| `source_verification_status` | Enum | Yes | `verified_canonical_url`, `unverified` | Technical validation status of the exact source URL. |
 
 #### Entity 7B: Fact-Level Evidence (`fact_evidence`)
 Represents an individual verifiable claim extracted from an evidence source.
@@ -265,6 +269,7 @@ Stores publicly observable, verifiable indicators of recurring operational probl
 | Field Name | Type | Required | Allowed Values / Format | Description & Validation Rules |
 |---|---|---|---|---|
 | `pain_signal_id` | String | Yes | `bps_[a-z0-9_]+` | Unique buyer-pain signal record identifier. |
+| `evidence_classification` | Enum | Yes | `Buyer-reported operational problem`, `Technical defect or limitation`, `Architectural or practitioner discussion`, `Regulatory or policy context` | Controlled classification distinguishing buyer-reported friction from verified technical bugs, architectural discussions, and regulatory mandates. |
 | `problem_category` | Enum | Yes | `CRM and Revenue Operations`, `Prospecting and Enrichment`, `Sales Engagement and Outbound`, `Marketing Automation and ABM`, `Workflow Automation`, `Analytics and Attribution`, `Cross-Category / Unclassified` | Canonical problem classification matching GTM functional domains. |
 | `problem_summary` | String | Yes | Free text (max 255 chars) | Concise summary of the specific operational problem or technical failure. |
 | `affected_workflow` | String | Yes | Free text (e.g. "Contact Deduplication", "Lead Routing", "Webhook Delivery") | Specific business or technical workflow impacted. |
@@ -318,6 +323,21 @@ The `public_adoption_signal` claim type represents evidence of an observable pub
 
 The `public_buyer_pain` claim type documents an observable public report of operational friction, technical failure, connector breakdown, or workflow limitation (e.g. from an approved vendor support forum, open-source issue tracker, or practitioner discussion). It provides evidence that an operational problem occurs in real-world environments, but does **not** establish vendor market share, product churn rates, or company-wide dissatisfaction.
 
+### 4.5 Buyer-Pain Evidence Classifications & Confidence Model
+
+To ensure strict evidentiary calibration and avoid misrepresenting open-source software defect reports or general architectural discussions as direct commercial buyer complaints, every buyer-pain observation must carry an explicit `evidence_classification`:
+
+1. **`Buyer-reported operational problem`:** Direct, first-hand account authored by a software buyer, user, or operations specialist detailing a business operational failure, workflow disruption, or unexpected billing outcome.
+2. **`Technical defect or limitation`:** Specific, reproducible software defect, closed support report, architectural platform boundary, or API quota threshold documented on a developer forum, client SDK repository, or open-source issue tracker.
+3. **`Architectural or practitioner discussion`:** Conceptual engineering discussion or practitioner analysis evaluating systemic integration challenges, protocol limitations, or cross-tool architectural trade-offs.
+4. **`Regulatory or policy context`:** Public discussion regarding statutory mandates, central bank regulations, or external platform policy enforcement (e.g. RBI e-mandate rules, mailbox provider spam thresholds).
+
+#### Buyer-Pain Confidence Calibration Rules:
+- **`High`:** Specific, well-supported operational problem or documented protocol constraint with reproducible technical details or authoritative confirmation, free from material ambiguity.
+- **`Medium`:** Credible practitioner report or community observation where the underlying problem is real, but the reported impact is self-reported, configuration-dependent, or unverified by independent benchmarks.
+- **`Low`:** Anecdotal complaint, ambiguous discussion, or historical regulatory uncertainty where evidence is insufficient to establish ongoing operational failure.
+- **`Unknown`:** Unverified or uninterpretable source record.
+
 ---
 
 ## 5. Schema Integrity & Validation Rules
@@ -343,4 +363,5 @@ When executing research and populating sample or production datasets, researcher
 | `1.4.0` | 13 Nov 2026 | PR #5 / Batch 1 Scope | Expanded eight-dimension India-market suitability attributes and nested legal entity evidence structures. |
 | `1.4.1` | 14 Nov 2026 | PR #10 / Phase 1.3.1 Pilot | Additive research-schema extension adding `public_adoption_signal` to `claim_type` enum (Entity 7B) with dedicated Section 4.3 specification; distinguishes observable public hiring/competency signals from verified internal stack deployment. Accepted via PR #10. |
 | `1.5.0` | 14 Nov 2026 | PR #11 / Phase 1.3.2 Buyer-Pain Pilot | Additive research-schema extension adding `PublicBuyerPain` to `entity_type` enum and `public_buyer_pain` to `claim_type` enum (Entity 7B) with dedicated Section 4.4 specification and Entity 8 schema (`public_buyer_pain_signals`). Documents operational friction without inferring vendor market share or company purchasing intent. Awaiting review via PR #11. |
+| `1.5.1` | 14 Nov 2026 | PR #11 Remediation | Research integrity and provenance remediation: extended Entity 7A with `access_method`, `research_use_permission`, `reuse_restriction`, and `source_verification_status`; extended Entity 8 with controlled `evidence_classification` enum; added Section 4.5 confidence calibration rules distinguishing buyer complaints from technical defects and regulatory context. |
 

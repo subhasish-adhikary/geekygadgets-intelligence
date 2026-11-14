@@ -12,9 +12,14 @@ describe('Phase 1.3.2 Public Buyer-Pain Pilot Dataset Validation', () => {
     expect(result.passed).toBe(true);
     expect(result.errors).toHaveLength(0);
     expect(result.stats.signals).toBe(30);
-    expect(result.stats.distinctProblemCategories).toBe(6);
+    expect(result.stats.distinctProblemCategories).toBe(7);
     expect(result.stats.distinctSourceTypes).toBe(4);
     expect(result.stats.distinctGeographicScopes).toBe(2);
+    expect(result.stats.distinctEvidenceClassifications).toBe(4);
+    expect(result.stats.confidenceDistribution.High).toBe(18);
+    expect(result.stats.confidenceDistribution.Medium).toBe(11);
+    expect(result.stats.confidenceDistribution.Low).toBe(1);
+    expect(result.stats.confidenceDistribution.Unknown).toBe(0);
     expect(result.stats.evidenceSources).toBe(30);
     expect(result.stats.factEvidenceClaims).toBe(30);
   });
@@ -28,11 +33,16 @@ describe('Phase 1.3.2 Public Buyer-Pain Pilot Dataset Validation', () => {
     expect(enums.problemCategories.has('Marketing Automation and ABM')).toBe(true);
     expect(enums.problemCategories.has('Workflow Automation')).toBe(true);
     expect(enums.problemCategories.has('Analytics and Attribution')).toBe(true);
+    expect(enums.problemCategories.has('Cross-Category / Unclassified')).toBe(true);
     expect(enums.claimTypes.has('public_buyer_pain')).toBe(true);
     expect(enums.entityTypes.has('PublicBuyerPain')).toBe(true);
     expect(enums.sourceCategories.has('Public Buyer Pain')).toBe(true);
     expect(enums.geographicScopes.has('India-specific')).toBe(true);
     expect(enums.geographicScopes.has('Global or unspecified')).toBe(true);
+    expect(enums.evidenceClassifications.has('Buyer-reported operational problem')).toBe(true);
+    expect(enums.evidenceClassifications.has('Technical defect or limitation')).toBe(true);
+    expect(enums.evidenceClassifications.has('Architectural or practitioner discussion')).toBe(true);
+    expect(enums.evidenceClassifications.has('Regulatory or policy context')).toBe(true);
   });
 
   it('detects invalid problem_category', () => {
@@ -43,6 +53,7 @@ describe('Phase 1.3.2 Public Buyer-Pain Pilot Dataset Validation', () => {
       signals: [
         {
           pain_signal_id: 'bps_test_001',
+          evidence_classification: 'Buyer-reported operational problem',
           problem_category: 'NonExistent Problem Category',
           problem_summary: 'Test problem summary.',
           affected_workflow: 'Lead Routing',
@@ -69,6 +80,7 @@ describe('Phase 1.3.2 Public Buyer-Pain Pilot Dataset Validation', () => {
       signals: [
         {
           pain_signal_id: 'bps_test_pii_001',
+          evidence_classification: 'Buyer-reported operational problem',
           problem_category: 'Workflow Automation',
           problem_summary: 'Reported by engineer user@techcorp.in on forum.',
           affected_workflow: 'Webhook Delivery',
@@ -95,6 +107,7 @@ describe('Phase 1.3.2 Public Buyer-Pain Pilot Dataset Validation', () => {
       signals: [
         {
           pain_signal_id: 'bps_test_pub_001',
+          evidence_classification: 'Buyer-reported operational problem',
           problem_category: 'Workflow Automation',
           problem_summary: 'Test summary.',
           affected_workflow: 'Webhook Delivery',

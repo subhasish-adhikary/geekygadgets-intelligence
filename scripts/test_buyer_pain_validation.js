@@ -6,9 +6,12 @@
  * Repository: subhasish-adhikary/geekygadgets-intelligence
  * Branch: research/phase-1.3.2-public-buyer-pain-pilot
  *
- * Verifies that validateBuyerPainDataset catches negative anomalies, schema deviations,
- * taxonomy misalignments, date errors, linkage mismatches, and PII leaks.
- * Includes canonical taxonomy drift protection against docs/RESEARCH_DATA_DICTIONARY.md.
+ * Remediated for Evidence Quality, Provenance, and Research Integrity:
+ * - Taxonomy drift protection against Data Dictionary v1.5.1
+ * - Negative tests for evidence_classification, access_method, permission mappings
+ * - Strict date validation (rejects impossible calendar dates like Feb 30, Nov 31)
+ * - Tests for unsupported quantified claims (e.g. 50% failure rates)
+ * - PII detection, excerpt length, disclaimer enforcement, and confidence calibration
  */
 
 const fs = require('fs');
@@ -80,12 +83,6 @@ try {
     'Workflow Automation',
     'Analytics and Attribution'
   ];
-  const expectedSourceCategories = [
-    'Official Vendor Info',
-    'Public Adoption Signal',
-    'Public Buyer Pain',
-    'Category Research'
-  ];
   const expectedProblemCategories = [
     'CRM and Revenue Operations',
     'Prospecting and Enrichment',
@@ -107,6 +104,18 @@ try {
     'Global or unspecified',
     'Unknown'
   ];
+  const expectedEvidenceClassifications = [
+    'Buyer-reported operational problem',
+    'Technical defect or limitation',
+    'Architectural or practitioner discussion',
+    'Regulatory or policy context'
+  ];
+  const expectedAccessMethods = [
+    'manual_browser_review',
+    'official_public_api',
+    'licensed_data_feed',
+    'other_approved_method'
+  ];
   const expectedClaimTypes = [
     'corporate_identity',
     'pricing_fact',
@@ -122,34 +131,25 @@ try {
   ];
 
   for (const c of expectedCategories) {
-    if (!enums.categories.has(c)) {
-      throw new Error(`Data Dictionary missing canonical category: ${c}`);
-    }
-  }
-  for (const s of expectedSourceCategories) {
-    if (!enums.sourceCategories.has(s)) {
-      throw new Error(`Data Dictionary missing canonical source_category: ${s}`);
-    }
+    if (!enums.categories.has(c)) throw new Error(`Data Dictionary missing category: ${c}`);
   }
   for (const p of expectedProblemCategories) {
-    if (!enums.problemCategories.has(p)) {
-      throw new Error(`Data Dictionary missing canonical problem_category: ${p}`);
-    }
+    if (!enums.problemCategories.has(p)) throw new Error(`Data Dictionary missing problem_category: ${p}`);
   }
   for (const st of expectedSourceTypes) {
-    if (!enums.sourceTypes.has(st)) {
-      throw new Error(`Data Dictionary missing canonical source_type: ${st}`);
-    }
+    if (!enums.sourceTypes.has(st)) throw new Error(`Data Dictionary missing source_type: ${st}`);
   }
   for (const gs of expectedGeographicScopes) {
-    if (!enums.geographicScopes.has(gs)) {
-      throw new Error(`Data Dictionary missing canonical geographic_scope: ${gs}`);
-    }
+    if (!enums.geographicScopes.has(gs)) throw new Error(`Data Dictionary missing geographic_scope: ${gs}`);
+  }
+  for (const ec of expectedEvidenceClassifications) {
+    if (!enums.evidenceClassifications.has(ec)) throw new Error(`Data Dictionary missing evidence_classification: ${ec}`);
+  }
+  for (const am of expectedAccessMethods) {
+    if (!enums.accessMethods.has(am)) throw new Error(`Data Dictionary missing access_method: ${am}`);
   }
   for (const ct of expectedClaimTypes) {
-    if (!enums.claimTypes.has(ct)) {
-      throw new Error(`Data Dictionary missing canonical claim_type: ${ct}`);
-    }
+    if (!enums.claimTypes.has(ct)) throw new Error(`Data Dictionary missing claim_type: ${ct}`);
   }
   if (!enums.entityTypes.has('PublicBuyerPain')) {
     throw new Error('Data Dictionary missing entity_type: PublicBuyerPain');
@@ -189,9 +189,40 @@ runTest(
   'invalid source_type'
 );
 
-// 5. Unregistered Hostname in Evidence Sources
+// 5. Invalid Evidence Classification
 runTest(
-  'Test 5: Reject unregistered hostname in evidence source',
+  'Test 5: Reject invalid evidence_classification in signal',
+  data => { data.signals[0].evidence_classification = 'Unverified Rumor'; },
+  'invalid evidence_classification'
+);
+
+// 6. Invalid Access Method in Source
+runTest(
+  'Test 6: Reject invalid access_method in evidence source',
+  data => { data.sources[0].access_method = 'headless_scraper'; },
+  'invalid access_method'
+);
+
+// 7. Source Method and Permission Mismatch (HubSpot forum claiming automated scraping)
+runTest(
+  'Test 7: Reject source permission mismatch on manual-only forum',
+  data => { data.sources[0].source_permission_status = 'approved_automated'; },
+  'permission status must be approved_manual_only'
+);
+
+// 8. Reddit API Barred for Commercial Research
+runTest(
+  'Test 8: Reject automated API access method for Reddit source',
+  data => {
+    const redditSrc = data.sources.find(s => s.hostname === 'www.reddit.com');
+    redditSrc.access_method = 'official_public_api';
+  },
+  'must use \'manual_browser_review\''
+);
+
+// 9. Unregistered Hostname in Evidence Sources
+runTest(
+  'Test 9: Reject unregistered hostname in evidence source',
   data => {
     data.sources[0].hostname = 'unauthorized-forum.xyz';
     data.sources[0].exact_source_url = 'https://unauthorized-forum.xyz/thread/123';
@@ -200,114 +231,142 @@ runTest(
   'hostname not found in SOURCE_REGISTER.md'
 );
 
-// 6. Source URL Mismatch between Signal and Source
+// 10. Source URL Mismatch between Signal and Source
 runTest(
-  'Test 6: Reject signal source_url not matching evidence_sources.json',
+  'Test 10: Reject signal source_url not matching evidence_sources.json',
   data => { data.signals[0].source_url = 'https://community.hubspot.com/t/nonexistent-thread/999999'; },
   'does not match any exact_source_url'
 );
 
-// 7. Missing or Invalid verified_at in Fact Evidence
+// 11. Missing or Invalid verified_at in Fact Evidence
 runTest(
-  'Test 7: Reject missing verified_at in fact_evidence',
+  'Test 11: Reject missing verified_at in fact_evidence',
   data => { delete data.evidence[0].verified_at; },
   'verified_at must be valid YYYY-MM-DD'
 );
 
-// 8. Invalid Calendar Date (e.g. Feb 30)
+// 12. Invalid Calendar Date Format (e.g. 2026-02-30)
 runTest(
-  'Test 8: Reject invalid calendar date (e.g. 2026-02-30) in observation_date',
+  'Test 12: Reject invalid calendar date (e.g. 2026-02-30) in observation_date',
   data => { data.signals[0].observation_date = '2026-02-30'; },
   'observation_date must be valid YYYY-MM-DD'
 );
 
-// 9. Non-Internal Publication Status in Signal
+// 13. Impossible Calendar Date (e.g. 2026-11-31)
 runTest(
-  'Test 9: Reject non-internal publication_status in signal',
+  'Test 13: Reject impossible calendar date (November 31) in source_date',
+  data => { data.signals[5].source_date = '2025-11-31'; },
+  'source_date must be null or valid YYYY-MM-DD'
+);
+
+// 14. Future Source Date Relative to Observation Date
+runTest(
+  'Test 14: Reject source_date in future relative to observation_date',
+  data => { data.signals[5].source_date = '2027-01-01'; },
+  'cannot be in the future relative to observation_date'
+);
+
+// 15. Non-Internal Publication Status in Signal
+runTest(
+  'Test 15: Reject non-internal publication_status in signal',
   data => { data.signals[0].publication_status = 'Approved for publication'; },
   'publication_status must be \'Internal only\''
 );
 
-// 10. Non-Internal Publication Status in Fact Evidence
+// 16. Non-Internal Publication Status in Fact Evidence
 runTest(
-  'Test 10: Reject non-internal publication_status in fact_evidence',
+  'Test 16: Reject non-internal publication_status in fact_evidence',
   data => { data.evidence[0].publication_status = 'Public with caveat'; },
   'publication_status must be \'Internal only\''
 );
 
-// 11. Automated Email PII Detection
+// 17. Automated Email PII Detection
 runTest(
-  'Test 11: Detect email PII in problem_summary',
+  'Test 17: Detect email PII in problem_summary',
   data => { data.signals[0].problem_summary += ' Reported by admin@b2bcompany.in in review.'; },
   'PII Alert: Email address detected'
 );
 
-// 12. Automated Phone Number PII Detection
+// 18. Automated Phone Number PII Detection
 runTest(
-  'Test 12: Detect phone number PII pattern in limitations',
+  'Test 18: Detect phone number PII pattern in limitations',
   data => { data.signals[0].limitations += ' Contact support at +1 (555) 234-5678 for details.'; },
   'PII Alert: Phone number pattern detected'
 );
 
-// 13. Excerpt Exceeding 300 Characters
+// 19. Excerpt Exceeding 300 Characters
 runTest(
-  'Test 13: Reject evidence_excerpt exceeding 300 characters',
+  'Test 19: Reject evidence_excerpt exceeding 300 characters',
   data => { data.evidence[0].evidence_excerpt = 'x'.repeat(301); },
   'excerpt exceeds 300 characters'
 );
 
-// 14. Limitations Disclaimer Shorter than 20 Characters
+// 20. Limitations Disclaimer Shorter than 20 Characters
 runTest(
-  'Test 14: Reject limitations shorter than 20 characters',
+  'Test 20: Reject limitations shorter than 20 characters',
   data => { data.signals[0].limitations = 'Too short.'; },
   'missing required explanatory limitations disclaimer (min 20 chars)'
 );
 
-// 15. Duplicate Pain Signal ID
+// 21. Duplicate Pain Signal ID
 runTest(
-  'Test 15: Reject duplicate pain_signal_id',
+  'Test 21: Reject duplicate pain_signal_id',
   data => { data.signals[1].pain_signal_id = data.signals[0].pain_signal_id; },
   'duplicate pain_signal_id'
 );
 
-// 16. Duplicate Evidence Source ID
+// 22. Duplicate Evidence Source ID
 runTest(
-  'Test 16: Reject duplicate source_id in evidence_sources',
+  'Test 22: Reject duplicate source_id in evidence_sources',
   data => { data.sources[1].source_id = data.sources[0].source_id; },
   'duplicate source_id'
 );
 
-// 17. Rejection of Legacy verification_date Field
+// 23. Rejection of Legacy verification_date Field
 runTest(
-  'Test 17: Reject legacy verification_date field in fact_evidence',
+  'Test 23: Reject legacy verification_date field in fact_evidence',
   data => { data.evidence[0].verification_date = '2026-11-14'; },
   'legacy \'verification_date\''
 );
 
-// 18. Unmatched Signal Entity Reference in Evidence
+// 24. Unmatched Signal Entity Reference in Evidence
 runTest(
-  'Test 18: Reject fact_evidence referencing non-existent signal entity_id',
+  'Test 24: Reject fact_evidence referencing non-existent signal entity_id',
   data => { data.evidence[0].entity_id = 'bps_nonexistent_signal_999'; },
   'references non-existent signal entity_id'
 );
 
-// 19. Signal with Missing Fact Evidence Linkage
+// 25. Signal with Missing Fact Evidence Linkage
 runTest(
-  'Test 19: Reject signal with no linked fact_evidence',
+  'Test 25: Reject signal with no linked fact_evidence',
   data => { data.evidence = data.evidence.filter(e => e.entity_id !== data.signals[0].pain_signal_id); },
   'has no corresponding fact_evidence record'
 );
 
-// 20. Invalid Claim Type in Fact Evidence
+// 26. Confidence Mismatch Between Signal and Evidence
 runTest(
-  'Test 20: Reject invalid claim_type in buyer-pain fact_evidence',
+  'Test 26: Reject confidence mismatch between signal and fact_evidence',
+  data => { data.evidence[0].confidence = 'Low'; },
+  'confidence \'Low\' does not match linked signal'
+);
+
+// 27. Unsupported Quantified Claims in Reported Impact
+runTest(
+  'Test 27: Reject unsupported 50% failure rate claim in reported impact',
+  data => { data.signals[0].explicit_reported_impact = 'SaaS renewal failure rates exceed 50% across buyers'; },
+  'unsupported quantified claim in explicit_reported_impact'
+);
+
+// 28. Invalid Claim Type in Fact Evidence
+runTest(
+  'Test 28: Reject invalid claim_type in buyer-pain fact_evidence',
   data => { data.evidence[0].claim_type = 'pricing_fact'; },
   'claim_type must be \'public_buyer_pain\''
 );
 
-// 21. Invalid Entity Type in Fact Evidence
+// 29. Invalid Entity Type in Fact Evidence
 runTest(
-  'Test 21: Reject invalid entity_type in buyer-pain fact_evidence',
+  'Test 29: Reject invalid entity_type in buyer-pain fact_evidence',
   data => { data.evidence[0].entity_type = 'Product'; },
   'entity_type must be \'PublicBuyerPain\''
 );

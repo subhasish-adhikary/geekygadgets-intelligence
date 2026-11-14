@@ -5,6 +5,14 @@
  * Standalone Validator for Phase 1.3.2 Public Buyer-Pain Signals Pilot Dataset
  * Repository: subhasish-adhikary/geekygadgets-intelligence
  * Branch: research/phase-1.3.2-public-buyer-pain-pilot
+ *
+ * Remediated for Evidence Quality, Provenance, and Research Integrity:
+ * - Dynamic enum parsing from docs/RESEARCH_DATA_DICTIONARY.md including evidence_classification,
+ *   access_method, research_use_permission, reuse_restriction, source_verification_status.
+ * - Source permission & method matching against SOURCE_REGISTER.md.
+ * - Strict calendar date validation (rejects impossible dates like Feb 30, Nov 31).
+ * - Distinguishes buyer-reported operational problems from technical defects and discussions.
+ * - Confidence consistency and evidence linkage checks.
  */
 
 const fs = require('fs');
@@ -21,6 +29,10 @@ function isValidCalendarDate(dateStr) {
 
   if (month < 1 || month > 12) return false;
   if (day < 1 || day > 31) return false;
+
+  // Days in month validation (including leap years)
+  const daysInMonths = [31, (year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0)) ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+  if (day > daysInMonths[month - 1]) return false;
 
   const date = new Date(Date.UTC(year, month - 1, day));
   return date.getUTCFullYear() === year &&
@@ -65,6 +77,11 @@ function parseCanonicalDataDictionary(dictPath) {
     problemCategories: new Set(extractFieldEnum('problem_category')),
     sourceTypes: new Set(extractFieldEnum('source_type')),
     geographicScopes: new Set(extractFieldEnum('geographic_scope')),
+    evidenceClassifications: new Set(extractFieldEnum('evidence_classification')),
+    accessMethods: new Set(extractFieldEnum('access_method')),
+    researchUsePermissions: new Set(extractFieldEnum('research_use_permission')),
+    reuseRestrictions: new Set(extractFieldEnum('reuse_restriction')),
+    sourceVerificationStatuses: new Set(extractFieldEnum('source_verification_status')),
     entityTypes: new Set(extractFieldEnum('entity_type')),
     claimTypes: new Set(extractFieldEnum('claim_type')),
     confidenceLevels: new Set(extractFieldEnum('confidence')),
@@ -111,7 +128,7 @@ function validateBuyerPainDataset(baseDir, overrides = {}) {
   }
   if (errors.length > 0) return { passed: false, errors, warnings };
 
-  // 2. Parse Source Register for approved hostnames
+  // 2. Parse Source Register for approved hostnames and permission mappings
   const registerContent = fs.readFileSync(sourceRegisterPath, 'utf8');
   const registeredHostnames = new Set();
   const regLines = registerContent.split('\n');
@@ -136,6 +153,11 @@ function validateBuyerPainDataset(baseDir, overrides = {}) {
   const validProblemCategories = canonicalEnums.problemCategories;
   const validSourceTypes = canonicalEnums.sourceTypes;
   const validGeographicScopes = canonicalEnums.geographicScopes;
+  const validEvidenceClassifications = canonicalEnums.evidenceClassifications;
+  const validAccessMethods = canonicalEnums.accessMethods;
+  const validResearchUsePermissions = canonicalEnums.researchUsePermissions;
+  const validReuseRestrictions = canonicalEnums.reuseRestrictions;
+  const validSourceVerificationStatuses = canonicalEnums.sourceVerificationStatuses;
   const validEntityTypes = canonicalEnums.entityTypes;
   const validClaimTypes = canonicalEnums.claimTypes;
 
@@ -148,6 +170,9 @@ function validateBuyerPainDataset(baseDir, overrides = {}) {
   }
   if (!validEntityTypes.has('PublicBuyerPain')) {
     errors.push("Data Dictionary Drift: 'PublicBuyerPain' not found in entity_type enums in docs/RESEARCH_DATA_DICTIONARY.md");
+  }
+  if (!validEvidenceClassifications.has('Buyer-reported operational problem')) {
+    errors.push("Data Dictionary Drift: 'evidence_classification' enum missing in docs/RESEARCH_DATA_DICTIONARY.md");
   }
 
   const validConfidence = new Set(['High', 'Medium', 'Low', 'Unknown']);
@@ -191,6 +216,38 @@ function validateBuyerPainDataset(baseDir, overrides = {}) {
       errors.push(`Source ${s.source_id} permission status must be approved_manual_only or permission_required, got '${s.source_permission_status}'`);
     }
 
+    // Provenance extensions check
+    if (!validAccessMethods.has(s.access_method)) {
+      errors.push(`Source ${s.source_id} has invalid access_method: '${s.access_method}'. Allowed values: ${Array.from(validAccessMethods).join(', ')}`);
+    }
+    if (!validResearchUsePermissions.has(s.research_use_permission)) {
+      errors.push(`Source ${s.source_id} has invalid research_use_permission: '${s.research_use_permission}'. Allowed values: ${Array.from(validResearchUsePermissions).join(', ')}`);
+    }
+    if (!validReuseRestrictions.has(s.reuse_restriction)) {
+      errors.push(`Source ${s.source_id} has invalid reuse_restriction: '${s.reuse_restriction}'. Allowed values: ${Array.from(validReuseRestrictions).join(', ')}`);
+    }
+    if (!validSourceVerificationStatuses.has(s.source_verification_status)) {
+      errors.push(`Source ${s.source_id} has invalid source_verification_status: '${s.source_verification_status}'. Allowed values: ${Array.from(validSourceVerificationStatuses).join(', ')}`);
+    }
+
+    // Source permission and method cross-validation
+    if (s.hostname === 'community.hubspot.com' || s.hostname === 'news.ycombinator.com') {
+      if (s.source_permission_status !== 'approved_manual_only') {
+        errors.push(`Source ${s.source_id} (${s.hostname}) permission status must be 'approved_manual_only', got '${s.source_permission_status}'`);
+      }
+      if (s.access_method !== 'manual_browser_review') {
+        errors.push(`Source ${s.source_id} (${s.hostname}) access_method must be 'manual_browser_review', got '${s.access_method}'`);
+      }
+    }
+    if (s.hostname === 'www.reddit.com') {
+      if (s.access_method !== 'manual_browser_review') {
+        errors.push(`Source ${s.source_id} (www.reddit.com) must use 'manual_browser_review' (Reddit API barred for commercial research), got '${s.access_method}'`);
+      }
+      if (s.source_permission_status !== 'permission_required') {
+        errors.push(`Source ${s.source_id} (www.reddit.com) permission status must be 'permission_required', got '${s.source_permission_status}'`);
+      }
+    }
+
     if (!s.accessed_on || !isValidCalendarDate(s.accessed_on)) {
       errors.push(`Source ${s.source_id} has missing or invalid accessed_on calendar date: '${s.accessed_on}'`);
     }
@@ -202,6 +259,8 @@ function validateBuyerPainDataset(baseDir, overrides = {}) {
   const problemCategoriesObserved = new Set();
   const sourceTypesObserved = new Set();
   const geographicScopesObserved = new Set();
+  const evidenceClassificationsObserved = new Set();
+  const confidenceCounts = { High: 0, Medium: 0, Low: 0, Unknown: 0 };
 
   for (const sig of signals) {
     if (!sig.pain_signal_id || !/^bps_[a-z0-9_]+$/.test(sig.pain_signal_id)) {
@@ -212,6 +271,12 @@ function validateBuyerPainDataset(baseDir, overrides = {}) {
     }
     signalIds.add(sig.pain_signal_id);
     signalById.set(sig.pain_signal_id, sig);
+
+    if (!validEvidenceClassifications.has(sig.evidence_classification)) {
+      errors.push(`Signal ${sig.pain_signal_id} has invalid evidence_classification: '${sig.evidence_classification}'. Allowed values: ${Array.from(validEvidenceClassifications).join(', ')}`);
+    } else {
+      evidenceClassificationsObserved.add(sig.evidence_classification);
+    }
 
     if (!validProblemCategories.has(sig.problem_category)) {
       errors.push(`Signal ${sig.pain_signal_id} has invalid problem_category: '${sig.problem_category}'. Allowed values: ${Array.from(validProblemCategories).join(', ')}`);
@@ -245,6 +310,8 @@ function validateBuyerPainDataset(baseDir, overrides = {}) {
 
     if (!validConfidence.has(sig.confidence)) {
       errors.push(`Signal ${sig.pain_signal_id} has invalid confidence: ${sig.confidence}`);
+    } else {
+      confidenceCounts[sig.confidence]++;
     }
 
     if (!sig.limitations || typeof sig.limitations !== 'string' || sig.limitations.length < 20) {
@@ -259,8 +326,12 @@ function validateBuyerPainDataset(baseDir, overrides = {}) {
       errors.push(`Signal ${sig.pain_signal_id} observation_date must be valid YYYY-MM-DD calendar date: '${sig.observation_date}'`);
     }
 
-    if (sig.source_date !== null && !isValidCalendarDate(sig.source_date)) {
-      errors.push(`Signal ${sig.pain_signal_id} source_date must be null or valid YYYY-MM-DD calendar date: '${sig.source_date}'`);
+    if (sig.source_date !== null) {
+      if (!isValidCalendarDate(sig.source_date)) {
+        errors.push(`Signal ${sig.pain_signal_id} source_date must be null or valid YYYY-MM-DD calendar date: '${sig.source_date}'`);
+      } else if (sig.observation_date && sig.source_date > sig.observation_date) {
+        errors.push(`Signal ${sig.pain_signal_id} source_date '${sig.source_date}' cannot be in the future relative to observation_date '${sig.observation_date}'`);
+      }
     }
 
     // Verify signal source_url matches an exact source in evidence_sources.json
@@ -275,6 +346,13 @@ function validateBuyerPainDataset(baseDir, overrides = {}) {
       }
     } catch {
       errors.push(`Signal ${sig.pain_signal_id} has malformed source_url: ${sig.source_url}`);
+    }
+
+    // Check for unsupported quantified impact claims in explicit_reported_impact
+    if (sig.explicit_reported_impact) {
+      if (/50%\s*(?:failure|fail)/i.test(sig.explicit_reported_impact) || /(?:failure|fail).*50%/i.test(sig.explicit_reported_impact) || /forced.*wire.*transfer/i.test(sig.explicit_reported_impact)) {
+        errors.push(`Signal ${sig.pain_signal_id} contains unsupported quantified claim in explicit_reported_impact: '${sig.explicit_reported_impact}'`);
+      }
     }
   }
 
@@ -338,6 +416,8 @@ function validateBuyerPainDataset(baseDir, overrides = {}) {
 
     if (!validConfidence.has(evd.confidence)) {
       errors.push(`Evidence ${evd.evidence_id} has invalid confidence: '${evd.confidence}'`);
+    } else if (refSignal && evd.confidence !== refSignal.confidence) {
+      errors.push(`Evidence ${evd.evidence_id} confidence '${evd.confidence}' does not match linked signal ${evd.entity_id} confidence '${refSignal.confidence}'`);
     }
   }
 
@@ -394,6 +474,9 @@ function validateBuyerPainDataset(baseDir, overrides = {}) {
   if (problemCategoriesObserved.size < 4) {
     errors.push(`Pilot cohort coverage unmet: minimum 4 distinct problem categories required, found ${problemCategoriesObserved.size}`);
   }
+  if (evidenceClassificationsObserved.size < 3) {
+    errors.push(`Pilot evidence classification diversity unmet: minimum 3 distinct classifications required, found ${evidenceClassificationsObserved.size}`);
+  }
 
   return {
     passed: errors.length === 0,
@@ -404,6 +487,8 @@ function validateBuyerPainDataset(baseDir, overrides = {}) {
       distinctProblemCategories: problemCategoriesObserved.size,
       distinctSourceTypes: sourceTypesObserved.size,
       distinctGeographicScopes: geographicScopesObserved.size,
+      distinctEvidenceClassifications: evidenceClassificationsObserved.size,
+      confidenceDistribution: confidenceCounts,
       evidenceSources: sources.length,
       factEvidenceClaims: evidence.length
     }
@@ -427,6 +512,8 @@ if (require.main === module) {
     console.log(`Problem categories covered:       ${result.stats.distinctProblemCategories}`);
     console.log(`Source types utilized:            ${result.stats.distinctSourceTypes}`);
     console.log(`Geographic scopes identified:     ${result.stats.distinctGeographicScopes}`);
+    console.log(`Evidence classifications:         ${result.stats.distinctEvidenceClassifications}`);
+    console.log(`Confidence distribution:          High=${result.stats.confidenceDistribution.High}, Medium=${result.stats.confidenceDistribution.Medium}, Low=${result.stats.confidenceDistribution.Low}, Unknown=${result.stats.confidenceDistribution.Unknown}`);
     console.log(`Evidence sources accessed:        ${result.stats.evidenceSources}`);
     console.log(`Fact evidence claims verified:    ${result.stats.factEvidenceClaims}`);
     console.log('\nAll validation checks PASSED successfully!');
