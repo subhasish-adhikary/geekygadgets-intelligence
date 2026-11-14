@@ -1,0 +1,119 @@
+[
+  {
+    "product_id": "prod_hubspot_crm",
+    "vendor_id": "ven_hubspot",
+    "product_name": "HubSpot CRM",
+    "slug": "hubspot-crm",
+    "primary_category": "CRM and Revenue Operations",
+    "secondary_category": [
+      "pipeline-management",
+      "sales-automation",
+      "contact-management"
+    ],
+    "product_url": "https://www.hubspot.com/products/crm",
+    "product_description": "Inbound CRM and sales engagement platform featuring contact pipeline tracking, deal governance, automated sales workflows, and native ecosystem integrations.",
+    "primary_use_cases": [
+      "Centralized contact, company, and deal pipeline management",
+      "Automated email logging and two-way calendar synchronization",
+      "Sales process automation and custom sequence execution",
+      "Cross-department customer lifecycle tracking and analytics"
+    ],
+    "target_customer_segments": [
+      "Startup",
+      "Growth",
+      "Mid-Market",
+      "Enterprise"
+    ],
+    "deployment_type": "Cloud / SaaS",
+    "API_status": "Documented Public API",
+    "free_plan_status": "Available",
+    "trial_status": "Free Trial Available"
+  },
+  {
+    "product_id": "prod_pipedrive",
+    "vendor_id": "ven_pipedrive",
+    "product_name": "Pipedrive",
+    "slug": "pipedrive",
+    "primary_category": "CRM and Revenue Operations",
+    "secondary_category": [
+      "pipeline-management",
+      "sales-tracking",
+      "activity-automation"
+    ],
+    "product_url": "https://www.pipedrive.com/",
+    "product_description": "Visual sales pipeline CRM software focused on deal stage management, activity scheduling, automated sales workflows, and revenue forecasting for outbound teams.",
+    "primary_use_cases": [
+      "Visual deal stage management and customizable sales pipelines",
+      "Sales activity tracking, task scheduling, and follow-up reminders",
+      "Two-way email synchronization and templated outreach tracking",
+      "Revenue forecasting and rep performance reporting"
+    ],
+    "target_customer_segments": [
+      "Startup",
+      "Growth",
+      "Mid-Market"
+    ],
+    "deployment_type": "Cloud / SaaS",
+    "API_status": "Documented Public API",
+    "free_plan_status": "Unavailable",
+    "trial_status": "Free Trial Available"
+  },
+  {
+    "product_id": "prod_hunter",
+    "vendor_id": "ven_hunter",
+    "product_name": "Hunter.io",
+    "slug": "hunter",
+    "primary_category": "Prospecting and Enrichment",
+    "secondary_category": [
+      "email-finder",
+      "domain-search",
+      "email-verification"
+    ],
+    "product_url": "https://hunter.io/",
+    "product_description": "Email prospecting and verification platform enabling domain-based contact search, structured email address discovery, deliverability verification, and outreach campaigns.",
+    "primary_use_cases": [
+      "Domain-level business email address search and pattern identification",
+      "Direct professional email address discovery by name and company domain",
+      "SMTP and MX record email deliverability verification",
+      "Cold outbound email sequence sending and tracking"
+    ],
+    "target_customer_segments": [
+      "Startup",
+      "Growth",
+      "Agency",
+      "Mid-Market"
+    ],
+    "deployment_type": "Cloud / SaaS",
+    "API_status": "Documented Public API",
+    "free_plan_status": "Available",
+    "trial_status": "Free Trial Available"
+  },
+  {
+    "product_id": "prod_zoominfo",
+    "vendor_id": "ven_zoominfo",
+    "product_name": "ZoomInfo",
+    "slug": "zoominfo",
+    "primary_category": "Prospecting and Enrichment",
+    "secondary_category": [
+      "b2b-database",
+      "sales-intelligence",
+      "intent-data"
+    ],
+    "product_url": "https://www.zoominfo.com/",
+    "product_description": "Enterprise B2B commercial intelligence platform delivering verified company profiles, organizational hierarchy charts, real-time buyer intent signals, and CRM data orchestration.",
+    "primary_use_cases": [
+      "B2B company and executive search with firmographic and technographic filters",
+      "Real-time buyer intent signal tracking and surge alert monitoring",
+      "Automated CRM and marketing automation database enrichment and cleansing",
+      "Enterprise sales territory mapping and account whitespace identification"
+    ],
+    "target_customer_segments": [
+      "Mid-Market",
+      "Enterprise"
+    ],
+    "deployment_type": "Cloud / SaaS",
+    "API_status": "Documented Public API",
+    "free_plan_status": "Unavailable",
+    "trial_status": "Free Trial Available"
+  }
+]

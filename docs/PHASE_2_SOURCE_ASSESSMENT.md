@@ -82,7 +82,7 @@ Permissions are never collapsed into a single boolean approval. Each hostname is
 
 ## 3. Detailed Hostname Assessments by Product Cohort
 
-### 3.1 Batch 3: CRM and Revenue Operations (6 Candidates, 9 Hostnames)
+### 3.1 Batch 3: CRM and Revenue Operations (3 Candidates, 6 Hostnames)
 
 #### 1. HubSpot CRM (`cand_crm_002`)
 - **Vendor:** HubSpot, Inc. (Cambridge, MA, USA)
@@ -149,7 +149,7 @@ Permissions are never collapsed into a single boolean approval. Each hostname is
 
 ---
 
-### 3.2 Batch 3: Prospecting and Enrichment (6 Candidates, 5 Hostnames)
+### 3.2 Batch 3: Prospecting and Enrichment (3 Candidates, 4 Hostnames)
 
 #### 4. Lusha (`cand_pro_003`)
 - **Vendor:** Lusha Systems Inc. (New York, NY, USA / Tel Aviv, Israel)
@@ -199,7 +199,7 @@ Permissions are never collapsed into a single boolean approval. Each hostname is
   - Product: `https://www.zoominfo.com/`
   - Pricing: `https://www.zoominfo.com/pricing`
   - API Docs: `https://api-docs.zoominfo.com/`
-  - Terms of Use: `https://www.zoominfo.com/about/terms-of-use`
+  - Terms of Use: `https://www.zoominfo.com/about-zoominfo/terms-of-service`
   - Robots: `https://www.zoominfo.com/robots.txt`
 - **Contractual Findings:** ZoomInfo Terms of Use Section 3 strictly ban any crawler, spider, robot, or automated technology from accessing, harvesting, or extracting content. ZoomInfo aggressively protects its enterprise intelligence database under US copyright and CFAA claims.
 - **Technical Observations:** Returns HTTP 200. Heavy anti-bot monitoring on search pages.

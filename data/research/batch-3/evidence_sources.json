@@ -1,0 +1,155 @@
+[
+  {
+    "source_id": "src_batch3_hubspot_corp",
+    "hostname": "www.hubspot.com",
+    "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
+    "exact_source_url": "https://www.hubspot.com/",
+    "accessed_on": "2026-11-14",
+    "notes": "Official HubSpot corporate homepage and platform overview."
+  },
+  {
+    "source_id": "src_batch3_hubspot_product",
+    "hostname": "www.hubspot.com",
+    "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
+    "exact_source_url": "https://www.hubspot.com/products/crm",
+    "accessed_on": "2026-11-14",
+    "notes": "Canonical HubSpot Free CRM product landing page detailing core CRM features and packaging."
+  },
+  {
+    "source_id": "src_batch3_hubspot_pricing",
+    "hostname": "www.hubspot.com",
+    "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
+    "exact_source_url": "https://www.hubspot.com/pricing/crm",
+    "accessed_on": "2026-11-14",
+    "notes": "Canonical HubSpot CRM & Sales Hub pricing page detailing Free, Starter, Professional, and Enterprise tiers."
+  },
+  {
+    "source_id": "src_batch3_hubspot_api",
+    "hostname": "developers.hubspot.com",
+    "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
+    "exact_source_url": "https://developers.hubspot.com/docs/",
+    "accessed_on": "2026-11-14",
+    "notes": "Official HubSpot Developer documentation detailing REST APIs, rate limits, and authentication."
+  },
+  {
+    "source_id": "src_batch3_hubspot_terms",
+    "hostname": "www.hubspot.com",
+    "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
+    "exact_source_url": "https://www.hubspot.com/terms-of-service",
+    "accessed_on": "2026-11-14",
+    "notes": "Official HubSpot Customer Terms of Service detailing contracting entities, payment rules, and jurisdictions."
+  },
+  {
+    "source_id": "src_batch3_pipedrive_corp",
+    "hostname": "www.pipedrive.com",
+    "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
+    "exact_source_url": "https://www.pipedrive.com/",
+    "accessed_on": "2026-11-14",
+    "notes": "Official Pipedrive homepage detailing sales pipeline management and CRM automation."
+  },
+  {
+    "source_id": "src_batch3_pipedrive_pricing",
+    "hostname": "www.pipedrive.com",
+    "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
+    "exact_source_url": "https://www.pipedrive.com/en/pricing",
+    "accessed_on": "2026-11-14",
+    "notes": "Canonical Pipedrive pricing page detailing Essential, Advanced, Professional, Power, and Enterprise plans."
+  },
+  {
+    "source_id": "src_batch3_pipedrive_api",
+    "hostname": "developers.pipedrive.com",
+    "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
+    "exact_source_url": "https://developers.pipedrive.com/docs/api/v1",
+    "accessed_on": "2026-11-14",
+    "notes": "Official Pipedrive Developer documentation for REST API v1, webhooks, and rate limits."
+  },
+  {
+    "source_id": "src_batch3_pipedrive_terms",
+    "hostname": "www.pipedrive.com",
+    "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
+    "exact_source_url": "https://www.pipedrive.com/en/terms-of-service",
+    "accessed_on": "2026-11-14",
+    "notes": "Official Pipedrive Terms of Service detailing corporate entities, governing law, and subscription policies."
+  },
+  {
+    "source_id": "src_batch3_hunter_corp",
+    "hostname": "hunter.io",
+    "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
+    "exact_source_url": "https://hunter.io/",
+    "accessed_on": "2026-11-14",
+    "notes": "Official Hunter.io homepage detailing email domain search, email finder, and verification tools."
+  },
+  {
+    "source_id": "src_batch3_hunter_pricing",
+    "hostname": "hunter.io",
+    "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
+    "exact_source_url": "https://hunter.io/pricing",
+    "accessed_on": "2026-11-14",
+    "notes": "Canonical Hunter.io pricing page detailing Free, Starter, Growth, Business, and Enterprise plans."
+  },
+  {
+    "source_id": "src_batch3_hunter_api",
+    "hostname": "hunter.io",
+    "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
+    "exact_source_url": "https://hunter.io/api-documentation",
+    "accessed_on": "2026-11-14",
+    "notes": "Official Hunter.io API v2 documentation detailing endpoints, quotas, rate limits, and authentication."
+  },
+  {
+    "source_id": "src_batch3_hunter_terms",
+    "hostname": "hunter.io",
+    "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
+    "exact_source_url": "https://hunter.io/terms-of-service",
+    "accessed_on": "2026-11-14",
+    "notes": "Official Hunter.io Terms of Service detailing corporate entity, acceptable use, and data handling."
+  },
+  {
+    "source_id": "src_batch3_zoominfo_corp",
+    "hostname": "www.zoominfo.com",
+    "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
+    "exact_source_url": "https://www.zoominfo.com/",
+    "accessed_on": "2026-11-14",
+    "notes": "Official ZoomInfo homepage detailing B2B sales intelligence, data orchestration, and buyer intent."
+  },
+  {
+    "source_id": "src_batch3_zoominfo_pricing",
+    "hostname": "www.zoominfo.com",
+    "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
+    "exact_source_url": "https://www.zoominfo.com/pricing",
+    "accessed_on": "2026-11-14",
+    "notes": "Canonical ZoomInfo pricing page detailing SalesOS packaging (Professional, Advanced, Elite)."
+  },
+  {
+    "source_id": "src_batch3_zoominfo_api",
+    "hostname": "api-docs.zoominfo.com",
+    "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
+    "exact_source_url": "https://api-docs.zoominfo.com/",
+    "accessed_on": "2026-11-14",
+    "notes": "Official ZoomInfo API documentation detailing enterprise data enrichment, search endpoints, and PKI authentication."
+  },
+  {
+    "source_id": "src_batch3_zoominfo_terms",
+    "hostname": "www.zoominfo.com",
+    "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
+    "exact_source_url": "https://www.zoominfo.com/about-zoominfo/terms-of-service",
+    "accessed_on": "2026-11-14",
+    "notes": "Official ZoomInfo Terms of Service detailing corporate entities, acceptable use, and enterprise licensing."
+  }
+]

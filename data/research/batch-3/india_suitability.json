@@ -1,0 +1,90 @@
+[
+  {
+    "product_id": "prod_hubspot_crm",
+    "legal_contracting_entity": "HubSpot, Inc.",
+    "INR_billing_status": "unsupported",
+    "GST_invoice_status": "unsupported",
+    "support_region": "Global / Asia-Pacific (Singapore & Sydney hubs)",
+    "support_hours": "24x5 global business support (Monday to Friday, phone and chat on Pro/Enterprise)",
+    "India_data_coverage": "Not applicable",
+    "data_residency_options": "United States and European Union (AWS data centers in US and Germany)",
+    "local_availability": "Cross-border SaaS (Foreign Entity)",
+    "evidence_reference": "evd_batch3_hubspot_ind_primary",
+    "evidence_references": [
+      "evd_batch3_hubspot_ind_entity",
+      "evd_batch3_hubspot_ind_inr",
+      "evd_batch3_hubspot_ind_gst",
+      "evd_batch3_hubspot_ind_region",
+      "evd_batch3_hubspot_ind_hours",
+      "evd_batch3_hubspot_ind_coverage",
+      "evd_batch3_hubspot_ind_residency",
+      "evd_batch3_hubspot_ind_availability"
+    ]
+  },
+  {
+    "product_id": "prod_pipedrive",
+    "legal_contracting_entity": "Pipedrive Inc.",
+    "INR_billing_status": "unsupported",
+    "GST_invoice_status": "unsupported",
+    "support_region": "Global / Europe & North America (Estonia and US hubs)",
+    "support_hours": "24x7 online chat support in English",
+    "India_data_coverage": "Not applicable",
+    "data_residency_options": "United States and European Union (AWS hosting zones in US and Frankfurt)",
+    "local_availability": "Cross-border SaaS (Foreign Entity)",
+    "evidence_reference": "evd_batch3_pipedrive_ind_primary",
+    "evidence_references": [
+      "evd_batch3_pipedrive_ind_entity",
+      "evd_batch3_pipedrive_ind_inr",
+      "evd_batch3_pipedrive_ind_gst",
+      "evd_batch3_pipedrive_ind_region",
+      "evd_batch3_pipedrive_ind_hours",
+      "evd_batch3_pipedrive_ind_coverage",
+      "evd_batch3_pipedrive_ind_residency",
+      "evd_batch3_pipedrive_ind_availability"
+    ]
+  },
+  {
+    "product_id": "prod_hunter",
+    "legal_contracting_entity": "Hunter Web Services, Inc.",
+    "INR_billing_status": "unsupported",
+    "GST_invoice_status": "unsupported",
+    "support_region": "Global / Europe & North America",
+    "support_hours": "Standard European business hours (Monday to Friday, 9am - 6pm CET)",
+    "India_data_coverage": "Moderate (Global web-scraped business email patterns with Indian corporate domain coverage)",
+    "data_residency_options": "European Union (Data hosted on secure EU cloud infrastructure)",
+    "local_availability": "Cross-border SaaS (Foreign Entity)",
+    "evidence_reference": "evd_batch3_hunter_ind_primary",
+    "evidence_references": [
+      "evd_batch3_hunter_ind_entity",
+      "evd_batch3_hunter_ind_inr",
+      "evd_batch3_hunter_ind_gst",
+      "evd_batch3_hunter_ind_region",
+      "evd_batch3_hunter_ind_hours",
+      "evd_batch3_hunter_ind_coverage",
+      "evd_batch3_hunter_ind_residency",
+      "evd_batch3_hunter_ind_availability"
+    ]
+  },
+  {
+    "product_id": "prod_zoominfo",
+    "legal_contracting_entity": "ZoomInfo Technologies LLC",
+    "INR_billing_status": "unsupported",
+    "GST_invoice_status": "unsupported",
+    "support_region": "Global / North America (US headquarters)",
+    "support_hours": "24x5 global enterprise support for contracted tiers",
+    "India_data_coverage": "Moderate (Global enterprise database with multinational and mid-market Indian technology enterprise coverage)",
+    "data_residency_options": "United States (AWS / Google Cloud US data centers)",
+    "local_availability": "Cross-border SaaS (Foreign Entity)",
+    "evidence_reference": "evd_batch3_zoominfo_ind_primary",
+    "evidence_references": [
+      "evd_batch3_zoominfo_ind_entity",
+      "evd_batch3_zoominfo_ind_inr",
+      "evd_batch3_zoominfo_ind_gst",
+      "evd_batch3_zoominfo_ind_region",
+      "evd_batch3_zoominfo_ind_hours",
+      "evd_batch3_zoominfo_ind_coverage",
+      "evd_batch3_zoominfo_ind_residency",
+      "evd_batch3_zoominfo_ind_availability"
+    ]
+  }
+]
