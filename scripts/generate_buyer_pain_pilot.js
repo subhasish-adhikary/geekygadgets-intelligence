@@ -10,8 +10,9 @@
  * - Publication date audit: Verified dates from authoritative APIs; null for unestablished dates.
  * - Source provenance extension: access_method, research_use_permission, reuse_restriction, source_verification_status.
  * - Evidence classification: Controlled enum separating buyer problems, technical defects, architectural discussions, and regulatory context.
- * - Confidence recalibration: High (16), Medium (13), Low (1: RBI e-mandate historical friction).
- * - RBI e-mandate correction: Removed unsupported 50% failure and forced wire transfer assertions; reclassified as Cross-Category / Unclassified.
+ * - Confidence recalibration: High (18), Medium (11), Low (1: RBI regulatory context), Unknown (0).
+ * - RBI e-mandate correction: Removed unsupported 50% failure and forced wire transfer assertions; classified as Cross-Category / Unclassified.
+ * - Programmatic recurrence mapping: Generates recurrence_clusters.json with 5 multi-source themes and 5 unclustered observations.
  */
 
 const fs = require('fs');
@@ -1063,16 +1064,233 @@ const factEvidence = buyerPainSignals.map((signal) => {
   };
 });
 
+// 4. Recurrence Clusters & Unclustered Mapping
+// Canonical 5 multi-source themes and 5 unclustered/isolated observations.
+// Note: Metrics, classification subtotals, and confidence distributions are computed programmatically from canonical signals.
+const recurrenceThemes = [
+  {
+    theme_id: 'theme_webhook_connector_fragility',
+    theme_name: 'Webhook & Connector Integration Fragility',
+    description: 'Integration failures resulting from silent webhook de-registrations, connection session leaks, unhandled schema drift, and token refresh crashes across automation platforms and CRM connectors.',
+    recurrence_classification: 'Recurring technical limitation within this sample',
+    supporting_signal_ids: [
+      'bps_github_n8n_webhook_deregistration',
+      'bps_github_n8n_salesforce_session_leak',
+      'bps_github_airbyte_hubspot_upsert_crash',
+      'bps_github_airbyte_hubspot_token_expiry',
+      'bps_github_airbyte_salesforce_schema_drift',
+      'bps_hubspot_merge_webhook_omission',
+      'bps_yc_webhook_delivery_failures',
+      'bps_yc_unmonitored_webhook_outages'
+    ]
+  },
+  {
+    theme_id: 'theme_crm_record_immutability_limits',
+    theme_name: 'CRM Record Immutability, Limits & Routing',
+    description: 'Operational friction in core CRM databases arising from irreversible contact merges, hard association limits, silent workflow merge trigger omissions, and round-robin lead assignment failures.',
+    recurrence_classification: 'Repeated observation within this sample',
+    supporting_signal_ids: [
+      'bps_hubspot_contact_unmerge',
+      'bps_hubspot_association_limits',
+      'bps_hubspot_workflow_merge_triggers',
+      'bps_reddit_flow_round_robin_batch_failure',
+      'bps_reddit_lead_routing_silent_drop'
+    ]
+  },
+  {
+    theme_id: 'theme_outbound_email_authentication_deliverability',
+    theme_name: 'Outbound Email Authentication & Deliverability',
+    description: 'Deliverability degradation, spam placement, and domain contamination caused by mailbox provider authentication enforcement (SPF/DKIM/DMARC), shared warmup pool fingerprinting, and lack of domain isolation.',
+    recurrence_classification: 'Repeated observation within this sample',
+    supporting_signal_ids: [
+      'bps_yc_email_deliverability_crackdown',
+      'bps_reddit_google_yahoo_sender_rules',
+      'bps_reddit_domain_burn_contamination',
+      'bps_reddit_warmup_pool_detection'
+    ]
+  },
+  {
+    theme_id: 'theme_prospecting_data_decay_credit_economics',
+    theme_name: 'Prospecting Data Decay & Credit Economics',
+    description: 'Friction in B2B contact prospecting caused by database contact decay, catch-all server validation inaccuracies, multi-provider waterfall script maintenance, and platform credit consumption economics.',
+    recurrence_classification: 'Potential buyer-pain hypothesis requiring validation',
+    supporting_signal_ids: [
+      'bps_reddit_apollo_bounce_rates',
+      'bps_reddit_clay_dual_credit_cost',
+      'bps_reddit_clay_waterfall_maintenance',
+      'bps_reddit_apollo_catchall_validation'
+    ]
+  },
+  {
+    theme_id: 'theme_attribution_gaps_crm_stage_corruption',
+    theme_name: 'Attribution Gaps & CRM Stage Corruption',
+    description: 'Revenue attribution discrepancies between self-attributing ad platforms, custom object reporting limitations, manual CRM lifecycle stage corruption, and uncaptured dark social touchpoints.',
+    recurrence_classification: 'Potential buyer-pain hypothesis requiring validation',
+    supporting_signal_ids: [
+      'bps_hubspot_custom_object_reporting',
+      'bps_reddit_mta_ad_network_discrepancy',
+      'bps_reddit_crm_lifecycle_stage_corruption',
+      'bps_reddit_dark_social_tracking_gap'
+    ]
+  }
+];
+
+const unclusteredObservations = [
+  {
+    signal_id: 'bps_yc_reverse_etl_rate_limits',
+    reason: 'Analyzes the engineering burden of maintaining custom warehouse-to-SaaS sync scripts and business team dependency on manual CSV uploads. Kept unclustered from connector bug themes because it represents a broad architectural discussion on data warehousing vs. point-to-point scripts rather than a reproducible connector defect.'
+  },
+  {
+    signal_id: 'bps_yc_india_emandate_friction',
+    reason: 'Documents historical December 2021 practitioner uncertainty regarding the implementation of the RBI Card-on-File Tokenization directive. Kept unclustered due to its unique statutory central bank focus.'
+  },
+  {
+    signal_id: 'bps_github_hubspot_sdk_memory_leak',
+    reason: 'Documents Node.js HTTP agent handle leaks in dynamic client instantiations. Unclustered as a specialized code-level client library middleware defect.'
+  },
+  {
+    signal_id: 'bps_github_posthog_clickhouse_race_condition',
+    reason: 'ClickHouse concurrency race condition during person profile merges. Unclustered as a database-internal distributed concurrency defect.'
+  },
+  {
+    signal_id: 'bps_github_posthog_event_association_spike',
+    reason: 'Closed Workflows push-step defect where the step ignored Distinct ID input during token lookup (resolved via PR #120237, created 2026-10-20). Unclustered as a specific application feature defect.'
+  }
+];
+
+// Programmatic calculation of theme and summary metrics
+const signalMap = new Map();
+buyerPainSignals.forEach(s => {
+  signalMap.set(s.pain_signal_id, s);
+});
+
+const themesWithMetrics = recurrenceThemes.map(theme => {
+  const classificationCounts = {
+    'Buyer-reported operational problem': 0,
+    'Technical defect or limitation': 0,
+    'Architectural or practitioner discussion': 0,
+    'Regulatory or policy context': 0
+  };
+  const confidenceCounts = {
+    'High': 0,
+    'Medium': 0,
+    'Low': 0,
+    'Unknown': 0
+  };
+
+  theme.supporting_signal_ids.forEach(id => {
+    const signal = signalMap.get(id);
+    if (!signal) {
+      throw new Error(`Signal ${id} not found in canonical dataset.`);
+    }
+    classificationCounts[signal.evidence_classification] = (classificationCounts[signal.evidence_classification] || 0) + 1;
+    confidenceCounts[signal.confidence] = (confidenceCounts[signal.confidence] || 0) + 1;
+  });
+
+  return {
+    theme_id: theme.theme_id,
+    theme_name: theme.theme_name,
+    description: theme.description,
+    recurrence_classification: theme.recurrence_classification,
+    supporting_signal_ids: theme.supporting_signal_ids,
+    signal_count: theme.supporting_signal_ids.length,
+    classification_counts: classificationCounts,
+    confidence_counts: confidenceCounts
+  };
+});
+
+const unclusteredClassificationCounts = {
+  'Buyer-reported operational problem': 0,
+  'Technical defect or limitation': 0,
+  'Architectural or practitioner discussion': 0,
+  'Regulatory or policy context': 0
+};
+const unclusteredConfidenceCounts = {
+  'High': 0,
+  'Medium': 0,
+  'Low': 0,
+  'Unknown': 0
+};
+
+unclusteredObservations.forEach(obs => {
+  const signal = signalMap.get(obs.signal_id);
+  if (!signal) {
+    throw new Error(`Signal ${obs.signal_id} not found in canonical dataset.`);
+  }
+  unclusteredClassificationCounts[signal.evidence_classification] = (unclusteredClassificationCounts[signal.evidence_classification] || 0) + 1;
+  unclusteredConfidenceCounts[signal.confidence] = (unclusteredConfidenceCounts[signal.confidence] || 0) + 1;
+});
+
+const clusteredClassificationTotals = {
+  'Buyer-reported operational problem': 0,
+  'Technical defect or limitation': 0,
+  'Architectural or practitioner discussion': 0,
+  'Regulatory or policy context': 0
+};
+const clusteredConfidenceTotals = {
+  'High': 0,
+  'Medium': 0,
+  'Low': 0,
+  'Unknown': 0
+};
+
+themesWithMetrics.forEach(t => {
+  for (const [k, v] of Object.entries(t.classification_counts)) {
+    clusteredClassificationTotals[k] = (clusteredClassificationTotals[k] || 0) + v;
+  }
+  for (const [k, v] of Object.entries(t.confidence_counts)) {
+    clusteredConfidenceTotals[k] = (clusteredConfidenceTotals[k] || 0) + v;
+  }
+});
+
+const totalClassificationTotals = {
+  'Buyer-reported operational problem': clusteredClassificationTotals['Buyer-reported operational problem'] + unclusteredClassificationCounts['Buyer-reported operational problem'],
+  'Technical defect or limitation': clusteredClassificationTotals['Technical defect or limitation'] + unclusteredClassificationCounts['Technical defect or limitation'],
+  'Architectural or practitioner discussion': clusteredClassificationTotals['Architectural or practitioner discussion'] + unclusteredClassificationCounts['Architectural or practitioner discussion'],
+  'Regulatory or policy context': clusteredClassificationTotals['Regulatory or policy context'] + unclusteredClassificationCounts['Regulatory or policy context']
+};
+
+const totalConfidenceTotals = {
+  'High': clusteredConfidenceTotals['High'] + unclusteredConfidenceCounts['High'],
+  'Medium': clusteredConfidenceTotals['Medium'] + unclusteredConfidenceCounts['Medium'],
+  'Low': clusteredConfidenceTotals['Low'] + unclusteredConfidenceCounts['Low'],
+  'Unknown': clusteredConfidenceTotals['Unknown'] + unclusteredConfidenceCounts['Unknown']
+};
+
+const recurrenceClustersArtifact = {
+  themes: themesWithMetrics,
+  unclustered_observations: unclusteredObservations,
+  summary: {
+    total_signals: buyerPainSignals.length,
+    clustered_signals_count: themesWithMetrics.reduce((sum, t) => sum + t.signal_count, 0),
+    unclustered_signals_count: unclusteredObservations.length,
+    themes_count: themesWithMetrics.length,
+    classification_subtotals: {
+      clustered: clusteredClassificationTotals,
+      unclustered: unclusteredClassificationCounts,
+      total: totalClassificationTotals
+    },
+    confidence_subtotals: {
+      clustered: clusteredConfidenceTotals,
+      unclustered: unclusteredConfidenceCounts,
+      total: totalConfidenceTotals
+    }
+  }
+};
+
 // Output files
 const signalsPath = path.join(targetDir, 'buyer_pain_signals.json');
 const sourcesPath = path.join(targetDir, 'evidence_sources.json');
 const evidencePath = path.join(targetDir, 'fact_evidence.json');
+const clustersPath = path.join(targetDir, 'recurrence_clusters.json');
 
 fs.writeFileSync(signalsPath, JSON.stringify(buyerPainSignals, null, 2) + '\n', 'utf8');
 fs.writeFileSync(sourcesPath, JSON.stringify(evidenceSources, null, 2) + '\n', 'utf8');
 fs.writeFileSync(evidencePath, JSON.stringify(factEvidence, null, 2) + '\n', 'utf8');
+fs.writeFileSync(clustersPath, JSON.stringify(recurrenceClustersArtifact, null, 2) + '\n', 'utf8');
 
 console.log('Successfully generated Phase 1.3.2 Public Buyer-Pain Pilot Dataset:');
 console.log(`- ${signalsPath} (${buyerPainSignals.length} signals)`);
 console.log(`- ${sourcesPath} (${evidenceSources.length} sources)`);
 console.log(`- ${evidencePath} (${factEvidence.length} evidence records)`);
+console.log(`- ${clustersPath} (${themesWithMetrics.length} themes, ${unclusteredObservations.length} unclustered)`);

@@ -101,7 +101,7 @@ function validateBuyerPainDataset(baseDir, overrides = {}) {
   const dictPath = overrides.dictPath || path.join(baseDir, 'docs', 'RESEARCH_DATA_DICTIONARY.md');
 
   // 1. Verify existence of required pilot files
-  const requiredFiles = ['buyer_pain_signals.json', 'evidence_sources.json', 'fact_evidence.json'];
+  const requiredFiles = ['buyer_pain_signals.json', 'evidence_sources.json', 'fact_evidence.json', 'recurrence_clusters.json'];
   for (const f of requiredFiles) {
     const fullPath = path.join(pilotDir, f);
     if (!fs.existsSync(fullPath)) {
@@ -111,7 +111,7 @@ function validateBuyerPainDataset(baseDir, overrides = {}) {
   if (errors.length > 0) return { passed: false, errors, warnings };
 
   // Parse JSON files
-  let signals, sources, evidence;
+  let signals, sources, evidence, clusters;
   try {
     signals = overrides.signals || JSON.parse(fs.readFileSync(path.join(pilotDir, 'buyer_pain_signals.json'), 'utf8'));
   } catch (err) {
@@ -126,6 +126,11 @@ function validateBuyerPainDataset(baseDir, overrides = {}) {
     evidence = overrides.evidence || JSON.parse(fs.readFileSync(path.join(pilotDir, 'fact_evidence.json'), 'utf8'));
   } catch (err) {
     errors.push(`Failed to parse fact_evidence.json: ${err.message}`);
+  }
+  try {
+    clusters = overrides.clusters || overrides.recurrence_clusters || JSON.parse(fs.readFileSync(path.join(pilotDir, 'recurrence_clusters.json'), 'utf8'));
+  } catch (err) {
+    errors.push(`Failed to parse recurrence_clusters.json: ${err.message}`);
   }
   if (errors.length > 0) return { passed: false, errors, warnings };
 
@@ -310,6 +315,12 @@ function validateBuyerPainDataset(baseDir, overrides = {}) {
   const sourceTypesObserved = new Set();
   const geographicScopesObserved = new Set();
   const evidenceClassificationsObserved = new Set();
+  const evidenceClassificationCounts = {
+    'Buyer-reported operational problem': 0,
+    'Technical defect or limitation': 0,
+    'Architectural or practitioner discussion': 0,
+    'Regulatory or policy context': 0
+  };
   const confidenceCounts = { High: 0, Medium: 0, Low: 0, Unknown: 0 };
 
   for (const sig of signals) {
@@ -326,6 +337,7 @@ function validateBuyerPainDataset(baseDir, overrides = {}) {
       errors.push(`Signal ${sig.pain_signal_id} has invalid evidence_classification: '${sig.evidence_classification}'. Allowed values: ${Array.from(validEvidenceClassifications).join(', ')}`);
     } else {
       evidenceClassificationsObserved.add(sig.evidence_classification);
+      evidenceClassificationCounts[sig.evidence_classification] = (evidenceClassificationCounts[sig.evidence_classification] || 0) + 1;
     }
 
     if (!validProblemCategories.has(sig.problem_category)) {
@@ -542,6 +554,234 @@ function validateBuyerPainDataset(baseDir, overrides = {}) {
     errors.push(`Pilot evidence classification diversity unmet: minimum 3 distinct classifications required, found ${evidenceClassificationsObserved.size}`);
   }
 
+  // 10. Recurrence Clusters Validation & Report Reconciliation
+  if (clusters) {
+    const validSignalIds = new Set(signals.map(s => s.pain_signal_id));
+    const signalById = new Map(signals.map(s => [s.pain_signal_id, s]));
+
+    if (!Array.isArray(clusters.themes)) {
+      errors.push('recurrence_clusters.json: themes must be an array.');
+    }
+    if (!Array.isArray(clusters.unclustered_observations)) {
+      errors.push('recurrence_clusters.json: unclustered_observations must be an array.');
+    }
+
+    if (Array.isArray(clusters.themes) && Array.isArray(clusters.unclustered_observations)) {
+      const seenSignalIds = new Set();
+      const themeAssignments = new Map();
+      let totalThemeSignalCount = 0;
+
+      const computedClassification = {
+        'Buyer-reported operational problem': 0,
+        'Technical defect or limitation': 0,
+        'Architectural or practitioner discussion': 0,
+        'Regulatory or policy context': 0
+      };
+      const computedConfidence = {
+        'High': 0,
+        'Medium': 0,
+        'Low': 0,
+        'Unknown': 0
+      };
+
+      for (const theme of clusters.themes) {
+        if (!theme.theme_id || typeof theme.theme_id !== 'string') {
+          errors.push('recurrence_clusters.json: theme missing valid theme_id.');
+        }
+        if (!theme.theme_name || typeof theme.theme_name !== 'string') {
+          errors.push(`recurrence_clusters.json: theme ${theme.theme_id || 'unknown'} missing valid theme_name.`);
+        }
+        if (!theme.description || typeof theme.description !== 'string') {
+          errors.push(`recurrence_clusters.json: theme ${theme.theme_id || 'unknown'} missing valid description.`);
+        }
+        if (!theme.recurrence_classification || typeof theme.recurrence_classification !== 'string') {
+          errors.push(`recurrence_clusters.json: theme ${theme.theme_id || 'unknown'} missing valid recurrence_classification.`);
+        }
+        if (!Array.isArray(theme.supporting_signal_ids)) {
+          errors.push(`recurrence_clusters.json: theme ${theme.theme_id || 'unknown'} supporting_signal_ids must be an array.`);
+          continue;
+        }
+
+        if (typeof theme.signal_count === 'number' && theme.signal_count !== theme.supporting_signal_ids.length) {
+          errors.push(`recurrence_clusters.json: theme ${theme.theme_id} signal_count (${theme.signal_count}) does not match supporting_signal_ids.length (${theme.supporting_signal_ids.length}).`);
+        }
+
+        totalThemeSignalCount += theme.supporting_signal_ids.length;
+
+        // Ensure no unwarranted buyer or organisation claims
+        if (theme.inferred_buyers !== undefined || theme.buyer_count !== undefined) {
+          errors.push(`recurrence_clusters.json: theme ${theme.theme_id} contains prohibited inferred buyer or organisation counts.`);
+        }
+
+        for (const sigId of theme.supporting_signal_ids) {
+          if (!validSignalIds.has(sigId)) {
+            errors.push(`recurrence_clusters.json: theme ${theme.theme_id} references unknown signal ID: ${sigId}`);
+          }
+          if (seenSignalIds.has(sigId)) {
+            const prevTheme = themeAssignments.get(sigId);
+            errors.push(`recurrence_clusters.json: signal ${sigId} is assigned to multiple themes (found in ${prevTheme} and ${theme.theme_id}) or duplicated.`);
+          }
+          seenSignalIds.add(sigId);
+          themeAssignments.set(sigId, theme.theme_id);
+
+          const sigObj = signalById.get(sigId);
+          if (sigObj) {
+            computedClassification[sigObj.evidence_classification] = (computedClassification[sigObj.evidence_classification] || 0) + 1;
+            computedConfidence[sigObj.confidence] = (computedConfidence[sigObj.confidence] || 0) + 1;
+          }
+        }
+      }
+
+      // Check unclustered observations
+      const totalUnclusteredCount = clusters.unclustered_observations.length;
+      for (const unclustered of clusters.unclustered_observations) {
+        const sigId = unclustered.signal_id;
+        if (!sigId || typeof sigId !== 'string') {
+          errors.push('recurrence_clusters.json: unclustered observation missing signal_id.');
+          continue;
+        }
+        if (!unclustered.reason || typeof unclustered.reason !== 'string' || unclustered.reason.trim().length === 0) {
+          errors.push(`recurrence_clusters.json: unclustered observation ${sigId} missing justification reason.`);
+        }
+        if (!validSignalIds.has(sigId)) {
+          errors.push(`recurrence_clusters.json: unclustered observation references unknown signal ID: ${sigId}`);
+        }
+        if (seenSignalIds.has(sigId)) {
+          errors.push(`recurrence_clusters.json: unclustered signal ${sigId} was already clustered in a theme or duplicated.`);
+        }
+        seenSignalIds.add(sigId);
+
+        const sigObj = signalById.get(sigId);
+        if (sigObj) {
+          computedClassification[sigObj.evidence_classification] = (computedClassification[sigObj.evidence_classification] || 0) + 1;
+          computedConfidence[sigObj.confidence] = (computedConfidence[sigObj.confidence] || 0) + 1;
+        }
+      }
+
+      // Verify theme totals sum to 25
+      if (totalThemeSignalCount !== 25) {
+        errors.push(`recurrence_clusters.json: theme signals total (${totalThemeSignalCount}) does not equal expected 25.`);
+      }
+
+      // Verify unclustered totals sum to 5
+      if (totalUnclusteredCount !== 5) {
+        errors.push(`recurrence_clusters.json: unclustered observations total (${totalUnclusteredCount}) does not equal expected 5.`);
+      }
+
+      // Verify every signal from buyer_pain_signals appears exactly once
+      for (const sigId of validSignalIds) {
+        if (!seenSignalIds.has(sigId)) {
+          errors.push(`recurrence_clusters.json: canonical signal ${sigId} is missing from recurrence mapping.`);
+        }
+      }
+
+      // Verify summary object if present
+      if (clusters.summary) {
+        const s = clusters.summary;
+        if (s.total_signals !== signals.length) {
+          errors.push(`recurrence_clusters.json summary.total_signals (${s.total_signals}) does not match signals count (${signals.length}).`);
+        }
+        if (s.clustered_signals_count !== 25) {
+          errors.push(`recurrence_clusters.json summary.clustered_signals_count (${s.clustered_signals_count}) does not equal 25.`);
+        }
+        if (s.unclustered_signals_count !== 5) {
+          errors.push(`recurrence_clusters.json summary.unclustered_signals_count (${s.unclustered_signals_count}) does not equal 5.`);
+        }
+        if (s.classification_subtotals && s.classification_subtotals.total) {
+          for (const [cls, expectedCount] of Object.entries(evidenceClassificationCounts)) {
+            const reportedCount = s.classification_subtotals.total[cls] || 0;
+            if (reportedCount !== expectedCount) {
+              errors.push(`recurrence_clusters.json summary classification subtotal mismatch for ${cls}: reported ${reportedCount}, canonical has ${expectedCount}.`);
+            }
+          }
+        }
+        if (s.confidence_subtotals && s.confidence_subtotals.total) {
+          for (const [conf, expectedCount] of Object.entries(confidenceCounts)) {
+            const reportedCount = s.confidence_subtotals.total[conf] || 0;
+            if (reportedCount !== expectedCount) {
+              errors.push(`recurrence_clusters.json summary confidence subtotal mismatch for ${conf}: reported ${reportedCount}, canonical has ${expectedCount}.`);
+            }
+          }
+        }
+      }
+
+      // Verify computed classification and confidence against canonical dataset
+      for (const [cls, expectedCount] of Object.entries(evidenceClassificationCounts)) {
+        if (computedClassification[cls] !== expectedCount) {
+          errors.push(`recurrence_clusters.json computed classification subtotal mismatch for ${cls}: computed ${computedClassification[cls]}, canonical has ${expectedCount}.`);
+        }
+      }
+      for (const [conf, expectedCount] of Object.entries(confidenceCounts)) {
+        if (computedConfidence[conf] !== expectedCount) {
+          errors.push(`recurrence_clusters.json computed confidence subtotal mismatch for ${conf}: computed ${computedConfidence[conf]}, canonical has ${expectedCount}.`);
+        }
+      }
+    }
+
+    // Reconcile report markdown recurrence tables against clusters
+    const reportPath = overrides.reportPath || path.join(baseDir, 'docs', 'PHASE_1_3_2_PUBLIC_BUYER_PAIN_PILOT.md');
+    if (fs.existsSync(reportPath) && Array.isArray(clusters.themes)) {
+      const reportContent = fs.readFileSync(reportPath, 'utf8');
+      const reportLines = reportContent.split(/\r?\n/);
+
+      // Reconcile Section 8.2 theme rows
+      for (const theme of clusters.themes) {
+        if (!reportContent.includes(theme.theme_name)) {
+          errors.push(`Report ${reportPath} does not contain theme name: ${theme.theme_name}`);
+        }
+        for (const line of reportLines) {
+          const cells = line.split('|').map(c => c.trim());
+          if (cells.length > 9 && cells[1] === theme.theme_name) {
+            const rowSignals = parseInt(cells[3], 10);
+            if (rowSignals !== theme.signal_count) {
+              errors.push(`Report table signal count for "${theme.theme_name}" (${rowSignals}) does not match recurrence_clusters.json (${theme.signal_count}).`);
+            }
+            if (theme.classification_counts) {
+              const rowBuyer = parseInt(cells[6], 10);
+              const rowTech = parseInt(cells[7], 10);
+              const rowArch = parseInt(cells[8], 10);
+              const rowReg = parseInt(cells[9], 10);
+              if (rowBuyer !== theme.classification_counts['Buyer-reported operational problem']) {
+                errors.push(`Report table Buyer count for "${theme.theme_name}" (${rowBuyer}) does not match theme classification (${theme.classification_counts['Buyer-reported operational problem']}).`);
+              }
+              if (rowTech !== theme.classification_counts['Technical defect or limitation']) {
+                errors.push(`Report table Tech count for "${theme.theme_name}" (${rowTech}) does not match theme classification (${theme.classification_counts['Technical defect or limitation']}).`);
+              }
+              if (rowArch !== theme.classification_counts['Architectural or practitioner discussion']) {
+                errors.push(`Report table Arch count for "${theme.theme_name}" (${rowArch}) does not match theme classification (${theme.classification_counts['Architectural or practitioner discussion']}).`);
+              }
+              if (rowReg !== theme.classification_counts['Regulatory or policy context']) {
+                errors.push(`Report table Reg/Pol count for "${theme.theme_name}" (${rowReg}) does not match theme classification (${theme.classification_counts['Regulatory or policy context']}).`);
+              }
+            }
+          }
+        }
+      }
+
+      // Reconcile Clustered Subtotal row
+      for (const line of reportLines) {
+        const cells = line.split('|').map(c => c.trim());
+        if (cells.length > 9 && cells[1] === 'Clustered Subtotal') {
+          const subtotalSignals = parseInt(cells[3], 10);
+          if (subtotalSignals !== 25) {
+            errors.push(`Report table Clustered Subtotal (${subtotalSignals}) does not equal 25.`);
+          }
+        }
+      }
+
+      // Reconcile Section 8.3 Grand Total Accounting row
+      for (const line of reportLines) {
+        const cells = line.split('|').map(c => c.trim());
+        if (cells.length > 7 && cells[1] === 'Grand Total Dataset Accounting') {
+          const grandTotalSignals = parseInt(cells[2], 10);
+          if (grandTotalSignals !== 30) {
+            errors.push(`Report table Grand Total (${grandTotalSignals}) does not equal 30.`);
+          }
+        }
+      }
+    }
+  }
+
   return {
     passed: errors.length === 0,
     errors,
@@ -554,7 +794,10 @@ function validateBuyerPainDataset(baseDir, overrides = {}) {
       distinctEvidenceClassifications: evidenceClassificationsObserved.size,
       confidenceDistribution: confidenceCounts,
       evidenceSources: sources.length,
-      factEvidenceClaims: evidence.length
+      factEvidenceClaims: evidence.length,
+      recurrenceThemes: clusters && clusters.themes ? clusters.themes.length : 0,
+      clusteredSignals: clusters && clusters.summary ? clusters.summary.clustered_signals_count : 0,
+      unclusteredSignals: clusters && clusters.summary ? clusters.summary.unclustered_signals_count : 0
     }
   };
 }
@@ -580,6 +823,7 @@ if (require.main === module) {
     console.log(`Confidence distribution:          High=${result.stats.confidenceDistribution.High}, Medium=${result.stats.confidenceDistribution.Medium}, Low=${result.stats.confidenceDistribution.Low}, Unknown=${result.stats.confidenceDistribution.Unknown}`);
     console.log(`Evidence sources accessed:        ${result.stats.evidenceSources}`);
     console.log(`Fact evidence claims verified:    ${result.stats.factEvidenceClaims}`);
+    console.log(`Recurrence clusters mapped:       ${result.stats.recurrenceThemes} themes (${result.stats.clusteredSignals} clustered, ${result.stats.unclusteredSignals} unclustered)`);
     console.log('\nAll validation checks PASSED successfully!');
     process.exit(0);
   } else {

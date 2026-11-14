@@ -1,0 +1,202 @@
+{
+  "themes": [
+    {
+      "theme_id": "theme_webhook_connector_fragility",
+      "theme_name": "Webhook & Connector Integration Fragility",
+      "description": "Integration failures resulting from silent webhook de-registrations, connection session leaks, unhandled schema drift, and token refresh crashes across automation platforms and CRM connectors.",
+      "recurrence_classification": "Recurring technical limitation within this sample",
+      "supporting_signal_ids": [
+        "bps_github_n8n_webhook_deregistration",
+        "bps_github_n8n_salesforce_session_leak",
+        "bps_github_airbyte_hubspot_upsert_crash",
+        "bps_github_airbyte_hubspot_token_expiry",
+        "bps_github_airbyte_salesforce_schema_drift",
+        "bps_hubspot_merge_webhook_omission",
+        "bps_yc_webhook_delivery_failures",
+        "bps_yc_unmonitored_webhook_outages"
+      ],
+      "signal_count": 8,
+      "classification_counts": {
+        "Buyer-reported operational problem": 0,
+        "Technical defect or limitation": 6,
+        "Architectural or practitioner discussion": 2,
+        "Regulatory or policy context": 0
+      },
+      "confidence_counts": {
+        "High": 7,
+        "Medium": 1,
+        "Low": 0,
+        "Unknown": 0
+      }
+    },
+    {
+      "theme_id": "theme_crm_record_immutability_limits",
+      "theme_name": "CRM Record Immutability, Limits & Routing",
+      "description": "Operational friction in core CRM databases arising from irreversible contact merges, hard association limits, silent workflow merge trigger omissions, and round-robin lead assignment failures.",
+      "recurrence_classification": "Repeated observation within this sample",
+      "supporting_signal_ids": [
+        "bps_hubspot_contact_unmerge",
+        "bps_hubspot_association_limits",
+        "bps_hubspot_workflow_merge_triggers",
+        "bps_reddit_flow_round_robin_batch_failure",
+        "bps_reddit_lead_routing_silent_drop"
+      ],
+      "signal_count": 5,
+      "classification_counts": {
+        "Buyer-reported operational problem": 2,
+        "Technical defect or limitation": 3,
+        "Architectural or practitioner discussion": 0,
+        "Regulatory or policy context": 0
+      },
+      "confidence_counts": {
+        "High": 4,
+        "Medium": 1,
+        "Low": 0,
+        "Unknown": 0
+      }
+    },
+    {
+      "theme_id": "theme_outbound_email_authentication_deliverability",
+      "theme_name": "Outbound Email Authentication & Deliverability",
+      "description": "Deliverability degradation, spam placement, and domain contamination caused by mailbox provider authentication enforcement (SPF/DKIM/DMARC), shared warmup pool fingerprinting, and lack of domain isolation.",
+      "recurrence_classification": "Repeated observation within this sample",
+      "supporting_signal_ids": [
+        "bps_yc_email_deliverability_crackdown",
+        "bps_reddit_google_yahoo_sender_rules",
+        "bps_reddit_domain_burn_contamination",
+        "bps_reddit_warmup_pool_detection"
+      ],
+      "signal_count": 4,
+      "classification_counts": {
+        "Buyer-reported operational problem": 1,
+        "Technical defect or limitation": 1,
+        "Architectural or practitioner discussion": 1,
+        "Regulatory or policy context": 1
+      },
+      "confidence_counts": {
+        "High": 2,
+        "Medium": 2,
+        "Low": 0,
+        "Unknown": 0
+      }
+    },
+    {
+      "theme_id": "theme_prospecting_data_decay_credit_economics",
+      "theme_name": "Prospecting Data Decay & Credit Economics",
+      "description": "Friction in B2B contact prospecting caused by database contact decay, catch-all server validation inaccuracies, multi-provider waterfall script maintenance, and platform credit consumption economics.",
+      "recurrence_classification": "Potential buyer-pain hypothesis requiring validation",
+      "supporting_signal_ids": [
+        "bps_reddit_apollo_bounce_rates",
+        "bps_reddit_clay_dual_credit_cost",
+        "bps_reddit_clay_waterfall_maintenance",
+        "bps_reddit_apollo_catchall_validation"
+      ],
+      "signal_count": 4,
+      "classification_counts": {
+        "Buyer-reported operational problem": 3,
+        "Technical defect or limitation": 1,
+        "Architectural or practitioner discussion": 0,
+        "Regulatory or policy context": 0
+      },
+      "confidence_counts": {
+        "High": 1,
+        "Medium": 3,
+        "Low": 0,
+        "Unknown": 0
+      }
+    },
+    {
+      "theme_id": "theme_attribution_gaps_crm_stage_corruption",
+      "theme_name": "Attribution Gaps & CRM Stage Corruption",
+      "description": "Revenue attribution discrepancies between self-attributing ad platforms, custom object reporting limitations, manual CRM lifecycle stage corruption, and uncaptured dark social touchpoints.",
+      "recurrence_classification": "Potential buyer-pain hypothesis requiring validation",
+      "supporting_signal_ids": [
+        "bps_hubspot_custom_object_reporting",
+        "bps_reddit_mta_ad_network_discrepancy",
+        "bps_reddit_crm_lifecycle_stage_corruption",
+        "bps_reddit_dark_social_tracking_gap"
+      ],
+      "signal_count": 4,
+      "classification_counts": {
+        "Buyer-reported operational problem": 2,
+        "Technical defect or limitation": 1,
+        "Architectural or practitioner discussion": 1,
+        "Regulatory or policy context": 0
+      },
+      "confidence_counts": {
+        "High": 1,
+        "Medium": 3,
+        "Low": 0,
+        "Unknown": 0
+      }
+    }
+  ],
+  "unclustered_observations": [
+    {
+      "signal_id": "bps_yc_reverse_etl_rate_limits",
+      "reason": "Analyzes the engineering burden of maintaining custom warehouse-to-SaaS sync scripts and business team dependency on manual CSV uploads. Kept unclustered from connector bug themes because it represents a broad architectural discussion on data warehousing vs. point-to-point scripts rather than a reproducible connector defect."
+    },
+    {
+      "signal_id": "bps_yc_india_emandate_friction",
+      "reason": "Documents historical December 2021 practitioner uncertainty regarding the implementation of the RBI Card-on-File Tokenization directive. Kept unclustered due to its unique statutory central bank focus."
+    },
+    {
+      "signal_id": "bps_github_hubspot_sdk_memory_leak",
+      "reason": "Documents Node.js HTTP agent handle leaks in dynamic client instantiations. Unclustered as a specialized code-level client library middleware defect."
+    },
+    {
+      "signal_id": "bps_github_posthog_clickhouse_race_condition",
+      "reason": "ClickHouse concurrency race condition during person profile merges. Unclustered as a database-internal distributed concurrency defect."
+    },
+    {
+      "signal_id": "bps_github_posthog_event_association_spike",
+      "reason": "Closed Workflows push-step defect where the step ignored Distinct ID input during token lookup (resolved via PR #120237, created 2026-10-20). Unclustered as a specific application feature defect."
+    }
+  ],
+  "summary": {
+    "total_signals": 30,
+    "clustered_signals_count": 25,
+    "unclustered_signals_count": 5,
+    "themes_count": 5,
+    "classification_subtotals": {
+      "clustered": {
+        "Buyer-reported operational problem": 8,
+        "Technical defect or limitation": 12,
+        "Architectural or practitioner discussion": 4,
+        "Regulatory or policy context": 1
+      },
+      "unclustered": {
+        "Buyer-reported operational problem": 0,
+        "Technical defect or limitation": 3,
+        "Architectural or practitioner discussion": 1,
+        "Regulatory or policy context": 1
+      },
+      "total": {
+        "Buyer-reported operational problem": 8,
+        "Technical defect or limitation": 15,
+        "Architectural or practitioner discussion": 5,
+        "Regulatory or policy context": 2
+      }
+    },
+    "confidence_subtotals": {
+      "clustered": {
+        "High": 15,
+        "Medium": 10,
+        "Low": 0,
+        "Unknown": 0
+      },
+      "unclustered": {
+        "High": 3,
+        "Medium": 1,
+        "Low": 1,
+        "Unknown": 0
+      },
+      "total": {
+        "High": 18,
+        "Medium": 11,
+        "Low": 1,
+        "Unknown": 0
+      }
+    }
+  }
+}

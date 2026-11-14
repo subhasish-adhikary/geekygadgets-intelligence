@@ -7,11 +7,12 @@
  * Branch: research/phase-1.3.2-public-buyer-pain-pilot
  *
  * Remediated for Evidence Quality, Provenance, and Research Integrity:
- * - Taxonomy drift protection against Data Dictionary v1.5.1
+ * - Taxonomy drift protection against Data Dictionary v1.5.2
  * - Negative tests for evidence_classification, access_method, permission mappings
  * - Strict date validation (rejects impossible calendar dates like Feb 30, Nov 31)
  * - Tests for unsupported quantified claims (e.g. 50% failure rates)
  * - PII detection, excerpt length, disclaimer enforcement, and confidence calibration
+ * - Recurrence mapping validation: 5 themes (25 signals) + 5 unclustered observations
  */
 
 const fs = require('fs');
@@ -26,7 +27,8 @@ function loadCanonical() {
   return {
     signals: JSON.parse(fs.readFileSync(path.join(pilotDir, 'buyer_pain_signals.json'), 'utf8')),
     sources: JSON.parse(fs.readFileSync(path.join(pilotDir, 'evidence_sources.json'), 'utf8')),
-    evidence: JSON.parse(fs.readFileSync(path.join(pilotDir, 'fact_evidence.json'), 'utf8'))
+    evidence: JSON.parse(fs.readFileSync(path.join(pilotDir, 'fact_evidence.json'), 'utf8')),
+    clusters: JSON.parse(fs.readFileSync(path.join(pilotDir, 'recurrence_clusters.json'), 'utf8'))
   };
 }
 
@@ -41,7 +43,8 @@ function runTest(testName, mutateFn, expectedErrorSubstring) {
   const result = validateBuyerPainDataset(baseDir, {
     signals: data.signals,
     sources: data.sources,
-    evidence: data.evidence
+    evidence: data.evidence,
+    clusters: data.clusters
   });
 
   if (result.passed) {
@@ -473,6 +476,86 @@ runTest(
     data.evidence[0].evidence_excerpt = 'Discussion claims recurring payment failure rates exceed 50% for SaaS companies';
   },
   'unsupported quantified claim in evidence_excerpt'
+);
+
+// 40. Recurrence Mapping: Reject Missing Signal ID
+runTest(
+  'Test 40: Reject missing signal ID in recurrence mapping',
+  data => {
+    data.clusters.themes[0].supporting_signal_ids.pop();
+    data.clusters.themes[0].signal_count = data.clusters.themes[0].supporting_signal_ids.length;
+    data.clusters.summary.clustered_signals_count = 24;
+  },
+  'is missing from recurrence mapping'
+);
+
+// 41. Recurrence Mapping: Reject Duplicate Signal ID
+runTest(
+  'Test 41: Reject duplicate signal ID across recurrence mapping',
+  data => {
+    data.clusters.unclustered_observations.push({
+      signal_id: data.clusters.themes[0].supporting_signal_ids[0],
+      reason: 'Duplicate signal test reason'
+    });
+  },
+  'was already clustered in a theme or duplicated'
+);
+
+// 42. Recurrence Mapping: Reject Unknown Signal ID
+runTest(
+  'Test 42: Reject unknown signal ID not in canonical dataset',
+  data => {
+    data.clusters.themes[0].supporting_signal_ids.push('bps_fictional_unknown_signal');
+    data.clusters.themes[0].signal_count = data.clusters.themes[0].supporting_signal_ids.length;
+  },
+  'references unknown signal ID'
+);
+
+// 43. Recurrence Mapping: Reject Incorrect Theme Total
+runTest(
+  'Test 43: Reject incorrect theme total or signal_count mismatch',
+  data => {
+    data.clusters.themes[0].signal_count = 99;
+  },
+  'does not match supporting_signal_ids.length'
+);
+
+// 44. Recurrence Mapping: Reject Unclustered Observations Total Mismatch
+runTest(
+  'Test 44: Reject unclustered observations total not equaling 5',
+  data => {
+    data.clusters.unclustered_observations.pop();
+  },
+  'unclustered observations total (4) does not equal expected 5'
+);
+
+// 45. Recurrence Mapping: Reject Incorrect Classification Subtotal in Summary
+runTest(
+  'Test 45: Reject incorrect evidence classification subtotal in summary',
+  data => {
+    data.clusters.summary.classification_subtotals.total['Technical defect or limitation'] = 99;
+  },
+  'summary classification subtotal mismatch for Technical defect or limitation'
+);
+
+// 46. Recurrence Mapping: Reject Incorrect Confidence Subtotal in Summary
+runTest(
+  'Test 46: Reject incorrect confidence subtotal in summary',
+  data => {
+    data.clusters.summary.confidence_subtotals.total['High'] = 99;
+  },
+  'summary confidence subtotal mismatch for High'
+);
+
+// 47. Recurrence Mapping: Reject Signal Accidentally Assigned to Two Themes
+runTest(
+  'Test 47: Reject signal assigned to multiple themes',
+  data => {
+    const sharedSigId = data.clusters.themes[1].supporting_signal_ids[0];
+    data.clusters.themes[0].supporting_signal_ids.push(sharedSigId);
+    data.clusters.themes[0].signal_count = data.clusters.themes[0].supporting_signal_ids.length;
+  },
+  'is assigned to multiple themes'
 );
 
 console.log(`\n=== Regression Suite Summary: ${passedTests} / ${totalTests} tests PASSED ===`);

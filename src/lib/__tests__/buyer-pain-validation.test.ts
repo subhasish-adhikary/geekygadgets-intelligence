@@ -22,6 +22,9 @@ describe('Phase 1.3.2 Public Buyer-Pain Pilot Dataset Validation', () => {
     expect(result.stats.confidenceDistribution.Unknown).toBe(0);
     expect(result.stats.evidenceSources).toBe(30);
     expect(result.stats.factEvidenceClaims).toBe(30);
+    expect(result.stats.recurrenceThemes).toBe(5);
+    expect(result.stats.clusteredSignals).toBe(25);
+    expect(result.stats.unclusteredSignals).toBe(5);
   });
 
   it('verifies canonical taxonomy drift protection from Data Dictionary', () => {
