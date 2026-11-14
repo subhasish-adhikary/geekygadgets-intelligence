@@ -6,7 +6,7 @@
     "source_permission_status": "approved_manual_only",
     "exact_source_url": "https://jobs.lever.co/Sprinto/bf5d036b-62ae-41d4-873c-6df3d2f69dce",
     "accessed_on": "2026-11-13",
-    "notes": "Public job posting for BDR Manager at Sprinto in Bengaluru, India requiring comfort with HubSpot and outbound sequencing tools."
+    "notes": "Public job posting for BDR Manager at Sprinto in Bengaluru, India requiring comfort with HubSpot (edition unspecified) and outbound sequencing tools."
   },
   {
     "source_id": "src_sig_lever_neuron7_solarch",
@@ -33,7 +33,7 @@
     "source_permission_status": "approved_manual_only",
     "exact_source_url": "https://boards.greenhouse.io/opswat/jobs/4412958004",
     "accessed_on": "2026-11-13",
-    "notes": "Public job posting for Marketing Operations Coordinator at OPSWAT in India specifying marketing asset management and campaign deployment in HubSpot."
+    "notes": "Public job posting for Marketing Operations Coordinator at OPSWAT in India specifying marketing asset management and campaign deployment in HubSpot (edition unspecified)."
   },
   {
     "source_id": "src_sig_gh_glean_sfdev",
@@ -51,7 +51,7 @@
     "source_permission_status": "approved_manual_only",
     "exact_source_url": "https://boards.greenhouse.io/mixpanel/jobs/5239102004",
     "accessed_on": "2026-11-13",
-    "notes": "Public job posting for Customer Value Architect at Mixpanel in Bengaluru, India describing client architecture advisory and schema design for Mixpanel analytics implementations."
+    "notes": "Public job posting for Customer Value Architect at Mixpanel in Bengaluru, India describing vendor-side professional services staffing to advise regional clients on Mixpanel SDK schemas and implementation."
   },
   {
     "source_id": "src_sig_saasboomi_techstack",
@@ -60,6 +60,6 @@
     "source_permission_status": "approved_manual_only",
     "exact_source_url": "https://saasboomi.org/saas/build/how-we-got-almost-got-every-tool-of-our-saas-stock-free/",
     "accessed_on": "2026-11-13",
-    "notes": "Founder-authored technical retrospective published on SaaSBoomi describing DemandWork's early-stage startup stack utilizing Airtable for customer interactions and CRM workflows."
+    "notes": "Founder-authored technical retrospective published on SaaSBoomi describing DemandWork's early-stage startup stack utilizing Airtable for customer interactions and CRM workflows via partner perks."
   }
 ]

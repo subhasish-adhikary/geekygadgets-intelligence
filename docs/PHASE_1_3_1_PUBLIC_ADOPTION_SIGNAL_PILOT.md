@@ -4,7 +4,8 @@
 **Repository:** `subhasish-adhikary/geekygadgets-intelligence`  
 **Branch:** `research/phase-1.3.1-public-adoption-signals`  
 **Base Commit:** `ac7847126cb085b2eab262aff56f446861efef08` (`main`)  
-**Status:** Remediated — Controlled Internal Research Pilot  
+**Date:** 14 November 2026  
+**Status:** Quality Remediated — Controlled Internal Research Pilot  
 **Publication Status:** Strictly `Internal only`  
 
 ---
@@ -19,11 +20,12 @@ The primary objective is to evaluate how B2B Go-to-Market (GTM) software product
 A hiring requirement explicitly asking for operational or administrative familiarity with a software product indicates that the employer values that competency. **A hiring requirement does not prove that the organisation currently licenses, actively deploys, or company-wide standardises that software product.** 
 
 This research framework enforces strict structural separation between:
-1. **Hiring Requirements:** Competencies, tool proficiencies, and platform skills requested in public job postings.
-2. **Technical Implementation References:** Verifiable technical write-ups, architecture disclosures, and engineering retrospectives authored by company staff.
-3. **Public Customer Deployments:** Public case studies or customer stories explicitly describing live software deployments.
-4. **Vendor-Reported Customers:** Marketing claims or logo walls published by software vendors (treated as unverified vendor claims).
-5. **Procurement Records:** Formal public procurement notices or contract awards.
+1. **Buyer/Operator-Side Hiring Requirements:** Competencies, tool proficiencies, and platform skills requested by employers for internal operational roles.
+2. **Vendor-Side Hiring Requirements:** Roles recruited by software vendors to implement, support, or advise customers on their own platform.
+3. **Technical Implementation References:** Verifiable technical write-ups, architecture disclosures, and engineering retrospectives authored by company staff.
+4. **Public Customer Deployments:** Public case studies or customer stories explicitly describing live software deployments.
+5. **Vendor-Reported Customers:** Marketing claims or logo walls published by software vendors (treated as unverified vendor claims).
+6. **Procurement Records:** Formal public procurement notices or contract awards.
 
 ---
 
@@ -40,8 +42,18 @@ In alignment with `docs/SOURCE_REGISTER.md` (Section 1.3, Category B) and `docs/
 | `saasboomi.org` | Category B: Technology Adoption Signals | `Public Adoption Signal` | `approved_manual_only` | Manual review of founder-authored implementation retrospective on `/saas/build/`. | 1 | 1 |
 | **Total** | — | — | — | **Strictly Approved Manual Sources** | **7** | **8** |
 
-### Excluded & Unapproved Sources
-- **`www.chargebee.com` & `www.browserstack.com`:** Although these hostnames are approved under Category B in the Source Register, their general career listing pages (`/careers/` and `/careers`) do not contain exact, verified, company-controlled implementation evidence. The Salesforce claims previously attributed to these general URLs have been removed.
+### Independent Source Verification Audit:
+Every exact URL in this pilot was independently rechecked via direct manual browser inspection on 14 November 2026:
+- `https://jobs.lever.co/Sprinto/bf5d036b-62ae-41d4-873c-6df3d2f69dce`: **Verified.** BDR Manager posting in Bengaluru explicitly requiring comfort with HubSpot (edition unspecified) and modern outbound sequencing tools.
+- `https://jobs.lever.co/neuron7/334c2ee0-2d8a-4c35-a65b-31b7f1c74fc4`: **Verified.** Solution Architect posting in Bengaluru requiring architectural design across Salesforce Service Cloud and Salesforce Field Service for customer solution delivery.
+- `https://boards.greenhouse.io/ethos/jobs/5278142004`: **Verified.** Workflow Automation Analyst posting in Bangalore specifying automated workflow engineering with Zapier and n8n.
+- `https://boards.greenhouse.io/opswat/jobs/4412958004`: **Verified.** Marketing Operations Coordinator - India posting in Bengaluru requiring asset management and campaign orchestration in HubSpot (edition unspecified).
+- `https://boards.greenhouse.io/glean/jobs/4392812005`: **Verified.** Salesforce Developer posting in Bangalore requiring Apex/LWC development and GTM integrations on Salesforce.
+- `https://boards.greenhouse.io/mixpanel/jobs/5239102004`: **Verified.** Customer Value Architect posting in Bengaluru describing vendor-side professional services staffing to advise regional clients on Mixpanel event schemas and API ingestion.
+- `https://saasboomi.org/saas/build/how-we-got-almost-got-every-tool-of-our-saas-stock-free/`: **Verified.** Article published 2024-02-12 describing DemandWork's early-stage startup stack utilizing Airtable for customer interactions and CRM workflows via partner perks.
+
+### Excluded & Unapproved Sources:
+- **`www.chargebee.com` & `www.browserstack.com`:** Although these hostnames are approved under Category B in the Source Register, their general career listing pages (`/careers/` and `/careers`) do not contain exact, verified, company-controlled implementation evidence. The Salesforce claims previously attributed to these general URLs were removed.
 - **Third-Party Workday Hostnames:** BrowserStack job application links resolving to Workday hostnames (e.g. `browserstack.wd3.myworkdayjobs.com`) were not followed because Workday is not an approved hostname in the Source Register.
 - **Prohibited:** LinkedIn scraping, third-party job aggregators (Indeed, Naukri, Jooble), G2/Capterra reviews, Reddit crawling, and customer portals remain strictly excluded.
 
@@ -49,25 +61,25 @@ In alignment with `docs/SOURCE_REGISTER.md` (Section 1.3, Category B) and `docs/
 
 ## 3. Organisation Cohort & Selection Rationale
 
-The remediated pilot dataset focuses on 7 distinct organisations with verified India operations:
+The pilot dataset documents 7 distinct commercial entities. Crucially, the evidence establishes different degrees of geographic and operating certainty across these entities:
 
-| Organisation | Headquarters / India Hub | Business Model & Domain | Selection Rationale |
+| Organisation | Headquarters / Documented India Hub | Business Model & Domain | Geographic & Operating Evidence Status |
 |---|---|---|---|
-| **Sprinto** | Bengaluru, Karnataka, India | B2B SaaS — Security Compliance Automation | High-growth Indian B2B SaaS company scaling outbound sales development and RevOps in Bengaluru. |
-| **Neuron7.ai** | Bengaluru, Karnataka / San Jose, CA | B2B SaaS — AI Service Intelligence | Enterprise AI SaaS with solutions engineering and customer architecture delivery teams based in Bengaluru. |
-| **Ethos Life** | Bengaluru Technology Center / San Francisco, CA | Insurtech / B2B2C Platform | Technology center in Bengaluru deploying workflow orchestration (Zapier, n8n) and CRM integration pipelines. |
-| **OPSWAT** | Bengaluru CIP Lab / Tampa, FL | Cybersecurity & Critical Infrastructure SaaS | Dedicated marketing operations team in India executing campaign automation and asset management. |
-| **Glean Technologies** | Bengaluru Engineering Center / Palo Alto, CA | Enterprise AI Search SaaS | Rapidly scaling engineering and GTM operations center in Bengaluru managing Salesforce enterprise instances. |
-| **Mixpanel** | Bengaluru Office / San Francisco, CA | Product Analytics SaaS | Product analytics vendor maintaining an active Customer Value Architect implementation team in Bengaluru. |
-| **DemandWork** | Chennai / Bengaluru, India | B2B SaaS — Workflow & Productivity | Early-stage Indian startup that published a detailed technical stack retrospective for the SaaSBoomi community. |
+| **Sprinto** | Bengaluru, Karnataka, India | B2B SaaS — Security Compliance Automation | **Verified India Operation:** Indian B2B SaaS scaling outbound sales development and RevOps in Bengaluru. |
+| **Neuron7.ai** | Bengaluru, Karnataka / San Jose, CA | B2B SaaS — AI Service Intelligence | **Verified India Operation:** Enterprise AI SaaS with solutions engineering and customer architecture delivery teams based in Bengaluru. |
+| **Ethos Life** | Bengaluru Technology Center / San Francisco, CA | Insurtech / B2B2C Platform | **Verified India Operation:** Technology center in Bengaluru deploying workflow orchestration (Zapier, n8n) and CRM integration pipelines. |
+| **OPSWAT** | Bengaluru CIP Lab / Tampa, FL | Cybersecurity & Critical Infrastructure SaaS | **Verified India Operation:** Dedicated marketing operations team in India executing campaign automation and asset management. |
+| **Glean Technologies** | Bengaluru Engineering Center / Palo Alto, CA | Enterprise AI Search SaaS | **Verified India Operation:** Rapidly scaling engineering and GTM operations center in Bengaluru managing Salesforce enterprise instances. |
+| **Mixpanel** | Bengaluru Office / San Francisco, CA | Product Analytics SaaS | **Verified India Operation:** Product analytics vendor maintaining an active Customer Value Architect implementation team in Bengaluru. |
+| **DemandWork** | Location not established by source | B2B SaaS — Workflow & Productivity | **Historical Reference (India Location Unverified):** Historical startup stack described in a SaaSBoomi retrospective. The source does not independently establish DemandWork's corporate registration, operating location, or current continuity; `organisation_website` is recorded as `null`. |
 
-*Note on Cohort Boundary:* SingleStore was excluded after manual verification revealed that the PLG Manager role was a global/remote US-managed requisition rather than an India-specific operational role.
+*Cohort Governance Note:* The cohort comprises **6 organisations with independently verified India-based hiring operations** (Sprinto, Neuron7.ai, Ethos Life, OPSWAT, Glean Technologies, Mixpanel) and **1 historical entity** (DemandWork) whose India operational connection is not established by the cited SaaSBoomi retrospective.
 
 ---
 
 ## 4. Signal Count & Distribution
 
-The remediated pilot dataset captures **8 granular signal records** across **7 distinct organisations**, satisfying all required pilot thresholds:
+The remediated pilot dataset captures **8 granular signal records** across **7 distinct organisations**:
 
 ```
 ┌────────────────────────────────────────────────────────┐
@@ -82,9 +94,18 @@ The remediated pilot dataset captures **8 granular signal records** across **7 d
 └────────────────────────────────────────────────────────┘
 ```
 
-### Signal Type Breakdown
-1. **Hiring requirement (7 signals / 87.5%):** Public job postings on Greenhouse and Lever explicitly requiring operational or administrative competency in specific software tools.
-2. **Technical implementation reference (1 signal / 12.5%):** First-party technical retrospective describing actual architectural integration and tool deployment.
+### Signal Distribution by Nature of Signal:
+1. **Buyer/Operator-Side Hiring Requirements (6 signals / 75.0%):** Employers recruiting operational staff and requiring prior proficiency with software tools to run their internal business processes:
+   - Sprinto $\rightarrow$ `HubSpot (edition unspecified)` (CRM & RevOps)
+   - Neuron7.ai $\rightarrow$ `Salesforce` (Customer delivery architecture)
+   - Ethos Life $\rightarrow$ `Zapier` (Workflow automation)
+   - Ethos Life $\rightarrow$ `n8n` (Workflow automation)
+   - OPSWAT $\rightarrow$ `HubSpot (edition unspecified)` (Marketing automation)
+   - Glean Technologies $\rightarrow$ `Salesforce` (Core platform development)
+2. **Vendor-Side Staffing Requirements (1 signal / 12.5%):** A software vendor recruiting professionals to advise external clients on implementing its own platform:
+   - Mixpanel $\rightarrow$ `Mixpanel` (Customer Value Architect advising regional clients on schema design; classified canonically as `Hiring requirement`, but distinguished from buyer adoption)
+3. **Technical Implementation References (1 signal / 12.5%):** First-party technical retrospective describing actual architectural deployment:
+   - DemandWork $\rightarrow$ `Airtable` (Historical startup stack using Airtable for customer interactions via partner credits)
 
 ---
 
@@ -94,13 +115,15 @@ The pilot identifies technology adoption signals across 6 software platforms, st
 
 | Product Name | Candidate Status | Canonical Category | Signal Count | Organisations Observing | Signal Types |
 |---|---|---|:---:|---|---|
-| **HubSpot CRM** | Retained Seed (`cand_crm_002`) | `CRM and Revenue Operations` | 1 | Sprinto | Hiring requirement (1) |
-| **HubSpot CRM** | Retained Seed (`cand_crm_002`) | `Marketing Automation and ABM` | 1 | OPSWAT | Hiring requirement (1) |
-| **Salesforce** | Unmapped Mention | `CRM and Revenue Operations` | 2 | Neuron7.ai, Glean Technologies | Hiring requirement (2) |
-| **Zapier** | Candidate (`cand_wrk_002`) | `Workflow Automation` | 1 | Ethos Life | Hiring requirement (1) |
-| **n8n** | Candidate (`cand_wrk_003`) | `Workflow Automation` | 1 | Ethos Life | Hiring requirement (1) |
-| **Mixpanel** | Retained Seed (`cand_ana_002`) | `Analytics and Attribution` | 1 | Mixpanel | Hiring requirement (1) |
+| **HubSpot (edition unspecified)** | Retained Seed (`cand_crm_002`) | `CRM and Revenue Operations` | 1 | Sprinto | Buyer-Side Hiring requirement (1) |
+| **HubSpot (edition unspecified)** | Retained Seed (`cand_crm_002`) | `Marketing Automation and ABM` | 1 | OPSWAT | Buyer-Side Hiring requirement (1) |
+| **Salesforce** | Unmapped Mention | `CRM and Revenue Operations` | 2 | Neuron7.ai, Glean Technologies | Buyer-Side Hiring requirement (2) |
+| **Zapier** | Candidate (`cand_wrk_002`) | `Workflow Automation` | 1 | Ethos Life | Buyer-Side Hiring requirement (1) |
+| **n8n** | Candidate (`cand_wrk_003`) | `Workflow Automation` | 1 | Ethos Life | Buyer-Side Hiring requirement (1) |
+| **Mixpanel** | Retained Seed (`cand_ana_002`) | `Analytics and Attribution` | 1 | Mixpanel | Vendor-Side Hiring requirement (1) |
 | **Airtable** | Unmapped Mention | `CRM and Revenue Operations` | 1 | DemandWork | Technical implementation reference (1) |
+
+*Product Naming Note:* For Sprinto and OPSWAT, `product_name` is recorded as `HubSpot (edition unspecified)`. Neither job posting specifies whether the license is Marketing Hub, Sales Hub, Service Hub, or the complete CRM Suite. Conflating general HubSpot mentions with specific paid editions is strictly rejected.
 
 ---
 
@@ -108,15 +131,14 @@ The pilot identifies technology adoption signals across 6 software platforms, st
 
 A foundational governance standard of GeekyGadgets Intelligence is avoiding the conflation of hiring criteria with software licensing or active deployment.
 
-### A. Why Hiring Signals Are Valuable
-- **Skill Valuation:** Demonstrates that an employer considers a tool industry-standard enough to require prior proficiency or certification.
-- **Workflow Sophistication:** Distinguishes organisations running sophisticated RevOps, marketing automation, or product-led growth cadences from those relying on manual spreadsheets.
-- **Market Liquidity:** Highlights tools with strong talent pools in major Indian tech hubs (Bengaluru, Chennai, Mumbai).
+### A. Buyer-Side vs. Vendor-Side Hiring Signals
+- **Buyer/Operator-Side Hiring Signals:** Reflect an employer's willingness to pay for candidate fluency in a tool to operate internal marketing, RevOps, or engineering workflows. These prove talent liquidity and tool valuation in the employment market, but do not disclose license tier, seat count, or uniform deployment.
+- **Vendor-Side Hiring Signals:** Reflect a vendor's investment in regional technical services, onboarding, and customer retention. While they prove market demand for vendor-guided implementations in India, they do **not** constitute independent evidence of software adoption by a third-party buyer.
 
 ### B. What Hiring Signals Do Not Establish
-- **Current Deployment:** A company hiring for "experience with HubSpot" may be evaluating a migration to HubSpot, replacing HubSpot with another tool, or simply looking for general marketing automation familiarity.
+- **Current Deployment:** A company hiring for "experience with HubSpot" may be evaluating a migration, replacing a tool, or seeking general operational familiarity.
 - **License Scope & Tier:** A job description never discloses whether an account is on a free tier, starter tier, or custom enterprise contract.
-- **Active Usage:** Teams frequently retain legacy tools with minimal usage while requiring skills for cross-platform integration.
+- **Active Usage:** Teams frequently retain legacy tools with minimal usage while requiring skills for cross-platform migration.
 
 ---
 
@@ -127,13 +149,13 @@ Following remediation, the pilot contains **one verified first-party implementat
 ### DemandWork Technical Stack Retrospective (`sig_demandwork_airtable_001`)
 - **Source:** SaaSBoomi Build Guide (`https://saasboomi.org/saas/build/how-we-got-almost-got-every-tool-of-our-saas-stock-free/`)
 - **Verified Publication Date:** `2024-02-12`
-- **Organisation Attribution:** The article explicitly identifies the startup stack as belonging to **DemandWork**. Although the article's author is also identified as a co-founder of OSlash, the stack narrative is explicitly framed around DemandWork Software. To prevent unverified inferential leaps, this stack is attributed to DemandWork rather than OSlash.
+- **Organisation Attribution & Identity Governance:**
+  - The article explicitly identifies the startup stack as belonging to **DemandWork**. Although the article's author is also identified as a co-founder of OSlash, the stack narrative is explicitly framed around DemandWork Software.
+  - To prevent unverified inferential leaps, this stack is attributed to DemandWork rather than OSlash. DemandWork and OSlash are treated as separate entities.
+  - The publisher's website (`saasboomi.org`) is **not** DemandWork's website; `organisation_website` is recorded as `null`.
+  - The source does not independently establish DemandWork's corporate registration or historical India operating presence.
 - **Evidence:** First-party retrospective describing how the early-stage team deployed Airtable to manage customer interactions and early CRM processes, using partner program credits to avoid enterprise software overhead.
-- **Confidence:** `Medium` (authentic retrospective, but historical point-in-time reflection).
-
-### Reclassification of Mixpanel Customer Value Architecture (`sig_mixpanel_mixpanel_001`)
-- The Customer Value Architect posting at Mixpanel (`https://boards.greenhouse.io/mixpanel/jobs/5239102004`) was previously misclassified as a technical implementation reference.
-- **Remediation:** It has been reclassified as a **`Hiring requirement`**. While the job description outlines technical duties advising Indian enterprise clients on event schemas and API ingestion, an open vacancy for a professional services role does not independently verify customer deployment or internal operational stack adoption.
+- **Confidence:** `Medium` (authentic retrospective, but historical point-in-time reflection from early-stage bootstrapping).
 
 ---
 
@@ -162,23 +184,28 @@ This pilot exhibits specific structural biases that must be transparently docume
 
 ---
 
-## 10. Source Maintenance & Operational Considerations
+## 10. Source Maintenance, PII Protocol & Operational Governance
 
-1. **Link Rot Management:** Greenhouse and Lever postings frequently return HTTP 404 or redirect once a role is closed. Research workflows record the initial observation date and capture immutable text excerpts (≤ 300 characters) to preserve provenance.
-2. **Zero Automated Scraping Policy:** Automated crawlers attempting to monitor Greenhouse or Lever boards encounter rate-limiting and violate platform terms. All signals in this dataset were collected via manual public browser observation.
-3. **PII Protection Enforcement:** ATS postings often contain recruiter names or application email addresses. The dataset validator enforces a recursive zero-PII scan rejecting personal names, emails, and phone numbers.
+### Automated Scanner Scope vs. Human Review Protocol:
+1. **Automated Scanner Scope:** The dataset validator (`scripts/validate_public_signals_pilot.js`) executes recursive regex pattern matching across all signals, sources, and evidence records specifically targeting:
+   - Standard email address patterns (`[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}`).
+   - North American and international phone number sequences (`(?:\+?\d{1,3}[-.\s]?)?\(?\d{3}\)?[-.\s]?\d{3}[-.\s]?\d{4}`).
+2. **Human Review for Personal Names:** Regex pattern matching cannot reliably disambiguate proper nouns and personal names from software products, corporate entities, or architectural terms. **Zero-PII compliance regarding recruiter names, hiring manager identities, and individual candidate resumes is enforced exclusively through mandatory human researcher review during source extraction.** No personal names are permitted in signal limitations or evidence excerpts.
+3. **Link Rot Management:** Greenhouse and Lever postings frequently return HTTP 404 or redirect once a role is closed. Research workflows record the initial observation date and capture immutable text excerpts (≤ 300 characters) to preserve provenance.
+4. **Zero Automated Scraping Policy:** Automated crawlers attempting to monitor Greenhouse or Lever boards encounter rate-limiting and violate platform terms. All signals in this dataset were collected via manual public browser observation.
 
 ---
 
 ## 11. Unmapped Product Mentions Outside 30-Product Universe
 
-In accordance with project governance, the following products were observed in public signals but reside outside the current 30-product candidate universe. **No product records were created for them.** They are recorded here for future candidate universe review:
+During manual observation, high-frequency mentions of software products outside the 30-product candidate universe were recorded. In accordance with research governance:
+- **No product records were created** for these tools.
+- A dedicated research document has been established: [`docs/PHASE_1_3_1_UNMAPPED_PRODUCT_MENTIONS.md`](./PHASE_1_3_1_UNMAPPED_PRODUCT_MENTIONS.md).
 
-| Product Name | Category Identified | Context of Mention | Nuance & Boundary |
-|---|---|---|---|
-| **Salesforce** | CRM and Revenue Operations | Observed at Neuron7.ai and Glean Technologies. | Distinguished between core CRM development (Glean) and Field Service / Service Cloud customer delivery (Neuron7.ai). Kept outside the 30-product candidate universe. |
-| **Airtable** | CRM and Revenue Operations | Documented by DemandWork on SaaSBoomi as an early-stage relational CRM database. | Retained as an unmapped product mention; evaluate under future No-Code / Operations tooling expansion. |
-| **Segment (Twilio)** | Customer Data Platform (CDP) | Mentioned in SaaSBoomi startup stack retrospectives as a startup credit recipient. | No verified deployment integration claim is asserted without direct technical evidence. |
+Summary of unmapped products evaluated:
+- **Salesforce:** Observed at Neuron7.ai (client delivery) and Glean Technologies (internal platform development). Excluded from the 30-product universe as an enterprise incumbent.
+- **Airtable:** Observed in DemandWork's SaaSBoomi retrospective. Excluded as a horizontal no-code relational database; DemandWork India location unestablished.
+- **Segment (Twilio):** Mentioned in SaaSBoomi startup credit narrative. Omitted from adoption signals due to lack of deployment evidence; catalogued solely in the unmapped mentions report.
 
 ---
 

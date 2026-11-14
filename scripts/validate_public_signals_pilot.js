@@ -28,6 +28,45 @@ function isValidCalendarDate(dateStr) {
          date.getUTCDate() === day;
 }
 
+/**
+ * Parses canonical taxonomy and enums directly from docs/RESEARCH_DATA_DICTIONARY.md
+ * to ensure single-source-of-truth validation and prevent taxonomy drift.
+ */
+function parseCanonicalDataDictionary(dictPath) {
+  if (!fs.existsSync(dictPath)) {
+    throw new Error(`RESEARCH_DATA_DICTIONARY.md not found at: ${dictPath}`);
+  }
+  const content = fs.readFileSync(dictPath, 'utf8');
+  const lines = content.split(/\r?\n/);
+
+  // 1. Categories from Section 2 table (| # | **Category Name** | ...)
+  const categories = [];
+  for (const line of lines) {
+    const match = line.match(/^\|\s*\d+\s*\|\s*\*\*([^*]+)\*\*\s*\|/);
+    if (match) {
+      categories.push(match[1].trim());
+    }
+  }
+
+  // 2. Field enums from entity specifications
+  function extractFieldEnum(fieldName) {
+    const row = lines.find(l => l.includes(`| \`${fieldName}\` |`));
+    if (!row) return [];
+    const cells = row.split('|').map(c => c.trim());
+    if (cells.length > 4) {
+      return cells[4].split(',').map(v => v.replace(/`/g, '').trim()).filter(Boolean);
+    }
+    return [];
+  }
+
+  return {
+    categories: new Set(categories),
+    sourceCategories: new Set(extractFieldEnum('source_category')),
+    signalTypes: new Set(extractFieldEnum('signal_type')),
+    claimTypes: new Set(extractFieldEnum('claim_type'))
+  };
+}
+
 function validatePilotDataset(baseDir, overrides = {}) {
   const errors = [];
   const warnings = [];
@@ -35,6 +74,7 @@ function validatePilotDataset(baseDir, overrides = {}) {
   const pilotDir = overrides.pilotDir || path.join(baseDir, 'data', 'research', 'public-signals-pilot');
   const batch1Dir = overrides.batch1Dir || path.join(baseDir, 'data', 'research', 'batch-1');
   const sourceRegisterPath = overrides.sourceRegisterPath || path.join(baseDir, 'docs', 'SOURCE_REGISTER.md');
+  const dictPath = overrides.dictPath || path.join(baseDir, 'docs', 'RESEARCH_DATA_DICTIONARY.md');
 
   // 1. Verify existence of required pilot files
   const requiredFiles = ['public_technology_signals.json', 'evidence_sources.json', 'fact_evidence.json'];
@@ -76,52 +116,32 @@ function validatePilotDataset(baseDir, overrides = {}) {
     }
   }
 
-  // Canonical product categories enum from docs/RESEARCH_DATA_DICTIONARY.md (Section 2)
-  const validProductCategories = new Set([
-    'CRM and Revenue Operations',
-    'Prospecting and Enrichment',
-    'Sales Engagement and Outbound',
-    'Marketing Automation and ABM',
-    'Workflow Automation',
-    'Analytics and Attribution'
-  ]);
+  // 3. Parse canonical enums from Data Dictionary (single source of truth)
+  let canonicalEnums;
+  try {
+    canonicalEnums = parseCanonicalDataDictionary(dictPath);
+  } catch (err) {
+    errors.push(`Failed to parse canonical Data Dictionary: ${err.message}`);
+    return { passed: false, errors, warnings };
+  }
 
-  // Valid source categories enum from docs/RESEARCH_DATA_DICTIONARY.md (Entity 7A)
-  const validSourceCategories = new Set([
-    'Official Vendor Info',
-    'Public Adoption Signal',
-    'Public Buyer Pain',
-    'Category Research'
-  ]);
+  const validProductCategories = canonicalEnums.categories;
+  const validSourceCategories = canonicalEnums.sourceCategories;
+  const validSignalTypes = canonicalEnums.signalTypes;
+  const validClaimTypes = canonicalEnums.claimTypes;
 
-  // Valid signal types enum from docs/RESEARCH_DATA_DICTIONARY.md (Entity 6)
-  const validSignalTypes = new Set([
-    'Hiring requirement',
-    'Public customer deployment',
-    'Vendor-reported customer',
-    'Technical implementation reference',
-    'Procurement record',
-    'Other publicly disclosed evidence'
-  ]);
-
-  // Valid claim types enum from docs/RESEARCH_DATA_DICTIONARY.md (Entity 7B + Section 4.3 extension)
-  const validClaimTypes = new Set([
-    'corporate_identity',
-    'pricing_fact',
-    'capability_statement',
-    'technical_specification',
-    'support_sla',
-    'integration_evidence',
-    'regional_billing',
-    'customer_reference',
-    'vendor_engineering_reference',
-    'public_adoption_signal'
-  ]);
+  // Verify that Data Dictionary parsed the expected canonical core
+  if (validProductCategories.size === 0) {
+    errors.push('Data Dictionary Drift: No categories could be parsed from docs/RESEARCH_DATA_DICTIONARY.md');
+  }
+  if (!validClaimTypes.has('public_adoption_signal')) {
+    errors.push("Data Dictionary Drift: 'public_adoption_signal' not found in claim_type enums in docs/RESEARCH_DATA_DICTIONARY.md");
+  }
 
   // Valid confidence levels
   const validConfidence = new Set(['High', 'Medium', 'Low', 'Unknown']);
 
-  // 3. Validate Evidence Sources
+  // 4. Validate Evidence Sources
   const sourceIds = new Set();
   const sourceUrls = new Set();
   const sourceById = new Map();
@@ -165,7 +185,7 @@ function validatePilotDataset(baseDir, overrides = {}) {
     }
   }
 
-  // 4. Validate Public Signals
+  // 5. Validate Public Signals
   const signalIds = new Set();
   const organisations = new Set();
   const signalTypesObserved = new Set();
@@ -187,8 +207,12 @@ function validatePilotDataset(baseDir, overrides = {}) {
       organisations.add(sig.organisation_name);
     }
 
-    if (!sig.organisation_website || !sig.organisation_website.startsWith('https://')) {
-      errors.push(`Signal ${sig.signal_id} has invalid organisation_website: ${sig.organisation_website}`);
+    // Permit null for organisation_website when entity website is unverified (e.g. DemandWork);
+    // if non-null, validate that it is an https URL.
+    if (sig.organisation_website !== null) {
+      if (typeof sig.organisation_website !== 'string' || !sig.organisation_website.startsWith('https://')) {
+        errors.push(`Signal ${sig.signal_id} has invalid organisation_website: ${sig.organisation_website}`);
+      }
     }
 
     if (!validSignalTypes.has(sig.signal_type)) {
@@ -236,7 +260,7 @@ function validatePilotDataset(baseDir, overrides = {}) {
     }
   }
 
-  // 5. Validate Fact Evidence
+  // 6. Validate Fact Evidence
   const evidenceIds = new Set();
   const signalsWithEvidence = new Set();
 
@@ -306,7 +330,7 @@ function validatePilotDataset(baseDir, overrides = {}) {
     }
   }
 
-  // 6. Zero PII verification (ignore URLs so numeric IDs in paths do not trigger false phone flags)
+  // 7. Automated Email & Phone Pattern Scan (Note: Personal names are governed by human review)
   const emailRegex = /[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g;
   const phoneRegex = /(?:\+?\d{1,3}[-.\s]?)?\(?\d{3}\)?[-.\s]?\d{3}[-.\s]?\d{4}/g;
 
@@ -327,7 +351,7 @@ function validatePilotDataset(baseDir, overrides = {}) {
   scanPii(sources, 'evidence_sources.json');
   scanPii(evidence, 'fact_evidence.json');
 
-  // 7. Verify Batch 1 files are untouched and present
+  // 8. Verify Batch 1 files are untouched and present
   const batch1Files = ['vendors.json', 'products.json', 'pricing_plans.json', 'integrations.json', 'india_suitability.json', 'evidence_sources.json', 'fact_evidence.json'];
   for (const b of batch1Files) {
     if (!fs.existsSync(path.join(batch1Dir, b))) {
@@ -335,7 +359,7 @@ function validatePilotDataset(baseDir, overrides = {}) {
     }
   }
 
-  // 8. Cohort thresholds
+  // 9. Cohort thresholds
   if (signals.length < 8) {
     errors.push(`Pilot cohort target unmet: minimum 8 signals required, found ${signals.length}`);
   }
@@ -381,4 +405,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { validatePilotDataset };
+module.exports = { validatePilotDataset, parseCanonicalDataDictionary };

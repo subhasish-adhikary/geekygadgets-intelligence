@@ -1,10 +1,11 @@
 # Research Data Dictionary & Schema Specification
 
 **Document:** `docs/RESEARCH_DATA_DICTIONARY.md`  
-**Phase:** Phase 1.1: Public-Source-First Research Foundation  
-**Version:** 1.4.0 (Eight-Dimension India Suitability & Legal Entity Evidence Expansion)  
+**Phase:** Phase 1.3.1: Public Technology Adoption Signals Pilot  
+**Version:** 1.4.1 (Public Adoption Signal Claim Type Research Extension)  
 **Date Established:** 13 November 2026  
-**Status:** Draft for Review (PR #5 — Phase 1.1 Final Review)  
+**Last Updated:** 14 November 2026  
+**Status:** Additive Research Schema Update Awaiting Review (PR #10 — Phase 1.3.1 Adoption Signals Pilot)  
 **Scope:** Defines the minimum practical research data schema, entity structures, field definitions, allowed values, validation constraints, and evidence attribution standards for GeekyGadgets Intelligence.
 
 ---
@@ -297,3 +298,14 @@ When executing research and populating sample or production datasets, researcher
 3. **No Phantom Integrations:** A record in `integrations` with `integration_type = 'Native integration'` must cite an official vendor documentation page or in-app integration manual. Mere API availability does not permit this tag.
 4. **Zero-PII Compliance:** Any public signal record containing personal names (e.g. "Job posted by John Doe, Head of Growth"), direct personal contact emails (`john@company.com`), or candidate resumes will be rejected and purged.
 5. **Temporal Freshness:** All evidence records must include a `verified_at` timestamp. Facts older than 180 days must be queued for automated or manual re-verification.
+
+---
+
+## 6. Document Revision History
+
+| Version | Date | Phase / Milestone | Changes & Governance Notes |
+|---|---|---|---|
+| `1.0.0` | 10 Nov 2026 | Phase 1.1 Foundation | Initial research schema specification covering six core entities and evidence model. |
+| `1.4.0` | 13 Nov 2026 | PR #5 / Batch 1 Scope | Expanded eight-dimension India-market suitability attributes and nested legal entity evidence structures. |
+| `1.4.1` | 14 Nov 2026 | PR #10 / Phase 1.3.1 Pilot | Additive research-schema extension adding `public_adoption_signal` to `claim_type` enum (Entity 7B) with dedicated Section 4.3 specification; distinguishes observable public hiring/competency signals from verified internal stack deployment. Awaiting final acceptance via PR #10. |
+

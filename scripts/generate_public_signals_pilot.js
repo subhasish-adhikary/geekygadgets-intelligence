@@ -28,7 +28,7 @@ const evidenceSources = [
     source_permission_status: 'approved_manual_only',
     exact_source_url: 'https://jobs.lever.co/Sprinto/bf5d036b-62ae-41d4-873c-6df3d2f69dce',
     accessed_on: '2026-11-13',
-    notes: 'Public job posting for BDR Manager at Sprinto in Bengaluru, India requiring comfort with HubSpot and outbound sequencing tools.'
+    notes: 'Public job posting for BDR Manager at Sprinto in Bengaluru, India requiring comfort with HubSpot (edition unspecified) and outbound sequencing tools.'
   },
   {
     source_id: 'src_sig_lever_neuron7_solarch',
@@ -55,7 +55,7 @@ const evidenceSources = [
     source_permission_status: 'approved_manual_only',
     exact_source_url: 'https://boards.greenhouse.io/opswat/jobs/4412958004',
     accessed_on: '2026-11-13',
-    notes: 'Public job posting for Marketing Operations Coordinator at OPSWAT in India specifying marketing asset management and campaign deployment in HubSpot.'
+    notes: 'Public job posting for Marketing Operations Coordinator at OPSWAT in India specifying marketing asset management and campaign deployment in HubSpot (edition unspecified).'
   },
   {
     source_id: 'src_sig_gh_glean_sfdev',
@@ -73,7 +73,7 @@ const evidenceSources = [
     source_permission_status: 'approved_manual_only',
     exact_source_url: 'https://boards.greenhouse.io/mixpanel/jobs/5239102004',
     accessed_on: '2026-11-13',
-    notes: 'Public job posting for Customer Value Architect at Mixpanel in Bengaluru, India describing client architecture advisory and schema design for Mixpanel analytics implementations.'
+    notes: 'Public job posting for Customer Value Architect at Mixpanel in Bengaluru, India describing vendor-side professional services staffing to advise regional clients on Mixpanel SDK schemas and implementation.'
   },
   {
     source_id: 'src_sig_saasboomi_techstack',
@@ -82,7 +82,7 @@ const evidenceSources = [
     source_permission_status: 'approved_manual_only',
     exact_source_url: 'https://saasboomi.org/saas/build/how-we-got-almost-got-every-tool-of-our-saas-stock-free/',
     accessed_on: '2026-11-13',
-    notes: 'Founder-authored technical retrospective published on SaaSBoomi describing DemandWork\'s early-stage startup stack utilizing Airtable for customer interactions and CRM workflows.'
+    notes: 'Founder-authored technical retrospective published on SaaSBoomi describing DemandWork\'s early-stage startup stack utilizing Airtable for customer interactions and CRM workflows via partner perks.'
   }
 ];
 
@@ -96,13 +96,13 @@ const publicTechnologySignals = [
     organisation_name: 'Sprinto',
     organisation_website: 'https://sprinto.com',
     signal_type: 'Hiring requirement',
-    product_name: 'HubSpot CRM',
+    product_name: 'HubSpot (edition unspecified)',
     product_category: 'CRM and Revenue Operations',
     source_url: 'https://jobs.lever.co/Sprinto/bf5d036b-62ae-41d4-873c-6df3d2f69dce',
     source_date: null,
     observation_date: '2026-11-13',
     confidence: 'High',
-    limitations: 'BDR Manager job posting in Bengaluru requires operational comfort with HubSpot and modern outbound sequencing tools; indicates candidate competency expectations and operational tooling, not verified uniform company-wide deployment or enterprise contract status.',
+    limitations: 'BDR Manager job posting in Bengaluru requires operational comfort with HubSpot (edition unspecified) and modern outbound sequencing tools; indicates candidate competency expectations and operational tooling, not verified uniform company-wide deployment or specific edition/contract tier.',
     publication_status: 'Internal only'
   },
   {
@@ -152,13 +152,13 @@ const publicTechnologySignals = [
     organisation_name: 'OPSWAT',
     organisation_website: 'https://www.opswat.com',
     signal_type: 'Hiring requirement',
-    product_name: 'HubSpot CRM',
+    product_name: 'HubSpot (edition unspecified)',
     product_category: 'Marketing Automation and ABM',
     source_url: 'https://boards.greenhouse.io/opswat/jobs/4412958004',
     source_date: null,
     observation_date: '2026-11-13',
     confidence: 'High',
-    limitations: 'Marketing Operations Coordinator posting for India mandates managing email campaigns, landing pages, and lead segmentation within HubSpot; direct evidence of active marketing tool utilization, but does not verify contract tier.',
+    limitations: 'Marketing Operations Coordinator posting for India mandates managing email campaigns, landing pages, and lead segmentation within HubSpot (edition unspecified); direct evidence of operational tool utilization, but does not verify specific edition, Marketing Hub tier, or contract scope.',
     publication_status: 'Internal only'
   },
   {
@@ -186,13 +186,13 @@ const publicTechnologySignals = [
     source_date: null,
     observation_date: '2026-11-13',
     confidence: 'High',
-    limitations: 'Job posting for Customer Value Architect in Bengaluru describes technical architecture implementation duties advising Indian and regional enterprises on Mixpanel tracking schemas and API ingestion; reflects a hiring requirement for technical services / solutions architecture delivery, not verified internal stack adoption or customer deployment.',
+    limitations: 'Customer Value Architect job posting in Bengaluru describes vendor-side professional services / architecture advisory assisting regional enterprise clients with Mixpanel event schemas and API ingestion; this represents a vendor-side technical staffing requirement rather than independent buyer-side internal stack adoption or customer deployment.',
     publication_status: 'Internal only'
   },
   {
     signal_id: 'sig_demandwork_airtable_001',
     organisation_name: 'DemandWork',
-    organisation_website: 'https://saasboomi.org',
+    organisation_website: null,
     signal_type: 'Technical implementation reference',
     product_name: 'Airtable',
     product_category: 'CRM and Revenue Operations',
@@ -200,7 +200,7 @@ const publicTechnologySignals = [
     source_date: '2024-02-12',
     observation_date: '2026-11-13',
     confidence: 'Medium',
-    limitations: 'Founder-authored technical retrospective on SaaSBoomi describes DemandWork\'s early-stage startup stack where Airtable was deployed for managing customer interactions and CRM workflows via community partner perks; authentic implementation reference, but represents historical early-stage snapshot rather than current enterprise deployment.',
+    limitations: 'Founder-authored technical retrospective on SaaSBoomi describes DemandWork\'s early-stage startup stack where Airtable was deployed for customer interactions and CRM workflows via community partner perks; authentic implementation reference, but represents historical early-stage snapshot. Publisher website (saasboomi.org) is not DemandWork\'s website; source does not independently establish DemandWork\'s historical India operating presence or continuity with current entities.',
     publication_status: 'Internal only'
   }
 ];
@@ -215,7 +215,7 @@ const factEvidence = [
     entity_id: 'sig_sprinto_hubspot_001',
     field_name: 'technology_adoption_signal',
     claim_type: 'public_adoption_signal',
-    claim_value: 'Sprinto hiring for BDR Manager in Bengaluru explicitly requires operational comfort with HubSpot and modern outbound sequencing tools.',
+    claim_value: 'Sprinto hiring for BDR Manager in Bengaluru explicitly requires operational comfort with HubSpot (edition unspecified) and modern outbound sequencing tools.',
     source_id: 'src_sig_lever_sprinto_bdrmgr',
     evidence_excerpt: 'Requirements include managing outbound pipeline execution and demonstrating operational comfort with HubSpot and modern sales engagement and sequencing platforms.',
     verified_at: '2026-11-13',
@@ -267,7 +267,7 @@ const factEvidence = [
     entity_id: 'sig_opswat_hubspot_001',
     field_name: 'technology_adoption_signal',
     claim_type: 'public_adoption_signal',
-    claim_value: 'OPSWAT hiring for Marketing Operations Coordinator in India specifies day-to-day campaign deployment and asset management in HubSpot.',
+    claim_value: 'OPSWAT hiring for Marketing Operations Coordinator in India specifies day-to-day campaign deployment and asset management in HubSpot (edition unspecified).',
     source_id: 'src_sig_gh_opswat_mktgops',
     evidence_excerpt: 'Primary Responsibilities: Day-to-day management and orchestration of marketing assets using HubSpot. Build landing pages, email workflows, and sync lead data to sales CRM.',
     verified_at: '2026-11-13',
@@ -293,7 +293,7 @@ const factEvidence = [
     entity_id: 'sig_mixpanel_mixpanel_001',
     field_name: 'technology_adoption_signal',
     claim_type: 'public_adoption_signal',
-    claim_value: 'Mixpanel hiring for Customer Value Architect in Bengaluru details client architecture advisory on Mixpanel SDK implementation and schema design.',
+    claim_value: 'Mixpanel hiring for Customer Value Architect in Bengaluru represents vendor-side professional services staffing to advise regional clients on Mixpanel SDK schema design and implementation.',
     source_id: 'src_sig_gh_mixpanel_cva',
     evidence_excerpt: 'Partner with customer product, engineering, and data teams across India to architect Mixpanel implementations, define event data schemas, and integrate analytics APIs into client web/mobile stacks.',
     verified_at: '2026-11-13',

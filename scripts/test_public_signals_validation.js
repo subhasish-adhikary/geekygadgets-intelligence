@@ -8,14 +8,16 @@
  *
  * Verifies that validatePilotDataset catches negative anomalies, schema deviations,
  * taxonomy misalignments, date errors, linkage mismatches, and PII leaks.
+ * Includes canonical taxonomy drift protection against docs/RESEARCH_DATA_DICTIONARY.md.
  */
 
 const fs = require('fs');
 const path = require('path');
-const { validatePilotDataset } = require('./validate_public_signals_pilot');
+const { validatePilotDataset, parseCanonicalDataDictionary } = require('./validate_public_signals_pilot');
 
 const baseDir = path.resolve(__dirname, '..');
 const pilotDir = path.join(baseDir, 'data', 'research', 'public-signals-pilot');
+const dictPath = path.join(baseDir, 'docs', 'RESEARCH_DATA_DICTIONARY.md');
 
 function loadCanonical() {
   return {
@@ -65,6 +67,67 @@ if (!baseline.passed) {
   process.exit(1);
 }
 console.log('✓ Baseline check PASSED: Canonical public signals pilot dataset is valid with 0 errors.\n');
+
+// 0. Taxonomy Drift Protection Tests
+totalTests++;
+try {
+  const enums = parseCanonicalDataDictionary(dictPath);
+  const expectedCategories = [
+    'CRM and Revenue Operations',
+    'Prospecting and Enrichment',
+    'Sales Engagement and Outbound',
+    'Marketing Automation and ABM',
+    'Workflow Automation',
+    'Analytics and Attribution'
+  ];
+  const expectedSourceCategories = [
+    'Official Vendor Info',
+    'Public Adoption Signal',
+    'Public Buyer Pain',
+    'Category Research'
+  ];
+  const expectedClaimTypes = [
+    'corporate_identity',
+    'pricing_fact',
+    'capability_statement',
+    'technical_specification',
+    'support_sla',
+    'integration_evidence',
+    'regional_billing',
+    'customer_reference',
+    'vendor_engineering_reference',
+    'public_adoption_signal'
+  ];
+
+  let driftFound = false;
+  for (const cat of expectedCategories) {
+    if (!enums.categories.has(cat)) {
+      console.error(`Taxonomy Drift: Category missing from Data Dictionary: ${cat}`);
+      driftFound = true;
+    }
+  }
+  for (const sc of expectedSourceCategories) {
+    if (!enums.sourceCategories.has(sc)) {
+      console.error(`Taxonomy Drift: Source category missing from Data Dictionary: ${sc}`);
+      driftFound = true;
+    }
+  }
+  for (const ct of expectedClaimTypes) {
+    if (!enums.claimTypes.has(ct)) {
+      console.error(`Taxonomy Drift: Claim type missing from Data Dictionary: ${ct}`);
+      driftFound = true;
+    }
+  }
+
+  if (driftFound) {
+    console.error('✗ [FAIL] Test 0: Canonical taxonomy drift detected in Data Dictionary parsing');
+  } else {
+    console.log('✓ [PASS] Test 0: Canonical taxonomy drift protection verified against docs/RESEARCH_DATA_DICTIONARY.md');
+    passedTests++;
+  }
+} catch (err) {
+  console.error(`✗ [FAIL] Test 0: Exception during taxonomy drift check: ${err.message}`);
+}
 
 // 1. Invalid Category: Legacy "Workflow Automation and Integration"
 runTest(
@@ -120,7 +183,7 @@ runTest(
   "invalid claim_type: 'adoption_signal'"
 );
 
-// 6b. Non-adoption claim type on public signal evidence (e.g. pricing_fact)
+// 6b. Non-adoption claim type on public signal evidence (pricing_fact)
 runTest(
   'Test 6b: Non-adoption claim type on public signal evidence (pricing_fact)',
   (data) => {
@@ -294,6 +357,15 @@ runTest(
     data.evidence = data.evidence.filter(e => e.entity_id !== droppedSigId);
   },
   'minimum 8 signals required'
+);
+
+// 25. Invalid non-null organisation_website (non-https)
+runTest(
+  'Test 25: Invalid non-null organisation_website (http://)',
+  (data) => {
+    data.signals[0].organisation_website = 'http://sprinto.com';
+  },
+  'has invalid organisation_website'
 );
 
 console.log('\n=== Regression Test Results ===');
