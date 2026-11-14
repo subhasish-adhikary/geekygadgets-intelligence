@@ -1,0 +1,150 @@
+[
+  {
+    "product_id": "prod_zoho_crm",
+    "vendor_id": "ven_zoho",
+    "product_name": "Zoho CRM",
+    "slug": "zoho-crm",
+    "primary_category": "CRM and Revenue Operations",
+    "secondary_category": [
+      "pipeline-management",
+      "sales-automation",
+      "omnichannel-communication"
+    ],
+    "product_url": "https://www.zoho.com/crm/",
+    "product_description": "Cloud-based CRM software enabling lead lifecycle management, automated deal pipelines, omnichannel communications, and customizable workflow rules for B2B sales teams.",
+    "primary_use_cases": [
+      "Omnichannel lead and deal management",
+      "Sales process automation and blueprints",
+      "Contact and account pipeline governance",
+      "Revenue analytics and sales forecasting"
+    ],
+    "target_customer_segments": [
+      "Startup",
+      "Growth",
+      "Mid-Market",
+      "Enterprise"
+    ],
+    "deployment_type": "Cloud / SaaS",
+    "API_status": "Documented Public API",
+    "free_plan_status": "Available",
+    "trial_status": "Free Trial Available"
+  },
+  {
+    "product_id": "prod_apollo",
+    "vendor_id": "ven_apollo",
+    "product_name": "Apollo.io",
+    "slug": "apollo",
+    "primary_category": "Prospecting and Enrichment",
+    "secondary_category": [
+      "contact-data",
+      "waterfall-enrichment",
+      "sales-engagement"
+    ],
+    "product_url": "https://www.apollo.io/",
+    "product_description": "B2B sales intelligence and engagement platform combining a verified contact database, automated waterfall enrichment, omnichannel sequences, and sales execution workflows.",
+    "primary_use_cases": [
+      "B2B contact search and firmographic filtering",
+      "Automated email and phone enrichment",
+      "Outbound email sequences and task tracking",
+      "CRM contact synchronization and hygiene"
+    ],
+    "target_customer_segments": [
+      "Startup",
+      "Growth",
+      "Mid-Market",
+      "Agency"
+    ],
+    "deployment_type": "Cloud / SaaS",
+    "API_status": "Documented Public API",
+    "free_plan_status": "Available",
+    "trial_status": "Free Trial Available"
+  },
+  {
+    "product_id": "prod_smartlead",
+    "vendor_id": "ven_smartlead",
+    "product_name": "Smartlead.ai",
+    "slug": "smartlead",
+    "primary_category": "Sales Engagement and Outbound",
+    "secondary_category": [
+      "cold-email",
+      "email-warmup",
+      "mailbox-rotation"
+    ],
+    "product_url": "https://www.smartlead.ai/",
+    "product_description": "Cold outbound email software featuring unlimited sender account warmup, automated multi-mailbox deliverability rotation, unified inbox management, and API integrations.",
+    "primary_use_cases": [
+      "Multi-inbox cold email deliverability and warmup",
+      "Automated sender rotation across domains",
+      "Centralized master inbox for client reply triage",
+      "API-driven outbound campaign management"
+    ],
+    "target_customer_segments": [
+      "Growth",
+      "Agency",
+      "Mid-Market"
+    ],
+    "deployment_type": "Cloud / SaaS",
+    "API_status": "Documented Public API",
+    "free_plan_status": "Unavailable",
+    "trial_status": "Free Trial Available"
+  },
+  {
+    "product_id": "prod_customerio",
+    "vendor_id": "ven_customerio",
+    "product_name": "Customer.io",
+    "slug": "customer-io",
+    "primary_category": "Marketing Automation and ABM",
+    "secondary_category": [
+      "lifecycle-messaging",
+      "behavioral-marketing",
+      "customer-journeys"
+    ],
+    "product_url": "https://customer.io/",
+    "product_description": "Automated messaging and customer engagement platform enabling data-driven behavioural email, push notifications, in-app messaging, and visual journey orchestration for product teams.",
+    "primary_use_cases": [
+      "Behavioral event-driven lifecycle email campaigns",
+      "Multi-channel messaging across email, SMS, and push",
+      "Visual user journey mapping and automated onboarding",
+      "Data-driven audience segmentation and cohorts"
+    ],
+    "target_customer_segments": [
+      "Growth",
+      "Scaleup",
+      "Mid-Market"
+    ],
+    "deployment_type": "Cloud / SaaS",
+    "API_status": "Documented Public API",
+    "free_plan_status": "Unavailable",
+    "trial_status": "Free Trial Available"
+  },
+  {
+    "product_id": "prod_make",
+    "vendor_id": "ven_make",
+    "product_name": "Make",
+    "slug": "make",
+    "primary_category": "Workflow Automation",
+    "secondary_category": [
+      "ipaas",
+      "webhook-routing",
+      "no-code-integration"
+    ],
+    "product_url": "https://www.make.com/en",
+    "product_description": "Visual integration and workflow automation platform enabling users to connect applications, route webhook events, transform data structures, and automate complex multi-step processes.",
+    "primary_use_cases": [
+      "Visual multi-app workflow automation",
+      "Real-time webhook routing and JSON transformation",
+      "Error handling, router branching, and data filtering",
+      "Scenario scheduling and platform API automation"
+    ],
+    "target_customer_segments": [
+      "Startup",
+      "Growth",
+      "Agency",
+      "Enterprise"
+    ],
+    "deployment_type": "Cloud / SaaS",
+    "API_status": "Documented Public API",
+    "free_plan_status": "Available",
+    "trial_status": "Free Trial Available"
+  }
+]

@@ -1,0 +1,99 @@
+[
+  {
+    "vendor_id": "ven_zoho",
+    "vendor_name": "Zoho Corporation Pvt. Ltd.",
+    "official_website": "https://www.zoho.com/",
+    "headquarters_country": "India",
+    "company_type": "Bootstrapped",
+    "vendor_status": "Active",
+    "associated_legal_entities": [
+      {
+        "entity_name": "Zoho Corporation Pvt. Ltd.",
+        "jurisdiction": "India",
+        "registered_address": "Estella IT Park, Garuda Blossom, Vallancheri, Chengalpattu, Tamil Nadu 603202, India",
+        "evidence_reference": "evd_batch2_zoho_legal_in"
+      },
+      {
+        "entity_name": "Zoho Corporation",
+        "jurisdiction": "United States",
+        "registered_address": "4141 Hacienda Drive, Pleasanton, CA 94588, USA",
+        "evidence_reference": "evd_batch2_zoho_legal_us"
+      }
+    ],
+    "source_reference": "evd_batch2_zoho_corp_primary"
+  },
+  {
+    "vendor_id": "ven_apollo",
+    "vendor_name": "ZenProspect, Inc. dba Apollo.io",
+    "official_website": "https://www.apollo.io/",
+    "headquarters_country": "United States",
+    "company_type": "Private / VC-backed",
+    "vendor_status": "Active",
+    "associated_legal_entities": [
+      {
+        "entity_name": "ZenProspect, Inc.",
+        "jurisdiction": "United States",
+        "registered_address": "580 California St, Suite 400, San Francisco, CA 94104, USA",
+        "evidence_reference": "evd_batch2_apollo_legal_us"
+      }
+    ],
+    "source_reference": "evd_batch2_apollo_corp_primary"
+  },
+  {
+    "vendor_id": "ven_smartlead",
+    "vendor_name": "521 Products Pty Ltd",
+    "official_website": "https://www.smartlead.ai/",
+    "headquarters_country": "Australia",
+    "company_type": "Bootstrapped",
+    "vendor_status": "Active",
+    "associated_legal_entities": [
+      {
+        "entity_name": "521 Products Pty Ltd",
+        "jurisdiction": "Australia",
+        "registered_address": "Suite 1A, Level 2, 802 Pacific Highway, Gordon NSW 2072, Australia",
+        "evidence_reference": "evd_batch2_smartlead_legal_au"
+      }
+    ],
+    "source_reference": "evd_batch2_smartlead_corp_primary"
+  },
+  {
+    "vendor_id": "ven_customerio",
+    "vendor_name": "Peaberry Software, Inc. dba Customer.io",
+    "official_website": "https://customer.io/",
+    "headquarters_country": "United States",
+    "company_type": "Private / VC-backed",
+    "vendor_status": "Active",
+    "associated_legal_entities": [
+      {
+        "entity_name": "Peaberry Software, Inc.",
+        "jurisdiction": "United States",
+        "registered_address": "921 SW Washington Street, Suite 820, Portland, OR 97205, USA",
+        "evidence_reference": "evd_batch2_customerio_legal_us"
+      }
+    ],
+    "source_reference": "evd_batch2_customerio_corp_primary"
+  },
+  {
+    "vendor_id": "ven_make",
+    "vendor_name": "Celonis SE",
+    "official_website": "https://www.make.com/en",
+    "headquarters_country": "Germany",
+    "company_type": "Private / VC-backed",
+    "vendor_status": "Active",
+    "associated_legal_entities": [
+      {
+        "entity_name": "Celonis SE",
+        "jurisdiction": "Germany",
+        "registered_address": "Theresienstr. 6, 80333 Munich, Germany",
+        "evidence_reference": "evd_batch2_make_legal_de"
+      },
+      {
+        "entity_name": "Integromat s.r.o.",
+        "jurisdiction": "Czech Republic",
+        "registered_address": "Novakovych 434/39, 180 00 Prague 8, Czech Republic",
+        "evidence_reference": "evd_batch2_make_legal_cz"
+      }
+    ],
+    "source_reference": "evd_batch2_make_corp_primary"
+  }
+]

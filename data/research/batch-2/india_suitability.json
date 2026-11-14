@@ -1,0 +1,112 @@
+[
+  {
+    "product_id": "prod_zoho_crm",
+    "legal_contracting_entity": "Zoho Corporation Pvt. Ltd.",
+    "INR_billing_status": "confirmed",
+    "GST_invoice_status": "confirmed",
+    "support_region": "India / Asia-Pacific (Chennai support center)",
+    "support_hours": "24x5 IST standard business support (Monday to Friday)",
+    "India_data_coverage": "High (Direct local registers)",
+    "data_residency_options": "In-country data centers in Chennai and Mumbai, India",
+    "local_availability": "Direct Indian Legal Entity",
+    "evidence_reference": "evd_batch2_zohocrm_ind_primary",
+    "evidence_references": [
+      "evd_batch2_zohocrm_ind_entity",
+      "evd_batch2_zohocrm_ind_inr",
+      "evd_batch2_zohocrm_ind_gst",
+      "evd_batch2_zohocrm_ind_region",
+      "evd_batch2_zohocrm_ind_hours",
+      "evd_batch2_zohocrm_ind_coverage",
+      "evd_batch2_zohocrm_ind_residency",
+      "evd_batch2_zohocrm_ind_availability"
+    ]
+  },
+  {
+    "product_id": "prod_apollo",
+    "legal_contracting_entity": "ZenProspect, Inc.",
+    "INR_billing_status": "unknown",
+    "GST_invoice_status": "unknown",
+    "support_region": "Global / North America",
+    "support_hours": "Standard US business hours (Monday to Friday, 9am - 5pm EST/PST)",
+    "India_data_coverage": "Moderate (Global aggregation with India samples)",
+    "data_residency_options": "United States (AWS US-East/West multi-tenant cloud)",
+    "local_availability": "Cross-border SaaS (Foreign Entity)",
+    "evidence_reference": "evd_batch2_apollo_ind_primary",
+    "evidence_references": [
+      "evd_batch2_apollo_ind_entity",
+      "evd_batch2_apollo_ind_inr",
+      "evd_batch2_apollo_ind_gst",
+      "evd_batch2_apollo_ind_region",
+      "evd_batch2_apollo_ind_hours",
+      "evd_batch2_apollo_ind_coverage",
+      "evd_batch2_apollo_ind_residency",
+      "evd_batch2_apollo_ind_availability"
+    ]
+  },
+  {
+    "product_id": "prod_smartlead",
+    "legal_contracting_entity": "521 Products Pty Ltd",
+    "INR_billing_status": "unknown",
+    "GST_invoice_status": "unknown",
+    "support_region": "Global / Asia-Pacific (Australia)",
+    "support_hours": "24x5 online support (Monday to Friday)",
+    "India_data_coverage": "Not applicable",
+    "data_residency_options": "United States / Global multi-tenant cloud (AWS)",
+    "local_availability": "Cross-border SaaS (Foreign Entity)",
+    "evidence_reference": "evd_batch2_smartlead_ind_primary",
+    "evidence_references": [
+      "evd_batch2_smartlead_ind_entity",
+      "evd_batch2_smartlead_ind_inr",
+      "evd_batch2_smartlead_ind_gst",
+      "evd_batch2_smartlead_ind_region",
+      "evd_batch2_smartlead_ind_hours",
+      "evd_batch2_smartlead_ind_coverage",
+      "evd_batch2_smartlead_ind_residency",
+      "evd_batch2_smartlead_ind_availability"
+    ]
+  },
+  {
+    "product_id": "prod_customerio",
+    "legal_contracting_entity": "Peaberry Software, Inc.",
+    "INR_billing_status": "unknown",
+    "GST_invoice_status": "unknown",
+    "support_region": "Global distributed support (Americas, EMEA, APAC)",
+    "support_hours": "24x5 global business hours coverage (Sunday 6pm EST to Friday 8pm EST)",
+    "India_data_coverage": "Not applicable",
+    "data_residency_options": "United States and European Union regional data centers",
+    "local_availability": "Cross-border SaaS (Foreign Entity)",
+    "evidence_reference": "evd_batch2_customerio_ind_primary",
+    "evidence_references": [
+      "evd_batch2_customerio_ind_entity",
+      "evd_batch2_customerio_ind_inr",
+      "evd_batch2_customerio_ind_gst",
+      "evd_batch2_customerio_ind_region",
+      "evd_batch2_customerio_ind_hours",
+      "evd_batch2_customerio_ind_coverage",
+      "evd_batch2_customerio_ind_residency",
+      "evd_batch2_customerio_ind_availability"
+    ]
+  },
+  {
+    "product_id": "prod_make",
+    "legal_contracting_entity": "Celonis SE",
+    "INR_billing_status": "unknown",
+    "GST_invoice_status": "unknown",
+    "support_region": "Europe / Americas (Celonis SE / Integromat)",
+    "support_hours": "Standard European business hours (Monday to Friday, 9am - 5pm CET)",
+    "India_data_coverage": "Not applicable",
+    "data_residency_options": "United States and European Union hosting zones (AWS)",
+    "local_availability": "Cross-border SaaS (Foreign Entity)",
+    "evidence_reference": "evd_batch2_make_ind_primary",
+    "evidence_references": [
+      "evd_batch2_make_ind_entity",
+      "evd_batch2_make_ind_inr",
+      "evd_batch2_make_ind_gst",
+      "evd_batch2_make_ind_region",
+      "evd_batch2_make_ind_hours",
+      "evd_batch2_make_ind_coverage",
+      "evd_batch2_make_ind_residency",
+      "evd_batch2_make_ind_availability"
+    ]
+  }
+]

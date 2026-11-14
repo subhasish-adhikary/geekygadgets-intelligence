@@ -1,0 +1,360 @@
+#!/usr/bin/env node
+/* eslint-disable @typescript-eslint/no-require-imports */
+
+/**
+ * Automated Negative Regression Test Suite for Batch 2 Research Validation.
+ * Repository: subhasish-adhikary/geekygadgets-intelligence
+ *
+ * Tests all corruption scenarios plus additional integrity checks
+ * against isolated temporary dataset copies without touching the working data.
+ */
+
+const fs = require('fs');
+const path = require('path');
+const os = require('os');
+const { validateDataset } = require('./validate_batch_2_research');
+
+const baseDir = path.join(__dirname, '..');
+const canonicalDir = path.join(baseDir, 'data', 'research', 'batch-2');
+const sourceRegisterPath = path.join(baseDir, 'docs', 'SOURCE_REGISTER.md');
+
+console.log('=== Running Batch 2 Research Validation Regression Test Suite ===\n');
+
+// 1. Verify that canonical dataset passes cleanly
+const baselineResult = validateDataset(canonicalDir, sourceRegisterPath);
+if (!baselineResult.passed) {
+  console.error('CRITICAL: Canonical dataset failed baseline validation!');
+  baselineResult.errors.forEach(e => console.error(`  - ${e}`));
+  process.exit(1);
+}
+console.log('✓ Baseline check PASSED: Canonical dataset is valid with 0 errors.\n');
+
+// Setup isolated temporary directory for negative testing
+const tempRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'batch2-regression-'));
+
+let passedTests = 0;
+let failedTests = 0;
+
+function runNegativeTest(testId, description, modifierFn, expectedErrorMatcher) {
+  const caseDir = path.join(tempRoot, `case-${testId}`);
+  fs.mkdirSync(caseDir, { recursive: true });
+
+  const requiredFiles = [
+    'vendors.json',
+    'products.json',
+    'pricing_plans.json',
+    'integrations.json',
+    'india_suitability.json',
+    'evidence_sources.json',
+    'fact_evidence.json'
+  ];
+
+  // Load fresh copies of all files
+  const data = {};
+  for (const f of requiredFiles) {
+    data[f] = JSON.parse(fs.readFileSync(path.join(canonicalDir, f), 'utf8'));
+  }
+
+  // Apply corruption
+  modifierFn(data);
+
+  // Write modified dataset
+  for (const f of requiredFiles) {
+    fs.writeFileSync(path.join(caseDir, f), JSON.stringify(data[f], null, 2), 'utf8');
+  }
+
+  // Run validation on corrupted copy
+  const result = validateDataset(caseDir, sourceRegisterPath);
+
+  if (result.passed) {
+    console.error(`✗ [FAIL] Test ${testId}: ${description} - Validator incorrectly ACCEPTED corrupted dataset!`);
+    failedTests++;
+    return;
+  }
+
+  const matched = result.errors.some(err => {
+    if (typeof expectedErrorMatcher === 'string') {
+      return err.toLowerCase().includes(expectedErrorMatcher.toLowerCase());
+    } else if (expectedErrorMatcher instanceof RegExp) {
+      return expectedErrorMatcher.test(err);
+    }
+    return false;
+  });
+
+  if (!matched) {
+    console.error(`✗ [FAIL] Test ${testId}: ${description} - Rejected, but did not match expected error pattern.`);
+    console.error(`  Expected: ${expectedErrorMatcher}`);
+    console.error(`  Actual errors:`);
+    result.errors.forEach(e => console.error(`    - ${e}`));
+    failedTests++;
+  } else {
+    console.log(`✓ [PASS] Test ${testId}: ${description}`);
+    passedTests++;
+  }
+}
+
+try {
+  // Scenario 1: Changing a pricing plan price without updating matching evidence
+  runNegativeTest(
+    1,
+    'Changing a pricing plan price without updating matching evidence',
+    (data) => {
+      const plan = data['pricing_plans.json'].find(p => p.pricing_id === 'prc_zohocrm_standard_monthly');
+      plan.listed_price = 45.0;
+    },
+    /Price mismatch|listed_price/i
+  );
+
+  // Scenario 2: Changing a Pricing evidence claim value without matching the pricing record
+  runNegativeTest(
+    2,
+    'Changing a Pricing evidence claim value without matching the pricing record',
+    (data) => {
+      const evd = data['fact_evidence.json'].find(e => e.entity_id === 'prc_zohocrm_standard_monthly');
+      evd.claim_value = 'Standard (Monthly) is listed at $99.00 USD (Monthly).';
+    },
+    /Price claim mismatch|Price mismatch/i
+  );
+
+  // Scenario 3: Changing India support hours without updating supporting evidence
+  runNegativeTest(
+    3,
+    'Changing India support hours without updating supporting evidence',
+    (data) => {
+      const ind = data['india_suitability.json'].find(i => i.product_id === 'prod_zoho_crm');
+      ind.support_hours = '24x7 round-the-clock emergency support';
+    },
+    /India suitability dimension 'support_hours' mismatch/i
+  );
+
+  // Scenario 4: Reusing duplicate India evidence references within a product
+  runNegativeTest(
+    4,
+    'Reusing duplicate India evidence references within a product',
+    (data) => {
+      const ind = data['india_suitability.json'].find(i => i.product_id === 'prod_zoho_crm');
+      ind.evidence_references[1] = ind.evidence_references[0];
+    },
+    /Duplicate evidence references detected/i
+  );
+
+  // Scenario 5: Changing integration directionality without updating evidence
+  runNegativeTest(
+    5,
+    'Changing integration directionality without updating evidence',
+    (data) => {
+      const intg = data['integrations.json'].find(i => i.integration_id === 'int_zohocrm_google_workspace');
+      intg.directionality = 'Inbound';
+    },
+    /directionality 'Inbound' is not reflected in evidence/i
+  );
+
+  // Scenario 6: Changing target customer segments without updating product evidence
+  runNegativeTest(
+    6,
+    'Changing target customer segments without updating product evidence',
+    (data) => {
+      const prod = data['products.json'].find(p => p.product_id === 'prod_smartlead');
+      prod.target_customer_segments.push('Enterprise');
+    },
+    /target_customer_segments evidence claim mismatch|customer segment/i
+  );
+
+  // Scenario 7: Breaking a nested legal-entity evidence reference
+  runNegativeTest(
+    7,
+    'Breaking a nested legal-entity evidence reference',
+    (data) => {
+      const ven = data['vendors.json'].find(v => v.vendor_id === 'ven_zoho');
+      ven.associated_legal_entities[0].evidence_reference = 'evd_nonexistent_legal_ref';
+    },
+    /Broken nested legal-entity evidence reference/i
+  );
+
+  // Scenario 8: Replacing a pricing source with an unregistered hostname
+  runNegativeTest(
+    8,
+    'Replacing a pricing source with an unregistered hostname',
+    (data) => {
+      const plan = data['pricing_plans.json'][0];
+      plan.pricing_source = 'https://unregistered-pricing-tracker.org/plans';
+    },
+    /is not registered in docs\/SOURCE_REGISTER\.md/i
+  );
+
+  // Scenario 9: Changing source category to one that differs from the Source Register
+  runNegativeTest(
+    9,
+    'Changing source category to one that differs from the Source Register',
+    (data) => {
+      const src = data['evidence_sources.json'].find(s => s.source_id === 'src_batch2_zoho_corporate');
+      src.source_category = 'Category Research';
+    },
+    /does not match registered category/i
+  );
+
+  // Scenario 10: Adding duplicate Pricing evidence records for an existing pricing plan
+  runNegativeTest(
+    10,
+    'Adding duplicate Pricing evidence records for an existing pricing plan',
+    (data) => {
+      const originalEvd = data['fact_evidence.json'].find(e => e.entity_id === 'prc_zohocrm_free');
+      const dup = { ...originalEvd, evidence_id: 'evd_batch2_zohocrm_prc_free_dup' };
+      data['fact_evidence.json'].push(dup);
+    },
+    /Duplicate Pricing evidence records/i
+  );
+
+  // Scenario 11: Missing evidence for a pricing plan
+  runNegativeTest(
+    11,
+    'Missing evidence for a pricing plan',
+    (data) => {
+      data['fact_evidence.json'] = data['fact_evidence.json'].filter(e => e.entity_id !== 'prc_zohocrm_free');
+    },
+    /lacks corresponding Pricing evidence record/i
+  );
+
+  // Scenario 12: Invalid foreign key in product.vendor_id
+  runNegativeTest(
+    12,
+    'Invalid foreign key in product.vendor_id',
+    (data) => {
+      const prod = data['products.json'][0];
+      prod.vendor_id = 'ven_nonexistent_vendor';
+    },
+    /Unresolved vendor_id in product/i
+  );
+
+  // Scenario 13: Unsupported active prices (Publicly listed plan with null price)
+  runNegativeTest(
+    13,
+    'Unsupported active prices (Publicly listed plan with null price)',
+    (data) => {
+      const plan = data['pricing_plans.json'].find(p => p.pricing_id === 'prc_zohocrm_standard_monthly');
+      plan.listed_price = null;
+    },
+    /must have a numeric listed_price/i
+  );
+
+  // Scenario 14: Unknown source hostname in evidence_sources.json
+  runNegativeTest(
+    14,
+    'Unknown source hostname in evidence_sources.json',
+    (data) => {
+      const src = data['evidence_sources.json'][0];
+      src.hostname = 'unregistered-domain-123.com';
+      src.exact_source_url = 'https://unregistered-domain-123.com/page';
+    },
+    /is not dynamically registered in docs\/SOURCE_REGISTER\.md/i
+  );
+
+  // Scenario 15: Permission mismatch in evidence sources (source marked prohibited in register)
+  runNegativeTest(
+    15,
+    'Permission mismatch in evidence sources (source marked prohibited in register)',
+    (data) => {
+      const src = data['evidence_sources.json'][0];
+      src.hostname = 'www.linkedin.com';
+      src.exact_source_url = 'https://www.linkedin.com/company/zoho';
+    },
+    /has determination 'prohibited', expected 'approved_manual_only'/i
+  );
+
+  // Scenario 16: Duplicate evidence IDs in fact_evidence.json
+  runNegativeTest(
+    16,
+    'Duplicate evidence IDs in fact_evidence.json',
+    (data) => {
+      const dup = { ...data['fact_evidence.json'][0] };
+      data['fact_evidence.json'].push(dup);
+    },
+    /Duplicate or missing evidence_id/i
+  );
+
+  // Scenario 17: Wrong evidence entity type referencing a pricing plan
+  runNegativeTest(
+    17,
+    'Wrong evidence entity type referencing a pricing plan',
+    (data) => {
+      const evd = data['fact_evidence.json'].find(e => e.entity_id === 'prc_zohocrm_free');
+      evd.entity_type = 'Vendor';
+    },
+    /fact_evidence .* references non-existent vendor_id/i
+  );
+
+  // Scenario 18: Incorrect India field coverage (missing a required dimension)
+  runNegativeTest(
+    18,
+    'Incorrect India field coverage (less than 8 dimensions)',
+    (data) => {
+      const ind = data['india_suitability.json'][0];
+      ind.evidence_references.pop();
+    },
+    /must have evidence_references array with exactly 8 field-level claims/i
+  );
+
+  // Scenario 19: Missing legal-entity evidence reference
+  runNegativeTest(
+    19,
+    'Missing legal-entity evidence reference',
+    (data) => {
+      const ven = data['vendors.json'][0];
+      ven.associated_legal_entities[0].evidence_reference = '';
+    },
+    /Missing evidence_reference in associated_legal_entities/i
+  );
+
+  // Scenario 20: Invalid calendar dates (February 31)
+  runNegativeTest(
+    20,
+    'Invalid calendar dates (February 31)',
+    (data) => {
+      const evd = data['fact_evidence.json'][0];
+      evd.verified_at = '2026-02-31';
+    },
+    /Invalid or impossible calendar date in verified_at/i
+  );
+
+  // Scenario 21: Brevo appearing in research data
+  runNegativeTest(
+    21,
+    'Brevo appearing in research data',
+    (data) => {
+      data['products.json'][0].product_description += ' Competes with Brevo marketing.';
+    },
+    /Brevo is strictly excluded from research profiling/i
+  );
+
+  // Scenario 22: Publication status other than Internal only
+  runNegativeTest(
+    22,
+    'Publication status other than Internal only',
+    (data) => {
+      const evd = data['fact_evidence.json'][0];
+      evd.publication_status = 'Approved for publication';
+    },
+    /All Batch 2 claims must have publication_status = 'Internal only'/i
+  );
+
+} finally {
+  // Clean up temporary directory
+  try {
+    fs.rmSync(tempRoot, { recursive: true, force: true });
+  } catch {
+    // Ignore cleanup errors on windows locks
+  }
+}
+
+console.log('\n=== Regression Test Results ===');
+console.log(`Total tests executed: ${passedTests + failedTests}`);
+console.log(`Passed:               ${passedTests}`);
+console.log(`Failed:               ${failedTests}`);
+
+if (failedTests > 0) {
+  console.error(`\nTest suite FAILED with ${failedTests} failing tests.`);
+  process.exit(1);
+}
+
+console.log('\nAll 22 regression tests PASSED successfully!');
+process.exit(0);

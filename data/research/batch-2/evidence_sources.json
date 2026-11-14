@@ -1,0 +1,227 @@
+[
+  {
+    "source_id": "src_batch2_zoho_corporate",
+    "hostname": "www.zoho.com",
+    "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
+    "exact_source_url": "https://www.zoho.com/",
+    "accessed_on": "2026-11-14",
+    "notes": "Official Zoho corporate overview, global presence, and company profile."
+  },
+  {
+    "source_id": "src_batch2_zoho_product",
+    "hostname": "www.zoho.com",
+    "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
+    "exact_source_url": "https://www.zoho.com/crm/",
+    "accessed_on": "2026-11-14",
+    "notes": "Canonical Zoho CRM product landing page detailing omnichannel sales, pipelines, and automation."
+  },
+  {
+    "source_id": "src_batch2_zoho_pricing",
+    "hostname": "www.zoho.com",
+    "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
+    "exact_source_url": "https://www.zoho.com/crm/zohocrm-pricing.html",
+    "accessed_on": "2026-11-14",
+    "notes": "Canonical Zoho CRM pricing page detailing Free, Standard, Professional, Enterprise, and Ultimate editions."
+  },
+  {
+    "source_id": "src_batch2_zoho_api",
+    "hostname": "www.zoho.com",
+    "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
+    "exact_source_url": "https://www.zoho.com/crm/developer/docs/api/v6/",
+    "accessed_on": "2026-11-14",
+    "notes": "Official Zoho CRM REST API v6 documentation for developers and system integrators."
+  },
+  {
+    "source_id": "src_batch2_zoho_support",
+    "hostname": "www.zoho.com",
+    "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
+    "exact_source_url": "https://www.zoho.com/crm/support-plans.html",
+    "accessed_on": "2026-11-14",
+    "notes": "Official Zoho CRM support plans and technical assistance SLAs."
+  },
+  {
+    "source_id": "src_batch2_zoho_security",
+    "hostname": "www.zoho.com",
+    "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
+    "exact_source_url": "https://www.zoho.com/security.html",
+    "accessed_on": "2026-11-14",
+    "notes": "Official Zoho security, compliance, and global data center architecture disclosures."
+  },
+  {
+    "source_id": "src_batch2_zoho_terms",
+    "hostname": "www.zoho.com",
+    "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
+    "exact_source_url": "https://www.zoho.com/terms.html",
+    "accessed_on": "2026-11-14",
+    "notes": "Official Zoho Terms of Service documenting corporate entities, billing terms, and governing law."
+  },
+  {
+    "source_id": "src_batch2_apollo_corporate",
+    "hostname": "www.apollo.io",
+    "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
+    "exact_source_url": "https://www.apollo.io/",
+    "accessed_on": "2026-11-14",
+    "notes": "Official Apollo.io homepage detailing B2B lead search, contact database, and sales workflows."
+  },
+  {
+    "source_id": "src_batch2_apollo_pricing",
+    "hostname": "www.apollo.io",
+    "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
+    "exact_source_url": "https://www.apollo.io/pricing",
+    "accessed_on": "2026-11-14",
+    "notes": "Official Apollo.io pricing page detailing Free, Basic, Professional, and Organization plans."
+  },
+  {
+    "source_id": "src_batch2_apollo_api",
+    "hostname": "docs.apollo.io",
+    "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
+    "exact_source_url": "https://docs.apollo.io/",
+    "accessed_on": "2026-11-14",
+    "notes": "Official Apollo.io developer documentation and REST API reference."
+  },
+  {
+    "source_id": "src_batch2_apollo_terms",
+    "hostname": "www.apollo.io",
+    "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
+    "exact_source_url": "https://www.apollo.io/terms",
+    "accessed_on": "2026-11-14",
+    "notes": "Official Apollo.io Terms of Service documenting ZenProspect, Inc. legal entity and acceptable use."
+  },
+  {
+    "source_id": "src_batch2_smartlead_corporate",
+    "hostname": "www.smartlead.ai",
+    "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
+    "exact_source_url": "https://www.smartlead.ai/",
+    "accessed_on": "2026-11-14",
+    "notes": "Official Smartlead homepage detailing cold email deliverability, mailbox rotation, and warmup."
+  },
+  {
+    "source_id": "src_batch2_smartlead_pricing",
+    "hostname": "www.smartlead.ai",
+    "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
+    "exact_source_url": "https://www.smartlead.ai/pricing",
+    "accessed_on": "2026-11-14",
+    "notes": "Official Smartlead pricing page detailing Basic, Pro, and Custom outbound plans."
+  },
+  {
+    "source_id": "src_batch2_smartlead_api",
+    "hostname": "api.smartlead.ai",
+    "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
+    "exact_source_url": "https://api.smartlead.ai/reference/",
+    "accessed_on": "2026-11-14",
+    "notes": "Official Smartlead REST API documentation hosted on ReadMe."
+  },
+  {
+    "source_id": "src_batch2_smartlead_faq",
+    "hostname": "www.smartlead.ai",
+    "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
+    "exact_source_url": "https://www.smartlead.ai/faq",
+    "accessed_on": "2026-11-14",
+    "notes": "Official Smartlead FAQ page detailing mailbox limits, warmup mechanisms, and lead management."
+  },
+  {
+    "source_id": "src_batch2_smartlead_terms",
+    "hostname": "www.smartlead.ai",
+    "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
+    "exact_source_url": "https://www.smartlead.ai/new-terms-and-conditions",
+    "accessed_on": "2026-11-14",
+    "notes": "Official Smartlead Terms and Conditions documenting 521 Products Pty Ltd Australian legal entity."
+  },
+  {
+    "source_id": "src_batch2_customerio_corporate",
+    "hostname": "customer.io",
+    "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
+    "exact_source_url": "https://customer.io/",
+    "accessed_on": "2026-11-14",
+    "notes": "Official Customer.io homepage describing behavioral messaging, customer journeys, and push/email campaigns."
+  },
+  {
+    "source_id": "src_batch2_customerio_pricing",
+    "hostname": "customer.io",
+    "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
+    "exact_source_url": "https://customer.io/pricing/",
+    "accessed_on": "2026-11-14",
+    "notes": "Official Customer.io pricing page detailing Essentials, Premium, and Enterprise plans."
+  },
+  {
+    "source_id": "src_batch2_customerio_api",
+    "hostname": "customer.io",
+    "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
+    "exact_source_url": "https://customer.io/docs/api/",
+    "accessed_on": "2026-11-14",
+    "notes": "Official Customer.io API documentation for Track API and App API."
+  },
+  {
+    "source_id": "src_batch2_customerio_case_study",
+    "hostname": "customer.io",
+    "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
+    "exact_source_url": "https://customer.io/learn/case-studies/livestorm",
+    "accessed_on": "2026-11-14",
+    "notes": "Customer.io case study detailing customer onboarding and automated lifecycle workflows."
+  },
+  {
+    "source_id": "src_batch2_customerio_terms",
+    "hostname": "customer.io",
+    "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
+    "exact_source_url": "https://customer.io/legal/terms-of-service/",
+    "accessed_on": "2026-11-14",
+    "notes": "Official Customer.io Terms of Service documenting Peaberry Software, Inc. entity and privacy terms."
+  },
+  {
+    "source_id": "src_batch2_make_corporate",
+    "hostname": "www.make.com",
+    "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
+    "exact_source_url": "https://www.make.com/en",
+    "accessed_on": "2026-11-14",
+    "notes": "Official Make homepage describing visual integration, app workflows, and automation."
+  },
+  {
+    "source_id": "src_batch2_make_pricing",
+    "hostname": "www.make.com",
+    "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
+    "exact_source_url": "https://www.make.com/en/pricing",
+    "accessed_on": "2026-11-14",
+    "notes": "Official Make pricing page detailing Free, Core, Pro, Teams, and Enterprise tiers."
+  },
+  {
+    "source_id": "src_batch2_make_api",
+    "hostname": "www.make.com",
+    "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
+    "exact_source_url": "https://www.make.com/en/help/tools/make-api",
+    "accessed_on": "2026-11-14",
+    "notes": "Official Make REST API documentation and scenario management guide."
+  },
+  {
+    "source_id": "src_batch2_make_terms",
+    "hostname": "www.make.com",
+    "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
+    "exact_source_url": "https://www.make.com/terms-and-conditions",
+    "accessed_on": "2026-11-14",
+    "notes": "Official Make Terms and Conditions documenting Celonis SE and Integromat s.r.o. legal entities."
+  }
+]

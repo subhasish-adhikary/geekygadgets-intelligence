@@ -39,6 +39,17 @@ jobs:
       - name: Research Validation Regression Tests
         run: node scripts/test_research_validation.js
 
+      - name: Batch 2 Research Dataset Generation & Reproducibility Check
+        run: |
+          node scripts/generate_batch_2_research.js
+          git diff --exit-code -- data/research/batch-2
+
+      - name: Batch 2 Research Dataset Validation
+        run: node scripts/validate_batch_2_research.js
+
+      - name: Batch 2 Research Validation Regression Tests
+        run: node scripts/test_batch_2_validation.js
+
       - name: Public Signals Pilot Dataset Generation & Reproducibility Check
         run: |
           node scripts/generate_public_signals_pilot.js

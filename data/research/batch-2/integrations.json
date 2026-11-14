@@ -1,0 +1,227 @@
+[
+  {
+    "integration_id": "int_zohocrm_google_workspace",
+    "product_id": "prod_zoho_crm",
+    "target_product_name": "Google Workspace",
+    "integration_type": "Native integration",
+    "directionality": "Bi-directional",
+    "verification_status": "Verified",
+    "evidence_reference": "evd_batch2_zohocrm_int_google"
+  },
+  {
+    "integration_id": "int_zohocrm_microsoft_365",
+    "product_id": "prod_zoho_crm",
+    "target_product_name": "Microsoft 365",
+    "integration_type": "Native integration",
+    "directionality": "Bi-directional",
+    "verification_status": "Verified",
+    "evidence_reference": "evd_batch2_zohocrm_int_ms365"
+  },
+  {
+    "integration_id": "int_zohocrm_slack",
+    "product_id": "prod_zoho_crm",
+    "target_product_name": "Slack",
+    "integration_type": "Native integration",
+    "directionality": "Bi-directional",
+    "verification_status": "Verified",
+    "evidence_reference": "evd_batch2_zohocrm_int_slack"
+  },
+  {
+    "integration_id": "int_zohocrm_zapier",
+    "product_id": "prod_zoho_crm",
+    "target_product_name": "Zapier",
+    "integration_type": "Third-party connector",
+    "directionality": "Bi-directional",
+    "verification_status": "Verified",
+    "evidence_reference": "evd_batch2_zohocrm_int_zapier"
+  },
+  {
+    "integration_id": "int_zohocrm_zoho_finance",
+    "product_id": "prod_zoho_crm",
+    "target_product_name": "Zoho Books / Finance Suite",
+    "integration_type": "Native integration",
+    "directionality": "Bi-directional",
+    "verification_status": "Verified",
+    "evidence_reference": "evd_batch2_zohocrm_int_finance"
+  },
+  {
+    "integration_id": "int_apollo_salesforce",
+    "product_id": "prod_apollo",
+    "target_product_name": "Salesforce",
+    "integration_type": "Native integration",
+    "directionality": "Bi-directional",
+    "verification_status": "Verified",
+    "evidence_reference": "evd_batch2_apollo_int_salesforce"
+  },
+  {
+    "integration_id": "int_apollo_hubspot",
+    "product_id": "prod_apollo",
+    "target_product_name": "HubSpot",
+    "integration_type": "Native integration",
+    "directionality": "Bi-directional",
+    "verification_status": "Verified",
+    "evidence_reference": "evd_batch2_apollo_int_hubspot"
+  },
+  {
+    "integration_id": "int_apollo_linkedin",
+    "product_id": "prod_apollo",
+    "target_product_name": "LinkedIn Sales Navigator",
+    "integration_type": "Native integration",
+    "directionality": "Inbound",
+    "verification_status": "Verified",
+    "evidence_reference": "evd_batch2_apollo_int_linkedin"
+  },
+  {
+    "integration_id": "int_apollo_gmail",
+    "product_id": "prod_apollo",
+    "target_product_name": "Gmail",
+    "integration_type": "Native integration",
+    "directionality": "Bi-directional",
+    "verification_status": "Verified",
+    "evidence_reference": "evd_batch2_apollo_int_gmail"
+  },
+  {
+    "integration_id": "int_apollo_zapier",
+    "product_id": "prod_apollo",
+    "target_product_name": "Zapier",
+    "integration_type": "Third-party connector",
+    "directionality": "Outbound",
+    "verification_status": "Verified",
+    "evidence_reference": "evd_batch2_apollo_int_zapier"
+  },
+  {
+    "integration_id": "int_smartlead_hubspot",
+    "product_id": "prod_smartlead",
+    "target_product_name": "HubSpot",
+    "integration_type": "Native integration",
+    "directionality": "Bi-directional",
+    "verification_status": "Verified",
+    "evidence_reference": "evd_batch2_smartlead_int_hubspot"
+  },
+  {
+    "integration_id": "int_smartlead_clay",
+    "product_id": "prod_smartlead",
+    "target_product_name": "Clay",
+    "integration_type": "Native integration",
+    "directionality": "Outbound",
+    "verification_status": "Verified",
+    "evidence_reference": "evd_batch2_smartlead_int_clay"
+  },
+  {
+    "integration_id": "int_smartlead_zapier",
+    "product_id": "prod_smartlead",
+    "target_product_name": "Zapier",
+    "integration_type": "Third-party connector",
+    "directionality": "Outbound",
+    "verification_status": "Verified",
+    "evidence_reference": "evd_batch2_smartlead_int_zapier"
+  },
+  {
+    "integration_id": "int_smartlead_webhooks",
+    "product_id": "prod_smartlead",
+    "target_product_name": "Custom Webhooks",
+    "integration_type": "Webhook support",
+    "directionality": "Event-triggered",
+    "verification_status": "Verified",
+    "evidence_reference": "evd_batch2_smartlead_int_webhooks"
+  },
+  {
+    "integration_id": "int_smartlead_make",
+    "product_id": "prod_smartlead",
+    "target_product_name": "Make",
+    "integration_type": "Third-party connector",
+    "directionality": "Outbound",
+    "verification_status": "Verified",
+    "evidence_reference": "evd_batch2_smartlead_int_make"
+  },
+  {
+    "integration_id": "int_customerio_segment",
+    "product_id": "prod_customerio",
+    "target_product_name": "Segment",
+    "integration_type": "Native integration",
+    "directionality": "Inbound",
+    "verification_status": "Verified",
+    "evidence_reference": "evd_batch2_customerio_int_segment"
+  },
+  {
+    "integration_id": "int_customerio_mixpanel",
+    "product_id": "prod_customerio",
+    "target_product_name": "Mixpanel",
+    "integration_type": "Native integration",
+    "directionality": "Outbound",
+    "verification_status": "Verified",
+    "evidence_reference": "evd_batch2_customerio_int_mixpanel"
+  },
+  {
+    "integration_id": "int_customerio_zapier",
+    "product_id": "prod_customerio",
+    "target_product_name": "Zapier",
+    "integration_type": "Third-party connector",
+    "directionality": "Bi-directional",
+    "verification_status": "Verified",
+    "evidence_reference": "evd_batch2_customerio_int_zapier"
+  },
+  {
+    "integration_id": "int_customerio_webhooks",
+    "product_id": "prod_customerio",
+    "target_product_name": "Custom Webhooks",
+    "integration_type": "Webhook support",
+    "directionality": "Event-triggered",
+    "verification_status": "Verified",
+    "evidence_reference": "evd_batch2_customerio_int_webhooks"
+  },
+  {
+    "integration_id": "int_customerio_snowflake",
+    "product_id": "prod_customerio",
+    "target_product_name": "Snowflake Data Warehouse",
+    "integration_type": "Native integration",
+    "directionality": "Outbound",
+    "verification_status": "Verified",
+    "evidence_reference": "evd_batch2_customerio_int_snowflake"
+  },
+  {
+    "integration_id": "int_make_google_sheets",
+    "product_id": "prod_make",
+    "target_product_name": "Google Sheets",
+    "integration_type": "Native integration",
+    "directionality": "Bi-directional",
+    "verification_status": "Verified",
+    "evidence_reference": "evd_batch2_make_int_sheets"
+  },
+  {
+    "integration_id": "int_make_slack",
+    "product_id": "prod_make",
+    "target_product_name": "Slack",
+    "integration_type": "Native integration",
+    "directionality": "Bi-directional",
+    "verification_status": "Verified",
+    "evidence_reference": "evd_batch2_make_int_slack"
+  },
+  {
+    "integration_id": "int_make_airtable",
+    "product_id": "prod_make",
+    "target_product_name": "Airtable",
+    "integration_type": "Native integration",
+    "directionality": "Bi-directional",
+    "verification_status": "Verified",
+    "evidence_reference": "evd_batch2_make_int_airtable"
+  },
+  {
+    "integration_id": "int_make_hubspot",
+    "product_id": "prod_make",
+    "target_product_name": "HubSpot",
+    "integration_type": "Native integration",
+    "directionality": "Bi-directional",
+    "verification_status": "Verified",
+    "evidence_reference": "evd_batch2_make_int_hubspot"
+  },
+  {
+    "integration_id": "int_make_webhooks",
+    "product_id": "prod_make",
+    "target_product_name": "Custom Webhooks",
+    "integration_type": "Webhook support",
+    "directionality": "Event-triggered",
+    "verification_status": "Verified",
+    "evidence_reference": "evd_batch2_make_int_webhooks"
+  }
+]
