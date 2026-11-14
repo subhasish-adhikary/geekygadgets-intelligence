@@ -561,3 +561,4 @@ While ordinary human viewing of public marketing pages is customary for commerci
    - Automated testing or scraping of `www.leadsquared.com` will fail with HTTP 403. All data capture must be performed manually in standard desktop browser sessions.
 5. **No Automated Extraction Code in Phase 2:**
    - In accordance with project policy, no automated web scraping code or crawler infrastructure will be implemented during Phase 2. All 19 approved candidates will be researched 100% manually.
+

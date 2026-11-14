@@ -63,6 +63,7 @@ Do not build a WordPress integration, reuse WordPress plugins/themes/CMS, or mak
 
 ## Documentation
 
+- [Canonical project status and handover guide](docs/PROJECT_STATUS.md)
 - [Product requirements](docs/PRODUCT_REQUIREMENTS.md)
 - [Technical architecture](docs/TECHNICAL_ARCHITECTURE.md)
 - [Data model](docs/DATA_MODEL.md)
@@ -159,6 +160,8 @@ For Phase 0 (Task 1 Scaffold), **no environment variables or secrets are require
 - **Task 2 Public Routes:** `/`, `/software`, `/software/[slug]`, `/compare`, `/stack-builder`, `/workflows`, `/workflows/[slug]`, `/research`, and `not-found.tsx`
 
 ## Current project state
+
+> **Single Source of Truth:** For complete project execution history, candidate tracking, source governance registers, milestone progress, and the session handover protocol, see the canonical [Project Status Document](docs/PROJECT_STATUS.md).
 
 **Stage:** Phase 0 (Application Foundation) and Phase 1 (Public-Source Research & Concierge Validation) milestones completed and merged into `main`:
 - **Manual Product Profiles:** 10 of 30 products profiled across Batch 1 (Freshsales, Clay, Instantly, Pabbly Connect, Mixpanel; PR #9) and Batch 2 (Zoho CRM, Apollo.io, Smartlead.ai, Customer.io, Make; PR #12).

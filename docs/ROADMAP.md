@@ -1,5 +1,7 @@
 # Product Roadmap
 
+> **Canonical Handover & Progress Reference:** For real-time execution status, commit history, candidate tracking, and phase-by-phase completion details, see the canonical [Project Status Document](PROJECT_STATUS.md).
+
 **Planning baseline:** 10 November 2026  
 **Validation window:** 11 November 2026 – 8 February 2027  
 Dates are planning targets, not delivery guarantees.

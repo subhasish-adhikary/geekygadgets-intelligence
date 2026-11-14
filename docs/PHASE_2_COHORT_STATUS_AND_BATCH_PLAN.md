@@ -183,3 +183,4 @@ Before any batch pull request is merged:
 - Both standalone test scripts (`test_batch_X_validation.js`) and Vitest unit tests pass.
 - Application test suite (`npm run lint`, `npm run typecheck`, `npm test`, `npm run build`) completes with zero failures.
 - PR description contains accurate, programmatically derived counts reflecting the exact manifest state.
+
