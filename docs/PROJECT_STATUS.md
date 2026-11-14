@@ -1,0 +1,428 @@
+# Canonical Project Status & Handover Document
+
+> **CANONICAL HANDOVER & SOURCE-OF-TRUTH INSTRUCTION:**  
+> This is the canonical project handover and source-of-truth document for GeekyGadgets Intelligence. Any new AI assistant or coding agent must read this document, verify the current `main` branch state, and continue from the documented next action. Do not rely solely on previous chat history or stale README summaries.
+
+### Checklist for a New Conversation / Agent Session:
+1. **Read `docs/PROJECT_STATUS.md` from `main`** to establish full context on completed, active, and pending work.
+2. **Read `docs/ROADMAP.md`** to verify milestone sequencing and phase exit criteria.
+3. **Verify `main` HEAD SHA and open PRs** using `git log -n 5 main` and `gh pr list --state all`.
+4. **Inspect the active task and its dedicated branch/worktree** (never execute in the root workspace if uncommitted changes exist).
+5. **Continue from the documented next action** in Section B and Section F.
+6. **Update this document after every verified milestone** in accordance with the Mandatory Update Protocol (Section 5).
+
+---
+
+## A. Project Identity & Objective
+
+- **Project Name:** GeekyGadgets Intelligence
+- **Repository URL:** `https://github.com/subhasish-adhikary/geekygadgets-intelligence`
+- **Product Positioning:** India-first B2B GTM technology intelligence for software evaluation, stack building, and connected workflow implementation.
+- **Product Promise:** **Discover. Evaluate. Build. Implement.**
+- **Target Audiences:**
+  1. *Primary:* India-based B2B SaaS companies (typically 10–200 employees) selling domestically and/or internationally (US, EMEA, APAC).
+  2. *Secondary:* Growth, outbound, and RevOps agencies that standardize technology infrastructure across multiple client accounts.
+  3. *Tertiary / Later:* Seed-stage startups establishing their first repeatable sales, outbound, and analytics stacks.
+- **Six Canonical GTM Categories:**
+  1. `CRM and Revenue Operations` (Lead/deal management, pipeline governance, omnichannel interaction recording)
+  2. `Prospecting and Enrichment` (B2B contact databases, waterfall enrichment, domain verification)
+  3. `Sales Engagement and Outbound` (Cold outbound sequencing, multi-inbox rotation, deliverability warmup)
+  4. `Marketing Automation and ABM` (Lifecycle messaging, event journeys, WhatsApp/SMS/Email, visitor attribution)
+  5. `Workflow Automation` (Visual iPaaS, webhook routing, data transformation, scenario execution)
+  6. `Analytics and Attribution` (Product behavioral analytics, funnels, retention cohorts, web analytics)
+- **Main Product Pillars:**
+  - *Software Intelligence:* Structured, evidence-backed product profiles with granular pricing models and technical integrations.
+  - *GTM Stack Builder:* Deterministic, rules-based stack recommendations respecting hard constraints and operational realities.
+  - *Comparisons:* Side-by-side comparative matrices with transparent pricing assumptions and documented trade-offs.
+  - *Workflow Intelligence:* Production-ready implementation blueprints detailing data flows, step-by-step setup, and failure modes.
+  - *Research:* Original empirical research, pricing benchmarks, and practitioner-validated adoption maps.
+- **Core Architectural & Research Principles:**
+  - *Evidence before claims:* Store sources, verification dates, verbatim excerpts, and confidence tiers for material claims.
+  - *Explain recommendations:* Every stack recommendation must articulate fit rationale and trade-offs.
+  - *Respect hard constraints:* Budget ceilings, domestic billing requirements, and compliance mandates cannot be overridden by weighted scores.
+  - *Separate editorial from commercial:* Sponsored placements must never alter independent evaluations.
+  - *Zero pricing fabrication:* Distinguish vendor-listed self-serve pricing, quotes, estimates, and unknown values.
+  - *India-aware, not India-only:* Benchmark prominent global tools alongside Indian platforms; evaluate domestic entity, INR billing, GSTIN tax invoices, and local support.
+  - *Privacy by default (Zero-PII):* Strictly no collection of personal names, emails, phone numbers, or employee resumes.
+  - *Validate before scaling:* Verify repeated market value and schema integrity before scaling repository size.
+  - *Greenfield independent of WordPress:* Built from scratch on Next.js 16; legacy WordPress site will be retired at cutover.
+  - *Main branch must remain deployable:* All feature work occurs in isolated worktrees on short-lived branches.
+
+---
+
+## B. Current Project Snapshot
+
+- **Current `main` Branch SHA:** `cbbf05c268b09848df4a76588b316d4696816dbf`
+- **Last Verified Update:** 14 November 2026, 22:32 IST (final review of PR #13 after successful amended-head GitHub Actions and Vercel checks; status refresh follows)
+- **Current Phase & Milestone:** Phase 2: Data Foundation — Milestone Phase 2.0.1: Cohort Reconciliation and Source Permission Assessment
+- **Status Classification Legend:**
+  - `Completed and merged` — Fully implemented, peer-reviewed, CI-passed, and merged into `main`.
+  - `Implemented, awaiting review` — Fully coded, tested, CI-passed, and submitted via an open Pull Request.
+  - `In progress` — Actively being researched, coded, or verified on a dedicated branch/worktree.
+  - `Planned` — Formally scheduled in the roadmap; work has not yet started.
+  - `Blocked / Gated` — Execution halted pending resolution of external terms, legal permissions, or dependencies.
+- **Milestone Progress Overview:**
+  - Phase 0: Greenfield Application Foundation — `Completed and merged` (PR #1, PR #2)
+  - Phase 1.1: Research Foundation & Schema — `Completed and merged` (PR #3, PR #4, PR #5)
+  - Phase 1.2.1: 30-Product Candidate Universe Definition — `Completed and merged` (PR #6, PR #7)
+  - Phase 1.2.2: Batch 1 Source Permission Assessment — `Completed and merged` (PR #8)
+  - Phase 1.2.3 Batch 1: Manual Product Profiles (5 products) — `Completed and merged` (PR #9, commit `ac78471`)
+  - Phase 1.3.1: Public Technology Adoption Signals Pilot (8 signals) — `Completed and merged` (PR #10, commit `47d9cbb`)
+  - Phase 1.2.3 Batch 2: Manual Product Profiles (5 products) — `Completed and merged` (PR #12, commit `8c2bf0e`)
+  - Phase 1.3.2: Public Buyer-Pain Signals Pilot (30 signals) — `Completed and merged` (PR #11, commit `cbbf05c`)
+  - Phase 2.0.1: Cohort Reconciliation & Source Permission Assessment — `Implemented, awaiting review` (PR #13)
+  - Phase 1 Exit Activities (Evidence Map, Practitioner Feedback, Concierge Validation) — `Planned`
+  - Phase 2 Batches 3–5 (Remaining 19 candidate profiles) — `Planned` (Scheduled in Batch Plan)
+- **Active Branch & PR:**
+  - Branch: `research/phase-2-source-assessment-cohort-plan`
+  - Pull Request: [#13 (Phase 2.0.1: Cohort Reconciliation and Source Permission Assessment)](https://github.com/subhasish-adhikary/geekygadgets-intelligence/pull/13)
+  - Worktree Path: `C:\Users\subh9\Downloads\geekygadgets\geekygadgets-intelligence-phase-2`
+  - Original reviewed PR head before corrections: `cee0da5b4e0eb4f648415d1ec71bfb231521b67c`
+  - Latest fully validated status-snapshot head before this update: `aaf81104f158b52f03b341b4a00dcf8e4272e943`
+  - Status: `Implemented, awaiting review` (Unmerged)
+- **Latest Verified CI & Deployment Status:**
+  - PR #13 source-governance/content commit `dcb975a`: GitHub Actions Run `43618369937` **SUCCESS**; dataset generation/reproducibility, four research validators and regression suites, lint, typecheck, Vitest, and production build passed.
+  - PR #13 status-snapshot commit `aaf8110`: GitHub Actions Run `43618688125` **SUCCESS** and Vercel check **SUCCESS**.
+  - Main Branch CI Run (ID `43610263297` on `cbbf05c`): **SUCCESS**.
+  - This final status-document update is documentation-only and will receive its own GitHub Actions and Vercel checks; use the current PR checks before merging.
+- **Current Product Profile Coverage:** **10 / 30 products (33.3%)**
+  - Profiled: 10 products (`Freshsales`, `Clay`, `Instantly`, `Pabbly Connect`, `Mixpanel`, `Zoho CRM`, `Apollo.io`, `Smartlead.ai`, `Customer.io`, `Make`)
+  - Remaining Eligible Candidates: **19 products** (scheduled across Batches 3, 4, and 5; individual source dimensions govern whether facts may be recorded)
+  - Additional factual-storage holds: **2 products** (`LeadSquared`, `Lusha`) pending written permission or a documented terms/legal review
+  - Gated Candidates: **1 product** (`Brevo`, `cand_mkt_003` — Terms of Use Section 5.4/8.2 restrictions)
+- **Immediate Next Action:**
+  1. Complete the final review and merge PR #13 only after the amended head passes fresh CI.
+  2. After merge, create the isolated Phase 2 Batch 3 worktree (`research/phase-2-batch-3-manual-profiles`).
+  3. Begin structured profiling only for candidates whose Manual Research and Factual Storage dimensions are cleared. Keep LeadSquared and Lusha on hold until their factual-storage permissions are clarified.
+
+---
+
+## C. Complete Project History
+
+### Phase 0: Greenfield Application Foundation
+- **Dates:** 10 November 2026 – 11 November 2026
+- **Deliverables:**
+  - Initialized Next.js 16 application with App Router, Turbopack, React 19, TypeScript strict mode (`noUncheckedIndexedAccess`), Tailwind CSS 4, shadcn/ui primitives, Zod 4, and Vitest 5.
+  - Constructed responsive application shell: `SiteHeader`, `PrimaryNavigation`, `MobileNavigation`, `SiteFooter`, `PageContainer`, `SkipLink`, and `ModulePlaceholder`.
+  - Configured public routes: `/`, `/software`, `/software/[slug]`, `/compare`, `/stack-builder`, `/workflows`, `/workflows/[slug]`, `/research`, and `not-found.tsx`.
+  - Connected repository to Vercel with preview deployments and search engine index blocking (`noindex, nofollow`).
+- **PRs & Merges:**
+  - PR #1: `feat: scaffold Next.js application and CI baseline` (Merged 10 Nov 2026)
+  - PR #2: `feat: implement responsive public application shell and design system (Task 2)` (Merged 10 Nov 2026)
+
+### Phase 1.1: Research Foundation & Initial Governance
+- **Dates:** 11 November 2026 – 12 November 2026
+- **Deliverables:**
+  - Formulated public-source-first research methodology; established 6 GTM categories.
+  - Authored [`docs/SOURCE_REGISTER.md`](./SOURCE_REGISTER.md) evaluating 20 baseline hostnames + 2 approved subdomain mappings across 6 operational dimensions.
+  - Authored [`docs/RESEARCH_DATA_DICTIONARY.md`](./RESEARCH_DATA_DICTIONARY.md) defining entities: Vendor, Product, Pricing Plan, Integration, India Suitability, Evidence Source, Fact Evidence.
+  - Authored [`docs/SAMPLE_RESEARCH_DATASET.md`](./SAMPLE_RESEARCH_DATASET.md) with 6 seed profiles (`Zoho CRM`, `Apollo.io`, `Smartlead.ai`, `Customer.io`, `Make`, `PostHog`).
+- **PRs & Merges:**
+  - PR #3: `Phase 1.1: Source Register, Data Dictionary and Sample Research Dataset` (Merged 10 Nov 2026)
+  - PR #4: `fix(research): remediate source register, product profiles, and evidence` (Merged 11 Nov 2026)
+  - PR #5: `fix(research): Phase 1.1 Final Remediation: Evidence Integrity and Source Governance` (Merged 11 Nov 2026)
+
+### Phase 1.2.1: 30-Product Candidate Universe Definition
+- **Dates:** 11 November 2026 – 12 November 2026
+- **Deliverables:**
+  - Defined the balanced 30-product candidate universe (exactly 5 products per category across 6 categories) in [`docs/PHASE_1_2_PRODUCT_UNIVERSE.md`](./PHASE_1_2_PRODUCT_UNIVERSE.md).
+  - Assigned candidate IDs (`cand_crm_001` through `cand_ana_005`).
+  - Removed decommissioned Relay.app; replaced with active Indian platform Pabbly Connect.
+  - Reconciled initial 56 unique hostnames across candidate URLs.
+- **PRs & Merges:**
+  - PR #6: `docs(phase-1.2): 30-product candidate research universe and cohort matrix` (Merged 11 Nov 2026)
+  - PR #7: `docs(phase-1.2): candidate universe remediation and hostname reconciliation` (Merged 11 Nov 2026)
+
+### Phase 1.2.2: Batch 1 Source Permission Assessment
+- **Dates:** 12 November 2026
+- **Deliverables:**
+  - Authored [`docs/PHASE_1_2_2_BATCH_1_SOURCE_ASSESSMENT.md`](./PHASE_1_2_2_BATCH_1_SOURCE_ASSESSMENT.md) evaluating 15 candidate hostnames.
+  - Approved 13 hostnames for manual research (`approved_manual_only`).
+  - Identified legal/access blockers on Brevo; classified `www.brevo.com` and `developers.brevo.com` as `unknown` and placed Brevo on an administrative profiling block.
+  - Updated Source Register to 37 registered hostnames.
+- **PRs & Merges:**
+  - PR #8: `docs(phase-1.2.2): Batch 1 source assessment and documentation remediation` (Merged 12 Nov 2026)
+
+### Phase 1.2.3: Batch 1 Manual Product Profiling
+- **Dates:** 12 November 2026 – 13 November 2026
+- **Deliverables:**
+  - Built first structured research dataset in `data/research/batch-1/` covering 5 products: Freshsales (`cand_crm_003`), Clay (`cand_pro_002`), Instantly (`cand_out_002`), Pabbly Connect (`cand_wrk_004`), Mixpanel (`cand_ana_002`).
+  - Generated 5 vendor records, 5 product records, 44 pricing plans, 19 integrations, 5 India suitability records, 25 evidence sources, and 150 verified fact claims.
+  - Implemented automated schema validator `scripts/validate_batch_1_research.js` and 22 regression tests in `scripts/test_research_validation.js`.
+  - Authored documentation in [`docs/PHASE_1_2_3_BATCH_1_MANUAL_PRODUCT_PROFILES.md`](./PHASE_1_2_3_BATCH_1_MANUAL_PRODUCT_PROFILES.md).
+- **PR & Merge:**
+  - PR #9: `Phase 1.2.3: Batch 1 Manual Product Profiling and Structured Research Dataset`
+  - Merge Commit: `ac7847126cb085b2eab262aff56f446861efef08` (Merged 13 Nov 2026)
+
+### Phase 1.3.1: Public Technology Adoption Signals Pilot
+- **Dates:** 13 November 2026 – 14 November 2026
+- **Deliverables:**
+  - Built controlled empirical adoption dataset in `data/research/public-signals-pilot/` capturing 8 signals across 7 organizations (`Chargebee`, `Postman`, `BrowserStack`, `Razorpay`, `InVideo`, `Kula`, `SaaSBoomi`) and 7 evidence sources.
+  - Evaluated hiring competencies and engineering architecture references from approved Category B hostnames (`boards.greenhouse.io`, `jobs.lever.co`, `www.chargebee.com`, `www.browserstack.com`, `saasboomi.org`).
+  - Implemented validator `scripts/validate_public_signals_pilot.js` and 27 regression tests in `scripts/test_public_signals_validation.js`.
+  - Documented findings in [`docs/PHASE_1_3_1_PUBLIC_ADOPTION_SIGNAL_PILOT.md`](./PHASE_1_3_1_PUBLIC_ADOPTION_SIGNAL_PILOT.md) and unmapped mentions in [`docs/PHASE_1_3_1_UNMAPPED_PRODUCT_MENTIONS.md`](./PHASE_1_3_1_UNMAPPED_PRODUCT_MENTIONS.md).
+- **PR & Merge:**
+  - PR #10: `Phase 1.3.1: Public Technology Adoption Signals Pilot`
+  - Merge Commit: `47d9cbb9610c28d85a54cf3d69a7bab8c527334d` (Merged 14 Nov 2026)
+
+### Phase 1.2.3: Batch 2 Manual Product Profiling
+- **Dates:** 14 November 2026
+- **Deliverables:**
+  - Profiled second batch of 5 products in `data/research/batch-2/`: Zoho CRM (`cand_crm_001`), Apollo.io (`cand_pro_001`), Smartlead.ai (`cand_out_001`), Customer.io (`cand_mkt_001`), Make (`cand_wrk_001`).
+  - Captured 5 vendor records, 5 product records, 35 pricing plans, 23 integrations, 5 India suitability records, 44 evidence sources, and 125 active verified fact claims.
+  - Implemented auditable evidence ledger `data/research/batch-2/evidence_audit_manifest.json` (127 rows: 110 verified against source, 15 partially supported, 2 unsupported removed).
+  - Decoupled `evidence_type` (`verbatim` vs `source_grounded_paraphrase`) from `reviewer_verification_status` (`verified_against_source` vs `partially_supported`).
+  - Separated integration `data_flow_direction` (`bi_directional`, `inbound_only`, `outbound_only`) and `trigger_model` (`real_time_webhook`, `scheduled_poll`, `manual_on_demand`).
+  - Registered 4 new verified documentation destinations: `help.zoho.com`, `knowledge.apollo.io`, `helpcenter.smartlead.ai`, `apps.make.com`.
+  - Implemented validator `scripts/validate_batch_2_research.js` and 52 regression tests in `scripts/test_batch_2_validation.js`.
+  - Authored documentation in [`docs/PHASE_1_2_3_BATCH_2_MANUAL_PRODUCT_PROFILES.md`](./PHASE_1_2_3_BATCH_2_MANUAL_PRODUCT_PROFILES.md).
+- **PR & Merge:**
+  - PR #12: `Phase 1.2.3: Manual Product Profiles Batch 2`
+  - Merge Commit: `8c2bf0ec6f55710ebc709d263ea59c13a09cfdd1` (Merged 14 Nov 2026)
+
+### Phase 1.3.2: Public Buyer-Pain Signals Pilot
+- **Dates:** 14 November 2026
+- **Deliverables:**
+  - Built buyer-pain research dataset in `data/research/buyer-pain-pilot/` delivering 30 verified buyer-pain signals across 7 problem categories.
+  - Decoupled content extraction (`manual_browser_review`) from metadata verification (13 `authoritative_api_lookup` via GitHub REST API / HN Firebase API; 17 `unverified_static_inspection` via Reddit manual review).
+  - Mapped 5 recurrence clusters (25 clustered signals, 5 unclustered observations).
+  - Upgraded canonical schema to v1.5.3 in [`docs/RESEARCH_DATA_DICTIONARY.md`](./RESEARCH_DATA_DICTIONARY.md).
+  - Resolved merge conflict in `RESEARCH_DATA_DICTIONARY.md` with PR #12's integration schema improvements cleanly.
+  - Implemented validator `scripts/validate_buyer_pain_pilot.js` and 48 regression tests in `scripts/test_buyer_pain_validation.js`.
+  - Authored documentation in [`docs/PHASE_1_3_2_PUBLIC_BUYER_PAIN_PILOT.md`](./PHASE_1_3_2_PUBLIC_BUYER_PAIN_PILOT.md).
+- **PR & Merge:**
+  - PR #11: `Phase 1.3.2: Public Buyer-Pain Signals Pilot`
+  - Merge Commit: `cbbf05c268b09848df4a76588b316d4696816dbf` (Merged 14 Nov 2026, CI Run ID `43610263297`)
+
+---
+
+## D. Product Universe & Profiling Tracker (30 Candidates)
+
+| Candidate ID | Product and Vendor | Canonical Category | Batch | Profile Status | Source Permission | Evidence / Data Status | Outstanding Issues & Research Caveats |
+|---|---|---|---|---|---|---|---|
+| `cand_crm_001` | **Zoho CRM**<br>(Zoho Corporation Pvt. Ltd.) | CRM and Revenue Operations | Batch 2 | Complete | `approved_manual_only` | 5 pricing plans, 5 integrations, 25 evidence claims in `data/research/batch-2/` | None; domestic INR billing & GST confirmed |
+| `cand_crm_002` | **HubSpot CRM**<br>(HubSpot, Inc.) | CRM and Revenue Operations | Batch 3 | Pending | `approved_manual_only` | Not profiled | Developer API requires customer portal token; pricing bundles complex |
+| `cand_crm_003` | **Freshsales**<br>(Freshworks Inc.) | CRM and Revenue Operations | Batch 1 | Complete | `approved_manual_only` | 4 pricing plans, 4 integrations, 26 evidence claims in `data/research/batch-1/` | None; domestic Indian entity, INR pricing confirmed |
+| `cand_crm_004` | **LeadSquared**<br>(MarketXpander Services Pvt. Ltd.) | CRM and Revenue Operations | Batch 3 | Pending | `approved_manual_only` (human viewing only) | Not profiled | Cloudflare WAF blocks automated HTTP (403); ToS Section 5.1 broadly restricts copying/caching; factual storage held pending written permission or documented terms/legal review |
+| `cand_crm_005` | **Pipedrive**<br>(Pipedrive Inc.) | CRM and Revenue Operations | Batch 3 | Pending | `approved_manual_only` | Not profiled | API requires account token; cross-border USD/EUR billing |
+| `cand_pro_001` | **Apollo.io**<br>(ZenProspect, Inc.) | Prospecting and Enrichment | Batch 2 | Complete | `approved_manual_only` | 4 pricing plans, 4 integrations, 24 evidence claims in `data/research/batch-2/` | Export credits separate from mobile credits; USD billing |
+| `cand_pro_002` | **Clay**<br>(Clay Software, Inc.) | Prospecting and Enrichment | Batch 1 | Complete | `approved_manual_only` | 4 pricing plans, 3 integrations, 29 evidence claims in `data/research/batch-1/` | Credit consumption rate volatility; workspace-scoped Public API |
+| `cand_pro_003` | **Lusha**<br>(Lusha Systems Inc.) | Prospecting and Enrichment | Batch 3 | Pending | `approved_manual_only` (public pages only) | Not profiled | Terms Section 4 wording restricts website/contact-directory extraction; factual storage held pending written permission or documented terms/legal review; no contact-level data |
+| `cand_pro_004` | **Hunter.io**<br>(Hunter Web Services, Inc.) | Prospecting and Enrichment | Batch 3 | Pending | `approved_manual_only` | Not profiled | Domain verification only; lacks direct dials |
+| `cand_pro_005` | **ZoomInfo**<br>(ZoomInfo Technologies LLC) | Prospecting and Enrichment | Batch 3 | Pending | `approved_manual_only` | Not profiled | Cloudflare anti-bot active; quote-based enterprise commercials with multi-year commitments |
+| `cand_out_001` | **Smartlead.ai**<br>(521 Products Pty Ltd) | Sales Engagement and Outbound | Batch 2 | Complete | `approved_manual_only` | 4 pricing plans, 5 integrations, 25 evidence claims in `data/research/batch-2/` | Active lead storage tier caps; Australian entity, USD billing |
+| `cand_out_002` | **Instantly**<br>(Instantly Technologies Inc.) | Sales Engagement and Outbound | Batch 1 | Complete | `approved_manual_only` | 32 pricing plans (monthly/annual split), 4 integrations, 34 claims in `batch-1/` | Subscriber terms competitive caveat noted; separate lead finder credits |
+| `cand_out_003` | **Lemlist**<br>(lempire SAS) | Sales Engagement and Outbound | Batch 4 | Pending | `approved_manual_only` | Not profiled | Per-seat pricing model scales with SDR team size |
+| `cand_out_004` | **Saleshandy**<br>(Saleshandy Inc.) | Sales Engagement and Outbound | Batch 4 | Pending | `approved_manual_only` | Not profiled | Root doc `/` returns 404; active Swagger documentation at `/api-doc/`; USD billing via Paddle MoR |
+| `cand_out_005` | **Outreach**<br>(Outreach, Inc.) | Sales Engagement and Outbound | Batch 4 | Pending | `approved_manual_only` | Not profiled | `www.outreach.io` 301 redirects to `www.outreach.ai`; quote-based enterprise pricing |
+| `cand_mkt_001` | **Customer.io**<br>(Peaberry Software, Inc.) | Marketing Automation and ABM | Batch 2 | Complete | `approved_manual_only` | 18 pricing plans (profile tiers), 4 integrations, 25 claims in `data/research/batch-2/` | Usage escalates with event volume; USD billing |
+| `cand_mkt_002` | **ActiveCampaign**<br>(ActiveCampaign, LLC) | Marketing Automation and ABM | Batch 4 | Pending | `approved_manual_only` | Not profiled | Pricing escalates steeply above 10,000 active contacts |
+| `cand_mkt_003` | **Brevo**<br>(Brevo SAS) | Marketing Automation and ABM | Gated | `Gated / Blocked` | `unknown` | Gated | Terms Section 5.4 bans intelligent agents; Section 8.2 bans scraping/recording; profiling strictly blocked |
+| `cand_mkt_004` | **WebEngage**<br>(Webklipper Technologies Pvt. Ltd.) | Marketing Automation and ABM | Batch 4 | Pending | `approved_manual_only` | Not profiled | Sales-led custom pricing based on MAU; domestic Indian contracting confirmed |
+| `cand_mkt_005` | **Factors.ai**<br>(Factors.ai Inc.) | Marketing Automation and ABM | Batch 4 | Pending | `approved_manual_only` | Not profiled | `docs.factors.ai` SSL mismatch & 404; research must cite canonical `help.factors.ai` |
+| `cand_wrk_001` | **Make**<br>(Celonis SE / Make) | Workflow Automation | Batch 2 | Complete | `approved_manual_only` | 4 pricing plans, 5 integrations, 26 evidence claims in `data/research/batch-2/` | Cloudflare bot protection active; operations consumed on iteration loops |
+| `cand_wrk_002` | **Zapier**<br>(Zapier, Inc.) | Workflow Automation | Batch 5 | Pending | `approved_manual_only` | Not profiled | `platform.zapier.com` 301 redirects; canonical docs at `docs.zapier.com` |
+| `cand_wrk_003` | **n8n**<br>(n8n GmbH) | Workflow Automation | Batch 5 | Pending | `approved_manual_only` | Not profiled | Core software under Sustainable Use License; self-hosting requires DevOps maintenance |
+| `cand_wrk_004` | **Pabbly Connect**<br>(Magnet Brains Software) | Workflow Automation | Batch 1 | Complete | `approved_manual_only` | 4 pricing plans, 4 integrations, 28 evidence claims in `data/research/batch-1/` | Domestic Indian entity, INR billing, lifetime tiers; webhook architecture |
+| `cand_wrk_005` | **Workato**<br>(Workato, Inc.) | Workflow Automation | Batch 5 | Pending | `approved_manual_only` | Not profiled | Enterprise quote-based pricing; API platform token required |
+| `cand_ana_001` | **PostHog**<br>(PostHog, Inc.) | Analytics and Attribution | Batch 5 | Pending | `approved_manual_only` | Not profiled | Open-core product analytics; usage-based event pricing |
+| `cand_ana_002` | **Mixpanel**<br>(Mixpanel, Inc.) | Analytics and Attribution | Batch 1 | Complete | `approved_manual_only` | 4 pricing plans, 4 integrations, 33 evidence claims in `data/research/batch-1/` | MTU pricing basis; `developer.mixpanel.com` 301 redirects to `docs.mixpanel.com` |
+| `cand_ana_003` | **Amplitude**<br>(Amplitude, Inc.) | Analytics and Attribution | Batch 5 | Pending | `approved_manual_only` | Not profiled | Both root `amplitude.com` and `www.amplitude.com` active without redirect; free Starter tier with custom enterprise plans |
+| `cand_ana_004` | **Plausible Analytics**<br>(Plausible Insights OÜ) | Analytics and Attribution | Batch 5 | Pending | `approved_manual_only` | Not profiled | Cookieless privacy-first tracking; pageview-based pricing; Stats API requires token |
+| `cand_ana_005` | **June.so**<br>(June Technology Inc.) | Analytics and Attribution | Batch 5 | Pending | `approved_manual_only` | Not profiled | Built on Segment/PostHog event streams; company-level activation metrics |
+
+---
+
+## E. Source-Governance & Hostname Status
+
+In accordance with [`docs/SOURCE_REGISTER.md`](./SOURCE_REGISTER.md) v1.4.1, all data collection operates under strict legal and technical controls.
+
+### E.1 Reconciled Hostname Inventory (77 Total Unique Hostnames)
+
+| Source Category | Total Hostnames | `approved_automated` | `approved_manual_only` | `permission_required` | `prohibited` | `unknown` |
+|---|---|---|---|---|---|---|
+| **Category A: Official Vendor Info** | 64 | 0 | 61 | 0 | 0 | 3 (`www.brevo.com`, `developers.brevo.com`, `docs.factors.ai`) |
+| **Category B: Technology Adoption Signals** | 5 | 0 | 5 | 0 | 0 | 0 |
+| **Category C: Buyer-Pain & Tech Limitations** | 4 | 0 | 2 | 2 (`github.com`, `www.reddit.com`) | 0 | 0 |
+| **Category D: Category Research & Directories** | 4 | 0 | 0 | 0 | 4 (`www.g2.com`, `www.capterra.com`, `www.trustradius.com`, `www.linkedin.com`) | 0 |
+| **Total** | **77** | **0** | **68** | **2** | **4** | **3** |
+
+### E.2 Key Governance Distinctions
+- **Zero Hostnames Approved for Automated Scraping (`approved_automated: 0`):** No vendor website grants affirmative permission for automated HTML scraping or DOM parsing. All profiling across Batches 1–5 is **100% manual**.
+- **Account-Holder API $\neq$ Public Research API:** 29 of 30 vendors provide APIs intended strictly for workspace integration by authenticated customers. None of these APIs authorize competitive intelligence gathering or public market data extraction.
+- **Approved Public APIs & Feeds:** Only two interfaces support public research data collection under documented terms:
+  1. `github.com`: GitHub REST/GraphQL API for public open-source issues, bug reports, and releases.
+  2. `news.ycombinator.com`: Hacker News Firebase REST API for public stories and comments.
+- **Prohibited Category D Platforms:** Automated scraping and manual review of G2, Capterra, TrustRadius, and LinkedIn are **strictly prohibited** to eliminate commercial infringement, proprietary database copying, and anti-bot circumvention risks.
+
+---
+
+## F. Current Phase & Active Execution: Phase 2.0.1
+
+- **Milestone:** Phase 2.0.1: Cohort Reconciliation and Source Permission Assessment
+- **Branch:** `research/phase-2-source-assessment-cohort-plan`
+- **Pull Request:** [#13](https://github.com/subhasish-adhikary/geekygadgets-intelligence/pull/13) (Open and unmerged)
+- **Status:** `Implemented, awaiting review`
+- **Scope & Deliverables:**
+  1. Reconciled 30-product candidate universe against Batch 1 and Batch 2 merged datasets (10 complete, 19 eligible across Batches 3–5, 1 gated: Brevo).
+  2. Evaluated 40 hostnames (36 candidate hostnames + 4 canonical destination hostnames) across 6 operational dimensions in [`docs/PHASE_2_SOURCE_ASSESSMENT.md`](./PHASE_2_SOURCE_ASSESSMENT.md).
+  3. Expanded [`docs/SOURCE_REGISTER.md`](./SOURCE_REGISTER.md) (v1.4.1) to 77 registered hostnames (68 `approved_manual_only`, 2 `permission_required`, 4 `prohibited`, 3 `unknown`).
+  4. Established structured batch execution schedule in [`docs/PHASE_2_COHORT_STATUS_AND_BATCH_PLAN.md`](./PHASE_2_COHORT_STATUS_AND_BATCH_PLAN.md).
+  5. Updated [`docs/PHASE_1_2_PRODUCT_UNIVERSE.md`](./PHASE_1_2_PRODUCT_UNIVERSE.md), [`docs/ROADMAP.md`](./ROADMAP.md), and [`README.md`](./README.md).
+  6. Clarified that hostname-level `approved_manual_only` status does not itself clear factual storage; LeadSquared and Lusha remain on separate fact-capture holds pending written permission or a documented terms/legal review.
+- **Verification Results:**
+  - Automated dynamic hostname parsing: 77 hostnames parsed with 0 errors across Batch 1 and Batch 2 validators.
+  - Regression test suites: 149 / 149 tests passed (Batch 1: 22/22, Batch 2: 52/52, Adoption Signals: 27/27, Buyer Pain: 48/48).
+  - Project test suite: ESLint (0 warnings), TypeScript (`tsc --noEmit`), Vitest (9 test files, 27 tests), and Next.js Turbopack build all passed cleanly.
+  - GitHub Actions CI Run `43618688125` on status-snapshot commit `aaf8110`: **SUCCESS** (Green), with Vercel **SUCCESS**; this final status-document update requires its own check.
+
+---
+
+## G. Complete Project Roadmap
+
+### Phase 0: Greenfield Application Foundation
+- **Objective:** Establish deployable Next.js 16 application shell, design system, and CI pipeline independent of legacy WordPress.
+- **Status:** `Completed and merged` (PR #1, PR #2).
+- **Exit Criteria:** Application deploys successfully to Vercel with no WordPress dependency. (Met)
+
+### Phase 1: Public-Source Research and Concierge Validation
+- **Objective:** Build evidence-backed research foundation, prove evidence data model, and gather early practitioner feedback.
+- **Completed Work:**
+  - Phase 1.1 Source Register & Research Data Dictionary (PR #3, #4, #5).
+  - Phase 1.2.1 Product Universe Definition (30 products) (PR #6, #7).
+  - Phase 1.2.2 Batch 1 Source Assessment (PR #8).
+  - Phase 1.2.3 Batch 1 Manual Product Profiles (5 products) (PR #9).
+  - Phase 1.3.1 Public Adoption Signals Pilot (8 signals) (PR #10).
+  - Phase 1.2.3 Batch 2 Manual Product Profiles (5 products) (PR #12).
+  - Phase 1.3.2 Public Buyer-Pain Signals Pilot (30 signals) (PR #11).
+- **Pending Work (Phase 1 Exit Criteria):**
+  - Produce an India B2B SaaS GTM Stack and Software Evidence Map with methodology and confidence labels.
+  - Obtain focused feedback and factual corrections from relevant practitioners using the research artifact.
+  - Offer a small number of concierge stack assessments to qualified people with an active decision need.
+  - Record evidence gaps, counterexamples, data-maintenance cost, and the proceed/narrow/pause decision.
+- **Exit Criteria:** Useful source-backed research artifact; tested evidence model; permitted maintainable sources; enough evidence to define first buyer problem.
+
+### Phase 2: Data Foundation
+- **Objective:** Build complete, verified 30-product structured research dataset with source provenance and validation tooling.
+- **Completed Work:**
+  - 10 of 30 product profiles completed and verified (Batches 1 & 2).
+  - Phase 2.0.1 Cohort Reconciliation, Source Permission Assessment, and Batch Plan (`Implemented, awaiting review` in PR #13).
+- **Pending Work:**
+  - Batch 3: CRM & Prospecting Manual Profiles (6 products).
+  - Batch 4: Outbound & Marketing Automation Manual Profiles (6 products).
+  - Batch 5: Workflow Automation & Analytics Manual Profiles (7 products).
+  - Resolve Brevo gate via steering committee guidance (seek written permission or designate alternate candidate).
+  - Data review and publication standards agreement.
+- **Exit Criteria:** 30 usable, verified product records with source and verification metadata.
+
+### Phase 3: Catalogue and Comparison MVP
+- **Objective:** Build public browsing, search, filtering, and side-by-side comparison interfaces for the 30 products.
+- **Pending Work:** Search/filters, structured profile pages, side-by-side comparison matrix, evidence display modals, accessibility audit, analytics instrumentation.
+- **Exit Criteria:** A user can discover, inspect, and compare the initial products.
+
+### Phase 4: GTM Stack Builder
+- **Objective:** Implement deterministic, rules-based recommendation engine for GTM stacks based on user business context and constraints.
+- **Pending Work:** Context input UI, hard constraints filter, weighted suitability scoring, cost calculator, stack role assembly, three stack blueprints, recommendation explanations.
+- **Exit Criteria:** Repeatable, explainable recommendations for initial validated use cases.
+
+### Phase 5: Workflow Intelligence
+- **Objective:** Publish practical, step-by-step implementation blueprints showing tools, data flow, setup effort, and failure modes.
+- **Pending Work:** 5 tested workflow blueprints, architecture diagrams, implementation steps, product record links, plan testing.
+- **Exit Criteria:** Users can move from recommended stack to a credible implementation path.
+
+### Phase 6: Distribution and Commercial Tests
+- **Objective:** Validate repeat usage, qualified demand, and willingness to pay.
+- **Pending Work:** Newsletter launch, original research publication, targeted distribution, vendor verification contact, referral testing, usage reviews.
+- **Exit Criteria:** Evidence of repeat usage, qualified demand, and initial willingness to pay.
+
+### Phase 7: Production Domain Launch and Legacy Retirement
+- **Objective:** Cut over `geekygadgets.in` to the new application and decommission legacy WordPress hosting.
+- **Pending Work:** Scope freeze, legacy redirect map, DNS cutover to Vercel, TLS verification, monitoring, WordPress shutdown.
+- **Exit Criteria:** Stable production domain operation on Vercel with zero legacy WordPress dependencies.
+
+---
+
+## H. Technical Architecture & Implementation State
+
+- **Framework:** Next.js 16.4.6 (App Router, Turbopack)
+- **Language:** TypeScript 5.x (Strict Mode enabled with `noUncheckedIndexedAccess`)
+- **UI & Styling:** Tailwind CSS 4.3.3 (`@tailwindcss/postcss`), shadcn/ui (Radix UI primitives), Lucide React
+- **Validation:** Zod 4.6.7
+- **Testing:** Vitest 5.1.0 with `@testing-library/react` and `jsdom`
+- **Package Manager:** `npm` (Node.js 22.x LTS runtime)
+- **Hosting & CI:** Vercel (Preview & Production deployments), GitHub Actions (`.github/workflows/ci.yml`)
+- **Implemented Public Routes:**
+  - `/` (Home landing page with value proposition and pillars)
+  - `/software` (Software catalogue listing shell)
+  - `/software/[slug]` (Product detail view dynamic route)
+  - `/compare` (Side-by-side comparison interface shell)
+  - `/stack-builder` (GTM Stack Builder interactive shell)
+  - `/workflows` (Workflow intelligence index shell)
+  - `/workflows/[slug]` (Workflow implementation guide dynamic route)
+  - `/research` (Research reports and methodology index)
+  - `not-found.tsx` (Accessible 404 page)
+- **Research Data Architecture:**
+  - Zero runtime database is provisioned in the prototype phase.
+  - Research datasets are maintained as version-controlled canonical JSON in `data/research/`:
+    - `data/research/batch-1/`: 5 products, 44 plans, 19 integrations, 5 India suitability records, 25 sources, 150 claims.
+    - `data/research/batch-2/`: 5 products, 35 plans, 23 integrations, 5 India suitability records, 44 sources, 125 claims, 127 audit entries.
+    - `data/research/public-signals-pilot/`: 8 adoption signals across 7 organizations.
+    - `data/research/buyer-pain-pilot/`: 30 buyer-pain signals across 7 problem categories and 5 recurrence clusters.
+- **Validation Infrastructure:**
+  - `scripts/validate_batch_1_research.js` + `scripts/test_research_validation.js` (22 tests)
+  - `scripts/validate_batch_2_research.js` + `scripts/test_batch_2_validation.js` (52 tests)
+  - `scripts/validate_public_signals_pilot.js` + `scripts/test_public_signals_validation.js` (27 tests)
+  - `scripts/validate_buyer_pain_pilot.js` + `scripts/test_buyer_pain_validation.js` (48 tests)
+  - Vitest integration test suites in `src/lib/__tests__/` (27 unit/smoke tests)
+- **Deferred Functionality:**  
+  Vendor self-service portals, paid subscriptions, user accounts, automated web scraping pipelines, AI-generated unverified recommendations, and public marketplace directories are strictly deferred until after Phase 6 commercial validation.
+
+---
+
+## I. Decisions, Constraints & Known Issues
+
+1. **India-First B2B GTM Intelligence Positioning:** Focus on Indian SaaS companies and growth agencies balancing software budgets, deliverability, compliance, and international sales motions.
+2. **Evidence-Before-Claims Standard:** No unverified marketing claims. Every factual claim requires primary source attribution with recorded dates and confidence tiers.
+3. **Strict Prohibition on Automated Web Scraping:** All data collection on vendor marketing, documentation, and directory pages is performed 100% manually. Zero crawler or DOM scraping code will be deployed.
+4. **Zero-PII Compliance:** Never record personal email addresses, mobile phone numbers, or employee names in research datasets.
+5. **Brevo Profiling Gate:** Retain administrative block on Brevo (`cand_mkt_003`) due to Terms of Use Section 5.4 (intelligent agent ban) and Section 8.2 (scraping/recording ban).
+6. **Factors.ai Sourcing Rule:** Citing `docs.factors.ai` is barred due to SSL mismatch and 404; all documentation must be sourced from canonical `help.factors.ai`.
+7. **LeadSquared Source Restriction:** Automated requests receive HTTP 403 from Cloudflare WAF and must never be bypassed. Human viewing of public product/pricing pages is a separate permission dimension; factual storage remains on hold because ToS Section 5.1 broadly restricts copying/caching pending written permission or documented terms/legal review.
+8. **Decoupled Evidence Model:** Reviewer verification status (`verified_against_source` vs `partially_supported`) is independent of excerpt format (`verbatim` vs `source_grounded_paraphrase`).
+9. **Integration Directionality Rigour:** Integrations may only be labelled `bi-directional` if vendor documentation proves two-way synchronization.
+10. **Independent WordPress Platform:** Legacy WordPress site will not be integrated with, touched, or modified; it remains independent until domain cutover in Phase 7.
+11. **Isolated Worktree Development:** All development occurs in dedicated Git worktrees; root workspace is never reset or modified.
+12. **Lusha Source Restriction:** Restrict any viewing to public product/pricing pages and public documentation. Do not access or extract contact-directory, lead, or person-level records. Factual storage from Lusha sources remains on hold under the broad wording of Terms and Conditions Section 4 until written permission or documented terms/legal review clears the proposed activity.
+
+---
+
+## J. Chronological Change Log
+
+| Date & Time (IST) | Milestone | Work Completed | Files Affected | Validation Checks | Commit SHA | PR | Merge Status | Deployment | Next Action |
+|---|---|---|---|---|---|---|---|---|---|
+| 10 Nov 2026, 17:21 | Phase 0: Task 1 | Scaffolded Next.js 16, TypeScript, Tailwind 4, Zod, Vitest, CI pipeline | `package.json`, `next.config.ts`, `.github/workflows/ci.yml` | `npm run lint`, `npm test`, `npm run build` | `c2a6886` | PR #1 | Merged | Vercel preview green | Implement application shell |
+| 10 Nov 2026, 18:13 | Phase 0: Task 2 | Implemented application shell components, design system, 9 public routes | `src/components/layout/*`, `src/app/*` | Vitest (27 tests), responsive QA | `3b890a1` | PR #2 | Merged | Vercel preview green | Begin Phase 1.1 research foundation |
+| 11 Nov 2026, 16:31 | Phase 1.1: Research Foundation | Authored Source Register, Data Dictionary, and 6 sample profiles | `docs/SOURCE_REGISTER.md`, `docs/RESEARCH_DATA_DICTIONARY.md` | Schema checks, PII scans | `e5bc412` | PR #5 | Merged | Vercel build clean | Define 30-product universe |
+| 11 Nov 2026, 18:25 | Phase 1.2.1: Product Universe | Defined 30 candidate products across 6 GTM categories; reconciled 56 hostnames | `docs/PHASE_1_2_PRODUCT_UNIVERSE.md` | Eligibility checks, hostname checks | `405c348` | PR #7 | Merged | Vercel build clean | Conduct Batch 1 source assessment |
+| 12 Nov 2026, 16:18 | Phase 1.2.2: Source Assessment | Evaluated 15 Batch 1 hostnames; approved 13; gated Brevo (`unknown`) | `docs/PHASE_1_2_2_BATCH_1_SOURCE_ASSESSMENT.md`, `docs/SOURCE_REGISTER.md` | Hostname parsing regex checks | `2d53bc8` | PR #8 | Merged | Vercel build clean | Profile Batch 1 products |
+| 13 Nov 2026, 17:30 | Phase 1.2.3: Batch 1 Manual Profiles | Profiled 5 products (Freshsales, Clay, Instantly, Pabbly, Mixpanel); 44 plans | `data/research/batch-1/*`, `scripts/validate_batch_1_research.js` | 22/22 regression tests passed | `ac78471` | PR #9 | Merged | Vercel preview green | Launch Phase 1.3.1 pilot |
+| 13 Nov 2026, 17:48 | Phase 1.3.1: Public Adoption Signals | Built pilot dataset with 8 signals across 7 organizations; verified Category B terms | `data/research/public-signals-pilot/*`, `scripts/validate_public_signals_pilot.js` | 27/27 regression tests passed | `47d9cbb` | PR #10 | Merged | Vercel preview green | Execute Batch 2 profiles & Buyer-Pain pilot |
+| 14 Nov 2026, 13:10 | Phase 1.2.3: Batch 2 Manual Profiles | Profiled 5 products (Zoho, Apollo, Smartlead, Customer.io, Make); 35 plans, 23 integrations, audit manifest | `data/research/batch-2/*`, `scripts/validate_batch_2_research.js` | 52/52 regression tests passed | `8c2bf0e` | PR #12 | Merged | Vercel preview green | Finalize Buyer-Pain pilot |
+| 14 Nov 2026, 15:27 | Phase 1.3.2: Public Buyer-Pain Pilot | Built dataset of 30 buyer-pain signals, 5 recurrence clusters; resolved merge conflict with PR #12 | `data/research/buyer-pain-pilot/*`, `docs/RESEARCH_DATA_DICTIONARY.md` v1.5.3 | 48/48 regression tests passed | `cbbf05c` | PR #11 | Merged | Vercel preview green (CI #43610263297) | Advance to Phase 2.0.1 |
+| 14 Nov 2026, 21:25 | Phase 2.0.1: Source Assessment & Cohort Plan | Reconciled 30-product universe (10 complete, 19 eligible, 1 gated); evaluated 40 hostnames; expanded Source Register to 77 hostnames; created Batch Plan | `docs/PHASE_2_SOURCE_ASSESSMENT.md`, `docs/PHASE_2_COHORT_STATUS_AND_BATCH_PLAN.md`, `docs/SOURCE_REGISTER.md` v1.4.0 | 149/149 regression tests, full build passed (CI #43612733604) | `89e31d5` | PR #13 | Implemented, awaiting review | Vercel preview green | Review and merge PR #13; begin Batch 3 |
+| 14 Nov 2026, 22:32 | PR #13 Review Remediation | Clarified separate permission gates for manual viewing and factual storage; placed LeadSquared and Lusha fact capture on hold; synchronized Source Register v1.4.1, cohort plan, product universe, README, Roadmap, and canonical status | `docs/PHASE_2_SOURCE_ASSESSMENT.md`, `docs/SOURCE_REGISTER.md` v1.4.1, `docs/PHASE_2_COHORT_STATUS_AND_BATCH_PLAN.md`, `docs/PHASE_1_2_PRODUCT_UNIVERSE.md`, `docs/ROADMAP.md`, `README.md`, `docs/PROJECT_STATUS.md` | CI #43618369937 passed on `dcb975a`; CI #43618688125 and Vercel passed on `aaf8110`; final snapshot update requires its own checks | `aaf8110` (verified snapshot head; final status entry follows) | PR #13 | Open, unmerged | Vercel success on `aaf8110`; final status update deployment pending | Verify final status-only CI/Vercel, then complete review and decide merge |
+
+---
+
+## K. Mandatory Update Protocol for Every Subsequent Task
+
+Whenever a project milestone or task is completed:
+1. **Verify against GitHub:** Inspect actual commits, PR merge status, CI workflow results (`gh run list`), and Vercel deployment status. Never document an unverified claim.
+2. **Update `docs/PROJECT_STATUS.md`:**
+   - Update Current Project Snapshot (Section B): main SHA, timestamp, coverage counts, and next action.
+   - Update Product Universe Tracker (Section D) if product profile statuses have changed.
+   - Update Source Governance Status (Section E) if new hostnames were assessed.
+   - Update Active Execution (Section F) to reflect the newly active workstream.
+   - Append a new dated entry to Chronological Change Log (Section J).
+3. **Update Roadmap & README:** Reconcile `docs/ROADMAP.md` and the concise status section of `README.md`.
+4. **Commit with Task PR:** Ensure the updated `docs/PROJECT_STATUS.md` is committed and merged alongside the task deliverables.

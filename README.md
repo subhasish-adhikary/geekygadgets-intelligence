@@ -63,6 +63,7 @@ Do not build a WordPress integration, reuse WordPress plugins/themes/CMS, or mak
 
 ## Documentation
 
+- [Canonical project status and handover guide](docs/PROJECT_STATUS.md)
 - [Product requirements](docs/PRODUCT_REQUIREMENTS.md)
 - [Technical architecture](docs/TECHNICAL_ARCHITECTURE.md)
 - [Data model](docs/DATA_MODEL.md)
@@ -76,8 +77,11 @@ Do not build a WordPress integration, reuse WordPress plugins/themes/CMS, or mak
 - [Phase 1.1 sample research dataset and data-acquisition assessment](docs/SAMPLE_RESEARCH_DATASET.md)
 - [Phase 1.2 product universe and research cohort definition](docs/PHASE_1_2_PRODUCT_UNIVERSE.md)
 - [Phase 1.2.3 Batch 1 manual product profiles](docs/PHASE_1_2_3_BATCH_1_MANUAL_PRODUCT_PROFILES.md)
+- [Phase 1.2.3 Batch 2 manual product profiles](docs/PHASE_1_2_3_BATCH_2_MANUAL_PRODUCT_PROFILES.md)
 - [Phase 1.3.1 public technology adoption signals pilot](docs/PHASE_1_3_1_PUBLIC_ADOPTION_SIGNAL_PILOT.md)
 - [Phase 1.3.2 public buyer-pain signals pilot](docs/PHASE_1_3_2_PUBLIC_BUYER_PAIN_PILOT.md)
+- [Phase 2 source permission assessment](docs/PHASE_2_SOURCE_ASSESSMENT.md)
+- [Phase 2 cohort status and batch plan](docs/PHASE_2_COHORT_STATUS_AND_BATCH_PLAN.md)
 - [Editorial and evidence standards](docs/EDITORIAL_STANDARDS.md)
 - [Decision log](docs/DECISIONS.md)
 - [Development working agreement](docs/WORKING_AGREEMENT.md)
@@ -157,15 +161,20 @@ For Phase 0 (Task 1 Scaffold), **no environment variables or secrets are require
 
 ## Current project state
 
-**Stage:** Phase 0 (Application Foundation) and Phase 1.1 (Public-Source-First Research Foundation) complete and merged into `main`. Phase 1.2.1 Product Universe & Research Cohort Definition is complete and merged into `main` (`docs/PHASE_1_2_PRODUCT_UNIVERSE.md`), establishing the 30-product candidate cohort across the six canonical GTM categories. Phase 1.2.2 Batch 1 Source Assessment (`docs/PHASE_1_2_2_BATCH_1_SOURCE_ASSESSMENT.md`) is complete across 15 hostnames, resulting in 13 hostnames approved for manual research (`approved_manual_only`) and 2 unresolved hostnames (`www.brevo.com` and `developers.brevo.com` classified as `unknown` pending terms verification). Phase 1.2.3 Batch 1 Manual Product Profiling and Structured Research Dataset (`docs/PHASE_1_2_3_BATCH_1_MANUAL_PRODUCT_PROFILES.md` and `data/research/batch-1/`) is completed and merged into `main` via PR #9 (merge commit `ac7847126cb085b2eab262aff56f446861efef08`), establishing verified profiles for 5 products and 44 granular pricing plans. The full 30-product research dataset remains incomplete (25 products pending subsequent research batches).
+> **Single Source of Truth:** For complete project execution history, candidate tracking, source governance registers, milestone progress, and the session handover protocol, see the canonical [Project Status Document](docs/PROJECT_STATUS.md).
 
-**Active task:** Phase 1.3.1 Public Technology Adoption Signals Pilot (`docs/PHASE_1_3_1_PUBLIC_ADOPTION_SIGNAL_PILOT.md`, unmapped mentions report in `docs/PHASE_1_3_1_UNMAPPED_PRODUCT_MENTIONS.md`, and `data/research/public-signals-pilot/`). Conducting controlled, manual research of publicly observable technology adoption signals (hiring requirements, technical implementation references) across India-based B2B SaaS companies and technology centers on approved hostnames (`boards.greenhouse.io`, `jobs.lever.co`, `saasboomi.org`). All records are strictly classified as `Internal only` pilot research.
+**Stage:** Phase 0 (Application Foundation) and Phase 1 (Public-Source Research & Concierge Validation) milestones completed and merged into `main`:
+- **Manual Product Profiles:** 10 of 30 products profiled across Batch 1 (Freshsales, Clay, Instantly, Pabbly Connect, Mixpanel; PR #9) and Batch 2 (Zoho CRM, Apollo.io, Smartlead.ai, Customer.io, Make; PR #12).
+- **Public Adoption Signals Pilot:** 8 verified signals across 7 organizations in `data/research/public-signals-pilot/` (PR #10).
+- **Public Buyer-Pain Signals Pilot:** 30 verified buyer-pain signals across 7 problem categories in `data/research/buyer-pain-pilot/` (PR #11).
+
+**Active task:** Phase 2.0.1 Cohort Reconciliation and Source Permission Assessment (`docs/PHASE_2_SOURCE_ASSESSMENT.md`, `docs/PHASE_2_COHORT_STATUS_AND_BATCH_PLAN.md`, and `docs/SOURCE_REGISTER.md` v1.4.1). Reconciled the 30-product candidate universe against completed Batch 1 and Batch 2 datasets (10 complete, 19 eligible across Batches 3–5, 1 gated: Brevo). Evaluated candidate vendor, documentation, and pricing hostnames across 6 operational dimensions, registering 77 total unique hostnames (68 `approved_manual_only`, 2 `permission_required`, 4 `prohibited`, 3 `unknown`). Established structured batch plans for Batch 3 (CRM & Prospecting), Batch 4 (Outbound & Marketing), and Batch 5 (Workflow & Analytics).
 
 **Next permitted action:**
-1. Review and validate the Phase 1.3.1 Public Technology Adoption Signals Pilot dataset.
-2. Advance to buyer-pain, workflow, and technology evidence mapping once the pilot methodology is validated.
-3. Keep Brevo profiling blocked until its Terms of Use (`www.brevo.com/legal/termsofuse/`) can be verified.
-4. Database migrations, application UI consumption, and public release of research profiles remain deferred.
+1. Review and validate the Phase 2.0.1 Cohort Reconciliation and Source Permission Assessment pull request.
+2. Begin Batch 3 only for candidates whose Manual Research and Factual Storage dimensions are both cleared. LeadSquared and Lusha remain paused for structured fact capture pending written permission or a documented terms/legal review.
+3. Retain Brevo profiling block until Terms of Use (Section 5.4 / 8.2) restrictions are resolved or an alternate candidate is designated.
+4. Database provisioning, automated scraping, and public release of incomplete profiles remain deferred.
 
 Unrestricted execution of detailed product profiles, database provisioning, and automated extraction pipelines remain deferred.
 

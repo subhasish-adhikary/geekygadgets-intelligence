@@ -1,5 +1,7 @@
 # Product Roadmap
 
+> **Canonical Handover & Progress Reference:** For real-time execution status, commit history, candidate tracking, and phase-by-phase completion details, see the canonical [Project Status Document](PROJECT_STATUS.md).
+
 **Planning baseline:** 10 November 2026  
 **Validation window:** 11 November 2026 – 8 February 2027  
 Dates are planning targets, not delivery guarantees.
@@ -23,17 +25,19 @@ Dates are planning targets, not delivery guarantees.
 - [x] Test the evidence schema manually across the six agreed GTM categories (Phase 1.1 complete; see `docs/RESEARCH_DATA_DICTIONARY.md` and 6 sample profiles in `docs/SAMPLE_RESEARCH_DATASET.md`).
 - [x] Define the 30-product candidate research universe across the six canonical categories (Phase 1.2.1 complete; see `docs/PHASE_1_2_PRODUCT_UNIVERSE.md`).
 - [x] Conduct Batch 1 source permission assessment across 12 product, pricing, and documentation hostnames plus canonical destinations (Phase 1.2.2 complete; see `docs/PHASE_1_2_2_BATCH_1_SOURCE_ASSESSMENT.md`; 13 hostnames approved for manual research, Brevo unresolved with 2 hostnames remaining `unknown` pending terms verification).
-- [ ] Build a controlled public-source dataset covering candidate products, official pricing/docs, integration evidence, and India-market attributes (Phase 1.2.3 Batch 1 milestone completed on 13 November 2026 via PR #9 and merge commit `ac7847126cb085b2eab262aff56f446861efef08`, delivering verified profiles for 5 products and 44 pricing plans; broader 30-product universe dataset remains incomplete with 25 products pending future batches; see `docs/PHASE_1_2_3_BATCH_1_MANUAL_PRODUCT_PROFILES.md` and `data/research/batch-1/`).
+- [ ] Build a controlled public-source dataset covering candidate products, official pricing/docs, integration evidence, and India-market attributes (Phase 1.2.3 Batch 1 completed on 13 November 2026 via PR #9, 5 products; Batch 2 completed on 14 November 2026 via PR #12, 5 products; 10/30 products profiled, 20 remaining; see `docs/PHASE_1_2_3_BATCH_1_MANUAL_PRODUCT_PROFILES.md`, `docs/PHASE_1_2_3_BATCH_2_MANUAL_PRODUCT_PROFILES.md`, `data/research/batch-1/`, and `data/research/batch-2/`).
 - [x] Collect permitted public adoption signals from company-owned job pages, case studies, technical write-ups, and procurement records. Label signal types and limitations (Phase 1.3.1 Public Technology Adoption Signals Pilot completed on 14 November 2026 via PR #10 and merge commit `47d9cbb9610c28d85a54cf3d69a7bab8c527334d`, delivering 8 signals across 7 organisations and 7 sources; see `docs/PHASE_1_3_1_PUBLIC_ADOPTION_SIGNAL_PILOT.md` and `data/research/public-signals-pilot/`).
-- [ ] Capture recurring buyer-pain and workflow signals from permitted public sources (Phase 1.3.2 Public Buyer-Pain Signals Pilot underway; delivering 30 verified signals across 4 approved Category C hostnames; see `docs/PHASE_1_3_2_PUBLIC_BUYER_PAIN_PILOT.md` and `data/research/buyer-pain-pilot/`).
+- [x] Capture recurring buyer-pain and workflow signals from permitted public sources (Phase 1.3.2 Public Buyer-Pain Signals Pilot completed on 14 November 2026 via PR #11 and merge commit `cbbf05c268b09848df4a76588b316d4696816dbf`, delivering 30 verified signals across 4 approved Category C hostnames; see `docs/PHASE_1_3_2_PUBLIC_BUYER_PAIN_PILOT.md` and `data/research/buyer-pain-pilot/`).
 - [ ] Produce an India B2B SaaS GTM Stack and Software Evidence Map with methodology and confidence labels.
 - [ ] Obtain focused feedback and factual corrections from relevant practitioners using the research artifact.
 - [ ] Offer a small number of concierge stack assessments to qualified people with an active decision need.
 - [ ] Record evidence gaps, counterexamples, data-maintenance cost, and the proceed/narrow/pause decision.
 
 **Exit:** A useful, source-backed research artifact; a tested evidence model; permitted sources that can be maintained; and enough market evidence to define or narrow the first buyer problem. Interviews and private company-stack disclosure are not prerequisites for beginning this phase.
+
 ## Phase 2: Data foundation
 **Target:** 25 November–8 December
+- [ ] Reconcile 30-product candidate universe, assess source permissions across candidate product/pricing/docs hostnames, and establish phased batch plan (Phase 2.0.1 implementation submitted in open PR #13 and awaiting review/merge; see `docs/PHASE_2_SOURCE_ASSESSMENT.md`, `docs/PHASE_2_COHORT_STATUS_AND_BATCH_PLAN.md`, and `docs/SOURCE_REGISTER.md` v1.4.1; 77 hostnames registered, 10 profiles complete, 19 eligible for assessment across Batches 3–5, Brevo gated).
 - [ ] Define categories and taxonomy.
 - [ ] Define vendor, product, plan, integration, and evidence schema.
 - [ ] Curate 30 products.
