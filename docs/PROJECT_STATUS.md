@@ -53,7 +53,7 @@
 ## B. Current Project Snapshot
 
 - **Current `main` Branch SHA:** `cbbf05c268b09848df4a76588b316d4696816dbf`
-- **Last Verified Update:** 14 November 2026, 22:29 IST (final review of the amended PR #13 content head; status-only snapshot refresh follows)
+- **Last Verified Update:** 14 November 2026, 22:32 IST (final review of PR #13 after successful amended-head GitHub Actions and Vercel checks; status refresh follows)
 - **Current Phase & Milestone:** Phase 2: Data Foundation — Milestone Phase 2.0.1: Cohort Reconciliation and Source Permission Assessment
 - **Status Classification Legend:**
   - `Completed and merged` — Fully implemented, peer-reviewed, CI-passed, and merged into `main`.
@@ -78,13 +78,13 @@
   - Pull Request: [#13 (Phase 2.0.1: Cohort Reconciliation and Source Permission Assessment)](https://github.com/subhasish-adhikary/geekygadgets-intelligence/pull/13)
   - Worktree Path: `C:\Users\subh9\Downloads\geekygadgets\geekygadgets-intelligence-phase-2`
   - Original reviewed PR head before corrections: `cee0da5b4e0eb4f648415d1ec71bfb231521b67c`
-  - Latest fully amended content head before this status-only refresh: `dcb975afe6194a8ab1ba26cf36b7948f3fb76e77`
+  - Latest fully validated status-snapshot head before this update: `aaf81104f158b52f03b341b4a00dcf8e4272e943`
   - Status: `Implemented, awaiting review` (Unmerged)
 - **Latest Verified CI & Deployment Status:**
-  - PR #13 amended content commit `dcb975a`: GitHub Actions Run `43618369937` **COMPLETED SUCCESSFULLY**; all dataset generation/reproducibility checks, four research validators and regression suites, lint, typecheck, Vitest, and production build passed.
-  - Vercel status for amended content commit `dcb975a`: **SUCCESS**.
+  - PR #13 source-governance/content commit `dcb975a`: GitHub Actions Run `43618369937` **SUCCESS**; dataset generation/reproducibility, four research validators and regression suites, lint, typecheck, Vitest, and production build passed.
+  - PR #13 status-snapshot commit `aaf8110`: GitHub Actions Run `43618688125` **SUCCESS** and Vercel check **SUCCESS**.
   - Main Branch CI Run (ID `43610263297` on `cbbf05c`): **SUCCESS**.
-  - This final status-only snapshot refresh will trigger its own CI and Vercel checks; verify those checks before merging.
+  - This final status-document update is documentation-only and will receive its own GitHub Actions and Vercel checks; use the current PR checks before merging.
 - **Current Product Profile Coverage:** **10 / 30 products (33.3%)**
   - Profiled: 10 products (`Freshsales`, `Clay`, `Instantly`, `Pabbly Connect`, `Mixpanel`, `Zoho CRM`, `Apollo.io`, `Smartlead.ai`, `Customer.io`, `Make`)
   - Remaining Eligible Candidates: **19 products** (scheduled across Batches 3, 4, and 5; individual source dimensions govern whether facts may be recorded)
@@ -274,7 +274,7 @@ In accordance with [`docs/SOURCE_REGISTER.md`](./SOURCE_REGISTER.md) v1.4.1, all
   - Automated dynamic hostname parsing: 77 hostnames parsed with 0 errors across Batch 1 and Batch 2 validators.
   - Regression test suites: 149 / 149 tests passed (Batch 1: 22/22, Batch 2: 52/52, Adoption Signals: 27/27, Buyer Pain: 48/48).
   - Project test suite: ESLint (0 warnings), TypeScript (`tsc --noEmit`), Vitest (9 test files, 27 tests), and Next.js Turbopack build all passed cleanly.
-  - GitHub Actions CI Run `43618369937` on amended content commit `dcb975a`: **SUCCESS** (Green); this status-only snapshot refresh requires its own final check.
+  - GitHub Actions CI Run `43618688125` on status-snapshot commit `aaf8110`: **SUCCESS** (Green), with Vercel **SUCCESS**; this final status-document update requires its own check.
 
 ---
 
@@ -410,7 +410,7 @@ In accordance with [`docs/SOURCE_REGISTER.md`](./SOURCE_REGISTER.md) v1.4.1, all
 | 14 Nov 2026, 13:10 | Phase 1.2.3: Batch 2 Manual Profiles | Profiled 5 products (Zoho, Apollo, Smartlead, Customer.io, Make); 35 plans, 23 integrations, audit manifest | `data/research/batch-2/*`, `scripts/validate_batch_2_research.js` | 52/52 regression tests passed | `8c2bf0e` | PR #12 | Merged | Vercel preview green | Finalize Buyer-Pain pilot |
 | 14 Nov 2026, 15:27 | Phase 1.3.2: Public Buyer-Pain Pilot | Built dataset of 30 buyer-pain signals, 5 recurrence clusters; resolved merge conflict with PR #12 | `data/research/buyer-pain-pilot/*`, `docs/RESEARCH_DATA_DICTIONARY.md` v1.5.3 | 48/48 regression tests passed | `cbbf05c` | PR #11 | Merged | Vercel preview green (CI #43610263297) | Advance to Phase 2.0.1 |
 | 14 Nov 2026, 21:25 | Phase 2.0.1: Source Assessment & Cohort Plan | Reconciled 30-product universe (10 complete, 19 eligible, 1 gated); evaluated 40 hostnames; expanded Source Register to 77 hostnames; created Batch Plan | `docs/PHASE_2_SOURCE_ASSESSMENT.md`, `docs/PHASE_2_COHORT_STATUS_AND_BATCH_PLAN.md`, `docs/SOURCE_REGISTER.md` v1.4.0 | 149/149 regression tests, full build passed (CI #43612733604) | `89e31d5` | PR #13 | Implemented, awaiting review | Vercel preview green | Review and merge PR #13; begin Batch 3 |
-| 14 Nov 2026, 22:29 | PR #13 Review Remediation | Clarified separate permission gates for manual viewing and factual storage; placed LeadSquared and Lusha fact capture on hold; synchronized source register v1.4.1, cohort plan, product universe, README, Roadmap, and canonical status | `docs/PHASE_2_SOURCE_ASSESSMENT.md`, `docs/SOURCE_REGISTER.md` v1.4.1, `docs/PHASE_2_COHORT_STATUS_AND_BATCH_PLAN.md`, `docs/PHASE_1_2_PRODUCT_UNIVERSE.md`, `docs/ROADMAP.md`, `README.md`, `docs/PROJECT_STATUS.md` | CI #43618369937 passed on amended content commit `dcb975a`; this status-only refresh requires final CI | `dcb975a` (amended content head; this snapshot update follows) | PR #13 | Open, unmerged | Vercel status success on amended content head; status-refresh deployment pending | Verify final status-only CI/Vercel, then complete review and decide merge |
+| 14 Nov 2026, 22:32 | PR #13 Review Remediation | Clarified separate permission gates for manual viewing and factual storage; placed LeadSquared and Lusha fact capture on hold; synchronized Source Register v1.4.1, cohort plan, product universe, README, Roadmap, and canonical status | `docs/PHASE_2_SOURCE_ASSESSMENT.md`, `docs/SOURCE_REGISTER.md` v1.4.1, `docs/PHASE_2_COHORT_STATUS_AND_BATCH_PLAN.md`, `docs/PHASE_1_2_PRODUCT_UNIVERSE.md`, `docs/ROADMAP.md`, `README.md`, `docs/PROJECT_STATUS.md` | CI #43618369937 passed on `dcb975a`; CI #43618688125 and Vercel passed on `aaf8110`; final snapshot update requires its own checks | `aaf8110` (verified snapshot head; final status entry follows) | PR #13 | Open, unmerged | Vercel success on `aaf8110`; final status update deployment pending | Verify final status-only CI/Vercel, then complete review and decide merge |
 
 ---
 
