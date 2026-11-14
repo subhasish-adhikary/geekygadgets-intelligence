@@ -30,13 +30,14 @@ The structured research artifacts generated in `data/research/batch-2/` comprise
 - **Vendors:** 5 corporate entities evaluated (with multi-entity corporate hierarchies, registered jurisdictions, official addresses, and verified legal entity evidence references)
 - **Products:** 5 software tools profiled across canonical categories with material field evidence
 - **Pricing Plans:** 35 granular pricing plan records (monthly, annual, volume tiers, seat minimums, and custom enterprise plans)
-- **Integrations:** 25 native, API, webhook, and third-party connector records (21 `Verified`, 4 `Vendor-claimed`)
+- **Integrations:** 23 native, API, webhook, and third-party connector records (18 `Verified`, 5 `Vendor-claimed`)
 - **India Suitability:** 5 discrete multi-dimensional assessments covering all 8 required operational dimensions (supported by 40 field-level evidence claims and 5 primary records)
 - **Evidence Sources:** 25 canonical URLs across 7 approved canonical hostnames (`www.zoho.com`, `www.apollo.io`, `docs.apollo.io`, `www.smartlead.ai`, `api.smartlead.ai`, `customer.io`, `www.make.com`)
-- **Fact Claims:** 127 claim-level evidence records with genuine verbatim excerpts ($\le 300$ characters) and strictly valid calendar dates
-- **Confidence Calibration:** 87 `High` (68.5%), 40 `Medium` (31.5%), 0 `Low`, 0 `Unknown` (no blanket high confidence; unconfirmed regional statuses calibrated to Medium)
+- **Fact Claims:** 125 claim-level evidence records with genuine verbatim excerpts ($\le 300$ characters) and strictly valid calendar dates
+- **Confidence Calibration:** 84 `High` (67.2%), 41 `Medium` (32.8%), 0 `Low`, 0 `Unknown` (no blanket high confidence; unconfirmed regional statuses and vendor-claimed integrations calibrated to Medium)
+- **Evidence Audit Manifest:** Governed by [`docs/BATCH_2_EVIDENCE_AUDIT_MANIFEST.md`](./BATCH_2_EVIDENCE_AUDIT_MANIFEST.md) tracking all 127 evidence entries (111 `Verified against source`, 14 `Partially supported`, 2 `Unsupported` [removed from active dataset]).
 
-All 127 claim-level records carry `publication_status = "Internal only"`. This research is an internal baseline and is not cleared for commercial public release or front-end presentation.
+All 125 active claim-level records carry `publication_status = "Internal only"`. This research is an internal baseline and is not cleared for commercial public release or front-end presentation.
 
 ---
 
@@ -140,8 +141,8 @@ Observed on canonical pricing URL `https://www.zoho.com/crm/zohocrm-pricing.html
 - **Native Integrations:**
   - `int_zohocrm_google_workspace`: Google Workspace (Bi-directional contact, calendar, and Gmail sync; backed by `evd_batch2_zohocrm_int_google`).
   - `int_zohocrm_microsoft_365`: Microsoft 365 (Bi-directional Outlook mail and calendar sync; backed by `evd_batch2_zohocrm_int_ms365`).
-  - `int_zohocrm_slack`: Slack (Bi-directional deal notifications, slash command lookups; backed by `evd_batch2_zohocrm_int_slack`).
-  - `int_zohocrm_zapier`: Zapier (Bi-directional third-party connector; backed by `evd_batch2_zohocrm_int_zapier`).
+  - `int_zohocrm_slack`: Slack (Event-triggered deal notifications, slash command lookups; backed by `evd_batch2_zohocrm_int_slack`).
+  - `int_zohocrm_zapier`: Zapier (Event-triggered third-party connector for custom triggers and actions; backed by `evd_batch2_zohocrm_int_zapier`, Vendor-claimed).
   - `int_zohocrm_zoho_finance`: Zoho Books / Finance Suite (Bi-directional native invoice, estimate, and payment sync; backed by `evd_batch2_zohocrm_int_finance`).
 
 #### F. India-Market Suitability (Eight Dimensions)
@@ -212,9 +213,10 @@ Observed on canonical pricing URL `https://www.apollo.io/pricing` (verified 2026
 - **Native Integrations:**
   - `int_apollo_salesforce`: Salesforce CRM (Bi-directional enrichment sync, lead push; backed by `evd_batch2_apollo_int_salesforce`).
   - `int_apollo_hubspot`: HubSpot CRM (Bi-directional deal and contact sync; backed by `evd_batch2_apollo_int_hubspot`).
-  - `int_apollo_linkedin`: LinkedIn Sales Navigator (Inbound prospecting via Chrome extension overlay; backed by `evd_batch2_apollo_int_linkedin`).
   - `int_apollo_gmail`: Gmail (Bi-directional email sequence delivery and tracking; backed by `evd_batch2_apollo_int_gmail`).
   - `int_apollo_zapier`: Zapier (Outbound trigger connector; backed by `evd_batch2_apollo_int_zapier`).
+- **Removed Candidate Integration:**
+  - *LinkedIn Sales Navigator (`int_apollo_linkedin` / `evd_batch2_apollo_int_linkedin`):* Removed following source-fidelity audit. Apollo's Chrome extension DOM overlay is an end-user client injection rather than a formal native integration with LinkedIn's platform. Documented as `Unsupported` in Section 3 of `docs/BATCH_2_EVIDENCE_AUDIT_MANIFEST.md`.
 
 #### F. India-Market Suitability (Eight Dimensions)
 1. **Legal Contracting Entity:** `ZenProspect, Inc.` (backed by `evd_batch2_apollo_ind_entity`).
@@ -281,11 +283,12 @@ Observed on canonical pricing URL `https://www.smartlead.ai/pricing` (verified 2
 #### E. API & Technical Integrations
 - **Documented API:** ReadMe-hosted REST API (`https://api.smartlead.ai/reference/`), authenticated via API key parameter.
 - **Native Integrations:**
-  - `int_smartlead_hubspot`: HubSpot CRM (Bi-directional contact and reply status sync; backed by `evd_batch2_smartlead_int_hubspot`).
-  - `int_smartlead_clay`: Clay (Outbound list export and automated campaign enrollment; backed by `evd_batch2_smartlead_int_clay`).
+  - `int_smartlead_hubspot`: HubSpot CRM (Event-triggered contact and reply status push; backed by `evd_batch2_smartlead_int_hubspot`).
   - `int_smartlead_zapier`: Zapier (Outbound trigger connector; backed by `evd_batch2_smartlead_int_zapier`).
   - `int_smartlead_webhooks`: Custom Webhooks (Event-triggered HTTP POST for opens, clicks, replies, bounces; backed by `evd_batch2_smartlead_int_webhooks`).
   - `int_smartlead_make`: Make (Outbound workflow connector; backed by `evd_batch2_smartlead_int_make`).
+- **Removed Candidate Integration:**
+  - *Clay (`int_smartlead_clay` / `evd_batch2_smartlead_int_clay`):* Removed following source-fidelity audit. Clay calling Smartlead's public REST API (`POST /campaigns/{id}/leads`) confuses third-party ingestion via public API with a native Smartlead integration. Documented as `Unsupported` in Section 3 of `docs/BATCH_2_EVIDENCE_AUDIT_MANIFEST.md`.
 
 #### F. India-Market Suitability (Eight Dimensions)
 1. **Legal Contracting Entity:** `521 Products Pty Ltd` (backed by `evd_batch2_smartlead_ind_entity`).
@@ -355,7 +358,7 @@ Observed on canonical pricing URL `https://customer.io/pricing/` (verified 2026-
 - **Native Integrations:**
   - `int_customerio_segment`: Segment CDP (Inbound event stream ingestion; backed by `evd_batch2_customerio_int_segment`).
   - `int_customerio_mixpanel`: Mixpanel (Outbound message interaction event sync; backed by `evd_batch2_customerio_int_mixpanel`).
-  - `int_customerio_zapier`: Zapier (Bi-directional third-party connector; backed by `evd_batch2_customerio_int_zapier`).
+  - `int_customerio_zapier`: Zapier (Event-triggered third-party connector; backed by `evd_batch2_customerio_int_zapier`, Vendor-claimed).
   - `int_customerio_webhooks`: Custom Webhooks (Event-triggered delivery, delivery failure, and webhook action nodes; backed by `evd_batch2_customerio_int_webhooks`).
   - `int_customerio_snowflake`: Snowflake Data Warehouse (Outbound direct sync for reporting; backed by `evd_batch2_customerio_int_snowflake`).
 
@@ -427,11 +430,12 @@ Observed on canonical pricing URL `https://www.make.com/en/pricing` (verified 20
 #### E. API & Technical Integrations
 - **Documented API:** Make REST API (`https://www.make.com/en/help/tools/make-api`), authenticated via personal API tokens.
 - **Native Integrations:**
-  - `int_make_google_sheets`: Google Sheets (Bi-directional row watch, create, and update; backed by `evd_batch2_make_int_sheets`).
-  - `int_make_slack`: Slack (Bi-directional message post, channel listen, and reaction triggers; backed by `evd_batch2_make_int_slack`).
-  - `int_make_airtable`: Airtable (Bi-directional record sync and schema mapping; backed by `evd_batch2_make_int_airtable`).
-  - `int_make_hubspot`: HubSpot CRM (Bi-directional deal, contact, and company automation; backed by `evd_batch2_make_int_hubspot`).
+  - `int_make_google_sheets`: Google Sheets (Event-triggered row watch, create, and update; backed by `evd_batch2_make_int_sheets`).
+  - `int_make_slack`: Slack (Event-triggered message post, channel listen, and reaction triggers; backed by `evd_batch2_make_int_slack`).
+  - `int_make_airtable`: Airtable (Event-triggered record watch and scenario actions; backed by `evd_batch2_make_int_airtable`).
+  - `int_make_hubspot`: HubSpot CRM (Event-triggered deal, contact, and company automation; backed by `evd_batch2_make_int_hubspot`).
   - `int_make_webhooks`: Custom Webhooks (Event-triggered HTTP request listeners and webhook responses; backed by `evd_batch2_make_int_webhooks`).
+  *(Note on Integration Directionality: Make scenarios execute based on trigger modules and action modules. Individual scenarios are event-driven rather than continuous autonomous bi-directional database synchronization without separate reciprocal scenario configurations).*
 
 #### F. India-Market Suitability (Eight Dimensions)
 1. **Legal Contracting Entity:** `Celonis SE` (backed by `evd_batch2_make_ind_entity`).
@@ -532,7 +536,7 @@ The five products profiled in Batch 2 represent a cohesive, end-to-end B2B GTM s
 - All 25 evidence sources point to approved hostnames in `docs/SOURCE_REGISTER.md`.
 
 ### 9.2 Automated Negative Regression Tests
-The validation suite `scripts/test_batch_2_validation.js` executes 35 comprehensive negative tests verifying rejection of:
+The validation suite `scripts/test_batch_2_validation.js` executes 39 comprehensive negative tests verifying rejection of:
 1. Price tampering without evidence update
 2. Evidence claim tampering without record update
 3. Support hours mismatch
@@ -547,7 +551,7 @@ The validation suite `scripts/test_batch_2_validation.js` executes 35 comprehens
 12. Invalid foreign keys (vendor_id)
 13. Public plans with null prices
 14. Unknown source hostnames
-15. Prohibited source permissions
+15. Permission mismatch in evidence sources (source marked prohibited in register)
 16. Duplicate evidence IDs
 17. Wrong evidence entity types
 18. Missing India dimensions (<8 dimensions)
@@ -568,6 +572,10 @@ The validation suite `scripts/test_batch_2_validation.js` executes 35 comprehens
 33. False High confidence on weak/unavailable evidence (Vendor-claimed integration with High confidence)
 34. False High confidence on unconfirmed India dimension (Unknown INR billing with High confidence)
 35. Misattributed local data coverage on CRM / first-party workflow platform
+36. Manifest entry missing for an active evidence record
+37. Manifest entry marked `Partially supported` having `High` confidence in `fact_evidence.json`
+38. Manifest entry marked `Unsupported` appearing in active `fact_evidence.json`
+39. Manifest entry with invalid manual reviewer status
 
 ---
 
@@ -584,5 +592,5 @@ The validation suite `scripts/test_batch_2_validation.js` executes 35 comprehens
 
 Phase 1.2.3 Batch 2 successfully expands the GeekyGadgets Intelligence research dataset with five complete, highly validated product profiles across CRM, Prospecting, Sales Engagement, Marketing Automation, and Workflow Automation.
 
-Together with Batch 1 (`Freshsales`, `Clay`, `Instantly`, `Pabbly Connect`, `Mixpanel`), the research database now encompasses **10 fully profiled B2B GTM products** supported by 277 fact claims, 79 pricing plans, and 44 verified integrations.
+Together with Batch 1 (`Freshsales`, `Clay`, `Instantly`, `Pabbly Connect`, `Mixpanel`), the research database now encompasses **10 fully profiled B2B GTM products** supported by 275 fact claims, 79 pricing plans, and 42 verified integrations.
 

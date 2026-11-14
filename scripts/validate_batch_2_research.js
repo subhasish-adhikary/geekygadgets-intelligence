@@ -16,8 +16,13 @@ const path = require('path');
 const defaultBaseDir = path.join(__dirname, '..');
 const defaultResearchDir = path.join(defaultBaseDir, 'data', 'research', 'batch-2');
 const defaultSourceRegisterPath = path.join(defaultBaseDir, 'docs', 'SOURCE_REGISTER.md');
+const defaultManifestPath = path.join(defaultBaseDir, 'docs', 'BATCH_2_EVIDENCE_AUDIT_MANIFEST.md');
 
-function validateDataset(researchDir = defaultResearchDir, sourceRegisterPath = defaultSourceRegisterPath) {
+function validateDataset(
+  researchDir = defaultResearchDir,
+  sourceRegisterPath = defaultSourceRegisterPath,
+  manifestPath = defaultManifestPath
+) {
   const errors = [];
   const warnings = [];
 
@@ -596,7 +601,7 @@ function validateDataset(researchDir = defaultResearchDir, sourceRegisterPath = 
   });
 
   // 13. Validate Integrations
-  assert(integrations.length >= 25, `Expected at least 25 integrations, found ${integrations.length}`);
+  assert(integrations.length >= 20, `Expected at least 20 integrations, found ${integrations.length}`);
 
   integrations.forEach((intg, idx) => {
     assert(intg.integration_id && !integrationIds.has(intg.integration_id), `Duplicate or missing integration_id in integrations[${idx}]: ${intg.integration_id}`);
@@ -810,6 +815,114 @@ function validateDataset(researchDir = defaultResearchDir, sourceRegisterPath = 
       assert(productIds.has(evd.entity_id), `fact_evidence ${evd.evidence_id} references non-existent product_id for IndiaSuitability: ${evd.entity_id}`);
     }
   });
+
+  // 16. Audit Manifest Verification (docs/BATCH_2_EVIDENCE_AUDIT_MANIFEST.md)
+  const validReviewerStatuses = new Set([
+    'Verified against source',
+    'Partially supported',
+    'Unsupported',
+    'Unable to verify'
+  ]);
+  const validEvidenceTypes = new Set([
+    'Verbatim',
+    'Source-grounded paraphrase'
+  ]);
+
+  if (fs.existsSync(manifestPath)) {
+    const manifestContent = fs.readFileSync(manifestPath, 'utf8');
+    const manifestLines = manifestContent.split(/\r?\n/);
+    const activeManifestMap = new Map();
+    const removedManifestMap = new Map();
+
+    for (const line of manifestLines) {
+      const match = line.match(/^\|\s*`?(evd_[a-zA-Z0-9_]+)`?\s*\|\s*([^|]+)\|\s*`?([^|`]+)`?\s*\|\s*([^|]+)\|\s*([^|]+)\|\s*([^|]+)\|\s*([^|]+)\|\s*([^|]+)\|\s*([^|]+)\|/);
+      if (match) {
+        const entry = {
+          evdId: match[1].trim(),
+          entityType: match[2].trim(),
+          entityId: match[3].trim(),
+          exactSourceUrl: match[4].trim(),
+          sourceSection: match[5].trim(),
+          evidenceType: match[6].trim(),
+          reviewerStatus: match[7].trim(),
+          confidence: match[8].trim(),
+          auditNotes: match[9].trim()
+        };
+
+        assert(
+          validReviewerStatuses.has(entry.reviewerStatus),
+          `Invalid reviewer status '${entry.reviewerStatus}' for manifest entry ${entry.evdId}`
+        );
+        assert(
+          validEvidenceTypes.has(entry.evidenceType),
+          `Invalid evidence type '${entry.evidenceType}' for manifest entry ${entry.evdId}`
+        );
+
+        if (entry.reviewerStatus === 'Unsupported') {
+          removedManifestMap.set(entry.evdId, entry);
+          assert(
+            !factEvidenceMap.has(entry.evdId),
+            `Unsupported evidence ${entry.evdId} must not be present in active fact_evidence.json`
+          );
+        } else {
+          assert(!activeManifestMap.has(entry.evdId), `Duplicate manifest entry for evidence ID: ${entry.evdId}`);
+          activeManifestMap.set(entry.evdId, entry);
+
+          assert(
+            factEvidenceMap.has(entry.evdId),
+            `Active manifest entry ${entry.evdId} not found in fact_evidence.json`
+          );
+
+          const evd = factEvidenceMap.get(entry.evdId);
+          if (evd) {
+            assert(
+              entry.entityType === evd.entity_type,
+              `Entity type mismatch for manifest entry ${entry.evdId}: manifest has '${entry.entityType}', evidence has '${evd.entity_type}'`
+            );
+            assert(
+              entry.entityId === evd.entity_id,
+              `Entity ID mismatch for manifest entry ${entry.evdId}: manifest has '${entry.entityId}', evidence has '${evd.entity_id}'`
+            );
+            assert(
+              entry.confidence === evd.confidence,
+              `Confidence mismatch for manifest entry ${entry.evdId}: manifest has '${entry.confidence}', evidence has '${evd.confidence}'`
+            );
+
+            const src = evidenceSourcesMap.get(evd.source_id);
+            if (src) {
+              assert(
+                entry.exactSourceUrl === src.exact_source_url,
+                `Source URL mismatch for manifest entry ${entry.evdId}: manifest has '${entry.exactSourceUrl}', evidence source has '${src.exact_source_url}'`
+              );
+            }
+
+            // Compatibility rule: Partially supported claims cannot have High confidence
+            if (entry.reviewerStatus === 'Partially supported') {
+              assert(
+                evd.confidence !== 'High',
+                `Manifest entry ${entry.evdId} has reviewer status 'Partially supported' and cannot have High confidence in fact_evidence.json`
+              );
+            }
+          }
+        }
+      }
+    }
+
+    // Every active evidence record in fact_evidence.json must have an active manifest entry
+    factEvidence.forEach(evd => {
+      assert(
+        activeManifestMap.has(evd.evidence_id),
+        `fact_evidence record ${evd.evidence_id} lacks corresponding entry in BATCH_2_EVIDENCE_AUDIT_MANIFEST.md`
+      );
+    });
+
+    assert(
+      activeManifestMap.size === factEvidence.length,
+      `Manifest active count (${activeManifestMap.size}) does not match fact_evidence count (${factEvidence.length})`
+    );
+  } else {
+    assert(false, `Audit manifest file not found at ${manifestPath}`);
+  }
 
   return {
     passed: errors.length === 0,

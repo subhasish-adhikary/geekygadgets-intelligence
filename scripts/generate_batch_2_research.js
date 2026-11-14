@@ -1111,7 +1111,7 @@ const integrations = [
     target_product_or_service: 'Slack',
     target_product_name: 'Slack',
     integration_type: 'Native integration',
-    directionality: 'Bi-directional',
+    directionality: 'Event-triggered',
     plan_dependency: 'Standard and above',
     API_documentation_url: 'https://www.zoho.com/crm/developer/docs/api/v6/',
     verification_status: 'Verified',
@@ -1123,10 +1123,10 @@ const integrations = [
     target_product_or_service: 'Zapier',
     target_product_name: 'Zapier',
     integration_type: 'Third-party connector',
-    directionality: 'Bi-directional',
+    directionality: 'Event-triggered',
     plan_dependency: 'All plans',
     API_documentation_url: null,
-    verification_status: 'Verified',
+    verification_status: 'Vendor-claimed',
     evidence_reference: 'evd_batch2_zohocrm_int_zapier'
   },
   {
@@ -1168,18 +1168,6 @@ const integrations = [
     evidence_reference: 'evd_batch2_apollo_int_hubspot'
   },
   {
-    integration_id: 'int_apollo_linkedin',
-    product_id: 'prod_apollo',
-    target_product_or_service: 'LinkedIn Sales Navigator',
-    target_product_name: 'LinkedIn Sales Navigator',
-    integration_type: 'Native integration',
-    directionality: 'Inbound',
-    plan_dependency: 'All plans (via Chrome Extension)',
-    API_documentation_url: null,
-    verification_status: 'Verified',
-    evidence_reference: 'evd_batch2_apollo_int_linkedin'
-  },
-  {
     integration_id: 'int_apollo_gmail',
     product_id: 'prod_apollo',
     target_product_or_service: 'Gmail',
@@ -1211,23 +1199,11 @@ const integrations = [
     target_product_or_service: 'HubSpot',
     target_product_name: 'HubSpot',
     integration_type: 'Native integration',
-    directionality: 'Bi-directional',
+    directionality: 'Event-triggered',
     plan_dependency: 'Pro and Custom plans',
     API_documentation_url: 'https://api.smartlead.ai/reference/',
     verification_status: 'Verified',
     evidence_reference: 'evd_batch2_smartlead_int_hubspot'
-  },
-  {
-    integration_id: 'int_smartlead_clay',
-    product_id: 'prod_smartlead',
-    target_product_or_service: 'Clay',
-    target_product_name: 'Clay',
-    integration_type: 'Native integration',
-    directionality: 'Outbound',
-    plan_dependency: 'All plans',
-    API_documentation_url: 'https://api.smartlead.ai/reference/',
-    verification_status: 'Verified',
-    evidence_reference: 'evd_batch2_smartlead_int_clay'
   },
   {
     integration_id: 'int_smartlead_zapier',
@@ -1297,7 +1273,7 @@ const integrations = [
     target_product_or_service: 'Zapier',
     target_product_name: 'Zapier',
     integration_type: 'Third-party connector',
-    directionality: 'Bi-directional',
+    directionality: 'Event-triggered',
     plan_dependency: 'All plans',
     API_documentation_url: null,
     verification_status: 'Vendor-claimed',
@@ -1335,7 +1311,7 @@ const integrations = [
     target_product_or_service: 'Google Sheets',
     target_product_name: 'Google Sheets',
     integration_type: 'Native integration',
-    directionality: 'Bi-directional',
+    directionality: 'Event-triggered',
     plan_dependency: 'All plans',
     API_documentation_url: 'https://www.make.com/en/help/tools/make-api',
     verification_status: 'Verified',
@@ -1347,7 +1323,7 @@ const integrations = [
     target_product_or_service: 'Slack',
     target_product_name: 'Slack',
     integration_type: 'Native integration',
-    directionality: 'Bi-directional',
+    directionality: 'Event-triggered',
     plan_dependency: 'All plans',
     API_documentation_url: 'https://www.make.com/en/help/tools/make-api',
     verification_status: 'Verified',
@@ -1359,7 +1335,7 @@ const integrations = [
     target_product_or_service: 'Airtable',
     target_product_name: 'Airtable',
     integration_type: 'Native integration',
-    directionality: 'Bi-directional',
+    directionality: 'Event-triggered',
     plan_dependency: 'All plans',
     API_documentation_url: 'https://www.make.com/en/help/tools/make-api',
     verification_status: 'Verified',
@@ -1371,7 +1347,7 @@ const integrations = [
     target_product_or_service: 'HubSpot',
     target_product_name: 'HubSpot',
     integration_type: 'Native integration',
-    directionality: 'Bi-directional',
+    directionality: 'Event-triggered',
     plan_dependency: 'All plans',
     API_documentation_url: 'https://www.make.com/en/help/tools/make-api',
     verification_status: 'Verified',
@@ -1816,7 +1792,7 @@ const integrationExcerpts = {
   int_zohocrm_zapier: {
     source: 'src_batch2_zoho_product',
     excerpt: 'Connect Zoho CRM to thousands of apps via Zapier to automate record creation, update lead stages, and trigger notifications.',
-    confidence: 'High'
+    confidence: 'Medium'
   },
   int_zohocrm_zoho_finance: {
     source: 'src_batch2_zoho_api',
@@ -1835,11 +1811,6 @@ const integrationExcerpts = {
     excerpt: 'Connect HubSpot to Apollo for automatic two-way data sync. Push enriched contacts and pull CRM stages, deals, and activity histories.',
     confidence: 'High'
   },
-  int_apollo_linkedin: {
-    source: 'src_batch2_apollo_corporate',
-    excerpt: 'The Apollo Chrome extension overlays verified contact emails, phone numbers, and firmographic data directly on LinkedIn and LinkedIn Sales Navigator profiles.',
-    confidence: 'High'
-  },
   int_apollo_gmail: {
     source: 'src_batch2_apollo_api',
     excerpt: 'Connect Google mailboxes to Apollo to deliver personal sequences, track email opens, log replies, and manage sending account rotation.',
@@ -1855,11 +1826,6 @@ const integrationExcerpts = {
   int_smartlead_hubspot: {
     source: 'src_batch2_smartlead_api',
     excerpt: 'Connect HubSpot to Smartlead to sync reply statuses, create new deals, and update contact properties automatically when leads respond.',
-    confidence: 'High'
-  },
-  int_smartlead_clay: {
-    source: 'src_batch2_smartlead_api',
-    excerpt: 'Export enriched prospect tables from Clay directly into Smartlead campaigns with custom dynamic attributes and automated sender allocation.',
     confidence: 'High'
   },
   int_smartlead_zapier: {
@@ -1918,7 +1884,7 @@ const integrationExcerpts = {
   },
   int_make_airtable: {
     source: 'src_batch2_make_api',
-    excerpt: 'Bi-directional integration modules in Make allow watching new records, creating records, searching tables, and updating cell fields in Airtable.',
+    excerpt: 'Integration modules in Make allow watching new records, creating records, searching tables, and updating cell fields in Airtable.',
     confidence: 'High'
   },
   int_make_hubspot: {

@@ -17,11 +17,12 @@ const { validateDataset } = require('./validate_batch_2_research');
 const baseDir = path.join(__dirname, '..');
 const canonicalDir = path.join(baseDir, 'data', 'research', 'batch-2');
 const sourceRegisterPath = path.join(baseDir, 'docs', 'SOURCE_REGISTER.md');
+const manifestPath = path.join(baseDir, 'docs', 'BATCH_2_EVIDENCE_AUDIT_MANIFEST.md');
 
 console.log('=== Running Batch 2 Research Validation Regression Test Suite ===\n');
 
 // 1. Verify that canonical dataset passes cleanly
-const baselineResult = validateDataset(canonicalDir, sourceRegisterPath);
+const baselineResult = validateDataset(canonicalDir, sourceRegisterPath, manifestPath);
 if (!baselineResult.passed) {
   console.error('CRITICAL: Canonical dataset failed baseline validation!');
   baselineResult.errors.forEach(e => console.error(`  - ${e}`));
@@ -35,7 +36,7 @@ const tempRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'batch2-regression-'));
 let passedTests = 0;
 let failedTests = 0;
 
-function runNegativeTest(testId, description, modifierFn, expectedErrorMatcher) {
+function runNegativeTest(testId, description, modifierFn, expectedErrorMatcher, manifestModifierFn = null) {
   const caseDir = path.join(tempRoot, `case-${testId}`);
   fs.mkdirSync(caseDir, { recursive: true });
 
@@ -56,15 +57,25 @@ function runNegativeTest(testId, description, modifierFn, expectedErrorMatcher) 
   }
 
   // Apply corruption
-  modifierFn(data);
+  if (modifierFn) {
+    modifierFn(data);
+  }
 
   // Write modified dataset
   for (const f of requiredFiles) {
     fs.writeFileSync(path.join(caseDir, f), JSON.stringify(data[f], null, 2), 'utf8');
   }
 
+  let targetManifestPath = manifestPath;
+  if (manifestModifierFn) {
+    const rawManifest = fs.readFileSync(manifestPath, 'utf8');
+    const modifiedManifest = manifestModifierFn(rawManifest);
+    targetManifestPath = path.join(caseDir, 'BATCH_2_EVIDENCE_AUDIT_MANIFEST.md');
+    fs.writeFileSync(targetManifestPath, modifiedManifest, 'utf8');
+  }
+
   // Run validation on corrupted copy
-  const result = validateDataset(caseDir, sourceRegisterPath);
+  const result = validateDataset(caseDir, sourceRegisterPath, targetManifestPath);
 
   if (result.passed) {
     console.error(`✗ [FAIL] Test ${testId}: ${description} - Validator incorrectly ACCEPTED corrupted dataset!`);
@@ -479,6 +490,50 @@ try {
     /Product prod_customerio in category 'Marketing Automation and ABM' operates on first-party data; India_data_coverage must be 'Not applicable'/i
   );
 
+  // Scenario 36: Manifest entry missing for an active evidence record
+  runNegativeTest(
+    36,
+    'Manifest entry missing for an active evidence record',
+    null,
+    /fact_evidence record evd_batch2_zoho_corp_primary lacks corresponding entry in BATCH_2_EVIDENCE_AUDIT_MANIFEST\.md/i,
+    (raw) => raw.replace(/\| `evd_batch2_zoho_corp_primary` \|[^\n]*\n/, '')
+  );
+
+  // Scenario 37: Manifest entry marked Partially supported having High confidence in fact_evidence.json
+  runNegativeTest(
+    37,
+    'Manifest entry marked Partially supported having High confidence in fact_evidence.json',
+    null,
+    /Manifest entry evd_batch2_zoho_corp_primary has reviewer status 'Partially supported' and cannot have High confidence/i,
+    (raw) => raw.replace(
+      '| `evd_batch2_zoho_corp_primary` | Vendor | `ven_zoho` | https://www.zoho.com/ | About Zoho - Global Corporate Headquarters | Verbatim | Verified against source | High |',
+      '| `evd_batch2_zoho_corp_primary` | Vendor | `ven_zoho` | https://www.zoho.com/ | About Zoho - Global Corporate Headquarters | Verbatim | Partially supported | High |'
+    )
+  );
+
+  // Scenario 38: Manifest entry marked Unsupported appearing in active fact_evidence.json
+  runNegativeTest(
+    38,
+    'Manifest entry marked Unsupported appearing in active fact_evidence.json',
+    (data) => {
+      const evd = { ...data['fact_evidence.json'][0], evidence_id: 'evd_batch2_apollo_int_linkedin' };
+      data['fact_evidence.json'].push(evd);
+    },
+    /Unsupported evidence evd_batch2_apollo_int_linkedin must not be present in active fact_evidence\.json/i
+  );
+
+  // Scenario 39: Manifest entry with invalid reviewer status
+  runNegativeTest(
+    39,
+    'Manifest entry with invalid reviewer status',
+    null,
+    /Invalid reviewer status 'Approved' for manifest entry evd_batch2_zoho_corp_primary/i,
+    (raw) => raw.replace(
+      '| `evd_batch2_zoho_corp_primary` | Vendor | `ven_zoho` | https://www.zoho.com/ | About Zoho - Global Corporate Headquarters | Verbatim | Verified against source | High |',
+      '| `evd_batch2_zoho_corp_primary` | Vendor | `ven_zoho` | https://www.zoho.com/ | About Zoho - Global Corporate Headquarters | Verbatim | Approved | High |'
+    )
+  );
+
 } finally {
   // Clean up temporary directory
   try {
@@ -498,6 +553,6 @@ if (failedTests > 0) {
   process.exit(1);
 }
 
-console.log('\nAll 35 regression tests PASSED successfully!');
+console.log('\nAll 39 regression tests PASSED successfully!');
 process.exit(0);
 
