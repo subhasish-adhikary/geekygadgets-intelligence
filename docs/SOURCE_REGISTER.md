@@ -25,7 +25,10 @@ GeekyGadgets Intelligence follows an **evidence-before-claims, public-source-fir
 
 ### 1.2 Six-Dimension Permission Model
 To prevent collapsing disparate permissions into a single approval, every source is evaluated across six distinct operational dimensions:
-- **Manual Research:** Human inspection and factual note-taking via standard web browser.
+- **Manual Research:** Encompasses two distinct operational subactivities conducted via a standard web browser:
+  - *Human Viewing:* Visual inspection and reading of publicly accessible pages without automated tooling.
+  - *Manual Recording:* Factual note-taking, manual transcription, and capturing information.
+  These two subactivities are evaluated distinctly within Dimension 1 to ensure that human viewing permission is never conflated with permission to manually record or extract facts.
 - **Public API Access:** Programmatic query access via documented, official vendor API endpoints.
 - **Automated Monitoring:** Lightweight HTTP HEAD/GET polling of specific URLs for change detection (e.g. hash diffing).
 - **Automated Extraction:** Automated DOM parsing and bulk data scraping of web pages.
@@ -1015,12 +1018,12 @@ Official vendor hostnames provide primary, documented facts regarding positionin
 - **Access Controls:** Public marketing and pricing pages accessible via standard browser.
 - **Official API / Feed:** None on this hostname (see `developer.lemlist.com`).
 - **Permission Matrix:**
-  - *Manual Research:* `Conditional` (Human browser review for internal research only; zero verbatim text capture)
+  - *Manual Research:* `Viewing: Allowed; Recording: Conditional (internal research only; zero verbatim text capture)`
   - *Public API Access:* `Permission required` (Account API key)
   - *Automated Monitoring:* `Restricted`
   - *Automated Extraction:* `Prohibited`
-  - *Factual Storage:* `Conditional` (Internal research only; Steering Committee approval required; zero verbatim assets)
-  - *Commercial Republication:* `Permission required` (Pending legal advice on §4.3.6.3(a))
+  - *Factual Storage:* `Conditional (Steering Committee approval required; zero verbatim assets)`
+  - *Commercial Republication:* `Permission required` (Pending legal advice on §4.3.6.3(a); Steering Committee approval does not authorize commercial republication)
 - **Final Source Decision:** `approved_manual_only`
 - **Operational Condition:** Manual browser review for internal research only; factual storage conditional upon explicit steering committee approval; zero verbatim text capture.
 - **Last Verified Date:** 2026-11-15
@@ -1038,12 +1041,12 @@ Official vendor hostnames provide primary, documented facts regarding positionin
 - **Access Controls:** Publicly readable developer documentation.
 - **Official API / Feed:** Lemlist REST API.
 - **Permission Matrix:**
-  - *Manual Research:* `Conditional` (Human review of technical endpoints for internal research only; zero verbatim text)
+  - *Manual Research:* `Viewing: Allowed; Recording: Conditional (internal research only; zero verbatim text capture)`
   - *Public API Access:* `Permission required` (Requires active user API key)
   - *Automated Monitoring:* `Restricted`
   - *Automated Extraction:* `Prohibited`
-  - *Factual Storage:* `Conditional` (Internal research only; Steering Committee approval required; zero verbatim assets)
-  - *Commercial Republication:* `Permission required` (Pending legal advice on §4.3.6.3(a))
+  - *Factual Storage:* `Conditional (Steering Committee approval required; zero verbatim assets)`
+  - *Commercial Republication:* `Permission required` (Pending legal advice on §4.3.6.3(a); Steering Committee approval does not authorize commercial republication)
 - **Final Source Decision:** `approved_manual_only`
 - **Operational Condition:** Manual inspection of public API parameters and webhook schemas for internal research only; factual storage conditional upon explicit steering committee approval; zero verbatim text capture.
 - **Last Verified Date:** 2026-11-15
@@ -1057,17 +1060,17 @@ Official vendor hostnames provide primary, documented facts regarding positionin
   - Pricing: `https://www.saleshandy.com/pricing/`
   - Terms of Service: `https://www.saleshandy.com/terms`
   - Robots.txt: `https://www.saleshandy.com/robots.txt`
-- **Terms Analysis:** Terms of Service (May 5, 2026) define Services to include websites and state use constitutes agreement. Section 6 explicitly prohibits crawling, scraping, copying, or reverse engineering the Services. Billing processed via Paddle.com Market Ltd as Merchant of Record in USD.
+- **Terms Analysis:** Terms of Service (May 5, 2026) define Services to include websites and state use constitutes agreement. Section 6 explicitly prohibits crawling, scraping, copying, or reverse engineering the Services. Section 12 governs intellectual property, content ownership, publication, distribution, and derivative works without express permission. Billing processed via Paddle.com Market Ltd as Merchant of Record in USD.
 - **Robots.txt Analysis:** Disallows `/app/*` and user session routes; allows public marketing and pricing.
 - **Access Controls:** Public pricing accessible without login.
 - **Official API / Feed:** None on this hostname (see `open-api.saleshandy.com`).
 - **Permission Matrix:**
-  - *Manual Research:* `Allowed` (Human browser inspection)
+  - *Manual Research:* `Viewing: Allowed; Recording: Permission required`
   - *Public API Access:* `Permission required` (Account API key)
   - *Automated Monitoring:* `Restricted`
   - *Automated Extraction:* `Prohibited`
-  - *Factual Storage:* `Permission required` (Administrative Hold enforced due to Section 6 ban on copying Services/websites)
-  - *Commercial Republication:* `Permission required`
+  - *Factual Storage:* `Permission required` (Administrative Hold enforced due to Section 6 direct copying restriction and Section 12 IP/derivative-work restrictions)
+  - *Commercial Republication:* `Permission required` (Governed by Section 12 publication and derivative-work restrictions)
 - **Final Source Decision:** `approved_manual_only`
 - **Operational Condition:** Visual browser inspection of public pages only; structured factual storage is placed on administrative hold pending written permission or documented legal review.
 - **Last Verified Date:** 2026-11-15
@@ -1080,12 +1083,12 @@ Official vendor hostnames provide primary, documented facts regarding positionin
   - Swagger Documentation: `https://open-api.saleshandy.com/api-doc/`
   - Terms of Service: `https://www.saleshandy.com/terms`
   - Robots.txt: `https://open-api.saleshandy.com/robots.txt`
-- **Terms Analysis:** Governed by Saleshandy terms. Hosts interactive Swagger UI documentation for REST API. Section 6 prohibits copying the Services.
+- **Terms Analysis:** Governed by Saleshandy terms. Hosts interactive Swagger UI documentation for REST API. Section 6 explicitly prohibits crawling, scraping, copying, or reverse engineering the Services. Section 12 restricts unauthorized distribution and derivative works.
 - **Robots.txt Analysis:** Documentation root `/` returns 404; `/api-doc` redirects 301 to `/api-doc/` serving active Swagger documentation.
 - **Access Controls:** Public Swagger UI documentation accessible.
 - **Official API / Feed:** Saleshandy REST API.
 - **Permission Matrix:**
-  - *Manual Research:* `Allowed` (Human review of Swagger UI documentation)
+  - *Manual Research:* `Viewing: Allowed; Recording: Permission required`
   - *Public API Access:* `Permission required` (Account API key)
   - *Automated Monitoring:* `Restricted`
   - *Automated Extraction:* `Prohibited`
@@ -1104,11 +1107,11 @@ Official vendor hostnames provide primary, documented facts regarding positionin
   - Pricing: `https://www.outreach.io/pricing`
   - Terms of Service: `https://www.outreach.ai/terms`
   - Robots.txt: `https://www.outreach.io/robots.txt`
-- **Terms & Technical Analysis:** Governed by Outreach Terms of Service (effective April 12, 2024). Issues HTTP 301 Moved Permanently redirecting all web traffic to `https://www.outreach.ai/`. Registered as an active canonical redirector.
+- **Terms & Technical Analysis:** Governed by Outreach Terms of Service (effective April 12, 2024; `https://www.outreach.ai/terms`). Issues HTTP 301 Moved Permanently redirecting all web traffic to `https://www.outreach.ai/`. Registered as an active canonical redirector.
 - **Access Controls:** Public HTTP redirect.
 - **Official API / Feed:** None on this hostname (see `developers.outreach.io`).
 - **Permission Matrix:**
-  - *Manual Research:* `Allowed` (Follows canonical redirect to `www.outreach.ai`)
+  - *Manual Research:* `Viewing: Allowed; Recording: Permission required` (Follows canonical redirect to `www.outreach.ai`)
   - *Public API Access:* `Not applicable`
   - *Automated Monitoring:* `Restricted`
   - *Automated Extraction:* `Prohibited`
@@ -1127,12 +1130,12 @@ Official vendor hostnames provide primary, documented facts regarding positionin
   - Canonical Pricing: `https://www.outreach.ai/pricing`
   - Terms of Service: `https://www.outreach.ai/terms`
   - Robots.txt: `https://www.outreach.ai/robots.txt`
-- **Terms Analysis:** Outreach Terms of Service (effective April 12, 2024; `https://www.outreach.ai/terms`) define "Services" to include the website, state that access or use constitutes agreement, and in the User Responsibilities clause instruct: *"Please do not copy, upload, download, or share any information or content unless you have the right to do so. You, not Outreach, will be fully responsible and liable for what you copy, share, upload, download or otherwise use while using the Services."* Quote-based enterprise pricing (`listed_price: null`).
+- **Terms Analysis:** Outreach Terms of Service (effective April 12, 2024; `https://www.outreach.ai/terms`) define "Services" to include the website, hosted services, and software, and state that access or use constitutes agreement. Under the **Your Responsibilities** heading, users are instructed: *"Please do not copy, upload, download, or share any information or content unless you have the right to do so. You, not Outreach, will be fully responsible and liable for what you copy, share, upload, download or otherwise use while using the Services."* Under the **Software and Updates** heading, reverse engineering and derivative works are prohibited. Quote-based enterprise pricing (`listed_price: null`).
 - **Robots.txt Analysis:** Disallows app consoles (`/app/*`), login endpoints, and tracking paths; allows public marketing pages.
 - **Access Controls:** Public marketing pages viewable via standard web browser.
 - **Official API / Feed:** None on this hostname (see `developers.outreach.io`).
 - **Permission Matrix:**
-  - *Manual Research:* `Allowed` (Human browser review)
+  - *Manual Research:* `Viewing: Allowed; Recording: Permission required`
   - *Public API Access:* `Permission required` (Enterprise contract credentials)
   - *Automated Monitoring:* `Restricted`
   - *Automated Extraction:* `Prohibited`
@@ -1151,11 +1154,11 @@ Official vendor hostnames provide primary, documented facts regarding positionin
   - Redirect Destination: `https://developers.outreach.io/api/`
   - Terms of Service: `https://www.outreach.ai/terms`
   - Robots.txt: `https://api.outreach.io/robots.txt`
-- **Terms & Technical Analysis:** Governed by Outreach terms (April 12, 2024; `https://www.outreach.ai/terms`). Issues HTTP 301 Moved Permanently redirecting incoming requests to `https://developers.outreach.io/api/`.
+- **Terms & Technical Analysis:** Governed by Outreach Terms of Service (April 12, 2024; `https://www.outreach.ai/terms`). Issues HTTP 301 Moved Permanently redirecting incoming requests to `https://developers.outreach.io/api/`.
 - **Access Controls:** Public HTTP redirect.
 - **Official API / Feed:** None on this hostname.
 - **Permission Matrix:**
-  - *Manual Research:* `Allowed` (Follows canonical redirect to `developers.outreach.io`)
+  - *Manual Research:* `Viewing: Allowed; Recording: Permission required` (Follows canonical redirect to `developers.outreach.io`)
   - *Public API Access:* `Not applicable`
   - *Automated Monitoring:* `Restricted`
   - *Automated Extraction:* `Prohibited`
@@ -1174,12 +1177,12 @@ Official vendor hostnames provide primary, documented facts regarding positionin
   - API Reference: `https://developers.outreach.io/api/`
   - Developer Terms: `https://www.outreach.ai/terms`
   - Robots.txt: `https://developers.outreach.io/robots.txt`
-- **Terms Analysis:** Governed by Outreach Terms of Service (April 12, 2024; `https://www.outreach.ai/terms`). Documents REST API v2 and webhooks. Requires OAuth 2.0 application credentials. Automated extraction of documentation prohibited; copying and downloading restricted without rights.
+- **Terms Analysis:** Governed by Outreach Terms of Service (April 12, 2024; `https://www.outreach.ai/terms`). Documents REST API v2 and webhooks. Requires OAuth 2.0 application credentials. Automated extraction of documentation prohibited; copying and downloading restricted without rights under **Your Responsibilities**, and reverse engineering restricted under **Software and Updates**.
 - **Robots.txt Analysis:** Documentation paths accessible.
 - **Access Controls:** Publicly readable developer documentation.
 - **Official API / Feed:** Outreach REST API (Account-Holder API; OAuth 2.0 required; does not support public research).
 - **Permission Matrix:**
-  - *Manual Research:* `Allowed` (Human review of technical documentation)
+  - *Manual Research:* `Viewing: Allowed; Recording: Permission required`
   - *Public API Access:* `Permission required` (OAuth 2.0 application token)
   - *Automated Monitoring:* `Restricted`
   - *Automated Extraction:* `Prohibited`
@@ -1203,12 +1206,12 @@ Official vendor hostnames provide primary, documented facts regarding positionin
 - **Access Controls:** Public marketing and pricing pages accessible via standard browser.
 - **Official API / Feed:** None on this hostname (see `developers.activecampaign.com`).
 - **Permission Matrix:**
-  - *Manual Research:* `Conditional` (Human browser review for internal research only; zero verbatim text capture)
+  - *Manual Research:* `Viewing: Allowed; Recording: Conditional (internal research only; zero verbatim text capture)`
   - *Public API Access:* `Permission required` (Account API key)
   - *Automated Monitoring:* `Restricted`
   - *Automated Extraction:* `Prohibited`
-  - *Factual Storage:* `Conditional` (Internal research only; Steering Committee approval required; zero verbatim asset capture)
-  - *Commercial Republication:* `Permission required` (Commercial directory publication requires written consent or formal fair dealing review)
+  - *Factual Storage:* `Conditional (Steering Committee approval required; zero verbatim asset capture)`
+  - *Commercial Republication:* `Permission required` (Commercial directory publication requires written consent or formal fair dealing review; Steering Committee approval does not authorize commercial republication)
 - **Final Source Decision:** `approved_manual_only`
 - **Operational Condition:** Manual browser review for internal research only; factual storage conditional upon explicit steering committee approval; zero verbatim text capture.
 - **Last Verified Date:** 2026-11-15
@@ -1226,12 +1229,12 @@ Official vendor hostnames provide primary, documented facts regarding positionin
 - **Access Controls:** Publicly readable developer documentation.
 - **Official API / Feed:** ActiveCampaign API v3 (Account-Holder API; API key required; does not support public research).
 - **Permission Matrix:**
-  - *Manual Research:* `Conditional` (Human review of technical endpoints for internal research only; zero verbatim text capture)
+  - *Manual Research:* `Viewing: Allowed; Recording: Conditional (internal research only; zero verbatim text capture)`
   - *Public API Access:* `Permission required` (Customer API key)
   - *Automated Monitoring:* `Restricted`
   - *Automated Extraction:* `Prohibited`
-  - *Factual Storage:* `Conditional` (Internal research only; Steering Committee approval required; zero verbatim asset capture)
-  - *Commercial Republication:* `Permission required` (Commercial directory publication requires written consent or formal fair dealing review)
+  - *Factual Storage:* `Conditional (Steering Committee approval required; zero verbatim asset capture)`
+  - *Commercial Republication:* `Permission required` (Commercial directory publication requires written consent or formal fair dealing review; Steering Committee approval does not authorize commercial republication)
 - **Final Source Decision:** `approved_manual_only`
 - **Operational Condition:** Manual inspection of published API v3 endpoints for internal research only; factual storage conditional upon explicit steering committee approval; zero verbatim text capture.
 - **Last Verified Date:** 2026-11-15
@@ -1245,12 +1248,12 @@ Official vendor hostnames provide primary, documented facts regarding positionin
   - Pricing: `https://webengage.com/pricing/`
   - Terms of Service: `https://dev.webengage.com/legal/msa-in/`
   - Robots.txt: `https://webengage.com/robots.txt`
-- **Terms Analysis:** Master Services Agreement (`https://dev.webengage.com/legal/msa-in/`, dated December 19, 2025; Section 3.8) governs contracted customer access under an Order Form, restricting reverse engineering and derivative works. Standalone public visitor website terms for `webengage.com` were not identified. In the absence of verified public website terms, factual collection permission cannot be assumed.
+- **Terms Analysis:** Master Services Agreement (`https://dev.webengage.com/legal/msa-in/`, dated December 19, 2025; Section 3.8) governs contracted customer access under an Order Form (§2.1), restricting modification, reproduction, reverse engineering, distribution, and derivative works of the Platform. Standalone public visitor website terms for `webengage.com` were not identified. In the absence of verified public website terms, factual collection permission cannot be assumed.
 - **Robots.txt Analysis:** Disallows `/dashboard/*` and user session routes; allows public marketing pages.
 - **Access Controls:** Public product overview pages viewable without authentication.
 - **Official API / Feed:** None on this hostname (see `docs.webengage.com`).
 - **Permission Matrix:**
-  - *Manual Research:* `Allowed` (Human browser review)
+  - *Manual Research:* `Viewing: Allowed; Recording: Permission required`
   - *Public API Access:* `Permission required` (Enterprise contract credentials)
   - *Automated Monitoring:* `Restricted`
   - *Automated Extraction:* `Prohibited`
@@ -1269,12 +1272,12 @@ Official vendor hostnames provide primary, documented facts regarding positionin
   - REST API Docs: `https://docs.webengage.com/docs/rest-api`
   - Terms of Service: `https://dev.webengage.com/legal/msa-in/`
   - Robots.txt: `https://docs.webengage.com/robots.txt`
-- **Terms Analysis:** Governed by WebEngage terms. Documents REST API endpoints for user tracking, event capture, and omnichannel messaging. Requires License Code and API Key. In the absence of verified public terms, factual collection permission cannot be assumed.
+- **Terms Analysis:** Governed by WebEngage terms. Documents REST API endpoints for user tracking, event capture, and omnichannel messaging. Requires License Code and API Key. Section 3.8 of the Master Services Agreement restricts reverse engineering and derivative works for contracted users; standalone public visitor terms unverified.
 - **Robots.txt Analysis:** Documentation open for indexing.
 - **Access Controls:** Public documentation portal accessible without credentials.
 - **Official API / Feed:** WebEngage REST API (Account-Holder API; license code + API key required; does not support public research).
 - **Permission Matrix:**
-  - *Manual Research:* `Allowed` (Human review of technical documentation)
+  - *Manual Research:* `Viewing: Allowed; Recording: Permission required`
   - *Public API Access:* `Permission required` (License code + API key)
   - *Automated Monitoring:* `Restricted`
   - *Automated Extraction:* `Prohibited`
@@ -1294,12 +1297,12 @@ Official vendor hostnames provide primary, documented facts regarding positionin
   - Website Terms: `https://www.factors.ai/legal/terms-and-conditions`
   - Customer Agreement: `https://www.factors.ai/legal/customer-agreement`
   - Robots.txt: `https://www.factors.ai/robots.txt`
-- **Terms Analysis:** Governed primarily for public visitors by Factors.ai Website Terms and Conditions (`https://www.factors.ai/legal/terms-and-conditions`, Section 4), which explicitly prohibit conducting "any systematic or automated data collection activities (including without limitation scraping, data mining, data extraction, and data harvesting)" on the Website without express written consent. In addition, the Factors.ai Customer Agreement (`https://www.factors.ai/legal/customer-agreement`, effective May 17, 2026; Section 2.2(viii)) governs account holders, prohibiting crawling, scraping, or spidering any page or data "through the use of manual or automated means".
+- **Terms Analysis:** Governed primarily for public visitors by Factors.ai Website Terms and Conditions (`https://www.factors.ai/legal/terms-and-conditions`, Section 4), which explicitly prohibit conducting "any systematic or automated data collection activities (including without limitation scraping, data mining, data extraction, and data harvesting)" on the Website without express written consent. In addition, the Factors.ai Customer Agreement (`https://www.factors.ai/legal/customer-agreement`, effective May 17, 2026; Section 2.2(viii)) governs account holders, prohibiting crawling, scraping, or spidering any page or data "through the use of manual or automated means" (note: Section 6 of the Customer Agreement governs AI Features, not data extraction).
 - **Robots.txt Analysis:** Standard marketing site rules; allows public routes.
 - **Access Controls:** Public marketing and pricing pages accessible via browser.
 - **Official API / Feed:** None on this hostname (see `help.factors.ai`).
 - **Permission Matrix:**
-  - *Manual Research:* `Allowed` (Human browser review)
+  - *Manual Research:* `Viewing: Allowed; Recording: Permission required`
   - *Public API Access:* `Permission required` (Account token)
   - *Automated Monitoring:* `Restricted`
   - *Automated Extraction:* `Prohibited`
@@ -1317,7 +1320,7 @@ Official vendor hostnames provide primary, documented facts regarding positionin
   - Legacy Docs URL: `https://docs.factors.ai/`
 - **Technical Status:** **TECHNICAL FAILURE / UNKNOWN.** During technical verification, `https://docs.factors.ai/` failed SSL certificate validation (`ERR_CERT_COMMON_NAME_INVALID`, certificate valid only for `DNS:api-prod.factors.ai`) and returned HTTP 404. Factors.ai active documentation has moved canonically to `help.factors.ai` (Intercom-hosted knowledge base).
 - **Permission Matrix:**
-  - *Manual Research:* `Unknown`
+  - *Manual Research:* `Unknown` (Viewing: `Unknown`; Recording: `Unknown`)
   - *Public API Access:* `Unknown`
   - *Automated Monitoring:* `Unknown`
   - *Automated Extraction:* `Unknown`
@@ -1336,12 +1339,12 @@ Official vendor hostnames provide primary, documented facts regarding positionin
   - Website Terms: `https://www.factors.ai/legal/terms-and-conditions`
   - Customer Agreement: `https://www.factors.ai/legal/customer-agreement`
   - Robots.txt: `https://help.factors.ai/robots.txt`
-- **Terms Analysis:** Governed by Factors.ai Website Terms and Conditions (Section 4; systematic data collection ban without written consent) and Customer Agreement (Section 2.2(viii); manual or automated scraping ban). Intercom-hosted knowledge base documenting SDK setup, tracking scripts, and integrations (HubSpot, Salesforce, LinkedIn).
+- **Terms Analysis:** Governed by Factors.ai Website Terms and Conditions (Section 4; systematic data collection ban without written consent) and Customer Agreement (Section 2.2(viii); manual or automated scraping ban; Section 6 concerns AI Features). Intercom-hosted knowledge base documenting SDK setup, tracking scripts, and integrations (HubSpot, Salesforce, LinkedIn).
 - **Robots.txt Analysis:** Help articles crawlable.
 - **Access Controls:** Publicly accessible knowledge base.
 - **Official API / Feed:** Factors.ai Tracking & Integration Guide (Account-Holder SDK/API; project token required; does not support public research).
 - **Permission Matrix:**
-  - *Manual Research:* `Allowed` (Human browser review of setup guides)
+  - *Manual Research:* `Viewing: Allowed; Recording: Permission required`
   - *Public API Access:* `Permission required` (Project token)
   - *Automated Monitoring:* `Restricted`
   - *Automated Extraction:* `Prohibited`
@@ -1987,21 +1990,21 @@ The table below reconciles all 78 evaluated hostnames across all six individual 
 | 48 | `hunter.io` | Hunter Web Services, Inc. | Official Vendor | Allowed (public pages only) | Permission required | Restricted | Prohibited | Permission required | Restricted | `approved_manual_only` |
 | 49 | `www.zoominfo.com` | ZoomInfo Technologies LLC | Official Vendor | Allowed | Permission required | Prohibited | Prohibited | Allowed | Restricted | `approved_manual_only` |
 | 50 | `api-docs.zoominfo.com` | ZoomInfo Technologies LLC | Official Vendor | Allowed | Permission required | Prohibited | Prohibited | Allowed | Restricted | `approved_manual_only` |
-| 51 | `www.lemlist.com` | Lemlist SAS | Official Vendor | Conditional | Permission required | Restricted | Prohibited | Conditional (Internal only) | Permission required | `approved_manual_only` |
-| 52 | `developer.lemlist.com` | Lemlist SAS | Official Vendor | Conditional | Permission required | Restricted | Prohibited | Conditional (Internal only) | Permission required | `approved_manual_only` |
-| 53 | `www.saleshandy.com` | Saleshandy Inc. | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Permission required | Permission required | `approved_manual_only` |
-| 54 | `open-api.saleshandy.com` | Saleshandy Inc. | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Permission required | Permission required | `approved_manual_only` |
-| 55 | `www.outreach.io` | Outreach, Inc. | Official Vendor | Allowed | Not applicable | Restricted | Prohibited | Permission required | Permission required | `approved_manual_only` |
-| 56 | `www.outreach.ai` | Outreach, Inc. | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Permission required | Permission required | `approved_manual_only` |
-| 57 | `api.outreach.io` | Outreach, Inc. | Official Vendor | Allowed | Not applicable | Restricted | Prohibited | Permission required | Permission required | `approved_manual_only` |
-| 58 | `developers.outreach.io` | Outreach, Inc. | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Permission required | Permission required | `approved_manual_only` |
-| 59 | `www.activecampaign.com` | ActiveCampaign, LLC | Official Vendor | Conditional | Permission required | Restricted | Prohibited | Conditional (Internal only) | Permission required | `approved_manual_only` |
-| 60 | `developers.activecampaign.com` | ActiveCampaign, LLC | Official Vendor | Conditional | Permission required | Restricted | Prohibited | Conditional (Internal only) | Permission required | `approved_manual_only` |
-| 61 | `webengage.com` | Webklipper Technologies | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Permission required | Permission required | `approved_manual_only` |
-| 62 | `docs.webengage.com` | Webklipper Technologies | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Permission required | Permission required | `approved_manual_only` |
-| 63 | `www.factors.ai` | Factors.ai Inc. | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Permission required | Restricted | `approved_manual_only` |
+| 51 | `www.lemlist.com` | Lemlist SAS | Official Vendor | Viewing: Allowed; Recording: Conditional (internal only) | Permission required | Restricted | Prohibited | Conditional (Steering Committee approval required) | Permission required | `approved_manual_only` |
+| 52 | `developer.lemlist.com` | Lemlist SAS | Official Vendor | Viewing: Allowed; Recording: Conditional (internal only) | Permission required | Restricted | Prohibited | Conditional (Steering Committee approval required) | Permission required | `approved_manual_only` |
+| 53 | `www.saleshandy.com` | Saleshandy Inc. | Official Vendor | Viewing: Allowed; Recording: Permission required | Permission required | Restricted | Prohibited | Permission required | Permission required | `approved_manual_only` |
+| 54 | `open-api.saleshandy.com` | Saleshandy Inc. | Official Vendor | Viewing: Allowed; Recording: Permission required | Permission required | Restricted | Prohibited | Permission required | Permission required | `approved_manual_only` |
+| 55 | `www.outreach.io` | Outreach, Inc. | Official Vendor | Viewing: Allowed; Recording: Permission required | Not applicable | Restricted | Prohibited | Permission required | Permission required | `approved_manual_only` |
+| 56 | `www.outreach.ai` | Outreach, Inc. | Official Vendor | Viewing: Allowed; Recording: Permission required | Permission required | Restricted | Prohibited | Permission required | Permission required | `approved_manual_only` |
+| 57 | `api.outreach.io` | Outreach, Inc. | Official Vendor | Viewing: Allowed; Recording: Permission required | Not applicable | Restricted | Prohibited | Permission required | Permission required | `approved_manual_only` |
+| 58 | `developers.outreach.io` | Outreach, Inc. | Official Vendor | Viewing: Allowed; Recording: Permission required | Permission required | Restricted | Prohibited | Permission required | Permission required | `approved_manual_only` |
+| 59 | `www.activecampaign.com` | ActiveCampaign, LLC | Official Vendor | Viewing: Allowed; Recording: Conditional (internal only) | Permission required | Restricted | Prohibited | Conditional (Steering Committee approval required) | Permission required | `approved_manual_only` |
+| 60 | `developers.activecampaign.com` | ActiveCampaign, LLC | Official Vendor | Viewing: Allowed; Recording: Conditional (internal only) | Permission required | Restricted | Prohibited | Conditional (Steering Committee approval required) | Permission required | `approved_manual_only` |
+| 61 | `webengage.com` | Webklipper Technologies | Official Vendor | Viewing: Allowed; Recording: Permission required | Permission required | Restricted | Prohibited | Permission required | Permission required | `approved_manual_only` |
+| 62 | `docs.webengage.com` | Webklipper Technologies | Official Vendor | Viewing: Allowed; Recording: Permission required | Permission required | Restricted | Prohibited | Permission required | Permission required | `approved_manual_only` |
+| 63 | `www.factors.ai` | Factors.ai Inc. | Official Vendor | Viewing: Allowed; Recording: Permission required | Permission required | Restricted | Prohibited | Permission required | Restricted | `approved_manual_only` |
 | 64 | `docs.factors.ai` | Factors.ai Inc. | Official Vendor | Unknown | Unknown | Unknown | Unknown | Unknown | Unknown | `unknown` |
-| 65 | `help.factors.ai` | Factors.ai Inc. | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Permission required | Restricted | `approved_manual_only` |
+| 65 | `help.factors.ai` | Factors.ai Inc. | Official Vendor | Viewing: Allowed; Recording: Permission required | Permission required | Restricted | Prohibited | Permission required | Restricted | `approved_manual_only` |
 | 66 | `zapier.com` | Zapier, Inc. | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
 | 67 | `platform.zapier.com` | Zapier, Inc. | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
 | 68 | `docs.zapier.com` | Zapier, Inc. | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
