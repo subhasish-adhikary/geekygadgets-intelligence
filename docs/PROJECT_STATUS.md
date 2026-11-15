@@ -85,13 +85,13 @@
   - Main Branch Post-Merge CI Run #111 on `2932ae5`: **SUCCESS**.
   - All 184 regression tests passing; codebase lint, strict typecheck, Vitest unit suite (27 tests), and Turbopack build all green.
 - **Current Product Profile Coverage:** **13 / 30 products (43.3%)**
-  - Profiled: 13 products (`Freshsales`, `Clay`, `Instantly`, `Pabbly Connect`, `Mixpanel`, `Zoho CRM`, `Apollo.io`, `Smartlead.ai`, `Customer.io`, `Make`, `HubSpot CRM`, `Pipedrive`, `ZoomInfo`)
-  - Remaining Eligible Candidates: **12 products** (5 cleared in Batch 4 [`Lemlist`, `Saleshandy`, `Outreach`, `ActiveCampaign`, `WebEngage`], 7 scheduled in Batch 5)
-  - Additional factual-storage holds: **4 products** (`LeadSquared`, `Lusha`, `Hunter.io`, `Factors.ai`) pending written permission or documented terms/legal review
-  - Gated Candidates: **1 product** (`Brevo`, `cand_mkt_003` — Terms of Use Section 5.4/8.2 restrictions)
+  - Profiled: 13 products (`Freshsales` [`cand_crm_003`], `Clay` [`cand_pro_002`], `Instantly` [`cand_out_002`], `Pabbly Connect` [`cand_wrk_004`], `Mixpanel` [`cand_ana_002`], `Zoho CRM` [`cand_crm_001`], `Apollo.io` [`cand_pro_001`], `Smartlead.ai` [`cand_out_001`], `Customer.io` [`cand_mkt_001`], `Make` [`cand_wrk_001`], `HubSpot CRM` [`cand_crm_002`], `Pipedrive` [`cand_crm_005`], `ZoomInfo` [`cand_pro_005`])
+  - Remaining Eligible Candidates: **12 products** (5 cleared in Batch 4: `Lemlist` [`cand_out_003`], `Saleshandy` [`cand_out_004`], `Outreach` [`cand_out_005`], `ActiveCampaign` [`cand_mkt_002`], `WebEngage` [`cand_mkt_004`]; 7 scheduled in Batch 5: `Zapier` [`cand_wrk_002`], `n8n` [`cand_wrk_003`], `Workato` [`cand_wrk_005`], `PostHog` [`cand_ana_001`], `Amplitude` [`cand_ana_003`], `Plausible Analytics` [`cand_ana_004`], `June.so` [`cand_ana_005`])
+  - Additional factual-storage holds: **4 products** (`LeadSquared` [`cand_crm_004`], `Lusha` [`cand_pro_003`], `Hunter.io` [`cand_pro_004`], `Factors.ai` [`cand_mkt_005`]) pending written permission or documented terms/legal review
+  - Gated Candidates: **1 product** (`Brevo` [`cand_mkt_003`] — Terms of Use Section 5.4/8.2 restrictions)
 - **Immediate Next Action:**
   1. Complete Phase 2 Batch 4 Source Eligibility and Legal Scope Review on branch `research/phase-2-batch-4-source-eligibility`.
-  2. Advance to Phase 2 Batch 4 manual product profiling for the 5 approved candidates (`Lemlist`, `Saleshandy`, `Outreach`, `ActiveCampaign`, `WebEngage`), enforcing administrative factual-storage holds on `LeadSquared`, `Lusha`, `Hunter.io`, and `Factors.ai`, and legal gate on `Brevo`.
+  2. Advance to Phase 2 Batch 4 manual product profiling for the 5 approved candidates (`Lemlist` [`cand_out_003`], `Saleshandy` [`cand_out_004`], `Outreach` [`cand_out_005`], `ActiveCampaign` [`cand_mkt_002`], `WebEngage` [`cand_mkt_004`]), enforcing administrative factual-storage holds on `LeadSquared` [`cand_crm_004`], `Lusha` [`cand_pro_003`], `Hunter.io` [`cand_pro_004`], and `Factors.ai` [`cand_mkt_005`], and legal gate on `Brevo` [`cand_mkt_003`].
 
 ---
 

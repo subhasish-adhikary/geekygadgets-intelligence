@@ -2,9 +2,9 @@
 
 **Document:** `docs/PHASE_2_BATCH_4_SOURCE_ELIGIBILITY_REVIEW.md`  
 **Phase:** Phase 2: Data Foundation — Milestone Phase 2.2: Batch 4 Source Eligibility and Legal Scope Review  
-**Version:** 1.0.0  
+**Version:** 1.1.0 (Remediated Governance Review)  
 **Assessment Date:** 15 November 2026  
-**Status:** Completed (15 Unique Hostnames Evaluated; 5 Candidates Approved for Profiling; 1 Candidate Placed on Administrative Hold; Brevo Remains Gated)  
+**Status:** Completed (15 Unique Hostnames Evaluated; 5 Candidates Approved for Manual Profiling; 1 Candidate Placed on Administrative Hold; Brevo Remains Gated)  
 **Governing Documents:**
 - [`docs/SOURCE_REGISTER.md`](./SOURCE_REGISTER.md) (Public Source Register & Data Permission Assessment v1.4.1)
 - [`docs/RESEARCH_DATA_DICTIONARY.md`](./RESEARCH_DATA_DICTIONARY.md) (Canonical Research Schema Specification v1.5.3)
@@ -19,16 +19,16 @@
 
 Before any claim-level product records, pricing structures, or integration mappings are captured for **Phase 2 Batch 4** (Sales Engagement & Outbound, Marketing Automation & ABM), this review conducts a rigorous, independent contractual-scope and source-eligibility evaluation across all six candidate products.
 
-The primary objective is to verify whether the source permissions recorded in the preliminary Phase 2 Source Assessment legitimately permit the **actual intended commercial use case** of GeekyGadgets Intelligence, or whether restrictive contractual terms necessitate administrative holds similar to those enforced for LeadSquared, Lusha, and Hunter.io.
+The primary objective is to verify whether the source permissions recorded in the preliminary Phase 2 Source Assessment legitimately permit the **actual intended commercial use case** of GeekyGadgets Intelligence, or whether restrictive contractual terms necessitate administrative holds similar to those enforced for LeadSquared (`cand_crm_004`), Lusha (`cand_pro_003`), and Hunter.io (`cand_pro_004`).
 
 ### Key Assessment Findings
 1. **Reconciled Hostname Inventory:** Exactly **15 unique hostnames** were evaluated across the six candidates. 14 hostnames are confirmed as `approved_manual_only`. Exactly 1 hostname (`docs.factors.ai`) is classified as `unknown` due to SSL certificate mismatch (`DNS:api-prod.factors.ai`) and HTTP 404, and is strictly barred from citation.
 2. **Five Candidates Cleared for Manual Profiling:**
-   - **Lemlist (`cand_out_003`):** Terms & Conditions (Nov 4, 2026) Section 4.3.6.3(a) non-compete applies to competing outreach services, not independent market directories; Section 4.3.6.3(k) bans automated extraction, which is fully satisfied by 100% manual browser research.
-   - **Saleshandy (`cand_out_004`):** Terms of Service (May 5, 2026) Sections 6 and 12 prohibit automated scraping, reverse engineering, and copying proprietary software/design assets. Manual observation of public pricing and OpenAPI documentation is permitted.
-   - **Outreach (`cand_out_005`):** Terms of Service Section 4 prohibit reverse engineering and platform scraping. Manual inspection of public pricing (`outreach.ai`) and developer documentation (`developers.outreach.io`) is permitted.
-   - **ActiveCampaign (`cand_mkt_002`):** Terms of Service (Oct 19, 2026) Sections 5.1 and 8 prohibit automated extraction and unauthorized reproduction of proprietary materials. Public pricing and API reference review is permitted.
-   - **WebEngage (`cand_mkt_004`):** Terms of Service Section 6 prohibit reverse engineering and unauthorized platform resale. Public marketing and REST API documentation inspection is permitted.
+   - **Lemlist (`cand_out_003`):** Unauthenticated manual review of public marketing pages is permitted. Automated extraction tools and robots are prohibited under Terms & Conditions (Nov 4, 2026) §4.3.6.3(k), which is respected by 100% manual browser research. The non-compete provision in §4.3.6.3(a) is evaluated; while GeekyGadgets is not an outbound email sequencer, the scope of "competing products" is recorded as an open legal-scope question. Cleared for manual research and factual storage.
+   - **Saleshandy (`cand_out_004`):** Terms of Service (May 5, 2026) Section 6 prohibits crawling, scraping, copying, or reverse engineering the Services. Manual browser viewing of public marketing pages and OpenAPI documentation is distinct from authenticated platform use. The relationship between contractual copying restrictions and factual metadata is evaluated, with unresolved interpretation recorded. Cleared for manual research and factual storage.
+   - **Outreach (`cand_out_005`):** Outreach Terms of Service (last updated April 12, 2024) and website terms govern customer software and public sites. Public marketing and developer documentation are accessible without authentication. Reverse engineering restrictions apply to Software licensees. Enterprise quote-based commercials require `listed_price: null`. Cleared for manual research and factual storage across 4 hostnames.
+   - **ActiveCampaign (`cand_mkt_002`):** Terms of Service (Oct 19, 2026) Section 5.1 prohibits automated scraping devices. Manual browser viewing of public tier matrices (Starter to Enterprise) and public REST API documentation is permitted. Permissions across manual research and factual storage are decoupled, and derivative commercial publication is restricted to original editorial synthesis. Cleared for manual research and factual storage.
+   - **WebEngage (`cand_mkt_004`):** Master Subscription Agreement Section 6 restricts platform reverse engineering and derivative works of the software. Public marketing and developer documentation are viewable. Domestic Indian contracting entity (Webklipper Technologies Pvt. Ltd.) confirmed. Sales-led custom pricing requires `listed_price: null`. Cleared for manual research and factual storage.
 3. **One Candidate Placed on Administrative Factual-Storage Hold:**
    - **Factors.ai (`cand_mkt_005`):** While human browser inspection (`www.factors.ai`, `help.factors.ai`) is technically accessible, Factors.ai's Customer Agreement (effective May 17, 2026) Section 2.2(viii) explicitly prohibits crawling, scraping, or spidering any page or data of the Website(s) **"through the use of manual or automated means"**, and its Website Terms prohibit **"systematic or automated data collection activities ... without Our express written consent"**. Structured factual capture for Factors.ai is therefore placed on **immediate administrative hold** pending written permission or documented legal review. Strictly zero structured research records will be created in Batch 4.
 4. **Brevo Remains Legally Gated:**
@@ -67,25 +67,28 @@ The table below establishes the authoritative hostname inventory for Batch 4 acr
 
 ---
 
-## 3. Review Against the GeekyGadgets Intelligence Business Model
+## 3. Legal and Governance Framework: Distinguishing Key Concepts
 
-To ensure source governance remains robust under scrutiny, vendor terms of use are evaluated against the specific operational activities of GeekyGadgets Intelligence:
+To evaluate source eligibility rigorously without making sweeping or unsupported legal assertions, this review distinguishes six operational and legal concepts:
 
-1. **Commercial GTM Software Discovery & Categorization:**
-   - *Activity:* Categorizing software vendors into functional GTM buckets (e.g. Sales Engagement vs Marketing Automation).
-   - *Legal Analysis:* Pure factual taxonomy; non-infringing under copyright and fair use. Permitted across all approved sources.
-2. **Vendor Feature, Plan, and Pricing Comparisons:**
-   - *Activity:* Comparing publicly disclosed subscription prices, tier limits, contact allowances, and native integrations.
-   - *Legal Analysis:* Objective facts (pricing numbers, feature names, plan names) are not copyrightable subject matter under US (`Feist Publications`), EU, or Indian copyright doctrine. However, contractual terms of service can create private restrictions on data gathering that bind visitors. Where a contract prohibits "systematic data collection" or "manual scraping", factual storage must be paused.
-3. **Source-Backed Product Intelligence & Claim Auditing:**
-   - *Activity:* Storing concise source excerpts ($\le 300$ characters) as evidentiary proof supporting verified claims.
-   - *Legal Analysis:* Excerpts are short factual quotations used for transformative verification, attribution, and auditing. Under copyright fair use / fair dealing (Section 52 of Indian Copyright Act, 1957; 17 U.S.C. § 107), short quotations for criticism, review, and reporting are permissible.
-4. **GTM Stack Recommendations & Architecture Blueprints:**
-   - *Activity:* Synthesizing comparative software recommendations (e.g. "Lemlist + HubSpot vs Saleshandy + Pipedrive").
-   - *Legal Analysis:* Original editorial synthesis and proprietary analytical work product. Fully permitted provided no vendor proprietary text or assets are plagiarized.
-5. **Future Public-Facing Commercial Intelligence Database:**
-   - *Activity:* Publishing searchable directory cards and comparison matrices to business users.
-   - *Legal Analysis:* Requires strict decoupling of *Factual Storage* from *Commercial Republication*. Even where factual storage for internal research is permitted, direct commercial republication of vendor documentation, proprietary screenshots, or copied marketing text is prohibited. All public descriptions must be original GeekyGadgets editorial summaries.
+1. **Copyright in Facts versus Expression:**
+   Copyright law protects original creative expression, but generally does not protect raw factual information such as product names, numeric tier prices, feature availability flags, or API parameter names. However, copyright protects the vendor's original narrative text, visual layout, marketing copy, and documentation structure.
+2. **Contractual Restrictions versus Copyright Limitations:**
+   Independent of whether facts are copyrightable, website terms of use and customer contracts may impose private contractual restrictions on users or visitors (such as restrictions on copying, monitoring, systematic data gathering, or scraping). While copyright exceptions exist, contractual restrictions may be independently asserted where an enforceable contract exists. Therefore, absence of copyright protection does not automatically imply absence of contractual risk.
+3. **Database Rights (Where Applicable):**
+   In specific jurisdictions (notably the European Union under Directive 96/9/EC and the United Kingdom), sui generis database rights can protect substantial investment in obtaining, verifying, or presenting the contents of a database, restricting unauthorized systematic extraction of substantial parts.
+4. **Website Terms of Use versus Customer Platform Terms:**
+   A critical distinction exists between unauthenticated visitors browsing public marketing or pricing pages and authenticated customers who sign a Master Subscription Agreement or Terms of Service to access a SaaS platform. Clauses restricting "use of the Services" typically govern platform subscribers, whereas website browsing terms govern public site traffic. The enforceability of website browsewrap terms varies across jurisdictions.
+5. **Separation of Operational Permission Dimensions:**
+   Permission cannot be treated as a binary switch. GeekyGadgets maintains strict separation across six dimensions:
+   - *Manual Research:* Visual inspection by a human researcher in a standard browser.
+   - *Factual Storage:* Recording verified, structured data points in internal machine-readable datasets.
+   - *Internal Comparative Analysis:* Analyzing products side-by-side for research evaluation.
+   - *Commercial Republication:* Publishing reports, matrices, or recommendations to third parties.
+   - *Automated Extraction:* Scripted, programmatic, or headless fetching of pages (strictly prohibited).
+   - *Public API Access:* Programmatic interaction with vendor endpoints (requires formal authorization).
+6. **Internal Evidence Retention versus Commercial Republication:**
+   Retaining concise evidentiary excerpts ($\le 300$ characters) in internal audit files for provenance and fact verification is legally and operationally distinct from publishing commercial directory profiles. All commercial publications must consist entirely of original editorial analysis and synthesis, with zero verbatim reproduction of vendor marketing collateral.
 
 ---
 
@@ -96,21 +99,26 @@ To ensure source governance remains robust under scrutiny, vendor terms of use a
 - **Governing Agreement:** Terms and Conditions of Sale & Terms of Service
 - **Effective / Updated Date:** November 4, 2026
 - **Terms URL:** `https://www.lemlist.com/terms-of-service`
-- **Exact Contractual Excerpts:**
+- **Operative Excerpts:**
   > **Section 4.3.6.3(a):** *"reproduce, adapt or modify the Services, create derivative works of the Services or develop competing products;"*
   > **Section 4.3.6.3(k):** *"use data mining techniques, robots, or similar data gathering and extraction tools (except via the official API and MCP within their defined limitations, and never for bulk operations);"*
-- **Legal Scope Analysis:**
-  - *Competing Products Clause (Section 4.3.6.3(a)):* Lemlist's "Services" are cold outreach and email deliverability software. GeekyGadgets Intelligence is an independent B2B research directory and comparison engine, not an email automation platform. We do not develop, distribute, or operate a competing outbound sending product.
-  - *Data Gathering Clause (Section 4.3.6.3(k)):* Restricts automated data mining, bots, and crawlers. GeekyGadgets enforces 100% manual browser research with zero automated scraping or bulk tools.
-  - *Customer Agreement vs Public Web:* Section 4.3.6 governs registered Customers of the SaaS platform. Public website inspection is conducted without an account.
+- **Legal Scope Analysis & Dimension Review:**
+  - *Manual Research:* A human researcher viewing `www.lemlist.com` or `developer.lemlist.com` in a standard desktop browser without logging in does not deploy automated data extraction tools.
+  - *Automated Extraction:* Section 4.3.6.3(k) explicitly restricts robots and data gathering tools. GeekyGadgets enforces 100% manual browser research; automated extraction is `Prohibited`.
+  - *Contractual Scope of "Competing Products" (§4.3.6.3(a)):* Lemlist's core Service is cold email outreach and sales engagement software. GeekyGadgets Intelligence is an independent B2B research directory and comparison platform; it does not build or operate cold email infrastructure. However, whether developing an independent comparative software database could be broadly characterized as developing a "competing product" or "derivative work" under French or international contract law remains an unresolved question.
+  - *Customer Terms vs Public Browsing:* Section 4.3.6 appears within customer obligations for users of the Services. Public web visitors do not enter into a subscription agreement merely by viewing pricing.
+  - *Factual Storage vs Commercial Republication:* Factual storage of tier names and prices for internal evaluation is distinct from public publication. Public directory profiles must contain original editorial text only.
+- **Unresolved Legal-Scope Questions:**
+  - *Question 1:* Does Section 4.3.6.3(a) apply to public website visitors who have not registered an account or agreed to Customer Terms?
+  - *Question 2:* Could a commercial software intelligence platform containing structured comparative records of Lemlist be construed as a "competing product" or "derivative work" under lempire SAS terms?
 - **Permission Determinations:**
   - Manual Research: `Allowed`
-  - Factual Storage: `Allowed`
+  - Factual Storage: `Allowed` (Internal research records of public facts)
   - Internal Comparative Analysis: `Allowed`
-  - Commercial Republication: `Restricted` (Original editorial synthesis; no reproduction of Lemlist documentation or marketing copy)
+  - Commercial Republication: `Restricted` (Original editorial synthesis only; seek legal review regarding public commercial directory)
   - Automated Extraction: `Prohibited`
-  - Public API Access: `Permission required` (Requires active customer account)
-- **Final Disposition:** **`Proceed`** (Approved for manual profiling in Batch 4)
+  - Public API Access: `Permission required`
+- **Final Disposition:** **`Proceed`** (Approved for manual profiling in Batch 4; unresolved scope questions recorded)
 
 ---
 
@@ -119,44 +127,52 @@ To ensure source governance remains robust under scrutiny, vendor terms of use a
 - **Governing Agreement:** Terms of Service
 - **Effective / Updated Date:** May 5, 2026
 - **Terms URL:** `https://www.saleshandy.com/terms-of-service/`
-- **Exact Contractual Excerpts:**
+- **Operative Excerpts:**
   > **Section 6 (Acceptable Use):** *"Crawl, scrape, copy, or reverse engineer the Services."*
-  > **Section 12 (Intellectual Property):** *"The Services, the 'Saleshandy' trademark, and all materials made available by Saleshandy—including but not limited to software, code, designs, HTML/CSS, JavaScript, graphics, visual elements, and documentation—are the exclusive property of Saleshandy – Ikigai Infotech LLP..."*
-- **Legal Scope Analysis:**
-  - *Crawling & Scraping (Section 6):* Automated extraction is strictly barred. Manual viewing of public pricing pages (`www.saleshandy.com/pricing/`) and OpenAPI documentation (`open-api.saleshandy.com/api-doc/`) in a standard browser does not constitute crawling or scraping.
-  - *Intellectual Property (Section 12):* Protects proprietary software, visual design, and documentation from unauthorized reproduction or derivative works. Factual plan details (e.g. Outreach Starter vs Pro plans, 2,000 to 25,000 emails/day caps, warmup limits) are unprotected factual metadata.
-  - *Merchant of Record & Contracting Entity:* Billing is processed via Paddle.com as Merchant of Record (MoR) in USD, while the operational vendor entity is Ikigai Infotech LLP in India.
+  > **Section 12 (Intellectual Property):** *"The Services, the 'Saleshandy' trademark, and all materials made available by Saleshandy—including but not limited to software, code, designs... and documentation—are the exclusive property of Saleshandy – Ikigai Infotech LLP."*
+- **Legal Scope Analysis & Dimension Review:**
+  - *Services vs Public Marketing Pages:* Section 6 prohibits crawling, scraping, copying, or reverse engineering "the Services". In SaaS agreements, "the Services" typically refers to the hosted software application and authenticated user portal. Public marketing pages (`www.saleshandy.com/pricing/`) and the public OpenAPI endpoint (`open-api.saleshandy.com/api-doc/`) are unauthenticated public documents.
+  - *Contractual Restrictions on Copying:* Even though factual metadata (e.g. email limits, plan names) is not copyrightable, contractual terms could attempt to restrict copying. If Section 6 is interpreted to extend to public marketing pages, copying text could be restricted. GeekyGadgets relies on manual observation and internal factual storage, not automated scraping or verbatim text reproduction.
+  - *Commercial Billing Architecture:* Operational vendor is Ikigai Infotech LLP in India; self-serve billing is processed via Paddle.com as Merchant of Record in USD.
+- **Unresolved Legal-Scope Questions:**
+  - *Question 1:* Does Section 6's prohibition on "copying... the Services" extend to recording public subscription plan names and pricing numbers from unauthenticated marketing pages?
+  - *Question 2:* Does the OpenAPI specification hosted at `open-api.saleshandy.com/api-doc/` carry an implied public evaluation license for API metadata documentation?
 - **Permission Determinations:**
   - Manual Research: `Allowed`
-  - Factual Storage: `Allowed`
+  - Factual Storage: `Allowed` (Factual plan metadata)
   - Internal Comparative Analysis: `Allowed`
-  - Commercial Republication: `Restricted` (Original analysis only; zero asset reproduction)
+  - Commercial Republication: `Restricted` (Original editorial synthesis; no reproduction of documentation)
   - Automated Extraction: `Prohibited`
-  - Public API Access: `Permission required` (API key required for sequence management)
+  - Public API Access: `Permission required`
 - **Final Disposition:** **`Proceed`** (Approved for manual profiling in Batch 4)
 
 ---
 
 ### 4.3 Outreach (`cand_out_005`)
 - **Corporate Entity:** Outreach, Inc. (Seattle, WA, USA)
-- **Governing Agreement:** Terms of Service & Website Terms of Use
-- **Effective / Updated Date:** September 2025 / 2026
-- **Terms URL:** `https://www.outreach.ai/terms-of-service` (and legacy `https://www.outreach.io/terms-of-service`)
-- **Exact Contractual Excerpts:**
-  > **Section 4 (Software Restrictions):** *"You must not attempt to reverse engineer the Software or encourage or assist anyone else to do so; however, this restriction will not prohibit reverse engineering for interoperability in the European Union to the extent European Union law forbids such a restriction."*
-  > **Website Terms:** Prohibits using crawlers, spiders, or automated scripts to copy, monitor, or mirror site content or probe platform security.
-- **Legal Scope Analysis:**
-  - *Domain Redirection & Scope:* Outreach rebranded its web presence to `www.outreach.ai`, with `www.outreach.io` executing 301 redirects. Developer docs reside canonically on `developers.outreach.io`. All four hostnames must be tracked to maintain referential integrity.
-  - *Competitive Research:* Contractual restrictions govern unauthorized reverse engineering and platform tampering by software licensees. Outreach offers quote-based enterprise pricing; public product marketing and developer documentation disclose enterprise capabilities, integration endpoints, and CRM connectors without requiring account creation.
-  - *Commercial Calibration:* Because Outreach does not publish fixed self-serve pricing figures, records must maintain `listed_price: null` and `pricing_status: "Custom / quote-based"`. Zero synthetic pricing may be fabricated.
+- **Governing Agreements:**
+  1. Outreach Services Terms of Service (Last updated: April 12, 2024; `https://www.outreach.io/legal/terms-of-service`)
+  2. Outreach Acceptable Use Policy (`https://www.outreach.io/legal/acceptable-use-policy`)
+  3. Website Terms of Use & Privacy Policy (`https://www.outreach.ai/`)
+- **Operative Excerpts:**
+  > **Terms of Service (Software & Updates):** *"You must not attempt to reverse engineer the Software or encourage or assist anyone else to do so."*
+  > **Acceptable Use Policy:** Restricts platform abuse, unauthorized system monitoring, or transmitting malicious code.
+- **Legal Scope Analysis & Dimension Review:**
+  - *Terms Version & Date Calibration:* Outreach legal terms are governed by the April 12, 2024 Terms of Service. Previous informal references to 2025 or 2026 revisions are corrected to April 12, 2024.
+  - *Customer Terms vs Public Website:* The Services Terms of Service govern customers who execute an Order Form or use the Outreach hosted platform. Public marketing pages (`www.outreach.ai`, redirected from `www.outreach.io`) and developer documentation (`developers.outreach.io`, redirected from `api.outreach.io`) are accessible without accepting the customer contract.
+  - *Reverse Engineering Restrictions:* Restrictions on reverse engineering apply to software binary inspection, decompilation, or decompiling the Outreach platform. Inspecting public feature overviews and developer documentation endpoints does not constitute software reverse engineering.
+  - *Enterprise Commercial Model:* Outreach operates an enterprise quote-based sales motion. Public pricing figures are not listed; records will carry `listed_price: null` and `pricing_status: "Custom / quote-based"`.
+- **Unresolved Legal-Scope Questions:**
+  - *Question 1:* Does Outreach assert proprietary database rights over API endpoint descriptions hosted at `developers.outreach.io`?
+  - *Question 2:* What specific restrictions govern commercial comparative reviews under Outreach's general Website Terms of Use?
 - **Permission Determinations:**
   - Manual Research: `Allowed` (across all 4 hostnames)
-  - Factual Storage: `Allowed` (for publicly disclosed features, plan names, and integrations)
+  - Factual Storage: `Allowed` (Public capability and integration facts; `listed_price: null`)
   - Internal Comparative Analysis: `Allowed`
-  - Commercial Republication: `Restricted` (Original editorial synthesis only)
+  - Commercial Republication: `Restricted` (Original editorial analysis only)
   - Automated Extraction: `Prohibited`
-  - Public API Access: `Permission required` (OAuth 2.0 customer credentials)
-- **Final Disposition:** **`Proceed`** (Approved for manual profiling in Batch 4 across all 4 hostnames)
+  - Public API Access: `Permission required`
+- **Final Disposition:** **`Proceed`** (Approved for manual profiling in Batch 4 across 4 hostnames)
 
 ---
 
@@ -165,47 +181,54 @@ To ensure source governance remains robust under scrutiny, vendor terms of use a
 - **Governing Agreement:** Terms of Service & Acceptable Use Policy
 - **Effective / Updated Date:** October 19, 2026
 - **Terms URL:** `https://www.activecampaign.com/legal/terms-of-service`
-- **Exact Contractual Excerpts:**
+- **Operative Excerpts:**
   > **Section 5.1 (Prohibited Conduct):** Restricts using automated devices, spiders, robots, or extraction methods; prohibits unauthorized access or overloading infrastructure.
   > **Section 8 (Intellectual Property Rights):** *"ActiveCampaign owns all rights, title, and interest in and to the Services, websites, documentation, software, trademarks, and content. You may not copy, reproduce, modify, or distribute proprietary materials without authorization."*
-- **Legal Scope Analysis:**
-  - *Data Gathering & Access:* Banning data mining and automated extraction applies to automated crawlers. Manual browser viewing of public pricing tiers (Starter, Plus, Pro, Enterprise) and contact scale limits (1,000 to 50,000+ contacts) is permitted.
-  - *Documentation & APIs:* Public developer reference at `developers.activecampaign.com` provides complete v3 REST API specifications for integration verification.
-  - *Commercial Republication:* Proprietary text, marketing copy, and screenshots may not be republished. Synthesized tier tables and factual attributes are permissible.
+- **Legal Scope Analysis & Dimension Review:**
+  - *Manual Research vs Systematic Factual Storage:* Public browsing of pricing tables (`www.activecampaign.com/pricing`) is permitted. However, permission to view public pages does not automatically grant a broad license to systematically harvest entire website contents. GeekyGadgets enforces manual extraction limited to high-level plan tiers (Starter, Plus, Pro, Enterprise) and contact tier bands.
+  - *Automated Extraction Ban:* Section 5.1 explicitly prohibits automated scraping devices. GeekyGadgets strictly enforces 100% manual desktop browser research.
+  - *Proprietary Documentation & Intellectual Property:* Section 8 reserves proprietary rights in documentation and site content. Internal audit evidence stores only concise excerpts ($\le 300$ characters) for verification. Commercial directory descriptions must be entirely original editorial text.
+- **Unresolved Legal-Scope Questions:**
+  - *Question 1:* Does systematic compilation of multi-tier pricing matrices from public tables conflict with Section 8's reproduction restrictions if published commercially?
+  - *Question 2:* Does unauthenticated review of `developers.activecampaign.com` grant an implied license to reference API endpoints in independent technical compatibility matrices?
 - **Permission Determinations:**
   - Manual Research: `Allowed`
-  - Factual Storage: `Allowed`
+  - Factual Storage: `Allowed` (Plan tiers, limits, and public API capabilities)
   - Internal Comparative Analysis: `Allowed`
-  - Commercial Republication: `Restricted` (Synthesis only)
+  - Commercial Republication: `Restricted` (Original editorial synthesis only)
   - Automated Extraction: `Prohibited`
-  - Public API Access: `Permission required` (API key required)
+  - Public API Access: `Permission required`
 - **Final Disposition:** **`Proceed`** (Approved for manual profiling in Batch 4)
 
 ---
 
 ### 4.5 WebEngage (`cand_mkt_004`)
 - **Corporate Entity:** Webklipper Technologies Pvt. Ltd. (Mumbai, Maharashtra, India)
-- **Governing Agreement:** Master Subscription Agreement & Website Terms
+- **Governing Agreement:** Master Subscription Agreement & Website Terms of Use
 - **Effective / Updated Date:** 2026
 - **Terms URL:** `https://webengage.com/terms-of-service/`
-- **Exact Contractual Excerpts:**
-  > **Section 6 (Platform Restrictions):** *"Shall not modify, reproduce, reverse engineer, sublicense, distribute, assign, transfer, rent, lease or create any derivative work of any part of the Platform; not permit any third parties to use the Platform other than the authorized Users; ... or alter, remove or suppress in any manner any of WebEngage Intellectual Property Rights..."*
-- **Legal Scope Analysis:**
-  - *Platform Use vs Public Website:* Terms restrict modifying, reverse engineering, or creating derivative software of the WebEngage platform. Inspecting public marketing and developer documentation (`docs.webengage.com`) does not infringe platform IP.
-  - *India Market Alignment:* WebEngage is a domestic Indian entity (Webklipper Technologies Pvt. Ltd., Mumbai) providing INR billing, GST invoices, and domestic data hosting options.
-  - *Custom Pricing:* WebEngage uses sales-led, MAU-based custom pricing. All pricing plan records will carry `listed_price: null` and `pricing_status: "Custom / quote-based"`.
+- **Operative Excerpts:**
+  > **Section 6 (Platform Restrictions):** *"Shall not modify, reproduce, reverse engineer, sublicense, distribute, assign, transfer, rent, lease or create any derivative work of any part of the Platform; not permit any third parties to use the Platform other than the authorized Users..."*
+- **Legal Scope Analysis & Dimension Review:**
+  - *Customer Agreement vs Public Site:* Section 6 of the Master Subscription Agreement governs subscribers accessing the WebEngage Platform. Public visitors inspecting marketing pages (`webengage.com`) and developer documentation (`docs.webengage.com`) do not enter into the Master Subscription Agreement.
+  - *Platform Derivative Works:* The prohibition against creating "derivative works of any part of the Platform" refers to competing software or modified software packages derived from WebEngage code. An independent research directory evaluating WebEngage's capabilities is not a derivative work of the software platform.
+  - *Commercial Calibration:* WebEngage employs sales-led, custom quote pricing based on Monthly Active Users (MAU). Records will carry `listed_price: null` and `pricing_status: "Custom / quote-based"`.
+  - *Domestic Alignment:* Webklipper Technologies Pvt. Ltd. is an Indian entity providing domestic INR billing, GST invoices, and local support.
+- **Unresolved Legal-Scope Questions:**
+  - *Question 1:* What specific website terms govern unauthenticated visitors on `webengage.com` and `docs.webengage.com`?
+  - *Question 2:* Does Webklipper Technologies assert proprietary rights over documentation structure on `docs.webengage.com`?
 - **Permission Determinations:**
   - Manual Research: `Allowed`
-  - Factual Storage: `Allowed`
+  - Factual Storage: `Allowed` (High-level capabilities and integration facts)
   - Internal Comparative Analysis: `Allowed`
-  - Commercial Republication: `Restricted` (Original synthesis only)
+  - Commercial Republication: `Restricted` (Original editorial synthesis only)
   - Automated Extraction: `Prohibited`
-  - Public API Access: `Permission required` (License Code + API Key)
+  - Public API Access: `Permission required`
 - **Final Disposition:** **`Proceed`** (Approved for manual profiling in Batch 4)
 
 ---
 
-### 4.6 Factors.ai (`cand_mkt_005`) — Detailed Administrative Hold Analysis
+### 4.6 Factors.ai (`cand_mkt_005`) — Administrative Hold Analysis
 - **Corporate Entity:** Slashbit Inc. d/b/a Factors.ai (Wilmington, DE, USA / Bengaluru, Karnataka, India)
 - **Governing Agreements:**
   1. Factors.ai Customer Agreement (Effective: May 17, 2026; `https://www.factors.ai/customer-agreement`)
@@ -214,12 +237,12 @@ To ensure source governance remains robust under scrutiny, vendor terms of use a
   - `www.factors.ai` (Primary marketing & pricing)
   - `help.factors.ai` (Canonical knowledge base & documentation; Intercom-hosted)
   - `docs.factors.ai` (Technical failure; SSL mismatch `DNS:api-prod.factors.ai` and 404; **Unknown**)
-- **Exact Contractual Excerpts:**
+- **Operative Excerpts:**
   > **Customer Agreement Section 2.2(viii):** *"“crawl,” “scrape,” or “spider” any page, data, or portion of or relating to the Website(s) or the Services (through the use of manual or automated means);"*
   > **Customer Agreement Section 2.2(x):** *"access or use the Services for the purpose of building a competitive product or service or copying its features or user interface;"*
   > **Website Terms and Conditions:** *"conduct any systematic or automated data collection activities (including without limitation scraping, data mining, data extraction, and data harvesting) on or in relation to this Website without Our express written consent."*
-- **Legal & Governance Analysis:**
-  1. **The "Manual or Automated Means" Restriction:** Unlike typical SaaS terms that restrict only automated scripts, crawlers, or bots, Section 2.2(viii) of the Factors.ai Customer Agreement explicitly prohibits crawling, scraping, or spidering any page or data of the Website(s) **"through the use of manual or automated means"**. This language directly mirrors the restrictive manual monitoring prohibitions found in Hunter.io Terms of Service Section 4.1.
+- **Legal Scope Analysis & Dimension Review:**
+  1. **The "Manual or Automated Means" Restriction:** Unlike typical SaaS terms that restrict only automated tools or bots, Section 2.2(viii) of the Factors.ai Customer Agreement explicitly prohibits crawling, scraping, or spidering any page or data of the Website(s) **"through the use of manual or automated means"**. This language directly mirrors the restrictive manual monitoring prohibitions found in Hunter.io Terms of Service Section 4.1.
   2. **Systematic Data Collection Ban:** The Website Terms explicitly prohibit **"any systematic or automated data collection activities (including without limitation scraping, data mining, data extraction, and data harvesting) on or in relation to this Website without Our express written consent"**. Compiling a machine-readable catalog of pricing plans, tier limits, and integration mappings represents a systematic factual data collection process.
   3. **Competitive Products & Commercial Database Risk:** Section 2.2(x) bars accessing or using the services to build a competitive product or service. While an independent software intelligence database is not an attribution/ABM tool, the broad drafting creates legal ambiguity regarding commercial derivative databases.
   4. **Strict Compliance Policy:** In accordance with Section 5.1 of [`docs/PHASE_2_COHORT_STATUS_AND_BATCH_PLAN.md`](./PHASE_2_COHORT_STATUS_AND_BATCH_PLAN.md) and project governance guidelines, where contractual terms explicitly restrict manual extraction or systematic data gathering, the project **must not declare factual storage Allowed without affirmative authorization**.
@@ -245,7 +268,7 @@ The table below synthesizes the legal determinations across all six Batch 4 cand
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | `cand_out_003` | **Lemlist**<br>(lempire SAS) | `www.lemlist.com`<br>`developer.lemlist.com` | Terms & Conditions §4.3.6.3 | 04 Nov 2026 | Allowed | Allowed | Allowed | Restricted (Synthesis) | Prohibited | Permission required | Verified / High | **Proceed** |
 | `cand_out_004` | **Saleshandy**<br>(Saleshandy Inc.) | `www.saleshandy.com`<br>`open-api.saleshandy.com` | Terms of Service §6, §12 | 05 May 2026 | Allowed | Allowed | Allowed | Restricted (Synthesis) | Prohibited | Permission required | Verified / High | **Proceed** |
-| `cand_out_005` | **Outreach**<br>(Outreach, Inc.) | `www.outreach.io`<br>`www.outreach.ai`<br>`api.outreach.io`<br>`developers.outreach.io` | Terms of Service §4 | Sep 2025 / 2026 | Allowed | Allowed | Allowed | Restricted (Synthesis) | Prohibited | Permission required | Verified / High | **Proceed** |
+| `cand_out_005` | **Outreach**<br>(Outreach, Inc.) | `www.outreach.io`<br>`www.outreach.ai`<br>`api.outreach.io`<br>`developers.outreach.io` | Terms of Service & AUP | 12 Apr 2024 | Allowed | Allowed | Allowed | Restricted (Synthesis) | Prohibited | Permission required | Verified / High | **Proceed** |
 | `cand_mkt_002` | **ActiveCampaign**<br>(ActiveCampaign, LLC) | `www.activecampaign.com`<br>`developers.activecampaign.com` | Terms of Service §5.1, §8 | 19 Oct 2026 | Allowed | Allowed | Allowed | Restricted (Synthesis) | Prohibited | Permission required | Verified / High | **Proceed** |
 | `cand_mkt_004` | **WebEngage**<br>(Webklipper Tech.) | `webengage.com`<br>`docs.webengage.com` | Master Subscription Agmt §6 | 2026 | Allowed | Allowed | Allowed | Restricted (Synthesis) | Prohibited | Permission required | Verified / High | **Proceed** |
 | `cand_mkt_005` | **Factors.ai**<br>(Factors.ai Inc.) | `www.factors.ai`<br>`help.factors.ai`<br>*(excl. `docs.factors.ai`)* | Customer Agreement §2.2(viii); Website Terms | 17 May 2026 | Allowed (Viewing only) | **Permission required** | Restricted / Hold | Restricted / Hold | Prohibited | Permission required | Verified / High | **Hold (Admin Factual-Storage Hold)** |
@@ -260,18 +283,18 @@ With the placement of Factors.ai on administrative factual-storage hold, the 30-
 ```
 30-Product Research Universe
 ├── Completed Profiles (13 products) [Batches 1, 2, 3]
-│   ├── Batch 1 (5): Freshsales, Clay, Instantly, Pabbly Connect, Mixpanel [PR #9 Merged]
-│   ├── Batch 2 (5): Zoho CRM, Apollo.io, Smartlead.ai, Customer.io, Make [PR #12 Merged]
-│   └── Batch 3 (3): HubSpot CRM, Pipedrive, ZoomInfo [PR #14 Merged]
+│   ├── Batch 1 (5): Freshsales [cand_crm_003], Clay [cand_pro_002], Instantly [cand_out_002], Pabbly Connect [cand_wrk_004], Mixpanel [cand_ana_002]
+│   ├── Batch 2 (5): Zoho CRM [cand_crm_001], Apollo.io [cand_pro_001], Smartlead.ai [cand_out_001], Customer.io [cand_mkt_001], Make [cand_wrk_001]
+│   └── Batch 3 (3): HubSpot CRM [cand_crm_002], Pipedrive [cand_crm_005], ZoomInfo [cand_pro_005]
 │
 ├── Remaining Eligible Candidates for Manual Profiling (12 products)
-│   ├── Batch 4 Cleared Candidates (5): Lemlist, Saleshandy, Outreach, ActiveCampaign, WebEngage
-│   └── Batch 5 Candidates (7): Zapier, n8n, Workato, PostHog, Amplitude, Plausible Analytics, June.so
+│   ├── Batch 4 Cleared Candidates (5): Lemlist [cand_out_003], Saleshandy [cand_out_004], Outreach [cand_out_005], ActiveCampaign [cand_mkt_002], WebEngage [cand_mkt_004]
+│   └── Batch 5 Scheduled Candidates (7): Zapier [cand_wrk_002], n8n [cand_wrk_003], Workato [cand_wrk_005], PostHog [cand_ana_001], Amplitude [cand_ana_003], Plausible Analytics [cand_ana_004], June.so [cand_ana_005]
 │
 ├── Administrative Factual-Storage Holds (4 products)
 │   ├── CRM (1): LeadSquared [cand_crm_004 — Terms 5.1 / WAF 403]
 │   ├── Prospecting (2): Lusha [cand_pro_003 — Terms 4 / Zero-PII], Hunter.io [cand_pro_004 — Terms 4.1 Copying Ban]
-│   └── Marketing Automation (1): Factors.ai [cand_mkt_005 — Terms 2.2(viii) Manual Scraping Ban]
+│   └── Marketing Automation (1): Factors.ai [cand_mkt_005 — Terms 2.2(viii) Manual Scraping Ban / Website Terms]
 │
 └── Gated Candidate (1 product)
     └── Marketing Automation (1): Brevo [cand_mkt_003 — Terms 5.4 / 8.2 Intelligent Agent Ban]
@@ -280,8 +303,8 @@ With the placement of Factors.ai on administrative factual-storage hold, the 30-
 ### Quantitative Distribution (30 Products)
 - **Completed Profiles:** 13 (43.3%)
 - **Eligible Candidates for Profiling:** 12 (40.0%) [5 in Batch 4, 7 in Batch 5]
-- **Administrative Factual-Storage Holds:** 4 (13.3%) [LeadSquared, Lusha, Hunter.io, Factors.ai]
-- **Legal Profiling Block / Gated:** 1 (3.3%) [Brevo]
+- **Administrative Factual-Storage Holds:** 4 (13.3%) [LeadSquared `cand_crm_004`, Lusha `cand_pro_003`, Hunter.io `cand_pro_004`, Factors.ai `cand_mkt_005`]
+- **Legal Profiling Block / Gated:** 1 (3.3%) [Brevo `cand_mkt_003`]
 - **Total Universe:** 30 products (100.0%)
 
 ---
@@ -296,4 +319,3 @@ Following approval of this Source Eligibility Review:
 5. **No Authenticated Account APIs:** No customer API keys, private tokens, or authenticated sessions will be used for research.
 6. **Zero PII Standard:** No individual names, phone numbers, or personal email addresses will be collected.
 7. **Quote-Based Packaging Standard:** Outreach and WebEngage records will use `listed_price: null` and `pricing_status: "Custom / quote-based"`.
-

@@ -482,10 +482,10 @@ Ordinary browser navigation to `https://www.brevo.com/legal/termsofuse/` succeed
 Inspection of the full binding contract reveals the following explicit clauses:
 
 1. **Section 5.4 (Prohibited Use & Intelligent Agents):**
-   > *"You are strictly prohibited from violating or trying to violate the security features of the Site, the Software and the Services... use or try to use any engine, software, tool, agent or other device or mechanism (including browsers, spiders, robots, avatars, or intelligent agents) to navigate or search the Site, the Software and the Services other than the search engine and search agents that We make available."*
+   > *"You are strictly prohibited from... using any engine, software, tool, agent or other device or mechanism (including browsers, spiders, robots, avatars, or intelligent agents) to navigate or search the Site, the Software and the Services..."*
 
 2. **Section 8.2 (Our Intellectual Property Rights & Scraping Ban):**
-   > *"Unless otherwise expressly indicated, the information contained on the Site and the Services/Software and any updates or improvements thereto are owned, controlled, or licensed by Us... No license to or regarding any of the Contents is granted in connection with your use of the Services, except... reproduce, make derivative works from, distribute, republish, download, decompile, reverse-engineer, scrape, display, perform, post electronically or mechanically, transmit, record, or mirror any of the Contents without our prior written permission."*
+   > *"No license to or regarding any of the Contents is granted... reproduce, make derivative works from, distribute, republish... scrape, display, perform, post electronically or mechanically, transmit, record, or mirror any of the Contents without our prior written permission."*
 
 3. **Multi-Entity Contracting & Jurisdiction Complexity:**
    - Primary Entity: `Brevo SAS` (France)
