@@ -2,8 +2,9 @@
 
 **Document:** `docs/SOURCE_REGISTER.md`  
 **Phase:** Phase 1 & Phase 2: Public-Source-First Research Foundation & Phase 2 Source Permission Assessment  
-**Version:** 1.4.1 (Factual Storage Permission Clarification)  
+**Version:** 1.4.2 (Batch 4 Source Eligibility & Evidence Integrity Review)  
 **Date Evaluated:** 14 November 2026  
+**Date Updated:** 15 November 2026  
 **Status:** Active / Phase 2 Preparation Underway (30-Product Universe Assessed; Brevo Retained Gated Pending Terms Verification; Factors Legacy Docs Unknown)  
 **Scope:** Legal, contractual, and technical evaluation of candidate public data source hostnames across official software vendors, technology adoption signals, buyer-pain discussions, and category research platforms.
 

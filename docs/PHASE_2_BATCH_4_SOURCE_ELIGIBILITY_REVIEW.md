@@ -6,7 +6,7 @@
 **Assessment Date:** 15 November 2026  
 **Status:** Completed (15 Hostnames Evaluated; 2 Candidates Approved Conditionally for Internal Research Only; 4 Candidates on Administrative / Conditional Factual-Storage Holds; Brevo Remains Gated)  
 **Governing Documents:**
-- [`docs/SOURCE_REGISTER.md`](./SOURCE_REGISTER.md) (Public Source Register & Data Permission Assessment v1.4.1)
+- [`docs/SOURCE_REGISTER.md`](./SOURCE_REGISTER.md) (Public Source Register & Data Permission Assessment v1.4.2)
 - [`docs/RESEARCH_DATA_DICTIONARY.md`](./RESEARCH_DATA_DICTIONARY.md) (Canonical Research Schema Specification v1.5.3)
 - [`docs/PHASE_1_2_PRODUCT_UNIVERSE.md`](./PHASE_1_2_PRODUCT_UNIVERSE.md) (30-Product Research Universe Matrix)
 - [`docs/PHASE_2_SOURCE_ASSESSMENT.md`](./PHASE_2_SOURCE_ASSESSMENT.md) (Phase 2 Source Permission Assessment Report)
@@ -53,21 +53,35 @@ GeekyGadgets Intelligence decouples data collection and utilization across seven
 6. **Publication of Original Editorial Synthesis:** Publishing original narrative reports, stack architecture blueprints, and analytical summaries that do not quote or reproduce vendor proprietary text.
 7. **Automated Extraction and Public API Use:** Deploying automated scripts, scrapers, headless browsers, or making API calls to extract data. (Automated extraction on vendor web pages is strictly `Prohibited` across all categories; account-holder APIs do not authorize public research extraction).
 
-### 2.1 Mapping to Canonical Six-Dimension Governance Framework (Source Register v1.4.1)
+### 2.1 Mapping to Canonical Six-Dimension Governance Framework (Source Register v1.4.2)
 
-The canonical Source Register operates on six standardized dimensions. The seven operational dimensions used in this legal review do not introduce a competing permission system; rather, they provide a higher-resolution contractual decomposition to prevent conflating browsing with data storage:
+The canonical Source Register (`docs/SOURCE_REGISTER.md`, Section 1.2) governs all repository data collection across six standardized dimensions:
+1. `Manual Research`
+2. `Public API Access`
+3. `Automated Monitoring`
+4. `Automated Extraction`
+5. `Factual Storage`
+6. `Commercial Republication`
 
-- **Canonical `Manual Research` decomposes into:**
-  1. *Human Viewing of Public Pages* (visual inspection in a standard browser).
-  2. *Manual Extraction or Recording of Factual Information* (human note-taking and manual transcription).
-- **Canonical `Factual Storage` corresponds directly to:**
-  3. *Retention of Structured Facts in Private Research Repository* (persisting machine-readable JSON records).
-- **Canonical `Commercial Republication` decomposes into:**
-  4. *Internal Comparative Analysis* (private analytical processing; not public).
-  5. *Publication of Factual Comparisons in a Commercial Directory* (public commercial SaaS directory / matrix).
-  6. *Publication of Original Editorial Synthesis* (transformative original commentary, blueprints, and benchmarks).
-- **Canonical `Automated Monitoring`, `Automated Extraction`, and `Public API Access` consolidate into:**
-  7. *Automated Extraction and Public API Use*.
+The seven operational dimensions evaluated in this legal review do not introduce a competing permission taxonomy or alter the six canonical dimensions; rather, they provide operational precision by distinguishing discrete activities that are frequently conflated under vendor terms:
+
+- **Canonical `Manual Research` (Dimension 1):**
+  - *Human Viewing of Public Pages:* Visual inspection of public marketing, pricing, or developer documentation pages in a standard web browser.
+  - *Manual Extraction or Recording of Factual Information:* Human note-taking, manual transcription, and capturing factual data points (tier names, numeric prices, feature limits).
+  - *Operational Alignment:* Human viewing and manual recording are distinct operational activities within `Manual Research`. Public page viewing may be technically and contractually accessible while manual recording of content is restricted by acceptable use terms.
+- **Canonical `Factual Storage` (Dimension 5):**
+  - *Retention of Structured Facts in Private Research Repository:* Writing, versioning, and persisting machine-readable JSON records (`vendors.json`, `products.json`, `pricing_plans.json`, `integrations.json`, `india_suitability.json`, `fact_evidence.json`) in the private research repository.
+  - *Internal Comparative Analysis:* A private downstream use of stored facts, such as internal benchmarking, cross-vendor capability scoring, and private analytical evaluations.
+  - *Operational Alignment:* Structured private repository retention maps directly to `Factual Storage`. Internal Comparative Analysis is a private downstream use of stored facts and **must not be classified as Commercial Republication**, as it involves zero external distribution or public dissemination.
+- **Canonical `Commercial Republication` (Dimension 6):**
+  - *Publication of Factual Comparisons in a Commercial Directory:* Public commercial deployment of comparative matrices, stack builder recommendations, or searchable product directories.
+  - *Publication of Original Editorial Synthesis:* Publishing original narrative reports, architecture blueprints, and transformative qualitative analyses without reproducing vendor proprietary text.
+  - *Operational Alignment:* Both Commercial Directory Publication and Original Editorial Synthesis map to `Commercial Republication`, while remaining separately assessed activities with distinct legal risk profiles (e.g., fair dealing / transformative commentary vs verbatim compilation).
+- **Canonical Programmatic & Automated Dimensions (Dimensions 2, 3, 4):**
+  - In operational review discussions, automated and programmatic methods are addressed collectively under *Automated Extraction and Public API Use*, but their permissions **must remain three distinct permission checks** and must never be collapsed:
+    - *Public API Access (Dimension 2):* Evaluates documented, official vendor API endpoints. Public API access may require developer agreements, partner tokens, or affirmative permission; authenticated account-holder APIs do not authorize public intelligence gathering.
+    - *Automated Monitoring (Dimension 3):* Evaluates lightweight HTTP HEAD/GET polling of specific URLs for change detection / hash diffing. Automated monitoring may be restricted by rate limits, terms, or technical controls.
+    - *Automated Extraction (Dimension 4):* Evaluates automated DOM parsing, web scraping, and crawler execution. Automated extraction is strictly `Prohibited` across all vendor marketing and documentation pages.
 
 #### Foundational Governance Distinctions
 - **Human viewing is not factual recording:** Browsing a public webpage does not imply affirmative rights to transcribe or copy information where terms restrict data-gathering.
@@ -87,8 +101,8 @@ The canonical Source Register operates on six standardized dimensions. The seven
 - **Terms URL:** `https://www.lemlist.com/legal/terms`
 - **Operative Contractual Excerpts ($\le 300$ chars):**
   > **Section 4.3.6.3(a) (Exact Excerpt):** *"reproduce, adapt or modify the Services, create derivative works of the Services or develop competing products;"*
-  > **Section 4.3.6.3(k) (Exact Excerpt):** *"use data mining techniques, robots, or similar data gathering and extraction tools (except via the official API and MCP within their defined limitations, and never for bulk operations);"*
-  > **Section 1.5 (Exact Excerpt):** *"The signature or validation of an Order Form constitutes unreserved acceptance of the Terms of Service."*
+  > **Section 4.3.6.3(k) (Exact Excerpt):** *"use data mining techniques, robots or similar data gathering and extraction tools, except via the official API and MCP, within their limitations, and never for bulk data extraction."*
+  > **Section 1.5 (Exact Excerpt):** *"The signature or validation of an Order Form entails unreserved acceptance of the TERMS OF SERVICES."*
 - **Seven-Dimension Analysis:**
   1. *Human Viewing:* `Allowed`. Visiting `www.lemlist.com` or `developer.lemlist.com` in a desktop browser is standard public viewing. Section 1.1 defines the website and services, while Section 1.3 and 1.5 link formal contractual acceptance to Order Form execution.
   2. *Manual Recording:* `Conditional (Internal Research Only)`. The absence of automated extraction tools under §4.3.6.3(k) does not constitute automatic authorization for unrestricted manual recording. Observing plan names and pricing is permitted strictly on a conditional basis for private internal research, with an absolute prohibition on verbatim copy.

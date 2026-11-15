@@ -172,7 +172,7 @@ For Phase 0 (Task 1 Scaffold), **no environment variables or secrets are require
 - **Public Adoption Signals Pilot:** 8 verified signals across 7 organizations in `data/research/public-signals-pilot/` (PR #10).
 - **Public Buyer-Pain Signals Pilot:** 30 buyer-pain signals across 7 problem categories in `data/research/buyer-pain-pilot/` (PR #11).
 
-**Active task:** Phase 2 Batch 4 Source Eligibility and Legal Scope Review (PR #16 on branch `research/phase-2-batch-4-source-eligibility`). Final evidence integrity remediation completed across 7 operational dimensions, establishing exact source excerpts, analytical paraphrases, and mandatory steering committee approval prerequisite before profiling.
+**Active task:** Phase 2 Batch 4 Source Eligibility and Legal Scope Review (PR #16 on branch `research/phase-2-batch-4-source-eligibility`). Governance and evidence integrity review completed under Source Register v1.4.2 across 7 operational dimensions, establishing exact source excerpts, analytical paraphrases, and mandatory steering committee approval prerequisite before profiling.
 
 **Next permitted action:**
 1. Complete review and merge PR #16.
