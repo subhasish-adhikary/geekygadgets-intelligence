@@ -2,7 +2,7 @@
 
 **Document:** `docs/SOURCE_REGISTER.md`  
 **Phase:** Phase 1 & Phase 2: Public-Source-First Research Foundation & Phase 2 Source Permission Assessment  
-**Version:** 1.4.2 (Batch 4 Source Eligibility & Evidence Integrity Review)  
+**Version:** 1.4.3 (Batch 4 Consistency Closure & Permission Vocabulary Formalization)  
 **Date Evaluated:** 14 November 2026  
 **Date Updated:** 15 November 2026  
 **Status:** Active / Phase 2 Preparation Underway (30-Product Universe Assessed; Brevo Retained Gated Pending Terms Verification; Factors Legacy Docs Unknown)  
@@ -35,7 +35,9 @@ To prevent collapsing disparate permissions into a single approval, every source
 - **Factual Storage:** Storing factual data points (prices, features, dates) in the research repository.
 - **Commercial Republication:** Publishing synthesized comparisons and research reports derived from factual findings.
 
-Allowed dimension states: `Allowed`, `Restricted`, `Permission required`, `Prohibited`, `Unknown`, `Not applicable`.
+Allowed dimension states: `Allowed`, `Conditional`, `Restricted`, `Permission required`, `Prohibited`, `Unknown`, `Not applicable`.
+
+- **Conditional:** The operational activity is permitted strictly for the specifically documented purpose and scope, and is not active until all stated prerequisites are satisfied. The qualifying condition must be explicit, verifiable, and documented. Conditional internal research approval does not imply or grant permission for commercial republication.
 
 ### 1.3 Source Decision Taxonomy & Reconciled Inventory
 Every evaluated source hostname receives one of five explicit determinations governing automated website collection:
@@ -75,7 +77,7 @@ To maintain deterministic hostname resolution without losing granular domain pro
 **Deterministic Hostname Validation Rule:**
 1. Parse every `exact_source_url` using a standard URL parser (e.g. `new URL(url).hostname`).
 2. Extract the exact hostname.
-3. Compare the extracted hostname against the 77 registered source records in the comprehensive decision register (Section 6), with all official documentation and API subdomains explicitly recognized as first-class registered records.
+3. Compare the extracted hostname against the 78 registered source records in the comprehensive decision register (Section 6), with all official documentation and API subdomains explicitly recognized as first-class registered records.
 4. Check the hostname's permission status.
 5. Reject unregistered hostnames. Do not rely on substring matching or silent root-domain merging.
 
@@ -1130,7 +1132,7 @@ Official vendor hostnames provide primary, documented facts regarding positionin
   - Canonical Pricing: `https://www.outreach.ai/pricing`
   - Terms of Service: `https://www.outreach.ai/terms`
   - Robots.txt: `https://www.outreach.ai/robots.txt`
-- **Terms Analysis:** Outreach Terms of Service (effective April 12, 2024; `https://www.outreach.ai/terms`) define "Services" to include the website, hosted services, and software, and state that access or use constitutes agreement. Under the **Your Responsibilities** heading, users are instructed: *"Please do not copy, upload, download, or share any information or content unless you have the right to do so. You, not Outreach, will be fully responsible and liable for what you copy, share, upload, download or otherwise use while using the Services."* Under the **Software and Updates** heading, reverse engineering and derivative works are prohibited. Quote-based enterprise pricing (`listed_price: null`).
+- **Terms Analysis:** Outreach Terms of Service (effective April 12, 2024; `https://www.outreach.ai/terms`) define "Services" to include the website, hosted services, and software, and state that access or use constitutes agreement. Under the **Your Responsibilities** heading, users are instructed: *"Please do not copy, upload, download, or share any information or content unless you have the right to do so. You, not Outreach, will be fully responsible and liable for what you copy, share, upload, download or otherwise use while using the Services."* Under the **Software and Updates** heading, reverse engineering the Software is prohibited. Quote-based enterprise pricing (`listed_price: null`).
 - **Robots.txt Analysis:** Disallows app consoles (`/app/*`), login endpoints, and tracking paths; allows public marketing pages.
 - **Access Controls:** Public marketing pages viewable via standard web browser.
 - **Official API / Feed:** None on this hostname (see `developers.outreach.io`).
@@ -1320,7 +1322,7 @@ Official vendor hostnames provide primary, documented facts regarding positionin
   - Legacy Docs URL: `https://docs.factors.ai/`
 - **Technical Status:** **TECHNICAL FAILURE / UNKNOWN.** During technical verification, `https://docs.factors.ai/` failed SSL certificate validation (`ERR_CERT_COMMON_NAME_INVALID`, certificate valid only for `DNS:api-prod.factors.ai`) and returned HTTP 404. Factors.ai active documentation has moved canonically to `help.factors.ai` (Intercom-hosted knowledge base).
 - **Permission Matrix:**
-  - *Manual Research:* `Unknown` (Viewing: `Unknown`; Recording: `Unknown`)
+  - *Manual Research:* `Viewing: Unknown; Recording: Unknown`
   - *Public API Access:* `Unknown`
   - *Automated Monitoring:* `Unknown`
   - *Automated Extraction:* `Unknown`
@@ -2003,7 +2005,7 @@ The table below reconciles all 78 evaluated hostnames across all six individual 
 | 61 | `webengage.com` | Webklipper Technologies | Official Vendor | Viewing: Allowed; Recording: Permission required | Permission required | Restricted | Prohibited | Permission required | Permission required | `approved_manual_only` |
 | 62 | `docs.webengage.com` | Webklipper Technologies | Official Vendor | Viewing: Allowed; Recording: Permission required | Permission required | Restricted | Prohibited | Permission required | Permission required | `approved_manual_only` |
 | 63 | `www.factors.ai` | Factors.ai Inc. | Official Vendor | Viewing: Allowed; Recording: Permission required | Permission required | Restricted | Prohibited | Permission required | Restricted | `approved_manual_only` |
-| 64 | `docs.factors.ai` | Factors.ai Inc. | Official Vendor | Unknown | Unknown | Unknown | Unknown | Unknown | Unknown | `unknown` |
+| 64 | `docs.factors.ai` | Factors.ai Inc. | Official Vendor | Viewing: Unknown; Recording: Unknown | Unknown | Unknown | Unknown | Unknown | Unknown | `unknown` |
 | 65 | `help.factors.ai` | Factors.ai Inc. | Official Vendor | Viewing: Allowed; Recording: Permission required | Permission required | Restricted | Prohibited | Permission required | Restricted | `approved_manual_only` |
 | 66 | `zapier.com` | Zapier, Inc. | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
 | 67 | `platform.zapier.com` | Zapier, Inc. | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |

@@ -6,10 +6,10 @@
 **Assessment Date:** 15 November 2026  
 **Status:** Completed (15 Hostnames Evaluated; 2 Candidates Approved Conditionally for Internal Research Only; 4 Candidates on Administrative / Conditional Factual-Storage Holds; Brevo Remains Gated)  
 **Governing Documents:**
-- [`docs/SOURCE_REGISTER.md`](./SOURCE_REGISTER.md) (Public Source Register & Data Permission Assessment v1.4.2)
+- [`docs/SOURCE_REGISTER.md`](./SOURCE_REGISTER.md) (Public Source Register & Data Permission Assessment v1.4.3)
 - [`docs/RESEARCH_DATA_DICTIONARY.md`](./RESEARCH_DATA_DICTIONARY.md) (Canonical Research Schema Specification v1.5.3)
 - [`docs/PHASE_1_2_PRODUCT_UNIVERSE.md`](./PHASE_1_2_PRODUCT_UNIVERSE.md) (30-Product Research Universe Matrix)
-- [`docs/PHASE_2_SOURCE_ASSESSMENT.md`](./PHASE_2_SOURCE_ASSESSMENT.md) (Phase 2 Source Permission Assessment Report)
+- [`docs/PHASE_2_SOURCE_ASSESSMENT.md`](./PHASE_2_SOURCE_ASSESSMENT.md) (Phase 2 Source Permission Assessment Report v1.1.0)
 - [`docs/PHASE_2_COHORT_STATUS_AND_BATCH_PLAN.md`](./PHASE_2_COHORT_STATUS_AND_BATCH_PLAN.md) (Phase 2 Cohort Status & Batch Plan)
 - [`docs/PROJECT_STATUS.md`](./PROJECT_STATUS.md) (Single Source of Truth & Project Execution History)
 
@@ -53,7 +53,7 @@ GeekyGadgets Intelligence decouples data collection and utilization across seven
 6. **Publication of Original Editorial Synthesis:** Publishing original narrative reports, stack architecture blueprints, and analytical summaries that do not quote or reproduce vendor proprietary text.
 7. **Automated Extraction and Public API Use:** Deploying automated scripts, scrapers, headless browsers, or making API calls to extract data. (Automated extraction on vendor web pages is strictly `Prohibited` across all categories; account-holder APIs do not authorize public research extraction).
 
-### 2.1 Mapping to Canonical Six-Dimension Governance Framework (Source Register v1.4.2)
+### 2.1 Mapping to Canonical Six-Dimension Governance Framework (Source Register v1.4.3)
 
 The canonical Source Register (`docs/SOURCE_REGISTER.md`, Section 1.2) governs all repository data collection across six standardized dimensions:
 1. `Manual Research`

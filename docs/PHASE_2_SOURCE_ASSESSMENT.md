@@ -2,11 +2,12 @@
 
 **Document:** `docs/PHASE_2_SOURCE_ASSESSMENT.md`  
 **Phase:** Phase 2.0.1: Cohort Reconciliation and Source Permission Assessment  
-**Version:** 1.0.0  
+**Version:** 1.1.0  
 **Assessment Date:** 14 November 2026  
+**Date Updated:** 15 November 2026  
 **Status:** Completed (36 Candidate Hostnames & 4 Canonical Destinations Evaluated; Brevo Retained as Gated)  
 **Governing Documents:**
-- [`docs/SOURCE_REGISTER.md`](./SOURCE_REGISTER.md) (Public Source Register & Data Permission Assessment v1.4.2)
+- [`docs/SOURCE_REGISTER.md`](./SOURCE_REGISTER.md) (Public Source Register & Data Permission Assessment v1.4.3)
 - [`docs/RESEARCH_DATA_DICTIONARY.md`](./RESEARCH_DATA_DICTIONARY.md) (Canonical Research Schema Specification v1.5.3)
 - [`docs/PHASE_1_2_PRODUCT_UNIVERSE.md`](./PHASE_1_2_PRODUCT_UNIVERSE.md) (30-Product Research Universe)
 - [`docs/PHASE_2_COHORT_STATUS_AND_BATCH_PLAN.md`](./PHASE_2_COHORT_STATUS_AND_BATCH_PLAN.md) (Phase 2 Cohort Status & Batch Plan)
@@ -266,7 +267,7 @@ Permissions are never collapsed into a single boolean approval. Each hostname is
   - API Docs (Legacy): `https://api.outreach.io/api/v2/docs` -> 301 Redirects to S3 bridge -> `https://developers.outreach.io/api/`
   - Terms of Service: `https://www.outreach.ai/terms`
   - Robots: `https://www.outreach.ai/robots.txt`
-- **Contractual Findings:** Outreach Services Terms of Service (last updated April 12, 2024; `https://www.outreach.ai/terms`) define Services to include websites and state use constitutes agreement. Under the **Your Responsibilities** heading, users are instructed not to copy, upload, download, or share content without required rights. Under the **Software and Updates** heading, reverse engineering and derivative works are prohibited. Pricing is 100% quote-based (`listed_price: null`).
+- **Contractual Findings:** Outreach Services Terms of Service (last updated April 12, 2024; `https://www.outreach.ai/terms`) define Services to include websites and state use constitutes agreement. Under the **Your Responsibilities** heading, users are instructed not to copy, upload, download, or share content without required rights. Under the **Software and Updates** heading, reverse engineering the Software is prohibited. Pricing is 100% quote-based (`listed_price: null`).
 - **Technical Observations:** Outreach rebranded its primary marketing presence from `outreach.io` to `outreach.ai`. Both domain variants must be registered to prevent broken evidence linkages.
 - **Six Dimensions:**
   - Manual Research: `Viewing: Allowed; Recording: Permission required`
@@ -508,7 +509,7 @@ While ordinary human viewing of public marketing pages is customary for commerci
 
 ---
 
-## 5. Comprehensive 40-Hostname Assessment Matrix
+## 5. Comprehensive 41-Hostname Assessment Matrix
 
 | # | Hostname | Role in Research | Associated Candidate | Category | Manual Research | Public API | Auto Monitoring | Auto Extraction | Fact Storage | Commercial Republication | Final Determination |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -537,7 +538,7 @@ While ordinary human viewing of public marketing pages is customary for commerci
 | 23 | `webengage.com` | Product & Pricing | WebEngage (`cand_mkt_004`) | Official Vendor | Viewing: Allowed; Recording: Permission required | Permission required | Restricted | Prohibited | Permission required | Permission required | `approved_manual_only` |
 | 24 | `docs.webengage.com` | REST API Docs | WebEngage (`cand_mkt_004`) | Official Vendor | Viewing: Allowed; Recording: Permission required | Permission required | Restricted | Prohibited | Permission required | Permission required | `approved_manual_only` |
 | 25 | `www.factors.ai` | Product & Pricing | Factors.ai (`cand_mkt_005`) | Official Vendor | Viewing: Allowed; Recording: Permission required | Permission required | Restricted | Prohibited | Permission required | Restricted | `approved_manual_only` |
-| 26 | `docs.factors.ai` | Legacy Docs (SSL Error) | Factors.ai (`cand_mkt_005`) | Official Vendor | Unknown | Unknown | Unknown | Unknown | Unknown | Unknown | `unknown` |
+| 26 | `docs.factors.ai` | Legacy Docs (SSL Error) | Factors.ai (`cand_mkt_005`) | Official Vendor | Viewing: Unknown; Recording: Unknown | Unknown | Unknown | Unknown | Unknown | Unknown | `unknown` |
 | 27 | `help.factors.ai` | Canonical Help & Docs | Factors.ai (`cand_mkt_005`) | Official Vendor | Viewing: Allowed; Recording: Permission required | Permission required | Restricted | Prohibited | Permission required | Restricted | `approved_manual_only` |
 | 28 | `zapier.com` | Product & Pricing | Zapier (`cand_wrk_002`) | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
 | 29 | `platform.zapier.com` | Platform Redirector | Zapier (`cand_wrk_002`) | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
@@ -552,6 +553,7 @@ While ordinary human viewing of public marketing pages is customary for commerci
 | 38 | `plausible.io` | Product, Pricing & Docs | Plausible Analytics (`cand_ana_004`) | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
 | 39 | `www.june.so` | Product & Pricing | June.so (`cand_ana_005`) | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
 | 40 | `help.june.so` | Help Center Docs | June.so (`cand_ana_005`) | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
+| 41 | `legal.hubspot.com` | Terms & Legal Policies | HubSpot CRM (`cand_crm_002`) | Official Vendor | Allowed | Not applicable | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
 
 ---
 

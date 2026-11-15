@@ -191,8 +191,8 @@ All six seed products from Phase 1.1 were re-evaluated against the mandatory eli
 
 In strict compliance with [`docs/SOURCE_REGISTER.md`](./SOURCE_REGISTER.md), candidate eligibility does not confer automated extraction rights. Furthermore, subdomains and documentation portals do **not** automatically inherit permissions from their parent root domains.
 
-Standard URL parsing across all three URL fields (Product URL, Pricing URL, API / Docs URL) across all 30 candidate products plus canonical documentation destinations, technology adoption signals, buyer-pain sources, and category directories reconciles across **77 unique hostnames** (governed under Source Register v1.4.1 and documented in [`docs/PHASE_2_SOURCE_ASSESSMENT.md`](./PHASE_2_SOURCE_ASSESSMENT.md)):
-- **64 Category A Official Vendor hostnames** (61 `approved_manual_only`, 3 `unknown` [`www.brevo.com`, `developers.brevo.com`, `docs.factors.ai`]).
+Standard URL parsing across all three URL fields (Product URL, Pricing URL, API / Docs URL) across all 30 candidate products plus canonical documentation destinations, technology adoption signals, buyer-pain sources, and category directories reconciles across **78 unique hostnames** (governed under Source Register v1.4.3 and documented in [`docs/PHASE_2_SOURCE_ASSESSMENT.md`](./PHASE_2_SOURCE_ASSESSMENT.md)):
+- **65 Category A Official Vendor hostnames** (62 `approved_manual_only`, 3 `unknown` [`www.brevo.com`, `developers.brevo.com`, `docs.factors.ai`]).
 - **5 Category B Technology Adoption Signal hostnames** (5 `approved_manual_only`).
 - **4 Category C Buyer-Pain & Tech Limitation hostnames** (2 `approved_manual_only`, 2 `permission_required` [`github.com`, `www.reddit.com`]).
 - **4 Category D Category Research & Directory hostnames** (4 `prohibited` [`www.g2.com`, `www.capterra.com`, `www.trustradius.com`, `www.linkedin.com`]).
@@ -201,17 +201,17 @@ Standard URL parsing across all three URL fields (Product URL, Pricing URL, API 
 > **Source Assessment Policy for Candidate Hostnames:**  
 > All candidate vendor hostnames for Batches 1–5 have been evaluated under [`docs/PHASE_2_SOURCE_ASSESSMENT.md`](./PHASE_2_SOURCE_ASSESSMENT.md) and registered in [`docs/SOURCE_REGISTER.md`](./SOURCE_REGISTER.md). None of these hostnames are approved for automated extraction or scraping (`approved_automated: 0`). Research across all approved hostnames is conducted strictly via manual, browser-based inspection. Brevo hostnames remain `unknown` and gated.
 
-### 6.1 Reconciled Hostname Inventory by Category (77 Hostnames)
+### 6.1 Reconciled Hostname Inventory by Category (78 Hostnames)
 
 | Category | Total Hostnames | `approved_automated` | `approved_manual_only` | `permission_required` | `prohibited` | `unknown` |
 |---|---|---|---|---|---|---|
-| **Category A: Official Vendor Info** | 64 | 0 | 61 | 0 | 0 | 3 (`www.brevo.com`, `developers.brevo.com`, `docs.factors.ai`) |
+| **Category A: Official Vendor Info** | 65 | 0 | 62 | 0 | 0 | 3 (`www.brevo.com`, `developers.brevo.com`, `docs.factors.ai`) |
 | **Category B: Technology Adoption Signals** | 5 | 0 | 5 | 0 | 0 | 0 |
 | **Category C: Buyer-Pain & Tech Limitations** | 4 | 0 | 2 | 2 (`github.com`, `www.reddit.com`) | 0 | 0 |
 | **Category D: Category Research & Directories** | 4 | 0 | 0 | 0 | 4 (`www.g2.com`, `www.capterra.com`, `www.trustradius.com`, `www.linkedin.com`) | 0 |
-| **Total** | **77** | **0** | **68** | **2** | **4** | **3** |
+| **Total** | **78** | **0** | **69** | **2** | **4** | **3** |
 
-*Summary Reconciliation:* Full hostname inventory, terms analysis, robots directives, and six-dimension matrices are established in [`docs/SOURCE_REGISTER.md`](./SOURCE_REGISTER.md) (v1.4.1).
+*Summary Reconciliation:* Full hostname inventory, terms analysis, robots directives, and six-dimension matrices are established in [`docs/SOURCE_REGISTER.md`](./SOURCE_REGISTER.md) (v1.4.3).
 
 ---
 
@@ -285,7 +285,7 @@ In accordance with [`docs/RESEARCH_DATA_DICTIONARY.md`](./RESEARCH_DATA_DICTIONA
 1. **Enterprise Pricing Opacity:** Five products (`LeadSquared`, `ZoomInfo`, `Outreach`, `WebEngage`, `Workato`) utilize quote-based enterprise pricing. Exact tier figures will remain `null` in the database until primary quotes or enterprise contracts are documented.
 2. **Indian Tax Invoicing Verification on Cross-Border SaaS:** For US/EU vendors (`Clay`, `Instantly`, `Customer.io`, `HubSpot`), public pricing pages do not document whether invoices carry customer GSTINs for Indian Input Tax Credit (ITC) or are processed as overseas B2C export services. This requires empirical checkout verification in Phase 1.3 / Phase 2.
 3. **Adoption Signal Evidentiary Weight:** Observations of tools in hiring posts or practitioner articles indicate team familiarity; they do **not** prove widespread internal stack adoption or commercial satisfaction.
-4. **Source Governance & Manual Research Discipline:** Following Phase 2.0.1 source assessment under [`docs/PHASE_2_SOURCE_ASSESSMENT.md`](./PHASE_2_SOURCE_ASSESSMENT.md) (40 hostnames evaluated, 77 hostnames total registered in `docs/SOURCE_REGISTER.md`), all research remains 100% manual. Zero automated monitoring or web scraping will be deployed. Brevo remains gated.
+4. **Source Governance & Manual Research Discipline:** Following Phase 2.0.1 source assessment under [`docs/PHASE_2_SOURCE_ASSESSMENT.md`](./PHASE_2_SOURCE_ASSESSMENT.md) (41 hostnames evaluated, 78 hostnames total registered in `docs/SOURCE_REGISTER.md`), all research remains 100% manual. Zero automated monitoring or web scraping will be deployed. Brevo remains gated.
 
 ---
 
