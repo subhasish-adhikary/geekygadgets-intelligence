@@ -6,7 +6,7 @@
 **Assessment Date:** 14 November 2026  
 **Status:** Completed (36 Candidate Hostnames & 4 Canonical Destinations Evaluated; Brevo Retained as Gated)  
 **Governing Documents:**
-- [`docs/SOURCE_REGISTER.md`](./SOURCE_REGISTER.md) (Public Source Register & Data Permission Assessment)
+- [`docs/SOURCE_REGISTER.md`](./SOURCE_REGISTER.md) (Public Source Register & Data Permission Assessment v1.4.2)
 - [`docs/RESEARCH_DATA_DICTIONARY.md`](./RESEARCH_DATA_DICTIONARY.md) (Canonical Research Schema Specification v1.5.3)
 - [`docs/PHASE_1_2_PRODUCT_UNIVERSE.md`](./PHASE_1_2_PRODUCT_UNIVERSE.md) (30-Product Research Universe)
 - [`docs/PHASE_2_COHORT_STATUS_AND_BATCH_PLAN.md`](./PHASE_2_COHORT_STATUS_AND_BATCH_PLAN.md) (Phase 2 Cohort Status & Batch Plan)
@@ -519,26 +519,26 @@ While ordinary human viewing of public marketing pages is customary for commerci
 | 5 | `www.pipedrive.com` | Product & Pricing | Pipedrive (`cand_crm_005`) | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
 | 6 | `developers.pipedrive.com` | Developer Portal | Pipedrive (`cand_crm_005`) | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
 | 7 | `www.lusha.com` | Product, Pricing & Docs | Lusha (`cand_pro_003`) | Official Vendor | Allowed (public pages only) | Permission required | Restricted | Prohibited | Permission required | Restricted | `approved_manual_only` |
-| 8 | `hunter.io` | Product, Pricing & Docs | Hunter.io (`cand_pro_004`) | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
+| 8 | `hunter.io` | Product, Pricing & Docs | Hunter.io (`cand_pro_004`) | Official Vendor | Allowed (public pages only) | Permission required | Restricted | Prohibited | Permission required | Restricted | `approved_manual_only` |
 | 9 | `www.zoominfo.com` | Product & Pricing | ZoomInfo (`cand_pro_005`) | Official Vendor | Allowed | Permission required | Prohibited | Prohibited | Allowed | Restricted | `approved_manual_only` |
 | 10 | `api-docs.zoominfo.com` | API Documentation | ZoomInfo (`cand_pro_005`) | Official Vendor | Allowed | Permission required | Prohibited | Prohibited | Allowed | Restricted | `approved_manual_only` |
-| 11 | `www.lemlist.com` | Product & Pricing | Lemlist (`cand_out_003`) | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
-| 12 | `developer.lemlist.com` | Developer Docs Portal | Lemlist (`cand_out_003`) | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
-| 13 | `www.saleshandy.com` | Product & Pricing | Saleshandy (`cand_out_004`) | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
-| 14 | `open-api.saleshandy.com` | Swagger API Docs | Saleshandy (`cand_out_004`) | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
-| 15 | `www.outreach.io` | Product Redirector | Outreach (`cand_out_005`) | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
-| 16 | `www.outreach.ai` | Canonical Product Host | Outreach (`cand_out_005`) | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
-| 17 | `api.outreach.io` | API Docs Redirector | Outreach (`cand_out_005`) | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
-| 18 | `developers.outreach.io` | Canonical Developer Portal | Outreach (`cand_out_005`) | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
-| 19 | `www.activecampaign.com` | Product & Pricing | ActiveCampaign (`cand_mkt_002`) | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
-| 20 | `developers.activecampaign.com` | Developer Portal | ActiveCampaign (`cand_mkt_002`) | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
+| 11 | `www.lemlist.com` | Product & Pricing | Lemlist (`cand_out_003`) | Official Vendor | Conditional | Permission required | Restricted | Prohibited | Conditional (Internal only) | Permission required | `approved_manual_only` |
+| 12 | `developer.lemlist.com` | Developer Docs Portal | Lemlist (`cand_out_003`) | Official Vendor | Conditional | Permission required | Restricted | Prohibited | Conditional (Internal only) | Permission required | `approved_manual_only` |
+| 13 | `www.saleshandy.com` | Product & Pricing | Saleshandy (`cand_out_004`) | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Permission required | Permission required | `approved_manual_only` |
+| 14 | `open-api.saleshandy.com` | Swagger API Docs | Saleshandy (`cand_out_004`) | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Permission required | Permission required | `approved_manual_only` |
+| 15 | `www.outreach.io` | Product Redirector | Outreach (`cand_out_005`) | Official Vendor | Allowed | Not applicable | Restricted | Prohibited | Permission required | Permission required | `approved_manual_only` |
+| 16 | `www.outreach.ai` | Canonical Product Host | Outreach (`cand_out_005`) | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Permission required | Permission required | `approved_manual_only` |
+| 17 | `api.outreach.io` | API Docs Redirector | Outreach (`cand_out_005`) | Official Vendor | Allowed | Not applicable | Restricted | Prohibited | Permission required | Permission required | `approved_manual_only` |
+| 18 | `developers.outreach.io` | Canonical Developer Portal | Outreach (`cand_out_005`) | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Permission required | Permission required | `approved_manual_only` |
+| 19 | `www.activecampaign.com` | Product & Pricing | ActiveCampaign (`cand_mkt_002`) | Official Vendor | Conditional | Permission required | Restricted | Prohibited | Conditional (Internal only) | Permission required | `approved_manual_only` |
+| 20 | `developers.activecampaign.com` | Developer Portal | ActiveCampaign (`cand_mkt_002`) | Official Vendor | Conditional | Permission required | Restricted | Prohibited | Conditional (Internal only) | Permission required | `approved_manual_only` |
 | 21 | `www.brevo.com` | Product & Pricing | Brevo (`cand_mkt_003`) | Official Vendor | Unknown | Not applicable | Unknown | Unknown | Unknown | Unknown | `unknown` |
 | 22 | `developers.brevo.com` | Developer Docs | Brevo (`cand_mkt_003`) | Official Vendor | Unknown | Unknown | Unknown | Unknown | Unknown | Unknown | `unknown` |
-| 23 | `webengage.com` | Product & Pricing | WebEngage (`cand_mkt_004`) | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
-| 24 | `docs.webengage.com` | REST API Docs | WebEngage (`cand_mkt_004`) | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
-| 25 | `www.factors.ai` | Product & Pricing | Factors.ai (`cand_mkt_005`) | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
+| 23 | `webengage.com` | Product & Pricing | WebEngage (`cand_mkt_004`) | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Permission required | Permission required | `approved_manual_only` |
+| 24 | `docs.webengage.com` | REST API Docs | WebEngage (`cand_mkt_004`) | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Permission required | Permission required | `approved_manual_only` |
+| 25 | `www.factors.ai` | Product & Pricing | Factors.ai (`cand_mkt_005`) | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Permission required | Restricted | `approved_manual_only` |
 | 26 | `docs.factors.ai` | Legacy Docs (SSL Error) | Factors.ai (`cand_mkt_005`) | Official Vendor | Unknown | Unknown | Unknown | Unknown | Unknown | Unknown | `unknown` |
-| 27 | `help.factors.ai` | Canonical Help & Docs | Factors.ai (`cand_mkt_005`) | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
+| 27 | `help.factors.ai` | Canonical Help & Docs | Factors.ai (`cand_mkt_005`) | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Permission required | Restricted | `approved_manual_only` |
 | 28 | `zapier.com` | Product & Pricing | Zapier (`cand_wrk_002`) | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
 | 29 | `platform.zapier.com` | Platform Redirector | Zapier (`cand_wrk_002`) | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
 | 30 | `docs.zapier.com` | Canonical Docs Platform | Zapier (`cand_wrk_002`) | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
