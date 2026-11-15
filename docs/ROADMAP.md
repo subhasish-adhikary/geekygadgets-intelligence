@@ -37,8 +37,10 @@ Dates are planning targets, not delivery guarantees.
 
 ## Phase 2: Data foundation
 **Target:** 25 November–8 December
-- [x] Reconcile 30-product candidate universe, assess source permissions across candidate product/pricing/docs hostnames, and establish phased batch plan (Phase 2.0.1 complete via PR #13, merge commit `d8bec59`; 77 hostnames registered, 10 profiles complete, 19 eligible across Batches 3–5, Brevo gated; see `docs/PHASE_2_SOURCE_ASSESSMENT.md`, `docs/PHASE_2_COHORT_STATUS_AND_BATCH_PLAN.md`, and `docs/SOURCE_REGISTER.md` v1.4.1).
-- [ ] Execute Batch 3: CRM & Prospecting Manual Product Profiles (Phase 2 Batch 3 remediated and submitted for review on PR #14; 3 products profiled: HubSpot CRM, Pipedrive, ZoomInfo; 3 administrative holds enforced: LeadSquared, Lusha, Hunter.io; 13/30 total profiles completed; see `docs/PHASE_2_BATCH_3_MANUAL_PRODUCT_PROFILES.md` and `data/research/batch-3/`).
+- [x] Reconcile 30-product candidate universe, assess source permissions across candidate product/pricing/docs hostnames, and establish phased batch plan (Phase 2.0.1 complete via PR #13, merge commit `d8bec59`; 78 hostnames registered, 10 profiles complete, 19 eligible across Batches 3–5, Brevo gated; see `docs/PHASE_2_SOURCE_ASSESSMENT.md`, `docs/PHASE_2_COHORT_STATUS_AND_BATCH_PLAN.md`, and `docs/SOURCE_REGISTER.md` v1.4.1).
+- [x] Execute Batch 3: CRM & Prospecting Manual Product Profiles (Phase 2 Batch 3 completed and merged into `main` on 15 November 2026 via PR #14 and merge commit `e6bf5a69cf7fb4811f631d8394535587c1ddef5e`; 3 products profiled: HubSpot CRM, Pipedrive, ZoomInfo; 3 administrative holds enforced: LeadSquared, Lusha, Hunter.io; 13/30 total profiles completed [43.3%]; see `docs/PHASE_2_BATCH_3_MANUAL_PRODUCT_PROFILES.md` and `data/research/batch-3/`).
+- [ ] Execute Batch 4: Outbound Sales & Marketing Automation Manual Product Profiles (6 candidate products: Lemlist, Saleshandy, Outreach, ActiveCampaign, WebEngage, Factors.ai; Brevo remains gated; see `docs/PHASE_2_COHORT_STATUS_AND_BATCH_PLAN.md`).
+- [ ] Execute Batch 5: Workflow Automation & Analytics Manual Product Profiles (7 candidate products: Zapier, n8n, Workato, PostHog, Amplitude, Plausible Analytics, June.so; see `docs/PHASE_2_COHORT_STATUS_AND_BATCH_PLAN.md`).
 - [ ] Define categories and taxonomy.
 - [ ] Define vendor, product, plan, integration, and evidence schema.
 - [ ] Curate 30 products.
