@@ -1,0 +1,68 @@
+[
+  {
+    "product_id": "prod_hubspot_crm",
+    "legal_contracting_entity": "HubSpot India Private Limited (for contracts beginning on/after 14 July 2025; existing prior agreements contract with HubSpot, Inc. unless Order Form provides otherwise)",
+    "INR_billing_status": "unknown",
+    "GST_invoice_status": "unknown",
+    "support_region": "Global / APAC",
+    "support_hours": "US business hours (EST) with 24x5 email ticket support",
+    "India_data_coverage": "Not applicable",
+    "data_residency_options": "None / US and EU data centers only; no domestic Indian data residency",
+    "local_availability": "Direct Indian Legal Entity",
+    "evidence_reference": "evd_batch3_hubspot_suit_entity",
+    "evidence_references": [
+      "evd_batch3_hubspot_suit_entity",
+      "evd_batch3_hubspot_suit_inr",
+      "evd_batch3_hubspot_suit_gst",
+      "evd_batch3_hubspot_suit_sup_reg",
+      "evd_batch3_hubspot_suit_sup_hrs",
+      "evd_batch3_hubspot_suit_data_cov",
+      "evd_batch3_hubspot_suit_data_res",
+      "evd_batch3_hubspot_suit_local_avail"
+    ]
+  },
+  {
+    "product_id": "prod_pipedrive",
+    "legal_contracting_entity": "Pipedrive Inc. (US) / Pipedrive OÜ (Estonia)",
+    "INR_billing_status": "unknown",
+    "GST_invoice_status": "unknown",
+    "support_region": "Global",
+    "support_hours": "24/7 in-app chat and email support across time zones",
+    "India_data_coverage": "Not applicable",
+    "data_residency_options": "None / US and EU hosting options; no local Indian data residency",
+    "local_availability": "Cross-border SaaS (Foreign Entity)",
+    "evidence_reference": "evd_batch3_pipedrive_suit_entity",
+    "evidence_references": [
+      "evd_batch3_pipedrive_suit_entity",
+      "evd_batch3_pipedrive_suit_inr",
+      "evd_batch3_pipedrive_suit_gst",
+      "evd_batch3_pipedrive_suit_sup_reg",
+      "evd_batch3_pipedrive_suit_sup_hrs",
+      "evd_batch3_pipedrive_suit_data_cov",
+      "evd_batch3_pipedrive_suit_data_res",
+      "evd_batch3_pipedrive_suit_local_avail"
+    ]
+  },
+  {
+    "product_id": "prod_zoominfo",
+    "legal_contracting_entity": "ZoomInfo Technologies LLC",
+    "INR_billing_status": "unknown",
+    "GST_invoice_status": "unknown",
+    "support_region": "US-East & Global",
+    "support_hours": "US business hours (EST/PST) with dedicated account manager for enterprise contracts",
+    "India_data_coverage": "Moderate (Global aggregation with India samples)",
+    "data_residency_options": "None / US infrastructure; no domestic Indian data center",
+    "local_availability": "Cross-border SaaS (Foreign Entity)",
+    "evidence_reference": "evd_batch3_zoominfo_suit_entity",
+    "evidence_references": [
+      "evd_batch3_zoominfo_suit_entity",
+      "evd_batch3_zoominfo_suit_inr",
+      "evd_batch3_zoominfo_suit_gst",
+      "evd_batch3_zoominfo_suit_sup_reg",
+      "evd_batch3_zoominfo_suit_sup_hrs",
+      "evd_batch3_zoominfo_suit_data_cov",
+      "evd_batch3_zoominfo_suit_data_res",
+      "evd_batch3_zoominfo_suit_local_avail"
+    ]
+  }
+]

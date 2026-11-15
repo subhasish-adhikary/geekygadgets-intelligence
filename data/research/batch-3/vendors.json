@@ -1,0 +1,68 @@
+[
+  {
+    "vendor_id": "ven_hubspot",
+    "candidate_id": "cand_crm_002",
+    "vendor_name": "HubSpot, Inc.",
+    "slug": "hubspot",
+    "hq_country": "USA",
+    "website_url": "https://www.hubspot.com/",
+    "associated_legal_entities": [
+      {
+        "entity_name": "HubSpot, Inc.",
+        "jurisdiction": "Delaware, USA",
+        "entity_role": "Global parent company and contracting entity for international customers and pre-July 14, 2025 Indian contracts",
+        "evidence_reference": "evd_batch3_hubspot_vendor_corp"
+      },
+      {
+        "entity_name": "HubSpot India Private Limited",
+        "jurisdiction": "India",
+        "entity_role": "Domestic contracting entity for Indian customers with contracts beginning on or after 14 July 2025, unless an Order Form specifies otherwise",
+        "evidence_reference": "evd_batch3_hubspot_legal_jst"
+      }
+    ]
+  },
+  {
+    "vendor_id": "ven_pipedrive",
+    "candidate_id": "cand_crm_005",
+    "vendor_name": "Pipedrive Inc.",
+    "slug": "pipedrive",
+    "hq_country": "USA",
+    "website_url": "https://www.pipedrive.com/",
+    "associated_legal_entities": [
+      {
+        "entity_name": "Pipedrive Inc.",
+        "jurisdiction": "Delaware, USA",
+        "entity_role": "Primary operating entity and contracting party for US and international customers",
+        "evidence_reference": "evd_batch3_pipedrive_vendor_corp"
+      },
+      {
+        "entity_name": "Pipedrive OÜ",
+        "jurisdiction": "Estonia",
+        "entity_role": "European operating subsidiary and engineering headquarters",
+        "evidence_reference": "evd_batch3_pipedrive_vendor_corp"
+      }
+    ]
+  },
+  {
+    "vendor_id": "ven_zoominfo",
+    "candidate_id": "cand_pro_005",
+    "vendor_name": "ZoomInfo Technologies LLC",
+    "slug": "zoominfo",
+    "hq_country": "USA",
+    "website_url": "https://www.zoominfo.com/",
+    "associated_legal_entities": [
+      {
+        "entity_name": "ZoomInfo Technologies LLC",
+        "jurisdiction": "Delaware, USA",
+        "entity_role": "Primary operating company and contracting entity",
+        "evidence_reference": "evd_batch3_zoominfo_vendor_corp"
+      },
+      {
+        "entity_name": "ZoomInfo Technologies Inc.",
+        "jurisdiction": "Delaware, USA",
+        "entity_role": "Public holding company (NASDAQ: ZI)",
+        "evidence_reference": "evd_batch3_zoominfo_vendor_corp"
+      }
+    ]
+  }
+]

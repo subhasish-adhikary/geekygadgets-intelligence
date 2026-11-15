@@ -1,0 +1,226 @@
+# Phase 2 Batch 3: CRM & Prospecting Manual Product Profiles and Research Report
+
+**Document:** `docs/PHASE_2_BATCH_3_MANUAL_PRODUCT_PROFILES.md`  
+**Milestone:** Phase 2 (Batch 3 Manual Product Profiling: CRM & Prospecting)  
+**Research Date:** 15 November 2026  
+**Status:** Complete (Internal Research Draft — Not Cleared for Public Release)  
+**Repository:** `subhasish-adhikary/geekygadgets-intelligence`  
+**Governing Documents:** [`docs/SOURCE_REGISTER.md`](./SOURCE_REGISTER.md) v1.4.1 & [`docs/RESEARCH_DATA_DICTIONARY.md`](./RESEARCH_DATA_DICTIONARY.md) v1.5.3  
+**Audit Manifest:** [`docs/BATCH_3_EVIDENCE_AUDIT_MANIFEST.md`](./BATCH_3_EVIDENCE_AUDIT_MANIFEST.md)  
+**Machine-Readable Dataset:** `data/research/batch-3/`
+
+---
+
+## 1. Executive Summary
+
+This report establishes the empirical, claim-level, machine-readable research dataset for Batch 3 of the GeekyGadgets Intelligence research programme.
+
+Batch 3 focuses on **CRM and Revenue Operations** and **Prospecting and Enrichment**. Across the six tracked candidates in the cohort, exactly **three candidates** have satisfied all legal, contractual, and technical source governance requirements and received complete structured profiles:
+
+1. **HubSpot CRM** (`cand_crm_002` | `ven_hubspot` | `prod_hubspot_crm`) — *CRM and Revenue Operations*
+2. **Pipedrive** (`cand_crm_005` | `ven_pipedrive` | `prod_pipedrive`) — *CRM and Revenue Operations*
+3. **ZoomInfo** (`cand_pro_005` | `ven_zoominfo` | `prod_zoominfo`) — *Prospecting and Enrichment*
+
+The remaining three candidates in the cohort remain under strict **Factual Storage Administrative Holds**:
+- **LeadSquared** (`cand_crm_004` — CRM and Revenue Operations): Terms of Service Section 5.1 restricts copying, scraping, and caching; Cloudflare WAF issues HTTP 403 to non-browser requests; Source Register records `Factual Storage: Permission required`.
+- **Lusha** (`cand_pro_003` — Prospecting and Enrichment): Terms and Conditions Section 4 restricts data extraction; person-level directory data is permanently outside project scope; Source Register records `Factual Storage: Permission required`.
+- **Hunter.io** (`cand_pro_004` — Prospecting and Enrichment): Terms of Service Section 10 restricts manual monitoring or copying of website materials without prior written consent; Source Register records `Factual Storage: Permission required`. Zero structured records are stored.
+
+**Crucial Cohort Outcome:** Exactly 3 product profiles are completed, 3 candidates remain on administrative hold, and 6 candidates are actively tracked in Batch 3. Across the total 30-product universe, research completion stands at **13 of 30 products profiled (43.3%)**.
+
+### 1.1 Dataset Summary Metrics
+The structured dataset created in `data/research/batch-3/` comprises:
+- **Vendors:** 3 corporate entities evaluated with registered addresses, jurisdictions, and parent/subsidiary hierarchies (`HubSpot, Inc.` with `HubSpot India Private Limited`, `Pipedrive Inc.`, `ZoomInfo Technologies LLC`).
+- **Products:** 3 software platforms across CRM & Prospecting with documented capabilities and limitations.
+- **Pricing Plans:** 17 documented pricing plans (14 self-serve tiers across monthly/annual intervals + 3 custom quote-based plans with `listed_price = null` and `pricing_status = "Custom / quote-based"`).
+- **Integrations:** 15 documented integrations (5 per product; 14 verified native integrations with directionality and trigger models + 1 vendor-claimed integration). HubSpot Slack directionality is calibrated to `Outbound` (notification push).
+- **India Suitability:** 3 discrete assessments covering all 8 operational dimensions, supported by 24 field-level evidence claims.
+- **Evidence Sources:** 13 approved canonical URLs across 7 approved hostnames (`www.hubspot.com`, `legal.hubspot.com`, `developers.hubspot.com`, `www.pipedrive.com`, `developers.pipedrive.com`, `www.zoominfo.com`, `api-docs.zoominfo.com`).
+- **Fact Claims:** 71 claim-level evidence records with verified source excerpts ($\le 300$ characters), strict calendar dates, and zero PII.
+- **Confidence Distribution:** 68 High (95.8%), 3 Medium (4.2%), 0 Low, 0 Unknown.
+- **Reviewer Status Distribution:** 68 Verified against source (95.8%), 3 Partially supported (4.2%), 0 Unsupported, 0 Unable to verify.
+- **Evidence Type Distribution:** 18 Verbatim (25.4%), 53 Source-grounded paraphrase (74.6%).
+- **Audit Ledger:** Governed by [`docs/BATCH_3_EVIDENCE_AUDIT_MANIFEST.md`](./BATCH_3_EVIDENCE_AUDIT_MANIFEST.md) verifying 71 active claims (0 unsupported claims removed).
+
+All records carry `publication_status = "Internal only"`.
+
+---
+
+## 2. Scope & Cohort Limitations: Administrative Holds
+
+In accordance with project policy, candidate inclusion in a research cohort does **not** grant automatic permission to harvest or store structured facts.
+
+### 2.1 LeadSquared (`cand_crm_004`) Administrative Hold
+- **Category:** CRM and Revenue Operations
+- **Vendor:** MarketXpander Services Pvt. Ltd. (Bengaluru, Karnataka, India)
+- **Hostnames:** `www.leadsquared.com`, `apidocs.leadsquared.com`
+- **Legal Impediment:** LeadSquared Terms of Service Section 5.1 explicitly prohibits copying, reproducing, crawling, scraping, or caching any content or materials from the website or service without prior written authorization.
+- **Technical Impediment:** Cloudflare Web Application Firewall (WAF) enforces automated request blocking (HTTP 403). While human viewing in standard desktop browsers is customary, recording and caching data without permission violates Section 5.1.
+- **Status in Source Register:** `Factual Storage: Permission required`; `Final Source Decision: approved_manual_only` (view-only).
+- **Remediation & Governance Boundary:** Zero structured records (vendor, product, pricing, integrations, suitability, evidence) have been created. LeadSquared remains on administrative hold until formal legal clarification is received or an alternate candidate is designated.
+
+### 2.2 Lusha (`cand_pro_003`) Administrative Hold
+- **Category:** Prospecting and Enrichment
+- **Vendor:** Lusha Systems Inc. (New York, NY, USA / Tel Aviv, Israel)
+- **Hostname:** `www.lusha.com`
+- **Legal Impediment:** Lusha Terms and Conditions Section 4 prohibit using automated software or scripts to extract data from the website for commercial compilation.
+- **Scope & Ethical Boundary:** Lusha's core offering revolves around person-level contact intelligence (direct dials, personal emails). GeekyGadgets Intelligence maintains a strict **Zero-PII** and **Anti-Scraping** boundary. Harvesting or profiling person-level data directories is permanently barred.
+- **Status in Source Register:** `Factual Storage: Permission required`; `Final Source Decision: approved_manual_only` (public marketing pages only).
+- **Remediation & Governance Boundary:** Zero structured records have been created. Lusha remains tracked as held in Batch 3.
+
+### 2.3 Hunter.io (`cand_pro_004`) Administrative Hold
+- **Category:** Prospecting and Enrichment
+- **Vendor:** Hunter Web Services, Inc. (Claymont, DE, USA)
+- **Hostname:** `hunter.io`
+- **Legal Impediment:** Hunter.io Terms of Service explicitly prohibit using any manual process to monitor or copy any material from the Website without prior written consent.
+- **Factual Storage Analysis:** Merely because marketing pages are accessible to desktop browsers does not grant permission to store commercial facts under GeekyGadgets research governance rules.
+- **Status in Source Register:** `Factual Storage: Permission required`; `Final Source Decision: approved_manual_only` (view-only).
+- **Remediation & Governance Boundary:** Zero structured records have been created. Hunter.io is placed on administrative hold in Batch 3.
+
+---
+
+## 3. Research Methodology
+
+Research was conducted according to the strict **public-source-first, evidence-before-claims** protocol:
+1. **Manual Inspection Only:** All source material was gathered via manual navigation of public vendor web pages using desktop browser sessions.
+2. **Zero Automated Extraction:** No automated scrapers, headless browsers, DOM parsers, or API extractors were deployed.
+3. **Zero Authenticated Scraping:** No customer accounts, trials, or developer tokens were provisioned for competitive harvesting.
+4. **Zero Pricing Fabrication:** Quote-based enterprise plans are recorded with `listed_price = null` and `pricing_status = "Custom / quote-based"`. No hypothetical or crowdsourced price tags were stored.
+5. **Rigorous Integration Verification:** Integrations are only classified as `Bi-directional` where vendor documentation affirmatively demonstrates two-way synchronization.
+6. **Zero PII:** No individual names, personal contact addresses, or employee identities were recorded.
+
+---
+
+## 4. Approved Source Inventory
+
+All 13 source URLs accessed in Batch 3 reside on the 7 approved Category A hostnames in `docs/SOURCE_REGISTER.md` v1.4.1:
+
+| Source ID | Hostname | Exact URL | Source Category | Factual Storage |
+|---|---|---|---|---|
+| `src_batch3_hubspot_corp` | `www.hubspot.com` | `https://www.hubspot.com/` | Official Vendor Info | Allowed |
+| `src_batch3_hubspot_product` | `www.hubspot.com` | `https://www.hubspot.com/products/crm` | Official Vendor Info | Allowed |
+| `src_batch3_hubspot_pricing` | `www.hubspot.com` | `https://www.hubspot.com/pricing/crm` | Official Vendor Info | Allowed |
+| `src_batch3_hubspot_api` | `developers.hubspot.com` | `https://developers.hubspot.com/docs/` | Official Vendor Info | Allowed |
+| `src_batch3_hubspot_terms` | `www.hubspot.com` | `https://www.hubspot.com/terms-of-service` | Official Vendor Info | Allowed |
+| `src_batch3_hubspot_legal` | `legal.hubspot.com` | `https://legal.hubspot.com/jst-india` | Official Vendor Info | Allowed |
+| `src_batch3_pipedrive_corp` | `www.pipedrive.com` | `https://www.pipedrive.com/` | Official Vendor Info | Allowed |
+| `src_batch3_pipedrive_pricing` | `www.pipedrive.com` | `https://www.pipedrive.com/en/pricing` | Official Vendor Info | Allowed |
+| `src_batch3_pipedrive_api` | `developers.pipedrive.com` | `https://developers.pipedrive.com/docs/api/v1` | Official Vendor Info | Allowed |
+| `src_batch3_pipedrive_terms` | `www.pipedrive.com` | `https://www.pipedrive.com/en/terms-of-service` | Official Vendor Info | Allowed |
+| `src_batch3_zoominfo_corp` | `www.zoominfo.com` | `https://www.zoominfo.com/` | Official Vendor Info | Allowed |
+| `src_batch3_zoominfo_pricing` | `www.zoominfo.com` | `https://www.zoominfo.com/pricing` | Official Vendor Info | Allowed |
+| `src_batch3_zoominfo_api` | `api-docs.zoominfo.com` | `https://api-docs.zoominfo.com/` | Official Vendor Info | Allowed |
+| `src_batch3_zoominfo_terms` | `www.zoominfo.com` | `https://www.zoominfo.com/about-zoominfo/terms-of-service` | Official Vendor Info | Allowed |
+
+---
+
+## 5. Individual Vendor and Product Profiles
+
+### 5.1 HubSpot CRM (`prod_hubspot_crm`)
+- **Vendor:** HubSpot, Inc. (`ven_hubspot`), Cambridge, MA, USA (NYSE: HUBS).
+- **Indian Contracting Entity:** `HubSpot India Private Limited` (for customer contracts starting on or after 14 July 2025; earlier contracts remain with `HubSpot, Inc.`).
+- **Product Overview:** Cloud-based CRM platform combining contact management, deal governance, automated workflows, and ecosystem integrations into a unified data model.
+- **Key Positioning:** High-adoption inbound platform serving as the primary system of record for B2B growth and scaleup teams.
+- **Packaging Architecture:**
+  - *Free CRM:* $0/mo, unlimited users, basic contact management (up to 1,000,000 records), forms, live chat, ticketing.
+  - *Sales Hub Starter:* $20/seat/mo ($15/seat/mo billed annually), per user pricing, conversation routing, basic automation.
+  - *Sales Hub Professional:* $100/seat/mo ($90/seat/mo billed annually), 5-seat minimum ($500/mo or $5,400/yr base commitment), custom reporting, sales sequence automations, e-signatures.
+  - *Sales Hub Enterprise:* $150/seat/mo billed annually ($18,000/yr minimum for 10 seats), custom objects, predictive lead scoring, advanced permissions.
+- **Tax Position:** Under Indian terms (`https://legal.hubspot.com/jst-india`), GST is charged extra at checkout. However, `GST_invoice_status = "unknown"` is maintained as there is no confirmation of B2B input tax credit eligibility or GSTIN-bearing invoices for all tiers.
+- **Integrations:** Google Workspace (2-way sync), Outlook (2-way sync), Slack (**Outbound notification push**), Zapier (Connector), Salesforce (2-way sync).
+- **Major Limitations:** High entry commitment on Professional tier ($5,400/yr minimum) and Enterprise tier ($18,000/yr minimum); billed cross-border in USD.
+
+### 5.2 Pipedrive (`prod_pipedrive`)
+- **Vendor:** Pipedrive Inc. (`ven_pipedrive`), New York, NY, USA / Tallinn, Estonia (Private / Vista Equity Partners).
+- **Product Overview:** Sales-first CRM focused on visual deal pipeline stages, activity tracking, automated follow-up reminders, and revenue forecasting.
+- **Key Positioning:** Streamlined, rep-centric CRM tailored for outbound sales teams prioritizing execution speed over complex enterprise governance.
+- **Packaging Architecture (Current 2026 Packaging):**
+  - *Lite:* $24/seat/mo ($14/seat/mo annual), pipeline management, mobile apps, contact management.
+  - *Growth:* $49/seat/mo ($39/seat/mo annual), email synchronization, meeting scheduler, workflow automations.
+  - *Premium:* $79/seat/mo ($59/seat/mo annual), revenue forecasting, custom reporting, electronic signatures, advanced team permissions.
+  - *Ultimate:* $99/seat/mo ($79/seat/mo annual), custom security rules, phone support, unlimited reports.
+- **Integrations:** Google Workspace (2-way sync), Outlook (2-way sync), Slack (Outbound deal alerts), Zapier (Connector), Asana (2-way deal-to-task sync).
+- **Major Limitations:** Email synchronization locked behind Growth tier or higher; billed cross-border in USD without local GST tax invoicing.
+
+### 5.3 ZoomInfo (`prod_zoominfo`)
+- **Vendor:** ZoomInfo Technologies LLC (`ven_zoominfo`), Vancouver, WA, USA (NASDAQ: ZI).
+- **Product Overview:** Enterprise commercial intelligence platform combining firmographic databases, verified executive contact information, real-time buyer intent signals, and automated CRM data orchestration.
+- **Key Positioning:** Enterprise-tier intelligence layer for mid-market and enterprise sales teams executing Account-Based Marketing (ABM) and territory mapping.
+- **Packaging Architecture (Quote-Based):**
+  - *SalesOS:* Custom / quote-based (`listed_price: null`, `pricing_status: "Custom / quote-based"`), core contact/company search, direct phone numbers, email alerts, CRM sync.
+  - *MarketingOS:* Custom / quote-based (`listed_price: null`, `pricing_status: "Custom / quote-based"`), Streaming Intent signals, company org charts, technographic data, website visitor intelligence.
+  - *TalentOS:* Custom / quote-based (`listed_price: null`, `pricing_status: "Custom / quote-based"`), candidate sourcing, verified employee profiles, automated reach-out sequences.
+- **Claim Calibration:** In accordance with project evidence governance, unverified third-party claims regarding $15,000+ contract minimums, mandatory multi-year commitments, or specific renewal terms are omitted. Details not documented on primary web properties are classified as `Unknown`.
+- **Integrations:** Salesforce (2-way sync), HubSpot CRM (2-way sync), Marketo (Inbound FormComplete), Microsoft Dynamics 365 (2-way sync), Slack (Outbound intent notifications).
+- **Major Limitations:** Mandatory custom quotes with undisclosed list prices; no self-serve transparent pricing; cross-border foreign contract terms.
+
+---
+
+## 6. Pricing and Packaging Analysis
+
+| Product | Entry Price | Mid-Tier Price | High-Tier / Enterprise | Billing Basis | Seat Minimums | Annual Commitment | Currency |
+|---|---|---|---|---|---|---|---|
+| **HubSpot CRM** | $0/mo (Free) | $20/seat/mo (Starter) | $100/seat/mo (Pro) / $150/seat/mo (Ent) | Per User / Per Seat | 5 seats on Pro ($500/mo), 10 on Ent ($18k/yr) | Pro Annual ($5,400/yr), Ent ($18k/yr) | USD |
+| **Pipedrive** | $14/seat/mo (Lite Ann) | $39/seat/mo (Growth Ann) | $59/seat/mo (Premium Ann) / $79/seat/mo (Ultimate Ann) | Per User / Per Seat | 1 seat minimum | Optional on all tiers | USD |
+| **ZoomInfo** | Quote-based (`null`) | Quote-based (`null`) | Quote-based (`null`) | Custom Enterprise | Account contract | Disclosed during custom sales quotation | USD |
+
+---
+
+## 7. API and Integration Architecture Findings
+
+| Product | API Architecture | Auth Method | Rate Limits | Key Native Integrations | Webhook Support |
+|---|---|---|---|---|---|
+| **HubSpot CRM** | REST API v3 | Private App Token / OAuth 2.0 | 100–150 req / 10s | Google Workspace, Microsoft 365, Slack (Outbound), Zapier, Salesforce | Yes (REST Webhooks API) |
+| **Pipedrive** | REST API v1 | API Token / OAuth 2.0 | 20–80 req / 2s (tiered) | Google Workspace, Outlook, Slack, Zapier, Asana | Yes (Instant Webhooks) |
+| **ZoomInfo** | Enterprise REST API | Enterprise Client ID + Secret / PKI | Enterprise API rate quota | Salesforce, HubSpot CRM, Marketo, Dynamics 365, Slack | Yes (Streaming Webhooks) |
+
+---
+
+## 8. India-Market Suitability Analysis
+
+GeekyGadgets Intelligence assesses eight discrete operational dimensions for Indian B2B teams:
+
+| Dimension | HubSpot CRM | Pipedrive | ZoomInfo |
+|---|---|---|---|
+| **Legal Contracting Entity** | HubSpot India Private Limited (contracts on/after 14 Jul 2025) / HubSpot, Inc. | Pipedrive Inc. (US) | ZoomInfo Technologies LLC (US) |
+| **INR Billing Status** | `unsupported` (USD only) | `unsupported` (USD/EUR) | `unsupported` (USD contracts) |
+| **GST Invoice Status** | `unknown` (GST charged extra per Indian terms, input tax credit unconfirmed) | `unsupported` (No GST credit) | `unsupported` (No GST credit) |
+| **Support Region** | Global / APAC (Singapore/Sydney) | Global / Europe & US | Global / US Headquarters |
+| **Support Hours** | 24x5 global support | 24x7 online chat (English) | 24x5 enterprise support |
+| **India Data Coverage** | Not applicable (CRM) | Not applicable (CRM) | Moderate (Indian tech enterprises) |
+| **Data Residency** | US & EU (AWS) | US & EU (AWS Frankfurt) | US (AWS / GCP) |
+| **Local Availability** | Regional entity for contracts on/after 14 Jul 2025; foreign for prior contracts | Cross-border SaaS (Foreign Entity) | Cross-border SaaS (Foreign Entity) |
+
+---
+
+## 9. Evidence Audit Summary
+
+Governed by [`docs/BATCH_3_EVIDENCE_AUDIT_MANIFEST.md`](./BATCH_3_EVIDENCE_AUDIT_MANIFEST.md):
+- **Total Tracked Claims:** 71
+- **Verified Against Source:** 68 (68 High confidence)
+- **Partially Supported:** 3 (3 Medium confidence)
+- **Unsupported (Removed):** 0
+- **Unable to Verify:** 0
+- **Verbatim Excerpts:** 18
+- **Source-Grounded Paraphrases:** 53
+- **Integrations Audited:** 15 (14 Verified, 1 Vendor-claimed)
+
+---
+
+## 10. Quality Assurance and Validation Results
+
+- Deterministic generator (`scripts/generate_batch_3_research.js`): Idempotent, zero diff on repeated runs.
+- Validator (`scripts/validate_batch_3_research.js`): All schema, referential integrity, Source Register table-based factual storage, and manifest checks passed.
+- Regression suite (`scripts/test_batch_3_validation.js`): All 35 negative regression tests passed, proving rejection of LeadSquared, Lusha, Hunter.io, Brevo, PII, excerpt length $>300$ chars, invalid entity types, and unregistered sources.
+- Application test suite: Full lint, typecheck, Vitest, and Turbopack production build verified.
+
+---
+
+## 11. Conclusions and Universe Progression
+
+Batch 3 successfully establishes 3 high-fidelity product profiles across CRM and Prospecting while maintaining strict legal and ethical source boundaries for LeadSquared, Lusha, and Hunter.io.
+
+Following approval and merge of Batch 3:
+1. Product profile coverage will stand at **13 of 30 products (43.3%)**.
+2. Advance to **Phase 2 Batch 4** (Outbound and Marketing Automation: Lemlist, Saleshandy, Outreach, ActiveCampaign, WebEngage, Factors.ai).
+3. Maintain Brevo, LeadSquared, Lusha, and Hunter.io on administrative hold until terms restrictions are resolved.

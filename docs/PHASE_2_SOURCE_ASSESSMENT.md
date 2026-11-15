@@ -82,7 +82,7 @@ Permissions are never collapsed into a single boolean approval. Each hostname is
 
 ## 3. Detailed Hostname Assessments by Product Cohort
 
-### 3.1 Batch 3: CRM and Revenue Operations (6 Candidates, 9 Hostnames)
+### 3.1 Batch 3: CRM and Revenue Operations (3 Candidates, 6 Hostnames)
 
 #### 1. HubSpot CRM (`cand_crm_002`)
 - **Vendor:** HubSpot, Inc. (Cambridge, MA, USA)
@@ -149,7 +149,7 @@ Permissions are never collapsed into a single boolean approval. Each hostname is
 
 ---
 
-### 3.2 Batch 3: Prospecting and Enrichment (6 Candidates, 5 Hostnames)
+### 3.2 Batch 3: Prospecting and Enrichment (3 Candidates, 4 Hostnames)
 
 #### 4. Lusha (`cand_pro_003`)
 - **Vendor:** Lusha Systems Inc. (New York, NY, USA / Tel Aviv, Israel)
@@ -181,14 +181,14 @@ Permissions are never collapsed into a single boolean approval. Each hostname is
   - API Docs: `https://hunter.io/api-documentation`
   - Terms of Service: `https://hunter.io/terms-of-service`
   - Robots: `https://hunter.io/robots.txt`
-- **Contractual Findings:** Terms of Service Section 4 prohibit automated collection, scraping, or harvesting of email data or web pages outside documented API quotas. Account required for verification API.
+- **Contractual Findings:** Terms of Service Section 4 prohibit automated collection, scraping, or harvesting of email data or web pages outside documented API quotas. In addition, Hunter Terms of Service explicitly restrict using any manual process to monitor or copy any of the material on the Website or for any other unauthorized purpose without prior written consent.
 - **Technical Observations:** `hunter.io` returns HTTP 200. Clean robots.txt.
 - **Six Dimensions:**
   - Manual Research: `Allowed` for public product/pricing pages and public documentation only; no email, contact, or directory data harvesting
   - Public API Access: `Permission required` (API key required for email verification)
   - Automated Monitoring: `Restricted`
   - Automated Extraction: `Prohibited`
-  - Factual Storage: `Allowed` for non-personal plan, pricing, and feature facts only; no email or contact data
+  - Factual Storage: `Permission required` (Terms of Service restriction on manual copying/monitoring of website material without prior written consent; structured fact capture is placed on hold pending written permission or documented legal review)
   - Commercial Republication: `Restricted`
 - **Final Determination:** `approved_manual_only`
 
@@ -199,7 +199,7 @@ Permissions are never collapsed into a single boolean approval. Each hostname is
   - Product: `https://www.zoominfo.com/`
   - Pricing: `https://www.zoominfo.com/pricing`
   - API Docs: `https://api-docs.zoominfo.com/`
-  - Terms of Use: `https://www.zoominfo.com/about/terms-of-use`
+  - Terms of Use: `https://www.zoominfo.com/about-zoominfo/terms-of-service`
   - Robots: `https://www.zoominfo.com/robots.txt`
 - **Contractual Findings:** ZoomInfo Terms of Use Section 3 strictly ban any crawler, spider, robot, or automated technology from accessing, harvesting, or extracting content. ZoomInfo aggressively protects its enterprise intelligence database under US copyright and CFAA claims.
 - **Technical Observations:** Returns HTTP 200. Heavy anti-bot monitoring on search pages.

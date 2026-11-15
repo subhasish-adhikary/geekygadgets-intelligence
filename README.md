@@ -82,6 +82,8 @@ Do not build a WordPress integration, reuse WordPress plugins/themes/CMS, or mak
 - [Phase 1.3.2 public buyer-pain signals pilot](docs/PHASE_1_3_2_PUBLIC_BUYER_PAIN_PILOT.md)
 - [Phase 2 source permission assessment](docs/PHASE_2_SOURCE_ASSESSMENT.md)
 - [Phase 2 cohort status and batch plan](docs/PHASE_2_COHORT_STATUS_AND_BATCH_PLAN.md)
+- [Phase 2 Batch 3 manual product profiles](docs/PHASE_2_BATCH_3_MANUAL_PRODUCT_PROFILES.md)
+- [Phase 2 Batch 3 evidence audit manifest](docs/BATCH_3_EVIDENCE_AUDIT_MANIFEST.md)
 - [Editorial and evidence standards](docs/EDITORIAL_STANDARDS.md)
 - [Decision log](docs/DECISIONS.md)
 - [Development working agreement](docs/WORKING_AGREEMENT.md)
@@ -164,15 +166,15 @@ For Phase 0 (Task 1 Scaffold), **no environment variables or secrets are require
 > **Single Source of Truth:** For complete project execution history, candidate tracking, source governance registers, milestone progress, and the session handover protocol, see the canonical [Project Status Document](docs/PROJECT_STATUS.md).
 
 **Stage:** Phase 0 (Application Foundation) and Phase 1 (Public-Source Research & Concierge Validation) milestones completed and merged into `main`:
-- **Manual Product Profiles:** 10 of 30 products profiled across Batch 1 (Freshsales, Clay, Instantly, Pabbly Connect, Mixpanel; PR #9) and Batch 2 (Zoho CRM, Apollo.io, Smartlead.ai, Customer.io, Make; PR #12).
+- **Manual Product Profiles:** 13 of 30 products profiled across Batch 1 (Freshsales, Clay, Instantly, Pabbly Connect, Mixpanel; PR #9), Batch 2 (Zoho CRM, Apollo.io, Smartlead.ai, Customer.io, Make; PR #12), and Batch 3 (HubSpot CRM, Pipedrive, ZoomInfo; PR #14). 3 candidates held on administrative factual-storage boundaries (LeadSquared, Lusha, Hunter.io) with strictly zero research records.
 - **Public Adoption Signals Pilot:** 8 verified signals across 7 organizations in `data/research/public-signals-pilot/` (PR #10).
-- **Public Buyer-Pain Signals Pilot:** 30 verified buyer-pain signals across 7 problem categories in `data/research/buyer-pain-pilot/` (PR #11).
+- **Public Buyer-Pain Signals Pilot:** 30 buyer-pain signals across 7 problem categories in `data/research/buyer-pain-pilot/` (PR #11).
 
-**Active task:** Phase 2.0.1 Cohort Reconciliation and Source Permission Assessment (`docs/PHASE_2_SOURCE_ASSESSMENT.md`, `docs/PHASE_2_COHORT_STATUS_AND_BATCH_PLAN.md`, and `docs/SOURCE_REGISTER.md` v1.4.1). Reconciled the 30-product candidate universe against completed Batch 1 and Batch 2 datasets (10 complete, 19 eligible across Batches 3–5, 1 gated: Brevo). Evaluated candidate vendor, documentation, and pricing hostnames across 6 operational dimensions, registering 77 total unique hostnames (68 `approved_manual_only`, 2 `permission_required`, 4 `prohibited`, 3 `unknown`). Established structured batch plans for Batch 3 (CRM & Prospecting), Batch 4 (Outbound & Marketing), and Batch 5 (Workflow & Analytics).
+**Active task:** Phase 2 Batch 3: CRM and Prospecting Manual Product Profiles ([`docs/PHASE_2_BATCH_3_MANUAL_PRODUCT_PROFILES.md`](docs/PHASE_2_BATCH_3_MANUAL_PRODUCT_PROFILES.md), [`docs/BATCH_3_EVIDENCE_AUDIT_MANIFEST.md`](docs/BATCH_3_EVIDENCE_AUDIT_MANIFEST.md), `data/research/batch-3/`). Remediated across 8 dimensions: 3 approved candidates profiled; 17 pricing plans, 15 integrations, 3 India suitability records, 13 evidence sources, and 71 fact evidence claims. Enforced administrative holds on LeadSquared, Lusha, and Hunter.io with zero records. Verified 35 negative regression tests with dynamic Source Register Section 6 table header parsing.
 
 **Next permitted action:**
-1. Review and validate the Phase 2.0.1 Cohort Reconciliation and Source Permission Assessment pull request.
-2. Begin Batch 3 only for candidates whose Manual Research and Factual Storage dimensions are both cleared. LeadSquared and Lusha remain paused for structured fact capture pending written permission or a documented terms/legal review.
+1. Review and validate the Phase 2 Batch 3 pull request.
+2. After merge into `main`, proceed to Phase 2 Batch 4 (Outbound & Marketing Automation: Lemlist, Saleshandy, Outreach, ActiveCampaign, WebEngage, Factors.ai; Brevo gated).
 3. Retain Brevo profiling block until Terms of Use (Section 5.4 / 8.2) restrictions are resolved or an alternate candidate is designated.
 4. Database provisioning, automated scraping, and public release of incomplete profiles remain deferred.
 
