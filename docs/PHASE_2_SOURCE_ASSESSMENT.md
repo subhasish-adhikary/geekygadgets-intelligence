@@ -224,18 +224,18 @@ Permissions are never collapsed into a single boolean approval. Each hostname is
   - Product: `https://www.lemlist.com/`
   - Pricing: `https://www.lemlist.com/pricing`
   - API Docs: `https://developer.lemlist.com/`
-  - Terms of Service: `https://www.lemlist.com/terms-of-service`
+  - Terms of Service: `https://www.lemlist.com/legal/terms`
   - Robots: `https://www.lemlist.com/robots.txt`
-- **Contractual Findings:** Terms of Service prohibit automated data harvesting, account sharing, or reverse engineering. French governing law (Paris commercial court).
+- **Contractual Findings:** Terms and Conditions of Sale & Terms of Service (updated November 4, 2026). Section 4.3.6.3(k) bans automated extraction tools. Section 4.3.6.3(a) restricts developing competing products and derivative works. Sections 1.1, 1.3, and 1.5 link formal contractual acceptance to Order Form validation.
 - **Technical Observations:** `developer.lemlist.com` returns HTTP 308 redirect to `/api-reference/getting-started/overview` (Mintlify-hosted portal).
 - **Six Dimensions:**
-  - Manual Research: `Allowed`
+  - Manual Research: `Conditional` (Human browser review for internal research only; zero verbatim text capture)
   - Public API Access: `Permission required` (API Key tied to active account)
   - Automated Monitoring: `Restricted`
   - Automated Extraction: `Prohibited`
-  - Factual Storage: `Conditional` (Internal research only; Section 4.3.6.3(a) competing product scope unresolved)
+  - Factual Storage: `Conditional` (Internal research only; Steering Committee approval required; zero verbatim assets)
   - Commercial Republication: `Permission required`
-- **Final Determination:** `approved_manual_only` (hostname visual viewing only; internal storage conditional)
+- **Final Determination:** `approved_manual_only` (hostname visual viewing only; internal storage conditional upon steering committee approval)
 
 #### 8. Saleshandy (`cand_out_004`)
 - **Vendor:** Saleshandy Inc. (Ahmedabad, Gujarat, India / Middletown, DE, USA)
@@ -264,9 +264,9 @@ Permissions are never collapsed into a single boolean approval. Each hostname is
   - Product (Legacy): `https://www.outreach.io/` -> 301 Redirects to `https://www.outreach.ai/`
   - Pricing: `https://www.outreach.ai/pricing`
   - API Docs (Legacy): `https://api.outreach.io/api/v2/docs` -> 301 Redirects to S3 bridge -> `https://developers.outreach.io/api/`
-  - Terms of Service: `https://www.outreach.ai/terms` (and `https://www.outreach.io/legal/terms-of-service`)
+  - Terms of Service: `https://www.outreach.ai/terms`
   - Robots: `https://www.outreach.ai/robots.txt`
-- **Contractual Findings:** Outreach Services Terms of Service (last updated April 12, 2024) define Services to include websites and state use constitutes agreement. Responsibilities clause restricts copying, downloading, or sharing content without required rights. Pricing is 100% quote-based (`listed_price: null`).
+- **Contractual Findings:** Outreach Services Terms of Service (last updated April 12, 2024; `https://www.outreach.ai/terms`) define Services to include websites and state use constitutes agreement. User Responsibilities clause restricts copying, downloading, or sharing content without required rights. Pricing is 100% quote-based (`listed_price: null`).
 - **Technical Observations:** Outreach rebranded its primary marketing presence from `outreach.io` to `outreach.ai`. Both domain variants must be registered to prevent broken evidence linkages.
 - **Six Dimensions:**
   - Manual Research: `Allowed`
@@ -287,16 +287,16 @@ Permissions are never collapsed into a single boolean approval. Each hostname is
   - Terms of Service: `https://www.activecampaign.com/legal/terms-of-service`
   - Developer Terms: `https://www.activecampaign.com/legal/developer-terms`
   - Robots: `https://www.activecampaign.com/robots.txt`
-- **Contractual Findings:** Terms of Service (October 19, 2026) Section 5.1 bans automated extraction/scraping devices. Section 8 broadly reserves intellectual property rights in websites, documentation, and content, restricting unauthorized copying or commercial distribution.
+- **Contractual Findings:** Terms of Service (October 19, 2026; `https://www.activecampaign.com/legal/terms-of-service`) Section 5.1 restricts automated extraction/scraping devices. Section 8 broadly reserves intellectual property rights in websites, documentation, and content, restricting unauthorized copying, reproduction, or data-gathering.
 - **Technical Observations:** Returns HTTP 200. Standard robots.txt.
 - **Six Dimensions:**
-  - Manual Research: `Allowed`
+  - Manual Research: `Conditional` (Human browser review for internal research only; zero verbatim text capture)
   - Public API Access: `Permission required` (API URL + Key for account holders)
   - Automated Monitoring: `Restricted`
   - Automated Extraction: `Prohibited`
-  - Factual Storage: `Conditional` (Internal research only; limited to high-level tier metadata; zero verbatim narrative capture)
+  - Factual Storage: `Conditional` (Internal research only; Steering Committee approval required; zero verbatim assets)
   - Commercial Republication: `Permission required`
-- **Final Determination:** `approved_manual_only` (hostname visual viewing only; internal storage conditional)
+- **Final Determination:** `approved_manual_only` (hostname visual viewing only; internal storage conditional upon steering committee approval)
 
 #### 11. WebEngage (`cand_mkt_004`)
 - **Vendor:** Webklipper Technologies Pvt. Ltd. (Mumbai, Maharashtra, India)
@@ -326,9 +326,10 @@ Permissions are never collapsed into a single boolean approval. Each hostname is
   - Pricing: `https://www.factors.ai/pricing`
   - Legacy Docs Host: `https://docs.factors.ai/` (SSL Certificate Mismatch: cert issued for `api-prod.factors.ai`; returns 404)
   - Canonical Help & Docs: `https://help.factors.ai/` -> 302 redirects to `https://help.factors.ai/en/` (Intercom-hosted knowledge base)
-  - Terms of Service: `https://www.factors.ai/terms-of-service`
+  - Website Terms: `https://www.factors.ai/legal/terms-and-conditions`
+  - Customer Agreement: `https://www.factors.ai/legal/customer-agreement`
   - Robots: `https://www.factors.ai/robots.txt`
-- **Contractual Findings:** Factors.ai Customer Agreement (effective May 17, 2026) Section 2.2(viii) explicitly prohibits crawling, scraping, or spidering any page or data of the Website(s) "through the use of manual or automated means". In addition, Factors.ai Website Terms prohibit "systematic or automated data collection activities (including without limitation scraping, data mining, data extraction, and data harvesting) on or in relation to this Website without Our express written consent". Section 2.2(x) restricts accessing the services to build competitive products.
+- **Contractual Findings:** Governed for public visitors by Factors.ai Website Terms and Conditions (`https://www.factors.ai/legal/terms-and-conditions`, Section 4), which explicitly prohibit conducting "any systematic or automated data collection activities (including without limitation scraping, data mining, data extraction, and data harvesting)" on the Website without express written consent. In addition, the Factors.ai Customer Agreement (`https://www.factors.ai/legal/customer-agreement`, effective May 17, 2026; Section 2.2(viii)) governs account holders, prohibiting crawling, scraping, or spidering any page or data "through the use of manual or automated means".
 - **Technical Observations:** `docs.factors.ai` suffers from an unmaintained SSL certificate (`DNS:api-prod.factors.ai`) and returns HTTP 404. Factors.ai has consolidated its public user documentation on `help.factors.ai`.
 - **Six Dimensions:**
   - `www.factors.ai` and `help.factors.ai`:

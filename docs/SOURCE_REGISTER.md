@@ -1009,19 +1009,19 @@ Official vendor hostnames provide primary, documented facts regarding positionin
   - Pricing: `https://www.lemlist.com/pricing`
   - Terms of Service: `https://www.lemlist.com/legal/terms`
   - Robots.txt: `https://www.lemlist.com/robots.txt`
-- **Terms Analysis:** Terms and Conditions of Sale & Terms of Service (updated November 4, 2026). Section 4.3.6.3(k) bans automated extraction tools. Section 4.3.6.3(a) restricts developing competing products and derivative works; whether this restricts an independent commercial comparison directory is an unresolved legal-scope question.
+- **Terms Analysis:** Terms and Conditions of Sale & Terms of Service (updated November 4, 2026). Section 4.3.6.3(k) bans automated extraction tools. Section 4.3.6.3(a) restricts developing competing products and derivative works; whether this restricts an independent commercial comparison directory is an unresolved legal-scope question. Sections 1.1, 1.3, and 1.5 link formal contractual acceptance to Order Form validation.
 - **Robots.txt Analysis:** Excludes app endpoints (`/app/*`); allows public marketing and pricing.
 - **Access Controls:** Public marketing and pricing pages accessible via standard browser.
 - **Official API / Feed:** None on this hostname (see `developer.lemlist.com`).
 - **Permission Matrix:**
-  - *Manual Research:* `Allowed` (Human browser inspection)
+  - *Manual Research:* `Conditional` (Human browser review for internal research only; zero verbatim text capture)
   - *Public API Access:* `Permission required` (Account API key)
   - *Automated Monitoring:* `Restricted`
   - *Automated Extraction:* `Prohibited`
-  - *Factual Storage:* `Conditional` (Internal research only; zero verbatim asset capture)
+  - *Factual Storage:* `Conditional` (Internal research only; Steering Committee approval required; zero verbatim assets)
   - *Commercial Republication:* `Permission required` (Pending legal advice on §4.3.6.3(a))
 - **Final Source Decision:** `approved_manual_only`
-- **Operational Condition:** Manual browser review of per-seat plan pricing and multichannel features; internal research storage only.
+- **Operational Condition:** Manual browser review for internal research only; factual storage conditional upon explicit steering committee approval; zero verbatim text capture.
 - **Last Verified Date:** 2026-11-15
 
 ### 2.37 `developer.lemlist.com`
@@ -1032,19 +1032,19 @@ Official vendor hostnames provide primary, documented facts regarding positionin
   - Documentation: `https://developer.lemlist.com/`
   - Terms of Service: `https://www.lemlist.com/legal/terms`
   - Robots.txt: `https://developer.lemlist.com/robots.txt`
-- **Terms Analysis:** Outlines REST API for campaigns, leads, and unsubscribes. Mintlify-hosted portal. Requires user API key.
+- **Terms Analysis:** Outlines REST API for campaigns, leads, and unsubscribes. Mintlify-hosted portal. Requires user API key. Section 4.3.6.3 restricts automated extraction and competing products.
 - **Robots.txt Analysis:** Documentation paths accessible.
 - **Access Controls:** Publicly readable developer documentation.
 - **Official API / Feed:** Lemlist REST API.
 - **Permission Matrix:**
-  - *Manual Research:* `Allowed` (Human review of technical endpoints)
+  - *Manual Research:* `Conditional` (Human review of technical endpoints for internal research only; zero verbatim text)
   - *Public API Access:* `Permission required` (Requires active user API key)
   - *Automated Monitoring:* `Restricted`
   - *Automated Extraction:* `Prohibited`
-  - *Factual Storage:* `Conditional` (Internal research only; zero verbatim asset capture)
+  - *Factual Storage:* `Conditional` (Internal research only; Steering Committee approval required; zero verbatim assets)
   - *Commercial Republication:* `Permission required` (Pending legal advice on §4.3.6.3(a))
 - **Final Source Decision:** `approved_manual_only`
-- **Operational Condition:** Manual inspection of public API parameters and webhook schemas only; internal research storage only.
+- **Operational Condition:** Manual inspection of public API parameters and webhook schemas for internal research only; factual storage conditional upon explicit steering committee approval; zero verbatim text capture.
 - **Last Verified Date:** 2026-11-15
 
 ### 2.38 `www.saleshandy.com`
@@ -1126,7 +1126,7 @@ Official vendor hostnames provide primary, documented facts regarding positionin
   - Canonical Pricing: `https://www.outreach.ai/pricing`
   - Terms of Service: `https://www.outreach.ai/terms`
   - Robots.txt: `https://www.outreach.ai/robots.txt`
-- **Terms Analysis:** Outreach Terms of Service (effective April 12, 2024) define "Services" to include the website, state that access or use constitutes agreement, and in the Responsibilities clause prohibit copying, downloading, or sharing content without rights. Quote-based enterprise pricing (`listed_price: null`).
+- **Terms Analysis:** Outreach Terms of Service (effective April 12, 2024; `https://www.outreach.ai/terms`) define "Services" to include the website, state that access or use constitutes agreement, and in the User Responsibilities clause instruct: *"Please do not copy, upload, download, or share any information or content unless you have the right to do so. You, not Outreach, will be fully responsible and liable for what you copy, share, upload, download or otherwise use while using the Services."* Quote-based enterprise pricing (`listed_price: null`).
 - **Robots.txt Analysis:** Disallows app consoles (`/app/*`), login endpoints, and tracking paths; allows public marketing pages.
 - **Access Controls:** Public marketing pages viewable via standard web browser.
 - **Official API / Feed:** None on this hostname (see `developers.outreach.io`).
@@ -1150,7 +1150,7 @@ Official vendor hostnames provide primary, documented facts regarding positionin
   - Redirect Destination: `https://developers.outreach.io/api/`
   - Terms of Service: `https://www.outreach.ai/terms`
   - Robots.txt: `https://api.outreach.io/robots.txt`
-- **Terms & Technical Analysis:** Governed by Outreach terms (April 12, 2024). Issues HTTP 301 Moved Permanently redirecting incoming requests to `https://developers.outreach.io/api/`.
+- **Terms & Technical Analysis:** Governed by Outreach terms (April 12, 2024; `https://www.outreach.ai/terms`). Issues HTTP 301 Moved Permanently redirecting incoming requests to `https://developers.outreach.io/api/`.
 - **Access Controls:** Public HTTP redirect.
 - **Official API / Feed:** None on this hostname.
 - **Permission Matrix:**
@@ -1173,7 +1173,7 @@ Official vendor hostnames provide primary, documented facts regarding positionin
   - API Reference: `https://developers.outreach.io/api/`
   - Developer Terms: `https://www.outreach.ai/terms`
   - Robots.txt: `https://developers.outreach.io/robots.txt`
-- **Terms Analysis:** Governed by Outreach Terms of Service (April 12, 2024). Documents REST API v2 and webhooks. Requires OAuth 2.0 application credentials. Automated extraction of documentation prohibited; copying and downloading restricted without rights.
+- **Terms Analysis:** Governed by Outreach Terms of Service (April 12, 2024; `https://www.outreach.ai/terms`). Documents REST API v2 and webhooks. Requires OAuth 2.0 application credentials. Automated extraction of documentation prohibited; copying and downloading restricted without rights.
 - **Robots.txt Analysis:** Documentation paths accessible.
 - **Access Controls:** Publicly readable developer documentation.
 - **Official API / Feed:** Outreach REST API (Account-Holder API; OAuth 2.0 required; does not support public research).
@@ -1197,19 +1197,19 @@ Official vendor hostnames provide primary, documented facts regarding positionin
   - Pricing: `https://www.activecampaign.com/pricing`
   - Terms of Service: `https://www.activecampaign.com/legal/terms-of-service`
   - Robots.txt: `https://www.activecampaign.com/robots.txt`
-- **Terms Analysis:** Terms of Service (effective October 19, 2026). Section 5.1 restricts automated scripts, scrapers, and data harvesting tools. Section 8 restricts data gathering and copying ActiveCampaign Content.
+- **Terms Analysis:** Terms of Service (effective October 19, 2026; `https://www.activecampaign.com/legal/terms-of-service`). Section 5.1 restricts automated scripts, scrapers, and data harvesting tools. Section 8 restricts data gathering and copying ActiveCampaign Content.
 - **Robots.txt Analysis:** Disallows app consoles (`/app/*`), login endpoints, and tracking paths; allows public marketing and pricing.
 - **Access Controls:** Public marketing and pricing pages accessible via standard browser.
 - **Official API / Feed:** None on this hostname (see `developers.activecampaign.com`).
 - **Permission Matrix:**
-  - *Manual Research:* `Allowed` (Human browser review)
+  - *Manual Research:* `Conditional` (Human browser review for internal research only; zero verbatim text capture)
   - *Public API Access:* `Permission required` (Account API key)
   - *Automated Monitoring:* `Restricted`
   - *Automated Extraction:* `Prohibited`
-  - *Factual Storage:* `Conditional` (Internal research only; zero verbatim asset capture)
+  - *Factual Storage:* `Conditional` (Internal research only; Steering Committee approval required; zero verbatim asset capture)
   - *Commercial Republication:* `Permission required` (Commercial directory publication requires written consent or formal fair dealing review)
 - **Final Source Decision:** `approved_manual_only`
-- **Operational Condition:** Manual browser review of contact-tier pricing and automation features; internal research storage only.
+- **Operational Condition:** Manual browser review for internal research only; factual storage conditional upon explicit steering committee approval; zero verbatim text capture.
 - **Last Verified Date:** 2026-11-15
 
 ### 2.45 `developers.activecampaign.com`
@@ -1220,19 +1220,19 @@ Official vendor hostnames provide primary, documented facts regarding positionin
   - API Reference: `https://developers.activecampaign.com/reference`
   - Terms of Service: `https://www.activecampaign.com/legal/terms-of-service`
   - Robots.txt: `https://developers.activecampaign.com/robots.txt`
-- **Terms Analysis:** ReadMe-hosted developer portal describing API v3 governed by Terms of Service (October 19, 2026). API requests require Account API Key and account URL. Automated scraping prohibited; copying content restricted under Section 8.
+- **Terms Analysis:** ReadMe-hosted developer portal describing API v3 governed by Terms of Service (October 19, 2026; `https://www.activecampaign.com/legal/terms-of-service`). API requests require Account API Key and account URL. Automated scraping prohibited; copying content and data-gathering restricted under Section 8.
 - **Robots.txt Analysis:** Documentation open for search indexing.
 - **Access Controls:** Publicly readable developer documentation.
 - **Official API / Feed:** ActiveCampaign API v3 (Account-Holder API; API key required; does not support public research).
 - **Permission Matrix:**
-  - *Manual Research:* `Allowed` (Human review of technical endpoints)
+  - *Manual Research:* `Conditional` (Human review of technical endpoints for internal research only; zero verbatim text capture)
   - *Public API Access:* `Permission required` (Customer API key)
   - *Automated Monitoring:* `Restricted`
   - *Automated Extraction:* `Prohibited`
-  - *Factual Storage:* `Conditional` (Internal research only; zero verbatim asset capture)
+  - *Factual Storage:* `Conditional` (Internal research only; Steering Committee approval required; zero verbatim asset capture)
   - *Commercial Republication:* `Permission required` (Commercial directory publication requires written consent or formal fair dealing review)
 - **Final Source Decision:** `approved_manual_only`
-- **Operational Condition:** Manual inspection of published API v3 endpoints and rate limit specifications; internal research storage only.
+- **Operational Condition:** Manual inspection of published API v3 endpoints for internal research only; factual storage conditional upon explicit steering committee approval; zero verbatim text capture.
 - **Last Verified Date:** 2026-11-15
 
 ### 2.46 `webengage.com`
@@ -1290,9 +1290,10 @@ Official vendor hostnames provide primary, documented facts regarding positionin
 - **Exact URLs:**
   - Product: `https://www.factors.ai/`
   - Pricing: `https://www.factors.ai/pricing`
-  - Terms of Service: `https://www.factors.ai/terms-of-service`
+  - Website Terms: `https://www.factors.ai/legal/terms-and-conditions`
+  - Customer Agreement: `https://www.factors.ai/legal/customer-agreement`
   - Robots.txt: `https://www.factors.ai/robots.txt`
-- **Terms Analysis:** Governed by Factors.ai Customer Agreement (effective May 17, 2026) Section 2.2(viii), which explicitly prohibits crawling, scraping, or spidering any page or data of the Website(s) or Services "through the use of manual or automated means", and Website Terms, which prohibit "systematic or automated data collection activities ... without Our express written consent".
+- **Terms Analysis:** Governed primarily for public visitors by Factors.ai Website Terms and Conditions (`https://www.factors.ai/legal/terms-and-conditions`, Section 4), which explicitly prohibit conducting "any systematic or automated data collection activities (including without limitation scraping, data mining, data extraction, and data harvesting)" on the Website without express written consent. In addition, the Factors.ai Customer Agreement (`https://www.factors.ai/legal/customer-agreement`, effective May 17, 2026; Section 2.2(viii)) governs account holders, prohibiting crawling, scraping, or spidering any page or data "through the use of manual or automated means".
 - **Robots.txt Analysis:** Standard marketing site rules; allows public routes.
 - **Access Controls:** Public marketing and pricing pages accessible via browser.
 - **Official API / Feed:** None on this hostname (see `help.factors.ai`).
@@ -1331,9 +1332,10 @@ Official vendor hostnames provide primary, documented facts regarding positionin
 - **Source Category:** Category A — Official Vendor Information
 - **Exact URLs:**
   - Canonical Help & Docs: `https://help.factors.ai/`
-  - Terms of Service: `https://www.factors.ai/terms-of-service`
+  - Website Terms: `https://www.factors.ai/legal/terms-and-conditions`
+  - Customer Agreement: `https://www.factors.ai/legal/customer-agreement`
   - Robots.txt: `https://help.factors.ai/robots.txt`
-- **Terms Analysis:** Governed by Factors.ai Customer Agreement and Website Terms. Section 2.2(viii) prohibits manual or automated crawling, scraping, or spidering of the Website(s) or Services. Intercom-hosted knowledge base documenting SDK setup, tracking scripts, and integrations (HubSpot, Salesforce, LinkedIn).
+- **Terms Analysis:** Governed by Factors.ai Website Terms and Conditions (Section 4; systematic data collection ban without written consent) and Customer Agreement (Section 2.2(viii); manual or automated scraping ban). Intercom-hosted knowledge base documenting SDK setup, tracking scripts, and integrations (HubSpot, Salesforce, LinkedIn).
 - **Robots.txt Analysis:** Help articles crawlable.
 - **Access Controls:** Publicly accessible knowledge base.
 - **Official API / Feed:** Factors.ai Tracking & Integration Guide (Account-Holder SDK/API; project token required; does not support public research).
@@ -1984,16 +1986,16 @@ The table below reconciles all 78 evaluated hostnames across all six individual 
 | 48 | `hunter.io` | Hunter Web Services, Inc. | Official Vendor | Allowed (public pages only) | Permission required | Restricted | Prohibited | Permission required | Restricted | `approved_manual_only` |
 | 49 | `www.zoominfo.com` | ZoomInfo Technologies LLC | Official Vendor | Allowed | Permission required | Prohibited | Prohibited | Allowed | Restricted | `approved_manual_only` |
 | 50 | `api-docs.zoominfo.com` | ZoomInfo Technologies LLC | Official Vendor | Allowed | Permission required | Prohibited | Prohibited | Allowed | Restricted | `approved_manual_only` |
-| 51 | `www.lemlist.com` | Lemlist SAS | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Conditional (Internal only) | Permission required | `approved_manual_only` |
-| 52 | `developer.lemlist.com` | Lemlist SAS | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Conditional (Internal only) | Permission required | `approved_manual_only` |
+| 51 | `www.lemlist.com` | Lemlist SAS | Official Vendor | Conditional | Permission required | Restricted | Prohibited | Conditional (Internal only) | Permission required | `approved_manual_only` |
+| 52 | `developer.lemlist.com` | Lemlist SAS | Official Vendor | Conditional | Permission required | Restricted | Prohibited | Conditional (Internal only) | Permission required | `approved_manual_only` |
 | 53 | `www.saleshandy.com` | Saleshandy Inc. | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Permission required | Permission required | `approved_manual_only` |
 | 54 | `open-api.saleshandy.com` | Saleshandy Inc. | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Permission required | Permission required | `approved_manual_only` |
 | 55 | `www.outreach.io` | Outreach, Inc. | Official Vendor | Allowed | Not applicable | Restricted | Prohibited | Permission required | Permission required | `approved_manual_only` |
 | 56 | `www.outreach.ai` | Outreach, Inc. | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Permission required | Permission required | `approved_manual_only` |
 | 57 | `api.outreach.io` | Outreach, Inc. | Official Vendor | Allowed | Not applicable | Restricted | Prohibited | Permission required | Permission required | `approved_manual_only` |
 | 58 | `developers.outreach.io` | Outreach, Inc. | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Permission required | Permission required | `approved_manual_only` |
-| 59 | `www.activecampaign.com` | ActiveCampaign, LLC | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Conditional (Internal only) | Permission required | `approved_manual_only` |
-| 60 | `developers.activecampaign.com` | ActiveCampaign, LLC | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Conditional (Internal only) | Permission required | `approved_manual_only` |
+| 59 | `www.activecampaign.com` | ActiveCampaign, LLC | Official Vendor | Conditional | Permission required | Restricted | Prohibited | Conditional (Internal only) | Permission required | `approved_manual_only` |
+| 60 | `developers.activecampaign.com` | ActiveCampaign, LLC | Official Vendor | Conditional | Permission required | Restricted | Prohibited | Conditional (Internal only) | Permission required | `approved_manual_only` |
 | 61 | `webengage.com` | Webklipper Technologies | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Permission required | Permission required | `approved_manual_only` |
 | 62 | `docs.webengage.com` | Webklipper Technologies | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Permission required | Permission required | `approved_manual_only` |
 | 63 | `www.factors.ai` | Factors.ai Inc. | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Permission required | Restricted | `approved_manual_only` |
