@@ -168,16 +168,16 @@ For Phase 0 (Task 1 Scaffold), **no environment variables or secrets are require
 
 **Stage:** Phase 0 (Application Foundation) and Phase 1 research pilots completed and merged into `main`. Phase 2 (Data Foundation) Batch 3 completed and merged into `main` (PR #14, commit `e6bf5a6`), followed by post-Batch 3 status reconciliation merged into `main` (PR #15, commit `2932ae5`, CI #111 passed):
 - **Manual Product Profiles:** 13 of 30 products profiled (43.3% coverage) across Batch 1 (Freshsales, Clay, Instantly, Pabbly Connect, Mixpanel; PR #9), Batch 2 (Zoho CRM, Apollo.io, Smartlead.ai, Customer.io, Make; PR #12), and Batch 3 (HubSpot CRM, Pipedrive, ZoomInfo; PR #14).
-- **Candidate Universe State:** 13 profiled, 12 remaining eligible across Batches 4–5 (5 cleared in Batch 4: Lemlist [`cand_out_003`], Saleshandy [`cand_out_004`], Outreach [`cand_out_005`], ActiveCampaign [`cand_mkt_002`], WebEngage [`cand_mkt_004`]; 7 scheduled in Batch 5: Zapier [`cand_wrk_002`], n8n [`cand_wrk_003`], Workato [`cand_wrk_005`], PostHog [`cand_ana_001`], Amplitude [`cand_ana_003`], Plausible Analytics [`cand_ana_004`], June.so [`cand_ana_005`]), 4 candidates held on administrative factual-storage boundaries (LeadSquared [`cand_crm_004`], Lusha [`cand_pro_003`], Hunter.io [`cand_pro_004`], Factors.ai [`cand_mkt_005`]) with strictly zero research records, and 1 candidate gated (Brevo [`cand_mkt_003`]).
+- **Candidate Universe State:** 13 profiled (43.3%), 2 conditionally cleared for private internal research in Batch 4 (Lemlist [`cand_out_003`], ActiveCampaign [`cand_mkt_002`]), 7 scheduled in Batch 5 (Zapier [`cand_wrk_002`], n8n [`cand_wrk_003`], Workato [`cand_wrk_005`], PostHog [`cand_ana_001`], Amplitude [`cand_ana_003`], Plausible Analytics [`cand_ana_004`], June.so [`cand_ana_005`]), 7 candidates held on administrative factual-storage boundaries (LeadSquared [`cand_crm_004`], Lusha [`cand_pro_003`], Hunter.io [`cand_pro_004`], Saleshandy [`cand_out_004`], Outreach [`cand_out_005`], WebEngage [`cand_mkt_004`], Factors.ai [`cand_mkt_005`]) with strictly zero research records, and 1 candidate legally gated (Brevo [`cand_mkt_003`]). Total: 30 products (100.0%).
 - **Public Adoption Signals Pilot:** 8 verified signals across 7 organizations in `data/research/public-signals-pilot/` (PR #10).
 - **Public Buyer-Pain Signals Pilot:** 30 buyer-pain signals across 7 problem categories in `data/research/buyer-pain-pilot/` (PR #11).
 
-**Active task:** Phase 2 Batch 4 Source Eligibility and Legal Scope Review (branch `research/phase-2-batch-4-source-eligibility`). Conducting contractual-scope and source permission assessment across 6 candidates (15 hostnames) prior to Batch 4 product profiling.
+**Active task:** Phase 2 Batch 4 Source Eligibility and Legal Scope Review (PR #16 on branch `research/phase-2-batch-4-source-eligibility`). Source-grounded legal remediation completed across 7 operational dimensions, establishing 2 conditionally cleared candidates and 4 administrative holds.
 
 **Next permitted action:**
-1. Complete Batch 4 source eligibility and legal scope review PR.
-2. Advance to Phase 2 Batch 4 manual profiling for the 5 cleared candidates (`Lemlist` [`cand_out_003`], `Saleshandy` [`cand_out_004`], `Outreach` [`cand_out_005`], `ActiveCampaign` [`cand_mkt_002`], `WebEngage` [`cand_mkt_004`]).
-3. Maintain administrative factual-storage holds on `LeadSquared` [`cand_crm_004`], `Lusha` [`cand_pro_003`], `Hunter.io` [`cand_pro_004`], and `Factors.ai` [`cand_mkt_005`].
+1. Complete review and merge PR #16.
+2. If authorized by steering committee, advance to Phase 2 Batch 4 manual profiling strictly for the 2 conditionally cleared candidates (`Lemlist` [`cand_out_003`], `ActiveCampaign` [`cand_mkt_002`]) under private internal research storage constraints (zero verbatim assets).
+3. Maintain administrative factual-storage holds on `LeadSquared` [`cand_crm_004`], `Lusha` [`cand_pro_003`], `Hunter.io` [`cand_pro_004`], `Saleshandy` [`cand_out_004`], `Outreach` [`cand_out_005`], `WebEngage` [`cand_mkt_004`], and `Factors.ai` [`cand_mkt_005`].
 4. Retain `Brevo` [`cand_mkt_003`] profiling block until Terms of Use (Section 5.4 / 8.2) restrictions are resolved or an alternate candidate is designated.
 5. Database provisioning, automated scraping, and public release of incomplete profiles remain deferred.
 

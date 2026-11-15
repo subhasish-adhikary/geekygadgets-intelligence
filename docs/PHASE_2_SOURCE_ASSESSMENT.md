@@ -46,7 +46,7 @@ This assessment evaluates the **36 candidate hostnames** associated with the 20 
 
 | Status Determination | Hostname Count | Hostnames | Key Conditions & Operational Posture |
 |---|---|---|---|
-| **`approved_manual_only`** | **38** | `developers.hubspot.com`, `legal.hubspot.com`, `www.leadsquared.com`, `apidocs.leadsquared.com`, `www.pipedrive.com`, `developers.pipedrive.com`, `www.lusha.com`, `hunter.io`, `www.zoominfo.com`, `api-docs.zoominfo.com`, `www.lemlist.com`, `developer.lemlist.com`, `www.saleshandy.com`, `open-api.saleshandy.com`, `www.outreach.io`, `www.outreach.ai`, `api.outreach.io`, `developers.outreach.io`, `www.activecampaign.com`, `developers.activecampaign.com`, `webengage.com`, `docs.webengage.com`, `www.factors.ai`, `help.factors.ai`, `zapier.com`, `platform.zapier.com`, `docs.zapier.com`, `n8n.io`, `docs.n8n.io`, `www.workato.com`, `docs.workato.com`, `amplitude.com`, `www.amplitude.com`, `plausible.io`, `www.june.so`, `help.june.so`, plus existing `www.hubspot.com`, `posthog.com` | Approved strictly for human manual browser inspection and factual note-taking. Automated extraction, web scraping, and bulk archiving remain **strictly prohibited**. Account-holder APIs do **not** grant public research extraction rights. |
+| **`approved_manual_only`** | **38** | `developers.hubspot.com`, `legal.hubspot.com`, `www.leadsquared.com`, `apidocs.leadsquared.com`, `www.pipedrive.com`, `developers.pipedrive.com`, `www.lusha.com`, `hunter.io`, `www.zoominfo.com`, `api-docs.zoominfo.com`, `www.lemlist.com`, `developer.lemlist.com`, `www.saleshandy.com`, `open-api.saleshandy.com`, `www.outreach.io`, `www.outreach.ai`, `api.outreach.io`, `developers.outreach.io`, `www.activecampaign.com`, `developers.activecampaign.com`, `webengage.com`, `docs.webengage.com`, `www.factors.ai`, `help.factors.ai`, `zapier.com`, `platform.zapier.com`, `docs.zapier.com`, `n8n.io`, `docs.n8n.io`, `www.workato.com`, `docs.workato.com`, `amplitude.com`, `www.amplitude.com`, `plausible.io`, `www.june.so`, `help.june.so`, plus existing `www.hubspot.com`, `posthog.com` | Approved strictly for human manual browser inspection. Automated extraction, web scraping, and bulk archiving remain **strictly prohibited**. Visual viewing does NOT automatically imply affirmative contractual permission for systematic factual storage or structured database capture; factual storage is an independent operational dimension governed by candidate-level terms of service, acceptable use policies, and administrative hold determinations. Account-holder APIs do **not** grant public research extraction rights. |
 | **`unknown`** | **3** | `www.brevo.com`, `developers.brevo.com`, `docs.factors.ai` | **Brevo (2 hostnames):** Terms of Use (`www.brevo.com/legal/termsofuse/`) inspected; Section 5.4 broadly restricts intelligent agents, Section 8.2 bans scraping and commercial republication, and multi-entity jurisdiction rules introduce material ambiguity. Brevo remains **gated and blocked**.<br>**`docs.factors.ai` (1 hostname):** SSL certificate mismatch (`DNS:api-prod.factors.ai`) and HTTP 404; active documentation is served at `help.factors.ai`. |
 | **`approved_automated`** | **0** | None | No vendor website grants affirmative contractual permission for automated HTML scraping or DOM parsing. |
 | **`permission_required`** | **0** | (None in Category A; Category C maintains `github.com` and `www.reddit.com`) | Account-holder APIs require paid credentials; no public vendor research APIs exist. |
@@ -233,9 +233,9 @@ Permissions are never collapsed into a single boolean approval. Each hostname is
   - Public API Access: `Permission required` (API Key tied to active account)
   - Automated Monitoring: `Restricted`
   - Automated Extraction: `Prohibited`
-  - Factual Storage: `Allowed`
-  - Commercial Republication: `Restricted`
-- **Final Determination:** `approved_manual_only`
+  - Factual Storage: `Conditional` (Internal research only; Section 4.3.6.3(a) competing product scope unresolved)
+  - Commercial Republication: `Permission required`
+- **Final Determination:** `approved_manual_only` (hostname visual viewing only; internal storage conditional)
 
 #### 8. Saleshandy (`cand_out_004`)
 - **Vendor:** Saleshandy Inc. (Ahmedabad, Gujarat, India / Middletown, DE, USA)
@@ -244,18 +244,18 @@ Permissions are never collapsed into a single boolean approval. Each hostname is
   - Product: `https://www.saleshandy.com/`
   - Pricing: `https://www.saleshandy.com/pricing/`
   - API Docs: `https://open-api.saleshandy.com/api-doc/`
-  - Terms of Service: `https://www.saleshandy.com/terms-of-service/`
+  - Terms of Service: `https://www.saleshandy.com/terms`
   - Robots: `https://www.saleshandy.com/robots.txt`
-- **Contractual Findings:** Terms of Service restrict automated querying and scraping. Billing is processed via Paddle.com as Merchant of Record.
+- **Contractual Findings:** Terms of Service (May 5, 2026) define Services to include websites and state use constitutes agreement. Section 6 explicitly prohibits crawling, scraping, copying, or reverse engineering the Services. Billing is processed via Paddle.com as Merchant of Record.
 - **Technical Observations:** `open-api.saleshandy.com` root returns 404, but `/api-doc` redirects 301 to `/api-doc/` serving Swagger UI.
 - **Six Dimensions:**
   - Manual Research: `Allowed`
   - Public API Access: `Permission required` (API key required for outbound sequence actions)
   - Automated Monitoring: `Restricted`
   - Automated Extraction: `Prohibited`
-  - Factual Storage: `Allowed`
-  - Commercial Republication: `Restricted`
-- **Final Determination:** `approved_manual_only`
+  - Factual Storage: `Permission required` (Administrative Hold enforced due to Section 6 ban on copying Services/websites)
+  - Commercial Republication: `Permission required`
+- **Final Determination:** `approved_manual_only` (hostname visual viewing only; factual storage on administrative hold)
 
 #### 9. Outreach (`cand_out_005`)
 - **Vendor:** Outreach, Inc. (Seattle, WA, USA)
@@ -264,18 +264,18 @@ Permissions are never collapsed into a single boolean approval. Each hostname is
   - Product (Legacy): `https://www.outreach.io/` -> 301 Redirects to `https://www.outreach.ai/`
   - Pricing: `https://www.outreach.ai/pricing`
   - API Docs (Legacy): `https://api.outreach.io/api/v2/docs` -> 301 Redirects to S3 bridge -> `https://developers.outreach.io/api/`
-  - Terms of Service: `https://www.outreach.io/terms-of-service` (and `https://www.outreach.ai/terms-of-service`)
+  - Terms of Service: `https://www.outreach.ai/terms` (and `https://www.outreach.io/legal/terms-of-service`)
   - Robots: `https://www.outreach.ai/robots.txt`
-- **Contractual Findings:** Terms of Service Section 4 prohibit using crawlers, spiders, or automated scripts to copy or mirror site content. Enterprise contracts govern API access.
+- **Contractual Findings:** Outreach Services Terms of Service (last updated April 12, 2024) define Services to include websites and state use constitutes agreement. Responsibilities clause restricts copying, downloading, or sharing content without required rights. Pricing is 100% quote-based (`listed_price: null`).
 - **Technical Observations:** Outreach rebranded its primary marketing presence from `outreach.io` to `outreach.ai`. Both domain variants must be registered to prevent broken evidence linkages.
 - **Six Dimensions:**
   - Manual Research: `Allowed`
   - Public API Access: `Permission required` (OAuth 2.0 customer credentials)
   - Automated Monitoring: `Restricted`
   - Automated Extraction: `Prohibited`
-  - Factual Storage: `Allowed`
-  - Commercial Republication: `Restricted`
-- **Final Determination:** `approved_manual_only` (across all 4 Outreach hostnames)
+  - Factual Storage: `Permission required` (Administrative Hold enforced due to copying restrictions on Services/websites)
+  - Commercial Republication: `Permission required`
+- **Final Determination:** `approved_manual_only` (hostname visual viewing only; factual storage on administrative hold)
 
 #### 10. ActiveCampaign (`cand_mkt_002`)
 - **Vendor:** ActiveCampaign, LLC (Chicago, IL, USA)
@@ -287,16 +287,16 @@ Permissions are never collapsed into a single boolean approval. Each hostname is
   - Terms of Service: `https://www.activecampaign.com/legal/terms-of-service`
   - Developer Terms: `https://www.activecampaign.com/legal/developer-terms`
   - Robots: `https://www.activecampaign.com/robots.txt`
-- **Contractual Findings:** Terms of Service Section 3 explicitly bans automated extraction, scraping, and spidering. Developer portal terms govern app integrations.
+- **Contractual Findings:** Terms of Service (October 19, 2026) Section 5.1 bans automated extraction/scraping devices. Section 8 broadly reserves intellectual property rights in websites, documentation, and content, restricting unauthorized copying or commercial distribution.
 - **Technical Observations:** Returns HTTP 200. Standard robots.txt.
 - **Six Dimensions:**
   - Manual Research: `Allowed`
   - Public API Access: `Permission required` (API URL + Key for account holders)
   - Automated Monitoring: `Restricted`
   - Automated Extraction: `Prohibited`
-  - Factual Storage: `Allowed`
-  - Commercial Republication: `Restricted`
-- **Final Determination:** `approved_manual_only`
+  - Factual Storage: `Conditional` (Internal research only; limited to high-level tier metadata; zero verbatim narrative capture)
+  - Commercial Republication: `Permission required`
+- **Final Determination:** `approved_manual_only` (hostname visual viewing only; internal storage conditional)
 
 #### 11. WebEngage (`cand_mkt_004`)
 - **Vendor:** Webklipper Technologies Pvt. Ltd. (Mumbai, Maharashtra, India)
@@ -305,18 +305,18 @@ Permissions are never collapsed into a single boolean approval. Each hostname is
   - Product: `https://webengage.com/`
   - Pricing: `https://webengage.com/pricing/`
   - API Docs: `https://docs.webengage.com/docs/rest-api`
-  - Terms of Service: `https://webengage.com/terms-of-service/`
+  - Master Subscription Agreement (India): `https://dev.webengage.com/legal/msa-in/`
   - Robots: `https://webengage.com/robots.txt`
-- **Contractual Findings:** Terms of Service Section 6 bar reverse engineering, automated data extraction, and mirroring. Domestic Indian contracting entity (Webklipper Technologies Pvt. Ltd., Mumbai).
+- **Contractual Findings:** WebEngage India Master Subscription Agreement (last updated December 19, 2025) Section 3.8 restricts Platform reverse engineering and derivative works, but governs contracted customers executing an Order Form (§2.1). Standalone public website terms governing unauthenticated visitors on `webengage.com` and `docs.webengage.com` were not identified. In the absence of verified public visitor terms, permission to systematically collect or store facts cannot be presumed.
 - **Technical Observations:** `docs.webengage.com` returns HTTP 302 redirecting to `/docs`. Clean HTTP 200 responses.
 - **Six Dimensions:**
   - Manual Research: `Allowed`
   - Public API Access: `Permission required` (License Code + API Key)
   - Automated Monitoring: `Restricted`
   - Automated Extraction: `Prohibited`
-  - Factual Storage: `Allowed`
-  - Commercial Republication: `Restricted`
-- **Final Determination:** `approved_manual_only`
+  - Factual Storage: `Permission required` (Administrative Hold enforced due to unverified public visitor terms)
+  - Commercial Republication: `Permission required`
+- **Final Determination:** `approved_manual_only` (hostname visual viewing only; factual storage on administrative hold)
 
 #### 12. Factors.ai (`cand_mkt_005`)
 - **Vendor:** Factors.ai Inc. (Wilmington, DE, USA / Bengaluru, Karnataka, India)
