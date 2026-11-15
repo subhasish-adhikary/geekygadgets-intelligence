@@ -33,7 +33,7 @@ The structured dataset created in `data/research/batch-3/` comprises:
 - **Vendors:** 3 corporate entities evaluated with registered addresses, jurisdictions, and parent/subsidiary hierarchies (`HubSpot, Inc.` with `HubSpot India Private Limited`, `Pipedrive Inc.`, `ZoomInfo Technologies LLC`).
 - **Products:** 3 software platforms across CRM & Prospecting with documented capabilities and limitations.
 - **Pricing Plans:** 17 documented pricing plans (14 self-serve tiers across monthly/annual intervals + 3 custom quote-based plans with `listed_price = null` and `pricing_status = "Custom / quote-based"`).
-- **Integrations:** 15 documented integrations (5 per product; 14 verified native integrations with directionality and trigger models + 1 vendor-claimed integration). HubSpot Slack directionality is calibrated to `Outbound` (notification push).
+- **Integrations:** 15 documented integrations (5 per product; 13 verified native integrations with directionality and trigger models + 2 vendor-claimed integrations). HubSpot Slack directionality is calibrated to `Outbound` (notification push).
 - **India Suitability:** 3 discrete assessments covering all 8 operational dimensions, supported by 24 field-level evidence claims.
 - **Evidence Sources:** 13 approved canonical URLs across 7 approved hostnames (`www.hubspot.com`, `legal.hubspot.com`, `developers.hubspot.com`, `www.pipedrive.com`, `developers.pipedrive.com`, `www.zoominfo.com`, `api-docs.zoominfo.com`).
 - **Fact Claims:** 71 claim-level evidence records with verified source excerpts ($\le 300$ characters), strict calendar dates, and zero PII.
@@ -203,7 +203,7 @@ Governed by [`docs/BATCH_3_EVIDENCE_AUDIT_MANIFEST.md`](./BATCH_3_EVIDENCE_AUDIT
 - **Unable to Verify:** 0
 - **Verbatim Excerpts:** 18
 - **Source-Grounded Paraphrases:** 53
-- **Integrations Audited:** 15 (14 Verified, 1 Vendor-claimed)
+- **Integrations Audited:** 15 (13 Verified, 2 Vendor-claimed)
 
 ---
 
@@ -220,7 +220,7 @@ Governed by [`docs/BATCH_3_EVIDENCE_AUDIT_MANIFEST.md`](./BATCH_3_EVIDENCE_AUDIT
 
 Batch 3 successfully establishes 3 high-fidelity product profiles across CRM and Prospecting while maintaining strict legal and ethical source boundaries for LeadSquared, Lusha, and Hunter.io.
 
-Following approval and merge of Batch 3:
-1. Product profile coverage will stand at **13 of 30 products (43.3%)**.
+With the completion and merge of Batch 3 (PR #14, commit `e6bf5a6`):
+1. Product profile coverage stands at **13 of 30 products (43.3%)**.
 2. Advance to **Phase 2 Batch 4** (Outbound and Marketing Automation: Lemlist, Saleshandy, Outreach, ActiveCampaign, WebEngage, Factors.ai).
 3. Maintain Brevo, LeadSquared, Lusha, and Hunter.io on administrative hold until terms restrictions are resolved.

@@ -24,16 +24,16 @@ In Phase 1.2.3, structured product profiling was completed across 10 candidates:
 
 To expand research coverage across the remaining **20 candidates** of the balanced 30-product universe (5 products per category across 6 canonical GTM categories), source permissions must be formally evaluated before any manual or automated data collection occurs.
 
-### 1.2 Evaluated Scope (40 Total Hostnames)
-This assessment evaluates the **36 candidate hostnames** associated with the 20 remaining products plus **4 canonical redirect / destination hostnames** discovered during technical probing:
+### 1.2 Evaluated Scope (41 Total Hostnames)
+This assessment evaluates the **36 candidate hostnames** associated with the 20 remaining products plus **4 canonical redirect / destination hostnames** discovered during technical probing, plus canonical legal hostname `legal.hubspot.com`:
 
 1. **4 Previously Registered Hostnames Re-evaluated:**
    - `www.hubspot.com` (Category A — Reaffirmed `approved_manual_only`)
    - `posthog.com` (Category A — Reaffirmed `approved_manual_only`)
    - `www.brevo.com` (Category A — Re-evaluated; **retained as `unknown`**; Brevo remains gated)
    - `developers.brevo.com` (Category A — Re-evaluated; **retained as `unknown`**; Brevo remains gated)
-2. **32 New Candidate Hostnames Evaluated:**
-   - CRM & Prospecting: `developers.hubspot.com`, `www.leadsquared.com`, `apidocs.leadsquared.com`, `www.pipedrive.com`, `developers.pipedrive.com`, `www.lusha.com`, `hunter.io`, `www.zoominfo.com`, `api-docs.zoominfo.com`
+2. **33 New Candidate & Legal Hostnames Evaluated:**
+   - CRM & Prospecting: `developers.hubspot.com`, `legal.hubspot.com`, `www.leadsquared.com`, `apidocs.leadsquared.com`, `www.pipedrive.com`, `developers.pipedrive.com`, `www.lusha.com`, `hunter.io`, `www.zoominfo.com`, `api-docs.zoominfo.com`
    - Outbound & Marketing Automation: `www.lemlist.com`, `developer.lemlist.com`, `www.saleshandy.com`, `open-api.saleshandy.com`, `www.outreach.io`, `api.outreach.io`, `www.activecampaign.com`, `developers.activecampaign.com`, `webengage.com`, `docs.webengage.com`, `www.factors.ai`, `docs.factors.ai`
    - Workflow & Analytics: `zapier.com`, `platform.zapier.com`, `n8n.io`, `docs.n8n.io`, `www.workato.com`, `docs.workato.com`, `amplitude.com`, `www.amplitude.com`, `plausible.io`, `www.june.so`, `help.june.so`
 3. **4 Canonical Redirect / Destination Hostnames Registered:**
@@ -46,12 +46,12 @@ This assessment evaluates the **36 candidate hostnames** associated with the 20 
 
 | Status Determination | Hostname Count | Hostnames | Key Conditions & Operational Posture |
 |---|---|---|---|
-| **`approved_manual_only`** | **37** | `developers.hubspot.com`, `www.leadsquared.com`, `apidocs.leadsquared.com`, `www.pipedrive.com`, `developers.pipedrive.com`, `www.lusha.com`, `hunter.io`, `www.zoominfo.com`, `api-docs.zoominfo.com`, `www.lemlist.com`, `developer.lemlist.com`, `www.saleshandy.com`, `open-api.saleshandy.com`, `www.outreach.io`, `www.outreach.ai`, `api.outreach.io`, `developers.outreach.io`, `www.activecampaign.com`, `developers.activecampaign.com`, `webengage.com`, `docs.webengage.com`, `www.factors.ai`, `help.factors.ai`, `zapier.com`, `platform.zapier.com`, `docs.zapier.com`, `n8n.io`, `docs.n8n.io`, `www.workato.com`, `docs.workato.com`, `amplitude.com`, `www.amplitude.com`, `plausible.io`, `www.june.so`, `help.june.so`, plus existing `www.hubspot.com`, `posthog.com` | Approved strictly for human manual browser inspection and factual note-taking. Automated extraction, web scraping, and bulk archiving remain **strictly prohibited**. Account-holder APIs do **not** grant public research extraction rights. |
+| **`approved_manual_only`** | **38** | `developers.hubspot.com`, `legal.hubspot.com`, `www.leadsquared.com`, `apidocs.leadsquared.com`, `www.pipedrive.com`, `developers.pipedrive.com`, `www.lusha.com`, `hunter.io`, `www.zoominfo.com`, `api-docs.zoominfo.com`, `www.lemlist.com`, `developer.lemlist.com`, `www.saleshandy.com`, `open-api.saleshandy.com`, `www.outreach.io`, `www.outreach.ai`, `api.outreach.io`, `developers.outreach.io`, `www.activecampaign.com`, `developers.activecampaign.com`, `webengage.com`, `docs.webengage.com`, `www.factors.ai`, `help.factors.ai`, `zapier.com`, `platform.zapier.com`, `docs.zapier.com`, `n8n.io`, `docs.n8n.io`, `www.workato.com`, `docs.workato.com`, `amplitude.com`, `www.amplitude.com`, `plausible.io`, `www.june.so`, `help.june.so`, plus existing `www.hubspot.com`, `posthog.com` | Approved strictly for human manual browser inspection and factual note-taking. Automated extraction, web scraping, and bulk archiving remain **strictly prohibited**. Account-holder APIs do **not** grant public research extraction rights. |
 | **`unknown`** | **3** | `www.brevo.com`, `developers.brevo.com`, `docs.factors.ai` | **Brevo (2 hostnames):** Terms of Use (`www.brevo.com/legal/termsofuse/`) inspected; Section 5.4 broadly restricts intelligent agents, Section 8.2 bans scraping and commercial republication, and multi-entity jurisdiction rules introduce material ambiguity. Brevo remains **gated and blocked**.<br>**`docs.factors.ai` (1 hostname):** SSL certificate mismatch (`DNS:api-prod.factors.ai`) and HTTP 404; active documentation is served at `help.factors.ai`. |
 | **`approved_automated`** | **0** | None | No vendor website grants affirmative contractual permission for automated HTML scraping or DOM parsing. |
 | **`permission_required`** | **0** | (None in Category A; Category C maintains `github.com` and `www.reddit.com`) | Account-holder APIs require paid credentials; no public vendor research APIs exist. |
 | **`prohibited`** | **0** | (None in Category A; Category D maintains G2, Capterra, TrustRadius, LinkedIn) | Direct vendor websites permit public viewing for evaluation purposes. |
-| **Total Evaluated** | **40** | — | — |
+| **Total Evaluated** | **41** | — | — |
 
 ---
 
@@ -82,18 +82,19 @@ Permissions are never collapsed into a single boolean approval. Each hostname is
 
 ## 3. Detailed Hostname Assessments by Product Cohort
 
-### 3.1 Batch 3: CRM and Revenue Operations (3 Candidates, 6 Hostnames)
+### 3.1 Batch 3: CRM and Revenue Operations (3 Candidates, 7 Hostnames)
 
 #### 1. HubSpot CRM (`cand_crm_002`)
 - **Vendor:** HubSpot, Inc. (Cambridge, MA, USA)
-- **Hostnames:** `www.hubspot.com` (existing registered), `developers.hubspot.com` (evaluated)
+- **Hostnames:** `www.hubspot.com` (existing registered), `developers.hubspot.com` (evaluated), `legal.hubspot.com` (evaluated)
 - **URLs:**
   - Product: `https://www.hubspot.com/products/crm`
   - Pricing: `https://www.hubspot.com/pricing/crm`
   - Developer Docs: `https://developers.hubspot.com/docs/`
-  - Terms of Service: `https://legal.hubspot.com/terms-of-service`
+  - Jurisdiction Specific Terms (India): `https://legal.hubspot.com/jst-india`
+  - Customer Terms of Service: `https://legal.hubspot.com/terms-of-service`
   - Developer Terms: `https://legal.hubspot.com/developer-terms`
-  - Robots: `https://developers.hubspot.com/robots.txt`
+  - Robots: `https://developers.hubspot.com/robots.txt`, `https://legal.hubspot.com/robots.txt`
 - **Contractual Findings:** HubSpot Terms of Service Section 4.2 prohibits using automated systems or software to extract data from the website (screen scraping, web scraping). Developer Terms govern API integration with customer portals; API access does not authorise scraping public documentation or marketing pages.
 - **Technical Observations:** `developers.hubspot.com` returns HTTP 200. Robots.txt disallows search endpoints and internal app paths.
 - **Six Dimensions:**

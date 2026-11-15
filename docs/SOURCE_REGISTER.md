@@ -1927,9 +1927,9 @@ Category directories and review platforms represent direct commercial competitor
 
 ---
 
-## 6. Comprehensive Six-Dimension Source Decision Register (77 Hostnames)
+## 6. Comprehensive Six-Dimension Source Decision Register (78 Hostnames)
 
-The table below reconciles all 77 evaluated hostnames across all six individual permission dimensions and records their final determinations:
+The table below reconciles all 78 evaluated hostnames across all six individual permission dimensions and records their final determinations:
 
 | # | Source Hostname | Owner | Category | Manual Research | Public API | Auto Monitoring | Auto Extraction | Fact Storage | Commercial Republication | Final Source Decision |
 |---|---|---|---|---|---|---|---|---|---|---|
