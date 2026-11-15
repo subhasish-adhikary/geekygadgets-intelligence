@@ -348,7 +348,7 @@ Permissions are never collapsed into a single boolean approval. Each hostname is
 
 ---
 
-### 3.4 Batch 5: Workflow and Analytics (7 Candidates, 11 Hostnames)
+### 3.4 Batch 5: Workflow and Analytics (7 Candidates, 13 Hostnames: 12 Newly Evaluated + 1 Previously Registered PostHog Hostname)
 
 #### 13. Zapier (`cand_wrk_002`)
 - **Vendor:** Zapier Inc. (San Francisco, CA, USA)
@@ -467,6 +467,26 @@ Permissions are never collapsed into a single boolean approval. Each hostname is
   - Public API Access: `Permission required` (June API Key / Segment write key)
   - Automated Monitoring: `Restricted`
   - Automated Extraction: `Prohibited`
+  - Factual Storage: `Allowed`
+  - Commercial Republication: `Restricted`
+- **Final Determination:** `approved_manual_only`
+
+#### 19. PostHog (`cand_ana_001`)
+- **Vendor:** PostHog, Inc. (San Francisco, CA, USA)
+- **Hostname:** `posthog.com` (Registered in Phase 1; evaluated for Batch 5 manual research)
+- **URLs:**
+  - Product: `https://posthog.com/`
+  - Pricing: `https://posthog.com/pricing`
+  - Developer Docs: `https://posthog.com/docs`
+  - Terms of Service: `https://posthog.com/terms`
+  - Robots: `https://posthog.com/robots.txt`
+- **Contractual Findings:** Terms of Service govern open-source and cloud telemetry. Automated extraction and bulk competitive scraping are restricted. Manual browser review of documentation and public pricing is permitted.
+- **Technical Observations:** High-reliability Next.js/Vercel site. `posthog.com` serves all marketing, documentation, and product console routes.
+- **Six Dimensions:**
+  - Manual Research: `Allowed`
+  - Public API Access: `Restricted` (API tokens required for project analytics)
+  - Automated Monitoring: `Restricted`
+  - Automated Extraction: `Permission required`
   - Factual Storage: `Allowed`
   - Commercial Republication: `Restricted`
 - **Final Determination:** `approved_manual_only`

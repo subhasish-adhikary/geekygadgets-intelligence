@@ -1,0 +1,114 @@
+[
+  {
+    "vendor_id": "ven_amplitude",
+    "candidate_id": "cand_ana_003",
+    "vendor_name": "Amplitude, Inc.",
+    "slug": "amplitude",
+    "hq_country": "USA",
+    "website_url": "https://amplitude.com/",
+    "associated_legal_entities": [
+      {
+        "entity_name": "Amplitude, Inc.",
+        "jurisdiction": "Delaware, USA",
+        "entity_role": "Publicly traded parent corporation (NASDAQ: AMPL) and SaaS contracting entity",
+        "evidence_reference": "evd_batch5_amplitude_vendor_corp"
+      }
+    ]
+  },
+  {
+    "vendor_id": "ven_june",
+    "candidate_id": "cand_ana_005",
+    "vendor_name": "June Technology Inc.",
+    "slug": "june",
+    "hq_country": "USA",
+    "website_url": "https://www.june.so/",
+    "associated_legal_entities": [
+      {
+        "entity_name": "June Technology Inc.",
+        "jurisdiction": "Delaware, USA",
+        "entity_role": "Operating company and cloud service provider",
+        "evidence_reference": "evd_batch5_june_vendor_corp"
+      }
+    ]
+  },
+  {
+    "vendor_id": "ven_n8n",
+    "candidate_id": "cand_wrk_003",
+    "vendor_name": "n8n GmbH",
+    "slug": "n8n",
+    "hq_country": "Germany",
+    "website_url": "https://n8n.io/",
+    "associated_legal_entities": [
+      {
+        "entity_name": "n8n GmbH",
+        "jurisdiction": "Berlin, Germany",
+        "entity_role": "Operating company, software author, and cloud service provider",
+        "evidence_reference": "evd_batch5_n8n_vendor_corp"
+      }
+    ]
+  },
+  {
+    "vendor_id": "ven_plausible",
+    "candidate_id": "cand_ana_004",
+    "vendor_name": "Plausible Insights OÜ",
+    "slug": "plausible",
+    "hq_country": "Estonia",
+    "website_url": "https://plausible.io/",
+    "associated_legal_entities": [
+      {
+        "entity_name": "Plausible Insights OÜ",
+        "jurisdiction": "Estonia, European Union",
+        "entity_role": "Operating company and cloud service provider incorporated in the EU",
+        "evidence_reference": "evd_batch5_plausible_vendor_corp"
+      }
+    ]
+  },
+  {
+    "vendor_id": "ven_posthog",
+    "candidate_id": "cand_ana_001",
+    "vendor_name": "PostHog, Inc.",
+    "slug": "posthog",
+    "hq_country": "USA",
+    "website_url": "https://posthog.com/",
+    "associated_legal_entities": [
+      {
+        "entity_name": "PostHog, Inc.",
+        "jurisdiction": "Delaware, USA",
+        "entity_role": "Operating entity, open-core copyright holder, and cloud SaaS service provider",
+        "evidence_reference": "evd_batch5_posthog_vendor_corp"
+      }
+    ]
+  },
+  {
+    "vendor_id": "ven_workato",
+    "candidate_id": "cand_wrk_005",
+    "vendor_name": "Workato, Inc.",
+    "slug": "workato",
+    "hq_country": "USA",
+    "website_url": "https://www.workato.com/",
+    "associated_legal_entities": [
+      {
+        "entity_name": "Workato, Inc.",
+        "jurisdiction": "Delaware, USA",
+        "entity_role": "Global parent company, platform operator, and primary contracting entity",
+        "evidence_reference": "evd_batch5_workato_vendor_corp"
+      }
+    ]
+  },
+  {
+    "vendor_id": "ven_zapier",
+    "candidate_id": "cand_wrk_002",
+    "vendor_name": "Zapier Inc.",
+    "slug": "zapier",
+    "hq_country": "USA",
+    "website_url": "https://zapier.com/",
+    "associated_legal_entities": [
+      {
+        "entity_name": "Zapier Inc.",
+        "jurisdiction": "Delaware, USA",
+        "entity_role": "Global parent company and contracting entity for international customers and SaaS services",
+        "evidence_reference": "evd_batch5_zapier_vendor_corp"
+      }
+    ]
+  }
+]

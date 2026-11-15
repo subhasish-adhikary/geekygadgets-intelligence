@@ -1,0 +1,156 @@
+[
+  {
+    "product_id": "prod_amplitude",
+    "legal_contracting_entity": "Amplitude, Inc. (Delaware corporation, USA; NASDAQ: AMPL; contracts execute under US Master Services Agreement)",
+    "INR_billing_status": "unknown",
+    "GST_invoice_status": "unknown",
+    "support_region": "Global / APAC",
+    "support_hours": "Global enterprise support with coverage during US, EMEA, and APAC (Singapore) business hours; no dedicated IST desk",
+    "India_data_coverage": "Not applicable",
+    "data_residency_options": "US and EU hosting options (AWS US-West and Frankfurt); no domestic Indian data center residency",
+    "local_availability": "Global Cloud SaaS",
+    "evidence_reference": "evd_batch5_amplitude_suit_entity",
+    "evidence_references": [
+      "evd_batch5_amplitude_suit_entity",
+      "evd_batch5_amplitude_suit_inr",
+      "evd_batch5_amplitude_suit_gst",
+      "evd_batch5_amplitude_suit_sup_reg",
+      "evd_batch5_amplitude_suit_sup_hrs",
+      "evd_batch5_amplitude_suit_data_cov",
+      "evd_batch5_amplitude_suit_data_res",
+      "evd_batch5_amplitude_suit_local_avail"
+    ]
+  },
+  {
+    "product_id": "prod_june",
+    "legal_contracting_entity": "June Technology Inc. (Delaware corporation, USA; no domestic Indian legal entity)",
+    "INR_billing_status": "unknown",
+    "GST_invoice_status": "unknown",
+    "support_region": "Global / US & Europe",
+    "support_hours": "Standard European and US business hours via Intercom messenger and email; no dedicated IST desk",
+    "India_data_coverage": "Not applicable",
+    "data_residency_options": "Cloud-hosted in US-East infrastructure; no domestic Indian data center residency",
+    "local_availability": "Global Cloud SaaS",
+    "evidence_reference": "evd_batch5_june_suit_entity",
+    "evidence_references": [
+      "evd_batch5_june_suit_entity",
+      "evd_batch5_june_suit_inr",
+      "evd_batch5_june_suit_gst",
+      "evd_batch5_june_suit_sup_reg",
+      "evd_batch5_june_suit_sup_hrs",
+      "evd_batch5_june_suit_data_cov",
+      "evd_batch5_june_suit_data_res",
+      "evd_batch5_june_suit_local_avail"
+    ]
+  },
+  {
+    "product_id": "prod_n8n",
+    "legal_contracting_entity": "n8n GmbH (Berlin, Germany registration; no domestic Indian subsidiary or local entity)",
+    "INR_billing_status": "unknown",
+    "GST_invoice_status": "unknown",
+    "support_region": "Global / Europe",
+    "support_hours": "European Central Time (CET) business hours via community forum and ticket support; no IST help desk",
+    "India_data_coverage": "Not applicable",
+    "data_residency_options": "Self-hosted in Indian VPC / Cloud hosted in EU (Frankfurt); domestic residency achievable via self-hosting",
+    "local_availability": "Global Cloud SaaS & Self-Hosted Software",
+    "evidence_reference": "evd_batch5_n8n_suit_entity",
+    "evidence_references": [
+      "evd_batch5_n8n_suit_entity",
+      "evd_batch5_n8n_suit_inr",
+      "evd_batch5_n8n_suit_gst",
+      "evd_batch5_n8n_suit_sup_reg",
+      "evd_batch5_n8n_suit_sup_hrs",
+      "evd_batch5_n8n_suit_data_cov",
+      "evd_batch5_n8n_suit_data_res",
+      "evd_batch5_n8n_suit_local_avail"
+    ]
+  },
+  {
+    "product_id": "prod_plausible",
+    "legal_contracting_entity": "Plausible Insights OÜ (Estonian private limited company, EU registration code 14856094)",
+    "INR_billing_status": "unknown",
+    "GST_invoice_status": "unknown",
+    "support_region": "Global / Europe",
+    "support_hours": "European business hours (EET/CET) via email and GitHub discussions; no dedicated IST desk",
+    "India_data_coverage": "Not applicable",
+    "data_residency_options": "100% European Union servers (Hetzner, Germany); no domestic Indian server residency option",
+    "local_availability": "Global Cloud SaaS",
+    "evidence_reference": "evd_batch5_plausible_suit_entity",
+    "evidence_references": [
+      "evd_batch5_plausible_suit_entity",
+      "evd_batch5_plausible_suit_inr",
+      "evd_batch5_plausible_suit_gst",
+      "evd_batch5_plausible_suit_sup_reg",
+      "evd_batch5_plausible_suit_sup_hrs",
+      "evd_batch5_plausible_suit_data_cov",
+      "evd_batch5_plausible_suit_data_res",
+      "evd_batch5_plausible_suit_local_avail"
+    ]
+  },
+  {
+    "product_id": "prod_posthog",
+    "legal_contracting_entity": "PostHog, Inc. (Delaware corporation, USA; no domestic Indian entity)",
+    "INR_billing_status": "unknown",
+    "GST_invoice_status": "unknown",
+    "support_region": "Global / Distributed",
+    "support_hours": "Distributed global engineering team coverage across US and European time zones; ticket and Slack community support",
+    "India_data_coverage": "Not applicable",
+    "data_residency_options": "US Cloud (US-East AWS) and EU Cloud (Frankfurt AWS); no dedicated domestic Indian data residency option",
+    "local_availability": "Global Cloud SaaS & Open-Source Software",
+    "evidence_reference": "evd_batch5_posthog_suit_entity",
+    "evidence_references": [
+      "evd_batch5_posthog_suit_entity",
+      "evd_batch5_posthog_suit_inr",
+      "evd_batch5_posthog_suit_gst",
+      "evd_batch5_posthog_suit_sup_reg",
+      "evd_batch5_posthog_suit_sup_hrs",
+      "evd_batch5_posthog_suit_data_cov",
+      "evd_batch5_posthog_suit_data_res",
+      "evd_batch5_posthog_suit_local_avail"
+    ]
+  },
+  {
+    "product_id": "prod_workato",
+    "legal_contracting_entity": "Workato, Inc. (Delaware corporation, USA; contracting via US master subscription agreement)",
+    "INR_billing_status": "unknown",
+    "GST_invoice_status": "unknown",
+    "support_region": "Global / APAC",
+    "support_hours": "Global 24x7 support for Enterprise Platinum contracts; standard regional coverage during US/APAC business hours",
+    "India_data_coverage": "Not applicable",
+    "data_residency_options": "Multi-region cloud data centers in US, EU, and APAC (Singapore, Sydney, Tokyo); no dedicated Indian data center",
+    "local_availability": "Global Cloud SaaS",
+    "evidence_reference": "evd_batch5_workato_suit_entity",
+    "evidence_references": [
+      "evd_batch5_workato_suit_entity",
+      "evd_batch5_workato_suit_inr",
+      "evd_batch5_workato_suit_gst",
+      "evd_batch5_workato_suit_sup_reg",
+      "evd_batch5_workato_suit_sup_hrs",
+      "evd_batch5_workato_suit_data_cov",
+      "evd_batch5_workato_suit_data_res",
+      "evd_batch5_workato_suit_local_avail"
+    ]
+  },
+  {
+    "product_id": "prod_zapier",
+    "legal_contracting_entity": "Zapier Inc. (Delaware corporation, USA; no domestic Indian subsidiary or direct contracting entity)",
+    "INR_billing_status": "unknown",
+    "GST_invoice_status": "unknown",
+    "support_region": "Global / US",
+    "support_hours": "24x7 email ticket support with priority queuing for paid tiers; no dedicated IST business hours support desk",
+    "India_data_coverage": "Not applicable",
+    "data_residency_options": "None / AWS US-East infrastructure; no domestic Indian data center residency options",
+    "local_availability": "Global Cloud SaaS",
+    "evidence_reference": "evd_batch5_zapier_suit_entity",
+    "evidence_references": [
+      "evd_batch5_zapier_suit_entity",
+      "evd_batch5_zapier_suit_inr",
+      "evd_batch5_zapier_suit_gst",
+      "evd_batch5_zapier_suit_sup_reg",
+      "evd_batch5_zapier_suit_sup_hrs",
+      "evd_batch5_zapier_suit_data_cov",
+      "evd_batch5_zapier_suit_data_res",
+      "evd_batch5_zapier_suit_local_avail"
+    ]
+  }
+]
