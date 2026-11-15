@@ -21,24 +21,37 @@ for (const s of evidenceSources) {
   sourceMap.set(s.source_id, s);
 }
 
-// Determine evidence type and reviewer status for each evidence item
+// Map each fact evidence record to a manifest audit row
 const manifestRows = factEvidence.map(e => {
   const src = sourceMap.get(e.source_id);
-  const isPricing = e.entity_type === 'PricingPlan';
-  const evidenceType = isPricing ? 'Verbatim' : 'Source-grounded paraphrase';
-  const reviewerStatus = 'Verified against source';
+  const isPricing = e.entity_type === 'Pricing';
+  const evidenceType = e.evidence_type;
+  const reviewerStatus = e.reviewer_status;
   
-  let sectionHeading = 'Official Overview & Feature Documentation';
-  if (isPricing) sectionHeading = 'Published Pricing & Tier Allowances';
+  let sectionHeading = 'Official Overview & Platform Features';
+  if (isPricing) sectionHeading = 'Published Pricing & Tier Specifications';
   else if (e.entity_type === 'Vendor') sectionHeading = 'Corporate & Legal Disclosures';
-  else if (e.entity_type === 'Integration') sectionHeading = 'Integrations & Ecosystem Directory';
+  else if (e.entity_type === 'Integration') sectionHeading = 'Integration Architecture & Developer Guides';
   else if (e.entity_type === 'IndiaSuitability') sectionHeading = 'Regional Terms, Support & Infrastructure';
 
-  let auditNotes = `Audited against official vendor documentation (${src.hostname}).`;
-  if (isPricing) auditNotes = 'Verbatim extraction of plan price, billing cadence, and seat/volume allowances from public pricing page.';
-  else if (e.entity_type === 'Vendor') auditNotes = 'Corporate entity and jurisdiction confirmed via official Terms of Service and About disclosures.';
-  else if (e.entity_type === 'Integration') auditNotes = 'Integration mechanism, directionality, and plan dependency verified against product and API documentation.';
-  else if (e.entity_type === 'IndiaSuitability') auditNotes = 'Operational dimension evaluated against vendor billing terms, regional support policies, and cloud infrastructure.';
+  let auditNotes = `Audited against official vendor documentation (${src ? src.hostname : 'unknown'}).`;
+  if (isPricing) {
+    if (e.claim_value.includes('Custom / quote-based')) {
+      auditNotes = 'Custom quote-based packaging verified via pricing page; pricing_status is Custom / quote-based with null listed_price.';
+    } else {
+      auditNotes = 'Plan pricing, cadence, and packaging allowances verified against public pricing table.';
+    }
+  } else if (e.entity_type === 'Vendor') {
+    auditNotes = 'Corporate entity identity, legal jurisdiction, and corporate structure verified via official terms of service.';
+  } else if (e.entity_type === 'Integration') {
+    auditNotes = 'Integration mechanism, directionality, and plan dependency verified against native configuration and developer documentation.';
+  } else if (e.entity_type === 'IndiaSuitability') {
+    if (reviewerStatus === 'Partially supported') {
+      auditNotes = 'Regional operational dimension directionally supported by global enterprise documentation; specific India coverage is partially supported.';
+    } else {
+      auditNotes = 'Regional operational dimension verified against vendor terms, support documentation, and cloud infrastructure disclosures.';
+    }
+  }
 
   return {
     evidence_id: e.evidence_id,
@@ -68,6 +81,11 @@ const highConfCount = manifestRows.filter(r => r.confidence === 'High').length;
 const medConfCount = manifestRows.filter(r => r.confidence === 'Medium').length;
 const lowConfCount = manifestRows.filter(r => r.confidence === 'Low').length;
 
+const verifiedHighConf = manifestRows.filter(r => r.reviewer_status === 'Verified against source' && r.confidence === 'High').length;
+const verifiedMedConf = manifestRows.filter(r => r.reviewer_status === 'Verified against source' && r.confidence === 'Medium').length;
+const partialHighConf = manifestRows.filter(r => r.reviewer_status === 'Partially supported' && r.confidence === 'High').length;
+const partialMedConf = manifestRows.filter(r => r.reviewer_status === 'Partially supported' && r.confidence === 'Medium').length;
+
 const verifiedIntegrations = integrations.filter(i => i.verification_status === 'Verified').length;
 const vendorClaimedIntegrations = integrations.filter(i => i.verification_status === 'Vendor-claimed').length;
 
@@ -86,7 +104,7 @@ let doc = `# Batch 3 Evidence Audit Manifest & Source-Review Ledger
 
 **Document:** \`docs/BATCH_3_EVIDENCE_AUDIT_MANIFEST.md\`  
 **Milestone:** Phase 2 (Batch 3 Manual Product Profiling: CRM & Prospecting)  
-**Audit Date:** 14 November 2026  
+**Audit Date:** 15 November 2026  
 **Auditor:** Independent Research & Evidence Integrity Review  
 **Governing Standard:** [\`docs/RESEARCH_DATA_DICTIONARY.md\`](./RESEARCH_DATA_DICTIONARY.md) & [\`docs/SOURCE_REGISTER.md\`](./SOURCE_REGISTER.md) v1.4.1  
 **Dataset Reference:** \`data/research/batch-3/\`
@@ -95,18 +113,18 @@ let doc = `# Batch 3 Evidence Audit Manifest & Source-Review Ledger
 
 ## 1. Audit Summary & Reviewer Status Distribution
 
-Every claim-level evidence item in the Phase 2 Batch 3 research cohort (HubSpot CRM, Pipedrive, Hunter.io, ZoomInfo) has been audited against its exact source URL, page section, and source excerpt.
+Every claim-level evidence item in the Phase 2 Batch 3 active research cohort (HubSpot CRM, Pipedrive, ZoomInfo) has been audited against its exact source URL, page section, and source excerpt. Hunter.io, LeadSquared, and Lusha remain under administrative factual-storage hold (0 active research records).
 
 ### Status Distribution:
-- **Verified against source:** ${verifiedAgainstSource} claims (${highConfCount} High confidence, ${medConfCount} Medium confidence)
-- **Partially supported:** ${partiallySupported} claims (0 High confidence, 0 Medium confidence)
+- **Verified against source:** ${verifiedAgainstSource} claims (${verifiedHighConf} High confidence, ${verifiedMedConf} Medium confidence)
+- **Partially supported:** ${partiallySupported} claims (${partialHighConf} High confidence, ${partialMedConf} Medium confidence)
 - **Unsupported (Removed from Active Dataset):** ${unsupportedRemoved} claims
 - **Unable to verify:** ${unableToVerify} claims
 - **Total Ledger Tracked:** ${totalLedger} claims (${totalActive} active in \`data/research/batch-3/fact_evidence.json\`, 0 removed)
 
 ### Evidence Type Distribution:
-- **Verbatim:** ${verbatimCount} claims (all ${verbatimCount} active, Verified against source: ${manifestRows.filter(r => r.evidence_type === 'Verbatim' && r.confidence === 'High').length} High confidence, ${manifestRows.filter(r => r.evidence_type === 'Verbatim' && r.confidence === 'Medium').length} Medium confidence)
-- **Source-grounded paraphrase:** ${paraphraseCount} claims (all ${paraphraseCount} active, Verified against source: ${manifestRows.filter(r => r.evidence_type === 'Source-grounded paraphrase' && r.confidence === 'High').length} High confidence, ${manifestRows.filter(r => r.evidence_type === 'Source-grounded paraphrase' && r.confidence === 'Medium').length} Medium confidence)
+- **Verbatim:** ${verbatimCount} claims (all ${verbatimCount} active, Verified against source: ${manifestRows.filter(r => r.evidence_type === 'Verbatim' && r.reviewer_status === 'Verified against source').length}, Partially supported: ${manifestRows.filter(r => r.evidence_type === 'Verbatim' && r.reviewer_status === 'Partially supported').length})
+- **Source-grounded paraphrase:** ${paraphraseCount} claims (all ${paraphraseCount} active, Verified against source: ${manifestRows.filter(r => r.evidence_type === 'Source-grounded paraphrase' && r.reviewer_status === 'Verified against source').length}, Partially supported: ${manifestRows.filter(r => r.evidence_type === 'Source-grounded paraphrase' && r.reviewer_status === 'Partially supported').length})
 
 ### Integration Audit Findings:
 - **Retained & Verified (${verifiedIntegrations} records):** Supported by first-party developer documentation, setup guides, or native product configuration.
@@ -135,7 +153,7 @@ doc += `
 
 | Evidence ID | Entity Type | Entity ID | Target Field | Attempted Claim Value | Identified Defect | Remediation Action | Date Removed |
 |---|---|---|---|---|---|---|---|
-| *None* | N/A | N/A | N/A | N/A | N/A | Zero unsupported claims identified in Batch 3 | 2026-11-14 |
+| *None* | N/A | N/A | N/A | N/A | N/A | Zero unsupported claims identified in Batch 3 | 2026-11-15 |
 
 ---
 
@@ -160,4 +178,3 @@ doc += `
 
 fs.writeFileSync(manifestPath, doc, 'utf8');
 console.log(`Successfully generated ${manifestPath}`);
-

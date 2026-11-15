@@ -181,14 +181,14 @@ Permissions are never collapsed into a single boolean approval. Each hostname is
   - API Docs: `https://hunter.io/api-documentation`
   - Terms of Service: `https://hunter.io/terms-of-service`
   - Robots: `https://hunter.io/robots.txt`
-- **Contractual Findings:** Terms of Service Section 4 prohibit automated collection, scraping, or harvesting of email data or web pages outside documented API quotas. Account required for verification API.
+- **Contractual Findings:** Terms of Service Section 4 prohibit automated collection, scraping, or harvesting of email data or web pages outside documented API quotas. In addition, Hunter Terms of Service explicitly restrict using any manual process to monitor or copy any of the material on the Website or for any other unauthorized purpose without prior written consent.
 - **Technical Observations:** `hunter.io` returns HTTP 200. Clean robots.txt.
 - **Six Dimensions:**
   - Manual Research: `Allowed` for public product/pricing pages and public documentation only; no email, contact, or directory data harvesting
   - Public API Access: `Permission required` (API key required for email verification)
   - Automated Monitoring: `Restricted`
   - Automated Extraction: `Prohibited`
-  - Factual Storage: `Allowed` for non-personal plan, pricing, and feature facts only; no email or contact data
+  - Factual Storage: `Permission required` (Terms of Service restriction on manual copying/monitoring of website material without prior written consent; structured fact capture is placed on hold pending written permission or documented legal review)
   - Commercial Republication: `Restricted`
 - **Final Determination:** `approved_manual_only`
 

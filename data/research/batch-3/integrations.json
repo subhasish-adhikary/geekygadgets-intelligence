@@ -14,10 +14,10 @@
     "evidence_reference": "evd_batch3_hubspot_int_google"
   },
   {
-    "integration_id": "int_batch3_hubspot_microsoft_365",
+    "integration_id": "int_batch3_hubspot_microsoft_outlook",
     "product_id": "prod_hubspot_crm",
-    "target_product_or_service": "Microsoft 365",
-    "target_product_name": "Microsoft 365",
+    "target_product_or_service": "Microsoft Outlook",
+    "target_product_name": "Microsoft Outlook",
     "integration_type": "Native integration",
     "directionality": "Bi-directional",
     "data_flow_direction": "Bi-directional",
@@ -33,8 +33,8 @@
     "target_product_or_service": "Slack",
     "target_product_name": "Slack",
     "integration_type": "Native integration",
-    "directionality": "Bi-directional",
-    "data_flow_direction": "Bi-directional",
+    "directionality": "Outbound",
+    "data_flow_direction": "Outbound",
     "trigger_model": "Event",
     "plan_dependency": "All plans",
     "API_documentation_url": "https://developers.hubspot.com/docs/",
@@ -64,7 +64,7 @@
     "directionality": "Bi-directional",
     "data_flow_direction": "Bi-directional",
     "trigger_model": "Mixed",
-    "plan_dependency": "Professional and Enterprise only",
+    "plan_dependency": "Professional and above",
     "API_documentation_url": "https://developers.hubspot.com/docs/",
     "verification_status": "Verified",
     "evidence_reference": "evd_batch3_hubspot_int_salesforce"
@@ -78,7 +78,7 @@
     "directionality": "Bi-directional",
     "data_flow_direction": "Bi-directional",
     "trigger_model": "Mixed",
-    "plan_dependency": "Advanced and above for two-way email sync",
+    "plan_dependency": "Growth and above for two-way email sync",
     "API_documentation_url": "https://developers.pipedrive.com/docs/api/v1",
     "verification_status": "Verified",
     "evidence_reference": "evd_batch3_pipedrive_int_google"
@@ -92,7 +92,7 @@
     "directionality": "Bi-directional",
     "data_flow_direction": "Bi-directional",
     "trigger_model": "Mixed",
-    "plan_dependency": "Advanced and above",
+    "plan_dependency": "Growth and above for two-way email sync",
     "API_documentation_url": "https://developers.pipedrive.com/docs/api/v1",
     "verification_status": "Verified",
     "evidence_reference": "evd_batch3_pipedrive_int_outlook"
@@ -140,76 +140,6 @@
     "evidence_reference": "evd_batch3_pipedrive_int_asana"
   },
   {
-    "integration_id": "int_batch3_hunter_hubspot",
-    "product_id": "prod_hunter",
-    "target_product_or_service": "HubSpot CRM",
-    "target_product_name": "HubSpot CRM",
-    "integration_type": "Native integration",
-    "directionality": "Outbound",
-    "data_flow_direction": "Outbound",
-    "trigger_model": "Event",
-    "plan_dependency": "All plans",
-    "API_documentation_url": "https://hunter.io/api-documentation",
-    "verification_status": "Verified",
-    "evidence_reference": "evd_batch3_hunter_int_hubspot"
-  },
-  {
-    "integration_id": "int_batch3_hunter_pipedrive",
-    "product_id": "prod_hunter",
-    "target_product_or_service": "Pipedrive",
-    "target_product_name": "Pipedrive",
-    "integration_type": "Native integration",
-    "directionality": "Outbound",
-    "data_flow_direction": "Outbound",
-    "trigger_model": "Event",
-    "plan_dependency": "All plans",
-    "API_documentation_url": "https://hunter.io/api-documentation",
-    "verification_status": "Verified",
-    "evidence_reference": "evd_batch3_hunter_int_pipedrive"
-  },
-  {
-    "integration_id": "int_batch3_hunter_salesforce",
-    "product_id": "prod_hunter",
-    "target_product_or_service": "Salesforce",
-    "target_product_name": "Salesforce",
-    "integration_type": "Native integration",
-    "directionality": "Outbound",
-    "data_flow_direction": "Outbound",
-    "trigger_model": "Event",
-    "plan_dependency": "Starter and above",
-    "API_documentation_url": "https://hunter.io/api-documentation",
-    "verification_status": "Verified",
-    "evidence_reference": "evd_batch3_hunter_int_salesforce"
-  },
-  {
-    "integration_id": "int_batch3_hunter_google_sheets",
-    "product_id": "prod_hunter",
-    "target_product_or_service": "Google Sheets",
-    "target_product_name": "Google Sheets",
-    "integration_type": "Native integration",
-    "directionality": "Outbound",
-    "data_flow_direction": "Outbound",
-    "trigger_model": "Manual",
-    "plan_dependency": "All plans",
-    "API_documentation_url": "https://hunter.io/api-documentation",
-    "verification_status": "Verified",
-    "evidence_reference": "evd_batch3_hunter_int_sheets"
-  },
-  {
-    "integration_id": "int_batch3_hunter_zapier",
-    "product_id": "prod_hunter",
-    "target_product_or_service": "Zapier",
-    "target_product_name": "Zapier",
-    "integration_type": "Third-party connector",
-    "directionality": "Scenario-dependent",
-    "data_flow_direction": "Scenario-dependent",
-    "trigger_model": "Mixed",
-    "plan_dependency": "All plans",
-    "API_documentation_url": null,
-    "verification_status": "Vendor-claimed",
-    "evidence_reference": "evd_batch3_hunter_int_zapier"
-  },
-  {
     "integration_id": "int_batch3_zoominfo_salesforce",
     "product_id": "prod_zoominfo",
     "target_product_or_service": "Salesforce",
@@ -218,7 +148,7 @@
     "directionality": "Bi-directional",
     "data_flow_direction": "Bi-directional",
     "trigger_model": "Mixed",
-    "plan_dependency": "Professional and above",
+    "plan_dependency": "Enterprise contract required",
     "API_documentation_url": "https://api-docs.zoominfo.com/",
     "verification_status": "Verified",
     "evidence_reference": "evd_batch3_zoominfo_int_salesforce"
@@ -232,7 +162,7 @@
     "directionality": "Bi-directional",
     "data_flow_direction": "Bi-directional",
     "trigger_model": "Mixed",
-    "plan_dependency": "Professional and above",
+    "plan_dependency": "Enterprise contract required",
     "API_documentation_url": "https://api-docs.zoominfo.com/",
     "verification_status": "Verified",
     "evidence_reference": "evd_batch3_zoominfo_int_hubspot"
@@ -246,7 +176,7 @@
     "directionality": "Inbound",
     "data_flow_direction": "Inbound",
     "trigger_model": "Event",
-    "plan_dependency": "Advanced and above",
+    "plan_dependency": "Enterprise contract required",
     "API_documentation_url": "https://api-docs.zoominfo.com/",
     "verification_status": "Verified",
     "evidence_reference": "evd_batch3_zoominfo_int_marketo"
@@ -260,10 +190,10 @@
     "directionality": "Bi-directional",
     "data_flow_direction": "Bi-directional",
     "trigger_model": "Mixed",
-    "plan_dependency": "Professional and above",
+    "plan_dependency": "Enterprise contract required",
     "API_documentation_url": "https://api-docs.zoominfo.com/",
     "verification_status": "Verified",
-    "evidence_reference": "evd_batch3_zoominfo_int_msdynamics"
+    "evidence_reference": "evd_batch3_zoominfo_int_ms_dynamics"
   },
   {
     "integration_id": "int_batch3_zoominfo_slack",
@@ -274,7 +204,7 @@
     "directionality": "Outbound",
     "data_flow_direction": "Outbound",
     "trigger_model": "Event",
-    "plan_dependency": "Professional and above",
+    "plan_dependency": "Enterprise contract required",
     "API_documentation_url": "https://api-docs.zoominfo.com/",
     "verification_status": "Verified",
     "evidence_reference": "evd_batch3_zoominfo_int_slack"

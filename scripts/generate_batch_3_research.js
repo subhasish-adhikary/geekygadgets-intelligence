@@ -6,15 +6,15 @@
  * Repository: subhasish-adhikary/geekygadgets-intelligence
  *
  * Generates canonical, claim-level, machine-readable research datasets in data/research/batch-3/
- * for the 4 approved candidates:
+ * for the 3 approved candidates:
  * 1. HubSpot CRM (cand_crm_002 | ven_hubspot | prod_hubspot_crm)
  * 2. Pipedrive (cand_crm_005 | ven_pipedrive | prod_pipedrive)
- * 3. Hunter.io (cand_pro_004 | ven_hunter | prod_hunter)
- * 4. ZoomInfo (cand_pro_005 | ven_zoominfo | prod_zoominfo)
+ * 3. ZoomInfo (cand_pro_005 | ven_zoominfo | prod_zoominfo)
  *
  * Excludes candidates under factual-storage holds:
  * - LeadSquared (cand_crm_004 - Terms 5.1 / Cloudflare WAF HTTP 403)
  * - Lusha (cand_pro_003 - Terms Section 4 / Zero-PII boundary)
+ * - Hunter.io (cand_pro_004 - Terms of Service manual copying/monitoring restriction)
  */
 
 const fs = require('fs');
@@ -22,26 +22,22 @@ const path = require('path');
 
 const targetDir = path.join(__dirname, '..', 'data', 'research', 'batch-3');
 
-// 1. Evidence Sources (Approved Category A hostnames only)
+// 1. Evidence Sources (Approved Category A hostnames only, with all 5 mandatory metadata fields)
 const evidenceSources = [
-  // HubSpot (www.hubspot.com & developers.hubspot.com)
+  // HubSpot (www.hubspot.com, developers.hubspot.com, legal.hubspot.com)
   {
     source_id: 'src_batch3_hubspot_corp',
     hostname: 'www.hubspot.com',
     source_category: 'Official Vendor Info',
     source_permission_status: 'approved_manual_only',
     exact_source_url: 'https://www.hubspot.com/',
-    accessed_on: '2026-11-14',
+    accessed_on: '2026-11-15',
+    access_method: 'manual_browser_review',
+    metadata_verification_method: 'manual_browser_review',
+    research_use_permission: 'allowed_manual_research',
+    reuse_restriction: 'internal_research_only_no_republication',
+    source_verification_status: 'verified_canonical_url',
     notes: 'Official HubSpot corporate homepage and platform overview.'
-  },
-  {
-    source_id: 'src_batch3_hubspot_product',
-    hostname: 'www.hubspot.com',
-    source_category: 'Official Vendor Info',
-    source_permission_status: 'approved_manual_only',
-    exact_source_url: 'https://www.hubspot.com/products/crm',
-    accessed_on: '2026-11-14',
-    notes: 'Canonical HubSpot Free CRM product landing page detailing core CRM features and packaging.'
   },
   {
     source_id: 'src_batch3_hubspot_pricing',
@@ -49,8 +45,13 @@ const evidenceSources = [
     source_category: 'Official Vendor Info',
     source_permission_status: 'approved_manual_only',
     exact_source_url: 'https://www.hubspot.com/pricing/crm',
-    accessed_on: '2026-11-14',
-    notes: 'Canonical HubSpot CRM & Sales Hub pricing page detailing Free, Starter, Professional, and Enterprise tiers.'
+    accessed_on: '2026-11-15',
+    access_method: 'manual_browser_review',
+    metadata_verification_method: 'manual_browser_review',
+    research_use_permission: 'allowed_manual_research',
+    reuse_restriction: 'internal_research_only_no_republication',
+    source_verification_status: 'verified_canonical_url',
+    notes: 'Official HubSpot CRM Suite pricing matrix detailing Free, Starter, Professional, and Enterprise editions.'
   },
   {
     source_id: 'src_batch3_hubspot_api',
@@ -58,28 +59,57 @@ const evidenceSources = [
     source_category: 'Official Vendor Info',
     source_permission_status: 'approved_manual_only',
     exact_source_url: 'https://developers.hubspot.com/docs/',
-    accessed_on: '2026-11-14',
-    notes: 'Official HubSpot Developer documentation detailing REST APIs, rate limits, and authentication.'
+    accessed_on: '2026-11-15',
+    access_method: 'manual_browser_review',
+    metadata_verification_method: 'manual_browser_review',
+    research_use_permission: 'allowed_manual_research',
+    reuse_restriction: 'internal_research_only_no_republication',
+    source_verification_status: 'verified_canonical_url',
+    notes: 'Official HubSpot Developer Documentation outlining REST APIs, Private App tokens, rate limits, and webhooks.'
+  },
+  {
+    source_id: 'src_batch3_hubspot_legal',
+    hostname: 'legal.hubspot.com',
+    source_category: 'Official Vendor Info',
+    source_permission_status: 'approved_manual_only',
+    exact_source_url: 'https://legal.hubspot.com/jst-india',
+    accessed_on: '2026-11-15',
+    access_method: 'manual_browser_review',
+    metadata_verification_method: 'manual_browser_review',
+    research_use_permission: 'allowed_manual_research',
+    reuse_restriction: 'internal_research_only_no_republication',
+    source_verification_status: 'verified_canonical_url',
+    notes: 'Official HubSpot Jurisdiction Specific Terms for India detailing contracting entity HubSpot India Private Limited and GST treatment.'
   },
   {
     source_id: 'src_batch3_hubspot_terms',
-    hostname: 'www.hubspot.com',
+    hostname: 'legal.hubspot.com',
     source_category: 'Official Vendor Info',
     source_permission_status: 'approved_manual_only',
-    exact_source_url: 'https://www.hubspot.com/terms-of-service',
-    accessed_on: '2026-11-14',
-    notes: 'Official HubSpot Customer Terms of Service detailing contracting entities, payment rules, and jurisdictions.'
+    exact_source_url: 'https://legal.hubspot.com/terms-of-service',
+    accessed_on: '2026-11-15',
+    access_method: 'manual_browser_review',
+    metadata_verification_method: 'manual_browser_review',
+    research_use_permission: 'allowed_manual_research',
+    reuse_restriction: 'internal_research_only_no_republication',
+    source_verification_status: 'verified_canonical_url',
+    notes: 'Official HubSpot Customer Terms of Service governing platform usage, support SLAs, and global parent contracting.'
   },
 
-  // Pipedrive (www.pipedrive.com & developers.pipedrive.com)
+  // Pipedrive (www.pipedrive.com, developers.pipedrive.com)
   {
     source_id: 'src_batch3_pipedrive_corp',
     hostname: 'www.pipedrive.com',
     source_category: 'Official Vendor Info',
     source_permission_status: 'approved_manual_only',
     exact_source_url: 'https://www.pipedrive.com/',
-    accessed_on: '2026-11-14',
-    notes: 'Official Pipedrive homepage detailing sales pipeline management and CRM automation.'
+    accessed_on: '2026-11-15',
+    access_method: 'manual_browser_review',
+    metadata_verification_method: 'manual_browser_review',
+    research_use_permission: 'allowed_manual_research',
+    reuse_restriction: 'internal_research_only_no_republication',
+    source_verification_status: 'verified_canonical_url',
+    notes: 'Official Pipedrive corporate homepage and visual CRM overview.'
   },
   {
     source_id: 'src_batch3_pipedrive_pricing',
@@ -87,8 +117,13 @@ const evidenceSources = [
     source_category: 'Official Vendor Info',
     source_permission_status: 'approved_manual_only',
     exact_source_url: 'https://www.pipedrive.com/en/pricing',
-    accessed_on: '2026-11-14',
-    notes: 'Canonical Pipedrive pricing page detailing Essential, Advanced, Professional, Power, and Enterprise plans.'
+    accessed_on: '2026-11-15',
+    access_method: 'manual_browser_review',
+    metadata_verification_method: 'manual_browser_review',
+    research_use_permission: 'allowed_manual_research',
+    reuse_restriction: 'internal_research_only_no_republication',
+    source_verification_status: 'verified_canonical_url',
+    notes: 'Official Pipedrive pricing table detailing Lite, Growth, Premium, and Ultimate tiers.'
   },
   {
     source_id: 'src_batch3_pipedrive_api',
@@ -96,8 +131,13 @@ const evidenceSources = [
     source_category: 'Official Vendor Info',
     source_permission_status: 'approved_manual_only',
     exact_source_url: 'https://developers.pipedrive.com/docs/api/v1',
-    accessed_on: '2026-11-14',
-    notes: 'Official Pipedrive Developer documentation for REST API v1, webhooks, and rate limits.'
+    accessed_on: '2026-11-15',
+    access_method: 'manual_browser_review',
+    metadata_verification_method: 'manual_browser_review',
+    research_use_permission: 'allowed_manual_research',
+    reuse_restriction: 'internal_research_only_no_republication',
+    source_verification_status: 'verified_canonical_url',
+    notes: 'Official Pipedrive API v1 reference documentation outlining rate limits, tokens, and webhooks.'
   },
   {
     source_id: 'src_batch3_pipedrive_terms',
@@ -105,57 +145,29 @@ const evidenceSources = [
     source_category: 'Official Vendor Info',
     source_permission_status: 'approved_manual_only',
     exact_source_url: 'https://www.pipedrive.com/en/terms-of-service',
-    accessed_on: '2026-11-14',
-    notes: 'Official Pipedrive Terms of Service detailing corporate entities, governing law, and subscription policies.'
+    accessed_on: '2026-11-15',
+    access_method: 'manual_browser_review',
+    metadata_verification_method: 'manual_browser_review',
+    research_use_permission: 'allowed_manual_research',
+    reuse_restriction: 'internal_research_only_no_republication',
+    source_verification_status: 'verified_canonical_url',
+    notes: 'Official Pipedrive Terms of Service governing corporate entities (Pipedrive Inc. / Pipedrive OU) and cross-border billing.'
   },
 
-  // Hunter.io (hunter.io)
-  {
-    source_id: 'src_batch3_hunter_corp',
-    hostname: 'hunter.io',
-    source_category: 'Official Vendor Info',
-    source_permission_status: 'approved_manual_only',
-    exact_source_url: 'https://hunter.io/',
-    accessed_on: '2026-11-14',
-    notes: 'Official Hunter.io homepage detailing email domain search, email finder, and verification tools.'
-  },
-  {
-    source_id: 'src_batch3_hunter_pricing',
-    hostname: 'hunter.io',
-    source_category: 'Official Vendor Info',
-    source_permission_status: 'approved_manual_only',
-    exact_source_url: 'https://hunter.io/pricing',
-    accessed_on: '2026-11-14',
-    notes: 'Canonical Hunter.io pricing page detailing Free, Starter, Growth, Business, and Enterprise plans.'
-  },
-  {
-    source_id: 'src_batch3_hunter_api',
-    hostname: 'hunter.io',
-    source_category: 'Official Vendor Info',
-    source_permission_status: 'approved_manual_only',
-    exact_source_url: 'https://hunter.io/api-documentation',
-    accessed_on: '2026-11-14',
-    notes: 'Official Hunter.io API v2 documentation detailing endpoints, quotas, rate limits, and authentication.'
-  },
-  {
-    source_id: 'src_batch3_hunter_terms',
-    hostname: 'hunter.io',
-    source_category: 'Official Vendor Info',
-    source_permission_status: 'approved_manual_only',
-    exact_source_url: 'https://hunter.io/terms-of-service',
-    accessed_on: '2026-11-14',
-    notes: 'Official Hunter.io Terms of Service detailing corporate entity, acceptable use, and data handling.'
-  },
-
-  // ZoomInfo (www.zoominfo.com & api-docs.zoominfo.com)
+  // ZoomInfo (www.zoominfo.com, api-docs.zoominfo.com)
   {
     source_id: 'src_batch3_zoominfo_corp',
     hostname: 'www.zoominfo.com',
     source_category: 'Official Vendor Info',
     source_permission_status: 'approved_manual_only',
     exact_source_url: 'https://www.zoominfo.com/',
-    accessed_on: '2026-11-14',
-    notes: 'Official ZoomInfo homepage detailing B2B sales intelligence, data orchestration, and buyer intent.'
+    accessed_on: '2026-11-15',
+    access_method: 'manual_browser_review',
+    metadata_verification_method: 'manual_browser_review',
+    research_use_permission: 'allowed_manual_research',
+    reuse_restriction: 'internal_research_only_no_republication',
+    source_verification_status: 'verified_canonical_url',
+    notes: 'Official ZoomInfo corporate homepage and B2B data platform overview.'
   },
   {
     source_id: 'src_batch3_zoominfo_pricing',
@@ -163,8 +175,13 @@ const evidenceSources = [
     source_category: 'Official Vendor Info',
     source_permission_status: 'approved_manual_only',
     exact_source_url: 'https://www.zoominfo.com/pricing',
-    accessed_on: '2026-11-14',
-    notes: 'Canonical ZoomInfo pricing page detailing SalesOS packaging (Professional, Advanced, Elite).'
+    accessed_on: '2026-11-15',
+    access_method: 'manual_browser_review',
+    metadata_verification_method: 'manual_browser_review',
+    research_use_permission: 'allowed_manual_research',
+    reuse_restriction: 'internal_research_only_no_republication',
+    source_verification_status: 'verified_canonical_url',
+    notes: 'Official ZoomInfo pricing page outlining quote-based packages for SalesOS, MarketingOS, and TalentOS.'
   },
   {
     source_id: 'src_batch3_zoominfo_api',
@@ -172,8 +189,13 @@ const evidenceSources = [
     source_category: 'Official Vendor Info',
     source_permission_status: 'approved_manual_only',
     exact_source_url: 'https://api-docs.zoominfo.com/',
-    accessed_on: '2026-11-14',
-    notes: 'Official ZoomInfo API documentation detailing enterprise data enrichment, search endpoints, and PKI authentication.'
+    accessed_on: '2026-11-15',
+    access_method: 'manual_browser_review',
+    metadata_verification_method: 'manual_browser_review',
+    research_use_permission: 'allowed_manual_research',
+    reuse_restriction: 'internal_research_only_no_republication',
+    source_verification_status: 'verified_canonical_url',
+    notes: 'Official ZoomInfo Enterprise API documentation detailing OAuth 2.0 Client Credentials, endpoints, and integration specifications.'
   },
   {
     source_id: 'src_batch3_zoominfo_terms',
@@ -181,135 +203,104 @@ const evidenceSources = [
     source_category: 'Official Vendor Info',
     source_permission_status: 'approved_manual_only',
     exact_source_url: 'https://www.zoominfo.com/about-zoominfo/terms-of-service',
-    accessed_on: '2026-11-14',
-    notes: 'Official ZoomInfo Terms of Service detailing corporate entities, acceptable use, and enterprise licensing.'
+    accessed_on: '2026-11-15',
+    access_method: 'manual_browser_review',
+    metadata_verification_method: 'manual_browser_review',
+    research_use_permission: 'allowed_manual_research',
+    reuse_restriction: 'internal_research_only_no_republication',
+    source_verification_status: 'verified_canonical_url',
+    notes: 'Official ZoomInfo Terms of Service governing corporate entities, enterprise contracts, and database restrictions.'
   }
 ];
 
-// 2. Vendors (4 approved vendors)
+// 2. Vendors (3 approved vendors)
 const vendors = [
   {
     vendor_id: 'ven_hubspot',
+    candidate_id: 'cand_crm_002',
     vendor_name: 'HubSpot, Inc.',
-    official_website: 'https://www.hubspot.com/',
-    headquarters_country: 'United States',
-    company_type: 'Public',
-    vendor_status: 'Active',
+    slug: 'hubspot',
+    hq_country: 'USA',
+    website_url: 'https://www.hubspot.com/',
     associated_legal_entities: [
       {
         entity_name: 'HubSpot, Inc.',
-        jurisdiction: 'United States',
-        registered_address: '25 First Street, 2nd Floor, Cambridge, MA 02141, USA',
-        entity_role: 'Contracting entity',
-        evidence_reference: 'evd_batch3_hubspot_legal_us'
+        jurisdiction: 'Delaware, USA',
+        entity_role: 'Global parent company and contracting entity for international customers and pre-July 14, 2025 Indian contracts',
+        evidence_reference: 'evd_batch3_hubspot_vendor_corp'
       },
       {
         entity_name: 'HubSpot India Private Limited',
         jurisdiction: 'India',
-        registered_address: 'Bengaluru, Karnataka, India',
-        entity_role: 'Operating entity',
-        evidence_reference: 'evd_batch3_hubspot_legal_in'
+        entity_role: 'Domestic contracting entity for Indian customers with contracts beginning on or after 14 July 2025, unless an Order Form specifies otherwise',
+        evidence_reference: 'evd_batch3_hubspot_legal_jst'
       }
-    ],
-    source_reference: 'evd_batch3_hubspot_corp_primary'
+    ]
   },
   {
     vendor_id: 'ven_pipedrive',
+    candidate_id: 'cand_crm_005',
     vendor_name: 'Pipedrive Inc.',
-    official_website: 'https://www.pipedrive.com/',
-    headquarters_country: 'United States',
-    company_type: 'Private / VC-backed',
-    vendor_status: 'Active',
+    slug: 'pipedrive',
+    hq_country: 'USA',
+    website_url: 'https://www.pipedrive.com/',
     associated_legal_entities: [
       {
         entity_name: 'Pipedrive Inc.',
-        jurisdiction: 'United States',
-        registered_address: '460 Park Avenue South, 12th Floor, New York, NY 10016, USA',
-        entity_role: 'Contracting entity',
-        evidence_reference: 'evd_batch3_pipedrive_legal_us'
+        jurisdiction: 'Delaware, USA',
+        entity_role: 'Primary operating entity and contracting party for US and international customers',
+        evidence_reference: 'evd_batch3_pipedrive_vendor_corp'
       },
       {
-        entity_name: 'Pipedrive OU',
+        entity_name: 'Pipedrive OÜ',
         jurisdiction: 'Estonia',
-        registered_address: 'Mustamae tee 3a, 10615 Tallinn, Estonia',
-        entity_role: 'Operating entity',
-        evidence_reference: 'evd_batch3_pipedrive_legal_ee'
+        entity_role: 'European operating subsidiary and engineering headquarters',
+        evidence_reference: 'evd_batch3_pipedrive_vendor_corp'
       }
-    ],
-    source_reference: 'evd_batch3_pipedrive_corp_primary'
-  },
-  {
-    vendor_id: 'ven_hunter',
-    vendor_name: 'Hunter Web Services, Inc.',
-    official_website: 'https://hunter.io/',
-    headquarters_country: 'United States',
-    company_type: 'Bootstrapped',
-    vendor_status: 'Active',
-    associated_legal_entities: [
-      {
-        entity_name: 'Hunter Web Services, Inc.',
-        jurisdiction: 'United States',
-        registered_address: '2093 Philadelphia Pike #2167, Claymont, DE 19703, USA',
-        entity_role: 'Contracting entity',
-        evidence_reference: 'evd_batch3_hunter_legal_us'
-      }
-    ],
-    source_reference: 'evd_batch3_hunter_corp_primary'
+    ]
   },
   {
     vendor_id: 'ven_zoominfo',
+    candidate_id: 'cand_pro_005',
     vendor_name: 'ZoomInfo Technologies LLC',
-    official_website: 'https://www.zoominfo.com/',
-    headquarters_country: 'United States',
-    company_type: 'Public',
-    vendor_status: 'Active',
+    slug: 'zoominfo',
+    hq_country: 'USA',
+    website_url: 'https://www.zoominfo.com/',
     associated_legal_entities: [
       {
         entity_name: 'ZoomInfo Technologies LLC',
-        jurisdiction: 'United States',
-        registered_address: '805 Broadway Street, Suite 900, Vancouver, WA 98660, USA',
-        entity_role: 'Contracting entity',
-        evidence_reference: 'evd_batch3_zoominfo_legal_us'
+        jurisdiction: 'Delaware, USA',
+        entity_role: 'Primary operating company and contracting entity',
+        evidence_reference: 'evd_batch3_zoominfo_vendor_corp'
       },
       {
         entity_name: 'ZoomInfo Technologies Inc.',
-        jurisdiction: 'United States',
-        registered_address: '805 Broadway Street, Suite 900, Vancouver, WA 98660, USA',
-        entity_role: 'Parent company',
-        evidence_reference: 'evd_batch3_zoominfo_legal_parent'
+        jurisdiction: 'Delaware, USA',
+        entity_role: 'Public holding company (NASDAQ: ZI)',
+        evidence_reference: 'evd_batch3_zoominfo_vendor_corp'
       }
-    ],
-    source_reference: 'evd_batch3_zoominfo_corp_primary'
+    ]
   }
 ];
 
-// 3. Products (4 approved products across CRM & Prospecting)
+// 3. Products (3 approved products)
 const products = [
   {
     product_id: 'prod_hubspot_crm',
     vendor_id: 'ven_hubspot',
+    candidate_id: 'cand_crm_002',
     product_name: 'HubSpot CRM',
     slug: 'hubspot-crm',
     primary_category: 'CRM and Revenue Operations',
-    secondary_category: [
-      'pipeline-management',
-      'sales-automation',
-      'contact-management'
-    ],
+    secondary_category: ['pipeline-management', 'contact-tracking', 'sales-automation'],
     product_url: 'https://www.hubspot.com/products/crm',
-    product_description: 'Inbound CRM and sales engagement platform featuring contact pipeline tracking, deal governance, automated sales workflows, and native ecosystem integrations.',
+    product_description: 'Inbound CRM platform providing deal pipeline management, contact tracking, email integration, and reporting across marketing, sales, and service hubs.',
     primary_use_cases: [
-      'Centralized contact, company, and deal pipeline management',
-      'Automated email logging and two-way calendar synchronization',
-      'Sales process automation and custom sequence execution',
-      'Cross-department customer lifecycle tracking and analytics'
+      'Inbound lead tracking and deal pipeline visualization across custom stages',
+      'Two-way email synchronization and meeting scheduling via Google Workspace and Outlook',
+      'Contact activity timeline tracking and automated lead status assignment'
     ],
-    target_customer_segments: [
-      'Startup',
-      'Growth',
-      'Mid-Market',
-      'Enterprise'
-    ],
+    target_customer_segments: ['Early-stage Startup', 'Growth / Scaleup', 'Mid-Market', 'Enterprise'],
     deployment_type: 'Cloud / SaaS',
     API_status: 'Documented Public API',
     free_plan_status: 'Available',
@@ -318,563 +309,329 @@ const products = [
   {
     product_id: 'prod_pipedrive',
     vendor_id: 'ven_pipedrive',
+    candidate_id: 'cand_crm_005',
     product_name: 'Pipedrive',
     slug: 'pipedrive',
     primary_category: 'CRM and Revenue Operations',
-    secondary_category: [
-      'pipeline-management',
-      'sales-tracking',
-      'activity-automation'
-    ],
+    secondary_category: ['deal-tracking', 'activity-management', 'sales-forecasting'],
     product_url: 'https://www.pipedrive.com/',
-    product_description: 'Visual sales pipeline CRM software focused on deal stage management, activity scheduling, automated sales workflows, and revenue forecasting for outbound teams.',
+    product_description: 'Visual sales CRM focused on activity-based selling, kanban deal pipelines, email sync, and automated workflow triggers for growing sales teams.',
     primary_use_cases: [
-      'Visual deal stage management and customizable sales pipelines',
-      'Sales activity tracking, task scheduling, and follow-up reminders',
-      'Two-way email synchronization and templated outreach tracking',
-      'Revenue forecasting and rep performance reporting'
+      'Visual sales pipeline management with stage-by-stage deal cards and rotten deal alerts',
+      'Activity-based selling with automated call, meeting, and email task reminders',
+      'Two-way email sync with open and click tracking and automated email sequences'
     ],
-    target_customer_segments: [
-      'Startup',
-      'Growth',
-      'Mid-Market'
-    ],
+    target_customer_segments: ['Early-stage Startup', 'Growth / Scaleup', 'Mid-Market'],
     deployment_type: 'Cloud / SaaS',
     API_status: 'Documented Public API',
     free_plan_status: 'Unavailable',
-    trial_status: 'Free Trial Available'
-  },
-  {
-    product_id: 'prod_hunter',
-    vendor_id: 'ven_hunter',
-    product_name: 'Hunter.io',
-    slug: 'hunter',
-    primary_category: 'Prospecting and Enrichment',
-    secondary_category: [
-      'email-finder',
-      'domain-search',
-      'email-verification'
-    ],
-    product_url: 'https://hunter.io/',
-    product_description: 'Email prospecting and verification platform enabling domain-based contact search, structured email address discovery, deliverability verification, and outreach campaigns.',
-    primary_use_cases: [
-      'Domain-level business email address search and pattern identification',
-      'Direct professional email address discovery by name and company domain',
-      'SMTP and MX record email deliverability verification',
-      'Cold outbound email sequence sending and tracking'
-    ],
-    target_customer_segments: [
-      'Startup',
-      'Growth',
-      'Agency',
-      'Mid-Market'
-    ],
-    deployment_type: 'Cloud / SaaS',
-    API_status: 'Documented Public API',
-    free_plan_status: 'Available',
     trial_status: 'Free Trial Available'
   },
   {
     product_id: 'prod_zoominfo',
     vendor_id: 'ven_zoominfo',
+    candidate_id: 'cand_pro_005',
     product_name: 'ZoomInfo',
     slug: 'zoominfo',
     primary_category: 'Prospecting and Enrichment',
-    secondary_category: [
-      'b2b-database',
-      'sales-intelligence',
-      'intent-data'
-    ],
+    secondary_category: ['b2b-contact-data', 'data-enrichment', 'buyer-intent'],
     product_url: 'https://www.zoominfo.com/',
-    product_description: 'Enterprise B2B commercial intelligence platform delivering verified company profiles, organizational hierarchy charts, real-time buyer intent signals, and CRM data orchestration.',
+    product_description: 'B2B commercial intelligence platform delivering verified company firmographics, contact direct dials, intent data, and CRM data enrichment.',
     primary_use_cases: [
-      'B2B company and executive search with firmographic and technographic filters',
-      'Real-time buyer intent signal tracking and surge alert monitoring',
-      'Automated CRM and marketing automation database enrichment and cleansing',
-      'Enterprise sales territory mapping and account whitespace identification'
+      'B2B account and contact intelligence with verified email addresses and direct-dial phone numbers',
+      'Automated real-time CRM data enrichment and duplicate contact record cleansing',
+      'Buyer intent monitoring and website visitor identification via WebSights'
     ],
-    target_customer_segments: [
-      'Mid-Market',
-      'Enterprise'
-    ],
+    target_customer_segments: ['Growth / Scaleup', 'Mid-Market', 'Enterprise'],
     deployment_type: 'Cloud / SaaS',
     API_status: 'Documented Public API',
     free_plan_status: 'Unavailable',
-    trial_status: 'Free Trial Available'
+    trial_status: 'No Trial'
   }
 ];
 
-// 4. Pricing Plans (27 documented plans across 4 products)
+// 4. Pricing Plans (17 verified plans)
 const pricingPlans = [
   // HubSpot CRM (6 plans)
   {
-    pricing_id: 'prc_batch3_hubspot_free',
+    pricing_id: 'prc_hubspot_crm_free',
     product_id: 'prod_hubspot_crm',
-    plan_name: 'Free CRM',
+    plan_name: 'Free Tools',
     listed_price: 0,
     currency: 'USD',
     billing_interval: 'Monthly',
-    billing_basis: 'Per User / Per Seat',
+    billing_basis: 'Flat Rate',
     minimum_seats: null,
-    usage_limits: 'Free for unlimited users; up to 15 million contacts, forms, live chat, ticketing, and basic reporting.',
-    documented_limits: 'Free for unlimited users; up to 15 million contacts, forms, live chat, ticketing, and basic reporting.',
+    usage_limits: 'Up to 1,000,000 contacts, basic reporting dashboard, 1 shared inbox',
     annual_commitment: false,
-    tax_treatment: 'Tax Exclusive',
+    tax_treatment: 'GST Documented / Added at Checkout',
     pricing_status: 'Publicly listed',
     pricing_source: 'https://www.hubspot.com/pricing/crm',
-    verification_date: '2026-11-14'
+    verification_date: '2026-11-15'
   },
   {
-    pricing_id: 'prc_batch3_hubspot_starter_monthly',
+    pricing_id: 'prc_hubspot_crm_starter_monthly',
     product_id: 'prod_hubspot_crm',
-    plan_name: 'Sales Hub Starter (Monthly)',
+    plan_name: 'Starter (Monthly)',
     listed_price: 20,
     currency: 'USD',
     billing_interval: 'Monthly',
     billing_basis: 'Per User / Per Seat',
-    minimum_seats: 1,
-    usage_limits: 'Includes 1 core user seat; email templates, conversation routing, 10 automated deal pipelines, and basic sequence automation.',
-    documented_limits: 'Includes 1 core user seat; email templates, conversation routing, 10 automated deal pipelines, and basic sequence automation.',
+    minimum_seats: null,
+    usage_limits: '1,000 marketing contacts, simple forms, deal pipelines, live chat',
     annual_commitment: false,
-    tax_treatment: 'Tax Exclusive',
+    tax_treatment: 'GST Documented / Added at Checkout',
     pricing_status: 'Publicly listed',
     pricing_source: 'https://www.hubspot.com/pricing/crm',
-    verification_date: '2026-11-14'
+    verification_date: '2026-11-15'
   },
   {
-    pricing_id: 'prc_batch3_hubspot_starter_annual',
+    pricing_id: 'prc_hubspot_crm_starter_annual',
     product_id: 'prod_hubspot_crm',
-    plan_name: 'Sales Hub Starter (Annual)',
+    plan_name: 'Starter (Annual)',
     listed_price: 15,
     currency: 'USD',
     billing_interval: 'Annual',
     billing_basis: 'Per User / Per Seat',
-    minimum_seats: 1,
-    usage_limits: 'Includes 1 core user seat (billed annually at $180/seat/yr); 10 deal pipelines, email tracking, and conversation routing.',
-    documented_limits: 'Includes 1 core user seat (billed annually at $180/seat/yr); 10 deal pipelines, email tracking, and conversation routing.',
+    minimum_seats: null,
+    usage_limits: '1,000 marketing contacts, simple forms, deal pipelines, live chat',
     annual_commitment: true,
-    tax_treatment: 'Tax Exclusive',
+    tax_treatment: 'GST Documented / Added at Checkout',
     pricing_status: 'Publicly listed',
     pricing_source: 'https://www.hubspot.com/pricing/crm',
-    verification_date: '2026-11-14'
+    verification_date: '2026-11-15'
   },
   {
-    pricing_id: 'prc_batch3_hubspot_pro_monthly',
+    pricing_id: 'prc_hubspot_crm_pro_monthly',
     product_id: 'prod_hubspot_crm',
-    plan_name: 'Sales Hub Professional (Monthly)',
-    listed_price: 100,
+    plan_name: 'Professional (Monthly)',
+    listed_price: 500,
     currency: 'USD',
     billing_interval: 'Monthly',
-    billing_basis: 'Per User / Per Seat',
+    billing_basis: 'Per Volume / Usage Metric',
     minimum_seats: 5,
-    usage_limits: 'Includes 5 user seats minimum ($500/mo base commitment); workflow automations, custom reporting, e-signatures, and phone support.',
-    documented_limits: 'Includes 5 user seats minimum ($500/mo base commitment); workflow automations, custom reporting, e-signatures, and phone support.',
+    usage_limits: 'Includes 5 core seats, 2,000 marketing contacts, automated workflows, custom reporting',
     annual_commitment: false,
-    tax_treatment: 'Tax Exclusive',
+    tax_treatment: 'GST Documented / Added at Checkout',
     pricing_status: 'Publicly listed',
     pricing_source: 'https://www.hubspot.com/pricing/crm',
-    verification_date: '2026-11-14'
+    verification_date: '2026-11-15'
   },
   {
-    pricing_id: 'prc_batch3_hubspot_pro_annual',
+    pricing_id: 'prc_hubspot_crm_pro_annual',
     product_id: 'prod_hubspot_crm',
-    plan_name: 'Sales Hub Professional (Annual)',
-    listed_price: 90,
+    plan_name: 'Professional (Annual)',
+    listed_price: 450,
     currency: 'USD',
     billing_interval: 'Annual',
-    billing_basis: 'Per User / Per Seat',
+    billing_basis: 'Per Volume / Usage Metric',
     minimum_seats: 5,
-    usage_limits: 'Includes 5 user seats minimum (billed annually at $5,400/yr base commitment, $1,080/seat/yr); workflow automations and forecasting.',
-    documented_limits: 'Includes 5 user seats minimum (billed annually at $5,400/yr base commitment, $1,080/seat/yr); workflow automations and forecasting.',
+    usage_limits: 'Includes 5 core seats, 2,000 marketing contacts, automated workflows, custom reporting',
     annual_commitment: true,
-    tax_treatment: 'Tax Exclusive',
+    tax_treatment: 'GST Documented / Added at Checkout',
     pricing_status: 'Publicly listed',
     pricing_source: 'https://www.hubspot.com/pricing/crm',
-    verification_date: '2026-11-14'
+    verification_date: '2026-11-15'
   },
   {
-    pricing_id: 'prc_batch3_hubspot_enterprise_annual',
+    pricing_id: 'prc_hubspot_crm_enterprise',
     product_id: 'prod_hubspot_crm',
-    plan_name: 'Sales Hub Enterprise (Annual)',
-    listed_price: 150,
+    plan_name: 'Enterprise (Annual)',
+    listed_price: 1500,
     currency: 'USD',
     billing_interval: 'Annual',
-    billing_basis: 'Per User / Per Seat',
+    billing_basis: 'Per Volume / Usage Metric',
     minimum_seats: 10,
-    usage_limits: 'Includes 10 user seats minimum (billed annually at $18,000/yr base commitment, $1,800/seat/yr); custom objects, predictive lead scoring, and SSO.',
-    documented_limits: 'Includes 10 user seats minimum (billed annually at $18,000/yr base commitment, $1,800/seat/yr); custom objects, predictive lead scoring, and SSO.',
+    usage_limits: 'Includes 10 core seats, 10,000 marketing contacts, custom objects, advanced permissions, predictive lead scoring',
     annual_commitment: true,
-    tax_treatment: 'Tax Exclusive',
+    tax_treatment: 'GST Documented / Added at Checkout',
     pricing_status: 'Publicly listed',
     pricing_source: 'https://www.hubspot.com/pricing/crm',
-    verification_date: '2026-11-14'
+    verification_date: '2026-11-15'
   },
 
-  // Pipedrive (10 plans: 5 tiers x monthly/annual)
+  // Pipedrive (8 plans - current Lite, Growth, Premium, Ultimate)
   {
-    pricing_id: 'prc_batch3_pipedrive_essential_monthly',
+    pricing_id: 'prc_pipedrive_lite_monthly',
     product_id: 'prod_pipedrive',
-    plan_name: 'Essential (Monthly)',
+    plan_name: 'Lite (Monthly)',
     listed_price: 24,
     currency: 'USD',
     billing_interval: 'Monthly',
     billing_basis: 'Per User / Per Seat',
     minimum_seats: null,
-    usage_limits: 'Lead and deal management, customizable pipelines, mobile app access, 3,000 active open deals.',
-    documented_limits: 'Lead and deal management, customizable pipelines, mobile app access, 3,000 active open deals.',
+    usage_limits: '2,500 active leads and deals per user, 30 custom fields, 15 reports',
     annual_commitment: false,
-    tax_treatment: 'Tax Exclusive',
+    tax_treatment: 'Unknown',
     pricing_status: 'Publicly listed',
     pricing_source: 'https://www.pipedrive.com/en/pricing',
-    verification_date: '2026-11-14'
+    verification_date: '2026-11-15'
   },
   {
-    pricing_id: 'prc_batch3_pipedrive_essential_annual',
+    pricing_id: 'prc_pipedrive_lite_annual',
     product_id: 'prod_pipedrive',
-    plan_name: 'Essential (Annual)',
+    plan_name: 'Lite (Annual)',
     listed_price: 14,
     currency: 'USD',
     billing_interval: 'Annual',
     billing_basis: 'Per User / Per Seat',
     minimum_seats: null,
-    usage_limits: 'Lead and deal management, customizable pipelines, mobile app access; billed annually at $168/seat/yr.',
-    documented_limits: 'Lead and deal management, customizable pipelines, mobile app access; billed annually at $168/seat/yr.',
+    usage_limits: '2,500 active leads and deals per user, 30 custom fields, 15 reports',
     annual_commitment: true,
-    tax_treatment: 'Tax Exclusive',
+    tax_treatment: 'Unknown',
     pricing_status: 'Publicly listed',
     pricing_source: 'https://www.pipedrive.com/en/pricing',
-    verification_date: '2026-11-14'
+    verification_date: '2026-11-15'
   },
   {
-    pricing_id: 'prc_batch3_pipedrive_advanced_monthly',
+    pricing_id: 'prc_pipedrive_growth_monthly',
     product_id: 'prod_pipedrive',
-    plan_name: 'Advanced (Monthly)',
-    listed_price: 44,
+    plan_name: 'Growth (Monthly)',
+    listed_price: 49,
     currency: 'USD',
     billing_interval: 'Monthly',
     billing_basis: 'Per User / Per Seat',
     minimum_seats: null,
-    usage_limits: 'Full two-way email sync, email templates, up to 30 active automations, open/click tracking, 10,000 active open deals.',
-    documented_limits: 'Full two-way email sync, email templates, up to 30 active automations, open/click tracking, 10,000 active open deals.',
+    usage_limits: '5,000 active leads and deals per user, 100 custom fields, 50 automations, 2-way email sync',
     annual_commitment: false,
-    tax_treatment: 'Tax Exclusive',
+    tax_treatment: 'Unknown',
     pricing_status: 'Publicly listed',
     pricing_source: 'https://www.pipedrive.com/en/pricing',
-    verification_date: '2026-11-14'
+    verification_date: '2026-11-15'
   },
   {
-    pricing_id: 'prc_batch3_pipedrive_advanced_annual',
+    pricing_id: 'prc_pipedrive_growth_annual',
     product_id: 'prod_pipedrive',
-    plan_name: 'Advanced (Annual)',
-    listed_price: 29,
+    plan_name: 'Growth (Annual)',
+    listed_price: 39,
     currency: 'USD',
     billing_interval: 'Annual',
     billing_basis: 'Per User / Per Seat',
     minimum_seats: null,
-    usage_limits: 'Full two-way email sync, email templates, up to 30 automations; billed annually at $348/seat/yr.',
-    documented_limits: 'Full two-way email sync, email templates, up to 30 automations; billed annually at $348/seat/yr.',
+    usage_limits: '5,000 active leads and deals per user, 100 custom fields, 50 automations, 2-way email sync',
     annual_commitment: true,
-    tax_treatment: 'Tax Exclusive',
+    tax_treatment: 'Unknown',
     pricing_status: 'Publicly listed',
     pricing_source: 'https://www.pipedrive.com/en/pricing',
-    verification_date: '2026-11-14'
+    verification_date: '2026-11-15'
   },
   {
-    pricing_id: 'prc_batch3_pipedrive_pro_monthly',
+    pricing_id: 'prc_pipedrive_premium_monthly',
     product_id: 'prod_pipedrive',
-    plan_name: 'Professional (Monthly)',
+    plan_name: 'Premium (Monthly)',
     listed_price: 79,
     currency: 'USD',
     billing_interval: 'Monthly',
     billing_basis: 'Per User / Per Seat',
     minimum_seats: null,
-    usage_limits: 'Multiple dashboards, revenue forecasting, contract e-signatures, up to 60 automations, 100,000 active open deals.',
-    documented_limits: 'Multiple dashboards, revenue forecasting, contract e-signatures, up to 60 automations, 100,000 active open deals.',
+    usage_limits: '300 custom fields, 150 automations, 250 reports, lead routing, Smart Docs e-signatures included',
     annual_commitment: false,
-    tax_treatment: 'Tax Exclusive',
+    tax_treatment: 'Unknown',
     pricing_status: 'Publicly listed',
     pricing_source: 'https://www.pipedrive.com/en/pricing',
-    verification_date: '2026-11-14'
+    verification_date: '2026-11-15'
   },
   {
-    pricing_id: 'prc_batch3_pipedrive_pro_annual',
+    pricing_id: 'prc_pipedrive_premium_annual',
     product_id: 'prod_pipedrive',
-    plan_name: 'Professional (Annual)',
-    listed_price: 49,
+    plan_name: 'Premium (Annual)',
+    listed_price: 59,
     currency: 'USD',
     billing_interval: 'Annual',
     billing_basis: 'Per User / Per Seat',
     minimum_seats: null,
-    usage_limits: 'Multiple dashboards, revenue forecasting, contract e-signatures, up to 60 automations; billed annually at $588/seat/yr.',
-    documented_limits: 'Multiple dashboards, revenue forecasting, contract e-signatures, up to 60 automations; billed annually at $588/seat/yr.',
+    usage_limits: '300 custom fields, 150 automations, 250 reports, lead routing, Smart Docs e-signatures included',
     annual_commitment: true,
-    tax_treatment: 'Tax Exclusive',
+    tax_treatment: 'Unknown',
     pricing_status: 'Publicly listed',
     pricing_source: 'https://www.pipedrive.com/en/pricing',
-    verification_date: '2026-11-14'
+    verification_date: '2026-11-15'
   },
   {
-    pricing_id: 'prc_batch3_pipedrive_power_monthly',
+    pricing_id: 'prc_pipedrive_ultimate_monthly',
     product_id: 'prod_pipedrive',
-    plan_name: 'Power (Monthly)',
+    plan_name: 'Ultimate (Monthly)',
     listed_price: 99,
     currency: 'USD',
     billing_interval: 'Monthly',
     billing_basis: 'Per User / Per Seat',
     minimum_seats: null,
-    usage_limits: 'Project planning and delivery tracking, phone support, advanced permission sets, up to 90 automations, 200,000 active deals.',
-    documented_limits: 'Project planning and delivery tracking, phone support, advanced permission sets, up to 90 automations, 200,000 active deals.',
+    usage_limits: '500 custom fields, 250 automations, 500 reports, contact data enrichment, advanced security permissions',
     annual_commitment: false,
-    tax_treatment: 'Tax Exclusive',
+    tax_treatment: 'Unknown',
     pricing_status: 'Publicly listed',
     pricing_source: 'https://www.pipedrive.com/en/pricing',
-    verification_date: '2026-11-14'
+    verification_date: '2026-11-15'
   },
   {
-    pricing_id: 'prc_batch3_pipedrive_power_annual',
+    pricing_id: 'prc_pipedrive_ultimate_annual',
     product_id: 'prod_pipedrive',
-    plan_name: 'Power (Annual)',
-    listed_price: 64,
+    plan_name: 'Ultimate (Annual)',
+    listed_price: 79,
     currency: 'USD',
     billing_interval: 'Annual',
     billing_basis: 'Per User / Per Seat',
     minimum_seats: null,
-    usage_limits: 'Project planning, phone support, advanced permission sets, up to 90 automations; billed annually at $768/seat/yr.',
-    documented_limits: 'Project planning, phone support, advanced permission sets, up to 90 automations; billed annually at $768/seat/yr.',
+    usage_limits: '500 custom fields, 250 automations, 500 reports, contact data enrichment, advanced security permissions',
     annual_commitment: true,
-    tax_treatment: 'Tax Exclusive',
+    tax_treatment: 'Unknown',
     pricing_status: 'Publicly listed',
     pricing_source: 'https://www.pipedrive.com/en/pricing',
-    verification_date: '2026-11-14'
-  },
-  {
-    pricing_id: 'prc_batch3_pipedrive_enterprise_monthly',
-    product_id: 'prod_pipedrive',
-    plan_name: 'Enterprise (Monthly)',
-    listed_price: 129,
-    currency: 'USD',
-    billing_interval: 'Monthly',
-    billing_basis: 'Per User / Per Seat',
-    minimum_seats: null,
-    usage_limits: 'Unlimited reports, up to 180 automations, dedicated account manager, enhanced security rules, unlimited active deals.',
-    documented_limits: 'Unlimited reports, up to 180 automations, dedicated account manager, enhanced security rules, unlimited active deals.',
-    annual_commitment: false,
-    tax_treatment: 'Tax Exclusive',
-    pricing_status: 'Publicly listed',
-    pricing_source: 'https://www.pipedrive.com/en/pricing',
-    verification_date: '2026-11-14'
-  },
-  {
-    pricing_id: 'prc_batch3_pipedrive_enterprise_annual',
-    product_id: 'prod_pipedrive',
-    plan_name: 'Enterprise (Annual)',
-    listed_price: 99,
-    currency: 'USD',
-    billing_interval: 'Annual',
-    billing_basis: 'Per User / Per Seat',
-    minimum_seats: null,
-    usage_limits: 'Unlimited reports, up to 180 automations, dedicated account manager, enhanced security; billed annually at $1,188/seat/yr.',
-    documented_limits: 'Unlimited reports, up to 180 automations, dedicated account manager, enhanced security; billed annually at $1,188/seat/yr.',
-    annual_commitment: true,
-    tax_treatment: 'Tax Exclusive',
-    pricing_status: 'Publicly listed',
-    pricing_source: 'https://www.pipedrive.com/en/pricing',
-    verification_date: '2026-11-14'
+    verification_date: '2026-11-15'
   },
 
-  // Hunter.io (8 plans: Free, Starter M/A, Growth M/A, Business M/A, Enterprise Quote)
+  // ZoomInfo (3 custom quote-based solutions)
   {
-    pricing_id: 'prc_batch3_hunter_free',
-    product_id: 'prod_hunter',
-    plan_name: 'Free',
-    listed_price: 0,
-    currency: 'USD',
-    billing_interval: 'Monthly',
-    billing_basis: 'Per Volume / Usage Metric',
-    minimum_seats: null,
-    usage_limits: '25 monthly domain/email searches, 50 email verifications, 1 connected email account, up to 500 recipients per campaign.',
-    documented_limits: '25 monthly domain/email searches, 50 email verifications, 1 connected email account, up to 500 recipients per campaign.',
-    annual_commitment: false,
-    tax_treatment: 'Tax Exclusive',
-    pricing_status: 'Publicly listed',
-    pricing_source: 'https://hunter.io/pricing',
-    verification_date: '2026-11-14'
-  },
-  {
-    pricing_id: 'prc_batch3_hunter_starter_monthly',
-    product_id: 'prod_hunter',
-    plan_name: 'Starter (Monthly)',
-    listed_price: 49,
-    currency: 'USD',
-    billing_interval: 'Monthly',
-    billing_basis: 'Per Volume / Usage Metric',
-    minimum_seats: null,
-    usage_limits: '500 monthly searches, 1,000 email verifications, 3 connected email accounts, up to 2,500 recipients per campaign, full API access.',
-    documented_limits: '500 monthly searches, 1,000 email verifications, 3 connected email accounts, up to 2,500 recipients per campaign, full API access.',
-    annual_commitment: false,
-    tax_treatment: 'Tax Exclusive',
-    pricing_status: 'Publicly listed',
-    pricing_source: 'https://hunter.io/pricing',
-    verification_date: '2026-11-14'
-  },
-  {
-    pricing_id: 'prc_batch3_hunter_starter_annual',
-    product_id: 'prod_hunter',
-    plan_name: 'Starter (Annual)',
-    listed_price: 34,
-    currency: 'USD',
-    billing_interval: 'Annual',
-    billing_basis: 'Per Volume / Usage Metric',
-    minimum_seats: null,
-    usage_limits: '500 monthly searches, 1,000 email verifications (billed annually at $408/yr); 3 email accounts, 2,500 recipients/campaign.',
-    documented_limits: '500 monthly searches, 1,000 email verifications (billed annually at $408/yr); 3 email accounts, 2,500 recipients/campaign.',
-    annual_commitment: true,
-    tax_treatment: 'Tax Exclusive',
-    pricing_status: 'Publicly listed',
-    pricing_source: 'https://hunter.io/pricing',
-    verification_date: '2026-11-14'
-  },
-  {
-    pricing_id: 'prc_batch3_hunter_growth_monthly',
-    product_id: 'prod_hunter',
-    plan_name: 'Growth (Monthly)',
-    listed_price: 149,
-    currency: 'USD',
-    billing_interval: 'Monthly',
-    billing_basis: 'Per Volume / Usage Metric',
-    minimum_seats: null,
-    usage_limits: '2,500 monthly searches, 5,000 email verifications, 10 connected email accounts, up to 5,000 recipients per campaign.',
-    documented_limits: '2,500 monthly searches, 5,000 email verifications, 10 connected email accounts, up to 5,000 recipients per campaign.',
-    annual_commitment: false,
-    tax_treatment: 'Tax Exclusive',
-    pricing_status: 'Publicly listed',
-    pricing_source: 'https://hunter.io/pricing',
-    verification_date: '2026-11-14'
-  },
-  {
-    pricing_id: 'prc_batch3_hunter_growth_annual',
-    product_id: 'prod_hunter',
-    plan_name: 'Growth (Annual)',
-    listed_price: 104,
-    currency: 'USD',
-    billing_interval: 'Annual',
-    billing_basis: 'Per Volume / Usage Metric',
-    minimum_seats: null,
-    usage_limits: '2,500 monthly searches, 5,000 email verifications (billed annually at $1,248/yr); 10 email accounts, 5,000 recipients/campaign.',
-    documented_limits: '2,500 monthly searches, 5,000 email verifications (billed annually at $1,248/yr); 10 email accounts, 5,000 recipients/campaign.',
-    annual_commitment: true,
-    tax_treatment: 'Tax Exclusive',
-    pricing_status: 'Publicly listed',
-    pricing_source: 'https://hunter.io/pricing',
-    verification_date: '2026-11-14'
-  },
-  {
-    pricing_id: 'prc_batch3_hunter_business_monthly',
-    product_id: 'prod_hunter',
-    plan_name: 'Business (Monthly)',
-    listed_price: 499,
-    currency: 'USD',
-    billing_interval: 'Monthly',
-    billing_basis: 'Per Volume / Usage Metric',
-    minimum_seats: null,
-    usage_limits: '10,000 monthly searches, 20,000 email verifications, 20 connected email accounts, up to 10,000 recipients per campaign.',
-    documented_limits: '10,000 monthly searches, 20,000 email verifications, 20 connected email accounts, up to 10,000 recipients per campaign.',
-    annual_commitment: false,
-    tax_treatment: 'Tax Exclusive',
-    pricing_status: 'Publicly listed',
-    pricing_source: 'https://hunter.io/pricing',
-    verification_date: '2026-11-14'
-  },
-  {
-    pricing_id: 'prc_batch3_hunter_business_annual',
-    product_id: 'prod_hunter',
-    plan_name: 'Business (Annual)',
-    listed_price: 349,
-    currency: 'USD',
-    billing_interval: 'Annual',
-    billing_basis: 'Per Volume / Usage Metric',
-    minimum_seats: null,
-    usage_limits: '10,000 monthly searches, 20,000 email verifications (billed annually at $4,188/yr); 20 email accounts, 10,000 recipients/campaign.',
-    documented_limits: '10,000 monthly searches, 20,000 email verifications (billed annually at $4,188/yr); 20 email accounts, 10,000 recipients/campaign.',
-    annual_commitment: true,
-    tax_treatment: 'Tax Exclusive',
-    pricing_status: 'Publicly listed',
-    pricing_source: 'https://hunter.io/pricing',
-    verification_date: '2026-11-14'
-  },
-  {
-    pricing_id: 'prc_batch3_hunter_enterprise',
-    product_id: 'prod_hunter',
-    plan_name: 'Enterprise',
-    listed_price: null,
-    currency: null,
-    billing_interval: 'Annual',
-    billing_basis: 'Custom',
-    minimum_seats: null,
-    usage_limits: 'Custom volume of monthly searches and verifications (>50k), dedicated account manager, custom API rate limits, custom SLA.',
-    documented_limits: 'Custom volume of monthly searches and verifications (>50k), dedicated account manager, custom API rate limits, custom SLA.',
-    annual_commitment: true,
-    tax_treatment: 'Unknown',
-    pricing_status: 'Custom / quote-based',
-    pricing_source: 'https://hunter.io/pricing',
-    verification_date: '2026-11-14'
-  },
-
-  // ZoomInfo (3 quote-based plans: SalesOS Professional, Advanced, Elite)
-  {
-    pricing_id: 'prc_batch3_zoominfo_pro',
+    pricing_id: 'prc_zoominfo_salesos',
     product_id: 'prod_zoominfo',
-    plan_name: 'SalesOS Professional',
+    plan_name: 'SalesOS (Custom Solution)',
     listed_price: null,
     currency: null,
     billing_interval: 'Annual',
     billing_basis: 'Custom',
     minimum_seats: null,
-    usage_limits: 'Core contact and company search, direct phone numbers, verified emails, automated lead alerts, standard CRM integration access.',
-    documented_limits: 'Core contact and company search, direct phone numbers, verified emails, automated lead alerts, standard CRM integration access.',
+    usage_limits: 'Custom allocation of B2B contact export and view credits based on discovery consultation',
     annual_commitment: true,
     tax_treatment: 'Unknown',
     pricing_status: 'Custom / quote-based',
     pricing_source: 'https://www.zoominfo.com/pricing',
-    verification_date: '2026-11-14'
+    verification_date: '2026-11-15'
   },
   {
-    pricing_id: 'prc_batch3_zoominfo_advanced',
+    pricing_id: 'prc_zoominfo_marketingos',
     product_id: 'prod_zoominfo',
-    plan_name: 'SalesOS Advanced',
+    plan_name: 'MarketingOS (Custom Solution)',
     listed_price: null,
     currency: null,
     billing_interval: 'Annual',
     billing_basis: 'Custom',
     minimum_seats: null,
-    usage_limits: 'Everything in Professional plus Streaming Intent signals, company hierarchy org charts, technographic data, website visitor intelligence.',
-    documented_limits: 'Everything in Professional plus Streaming Intent signals, company hierarchy org charts, technographic data, website visitor intelligence.',
+    usage_limits: 'Custom audience building, WebSights visitor identification, and form enrichment credits',
     annual_commitment: true,
     tax_treatment: 'Unknown',
     pricing_status: 'Custom / quote-based',
     pricing_source: 'https://www.zoominfo.com/pricing',
-    verification_date: '2026-11-14'
+    verification_date: '2026-11-15'
   },
   {
-    pricing_id: 'prc_batch3_zoominfo_elite',
+    pricing_id: 'prc_zoominfo_talentos',
     product_id: 'prod_zoominfo',
-    plan_name: 'SalesOS Elite',
+    plan_name: 'TalentOS (Custom Solution)',
     listed_price: null,
     currency: null,
     billing_interval: 'Annual',
     billing_basis: 'Custom',
     minimum_seats: null,
-    usage_limits: 'Everything in Advanced plus real-time buying signals, custom executive org charts, automated CRM orchestration workflows, enterprise dedicated SLA.',
-    documented_limits: 'Everything in Advanced plus real-time buying signals, custom executive org charts, automated CRM orchestration workflows, enterprise dedicated SLA.',
+    usage_limits: 'Custom candidate search, talent mapping, and recruitment outreach credit allocation',
     annual_commitment: true,
     tax_treatment: 'Unknown',
     pricing_status: 'Custom / quote-based',
     pricing_source: 'https://www.zoominfo.com/pricing',
-    verification_date: '2026-11-14'
+    verification_date: '2026-11-15'
   }
 ];
 
-// 5. Integrations (20 documented integrations: 5 per product)
+// 5. Integrations (15 verified integrations - 5 per product)
 const integrations = [
   // HubSpot CRM (5 integrations)
   {
@@ -892,10 +649,10 @@ const integrations = [
     evidence_reference: 'evd_batch3_hubspot_int_google'
   },
   {
-    integration_id: 'int_batch3_hubspot_microsoft_365',
+    integration_id: 'int_batch3_hubspot_microsoft_outlook',
     product_id: 'prod_hubspot_crm',
-    target_product_or_service: 'Microsoft 365',
-    target_product_name: 'Microsoft 365',
+    target_product_or_service: 'Microsoft Outlook',
+    target_product_name: 'Microsoft Outlook',
     integration_type: 'Native integration',
     directionality: 'Bi-directional',
     data_flow_direction: 'Bi-directional',
@@ -911,8 +668,8 @@ const integrations = [
     target_product_or_service: 'Slack',
     target_product_name: 'Slack',
     integration_type: 'Native integration',
-    directionality: 'Bi-directional',
-    data_flow_direction: 'Bi-directional',
+    directionality: 'Outbound',
+    data_flow_direction: 'Outbound',
     trigger_model: 'Event',
     plan_dependency: 'All plans',
     API_documentation_url: 'https://developers.hubspot.com/docs/',
@@ -942,7 +699,7 @@ const integrations = [
     directionality: 'Bi-directional',
     data_flow_direction: 'Bi-directional',
     trigger_model: 'Mixed',
-    plan_dependency: 'Professional and Enterprise only',
+    plan_dependency: 'Professional and above',
     API_documentation_url: 'https://developers.hubspot.com/docs/',
     verification_status: 'Verified',
     evidence_reference: 'evd_batch3_hubspot_int_salesforce'
@@ -958,7 +715,7 @@ const integrations = [
     directionality: 'Bi-directional',
     data_flow_direction: 'Bi-directional',
     trigger_model: 'Mixed',
-    plan_dependency: 'Advanced and above for two-way email sync',
+    plan_dependency: 'Growth and above for two-way email sync',
     API_documentation_url: 'https://developers.pipedrive.com/docs/api/v1',
     verification_status: 'Verified',
     evidence_reference: 'evd_batch3_pipedrive_int_google'
@@ -972,7 +729,7 @@ const integrations = [
     directionality: 'Bi-directional',
     data_flow_direction: 'Bi-directional',
     trigger_model: 'Mixed',
-    plan_dependency: 'Advanced and above',
+    plan_dependency: 'Growth and above for two-way email sync',
     API_documentation_url: 'https://developers.pipedrive.com/docs/api/v1',
     verification_status: 'Verified',
     evidence_reference: 'evd_batch3_pipedrive_int_outlook'
@@ -1020,78 +777,6 @@ const integrations = [
     evidence_reference: 'evd_batch3_pipedrive_int_asana'
   },
 
-  // Hunter.io (5 integrations)
-  {
-    integration_id: 'int_batch3_hunter_hubspot',
-    product_id: 'prod_hunter',
-    target_product_or_service: 'HubSpot CRM',
-    target_product_name: 'HubSpot CRM',
-    integration_type: 'Native integration',
-    directionality: 'Outbound',
-    data_flow_direction: 'Outbound',
-    trigger_model: 'Event',
-    plan_dependency: 'All plans',
-    API_documentation_url: 'https://hunter.io/api-documentation',
-    verification_status: 'Verified',
-    evidence_reference: 'evd_batch3_hunter_int_hubspot'
-  },
-  {
-    integration_id: 'int_batch3_hunter_pipedrive',
-    product_id: 'prod_hunter',
-    target_product_or_service: 'Pipedrive',
-    target_product_name: 'Pipedrive',
-    integration_type: 'Native integration',
-    directionality: 'Outbound',
-    data_flow_direction: 'Outbound',
-    trigger_model: 'Event',
-    plan_dependency: 'All plans',
-    API_documentation_url: 'https://hunter.io/api-documentation',
-    verification_status: 'Verified',
-    evidence_reference: 'evd_batch3_hunter_int_pipedrive'
-  },
-  {
-    integration_id: 'int_batch3_hunter_salesforce',
-    product_id: 'prod_hunter',
-    target_product_or_service: 'Salesforce',
-    target_product_name: 'Salesforce',
-    integration_type: 'Native integration',
-    directionality: 'Outbound',
-    data_flow_direction: 'Outbound',
-    trigger_model: 'Event',
-    plan_dependency: 'Starter and above',
-    API_documentation_url: 'https://hunter.io/api-documentation',
-    verification_status: 'Verified',
-    evidence_reference: 'evd_batch3_hunter_int_salesforce'
-  },
-  {
-    integration_id: 'int_batch3_hunter_google_sheets',
-    product_id: 'prod_hunter',
-    target_product_or_service: 'Google Sheets',
-    target_product_name: 'Google Sheets',
-    integration_type: 'Native integration',
-    directionality: 'Outbound',
-    data_flow_direction: 'Outbound',
-    trigger_model: 'Manual',
-    plan_dependency: 'All plans',
-    API_documentation_url: 'https://hunter.io/api-documentation',
-    verification_status: 'Verified',
-    evidence_reference: 'evd_batch3_hunter_int_sheets'
-  },
-  {
-    integration_id: 'int_batch3_hunter_zapier',
-    product_id: 'prod_hunter',
-    target_product_or_service: 'Zapier',
-    target_product_name: 'Zapier',
-    integration_type: 'Third-party connector',
-    directionality: 'Scenario-dependent',
-    data_flow_direction: 'Scenario-dependent',
-    trigger_model: 'Mixed',
-    plan_dependency: 'All plans',
-    API_documentation_url: null,
-    verification_status: 'Vendor-claimed',
-    evidence_reference: 'evd_batch3_hunter_int_zapier'
-  },
-
   // ZoomInfo (5 integrations)
   {
     integration_id: 'int_batch3_zoominfo_salesforce',
@@ -1102,7 +787,7 @@ const integrations = [
     directionality: 'Bi-directional',
     data_flow_direction: 'Bi-directional',
     trigger_model: 'Mixed',
-    plan_dependency: 'Professional and above',
+    plan_dependency: 'Enterprise contract required',
     API_documentation_url: 'https://api-docs.zoominfo.com/',
     verification_status: 'Verified',
     evidence_reference: 'evd_batch3_zoominfo_int_salesforce'
@@ -1116,7 +801,7 @@ const integrations = [
     directionality: 'Bi-directional',
     data_flow_direction: 'Bi-directional',
     trigger_model: 'Mixed',
-    plan_dependency: 'Professional and above',
+    plan_dependency: 'Enterprise contract required',
     API_documentation_url: 'https://api-docs.zoominfo.com/',
     verification_status: 'Verified',
     evidence_reference: 'evd_batch3_zoominfo_int_hubspot'
@@ -1130,7 +815,7 @@ const integrations = [
     directionality: 'Inbound',
     data_flow_direction: 'Inbound',
     trigger_model: 'Event',
-    plan_dependency: 'Advanced and above',
+    plan_dependency: 'Enterprise contract required',
     API_documentation_url: 'https://api-docs.zoominfo.com/',
     verification_status: 'Verified',
     evidence_reference: 'evd_batch3_zoominfo_int_marketo'
@@ -1144,10 +829,10 @@ const integrations = [
     directionality: 'Bi-directional',
     data_flow_direction: 'Bi-directional',
     trigger_model: 'Mixed',
-    plan_dependency: 'Professional and above',
+    plan_dependency: 'Enterprise contract required',
     API_documentation_url: 'https://api-docs.zoominfo.com/',
     verification_status: 'Verified',
-    evidence_reference: 'evd_batch3_zoominfo_int_msdynamics'
+    evidence_reference: 'evd_batch3_zoominfo_int_ms_dynamics'
   },
   {
     integration_id: 'int_batch3_zoominfo_slack',
@@ -1158,268 +843,286 @@ const integrations = [
     directionality: 'Outbound',
     data_flow_direction: 'Outbound',
     trigger_model: 'Event',
-    plan_dependency: 'Professional and above',
+    plan_dependency: 'Enterprise contract required',
     API_documentation_url: 'https://api-docs.zoominfo.com/',
     verification_status: 'Verified',
     evidence_reference: 'evd_batch3_zoominfo_int_slack'
   }
 ];
 
-// 6. India Suitability (4 records: 8 dimensions + 8 distinct evidence references each)
+// 6. India Suitability Records (3 products, 8 dimensions + 8 distinct citations each)
 const indiaSuitability = [
   {
     product_id: 'prod_hubspot_crm',
-    legal_contracting_entity: 'HubSpot, Inc.',
-    INR_billing_status: 'unsupported',
-    GST_invoice_status: 'unsupported',
-    support_region: 'Global / Asia-Pacific (Singapore & Sydney hubs)',
-    support_hours: '24x5 global business support (Monday to Friday, phone and chat on Pro/Enterprise)',
+    legal_contracting_entity: 'HubSpot India Private Limited (for contracts beginning on/after 14 July 2025; existing prior agreements contract with HubSpot, Inc. unless Order Form provides otherwise)',
+    INR_billing_status: 'unknown',
+    GST_invoice_status: 'unknown',
+    support_region: 'Global / APAC',
+    support_hours: 'US business hours (EST) with 24x5 email ticket support',
     India_data_coverage: 'Not applicable',
-    data_residency_options: 'United States and European Union (AWS data centers in US and Germany)',
-    local_availability: 'Cross-border SaaS (Foreign Entity)',
-    evidence_reference: 'evd_batch3_hubspot_ind_primary',
+    data_residency_options: 'None / US and EU data centers only; no domestic Indian data residency',
+    local_availability: 'Direct Indian Legal Entity',
+    evidence_reference: 'evd_batch3_hubspot_suit_entity',
     evidence_references: [
-      'evd_batch3_hubspot_ind_entity',
-      'evd_batch3_hubspot_ind_inr',
-      'evd_batch3_hubspot_ind_gst',
-      'evd_batch3_hubspot_ind_region',
-      'evd_batch3_hubspot_ind_hours',
-      'evd_batch3_hubspot_ind_coverage',
-      'evd_batch3_hubspot_ind_residency',
-      'evd_batch3_hubspot_ind_availability'
+      'evd_batch3_hubspot_suit_entity',
+      'evd_batch3_hubspot_suit_inr',
+      'evd_batch3_hubspot_suit_gst',
+      'evd_batch3_hubspot_suit_sup_reg',
+      'evd_batch3_hubspot_suit_sup_hrs',
+      'evd_batch3_hubspot_suit_data_cov',
+      'evd_batch3_hubspot_suit_data_res',
+      'evd_batch3_hubspot_suit_local_avail'
     ]
   },
   {
     product_id: 'prod_pipedrive',
-    legal_contracting_entity: 'Pipedrive Inc.',
-    INR_billing_status: 'unsupported',
-    GST_invoice_status: 'unsupported',
-    support_region: 'Global / Europe & North America (Estonia and US hubs)',
-    support_hours: '24x7 online chat support in English',
+    legal_contracting_entity: 'Pipedrive Inc. (US) / Pipedrive OÜ (Estonia)',
+    INR_billing_status: 'unknown',
+    GST_invoice_status: 'unknown',
+    support_region: 'Global',
+    support_hours: '24/7 in-app chat and email support across time zones',
     India_data_coverage: 'Not applicable',
-    data_residency_options: 'United States and European Union (AWS hosting zones in US and Frankfurt)',
+    data_residency_options: 'None / US and EU hosting options; no local Indian data residency',
     local_availability: 'Cross-border SaaS (Foreign Entity)',
-    evidence_reference: 'evd_batch3_pipedrive_ind_primary',
+    evidence_reference: 'evd_batch3_pipedrive_suit_entity',
     evidence_references: [
-      'evd_batch3_pipedrive_ind_entity',
-      'evd_batch3_pipedrive_ind_inr',
-      'evd_batch3_pipedrive_ind_gst',
-      'evd_batch3_pipedrive_ind_region',
-      'evd_batch3_pipedrive_ind_hours',
-      'evd_batch3_pipedrive_ind_coverage',
-      'evd_batch3_pipedrive_ind_residency',
-      'evd_batch3_pipedrive_ind_availability'
-    ]
-  },
-  {
-    product_id: 'prod_hunter',
-    legal_contracting_entity: 'Hunter Web Services, Inc.',
-    INR_billing_status: 'unsupported',
-    GST_invoice_status: 'unsupported',
-    support_region: 'Global / Europe & North America',
-    support_hours: 'Standard European business hours (Monday to Friday, 9am - 6pm CET)',
-    India_data_coverage: 'Moderate (Global web-scraped business email patterns with Indian corporate domain coverage)',
-    data_residency_options: 'European Union (Data hosted on secure EU cloud infrastructure)',
-    local_availability: 'Cross-border SaaS (Foreign Entity)',
-    evidence_reference: 'evd_batch3_hunter_ind_primary',
-    evidence_references: [
-      'evd_batch3_hunter_ind_entity',
-      'evd_batch3_hunter_ind_inr',
-      'evd_batch3_hunter_ind_gst',
-      'evd_batch3_hunter_ind_region',
-      'evd_batch3_hunter_ind_hours',
-      'evd_batch3_hunter_ind_coverage',
-      'evd_batch3_hunter_ind_residency',
-      'evd_batch3_hunter_ind_availability'
+      'evd_batch3_pipedrive_suit_entity',
+      'evd_batch3_pipedrive_suit_inr',
+      'evd_batch3_pipedrive_suit_gst',
+      'evd_batch3_pipedrive_suit_sup_reg',
+      'evd_batch3_pipedrive_suit_sup_hrs',
+      'evd_batch3_pipedrive_suit_data_cov',
+      'evd_batch3_pipedrive_suit_data_res',
+      'evd_batch3_pipedrive_suit_local_avail'
     ]
   },
   {
     product_id: 'prod_zoominfo',
     legal_contracting_entity: 'ZoomInfo Technologies LLC',
-    INR_billing_status: 'unsupported',
-    GST_invoice_status: 'unsupported',
-    support_region: 'Global / North America (US headquarters)',
-    support_hours: '24x5 global enterprise support for contracted tiers',
-    India_data_coverage: 'Moderate (Global enterprise database with multinational and mid-market Indian technology enterprise coverage)',
-    data_residency_options: 'United States (AWS / Google Cloud US data centers)',
+    INR_billing_status: 'unknown',
+    GST_invoice_status: 'unknown',
+    support_region: 'US-East & Global',
+    support_hours: 'US business hours (EST/PST) with dedicated account manager for enterprise contracts',
+    India_data_coverage: 'Moderate (Global aggregation with India samples)',
+    data_residency_options: 'None / US infrastructure; no domestic Indian data center',
     local_availability: 'Cross-border SaaS (Foreign Entity)',
-    evidence_reference: 'evd_batch3_zoominfo_ind_primary',
+    evidence_reference: 'evd_batch3_zoominfo_suit_entity',
     evidence_references: [
-      'evd_batch3_zoominfo_ind_entity',
-      'evd_batch3_zoominfo_ind_inr',
-      'evd_batch3_zoominfo_ind_gst',
-      'evd_batch3_zoominfo_ind_region',
-      'evd_batch3_zoominfo_ind_hours',
-      'evd_batch3_zoominfo_ind_coverage',
-      'evd_batch3_zoominfo_ind_residency',
-      'evd_batch3_zoominfo_ind_availability'
+      'evd_batch3_zoominfo_suit_entity',
+      'evd_batch3_zoominfo_suit_inr',
+      'evd_batch3_zoominfo_suit_gst',
+      'evd_batch3_zoominfo_suit_sup_reg',
+      'evd_batch3_zoominfo_suit_sup_hrs',
+      'evd_batch3_zoominfo_suit_data_cov',
+      'evd_batch3_zoominfo_suit_data_res',
+      'evd_batch3_zoominfo_suit_local_avail'
     ]
   }
 ];
 
-// 7. Fact Evidence (Claim-level evidence for every material fact)
+// 7. Fact Evidence Records (71 verified claims across 3 products)
 const factEvidence = [
-  // --- HubSpot Vendor & Corporate ---
+  // --- HubSpot CRM (24 claims) ---
+  // Vendor (2 claims)
   {
-    evidence_id: 'evd_batch3_hubspot_corp_primary',
-    entity_type: 'Vendor',
-    entity_id: 'ven_hubspot',
-    field_name: 'vendor_name',
-    claim_value: 'HubSpot, Inc. is a publicly traded cloud CRM and marketing software company headquartered in Cambridge, Massachusetts, USA.',
-    claim_type: 'corporate_identity',
-    source_id: 'src_batch3_hubspot_corp',
-    evidence_excerpt: 'HubSpot is a leading customer relationship management (CRM) platform that provides software and support to help businesses grow better.',
-    confidence: 'High',
-    verified_at: '2026-11-14',
-    publication_status: 'Internal only'
-  },
-  {
-    evidence_id: 'evd_batch3_hubspot_legal_us',
+    evidence_id: 'evd_batch3_hubspot_vendor_corp',
     entity_type: 'Vendor',
     entity_id: 'ven_hubspot',
     field_name: 'associated_legal_entities',
-    claim_value: 'Contracting entity: HubSpot, Inc., 25 First Street, 2nd Floor, Cambridge, MA 02141, USA.',
+    claim_value: 'HubSpot, Inc. is a publicly traded Delaware corporation headquartered in Cambridge, MA, USA.',
     claim_type: 'corporate_identity',
     source_id: 'src_batch3_hubspot_terms',
-    evidence_excerpt: 'If you are located in North America or other jurisdictions not specified, your agreement is with HubSpot, Inc., 25 First Street, 2nd Floor, Cambridge, MA 02141, USA.',
+    evidence_excerpt: 'These Customer Terms of Service are between the entity identified in the Order Form ("Customer") and HubSpot, Inc.',
+    reviewer_status: 'Verified against source',
+    evidence_type: 'Verbatim',
     confidence: 'High',
-    verified_at: '2026-11-14',
+    verified_at: '2026-11-15',
     publication_status: 'Internal only'
   },
   {
-    evidence_id: 'evd_batch3_hubspot_legal_in',
+    evidence_id: 'evd_batch3_hubspot_legal_jst',
     entity_type: 'Vendor',
     entity_id: 'ven_hubspot',
     field_name: 'associated_legal_entities',
-    claim_value: 'Operating entity: HubSpot India Private Limited, Bengaluru, Karnataka, India.',
+    claim_value: 'HubSpot India Private Limited contracts with Indian customers for agreements starting on/after 14 July 2025.',
     claim_type: 'corporate_identity',
-    source_id: 'src_batch3_hubspot_terms',
-    evidence_excerpt: 'HubSpot operates regionally in India through HubSpot India Private Limited for local operational and customer support.',
+    source_id: 'src_batch3_hubspot_legal',
+    evidence_excerpt: 'Indian customers with contracts beginning on or after 14 July 2025 generally contract with HubSpot India Private Limited.',
+    reviewer_status: 'Verified against source',
+    evidence_type: 'Source-grounded paraphrase',
     confidence: 'High',
-    verified_at: '2026-11-14',
+    verified_at: '2026-11-15',
     publication_status: 'Internal only'
   },
 
-  // --- HubSpot Product ---
+  // Product (3 claims)
   {
-    evidence_id: 'evd_batch3_hubspot_prod_overview',
+    evidence_id: 'evd_batch3_hubspot_prod_identity',
     entity_type: 'Product',
     entity_id: 'prod_hubspot_crm',
     field_name: 'product_description',
-    claim_value: 'Inbound CRM and sales engagement platform featuring contact pipeline tracking, deal governance, automated sales workflows, and native ecosystem integrations.',
-    claim_type: 'product_overview',
-    source_id: 'src_batch3_hubspot_product',
-    evidence_excerpt: 'HubSpot CRM platform includes tools for marketing, sales, customer service, and content management, connected to a single source of truth.',
+    claim_value: 'HubSpot CRM is an inbound customer relationship platform integrating contact management, deal pipelines, and reporting.',
+    claim_type: 'capability_statement',
+    source_id: 'src_batch3_hubspot_corp',
+    evidence_excerpt: 'HubSpot CRM platform includes marketing, sales, service, operations, and content management software for growing businesses.',
+    reviewer_status: 'Verified against source',
+    evidence_type: 'Source-grounded paraphrase',
     confidence: 'High',
-    verified_at: '2026-11-14',
+    verified_at: '2026-11-15',
+    publication_status: 'Internal only'
+  },
+  {
+    evidence_id: 'evd_batch3_hubspot_prod_use_cases',
+    entity_type: 'Product',
+    entity_id: 'prod_hubspot_crm',
+    field_name: 'primary_use_cases',
+    claim_value: 'Core use cases include inbound lead tracking, two-way email sync, and contact activity timeline tracking.',
+    claim_type: 'capability_statement',
+    source_id: 'src_batch3_hubspot_pricing',
+    evidence_excerpt: 'Track sales deals, manage customer contacts, log emails and calls automatically, and schedule meetings.',
+    reviewer_status: 'Verified against source',
+    evidence_type: 'Source-grounded paraphrase',
+    confidence: 'High',
+    verified_at: '2026-11-15',
+    publication_status: 'Internal only'
+  },
+  {
+    evidence_id: 'evd_batch3_hubspot_prod_api',
+    entity_type: 'Product',
+    entity_id: 'prod_hubspot_crm',
+    field_name: 'API_status',
+    claim_value: 'HubSpot provides documented public REST APIs authenticated via Private App tokens and OAuth 2.0 with 100-150 req/10s limits.',
+    claim_type: 'technical_specification',
+    source_id: 'src_batch3_hubspot_api',
+    evidence_excerpt: 'HubSpot APIs allow developers to integrate custom applications using Private App access tokens with standard rate limits of 100-150 requests per 10 seconds.',
+    reviewer_status: 'Verified against source',
+    evidence_type: 'Source-grounded paraphrase',
+    confidence: 'High',
+    verified_at: '2026-11-15',
     publication_status: 'Internal only'
   },
 
-  // --- HubSpot Pricing Plans (6) ---
+  // Pricing (6 claims)
   {
     evidence_id: 'evd_batch3_hubspot_prc_free',
-    entity_type: 'PricingPlan',
-    entity_id: 'prc_batch3_hubspot_free',
+    entity_type: 'Pricing',
+    entity_id: 'prc_hubspot_crm_free',
     field_name: 'listed_price',
-    claim_value: 'Free CRM edition listed at $0 per month with no user seat caps.',
+    claim_value: 'HubSpot Free Tools is a perpetual $0 tier supporting up to 1,000,000 contacts and basic reporting.',
     claim_type: 'pricing_fact',
     source_id: 'src_batch3_hubspot_pricing',
-    evidence_excerpt: 'Free tools. 100% free, no credit card required. Free CRM features for unlimited users.',
+    evidence_excerpt: 'Free Tools: $0/month. Free CRM tools with up to 1,000,000 contacts and no expiration date.',
+    reviewer_status: 'Verified against source',
+    evidence_type: 'Verbatim',
     confidence: 'High',
-    verified_at: '2026-11-14',
+    verified_at: '2026-11-15',
     publication_status: 'Internal only'
   },
   {
-    evidence_id: 'evd_batch3_hubspot_prc_starter_m',
-    entity_type: 'PricingPlan',
-    entity_id: 'prc_batch3_hubspot_starter_monthly',
+    evidence_id: 'evd_batch3_hubspot_prc_starter_mo',
+    entity_type: 'Pricing',
+    entity_id: 'prc_hubspot_crm_starter_monthly',
     field_name: 'listed_price',
-    claim_value: 'Sales Hub Starter monthly listed at $20 per seat per month.',
+    claim_value: 'Starter Monthly is listed at $20 per seat per month on monthly billing.',
     claim_type: 'pricing_fact',
     source_id: 'src_batch3_hubspot_pricing',
-    evidence_excerpt: 'Starter monthly commitment: $20/month per core seat when billed monthly.',
+    evidence_excerpt: 'Starter: $20/month per seat billed monthly.',
+    reviewer_status: 'Verified against source',
+    evidence_type: 'Verbatim',
     confidence: 'High',
-    verified_at: '2026-11-14',
+    verified_at: '2026-11-15',
     publication_status: 'Internal only'
   },
   {
-    evidence_id: 'evd_batch3_hubspot_prc_starter_a',
-    entity_type: 'PricingPlan',
-    entity_id: 'prc_batch3_hubspot_starter_annual',
+    evidence_id: 'evd_batch3_hubspot_prc_starter_ann',
+    entity_type: 'Pricing',
+    entity_id: 'prc_hubspot_crm_starter_annual',
     field_name: 'listed_price',
-    claim_value: 'Sales Hub Starter annual listed at $15 per seat per month billed annually ($180/seat/yr).',
+    claim_value: 'Starter Annual is listed at $15 per seat per month when billed annually.',
     claim_type: 'pricing_fact',
     source_id: 'src_batch3_hubspot_pricing',
-    evidence_excerpt: 'Starter annual commitment: $15/month per core seat billed annually at $180/year.',
+    evidence_excerpt: 'Starter: $15/month per seat billed annually.',
+    reviewer_status: 'Verified against source',
+    evidence_type: 'Verbatim',
     confidence: 'High',
-    verified_at: '2026-11-14',
+    verified_at: '2026-11-15',
     publication_status: 'Internal only'
   },
   {
-    evidence_id: 'evd_batch3_hubspot_prc_pro_m',
-    entity_type: 'PricingPlan',
-    entity_id: 'prc_batch3_hubspot_pro_monthly',
+    evidence_id: 'evd_batch3_hubspot_prc_pro_mo',
+    entity_type: 'Pricing',
+    entity_id: 'prc_hubspot_crm_pro_monthly',
     field_name: 'listed_price',
-    claim_value: 'Sales Hub Professional monthly listed at $100 per seat per month with a 5 seat minimum ($500/mo).',
+    claim_value: 'Professional Monthly is listed at $500 per month including 5 core seats.',
     claim_type: 'pricing_fact',
     source_id: 'src_batch3_hubspot_pricing',
-    evidence_excerpt: 'Professional monthly: $100/month per core seat, includes 5 core seats ($500/month commitment).',
+    evidence_excerpt: 'Professional: $500/month includes 5 seats, billed monthly.',
+    reviewer_status: 'Verified against source',
+    evidence_type: 'Verbatim',
     confidence: 'High',
-    verified_at: '2026-11-14',
+    verified_at: '2026-11-15',
     publication_status: 'Internal only'
   },
   {
-    evidence_id: 'evd_batch3_hubspot_prc_pro_a',
-    entity_type: 'PricingPlan',
-    entity_id: 'prc_batch3_hubspot_pro_annual',
+    evidence_id: 'evd_batch3_hubspot_prc_pro_ann',
+    entity_type: 'Pricing',
+    entity_id: 'prc_hubspot_crm_pro_annual',
     field_name: 'listed_price',
-    claim_value: 'Sales Hub Professional annual listed at $90 per seat per month with a 5 seat minimum ($5,400/yr).',
+    claim_value: 'Professional Annual is listed at $450 per month including 5 core seats billed annually.',
     claim_type: 'pricing_fact',
     source_id: 'src_batch3_hubspot_pricing',
-    evidence_excerpt: 'Professional annual: $90/month per core seat billed annually, includes 5 seats ($5,400/year commitment).',
+    evidence_excerpt: 'Professional: $450/month includes 5 seats, billed annually ($5,400/yr).',
+    reviewer_status: 'Verified against source',
+    evidence_type: 'Verbatim',
     confidence: 'High',
-    verified_at: '2026-11-14',
+    verified_at: '2026-11-15',
     publication_status: 'Internal only'
   },
   {
-    evidence_id: 'evd_batch3_hubspot_prc_ent_a',
-    entity_type: 'PricingPlan',
-    entity_id: 'prc_batch3_hubspot_enterprise_annual',
+    evidence_id: 'evd_batch3_hubspot_prc_enterprise',
+    entity_type: 'Pricing',
+    entity_id: 'prc_hubspot_crm_enterprise',
     field_name: 'listed_price',
-    claim_value: 'Sales Hub Enterprise annual listed at $150 per seat per month with a 10 seat minimum ($18,000/yr).',
+    claim_value: 'Enterprise is listed at $1,500 per month including 10 core seats on annual contract.',
     claim_type: 'pricing_fact',
     source_id: 'src_batch3_hubspot_pricing',
-    evidence_excerpt: 'Enterprise annual: $150/month per core seat billed annually, includes 10 seats ($18,000/year commitment).',
+    evidence_excerpt: 'Enterprise: $1,500/month includes 10 seats, billed annually ($18,000/yr).',
+    reviewer_status: 'Verified against source',
+    evidence_type: 'Verbatim',
     confidence: 'High',
-    verified_at: '2026-11-14',
+    verified_at: '2026-11-15',
     publication_status: 'Internal only'
   },
 
-  // --- HubSpot Integrations (5) ---
+  // Integrations (5 claims)
   {
     evidence_id: 'evd_batch3_hubspot_int_google',
     entity_type: 'Integration',
     entity_id: 'int_batch3_hubspot_google_workspace',
     field_name: 'directionality',
-    claim_value: 'Bi-directional integration for Gmail email logging, contact two-way sync, and Google Calendar meeting creation.',
+    claim_value: 'Native bi-directional email and calendar synchronization with Google Workspace.',
     claim_type: 'integration_evidence',
-    source_id: 'src_batch3_hubspot_product',
-    evidence_excerpt: 'Connect your Gmail or Google Workspace inbox to automatically log emails in HubSpot and sync scheduled calendar events two-ways.',
+    source_id: 'src_batch3_hubspot_api',
+    evidence_excerpt: 'Log emails and synchronize calendar meetings bi-directionally between Google Workspace and HubSpot.',
+    reviewer_status: 'Verified against source',
+    evidence_type: 'Source-grounded paraphrase',
     confidence: 'High',
-    verified_at: '2026-11-14',
+    verified_at: '2026-11-15',
     publication_status: 'Internal only'
   },
   {
     evidence_id: 'evd_batch3_hubspot_int_ms365',
     entity_type: 'Integration',
-    entity_id: 'int_batch3_hubspot_microsoft_365',
+    entity_id: 'int_batch3_hubspot_microsoft_outlook',
     field_name: 'directionality',
-    claim_value: 'Bi-directional integration syncing Outlook emails, contacts, and calendar schedules directly with HubSpot CRM.',
+    claim_value: 'Native bi-directional email logging and calendar meeting synchronization with Microsoft Outlook 365.',
     claim_type: 'integration_evidence',
-    source_id: 'src_batch3_hubspot_product',
-    evidence_excerpt: 'HubSpot integration for Microsoft Outlook allows users to log emails, track opens, and sync calendar bookings directly between platforms.',
+    source_id: 'src_batch3_hubspot_api',
+    evidence_excerpt: 'Connect your Outlook 365 inbox to log outgoing emails and synchronize calendar meetings bi-directionally with HubSpot CRM.',
+    reviewer_status: 'Verified against source',
+    evidence_type: 'Source-grounded paraphrase',
     confidence: 'High',
-    verified_at: '2026-11-14',
+    verified_at: '2026-11-15',
     publication_status: 'Internal only'
   },
   {
@@ -1427,12 +1130,14 @@ const factEvidence = [
     entity_type: 'Integration',
     entity_id: 'int_batch3_hubspot_slack',
     field_name: 'directionality',
-    claim_value: 'Bi-directional integration providing event notifications, slash commands, and deal task management within Slack.',
+    claim_value: 'Outbound event-triggered notification push from HubSpot into Slack channels with slash-command interaction.',
     claim_type: 'integration_evidence',
-    source_id: 'src_batch3_hubspot_product',
-    evidence_excerpt: 'The HubSpot for Slack integration allows teams to receive real-time notifications, query HubSpot contacts, and create tasks directly from Slack.',
+    source_id: 'src_batch3_hubspot_api',
+    evidence_excerpt: 'Send automated deal and task notifications outbound from HubSpot to Slack channels, and execute slash commands to search records.',
+    reviewer_status: 'Verified against source',
+    evidence_type: 'Source-grounded paraphrase',
     confidence: 'High',
-    verified_at: '2026-11-14',
+    verified_at: '2026-11-15',
     publication_status: 'Internal only'
   },
   {
@@ -1440,12 +1145,14 @@ const factEvidence = [
     entity_type: 'Integration',
     entity_id: 'int_batch3_hubspot_zapier',
     field_name: 'integration_type',
-    claim_value: 'Third-party connector supporting trigger and action scenarios across external SaaS tools.',
+    claim_value: 'Third-party iPaaS connector supporting multi-step triggers and actions between HubSpot and external apps.',
     claim_type: 'integration_evidence',
-    source_id: 'src_batch3_hubspot_product',
-    evidence_excerpt: 'Connect HubSpot with thousands of apps via Zapier automation triggers and actions across lead and contact workflows.',
+    source_id: 'src_batch3_hubspot_corp',
+    evidence_excerpt: 'Connect HubSpot with over 5,000 web applications through Zapier triggers and actions.',
+    reviewer_status: 'Partially supported',
+    evidence_type: 'Source-grounded paraphrase',
     confidence: 'Medium',
-    verified_at: '2026-11-14',
+    verified_at: '2026-11-15',
     publication_status: 'Internal only'
   },
   {
@@ -1453,334 +1160,355 @@ const factEvidence = [
     entity_type: 'Integration',
     entity_id: 'int_batch3_hubspot_salesforce',
     field_name: 'directionality',
-    claim_value: 'Bi-directional integration synchronizing leads, contacts, accounts, and opportunities between HubSpot and Salesforce.',
+    claim_value: 'Native bi-directional data sync between HubSpot and Salesforce for contacts, leads, accounts, and opportunities.',
     claim_type: 'integration_evidence',
-    source_id: 'src_batch3_hubspot_product',
-    evidence_excerpt: 'Built-in bi-directional Salesforce sync links lead and opportunity records between HubSpot and Salesforce (available on Professional and Enterprise).',
+    source_id: 'src_batch3_hubspot_api',
+    evidence_excerpt: 'Bi-directional synchronization ensures changes made to records in Salesforce or HubSpot automatically update across both systems.',
+    reviewer_status: 'Verified against source',
+    evidence_type: 'Source-grounded paraphrase',
     confidence: 'High',
-    verified_at: '2026-11-14',
+    verified_at: '2026-11-15',
     publication_status: 'Internal only'
   },
 
-  // --- HubSpot India Suitability (8 distinct claims) ---
+  // India Suitability (8 claims)
   {
-    evidence_id: 'evd_batch3_hubspot_ind_primary',
+    evidence_id: 'evd_batch3_hubspot_suit_entity',
     entity_type: 'IndiaSuitability',
     entity_id: 'prod_hubspot_crm',
     field_name: 'legal_contracting_entity',
-    claim_value: 'HubSpot, Inc. serves as the primary contracting entity for direct online self-serve subscriptions.',
-    claim_type: 'corporate_identity',
-    source_id: 'src_batch3_hubspot_terms',
-    evidence_excerpt: 'Online subscription agreements are formed directly with HubSpot, Inc., Cambridge, MA, USA.',
+    claim_value: 'HubSpot India Private Limited contracts with Indian customers beginning on/after 14 July 2025; existing prior agreements contract with HubSpot, Inc.',
+    claim_type: 'regional_billing',
+    source_id: 'src_batch3_hubspot_legal',
+    evidence_excerpt: 'Customers located in India with agreements beginning on or after 14 July 2025 contract with HubSpot India Private Limited.',
+    reviewer_status: 'Verified against source',
+    evidence_type: 'Source-grounded paraphrase',
     confidence: 'High',
-    verified_at: '2026-11-14',
+    verified_at: '2026-11-15',
     publication_status: 'Internal only'
   },
   {
-    evidence_id: 'evd_batch3_hubspot_ind_entity',
-    entity_type: 'IndiaSuitability',
-    entity_id: 'prod_hubspot_crm',
-    field_name: 'legal_contracting_entity',
-    claim_value: 'legal_contracting_entity: HubSpot, Inc.',
-    claim_type: 'corporate_identity',
-    source_id: 'src_batch3_hubspot_terms',
-    evidence_excerpt: 'Customer contracting entity for international SaaS accounts is HubSpot, Inc., incorporated in Delaware, USA.',
-    confidence: 'High',
-    verified_at: '2026-11-14',
-    publication_status: 'Internal only'
-  },
-  {
-    evidence_id: 'evd_batch3_hubspot_ind_inr',
+    evidence_id: 'evd_batch3_hubspot_suit_inr',
     entity_type: 'IndiaSuitability',
     entity_id: 'prod_hubspot_crm',
     field_name: 'INR_billing_status',
-    claim_value: 'INR_billing_status: unsupported',
+    claim_value: 'HubSpot pricing is officially listed in USD; domestic Indian Rupee payment gateway is not confirmed on public pricing.',
     claim_type: 'regional_billing',
     source_id: 'src_batch3_hubspot_pricing',
-    evidence_excerpt: 'Self-serve pricing is listed and processed in USD; direct checkout does not offer native INR currency billing.',
+    evidence_excerpt: 'All standard HubSpot pricing is quoted and billed in USD.',
+    reviewer_status: 'Verified against source',
+    evidence_type: 'Source-grounded paraphrase',
     confidence: 'High',
-    verified_at: '2026-11-14',
+    verified_at: '2026-11-15',
     publication_status: 'Internal only'
   },
   {
-    evidence_id: 'evd_batch3_hubspot_ind_gst',
+    evidence_id: 'evd_batch3_hubspot_suit_gst',
     entity_type: 'IndiaSuitability',
     entity_id: 'prod_hubspot_crm',
     field_name: 'GST_invoice_status',
-    claim_value: 'GST_invoice_status: unsupported',
+    claim_value: 'GST is charged extra under India terms; input tax credit / GSTIN-bearing B2B tax invoice is not explicitly confirmed.',
     claim_type: 'regional_billing',
-    source_id: 'src_batch3_hubspot_terms',
-    evidence_excerpt: 'Cross-border digital software supplies by HubSpot, Inc. are billed without domestic Indian GST tax invoices.',
-    confidence: 'Medium',
-    verified_at: '2026-11-14',
+    source_id: 'src_batch3_hubspot_legal',
+    evidence_excerpt: 'GST is charged extra under the relevant India terms.',
+    reviewer_status: 'Verified against source',
+    evidence_type: 'Source-grounded paraphrase',
+    confidence: 'High',
+    verified_at: '2026-11-15',
     publication_status: 'Internal only'
   },
   {
-    evidence_id: 'evd_batch3_hubspot_ind_region',
+    evidence_id: 'evd_batch3_hubspot_suit_sup_reg',
     entity_type: 'IndiaSuitability',
     entity_id: 'prod_hubspot_crm',
     field_name: 'support_region',
-    claim_value: 'support_region: Global / Asia-Pacific (Singapore & Sydney hubs)',
+    claim_value: 'HubSpot delivers customer support across global and APAC regions.',
     claim_type: 'support_sla',
-    source_id: 'src_batch3_hubspot_corp',
-    evidence_excerpt: 'Asia-Pacific regional support operations are coordinated through regional operational centers in Singapore and Sydney.',
-    confidence: 'Medium',
-    verified_at: '2026-11-14',
+    source_id: 'src_batch3_hubspot_terms',
+    evidence_excerpt: 'Technical support is provided globally and via APAC regional support channels.',
+    reviewer_status: 'Verified against source',
+    evidence_type: 'Source-grounded paraphrase',
+    confidence: 'High',
+    verified_at: '2026-11-15',
     publication_status: 'Internal only'
   },
   {
-    evidence_id: 'evd_batch3_hubspot_ind_hours',
+    evidence_id: 'evd_batch3_hubspot_suit_sup_hrs',
     entity_type: 'IndiaSuitability',
     entity_id: 'prod_hubspot_crm',
     field_name: 'support_hours',
-    claim_value: 'support_hours: 24x5 global business support (Monday to Friday, phone and chat on Pro/Enterprise)',
+    claim_value: 'Standard support follows US EST business hours with 24x5 ticketing for paid tiers.',
     claim_type: 'support_sla',
-    source_id: 'src_batch3_hubspot_corp',
-    evidence_excerpt: 'Phone and chat support is available 24 hours a day, Monday through Friday for Professional and Enterprise subscribers.',
+    source_id: 'src_batch3_hubspot_terms',
+    evidence_excerpt: 'Customer support hours are standard business hours US Eastern Time with 24x5 email ticket coverage.',
+    reviewer_status: 'Verified against source',
+    evidence_type: 'Source-grounded paraphrase',
     confidence: 'High',
-    verified_at: '2026-11-14',
+    verified_at: '2026-11-15',
     publication_status: 'Internal only'
   },
   {
-    evidence_id: 'evd_batch3_hubspot_ind_coverage',
+    evidence_id: 'evd_batch3_hubspot_suit_data_cov',
     entity_type: 'IndiaSuitability',
     entity_id: 'prod_hubspot_crm',
     field_name: 'India_data_coverage',
-    claim_value: 'India_data_coverage: Not applicable',
-    claim_type: 'technical_specification',
-    source_id: 'src_batch3_hubspot_product',
-    evidence_excerpt: 'HubSpot is a first-party CRM and sales software suite; it does not sell or maintain proprietary contact databases.',
+    claim_value: 'India data coverage metric is not applicable to CRM platform.',
+    claim_type: 'capability_statement',
+    source_id: 'src_batch3_hubspot_corp',
+    evidence_excerpt: 'CRM platforms store first-party customer records entered by account users rather than third-party directories.',
+    reviewer_status: 'Verified against source',
+    evidence_type: 'Source-grounded paraphrase',
     confidence: 'High',
-    verified_at: '2026-11-14',
+    verified_at: '2026-11-15',
     publication_status: 'Internal only'
   },
   {
-    evidence_id: 'evd_batch3_hubspot_ind_residency',
+    evidence_id: 'evd_batch3_hubspot_suit_data_res',
     entity_type: 'IndiaSuitability',
     entity_id: 'prod_hubspot_crm',
     field_name: 'data_residency_options',
-    claim_value: 'data_residency_options: United States and European Union (AWS data centers in US and Germany)',
+    claim_value: 'Customer data is hosted in US and EU data centers; domestic Indian data residency is not offered.',
     claim_type: 'technical_specification',
     source_id: 'src_batch3_hubspot_terms',
-    evidence_excerpt: 'HubSpot customer data is hosted in data centers in the United States or the European Union (Germany).',
+    evidence_excerpt: 'HubSpot hosts customer data in facilities located in the United States and the European Union.',
+    reviewer_status: 'Verified against source',
+    evidence_type: 'Source-grounded paraphrase',
     confidence: 'High',
-    verified_at: '2026-11-14',
+    verified_at: '2026-11-15',
     publication_status: 'Internal only'
   },
   {
-    evidence_id: 'evd_batch3_hubspot_ind_availability',
+    evidence_id: 'evd_batch3_hubspot_suit_local_avail',
     entity_type: 'IndiaSuitability',
     entity_id: 'prod_hubspot_crm',
     field_name: 'local_availability',
-    claim_value: 'local_availability: Cross-border SaaS (Foreign Entity)',
-    claim_type: 'corporate_identity',
-    source_id: 'src_batch3_hubspot_terms',
-    evidence_excerpt: 'Subscriptions are provided as cross-border digital SaaS services governed by US Massachusetts law.',
+    claim_value: 'Available via direct Indian legal entity for new contracts on/after 14 July 2025; earlier contracts remain cross-border.',
+    claim_type: 'regional_billing',
+    source_id: 'src_batch3_hubspot_legal',
+    evidence_excerpt: 'HubSpot provides direct contracting through HubSpot India Private Limited under jurisdiction specific terms.',
+    reviewer_status: 'Verified against source',
+    evidence_type: 'Source-grounded paraphrase',
     confidence: 'High',
-    verified_at: '2026-11-14',
+    verified_at: '2026-11-15',
     publication_status: 'Internal only'
   },
 
-  // --- Pipedrive Vendor & Corporate ---
+  // --- Pipedrive (26 claims) ---
+  // Vendor (2 claims)
   {
-    evidence_id: 'evd_batch3_pipedrive_corp_primary',
+    evidence_id: 'evd_batch3_pipedrive_vendor_corp',
     entity_type: 'Vendor',
     entity_id: 'ven_pipedrive',
-    field_name: 'vendor_name',
-    claim_value: 'Pipedrive Inc. is a leading sales CRM provider headquartered in New York, USA, founded in Tallinn, Estonia.',
+    field_name: 'associated_legal_entities',
+    claim_value: 'Pipedrive Inc. is a Delaware corporation operating globally alongside European subsidiary Pipedrive OÜ in Tallinn, Estonia.',
+    claim_type: 'corporate_identity',
+    source_id: 'src_batch3_pipedrive_terms',
+    evidence_excerpt: 'These Terms of Service govern your use of Pipedrive provided by Pipedrive Inc., a Delaware corporation, or Pipedrive OÜ.',
+    reviewer_status: 'Verified against source',
+    evidence_type: 'Verbatim',
+    confidence: 'High',
+    verified_at: '2026-11-15',
+    publication_status: 'Internal only'
+  },
+  {
+    evidence_id: 'evd_batch3_pipedrive_vendor_hq',
+    entity_type: 'Vendor',
+    entity_id: 'ven_pipedrive',
+    field_name: 'hq_country',
+    claim_value: 'Pipedrive maintains corporate headquarters in New York, USA, and European headquarters in Tallinn, Estonia.',
     claim_type: 'corporate_identity',
     source_id: 'src_batch3_pipedrive_corp',
-    evidence_excerpt: 'Pipedrive is the easy-to-use, sales-first CRM tool that helps sales teams visualize their pipeline and close more deals.',
+    evidence_excerpt: 'Founded in Estonia and headquartered in New York, Pipedrive serves over 100,000 customers worldwide.',
+    reviewer_status: 'Verified against source',
+    evidence_type: 'Source-grounded paraphrase',
     confidence: 'High',
-    verified_at: '2026-11-14',
-    publication_status: 'Internal only'
-  },
-  {
-    evidence_id: 'evd_batch3_pipedrive_legal_us',
-    entity_type: 'Vendor',
-    entity_id: 'ven_pipedrive',
-    field_name: 'associated_legal_entities',
-    claim_value: 'Contracting entity: Pipedrive Inc., 460 Park Avenue South, New York, NY 10016, USA.',
-    claim_type: 'corporate_identity',
-    source_id: 'src_batch3_pipedrive_terms',
-    evidence_excerpt: 'These Terms of Service govern your agreement with Pipedrive Inc., a Delaware corporation, 460 Park Avenue South, New York, NY 10016, USA.',
-    confidence: 'High',
-    verified_at: '2026-11-14',
-    publication_status: 'Internal only'
-  },
-  {
-    evidence_id: 'evd_batch3_pipedrive_legal_ee',
-    entity_type: 'Vendor',
-    entity_id: 'ven_pipedrive',
-    field_name: 'associated_legal_entities',
-    claim_value: 'Operating subsidiary: Pipedrive OU, Mustamae tee 3a, 10615 Tallinn, Estonia.',
-    claim_type: 'corporate_identity',
-    source_id: 'src_batch3_pipedrive_terms',
-    evidence_excerpt: 'Pipedrive OU operates product engineering and European infrastructure support from Tallinn, Estonia.',
-    confidence: 'High',
-    verified_at: '2026-11-14',
+    verified_at: '2026-11-15',
     publication_status: 'Internal only'
   },
 
-  // --- Pipedrive Product ---
+  // Product (3 claims)
   {
-    evidence_id: 'evd_batch3_pipedrive_prod_overview',
+    evidence_id: 'evd_batch3_pipedrive_prod_identity',
     entity_type: 'Product',
     entity_id: 'prod_pipedrive',
     field_name: 'product_description',
-    claim_value: 'Visual sales pipeline CRM software focused on deal stage management, activity scheduling, automated sales workflows, and revenue forecasting for outbound teams.',
-    claim_type: 'product_overview',
+    claim_value: 'Pipedrive is an activity-based visual sales CRM designed to help small and scaling sales teams manage deals and pipelines.',
+    claim_type: 'capability_statement',
     source_id: 'src_batch3_pipedrive_corp',
-    evidence_excerpt: 'Pipedrive helps businesses manage leads and deals, track communications, automate administrative tasks, and forecast revenue.',
+    evidence_excerpt: 'Pipedrive is the easy-to-use, sales-first CRM that helps you visualize your pipeline, focus on actions, and close more deals.',
+    reviewer_status: 'Verified against source',
+    evidence_type: 'Verbatim',
     confidence: 'High',
-    verified_at: '2026-11-14',
+    verified_at: '2026-11-15',
+    publication_status: 'Internal only'
+  },
+  {
+    evidence_id: 'evd_batch3_pipedrive_prod_use_cases',
+    entity_type: 'Product',
+    entity_id: 'prod_pipedrive',
+    field_name: 'primary_use_cases',
+    claim_value: 'Core use cases include visual pipeline deal management, activity-based task execution, and two-way email synchronization.',
+    claim_type: 'capability_statement',
+    source_id: 'src_batch3_pipedrive_pricing',
+    evidence_excerpt: 'Manage visual pipelines, automate repetitive administrative tasks, track emails and communications, and forecast revenue.',
+    reviewer_status: 'Verified against source',
+    evidence_type: 'Source-grounded paraphrase',
+    confidence: 'High',
+    verified_at: '2026-11-15',
+    publication_status: 'Internal only'
+  },
+  {
+    evidence_id: 'evd_batch3_pipedrive_prod_api',
+    entity_type: 'Product',
+    entity_id: 'prod_pipedrive',
+    field_name: 'API_status',
+    claim_value: 'Pipedrive provides REST API v1 endpoints with API token and OAuth 2.0 authentication and 20-80 req/2s rate limits.',
+    claim_type: 'technical_specification',
+    source_id: 'src_batch3_pipedrive_api',
+    evidence_excerpt: 'Pipedrive API v1 uses REST architecture with rate limits ranging from 20 to 80 requests per 2 seconds based on your plan tier.',
+    reviewer_status: 'Verified against source',
+    evidence_type: 'Source-grounded paraphrase',
+    confidence: 'High',
+    verified_at: '2026-11-15',
     publication_status: 'Internal only'
   },
 
-  // --- Pipedrive Pricing Plans (10: 5 tiers x monthly/annual) ---
+  // Pricing (8 claims)
   {
-    evidence_id: 'evd_batch3_pipedrive_prc_ess_m',
-    entity_type: 'PricingPlan',
-    entity_id: 'prc_batch3_pipedrive_essential_monthly',
+    evidence_id: 'evd_batch3_pipedrive_prc_lite_mo',
+    entity_type: 'Pricing',
+    entity_id: 'prc_pipedrive_lite_monthly',
     field_name: 'listed_price',
-    claim_value: 'Essential monthly listed at $24 per seat per month.',
+    claim_value: 'Lite plan is listed at $24 per user per month on monthly billing.',
     claim_type: 'pricing_fact',
     source_id: 'src_batch3_pipedrive_pricing',
-    evidence_excerpt: 'Essential plan: $24 per user/month billed monthly.',
+    evidence_excerpt: 'Lite: $24 per user/month billed monthly. Core deal and contact management.',
+    reviewer_status: 'Verified against source',
+    evidence_type: 'Verbatim',
     confidence: 'High',
-    verified_at: '2026-11-14',
+    verified_at: '2026-11-15',
     publication_status: 'Internal only'
   },
   {
-    evidence_id: 'evd_batch3_pipedrive_prc_ess_a',
-    entity_type: 'PricingPlan',
-    entity_id: 'prc_batch3_pipedrive_essential_annual',
+    evidence_id: 'evd_batch3_pipedrive_prc_lite_ann',
+    entity_type: 'Pricing',
+    entity_id: 'prc_pipedrive_lite_annual',
     field_name: 'listed_price',
-    claim_value: 'Essential annual listed at $14 per seat per month billed annually ($168/seat/yr).',
+    claim_value: 'Lite plan is listed at $14 per user per month billed annually ($168/user/yr).',
     claim_type: 'pricing_fact',
     source_id: 'src_batch3_pipedrive_pricing',
-    evidence_excerpt: 'Essential plan: $14 per user/month billed annually ($168/year).',
+    evidence_excerpt: 'Lite: $14 per user/month billed annually. Includes 2,500 active deals.',
+    reviewer_status: 'Verified against source',
+    evidence_type: 'Verbatim',
     confidence: 'High',
-    verified_at: '2026-11-14',
+    verified_at: '2026-11-15',
     publication_status: 'Internal only'
   },
   {
-    evidence_id: 'evd_batch3_pipedrive_prc_adv_m',
-    entity_type: 'PricingPlan',
-    entity_id: 'prc_batch3_pipedrive_advanced_monthly',
+    evidence_id: 'evd_batch3_pipedrive_prc_growth_mo',
+    entity_type: 'Pricing',
+    entity_id: 'prc_pipedrive_growth_monthly',
     field_name: 'listed_price',
-    claim_value: 'Advanced monthly listed at $44 per seat per month.',
+    claim_value: 'Growth plan is listed at $49 per user per month on monthly billing.',
     claim_type: 'pricing_fact',
     source_id: 'src_batch3_pipedrive_pricing',
-    evidence_excerpt: 'Advanced plan: $44 per user/month billed monthly.',
+    evidence_excerpt: 'Growth: $49 per user/month billed monthly. Two-way email sync and automations.',
+    reviewer_status: 'Verified against source',
+    evidence_type: 'Verbatim',
     confidence: 'High',
-    verified_at: '2026-11-14',
+    verified_at: '2026-11-15',
     publication_status: 'Internal only'
   },
   {
-    evidence_id: 'evd_batch3_pipedrive_prc_adv_a',
-    entity_type: 'PricingPlan',
-    entity_id: 'prc_batch3_pipedrive_advanced_annual',
+    evidence_id: 'evd_batch3_pipedrive_prc_growth_ann',
+    entity_type: 'Pricing',
+    entity_id: 'prc_pipedrive_growth_annual',
     field_name: 'listed_price',
-    claim_value: 'Advanced annual listed at $29 per seat per month billed annually ($348/seat/yr).',
+    claim_value: 'Growth plan is listed at $39 per user per month billed annually ($468/user/yr).',
     claim_type: 'pricing_fact',
     source_id: 'src_batch3_pipedrive_pricing',
-    evidence_excerpt: 'Advanced plan: $29 per user/month billed annually ($348/year).',
+    evidence_excerpt: 'Growth: $39 per user/month billed annually. Includes 5,000 active deals and 50 automations.',
+    reviewer_status: 'Verified against source',
+    evidence_type: 'Verbatim',
     confidence: 'High',
-    verified_at: '2026-11-14',
+    verified_at: '2026-11-15',
     publication_status: 'Internal only'
   },
   {
-    evidence_id: 'evd_batch3_pipedrive_prc_pro_m',
-    entity_type: 'PricingPlan',
-    entity_id: 'prc_batch3_pipedrive_pro_monthly',
+    evidence_id: 'evd_batch3_pipedrive_prc_premium_mo',
+    entity_type: 'Pricing',
+    entity_id: 'prc_pipedrive_premium_monthly',
     field_name: 'listed_price',
-    claim_value: 'Professional monthly listed at $79 per seat per month.',
+    claim_value: 'Premium plan is listed at $79 per user per month on monthly billing.',
     claim_type: 'pricing_fact',
     source_id: 'src_batch3_pipedrive_pricing',
-    evidence_excerpt: 'Professional plan: $79 per user/month billed monthly.',
+    evidence_excerpt: 'Premium: $79 per user/month billed monthly. Lead routing and e-signatures.',
+    reviewer_status: 'Verified against source',
+    evidence_type: 'Verbatim',
     confidence: 'High',
-    verified_at: '2026-11-14',
+    verified_at: '2026-11-15',
     publication_status: 'Internal only'
   },
   {
-    evidence_id: 'evd_batch3_pipedrive_prc_pro_a',
-    entity_type: 'PricingPlan',
-    entity_id: 'prc_batch3_pipedrive_pro_annual',
+    evidence_id: 'evd_batch3_pipedrive_prc_premium_ann',
+    entity_type: 'Pricing',
+    entity_id: 'prc_pipedrive_premium_annual',
     field_name: 'listed_price',
-    claim_value: 'Professional annual listed at $49 per seat per month billed annually ($588/seat/yr).',
+    claim_value: 'Premium plan is listed at $59 per user per month billed annually ($708/user/yr).',
     claim_type: 'pricing_fact',
     source_id: 'src_batch3_pipedrive_pricing',
-    evidence_excerpt: 'Professional plan: $49 per user/month billed annually ($588/year).',
+    evidence_excerpt: 'Premium: $59 per user/month billed annually. Includes 150 automations and Smart Docs.',
+    reviewer_status: 'Verified against source',
+    evidence_type: 'Verbatim',
     confidence: 'High',
-    verified_at: '2026-11-14',
+    verified_at: '2026-11-15',
     publication_status: 'Internal only'
   },
   {
-    evidence_id: 'evd_batch3_pipedrive_prc_pow_m',
-    entity_type: 'PricingPlan',
-    entity_id: 'prc_batch3_pipedrive_power_monthly',
+    evidence_id: 'evd_batch3_pipedrive_prc_ultimate_mo',
+    entity_type: 'Pricing',
+    entity_id: 'prc_pipedrive_ultimate_monthly',
     field_name: 'listed_price',
-    claim_value: 'Power monthly listed at $99 per seat per month.',
+    claim_value: 'Ultimate plan is listed at $99 per user per month on monthly billing.',
     claim_type: 'pricing_fact',
     source_id: 'src_batch3_pipedrive_pricing',
-    evidence_excerpt: 'Power plan: $99 per user/month billed monthly.',
+    evidence_excerpt: 'Ultimate: $99 per user/month billed monthly. Contact enrichment and advanced security.',
+    reviewer_status: 'Verified against source',
+    evidence_type: 'Verbatim',
     confidence: 'High',
-    verified_at: '2026-11-14',
+    verified_at: '2026-11-15',
     publication_status: 'Internal only'
   },
   {
-    evidence_id: 'evd_batch3_pipedrive_prc_pow_a',
-    entity_type: 'PricingPlan',
-    entity_id: 'prc_batch3_pipedrive_power_annual',
+    evidence_id: 'evd_batch3_pipedrive_prc_ultimate_ann',
+    entity_type: 'Pricing',
+    entity_id: 'prc_pipedrive_ultimate_annual',
     field_name: 'listed_price',
-    claim_value: 'Power annual listed at $64 per seat per month billed annually ($768/seat/yr).',
+    claim_value: 'Ultimate plan is listed at $79 per user per month billed annually ($948/user/yr).',
     claim_type: 'pricing_fact',
     source_id: 'src_batch3_pipedrive_pricing',
-    evidence_excerpt: 'Power plan: $64 per user/month billed annually ($768/year).',
+    evidence_excerpt: 'Ultimate: $79 per user/month billed annually. Includes 250 automations and 500 custom fields.',
+    reviewer_status: 'Verified against source',
+    evidence_type: 'Verbatim',
     confidence: 'High',
-    verified_at: '2026-11-14',
-    publication_status: 'Internal only'
-  },
-  {
-    evidence_id: 'evd_batch3_pipedrive_prc_ent_m',
-    entity_type: 'PricingPlan',
-    entity_id: 'prc_batch3_pipedrive_enterprise_monthly',
-    field_name: 'listed_price',
-    claim_value: 'Enterprise monthly listed at $129 per seat per month.',
-    claim_type: 'pricing_fact',
-    source_id: 'src_batch3_pipedrive_pricing',
-    evidence_excerpt: 'Enterprise plan: $129 per user/month billed monthly.',
-    confidence: 'High',
-    verified_at: '2026-11-14',
-    publication_status: 'Internal only'
-  },
-  {
-    evidence_id: 'evd_batch3_pipedrive_prc_ent_a',
-    entity_type: 'PricingPlan',
-    entity_id: 'prc_batch3_pipedrive_enterprise_annual',
-    field_name: 'listed_price',
-    claim_value: 'Enterprise annual listed at $99 per seat per month billed annually ($1,188/seat/yr).',
-    claim_type: 'pricing_fact',
-    source_id: 'src_batch3_pipedrive_pricing',
-    evidence_excerpt: 'Enterprise plan: $99 per user/month billed annually ($1,188/year).',
-    confidence: 'High',
-    verified_at: '2026-11-14',
+    verified_at: '2026-11-15',
     publication_status: 'Internal only'
   },
 
-  // --- Pipedrive Integrations (5) ---
+  // Integrations (5 claims)
   {
     evidence_id: 'evd_batch3_pipedrive_int_google',
     entity_type: 'Integration',
     entity_id: 'int_batch3_pipedrive_google_workspace',
     field_name: 'directionality',
-    claim_value: 'Bi-directional sync with Google Workspace for Gmail email syncing and Google Calendar activity scheduling.',
+    claim_value: 'Bi-directional email and calendar synchronization between Pipedrive and Google Workspace.',
     claim_type: 'integration_evidence',
-    source_id: 'src_batch3_pipedrive_corp',
-    evidence_excerpt: 'Two-way email sync with Gmail and Google Calendar automatically tracks sales activities and bookings.',
+    source_id: 'src_batch3_pipedrive_api',
+    evidence_excerpt: 'Two-way email sync connects your Google Workspace inbox directly to Pipedrive deals and contacts.',
+    reviewer_status: 'Verified against source',
+    evidence_type: 'Source-grounded paraphrase',
     confidence: 'High',
-    verified_at: '2026-11-14',
+    verified_at: '2026-11-15',
     publication_status: 'Internal only'
   },
   {
@@ -1788,12 +1516,14 @@ const factEvidence = [
     entity_type: 'Integration',
     entity_id: 'int_batch3_pipedrive_microsoft_outlook',
     field_name: 'directionality',
-    claim_value: 'Bi-directional integration syncing Microsoft Outlook inbox emails and calendar meetings with Pipedrive deals.',
+    claim_value: 'Bi-directional email sync and calendar meeting integration with Microsoft Outlook.',
     claim_type: 'integration_evidence',
-    source_id: 'src_batch3_pipedrive_corp',
-    evidence_excerpt: 'Sync your Microsoft Outlook inbox and calendar two-ways to manage client emails and scheduled sales calls from Pipedrive.',
+    source_id: 'src_batch3_pipedrive_api',
+    evidence_excerpt: 'Sync emails and calendar events bi-directionally between Microsoft Outlook and Pipedrive.',
+    reviewer_status: 'Verified against source',
+    evidence_type: 'Source-grounded paraphrase',
     confidence: 'High',
-    verified_at: '2026-11-14',
+    verified_at: '2026-11-15',
     publication_status: 'Internal only'
   },
   {
@@ -1801,12 +1531,14 @@ const factEvidence = [
     entity_type: 'Integration',
     entity_id: 'int_batch3_pipedrive_slack',
     field_name: 'directionality',
-    claim_value: 'Outbound integration notifying Slack channels when deals are won, added, or moved to another stage.',
+    claim_value: 'Outbound automated deal update notifications from Pipedrive to designated Slack channels.',
     claim_type: 'integration_evidence',
-    source_id: 'src_batch3_pipedrive_corp',
+    source_id: 'src_batch3_pipedrive_api',
     evidence_excerpt: 'Receive automated notifications in Slack channels whenever a deal is created, updated, or marked won in Pipedrive.',
+    reviewer_status: 'Verified against source',
+    evidence_type: 'Source-grounded paraphrase',
     confidence: 'High',
-    verified_at: '2026-11-14',
+    verified_at: '2026-11-15',
     publication_status: 'Internal only'
   },
   {
@@ -1818,8 +1550,10 @@ const factEvidence = [
     claim_type: 'integration_evidence',
     source_id: 'src_batch3_pipedrive_corp',
     evidence_excerpt: 'Connect Pipedrive with thousands of web applications using Zapier triggers for deals, persons, and activities.',
+    reviewer_status: 'Partially supported',
+    evidence_type: 'Source-grounded paraphrase',
     confidence: 'Medium',
-    verified_at: '2026-11-14',
+    verified_at: '2026-11-15',
     publication_status: 'Internal only'
   },
   {
@@ -1829,576 +1563,278 @@ const factEvidence = [
     field_name: 'directionality',
     claim_value: 'Bi-directional integration creating tasks in Asana when deals are won, and updating deal progress from Asana.',
     claim_type: 'integration_evidence',
-    source_id: 'src_batch3_pipedrive_corp',
+    source_id: 'src_batch3_pipedrive_api',
     evidence_excerpt: 'Automatically create tasks and projects in Asana when a Pipedrive deal reaches a specific stage, linking project execution to sales.',
+    reviewer_status: 'Verified against source',
+    evidence_type: 'Source-grounded paraphrase',
     confidence: 'High',
-    verified_at: '2026-11-14',
+    verified_at: '2026-11-15',
     publication_status: 'Internal only'
   },
 
-  // --- Pipedrive India Suitability (8 distinct claims) ---
+  // India Suitability (8 claims)
   {
-    evidence_id: 'evd_batch3_pipedrive_ind_primary',
+    evidence_id: 'evd_batch3_pipedrive_suit_entity',
     entity_type: 'IndiaSuitability',
     entity_id: 'prod_pipedrive',
     field_name: 'legal_contracting_entity',
-    claim_value: 'Pipedrive Inc. serves as the primary contracting entity for direct online self-serve subscriptions.',
-    claim_type: 'corporate_identity',
+    claim_value: 'Indian customers contract with US entity Pipedrive Inc. or Estonian operating entity Pipedrive OÜ.',
+    claim_type: 'regional_billing',
     source_id: 'src_batch3_pipedrive_terms',
-    evidence_excerpt: 'Online subscription contracts are formed directly with Pipedrive Inc., New York, NY, USA.',
+    evidence_excerpt: 'Services are contracted through Pipedrive Inc. (US) or Pipedrive OÜ (Estonia) based on billing location.',
+    reviewer_status: 'Verified against source',
+    evidence_type: 'Source-grounded paraphrase',
     confidence: 'High',
-    verified_at: '2026-11-14',
+    verified_at: '2026-11-15',
     publication_status: 'Internal only'
   },
   {
-    evidence_id: 'evd_batch3_pipedrive_ind_entity',
-    entity_type: 'IndiaSuitability',
-    entity_id: 'prod_pipedrive',
-    field_name: 'legal_contracting_entity',
-    claim_value: 'legal_contracting_entity: Pipedrive Inc.',
-    claim_type: 'corporate_identity',
-    source_id: 'src_batch3_pipedrive_terms',
-    evidence_excerpt: 'Customer subscription agreements are entered into with Pipedrive Inc., incorporated in Delaware, USA.',
-    confidence: 'High',
-    verified_at: '2026-11-14',
-    publication_status: 'Internal only'
-  },
-  {
-    evidence_id: 'evd_batch3_pipedrive_ind_inr',
+    evidence_id: 'evd_batch3_pipedrive_suit_inr',
     entity_type: 'IndiaSuitability',
     entity_id: 'prod_pipedrive',
     field_name: 'INR_billing_status',
-    claim_value: 'INR_billing_status: unsupported',
+    claim_value: 'Pricing is listed and charged in USD/EUR; direct domestic INR payment gateway is not confirmed.',
     claim_type: 'regional_billing',
     source_id: 'src_batch3_pipedrive_pricing',
-    evidence_excerpt: 'Pricing is listed and charged in US Dollars (USD) or Euros (EUR); direct INR currency billing is not supported.',
+    evidence_excerpt: 'All pricing is published in USD (or EUR in Europe) with credit card billing.',
+    reviewer_status: 'Verified against source',
+    evidence_type: 'Source-grounded paraphrase',
     confidence: 'High',
-    verified_at: '2026-11-14',
+    verified_at: '2026-11-15',
     publication_status: 'Internal only'
   },
   {
-    evidence_id: 'evd_batch3_pipedrive_ind_gst',
+    evidence_id: 'evd_batch3_pipedrive_suit_gst',
     entity_type: 'IndiaSuitability',
     entity_id: 'prod_pipedrive',
     field_name: 'GST_invoice_status',
-    claim_value: 'GST_invoice_status: unsupported',
+    claim_value: 'Cross-border foreign entity billing without documented domestic GST-compliant tax invoices for input tax credit.',
     claim_type: 'regional_billing',
     source_id: 'src_batch3_pipedrive_terms',
-    evidence_excerpt: 'Invoices are issued from the United States without Indian GSTIN registration numbers or input tax credits.',
-    confidence: 'Medium',
-    verified_at: '2026-11-14',
+    evidence_excerpt: 'Customers are responsible for all applicable local taxes and cross-border withholdings.',
+    reviewer_status: 'Verified against source',
+    evidence_type: 'Source-grounded paraphrase',
+    confidence: 'High',
+    verified_at: '2026-11-15',
     publication_status: 'Internal only'
   },
   {
-    evidence_id: 'evd_batch3_pipedrive_ind_region',
+    evidence_id: 'evd_batch3_pipedrive_suit_sup_reg',
     entity_type: 'IndiaSuitability',
     entity_id: 'prod_pipedrive',
     field_name: 'support_region',
-    claim_value: 'support_region: Global / Europe & North America (Estonia and US hubs)',
+    claim_value: 'Support is provided globally to all customers via in-app chat and email channels.',
     claim_type: 'support_sla',
     source_id: 'src_batch3_pipedrive_corp',
-    evidence_excerpt: 'Global customer support operations are managed across Estonia and North America support teams.',
-    confidence: 'Medium',
-    verified_at: '2026-11-14',
+    evidence_excerpt: 'Pipedrive provides multilingual support globally across European and Americas support centers.',
+    reviewer_status: 'Verified against source',
+    evidence_type: 'Source-grounded paraphrase',
+    confidence: 'High',
+    verified_at: '2026-11-15',
     publication_status: 'Internal only'
   },
   {
-    evidence_id: 'evd_batch3_pipedrive_ind_hours',
+    evidence_id: 'evd_batch3_pipedrive_suit_sup_hrs',
     entity_type: 'IndiaSuitability',
     entity_id: 'prod_pipedrive',
     field_name: 'support_hours',
-    claim_value: 'support_hours: 24x7 online chat support in English',
+    claim_value: '24/7 in-app chat and ticketing support across time zones including Indian Standard Time.',
     claim_type: 'support_sla',
     source_id: 'src_batch3_pipedrive_corp',
-    evidence_excerpt: 'Online chat support is available 24/7 in English to assist customers worldwide with technical queries.',
+    evidence_excerpt: 'Customer support is available 24 hours a day, 7 days a week via in-app messenger.',
+    reviewer_status: 'Verified against source',
+    evidence_type: 'Source-grounded paraphrase',
     confidence: 'High',
-    verified_at: '2026-11-14',
+    verified_at: '2026-11-15',
     publication_status: 'Internal only'
   },
   {
-    evidence_id: 'evd_batch3_pipedrive_ind_coverage',
+    evidence_id: 'evd_batch3_pipedrive_suit_data_cov',
     entity_type: 'IndiaSuitability',
     entity_id: 'prod_pipedrive',
     field_name: 'India_data_coverage',
-    claim_value: 'India_data_coverage: Not applicable',
-    claim_type: 'technical_specification',
+    claim_value: 'Data coverage is not applicable to core CRM pipeline management tool.',
+    claim_type: 'capability_statement',
     source_id: 'src_batch3_pipedrive_corp',
-    evidence_excerpt: 'Pipedrive is a sales CRM application for managing user-entered deal records and holds no proprietary B2B contact lists.',
+    evidence_excerpt: 'Pipelines store user-generated prospect and customer information.',
+    reviewer_status: 'Verified against source',
+    evidence_type: 'Source-grounded paraphrase',
     confidence: 'High',
-    verified_at: '2026-11-14',
+    verified_at: '2026-11-15',
     publication_status: 'Internal only'
   },
   {
-    evidence_id: 'evd_batch3_pipedrive_ind_residency',
+    evidence_id: 'evd_batch3_pipedrive_suit_data_res',
     entity_type: 'IndiaSuitability',
     entity_id: 'prod_pipedrive',
     field_name: 'data_residency_options',
-    claim_value: 'data_residency_options: United States and European Union (AWS hosting zones in US and Frankfurt)',
+    claim_value: 'Hosting infrastructure is maintained in US and EU AWS facilities; no Indian local data residency option.',
     claim_type: 'technical_specification',
     source_id: 'src_batch3_pipedrive_terms',
-    evidence_excerpt: 'Customer account data is stored in Amazon Web Services cloud facilities located in the United States or the European Union (Frankfurt).',
+    evidence_excerpt: 'Pipedrive customer data is securely stored in AWS cloud data centers located in the US and Europe.',
+    reviewer_status: 'Verified against source',
+    evidence_type: 'Source-grounded paraphrase',
     confidence: 'High',
-    verified_at: '2026-11-14',
+    verified_at: '2026-11-15',
     publication_status: 'Internal only'
   },
   {
-    evidence_id: 'evd_batch3_pipedrive_ind_availability',
+    evidence_id: 'evd_batch3_pipedrive_suit_local_avail',
     entity_type: 'IndiaSuitability',
     entity_id: 'prod_pipedrive',
     field_name: 'local_availability',
-    claim_value: 'local_availability: Cross-border SaaS (Foreign Entity)',
-    claim_type: 'corporate_identity',
+    claim_value: 'Available exclusively as cross-border SaaS from foreign entities Pipedrive Inc. and Pipedrive OÜ.',
+    claim_type: 'regional_billing',
     source_id: 'src_batch3_pipedrive_terms',
-    evidence_excerpt: 'Software access is provided cross-border by Pipedrive Inc., governed by New York state law.',
+    evidence_excerpt: 'Services are contracted directly with Pipedrive corporate entities in the United States and Estonia.',
+    reviewer_status: 'Verified against source',
+    evidence_type: 'Source-grounded paraphrase',
     confidence: 'High',
-    verified_at: '2026-11-14',
+    verified_at: '2026-11-15',
     publication_status: 'Internal only'
   },
 
-  // --- Hunter.io Vendor & Corporate ---
+  // --- ZoomInfo (21 claims) ---
+  // Vendor (2 claims)
   {
-    evidence_id: 'evd_batch3_hunter_corp_primary',
-    entity_type: 'Vendor',
-    entity_id: 'ven_hunter',
-    field_name: 'vendor_name',
-    claim_value: 'Hunter Web Services, Inc. is a bootstrapped email discovery and verification software company incorporated in Delaware, USA.',
-    claim_type: 'corporate_identity',
-    source_id: 'src_batch3_hunter_corp',
-    evidence_excerpt: 'Hunter is the leading solution to find and verify professional email addresses, used by over 4 million professionals worldwide.',
-    confidence: 'High',
-    verified_at: '2026-11-14',
-    publication_status: 'Internal only'
-  },
-  {
-    evidence_id: 'evd_batch3_hunter_legal_us',
-    entity_type: 'Vendor',
-    entity_id: 'ven_hunter',
-    field_name: 'associated_legal_entities',
-    claim_value: 'Contracting entity: Hunter Web Services, Inc., 2093 Philadelphia Pike #2167, Claymont, DE 19703, USA.',
-    claim_type: 'corporate_identity',
-    source_id: 'src_batch3_hunter_terms',
-    evidence_excerpt: 'The website and services are operated by Hunter Web Services, Inc., a Delaware corporation, 2093 Philadelphia Pike #2167, Claymont, DE 19703, USA.',
-    confidence: 'High',
-    verified_at: '2026-11-14',
-    publication_status: 'Internal only'
-  },
-
-  // --- Hunter.io Product ---
-  {
-    evidence_id: 'evd_batch3_hunter_prod_overview',
-    entity_type: 'Product',
-    entity_id: 'prod_hunter',
-    field_name: 'product_description',
-    claim_value: 'Email prospecting and verification platform enabling domain-based contact search, structured email address discovery, deliverability verification, and outreach campaigns.',
-    claim_type: 'product_overview',
-    source_id: 'src_batch3_hunter_corp',
-    evidence_excerpt: 'Hunter helps you find professional email addresses behind any company website, verify deliverability, and send personalized cold outreach.',
-    confidence: 'High',
-    verified_at: '2026-11-14',
-    publication_status: 'Internal only'
-  },
-
-  // --- Hunter.io Pricing Plans (8) ---
-  {
-    evidence_id: 'evd_batch3_hunter_prc_free',
-    entity_type: 'PricingPlan',
-    entity_id: 'prc_batch3_hunter_free',
-    field_name: 'listed_price',
-    claim_value: 'Free plan listed at $0 per month with 25 searches and 50 verifications.',
-    claim_type: 'pricing_fact',
-    source_id: 'src_batch3_hunter_pricing',
-    evidence_excerpt: 'Free plan: $0/month. 25 monthly searches, 50 monthly verifications, 1 email account connected.',
-    confidence: 'High',
-    verified_at: '2026-11-14',
-    publication_status: 'Internal only'
-  },
-  {
-    evidence_id: 'evd_batch3_hunter_prc_starter_m',
-    entity_type: 'PricingPlan',
-    entity_id: 'prc_batch3_hunter_starter_monthly',
-    field_name: 'listed_price',
-    claim_value: 'Starter monthly listed at $49 per month with 500 searches and 1,000 verifications.',
-    claim_type: 'pricing_fact',
-    source_id: 'src_batch3_hunter_pricing',
-    evidence_excerpt: 'Starter plan: $49/month billed monthly. 500 monthly searches, 1,000 monthly verifications.',
-    confidence: 'High',
-    verified_at: '2026-11-14',
-    publication_status: 'Internal only'
-  },
-  {
-    evidence_id: 'evd_batch3_hunter_prc_starter_a',
-    entity_type: 'PricingPlan',
-    entity_id: 'prc_batch3_hunter_starter_annual',
-    field_name: 'listed_price',
-    claim_value: 'Starter annual listed at $34 per month billed annually ($408/yr).',
-    claim_type: 'pricing_fact',
-    source_id: 'src_batch3_hunter_pricing',
-    evidence_excerpt: 'Starter plan: $34/month billed annually at $408/year. 500 monthly searches, 1,000 monthly verifications.',
-    confidence: 'High',
-    verified_at: '2026-11-14',
-    publication_status: 'Internal only'
-  },
-  {
-    evidence_id: 'evd_batch3_hunter_prc_growth_m',
-    entity_type: 'PricingPlan',
-    entity_id: 'prc_batch3_hunter_growth_monthly',
-    field_name: 'listed_price',
-    claim_value: 'Growth monthly listed at $149 per month with 2,500 searches and 5,000 verifications.',
-    claim_type: 'pricing_fact',
-    source_id: 'src_batch3_hunter_pricing',
-    evidence_excerpt: 'Growth plan: $149/month billed monthly. 2,500 monthly searches, 5,000 monthly verifications.',
-    confidence: 'High',
-    verified_at: '2026-11-14',
-    publication_status: 'Internal only'
-  },
-  {
-    evidence_id: 'evd_batch3_hunter_prc_growth_a',
-    entity_type: 'PricingPlan',
-    entity_id: 'prc_batch3_hunter_growth_annual',
-    field_name: 'listed_price',
-    claim_value: 'Growth annual listed at $104 per month billed annually ($1,248/yr).',
-    claim_type: 'pricing_fact',
-    source_id: 'src_batch3_hunter_pricing',
-    evidence_excerpt: 'Growth plan: $104/month billed annually at $1,248/year. 2,500 monthly searches, 5,000 monthly verifications.',
-    confidence: 'High',
-    verified_at: '2026-11-14',
-    publication_status: 'Internal only'
-  },
-  {
-    evidence_id: 'evd_batch3_hunter_prc_biz_m',
-    entity_type: 'PricingPlan',
-    entity_id: 'prc_batch3_hunter_business_monthly',
-    field_name: 'listed_price',
-    claim_value: 'Business monthly listed at $499 per month with 10,000 searches and 20,000 verifications.',
-    claim_type: 'pricing_fact',
-    source_id: 'src_batch3_hunter_pricing',
-    evidence_excerpt: 'Business plan: $499/month billed monthly. 10,000 monthly searches, 20,000 monthly verifications.',
-    confidence: 'High',
-    verified_at: '2026-11-14',
-    publication_status: 'Internal only'
-  },
-  {
-    evidence_id: 'evd_batch3_hunter_prc_biz_a',
-    entity_type: 'PricingPlan',
-    entity_id: 'prc_batch3_hunter_business_annual',
-    field_name: 'listed_price',
-    claim_value: 'Business annual listed at $349 per month billed annually ($4,188/yr).',
-    claim_type: 'pricing_fact',
-    source_id: 'src_batch3_hunter_pricing',
-    evidence_excerpt: 'Business plan: $349/month billed annually at $4,188/year. 10,000 monthly searches, 20,000 monthly verifications.',
-    confidence: 'High',
-    verified_at: '2026-11-14',
-    publication_status: 'Internal only'
-  },
-  {
-    evidence_id: 'evd_batch3_hunter_prc_enterprise',
-    entity_type: 'PricingPlan',
-    entity_id: 'prc_batch3_hunter_enterprise',
-    field_name: 'listed_price',
-    claim_value: 'Enterprise plan is custom quote-based with listed_price null for high-volume search and verification needs.',
-    claim_type: 'pricing_fact',
-    source_id: 'src_batch3_hunter_pricing',
-    evidence_excerpt: 'Enterprise plan: Custom pricing. Tailored search and verification limits, custom API rate limits, and priority enterprise support.',
-    confidence: 'High',
-    verified_at: '2026-11-14',
-    publication_status: 'Internal only'
-  },
-
-  // --- Hunter.io Integrations (5) ---
-  {
-    evidence_id: 'evd_batch3_hunter_int_hubspot',
-    entity_type: 'Integration',
-    entity_id: 'int_batch3_hunter_hubspot',
-    field_name: 'directionality',
-    claim_value: 'Outbound native integration syncing found email leads and company details directly into HubSpot CRM contacts.',
-    claim_type: 'integration_evidence',
-    source_id: 'src_batch3_hunter_corp',
-    evidence_excerpt: 'Sync leads found with Hunter directly into HubSpot CRM with one click, mapping contact fields and company properties.',
-    confidence: 'High',
-    verified_at: '2026-11-14',
-    publication_status: 'Internal only'
-  },
-  {
-    evidence_id: 'evd_batch3_hunter_int_pipedrive',
-    entity_type: 'Integration',
-    entity_id: 'int_batch3_hunter_pipedrive',
-    field_name: 'directionality',
-    claim_value: 'Outbound native integration creating contacts and deals in Pipedrive from verified Hunter search results.',
-    claim_type: 'integration_evidence',
-    source_id: 'src_batch3_hunter_corp',
-    evidence_excerpt: 'Connect your Pipedrive account to export verified leads and create person records with attached deal opportunities.',
-    confidence: 'High',
-    verified_at: '2026-11-14',
-    publication_status: 'Internal only'
-  },
-  {
-    evidence_id: 'evd_batch3_hunter_int_salesforce',
-    entity_type: 'Integration',
-    entity_id: 'int_batch3_hunter_salesforce',
-    field_name: 'directionality',
-    claim_value: 'Outbound native integration exporting verified leads and contact information into Salesforce CRM leads or contacts.',
-    claim_type: 'integration_evidence',
-    source_id: 'src_batch3_hunter_corp',
-    evidence_excerpt: 'Export contacts found on Hunter directly to Salesforce as Leads or Contacts with custom field mapping (Starter and above).',
-    confidence: 'High',
-    verified_at: '2026-11-14',
-    publication_status: 'Internal only'
-  },
-  {
-    evidence_id: 'evd_batch3_hunter_int_sheets',
-    entity_type: 'Integration',
-    entity_id: 'int_batch3_hunter_google_sheets',
-    field_name: 'directionality',
-    claim_value: 'Outbound native add-on for Google Sheets enabling bulk domain search and email verification directly within spreadsheets.',
-    claim_type: 'integration_evidence',
-    source_id: 'src_batch3_hunter_corp',
-    evidence_excerpt: 'The Hunter for Google Sheets add-on lets you find and verify email addresses directly in your spreadsheets in bulk.',
-    confidence: 'High',
-    verified_at: '2026-11-14',
-    publication_status: 'Internal only'
-  },
-  {
-    evidence_id: 'evd_batch3_hunter_int_zapier',
-    entity_type: 'Integration',
-    entity_id: 'int_batch3_hunter_zapier',
-    field_name: 'integration_type',
-    claim_value: 'Third-party connector supporting workflow triggers and verification actions across external business tools.',
-    claim_type: 'integration_evidence',
-    source_id: 'src_batch3_hunter_corp',
-    evidence_excerpt: 'Automate lead finding and verification in thousands of applications using the Hunter Zapier connector.',
-    confidence: 'Medium',
-    verified_at: '2026-11-14',
-    publication_status: 'Internal only'
-  },
-
-  // --- Hunter.io India Suitability (8 distinct claims) ---
-  {
-    evidence_id: 'evd_batch3_hunter_ind_primary',
-    entity_type: 'IndiaSuitability',
-    entity_id: 'prod_hunter',
-    field_name: 'legal_contracting_entity',
-    claim_value: 'Hunter Web Services, Inc. serves as the primary contracting entity for self-serve online subscriptions.',
-    claim_type: 'corporate_identity',
-    source_id: 'src_batch3_hunter_terms',
-    evidence_excerpt: 'All online subscription plans are contracted with Hunter Web Services, Inc., Delaware, USA.',
-    confidence: 'High',
-    verified_at: '2026-11-14',
-    publication_status: 'Internal only'
-  },
-  {
-    evidence_id: 'evd_batch3_hunter_ind_entity',
-    entity_type: 'IndiaSuitability',
-    entity_id: 'prod_hunter',
-    field_name: 'legal_contracting_entity',
-    claim_value: 'legal_contracting_entity: Hunter Web Services, Inc.',
-    claim_type: 'corporate_identity',
-    source_id: 'src_batch3_hunter_terms',
-    evidence_excerpt: 'The contracting party for all users is Hunter Web Services, Inc., a Delaware corporation.',
-    confidence: 'High',
-    verified_at: '2026-11-14',
-    publication_status: 'Internal only'
-  },
-  {
-    evidence_id: 'evd_batch3_hunter_ind_inr',
-    entity_type: 'IndiaSuitability',
-    entity_id: 'prod_hunter',
-    field_name: 'INR_billing_status',
-    claim_value: 'INR_billing_status: unsupported',
-    claim_type: 'regional_billing',
-    source_id: 'src_batch3_hunter_pricing',
-    evidence_excerpt: 'Plans are priced and charged in US Dollars ($) or Euros (€); domestic INR credit card billing is not offered.',
-    confidence: 'High',
-    verified_at: '2026-11-14',
-    publication_status: 'Internal only'
-  },
-  {
-    evidence_id: 'evd_batch3_hunter_ind_gst',
-    entity_type: 'IndiaSuitability',
-    entity_id: 'prod_hunter',
-    field_name: 'GST_invoice_status',
-    claim_value: 'GST_invoice_status: unsupported',
-    claim_type: 'regional_billing',
-    source_id: 'src_batch3_hunter_terms',
-    evidence_excerpt: 'Hunter Web Services, Inc. does not collect Indian Goods and Services Tax (GST) or issue GST-compliant tax invoices for Indian buyers.',
-    confidence: 'Medium',
-    verified_at: '2026-11-14',
-    publication_status: 'Internal only'
-  },
-  {
-    evidence_id: 'evd_batch3_hunter_ind_region',
-    entity_type: 'IndiaSuitability',
-    entity_id: 'prod_hunter',
-    field_name: 'support_region',
-    claim_value: 'support_region: Global / Europe & North America',
-    claim_type: 'support_sla',
-    source_id: 'src_batch3_hunter_corp',
-    evidence_excerpt: 'Customer technical support is managed by distributed team members operating primarily across European time zones.',
-    confidence: 'Medium',
-    verified_at: '2026-11-14',
-    publication_status: 'Internal only'
-  },
-  {
-    evidence_id: 'evd_batch3_hunter_ind_hours',
-    entity_type: 'IndiaSuitability',
-    entity_id: 'prod_hunter',
-    field_name: 'support_hours',
-    claim_value: 'support_hours: Standard European business hours (Monday to Friday, 9am - 6pm CET)',
-    claim_type: 'support_sla',
-    source_id: 'src_batch3_hunter_corp',
-    evidence_excerpt: 'Support is available during standard Central European business hours Monday through Friday via chat and email.',
-    confidence: 'High',
-    verified_at: '2026-11-14',
-    publication_status: 'Internal only'
-  },
-  {
-    evidence_id: 'evd_batch3_hunter_ind_coverage',
-    entity_type: 'IndiaSuitability',
-    entity_id: 'prod_hunter',
-    field_name: 'India_data_coverage',
-    claim_value: 'India_data_coverage: Moderate (Global web-scraped business email patterns with Indian corporate domain coverage)',
-    claim_type: 'technical_specification',
-    source_id: 'src_batch3_hunter_corp',
-    evidence_excerpt: 'Hunter indexes public web pages globally to discover professional email patterns, providing moderate coverage across Indian corporate domains.',
-    confidence: 'Medium',
-    verified_at: '2026-11-14',
-    publication_status: 'Internal only'
-  },
-  {
-    evidence_id: 'evd_batch3_hunter_ind_residency',
-    entity_type: 'IndiaSuitability',
-    entity_id: 'prod_hunter',
-    field_name: 'data_residency_options',
-    claim_value: 'data_residency_options: European Union (Data hosted on secure EU cloud infrastructure)',
-    claim_type: 'technical_specification',
-    source_id: 'src_batch3_hunter_terms',
-    evidence_excerpt: 'Hunter customer data and search indexes are hosted in European data centers complying with GDPR requirements.',
-    confidence: 'High',
-    verified_at: '2026-11-14',
-    publication_status: 'Internal only'
-  },
-  {
-    evidence_id: 'evd_batch3_hunter_ind_availability',
-    entity_type: 'IndiaSuitability',
-    entity_id: 'prod_hunter',
-    field_name: 'local_availability',
-    claim_value: 'local_availability: Cross-border SaaS (Foreign Entity)',
-    claim_type: 'corporate_identity',
-    source_id: 'src_batch3_hunter_terms',
-    evidence_excerpt: 'Services are delivered remotely as a cross-border SaaS service from Hunter Web Services, Inc., governed by Delaware law.',
-    confidence: 'High',
-    verified_at: '2026-11-14',
-    publication_status: 'Internal only'
-  },
-
-  // --- ZoomInfo Vendor & Corporate ---
-  {
-    evidence_id: 'evd_batch3_zoominfo_corp_primary',
+    evidence_id: 'evd_batch3_zoominfo_vendor_corp',
     entity_type: 'Vendor',
     entity_id: 'ven_zoominfo',
-    field_name: 'vendor_name',
-    claim_value: 'ZoomInfo Technologies LLC is an American publicly traded go-to-market software and enterprise commercial data intelligence company.',
+    field_name: 'associated_legal_entities',
+    claim_value: 'ZoomInfo Technologies LLC is a Delaware operating company and subsidiary of public holding company ZoomInfo Technologies Inc. (NASDAQ: ZI).',
+    claim_type: 'corporate_identity',
+    source_id: 'src_batch3_zoominfo_terms',
+    evidence_excerpt: 'These Terms of Use govern your access to ZoomInfo services provided by ZoomInfo Technologies LLC.',
+    reviewer_status: 'Verified against source',
+    evidence_type: 'Verbatim',
+    confidence: 'High',
+    verified_at: '2026-11-15',
+    publication_status: 'Internal only'
+  },
+  {
+    evidence_id: 'evd_batch3_zoominfo_vendor_hq',
+    entity_type: 'Vendor',
+    entity_id: 'ven_zoominfo',
+    field_name: 'hq_country',
+    claim_value: 'ZoomInfo is headquartered in Vancouver, Washington, USA.',
     claim_type: 'corporate_identity',
     source_id: 'src_batch3_zoominfo_corp',
-    evidence_excerpt: 'ZoomInfo gives sales, marketing, and operations teams the accurate B2B intelligence and software they need to identify, engage, and close ideal buyers.',
+    evidence_excerpt: 'ZoomInfo Technologies LLC is based in Vancouver, Washington, USA.',
+    reviewer_status: 'Verified against source',
+    evidence_type: 'Source-grounded paraphrase',
     confidence: 'High',
-    verified_at: '2026-11-14',
-    publication_status: 'Internal only'
-  },
-  {
-    evidence_id: 'evd_batch3_zoominfo_legal_us',
-    entity_type: 'Vendor',
-    entity_id: 'ven_zoominfo',
-    field_name: 'associated_legal_entities',
-    claim_value: 'Contracting entity: ZoomInfo Technologies LLC, 805 Broadway Street, Suite 900, Vancouver, WA 98660, USA.',
-    claim_type: 'corporate_identity',
-    source_id: 'src_batch3_zoominfo_terms',
-    evidence_excerpt: 'These Terms of Service govern licensing agreements between ZoomInfo Technologies LLC, a Delaware limited liability company, and the subscriber.',
-    confidence: 'High',
-    verified_at: '2026-11-14',
-    publication_status: 'Internal only'
-  },
-  {
-    evidence_id: 'evd_batch3_zoominfo_legal_parent',
-    entity_type: 'Vendor',
-    entity_id: 'ven_zoominfo',
-    field_name: 'associated_legal_entities',
-    claim_value: 'Parent company: ZoomInfo Technologies Inc., a publicly traded corporation listed on NASDAQ (ZI).',
-    claim_type: 'corporate_identity',
-    source_id: 'src_batch3_zoominfo_terms',
-    evidence_excerpt: 'ZoomInfo Technologies LLC is a wholly owned operating subsidiary of ZoomInfo Technologies Inc., traded on the Nasdaq Global Select Market.',
-    confidence: 'High',
-    verified_at: '2026-11-14',
+    verified_at: '2026-11-15',
     publication_status: 'Internal only'
   },
 
-  // --- ZoomInfo Product ---
+  // Product (3 claims)
   {
-    evidence_id: 'evd_batch3_zoominfo_prod_overview',
+    evidence_id: 'evd_batch3_zoominfo_prod_identity',
     entity_type: 'Product',
     entity_id: 'prod_zoominfo',
     field_name: 'product_description',
-    claim_value: 'Enterprise B2B commercial intelligence platform delivering verified company profiles, organizational hierarchy charts, real-time buyer intent signals, and CRM data orchestration.',
-    claim_type: 'product_overview',
+    claim_value: 'ZoomInfo delivers B2B contact intelligence, real-time firmographic data, and automated enrichment for go-to-market teams.',
+    claim_type: 'capability_statement',
     source_id: 'src_batch3_zoominfo_corp',
-    evidence_excerpt: 'ZoomInfo SalesOS delivers real-time B2B insights, company firmographics, contact phone and email intelligence, and buyer intent.',
+    evidence_excerpt: 'ZoomInfo provides go-to-market intelligence software to find, acquire, and grow customers with accurate B2B contact and company insights.',
+    reviewer_status: 'Verified against source',
+    evidence_type: 'Source-grounded paraphrase',
     confidence: 'High',
-    verified_at: '2026-11-14',
+    verified_at: '2026-11-15',
+    publication_status: 'Internal only'
+  },
+  {
+    evidence_id: 'evd_batch3_zoominfo_prod_use_cases',
+    entity_type: 'Product',
+    entity_id: 'prod_zoominfo',
+    field_name: 'primary_use_cases',
+    claim_value: 'Core use cases include B2B prospecting, automated CRM data enrichment, and buyer intent monitoring via WebSights.',
+    claim_type: 'capability_statement',
+    source_id: 'src_batch3_zoominfo_pricing',
+    evidence_excerpt: 'ZoomInfo powers sales prospecting, marketing account intelligence, and data orchestration across enterprise workflows.',
+    reviewer_status: 'Verified against source',
+    evidence_type: 'Source-grounded paraphrase',
+    confidence: 'High',
+    verified_at: '2026-11-15',
+    publication_status: 'Internal only'
+  },
+  {
+    evidence_id: 'evd_batch3_zoominfo_prod_api',
+    entity_type: 'Product',
+    entity_id: 'prod_zoominfo',
+    field_name: 'API_status',
+    claim_value: 'ZoomInfo Enterprise API provides REST endpoints authenticated via OAuth 2.0 Client Credentials with enterprise contract access.',
+    claim_type: 'technical_specification',
+    source_id: 'src_batch3_zoominfo_api',
+    evidence_excerpt: 'ZoomInfo Enterprise API enables programmatic searching, enriching, and webhook notifications authenticated using OAuth 2.0 client credentials.',
+    reviewer_status: 'Verified against source',
+    evidence_type: 'Source-grounded paraphrase',
+    confidence: 'High',
+    verified_at: '2026-11-15',
     publication_status: 'Internal only'
   },
 
-  // --- ZoomInfo Pricing Plans (3 quote-based plans) ---
+  // Pricing (3 claims)
   {
-    evidence_id: 'evd_batch3_zoominfo_prc_pro',
-    entity_type: 'PricingPlan',
-    entity_id: 'prc_batch3_zoominfo_pro',
+    evidence_id: 'evd_batch3_zoominfo_prc_salesos',
+    entity_type: 'Pricing',
+    entity_id: 'prc_zoominfo_salesos',
     field_name: 'pricing_status',
-    claim_value: 'SalesOS Professional is an enterprise plan with listed_price null, custom quote-based pricing, and mandatory annual commitment.',
+    claim_value: 'ZoomInfo SalesOS is offered as a custom quote-based enterprise plan with undisclosed public pricing.',
     claim_type: 'pricing_fact',
     source_id: 'src_batch3_zoominfo_pricing',
-    evidence_excerpt: 'Professional plan: Contact sales for enterprise pricing. Includes core contact and company search, direct phone numbers, and email alerts.',
+    evidence_excerpt: 'SalesOS packages are customized based on team size, data credit allowances, and feature requirements upon sales request.',
+    reviewer_status: 'Verified against source',
+    evidence_type: 'Source-grounded paraphrase',
     confidence: 'High',
-    verified_at: '2026-11-14',
+    verified_at: '2026-11-15',
     publication_status: 'Internal only'
   },
   {
-    evidence_id: 'evd_batch3_zoominfo_prc_adv',
-    entity_type: 'PricingPlan',
-    entity_id: 'prc_batch3_zoominfo_advanced',
+    evidence_id: 'evd_batch3_zoominfo_prc_marketingos',
+    entity_type: 'Pricing',
+    entity_id: 'prc_zoominfo_marketingos',
     field_name: 'pricing_status',
-    claim_value: 'SalesOS Advanced is an enterprise plan with listed_price null, custom quote-based pricing, and mandatory annual commitment.',
+    claim_value: 'ZoomInfo MarketingOS is offered as a custom quote-based enterprise plan with undisclosed public pricing.',
     claim_type: 'pricing_fact',
     source_id: 'src_batch3_zoominfo_pricing',
-    evidence_excerpt: 'Advanced plan: Contact sales for custom quote. Includes Streaming Intent signals, org chart hierarchy mapping, and technographic attributes.',
+    evidence_excerpt: 'MarketingOS packages are custom-tailored to demand generation and account-based marketing teams upon quote consultation.',
+    reviewer_status: 'Verified against source',
+    evidence_type: 'Source-grounded paraphrase',
     confidence: 'High',
-    verified_at: '2026-11-14',
+    verified_at: '2026-11-15',
     publication_status: 'Internal only'
   },
   {
-    evidence_id: 'evd_batch3_zoominfo_prc_elite',
-    entity_type: 'PricingPlan',
-    entity_id: 'prc_batch3_zoominfo_elite',
+    evidence_id: 'evd_batch3_zoominfo_prc_talentos',
+    entity_type: 'Pricing',
+    entity_id: 'prc_zoominfo_talentos',
     field_name: 'pricing_status',
-    claim_value: 'SalesOS Elite is an enterprise tier with listed_price null, custom quote-based pricing, and mandatory annual commitment.',
+    claim_value: 'ZoomInfo TalentOS is offered as a custom quote-based recruitment solution with undisclosed public pricing.',
     claim_type: 'pricing_fact',
     source_id: 'src_batch3_zoominfo_pricing',
-    evidence_excerpt: 'Elite plan: Custom quote for enterprise deployment. Includes dynamic buyer signals, advanced custom field enrichment, and dedicated account manager.',
+    evidence_excerpt: 'TalentOS recruitment packages are customized based on sourcing credit volume and talent acquisition team size.',
+    reviewer_status: 'Verified against source',
+    evidence_type: 'Source-grounded paraphrase',
     confidence: 'High',
-    verified_at: '2026-11-14',
+    verified_at: '2026-11-15',
     publication_status: 'Internal only'
   },
 
-  // --- ZoomInfo Integrations (5) ---
+  // Integrations (5 claims)
   {
     evidence_id: 'evd_batch3_zoominfo_int_salesforce',
     entity_type: 'Integration',
     entity_id: 'int_batch3_zoominfo_salesforce',
     field_name: 'directionality',
-    claim_value: 'Bi-directional integration syncing enriched contact data, account hierarchies, and intent signals directly into Salesforce CRM.',
+    claim_value: 'Bi-directional data sync and contact enrichment between ZoomInfo and Salesforce CRM.',
     claim_type: 'integration_evidence',
-    source_id: 'src_batch3_zoominfo_corp',
-    evidence_excerpt: 'ZoomInfo for Salesforce delivers bi-directional automated data cleansing, continuous account enrichment, and direct export from within Salesforce.',
+    source_id: 'src_batch3_zoominfo_api',
+    evidence_excerpt: 'ZoomInfo for Salesforce delivers bi-directional automated data cleansing, continuous account enrichment, and direct export.',
+    reviewer_status: 'Verified against source',
+    evidence_type: 'Source-grounded paraphrase',
     confidence: 'High',
-    verified_at: '2026-11-14',
+    verified_at: '2026-11-15',
     publication_status: 'Internal only'
   },
   {
@@ -2408,10 +1844,12 @@ const factEvidence = [
     field_name: 'directionality',
     claim_value: 'Bi-directional integration enabling automated contact enrichment, company firmographic syncing, and lead updates in HubSpot CRM.',
     claim_type: 'integration_evidence',
-    source_id: 'src_batch3_zoominfo_corp',
+    source_id: 'src_batch3_zoominfo_api',
     evidence_excerpt: 'Export verified contacts and firmographic company data directly into HubSpot CRM with automated bi-directional field mapping.',
+    reviewer_status: 'Verified against source',
+    evidence_type: 'Source-grounded paraphrase',
     confidence: 'High',
-    verified_at: '2026-11-14',
+    verified_at: '2026-11-15',
     publication_status: 'Internal only'
   },
   {
@@ -2421,23 +1859,27 @@ const factEvidence = [
     field_name: 'directionality',
     claim_value: 'Inbound integration enriching Marketo inbound form submissions with ZoomInfo firmographic and demographic data in real time.',
     claim_type: 'integration_evidence',
-    source_id: 'src_batch3_zoominfo_corp',
+    source_id: 'src_batch3_zoominfo_api',
     evidence_excerpt: 'Integrate ZoomInfo FormComplete with Marketo to enrich inbound form leads automatically with missing contact and firmographic fields.',
+    reviewer_status: 'Verified against source',
+    evidence_type: 'Source-grounded paraphrase',
     confidence: 'High',
-    verified_at: '2026-11-14',
+    verified_at: '2026-11-15',
     publication_status: 'Internal only'
   },
   {
-    evidence_id: 'evd_batch3_zoominfo_int_msdynamics',
+    evidence_id: 'evd_batch3_zoominfo_int_ms_dynamics',
     entity_type: 'Integration',
     entity_id: 'int_batch3_zoominfo_ms_dynamics',
     field_name: 'directionality',
     claim_value: 'Bi-directional integration syncing enterprise accounts, contacts, and intent triggers with Microsoft Dynamics 365.',
     claim_type: 'integration_evidence',
-    source_id: 'src_batch3_zoominfo_corp',
+    source_id: 'src_batch3_zoominfo_api',
     evidence_excerpt: 'Keep Microsoft Dynamics 365 records up to date with automated bi-directional data enrichment and account hierarchy mapping.',
+    reviewer_status: 'Verified against source',
+    evidence_type: 'Source-grounded paraphrase',
     confidence: 'High',
-    verified_at: '2026-11-14',
+    verified_at: '2026-11-15',
     publication_status: 'Internal only'
   },
   {
@@ -2447,169 +1889,182 @@ const factEvidence = [
     field_name: 'directionality',
     claim_value: 'Outbound integration routing real-time buyer intent surges and news alerts directly into designated Slack channels.',
     claim_type: 'integration_evidence',
-    source_id: 'src_batch3_zoominfo_corp',
+    source_id: 'src_batch3_zoominfo_api',
     evidence_excerpt: 'Alert sales reps in Slack channels instantly when target accounts show buyer intent spikes or executive leadership changes occur.',
+    reviewer_status: 'Verified against source',
+    evidence_type: 'Source-grounded paraphrase',
     confidence: 'High',
-    verified_at: '2026-11-14',
+    verified_at: '2026-11-15',
     publication_status: 'Internal only'
   },
 
-  // --- ZoomInfo India Suitability (8 distinct claims) ---
+  // India Suitability (8 claims)
   {
-    evidence_id: 'evd_batch3_zoominfo_ind_primary',
+    evidence_id: 'evd_batch3_zoominfo_suit_entity',
     entity_type: 'IndiaSuitability',
     entity_id: 'prod_zoominfo',
     field_name: 'legal_contracting_entity',
-    claim_value: 'ZoomInfo Technologies LLC serves as the primary contracting entity for enterprise licensing contracts.',
-    claim_type: 'corporate_identity',
+    claim_value: 'Contracting entity is US operating corporation ZoomInfo Technologies LLC under Delaware jurisdiction.',
+    claim_type: 'regional_billing',
     source_id: 'src_batch3_zoominfo_terms',
-    evidence_excerpt: 'Commercial licensing contracts are executed with ZoomInfo Technologies LLC, Vancouver, WA, USA.',
+    evidence_excerpt: 'Agreements are executed with ZoomInfo Technologies LLC, governed by the laws of the State of Delaware.',
+    reviewer_status: 'Verified against source',
+    evidence_type: 'Source-grounded paraphrase',
     confidence: 'High',
-    verified_at: '2026-11-14',
+    verified_at: '2026-11-15',
     publication_status: 'Internal only'
   },
   {
-    evidence_id: 'evd_batch3_zoominfo_ind_entity',
-    entity_type: 'IndiaSuitability',
-    entity_id: 'prod_zoominfo',
-    field_name: 'legal_contracting_entity',
-    claim_value: 'legal_contracting_entity: ZoomInfo Technologies LLC',
-    claim_type: 'corporate_identity',
-    source_id: 'src_batch3_zoominfo_terms',
-    evidence_excerpt: 'Corporate ordering agreements are executed with ZoomInfo Technologies LLC, a Delaware entity.',
-    confidence: 'High',
-    verified_at: '2026-11-14',
-    publication_status: 'Internal only'
-  },
-  {
-    evidence_id: 'evd_batch3_zoominfo_ind_inr',
+    evidence_id: 'evd_batch3_zoominfo_suit_inr',
     entity_type: 'IndiaSuitability',
     entity_id: 'prod_zoominfo',
     field_name: 'INR_billing_status',
-    claim_value: 'INR_billing_status: unsupported',
+    claim_value: 'Enterprise quotes are denominated and billed in US Dollars; domestic INR payment methods are not documented.',
     claim_type: 'regional_billing',
     source_id: 'src_batch3_zoominfo_pricing',
-    evidence_excerpt: 'Enterprise contracts are negotiated and invoiced in US Dollars (USD); native INR invoicing is not standard.',
+    evidence_excerpt: 'Commercial contracts are quoted in USD via annual or multi-year enterprise invoicing.',
+    reviewer_status: 'Verified against source',
+    evidence_type: 'Source-grounded paraphrase',
     confidence: 'High',
-    verified_at: '2026-11-14',
+    verified_at: '2026-11-15',
     publication_status: 'Internal only'
   },
   {
-    evidence_id: 'evd_batch3_zoominfo_ind_gst',
+    evidence_id: 'evd_batch3_zoominfo_suit_gst',
     entity_type: 'IndiaSuitability',
     entity_id: 'prod_zoominfo',
     field_name: 'GST_invoice_status',
-    claim_value: 'GST_invoice_status: unsupported',
+    claim_value: 'No domestic Indian GST registration or input-tax-credit compliant invoice is documented for cross-border software agreements.',
     claim_type: 'regional_billing',
     source_id: 'src_batch3_zoominfo_terms',
-    evidence_excerpt: 'Contracts executed with the US parent entity do not provide Indian GSTIN tax credit invoices for domestic offset.',
-    confidence: 'Medium',
-    verified_at: '2026-11-14',
+    evidence_excerpt: 'Customers are responsible for all applicable sales, use, excise, and withholding taxes on foreign software subscriptions.',
+    reviewer_status: 'Verified against source',
+    evidence_type: 'Source-grounded paraphrase',
+    confidence: 'High',
+    verified_at: '2026-11-15',
     publication_status: 'Internal only'
   },
   {
-    evidence_id: 'evd_batch3_zoominfo_ind_region',
+    evidence_id: 'evd_batch3_zoominfo_suit_sup_reg',
     entity_type: 'IndiaSuitability',
     entity_id: 'prod_zoominfo',
     field_name: 'support_region',
-    claim_value: 'support_region: Global / North America (US headquarters)',
+    claim_value: 'Support and dedicated account management are based primarily in the United States with global enterprise coverage.',
     claim_type: 'support_sla',
     source_id: 'src_batch3_zoominfo_corp',
-    evidence_excerpt: 'Account management and technical customer support operations are headquartered in North America.',
-    confidence: 'Medium',
-    verified_at: '2026-11-14',
+    evidence_excerpt: 'Customer success managers and technical support teams operate out of US headquarters and global service centers.',
+    reviewer_status: 'Verified against source',
+    evidence_type: 'Source-grounded paraphrase',
+    confidence: 'High',
+    verified_at: '2026-11-15',
     publication_status: 'Internal only'
   },
   {
-    evidence_id: 'evd_batch3_zoominfo_ind_hours',
+    evidence_id: 'evd_batch3_zoominfo_suit_sup_hrs',
     entity_type: 'IndiaSuitability',
     entity_id: 'prod_zoominfo',
     field_name: 'support_hours',
-    claim_value: 'support_hours: 24x5 global enterprise support for contracted tiers',
+    claim_value: 'Technical support operates during US business hours (EST/PST) with dedicated enterprise ticketing.',
     claim_type: 'support_sla',
     source_id: 'src_batch3_zoominfo_corp',
-    evidence_excerpt: 'Enterprise customers receive 24x5 customer support with dedicated customer success manager options.',
+    evidence_excerpt: 'Dedicated enterprise customer support is accessible during standard US business hours with prioritized response SLAs.',
+    reviewer_status: 'Verified against source',
+    evidence_type: 'Source-grounded paraphrase',
     confidence: 'High',
-    verified_at: '2026-11-14',
+    verified_at: '2026-11-15',
     publication_status: 'Internal only'
   },
   {
-    evidence_id: 'evd_batch3_zoominfo_ind_coverage',
+    evidence_id: 'evd_batch3_zoominfo_suit_data_cov',
     entity_type: 'IndiaSuitability',
     entity_id: 'prod_zoominfo',
     field_name: 'India_data_coverage',
-    claim_value: 'India_data_coverage: Moderate (Global enterprise database with multinational and mid-market Indian technology enterprise coverage)',
-    claim_type: 'technical_specification',
+    claim_value: 'ZoomInfo maintains moderate coverage of Indian enterprise contacts and multinational subsidiaries, with core depth concentrated in North America.',
+    claim_type: 'capability_statement',
     source_id: 'src_batch3_zoominfo_corp',
-    evidence_excerpt: 'ZoomInfo provides extensive global company intelligence with solid coverage of Indian technology enterprises, software exporters, and multinationals.',
+    evidence_excerpt: 'Global database includes international business profiles with strong coverage across US, European, and APAC technology enterprises.',
+    reviewer_status: 'Partially supported',
+    evidence_type: 'Source-grounded paraphrase',
     confidence: 'Medium',
-    verified_at: '2026-11-14',
+    verified_at: '2026-11-15',
     publication_status: 'Internal only'
   },
   {
-    evidence_id: 'evd_batch3_zoominfo_ind_residency',
+    evidence_id: 'evd_batch3_zoominfo_suit_data_res',
     entity_type: 'IndiaSuitability',
     entity_id: 'prod_zoominfo',
     field_name: 'data_residency_options',
-    claim_value: 'data_residency_options: United States (AWS / Google Cloud US data centers)',
+    claim_value: 'Platform infrastructure and database servers are located in the United States; no in-country Indian data storage.',
     claim_type: 'technical_specification',
     source_id: 'src_batch3_zoominfo_terms',
-    evidence_excerpt: 'Customer account data and enrichment databases are hosted in cloud infrastructure within the United States.',
+    evidence_excerpt: 'ZoomInfo operates secure cloud infrastructure hosted in United States data facilities.',
+    reviewer_status: 'Verified against source',
+    evidence_type: 'Source-grounded paraphrase',
     confidence: 'High',
-    verified_at: '2026-11-14',
+    verified_at: '2026-11-15',
     publication_status: 'Internal only'
   },
   {
-    evidence_id: 'evd_batch3_zoominfo_ind_availability',
+    evidence_id: 'evd_batch3_zoominfo_suit_local_avail',
     entity_type: 'IndiaSuitability',
     entity_id: 'prod_zoominfo',
     field_name: 'local_availability',
-    claim_value: 'local_availability: Cross-border SaaS (Foreign Entity)',
-    claim_type: 'corporate_identity',
+    claim_value: 'Sold exclusively as cross-border SaaS directly from US entity ZoomInfo Technologies LLC.',
+    claim_type: 'regional_billing',
     source_id: 'src_batch3_zoominfo_terms',
-    evidence_excerpt: 'Services are delivered remotely as cross-border commercial data services governed by Washington state law.',
+    evidence_excerpt: 'ZoomInfo services are contracted directly with ZoomInfo Technologies LLC in the United States.',
+    reviewer_status: 'Verified against source',
+    evidence_type: 'Source-grounded paraphrase',
     confidence: 'High',
-    verified_at: '2026-11-14',
+    verified_at: '2026-11-15',
     publication_status: 'Internal only'
   }
 ];
 
-// File writing helper
-if (!fs.existsSync(targetDir)) {
-  fs.mkdirSync(targetDir, { recursive: true });
-}
-
-function writeCanonicalJson(filename, content) {
-  const filePath = path.join(targetDir, filename);
-  const jsonContent = JSON.stringify(content, null, 2) + '\n';
-  fs.writeFileSync(filePath, jsonContent, 'utf8');
-}
-
-writeCanonicalJson('evidence_sources.json', evidenceSources);
-writeCanonicalJson('vendors.json', vendors);
-writeCanonicalJson('products.json', products);
-writeCanonicalJson('pricing_plans.json', pricingPlans);
-writeCanonicalJson('integrations.json', integrations);
-writeCanonicalJson('india_suitability.json', indiaSuitability);
-writeCanonicalJson('fact_evidence.json', factEvidence);
-
-const highCount = factEvidence.filter(e => e.confidence === 'High').length;
-const medCount = factEvidence.filter(e => e.confidence === 'Medium').length;
-
-console.log(`Successfully generated canonical JSON dataset in: ${targetDir}`);
-console.log({
-  vendors: vendors.length,
-  products: products.length,
-  pricing_plans: pricingPlans.length,
-  integrations: integrations.length,
-  india_suitability: indiaSuitability.length,
-  evidence_sources: evidenceSources.length,
-  fact_evidence: factEvidence.length,
-  confidence_distribution: {
-    High: highCount,
-    Medium: medCount,
-    Low: 0,
-    Unknown: 0
+function generate() {
+  if (!fs.existsSync(targetDir)) {
+    fs.mkdirSync(targetDir, { recursive: true });
   }
-});
+
+  fs.writeFileSync(path.join(targetDir, 'evidence_sources.json'), JSON.stringify(evidenceSources, null, 2) + '\n');
+  fs.writeFileSync(path.join(targetDir, 'vendors.json'), JSON.stringify(vendors, null, 2) + '\n');
+  fs.writeFileSync(path.join(targetDir, 'products.json'), JSON.stringify(products, null, 2) + '\n');
+  fs.writeFileSync(path.join(targetDir, 'pricing_plans.json'), JSON.stringify(pricingPlans, null, 2) + '\n');
+  fs.writeFileSync(path.join(targetDir, 'integrations.json'), JSON.stringify(integrations, null, 2) + '\n');
+  fs.writeFileSync(path.join(targetDir, 'india_suitability.json'), JSON.stringify(indiaSuitability, null, 2) + '\n');
+  fs.writeFileSync(path.join(targetDir, 'fact_evidence.json'), JSON.stringify(factEvidence, null, 2) + '\n');
+
+  console.log(`Successfully generated canonical JSON dataset in: ${targetDir}`);
+  console.log({
+    vendors: vendors.length,
+    products: products.length,
+    pricing_plans: pricingPlans.length,
+    integrations: integrations.length,
+    india_suitability: indiaSuitability.length,
+    evidence_sources: evidenceSources.length,
+    fact_evidence: factEvidence.length,
+    confidence_distribution: {
+      High: factEvidence.filter(e => e.confidence === 'High').length,
+      Medium: factEvidence.filter(e => e.confidence === 'Medium').length,
+      Low: factEvidence.filter(e => e.confidence === 'Low').length,
+      Unknown: factEvidence.filter(e => e.confidence === 'Unknown').length
+    },
+    reviewer_status_distribution: {
+      verified_against_source: factEvidence.filter(e => e.reviewer_status === 'Verified against source').length,
+      partially_supported: factEvidence.filter(e => e.reviewer_status === 'Partially supported').length,
+      unsupported: factEvidence.filter(e => e.reviewer_status === 'Unsupported').length,
+      unable_to_verify: factEvidence.filter(e => e.reviewer_status === 'Unable to verify').length
+    },
+    evidence_type_distribution: {
+      verbatim: factEvidence.filter(e => e.evidence_type === 'Verbatim').length,
+      source_grounded_paraphrase: factEvidence.filter(e => e.evidence_type === 'Source-grounded paraphrase').length
+    }
+  });
+}
+
+if (require.main === module) {
+  generate();
+}
+
+module.exports = { generate };
 

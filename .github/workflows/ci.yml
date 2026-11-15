@@ -72,6 +72,22 @@ jobs:
       - name: Buyer-Pain Validation Regression Tests
         run: node scripts/test_buyer_pain_validation.js
 
+      - name: Batch 3 Research Dataset Generation & Reproducibility Check
+        run: |
+          node scripts/generate_batch_3_research.js
+          git diff --exit-code -- data/research/batch-3
+
+      - name: Batch 3 Research Dataset Validation
+        run: node scripts/validate_batch_3_research.js
+
+      - name: Batch 3 Research Validation Regression Tests
+        run: node scripts/test_batch_3_validation.js
+
+      - name: Batch 3 Audit Manifest Generation & Reproducibility Check
+        run: |
+          node scripts/generate_batch_3_manifest.js
+          git diff --exit-code -- docs/BATCH_3_EVIDENCE_AUDIT_MANIFEST.md
+
       - name: Lint checks
         run: npm run lint
 

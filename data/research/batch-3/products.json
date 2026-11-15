@@ -2,25 +2,25 @@
   {
     "product_id": "prod_hubspot_crm",
     "vendor_id": "ven_hubspot",
+    "candidate_id": "cand_crm_002",
     "product_name": "HubSpot CRM",
     "slug": "hubspot-crm",
     "primary_category": "CRM and Revenue Operations",
     "secondary_category": [
       "pipeline-management",
-      "sales-automation",
-      "contact-management"
+      "contact-tracking",
+      "sales-automation"
     ],
     "product_url": "https://www.hubspot.com/products/crm",
-    "product_description": "Inbound CRM and sales engagement platform featuring contact pipeline tracking, deal governance, automated sales workflows, and native ecosystem integrations.",
+    "product_description": "Inbound CRM platform providing deal pipeline management, contact tracking, email integration, and reporting across marketing, sales, and service hubs.",
     "primary_use_cases": [
-      "Centralized contact, company, and deal pipeline management",
-      "Automated email logging and two-way calendar synchronization",
-      "Sales process automation and custom sequence execution",
-      "Cross-department customer lifecycle tracking and analytics"
+      "Inbound lead tracking and deal pipeline visualization across custom stages",
+      "Two-way email synchronization and meeting scheduling via Google Workspace and Outlook",
+      "Contact activity timeline tracking and automated lead status assignment"
     ],
     "target_customer_segments": [
-      "Startup",
-      "Growth",
+      "Early-stage Startup",
+      "Growth / Scaleup",
       "Mid-Market",
       "Enterprise"
     ],
@@ -32,25 +32,25 @@
   {
     "product_id": "prod_pipedrive",
     "vendor_id": "ven_pipedrive",
+    "candidate_id": "cand_crm_005",
     "product_name": "Pipedrive",
     "slug": "pipedrive",
     "primary_category": "CRM and Revenue Operations",
     "secondary_category": [
-      "pipeline-management",
-      "sales-tracking",
-      "activity-automation"
+      "deal-tracking",
+      "activity-management",
+      "sales-forecasting"
     ],
     "product_url": "https://www.pipedrive.com/",
-    "product_description": "Visual sales pipeline CRM software focused on deal stage management, activity scheduling, automated sales workflows, and revenue forecasting for outbound teams.",
+    "product_description": "Visual sales CRM focused on activity-based selling, kanban deal pipelines, email sync, and automated workflow triggers for growing sales teams.",
     "primary_use_cases": [
-      "Visual deal stage management and customizable sales pipelines",
-      "Sales activity tracking, task scheduling, and follow-up reminders",
-      "Two-way email synchronization and templated outreach tracking",
-      "Revenue forecasting and rep performance reporting"
+      "Visual sales pipeline management with stage-by-stage deal cards and rotten deal alerts",
+      "Activity-based selling with automated call, meeting, and email task reminders",
+      "Two-way email sync with open and click tracking and automated email sequences"
     ],
     "target_customer_segments": [
-      "Startup",
-      "Growth",
+      "Early-stage Startup",
+      "Growth / Scaleup",
       "Mid-Market"
     ],
     "deployment_type": "Cloud / SaaS",
@@ -59,61 +59,32 @@
     "trial_status": "Free Trial Available"
   },
   {
-    "product_id": "prod_hunter",
-    "vendor_id": "ven_hunter",
-    "product_name": "Hunter.io",
-    "slug": "hunter",
-    "primary_category": "Prospecting and Enrichment",
-    "secondary_category": [
-      "email-finder",
-      "domain-search",
-      "email-verification"
-    ],
-    "product_url": "https://hunter.io/",
-    "product_description": "Email prospecting and verification platform enabling domain-based contact search, structured email address discovery, deliverability verification, and outreach campaigns.",
-    "primary_use_cases": [
-      "Domain-level business email address search and pattern identification",
-      "Direct professional email address discovery by name and company domain",
-      "SMTP and MX record email deliverability verification",
-      "Cold outbound email sequence sending and tracking"
-    ],
-    "target_customer_segments": [
-      "Startup",
-      "Growth",
-      "Agency",
-      "Mid-Market"
-    ],
-    "deployment_type": "Cloud / SaaS",
-    "API_status": "Documented Public API",
-    "free_plan_status": "Available",
-    "trial_status": "Free Trial Available"
-  },
-  {
     "product_id": "prod_zoominfo",
     "vendor_id": "ven_zoominfo",
+    "candidate_id": "cand_pro_005",
     "product_name": "ZoomInfo",
     "slug": "zoominfo",
     "primary_category": "Prospecting and Enrichment",
     "secondary_category": [
-      "b2b-database",
-      "sales-intelligence",
-      "intent-data"
+      "b2b-contact-data",
+      "data-enrichment",
+      "buyer-intent"
     ],
     "product_url": "https://www.zoominfo.com/",
-    "product_description": "Enterprise B2B commercial intelligence platform delivering verified company profiles, organizational hierarchy charts, real-time buyer intent signals, and CRM data orchestration.",
+    "product_description": "B2B commercial intelligence platform delivering verified company firmographics, contact direct dials, intent data, and CRM data enrichment.",
     "primary_use_cases": [
-      "B2B company and executive search with firmographic and technographic filters",
-      "Real-time buyer intent signal tracking and surge alert monitoring",
-      "Automated CRM and marketing automation database enrichment and cleansing",
-      "Enterprise sales territory mapping and account whitespace identification"
+      "B2B account and contact intelligence with verified email addresses and direct-dial phone numbers",
+      "Automated real-time CRM data enrichment and duplicate contact record cleansing",
+      "Buyer intent monitoring and website visitor identification via WebSights"
     ],
     "target_customer_segments": [
+      "Growth / Scaleup",
       "Mid-Market",
       "Enterprise"
     ],
     "deployment_type": "Cloud / SaaS",
     "API_status": "Documented Public API",
     "free_plan_status": "Unavailable",
-    "trial_status": "Free Trial Available"
+    "trial_status": "No Trial"
   }
 ]

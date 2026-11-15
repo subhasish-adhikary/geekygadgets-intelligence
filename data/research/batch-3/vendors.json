@@ -1,95 +1,68 @@
 [
   {
     "vendor_id": "ven_hubspot",
+    "candidate_id": "cand_crm_002",
     "vendor_name": "HubSpot, Inc.",
-    "official_website": "https://www.hubspot.com/",
-    "headquarters_country": "United States",
-    "company_type": "Public",
-    "vendor_status": "Active",
+    "slug": "hubspot",
+    "hq_country": "USA",
+    "website_url": "https://www.hubspot.com/",
     "associated_legal_entities": [
       {
         "entity_name": "HubSpot, Inc.",
-        "jurisdiction": "United States",
-        "registered_address": "25 First Street, 2nd Floor, Cambridge, MA 02141, USA",
-        "entity_role": "Contracting entity",
-        "evidence_reference": "evd_batch3_hubspot_legal_us"
+        "jurisdiction": "Delaware, USA",
+        "entity_role": "Global parent company and contracting entity for international customers and pre-July 14, 2025 Indian contracts",
+        "evidence_reference": "evd_batch3_hubspot_vendor_corp"
       },
       {
         "entity_name": "HubSpot India Private Limited",
         "jurisdiction": "India",
-        "registered_address": "Bengaluru, Karnataka, India",
-        "entity_role": "Operating entity",
-        "evidence_reference": "evd_batch3_hubspot_legal_in"
+        "entity_role": "Domestic contracting entity for Indian customers with contracts beginning on or after 14 July 2025, unless an Order Form specifies otherwise",
+        "evidence_reference": "evd_batch3_hubspot_legal_jst"
       }
-    ],
-    "source_reference": "evd_batch3_hubspot_corp_primary"
+    ]
   },
   {
     "vendor_id": "ven_pipedrive",
+    "candidate_id": "cand_crm_005",
     "vendor_name": "Pipedrive Inc.",
-    "official_website": "https://www.pipedrive.com/",
-    "headquarters_country": "United States",
-    "company_type": "Private / VC-backed",
-    "vendor_status": "Active",
+    "slug": "pipedrive",
+    "hq_country": "USA",
+    "website_url": "https://www.pipedrive.com/",
     "associated_legal_entities": [
       {
         "entity_name": "Pipedrive Inc.",
-        "jurisdiction": "United States",
-        "registered_address": "460 Park Avenue South, 12th Floor, New York, NY 10016, USA",
-        "entity_role": "Contracting entity",
-        "evidence_reference": "evd_batch3_pipedrive_legal_us"
+        "jurisdiction": "Delaware, USA",
+        "entity_role": "Primary operating entity and contracting party for US and international customers",
+        "evidence_reference": "evd_batch3_pipedrive_vendor_corp"
       },
       {
-        "entity_name": "Pipedrive OU",
+        "entity_name": "Pipedrive OÜ",
         "jurisdiction": "Estonia",
-        "registered_address": "Mustamae tee 3a, 10615 Tallinn, Estonia",
-        "entity_role": "Operating entity",
-        "evidence_reference": "evd_batch3_pipedrive_legal_ee"
+        "entity_role": "European operating subsidiary and engineering headquarters",
+        "evidence_reference": "evd_batch3_pipedrive_vendor_corp"
       }
-    ],
-    "source_reference": "evd_batch3_pipedrive_corp_primary"
-  },
-  {
-    "vendor_id": "ven_hunter",
-    "vendor_name": "Hunter Web Services, Inc.",
-    "official_website": "https://hunter.io/",
-    "headquarters_country": "United States",
-    "company_type": "Bootstrapped",
-    "vendor_status": "Active",
-    "associated_legal_entities": [
-      {
-        "entity_name": "Hunter Web Services, Inc.",
-        "jurisdiction": "United States",
-        "registered_address": "2093 Philadelphia Pike #2167, Claymont, DE 19703, USA",
-        "entity_role": "Contracting entity",
-        "evidence_reference": "evd_batch3_hunter_legal_us"
-      }
-    ],
-    "source_reference": "evd_batch3_hunter_corp_primary"
+    ]
   },
   {
     "vendor_id": "ven_zoominfo",
+    "candidate_id": "cand_pro_005",
     "vendor_name": "ZoomInfo Technologies LLC",
-    "official_website": "https://www.zoominfo.com/",
-    "headquarters_country": "United States",
-    "company_type": "Public",
-    "vendor_status": "Active",
+    "slug": "zoominfo",
+    "hq_country": "USA",
+    "website_url": "https://www.zoominfo.com/",
     "associated_legal_entities": [
       {
         "entity_name": "ZoomInfo Technologies LLC",
-        "jurisdiction": "United States",
-        "registered_address": "805 Broadway Street, Suite 900, Vancouver, WA 98660, USA",
-        "entity_role": "Contracting entity",
-        "evidence_reference": "evd_batch3_zoominfo_legal_us"
+        "jurisdiction": "Delaware, USA",
+        "entity_role": "Primary operating company and contracting entity",
+        "evidence_reference": "evd_batch3_zoominfo_vendor_corp"
       },
       {
         "entity_name": "ZoomInfo Technologies Inc.",
-        "jurisdiction": "United States",
-        "registered_address": "805 Broadway Street, Suite 900, Vancouver, WA 98660, USA",
-        "entity_role": "Parent company",
-        "evidence_reference": "evd_batch3_zoominfo_legal_parent"
+        "jurisdiction": "Delaware, USA",
+        "entity_role": "Public holding company (NASDAQ: ZI)",
+        "evidence_reference": "evd_batch3_zoominfo_vendor_corp"
       }
-    ],
-    "source_reference": "evd_batch3_zoominfo_corp_primary"
+    ]
   }
 ]

@@ -38,7 +38,7 @@ Dates are planning targets, not delivery guarantees.
 ## Phase 2: Data foundation
 **Target:** 25 November–8 December
 - [x] Reconcile 30-product candidate universe, assess source permissions across candidate product/pricing/docs hostnames, and establish phased batch plan (Phase 2.0.1 complete via PR #13, merge commit `d8bec59`; 77 hostnames registered, 10 profiles complete, 19 eligible across Batches 3–5, Brevo gated; see `docs/PHASE_2_SOURCE_ASSESSMENT.md`, `docs/PHASE_2_COHORT_STATUS_AND_BATCH_PLAN.md`, and `docs/SOURCE_REGISTER.md` v1.4.1).
-- [ ] Execute Batch 3: CRM & Prospecting Manual Product Profiles (Phase 2 Batch 3 submitted for review; 4 products profiled: HubSpot CRM, Pipedrive, Hunter.io, ZoomInfo; 2 administrative holds enforced: LeadSquared, Lusha; 14/30 total profiles completed; see `docs/PHASE_2_BATCH_3_MANUAL_PRODUCT_PROFILES.md` and `data/research/batch-3/`).
+- [ ] Execute Batch 3: CRM & Prospecting Manual Product Profiles (Phase 2 Batch 3 remediated and submitted for review on PR #14; 3 products profiled: HubSpot CRM, Pipedrive, ZoomInfo; 3 administrative holds enforced: LeadSquared, Lusha, Hunter.io; 13/30 total profiles completed; see `docs/PHASE_2_BATCH_3_MANUAL_PRODUCT_PROFILES.md` and `data/research/batch-3/`).
 - [ ] Define categories and taxonomy.
 - [ ] Define vendor, product, plan, integration, and evidence schema.
 - [ ] Curate 30 products.

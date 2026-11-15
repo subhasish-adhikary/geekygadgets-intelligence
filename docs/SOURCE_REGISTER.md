@@ -41,18 +41,18 @@ Every evaluated source hostname receives one of five explicit determinations gov
 - `prohibited`: Source explicitly prohibits data extraction in its Terms of Service, utilizes anti-bot challenges, or presents unacceptable legal/privacy risk.
 - `unknown`: Terms or robots directives are ambiguous or unverified; default posture is to treat as restricted.
 
-#### Reconciled Hostname Inventory (77 Unique Source Hostnames)
-The assessed inventory comprises **77 unique source hostnames** (41 baseline & Phase 1 hostnames + 36 Phase 2 candidate and canonical destination hostnames):
+#### Reconciled Hostname Inventory (78 Unique Source Hostnames)
+The assessed inventory comprises **78 unique source hostnames** (41 baseline & Phase 1 hostnames + 36 Phase 2 candidate and canonical destination hostnames + 1 canonical legal hostname `legal.hubspot.com`):
 
 | Category | Total Hostnames | `approved_automated` | `approved_manual_only` | `permission_required` | `prohibited` | `unknown` |
 |---|---|---|---|---|---|---|
-| **Category A: Official Vendor Info** | 64 | 0 | 61 | 0 | 0 | 3 (`www.brevo.com`, `developers.brevo.com`, `docs.factors.ai`) |
+| **Category A: Official Vendor Info** | 65 | 0 | 62 | 0 | 0 | 3 (`www.brevo.com`, `developers.brevo.com`, `docs.factors.ai`) |
 | **Category B: Technology Adoption Signals** | 5 | 0 | 5 | 0 | 0 | 0 |
 | **Category C: Buyer-Pain & Tech Limitations** | 4 | 0 | 2 | 2 (`github.com`, `www.reddit.com`) | 0 | 0 |
 | **Category D: Category Research & Directories** | 4 | 0 | 0 | 0 | 4 (`www.g2.com`, `www.capterra.com`, `www.trustradius.com`, `www.linkedin.com`) | 0 |
-| **Total** | **77** | **0** | **68** | **2** | **4** | **3** |
+| **Total** | **78** | **0** | **69** | **2** | **4** | **3** |
 
-Category A comprises 64 exact hostnames: 28 original/Phase 1 official vendor hostnames, plus 36 Phase 2 candidate and canonical destination hostnames across CRM, Prospecting, Outbound, Marketing Automation, Workflow, and Analytics. Three hostnames remain `unknown`: `www.brevo.com` and `developers.brevo.com` (due to broad intelligent agent restrictions and scraping bans in Brevo Terms of Use Section 5.4 and 8.2), and `docs.factors.ai` (due to SSL certificate mismatch and HTTP 404, with active documentation canonically hosted at `help.factors.ai`).
+Category A comprises 65 exact hostnames: 28 original/Phase 1 official vendor hostnames, plus 36 Phase 2 candidate and canonical destination hostnames across CRM, Prospecting, Outbound, Marketing Automation, Workflow, and Analytics, plus canonical legal hostname `legal.hubspot.com`. Three hostnames remain `unknown`: `www.brevo.com` and `developers.brevo.com` (due to broad intelligent agent restrictions and scraping bans in Brevo Terms of Use Section 5.4 and 8.2), and `docs.factors.ai` (due to SSL certificate mismatch and HTTP 404, with active documentation canonically hosted at `help.factors.ai`).
 
 **Taxonomy Reconciliation: Hostname-Level Decision vs. API/Feed Governance:**
 - `saasboomi.org` is classified as `approved_manual_only` at the hostname level because automated full-text website extraction is restricted by community policy, even though polling its official public RSS feed for article metadata is permitted (`Supports Public Research: Yes (via RSS)` in Section 6.1).
@@ -938,7 +938,7 @@ Official vendor hostnames provide primary, documented facts regarding positionin
   - API Docs: `https://hunter.io/api-documentation`
   - Terms of Service: `https://hunter.io/terms-of-service`
   - Robots.txt: `https://hunter.io/robots.txt`
-- **Terms Analysis:** Terms of Service prohibit scraping, automated extraction, or reverse engineering of the service. API documentation outlines search and verification endpoints requiring API keys.
+- **Terms Analysis:** Hunter.io Terms of Service prohibit scraping, automated extraction, or reverse engineering of the service. Furthermore, Hunter Terms of Service explicitly restrict using any manual process to monitor or copy any of the material on the Website or for any other unauthorized purpose without prior written consent.
 - **Robots.txt Analysis:** Disallows user dashboards and search query exports; allows public documentation and pricing.
 - **Access Controls:** Public pricing and API documentation open.
 - **Official API / Feed:** Hunter.io API v2 (Account-Holder API; API key required; account-quota enforced; does not support public research).
@@ -947,11 +947,11 @@ Official vendor hostnames provide primary, documented facts regarding positionin
   - *Public API Access:* `Permission required` (Account API key)
   - *Automated Monitoring:* `Restricted`
   - *Automated Extraction:* `Prohibited`
-  - *Factual Storage:* `Allowed`
+  - *Factual Storage:* `Permission required` (Terms of Service restriction on manual copying/monitoring of website material without prior written consent; structured fact capture is placed on hold pending written permission or documented legal review)
   - *Commercial Republication:* `Restricted`
 - **Final Source Decision:** `approved_manual_only`
-- **Operational Condition:** Manual inspection of public pricing tiers and API reference guides only.
-- **Last Verified Date:** 2026-11-14
+- **Operational Condition:** Manual inspection permitted for viewing only. Structured factual storage is placed on administrative hold pending written permission or a documented terms/legal review; no structured research records may be created.
+- **Last Verified Date:** 2026-11-15
 
 ### 2.34 `www.zoominfo.com`
 - **Hostname:** `www.zoominfo.com`
@@ -1631,6 +1631,30 @@ Official vendor hostnames provide primary, documented facts regarding positionin
 - **Operational Condition:** Manual inspection of public help articles detailing API endpoints and integration steps.
 - **Last Verified Date:** 2026-11-14
 
+### 2.63 `legal.hubspot.com`
+- **Hostname:** `legal.hubspot.com`
+- **Source Owner:** HubSpot, Inc. (Cambridge, MA, USA)
+- **Source Category:** Category A — Official Vendor Information
+- **Exact URLs:**
+  - Jurisdiction Specific Terms (India): `https://legal.hubspot.com/jst-india`
+  - Customer Terms of Service: `https://legal.hubspot.com/terms-of-service`
+  - Developer Terms: `https://legal.hubspot.com/developer-terms`
+  - Robots.txt: `https://legal.hubspot.com/robots.txt`
+- **Terms Analysis:** Governed by HubSpot Terms of Service and Website Terms of Use. Prohibits automated web scraping or bulk harvesting. Documents legal contracting entities, jurisdiction-specific terms (including India contracting entity `HubSpot India Private Limited` and tax terms), and governing laws.
+- **Robots.txt Analysis:** Standard legal terms indexing allowed; disallows search queries.
+- **Access Controls:** Public legal terms and regional addenda freely accessible without authentication.
+- **Official API / Feed:** None (Static legal terms portal).
+- **Permission Matrix:**
+  - *Manual Research:* `Allowed` (Human review of official public legal and tax terms)
+  - *Public API Access:* `Not applicable`
+  - *Automated Monitoring:* `Restricted`
+  - *Automated Extraction:* `Prohibited`
+  - *Factual Storage:* `Allowed` (for factual corporate legal entities, jurisdictions, and documented tax treatments)
+  - *Commercial Republication:* `Restricted`
+- **Final Source Decision:** `approved_manual_only`
+- **Operational Condition:** Manual human inspection of official legal agreements, regional contracting entity terms, and tax notices only.
+- **Last Verified Date:** 2026-11-15
+
 ---
 
 ## 3. Category B: Public Technology Adoption Signals (5 Hostnames)
@@ -1956,7 +1980,7 @@ The table below reconciles all 77 evaluated hostnames across all six individual 
 | 45 | `www.pipedrive.com` | Pipedrive Inc. | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
 | 46 | `developers.pipedrive.com` | Pipedrive Inc. | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
 | 47 | `www.lusha.com` | Lusha Systems Inc. | Official Vendor | Allowed (public pages only) | Permission required | Restricted | Prohibited | Permission required | Restricted | `approved_manual_only` |
-| 48 | `hunter.io` | Hunter Web Services, Inc. | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
+| 48 | `hunter.io` | Hunter Web Services, Inc. | Official Vendor | Allowed (public pages only) | Permission required | Restricted | Prohibited | Permission required | Restricted | `approved_manual_only` |
 | 49 | `www.zoominfo.com` | ZoomInfo Technologies LLC | Official Vendor | Allowed | Permission required | Prohibited | Prohibited | Allowed | Restricted | `approved_manual_only` |
 | 50 | `api-docs.zoominfo.com` | ZoomInfo Technologies LLC | Official Vendor | Allowed | Permission required | Prohibited | Prohibited | Allowed | Restricted | `approved_manual_only` |
 | 51 | `www.lemlist.com` | Lemlist SAS | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
@@ -1986,6 +2010,7 @@ The table below reconciles all 77 evaluated hostnames across all six individual 
 | 75 | `plausible.io` | Plausible Insights OÜ | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
 | 76 | `www.june.so` | June Technology Inc. | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
 | 77 | `help.june.so` | June Technology Inc. | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
+| 78 | `legal.hubspot.com` | HubSpot, Inc. | Official Vendor | Allowed | Not applicable | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
 
 ### 6.1 API Governance Register (Programmatic Interfaces)
 An approved API or syndication feed does not grant permission for general website scraping. The table below documents the interface type, eligible users, authentication requirements, permitted purposes, and whether each interface supports public research or requires separate commercial approval:

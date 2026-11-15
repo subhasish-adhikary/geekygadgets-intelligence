@@ -4,7 +4,7 @@
 **Phase:** Phase 2.0.1: Cohort Reconciliation and Source Permission Assessment  
 **Version:** 1.0.0  
 **Date Established:** 14 November 2026  
-**Status:** Active Research Plan (14 Profiled, 13 Eligible for Assessment, 3 Administrative Holds)  
+**Status:** Active Research Plan (13 Profiled, 13 Eligible for Assessment, 3 Administrative Holds, 1 Gated)  
 **Governing Documents:**
 - [`docs/SOURCE_REGISTER.md`](./SOURCE_REGISTER.md) (Public Source Register & Data Permission Assessment v1.4.1)
 - [`docs/RESEARCH_DATA_DICTIONARY.md`](./RESEARCH_DATA_DICTIONARY.md) (Canonical Research Schema Specification v1.5.3)
@@ -22,15 +22,16 @@ This document establishes the official tracking ledger, cohort status, and struc
 Structured product research was executed across two manual profiling batches in Phase 1 and one in Phase 2:
 - **Batch 1 (5 products):** `Freshsales` (`cand_crm_003`), `Clay` (`cand_pro_002`), `Instantly` (`cand_out_002`), `Pabbly Connect` (`cand_wrk_004`), `Mixpanel` (`cand_ana_002`) — merged into `main` via PR #9.
 - **Batch 2 (5 products):** `Zoho CRM` (`cand_crm_001`), `Apollo.io` (`cand_pro_001`), `Smartlead.ai` (`cand_out_001`), `Customer.io` (`cand_mkt_001`), `Make` (`cand_wrk_001`) — merged into `main` via PR #12.
-- **Batch 3 (4 products):** `HubSpot CRM` (`cand_crm_002`), `Pipedrive` (`cand_crm_005`), `Hunter.io` (`cand_pro_004`), `ZoomInfo` (`cand_pro_005`) — maintained in `data/research/batch-3/`.
+- **Batch 3 (3 products):** `HubSpot CRM` (`cand_crm_002`), `Pipedrive` (`cand_crm_005`), `ZoomInfo` (`cand_pro_005`) — maintained in `data/research/batch-3/`. (LeadSquared, Lusha, and Hunter.io paused under administrative factual-storage holds).
 
 ### 1.2 Cohort Reconciliation Summary (30 Products)
 
 | Status Category | Product Count | Percentage | Products |
 |---|---|---|---|
-| **Completed Product Profiles** | **14** | 46.7% | `Zoho CRM`, `Freshsales`, `HubSpot CRM`, `Pipedrive`, `Apollo.io`, `Clay`, `Hunter.io`, `ZoomInfo`, `Smartlead.ai`, `Instantly`, `Customer.io`, `Make`, `Pabbly Connect`, `Mixpanel` |
+| **Completed Product Profiles** | **13** | 43.3% | `Zoho CRM`, `Freshsales`, `HubSpot CRM`, `Pipedrive`, `Apollo.io`, `Clay`, `ZoomInfo`, `Smartlead.ai`, `Instantly`, `Customer.io`, `Make`, `Pabbly Connect`, `Mixpanel` |
 | **Eligible for Assessment & Profiling** | **13** | 43.3% | `Lemlist`, `Saleshandy`, `Outreach`, `ActiveCampaign`, `WebEngage`, `Factors.ai`, `Zapier`, `n8n`, `Workato`, `PostHog`, `Amplitude`, `Plausible Analytics`, `June.so` |
-| **Gated / Administrative Holds** | **3** | 10.0% | `Brevo` (`cand_mkt_003` — Terms 5.4/8.2), `LeadSquared` (`cand_crm_004` — Terms 5.1 / WAF 403), `Lusha` (`cand_pro_003` — Terms 4 / Zero-PII boundary) |
+| **Administrative Factual-Storage Holds** | **3** | 10.0% | `LeadSquared` (`cand_crm_004` — Terms 5.1 / WAF 403), `Lusha` (`cand_pro_003` — Terms 4 / Zero-PII boundary), `Hunter.io` (`cand_pro_004` — Terms copying/monitoring restriction) |
+| **Legal Profiling Block / Gated** | **1** | 3.3% | `Brevo` (`cand_mkt_003` — Terms Section 5.4 / 8.2) |
 | **Total Universe** | **30** | 100.0% | 5 products across 6 canonical GTM categories |
 
 ---
@@ -49,7 +50,7 @@ The table below tracks all 30 candidate products across their canonical category
 | `cand_pro_001` | **Apollo.io**<br>(ZenProspect, Inc.) | Prospecting and Enrichment | Batch 2 | Complete | Approved (`approved_manual_only`) | 3 (`www.apollo.io`, `docs.apollo.io`, `knowledge.apollo.io`) | None | Maintained in `data/research/batch-2/` |
 | `cand_pro_002` | **Clay**<br>(Clay Software, Inc.) | Prospecting and Enrichment | Batch 1 | Complete | Approved (`approved_manual_only`) | 4 (`www.clay.com`, `docs.clay.com`, `university.clay.com`, `developers.clay.com`) | None | Maintained in `data/research/batch-1/` |
 | `cand_pro_003` | **Lusha**<br>(Lusha Systems Inc.) | Prospecting and Enrichment | Batch 3 | Held (Terms 4 / Zero-PII) | Permission required | 1 (`www.lusha.com`) | Terms 4 factual storage hold; contact-directory data permanently outside scope | Paused on Administrative Hold |
-| `cand_pro_004` | **Hunter.io**<br>(Hunter Web Services, Inc.) | Prospecting and Enrichment | Batch 3 | Complete | Approved (`approved_manual_only`) | 1 (`hunter.io`) | None; API requires registered API key | Maintained in `data/research/batch-3/` |
+| `cand_pro_004` | **Hunter.io**<br>(Hunter Web Services, Inc.) | Prospecting and Enrichment | Batch 3 | Held (Terms: Copying Ban) | Permission required | 1 (`hunter.io`) | Terms restrict manual copying/monitoring of website material without prior written consent; factual storage held pending written permission or documented legal review | Paused on Administrative Hold |
 | `cand_pro_005` | **ZoomInfo**<br>(ZoomInfo Technologies LLC) | Prospecting and Enrichment | Batch 3 | Complete | Approved (`approved_manual_only`) | 2 (`www.zoominfo.com`, `api-docs.zoominfo.com`) | Cloudflare anti-bot active; quote-based enterprise commercials | Maintained in `data/research/batch-3/` |
 | `cand_out_001` | **Smartlead.ai**<br>(521 Products Pty Ltd) | Sales Engagement and Outbound | Batch 2 | Complete | Approved (`approved_manual_only`) | 3 (`www.smartlead.ai`, `api.smartlead.ai`, `helpcenter.smartlead.ai`) | None | Maintained in `data/research/batch-2/` |
 | `cand_out_002` | **Instantly**<br>(Instantly Technologies Inc.) | Sales Engagement and Outbound | Batch 1 | Complete | Approved (`approved_manual_only`) | 2 (`instantly.ai`, `developer.instantly.ai`) | None | Maintained in `data/research/batch-1/` |
@@ -108,12 +109,12 @@ To ensure meticulous source verification and schema compliance without overloadi
   2. `cand_crm_004` — **LeadSquared** (Indian domestic high-velocity sales execution benchmark) — *Administrative Hold (Terms 5.1 / WAF 403)*
   3. `cand_crm_005` — **Pipedrive** (SMB visual pipeline management) — *Profiled in Batch 3*
   4. `cand_pro_003` — **Lusha** (Direct dial and email enrichment) — *Administrative Hold (Terms 4 / Zero-PII boundary)*
-  5. `cand_pro_004` — **Hunter.io** (Domain search and email verification) — *Profiled in Batch 3*
+  5. `cand_pro_004` — **Hunter.io** (Domain search and email verification) — *Administrative Hold (Terms Copying/Monitoring Restriction)*
   6. `cand_pro_005` — **ZoomInfo** (Global enterprise firmographic intelligence benchmark) — *Profiled in Batch 3*
-- **Hostnames Assessed:** 10 hostnames (`www.hubspot.com`, `developers.hubspot.com`, `www.leadsquared.com`, `apidocs.leadsquared.com`, `www.pipedrive.com`, `developers.pipedrive.com`, `www.lusha.com`, `hunter.io`, `www.zoominfo.com`, `api-docs.zoominfo.com`).
+- **Hostnames Assessed:** 11 hostnames (`www.hubspot.com`, `developers.hubspot.com`, `legal.hubspot.com`, `www.leadsquared.com`, `apidocs.leadsquared.com`, `www.pipedrive.com`, `developers.pipedrive.com`, `www.lusha.com`, `hunter.io`, `www.zoominfo.com`, `api-docs.zoominfo.com`).
 - **Research Complexity & Execution State:**
-  - **4 Profiled Products:** HubSpot CRM, Pipedrive, Hunter.io, and ZoomInfo completed and verified in `data/research/batch-3/` with 27 pricing plans, 20 integrations, and 98 claim-level evidence records.
-  - **2 Held Candidates:** LeadSquared remains on administrative hold due to Terms Section 5.1 restrictions on copying/caching and Cloudflare WAF HTTP 403. Lusha remains on administrative hold due to Terms Section 4 restrictions and project Zero-PII boundaries against person-level directories.
+  - **3 Profiled Products:** HubSpot CRM, Pipedrive, and ZoomInfo completed and verified in `data/research/batch-3/` with 17 pricing plans, 15 integrations, and 71 claim-level evidence records.
+  - **3 Held Candidates:** LeadSquared remains on administrative hold due to Terms Section 5.1 restrictions on copying/caching and Cloudflare WAF HTTP 403. Lusha remains on administrative hold due to Terms Section 4 restrictions and project Zero-PII boundaries against person-level directories. Hunter.io remains on administrative hold due to Terms of Service restrictions on manual copying/monitoring of website material without prior written consent.
   - **Deliverables:** Dataset in `data/research/batch-3/`, report in `docs/PHASE_2_BATCH_3_MANUAL_PRODUCT_PROFILES.md`, audit manifest in `docs/BATCH_3_EVIDENCE_AUDIT_MANIFEST.md`, validation in `scripts/validate_batch_3_research.js` and `scripts/test_batch_3_validation.js`.
 
 ### 3.2 Batch 4: Outbound Sales and Marketing Automation Cohort (6 Products)

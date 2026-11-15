@@ -53,7 +53,7 @@
 ## B. Current Project Snapshot
 
 - **Current `main` Branch SHA:** `d8bec59a1a6dc2ead9794a5434d18f511e4635ad`
-- **Last Verified Update:** 14 November 2026, 23:55 IST (Phase 2 Batch 3 implementation completed; awaiting PR review)
+- **Last Verified Update:** 15 November 2026, 10:20 IST (Phase 2 Batch 3 PR #14 remediation completed; awaiting review)
 - **Current Phase & Milestone:** Phase 2: Data Foundation — Milestone Phase 2.1: Batch 3 Manual Product Profiles (CRM & Prospecting)
 - **Status Classification Legend:**
   - `Completed and merged` — Fully implemented, peer-reviewed, CI-passed, and merged into `main`.
@@ -71,25 +71,25 @@
   - Phase 1.2.3 Batch 2: Manual Product Profiles (5 products) — `Completed and merged` (PR #12, commit `8c2bf0e`)
   - Phase 1.3.2: Public Buyer-Pain Signals Pilot (30 signals) — `Completed and merged` (PR #11, commit `cbbf05c`)
   - Phase 2.0.1: Cohort Reconciliation & Source Permission Assessment — `Completed and merged` (PR #13, commit `d8bec59`)
-  - Phase 2 Batch 3: Manual Product Profiles (4 products profiled, 2 held) — `Implemented, awaiting review`
+  - Phase 2 Batch 3: Manual Product Profiles (3 products profiled, 3 held) — `Implemented, awaiting review`
   - Phase 1 Exit Activities (Evidence Map, Practitioner Feedback, Concierge Validation) — `Planned`
   - Phase 2 Batches 4–5 (Remaining 13 candidate profiles) — `Planned` (Scheduled in Batch Plan)
 - **Active Branch & PR:**
   - Branch: `research/phase-2-batch-3-manual-profiles`
-  - Pull Request: `Phase 2 Batch 3: CRM and Prospecting Manual Product Profiles` (Open, unmerged)
+  - Pull Request: #14 `Phase 2 Batch 3: CRM and Prospecting Manual Product Profiles` (Open, unmerged)
   - Worktree Path: `C:\Users\subh9\Downloads\geekygadgets\geekygadgets-intelligence-batch-3`
   - Status: `Implemented, awaiting review` (Unmerged)
 - **Latest Verified CI & Deployment Status:**
   - PR #13 merged into `main` at `d8bec59` after passing all GitHub Actions checks and Vercel production preview.
   - Main Branch CI Run on `d8bec59`: **SUCCESS**.
-  - Phase 2 Batch 3 Verification: 25/25 negative tests passed; 149 historical tests passed; full typecheck, lint, Vitest, and Turbopack build passed.
-- **Current Product Profile Coverage:** **14 / 30 products (46.7%)**
-  - Profiled: 14 products (`Freshsales`, `Clay`, `Instantly`, `Pabbly Connect`, `Mixpanel`, `Zoho CRM`, `Apollo.io`, `Smartlead.ai`, `Customer.io`, `Make`, `HubSpot CRM`, `Pipedrive`, `Hunter.io`, `ZoomInfo`)
+  - Phase 2 Batch 3 Remediation: 35/35 negative tests passed; 149 historical tests passed; full typecheck, lint, Vitest, and Turbopack build passed.
+- **Current Product Profile Coverage:** **13 / 30 products (43.3%)**
+  - Profiled: 13 products (`Freshsales`, `Clay`, `Instantly`, `Pabbly Connect`, `Mixpanel`, `Zoho CRM`, `Apollo.io`, `Smartlead.ai`, `Customer.io`, `Make`, `HubSpot CRM`, `Pipedrive`, `ZoomInfo`)
   - Remaining Eligible Candidates: **13 products** (scheduled across Batches 4 and 5; individual source dimensions govern whether facts may be recorded)
-  - Additional factual-storage holds: **2 products** (`LeadSquared`, `Lusha`) pending written permission or a documented terms/legal review
+  - Additional factual-storage holds: **3 products** (`LeadSquared`, `Lusha`, `Hunter.io`) pending written permission or documented terms/legal review
   - Gated Candidates: **1 product** (`Brevo`, `cand_mkt_003` — Terms of Use Section 5.4/8.2 restrictions)
 - **Immediate Next Action:**
-  1. Submit and verify PR for Phase 2 Batch 3 on branch `research/phase-2-batch-3-manual-profiles`.
+  1. Submit and verify remediated PR #14 for Phase 2 Batch 3 on branch `research/phase-2-batch-3-manual-profiles`.
   2. After review and merge into `main`, proceed to Phase 2 Batch 4 (Outbound & Marketing Automation: 6 candidates, with Brevo gated).
 
 ---
@@ -217,7 +217,7 @@
 | `cand_pro_001` | **Apollo.io**<br>(ZenProspect, Inc.) | Prospecting and Enrichment | Batch 2 | Complete | `approved_manual_only` | 4 pricing plans, 4 integrations, 24 evidence claims in `data/research/batch-2/` | Export credits separate from mobile credits; USD billing |
 | `cand_pro_002` | **Clay**<br>(Clay Software, Inc.) | Prospecting and Enrichment | Batch 1 | Complete | `approved_manual_only` | 4 pricing plans, 3 integrations, 29 evidence claims in `data/research/batch-1/` | Credit consumption rate volatility; workspace-scoped Public API |
 | `cand_pro_003` | **Lusha**<br>(Lusha Systems Inc.) | Prospecting and Enrichment | Batch 3 | Held (Admin) | `approved_manual_only` (public pages only) | Not profiled | Administrative hold: ToS Section 4 / zero PII boundary; Factual Storage: Permission required; strictly zero research records |
-| `cand_pro_004` | **Hunter.io**<br>(Hunter Web Services, Inc.) | Prospecting and Enrichment | Batch 3 | Complete | `approved_manual_only` | 8 pricing plans (monthly/annual), 5 integrations, 24 evidence claims in `data/research/batch-3/` | Domain search & email verification; lacks mobile direct dials |
+| `cand_pro_004` | **Hunter.io**<br>(Hunter Web Services, Inc.) | Prospecting and Enrichment | Batch 3 | Held (Admin) | `approved_manual_only` (human viewing only) | Not profiled | Administrative hold: ToS copying/monitoring restriction; Factual Storage: Permission required; strictly zero research records |
 | `cand_pro_005` | **ZoomInfo**<br>(ZoomInfo Technologies LLC) | Prospecting and Enrichment | Batch 3 | Complete | `approved_manual_only` | 3 pricing plans (quote-based), 5 integrations, 24 evidence claims in `data/research/batch-3/` | Quote-based enterprise commercials; zero price fabrication; public docs/pricing only |
 | `cand_out_001` | **Smartlead.ai**<br>(521 Products Pty Ltd) | Sales Engagement and Outbound | Batch 2 | Complete | `approved_manual_only` | 4 pricing plans, 5 integrations, 25 evidence claims in `data/research/batch-2/` | Active lead storage tier caps; Australian entity, USD billing |
 | `cand_out_002` | **Instantly**<br>(Instantly Technologies Inc.) | Sales Engagement and Outbound | Batch 1 | Complete | `approved_manual_only` | 32 pricing plans (monthly/annual split), 4 integrations, 34 claims in `batch-1/` | Subscriber terms competitive caveat noted; separate lead finder credits |
@@ -246,15 +246,15 @@
 
 In accordance with [`docs/SOURCE_REGISTER.md`](./SOURCE_REGISTER.md) v1.4.1, all data collection operates under strict legal and technical controls.
 
-### E.1 Reconciled Hostname Inventory (77 Total Unique Hostnames)
+### E.1 Reconciled Hostname Inventory (78 Total Unique Hostnames)
 
 | Source Category | Total Hostnames | `approved_automated` | `approved_manual_only` | `permission_required` | `prohibited` | `unknown` |
 |---|---|---|---|---|---|---|
-| **Category A: Official Vendor Info** | 64 | 0 | 61 | 0 | 0 | 3 (`www.brevo.com`, `developers.brevo.com`, `docs.factors.ai`) |
+| **Category A: Official Vendor Info** | 65 | 0 | 62 | 0 | 0 | 3 (`www.brevo.com`, `developers.brevo.com`, `docs.factors.ai`) |
 | **Category B: Technology Adoption Signals** | 5 | 0 | 5 | 0 | 0 | 0 |
 | **Category C: Buyer-Pain & Tech Limitations** | 4 | 0 | 2 | 2 (`github.com`, `www.reddit.com`) | 0 | 0 |
 | **Category D: Category Research & Directories** | 4 | 0 | 0 | 0 | 4 (`www.g2.com`, `www.capterra.com`, `www.trustradius.com`, `www.linkedin.com`) | 0 |
-| **Total** | **77** | **0** | **68** | **2** | **4** | **3** |
+| **Total** | **78** | **0** | **69** | **2** | **4** | **3** |
 
 ### E.2 Key Governance Distinctions
 - **Zero Hostnames Approved for Automated Scraping (`approved_automated: 0`):** No vendor website grants affirmative permission for automated HTML scraping or DOM parsing. All profiling across Batches 1–5 is **100% manual**.
@@ -379,13 +379,13 @@ In accordance with [`docs/SOURCE_REGISTER.md`](./SOURCE_REGISTER.md) v1.4.1, all
   - Research datasets are maintained as version-controlled canonical JSON in `data/research/`:
     - `data/research/batch-1/`: 5 products, 44 plans, 19 integrations, 5 India suitability records, 25 sources, 150 claims.
     - `data/research/batch-2/`: 5 products, 35 plans, 23 integrations, 5 India suitability records, 44 sources, 125 claims, 127 audit entries.
-    - `data/research/batch-3/`: 4 products, 27 plans, 20 integrations, 4 India suitability records, 17 sources, 98 claims, 98 audit entries.
+    - `data/research/batch-3/`: 3 products, 17 plans, 15 integrations, 3 India suitability records, 13 sources, 71 claims, 71 audit entries.
     - `data/research/public-signals-pilot/`: 8 adoption signals across 7 organizations.
     - `data/research/buyer-pain-pilot/`: 30 buyer-pain signals across 7 problem categories and 5 recurrence clusters.
 - **Validation Infrastructure:**
   - `scripts/validate_batch_1_research.js` + `scripts/test_research_validation.js` (22 tests)
   - `scripts/validate_batch_2_research.js` + `scripts/test_batch_2_validation.js` (52 tests)
-  - `scripts/validate_batch_3_research.js` + `scripts/test_batch_3_validation.js` (25 tests)
+  - `scripts/validate_batch_3_research.js` + `scripts/test_batch_3_validation.js` (35 tests)
   - `scripts/validate_public_signals_pilot.js` + `scripts/test_public_signals_validation.js` (27 tests)
   - `scripts/validate_buyer_pain_pilot.js` + `scripts/test_buyer_pain_validation.js` (48 tests)
   - Vitest integration test suites in `src/lib/__tests__/` (27 unit/smoke tests)
@@ -426,7 +426,8 @@ In accordance with [`docs/SOURCE_REGISTER.md`](./SOURCE_REGISTER.md) v1.4.1, all
 | 14 Nov 2026, 15:27 | Phase 1.3.2: Public Buyer-Pain Pilot | Built dataset of 30 buyer-pain signals, 5 recurrence clusters; resolved merge conflict with PR #12 | `data/research/buyer-pain-pilot/*`, `docs/RESEARCH_DATA_DICTIONARY.md` v1.5.3 | 48/48 regression tests passed | `cbbf05c` | PR #11 | Merged | Vercel preview green (CI #43610263297) | Advance to Phase 2.0.1 |
 | 14 Nov 2026, 21:25 | Phase 2.0.1: Source Assessment & Cohort Plan | Reconciled 30-product universe (10 complete, 19 eligible, 1 gated); evaluated 40 hostnames; expanded Source Register to 77 hostnames; created Batch Plan | `docs/PHASE_2_SOURCE_ASSESSMENT.md`, `docs/PHASE_2_COHORT_STATUS_AND_BATCH_PLAN.md`, `docs/SOURCE_REGISTER.md` v1.4.0 | 149/149 regression tests, full build passed (CI #43612733604) | `89e31d5` | PR #13 | Merged | Vercel preview green | Complete review and merge PR #13 |
 | 14 Nov 2026, 22:50 | Phase 2.0.1: Merge & Remediation | Merged PR #13 into `main` after CI checks; enforced separate manual research vs factual storage dimensions; placed LeadSquared and Lusha on hold | `docs/PHASE_2_SOURCE_ASSESSMENT.md`, `docs/SOURCE_REGISTER.md` v1.4.1, `docs/PHASE_2_COHORT_STATUS_AND_BATCH_PLAN.md`, `docs/PROJECT_STATUS.md` | CI passed on `d8bec59` | `d8bec59` | PR #13 | Merged | Vercel production green | Begin Phase 2 Batch 3 |
-| 14 Nov 2026, 23:55 | Phase 2 Batch 3: Manual Product Profiles | Profiled 4 approved products (HubSpot, Pipedrive, Hunter, ZoomInfo); 27 plans, 20 integrations, 98 claims; enforced 2 administrative holds (LeadSquared, Lusha) with zero records | `data/research/batch-3/*`, `scripts/validate_batch_3_research.js`, `scripts/test_batch_3_validation.js`, `docs/BATCH_3_EVIDENCE_AUDIT_MANIFEST.md`, `docs/PHASE_2_BATCH_3_MANUAL_PRODUCT_PROFILES.md` | 25/25 negative tests, 149 historical tests, full lint/typecheck/Vitest/build | pending | PR pending | Implemented, awaiting review | Vercel preview pending | Open PR, watch CI, plan Batch 4 |
+| 14 Nov 2026, 23:55 | Phase 2 Batch 3: Manual Product Profiles | Initial Batch 3 profile attempt; submitted via PR #14 | `data/research/batch-3/*`, `scripts/*` | 25/25 negative tests | `67d23a3` | PR #14 | Open | Vercel preview green | Independent review and audit |
+| 15 Nov 2026, 10:20 | Phase 2 Batch 3: Remediation | Remediated PR #14 across 8 dimensions: Hunter.io administrative hold (0 records); HubSpot India entity (`HubSpot India Private Limited`) & GST position; Pipedrive current 2026 tiers (Lite, Growth, Premium, Ultimate); ZoomInfo quote-based packaging calibration; decoupled reviewer_status and evidence_type; Data Dictionary v1.5.3 compliance; HubSpot Slack Outbound directionality; 35 negative regression tests | `data/research/batch-3/*`, `docs/*`, `scripts/*` | 35/35 negative tests, 149 historical tests, full lint/typecheck/Vitest/build | pending | PR #14 | Implemented, awaiting review | Vercel preview pending | PR review and merge |
 
 ---
 

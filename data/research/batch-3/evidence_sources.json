@@ -5,17 +5,13 @@
     "source_category": "Official Vendor Info",
     "source_permission_status": "approved_manual_only",
     "exact_source_url": "https://www.hubspot.com/",
-    "accessed_on": "2026-11-14",
+    "accessed_on": "2026-11-15",
+    "access_method": "manual_browser_review",
+    "metadata_verification_method": "manual_browser_review",
+    "research_use_permission": "allowed_manual_research",
+    "reuse_restriction": "internal_research_only_no_republication",
+    "source_verification_status": "verified_canonical_url",
     "notes": "Official HubSpot corporate homepage and platform overview."
-  },
-  {
-    "source_id": "src_batch3_hubspot_product",
-    "hostname": "www.hubspot.com",
-    "source_category": "Official Vendor Info",
-    "source_permission_status": "approved_manual_only",
-    "exact_source_url": "https://www.hubspot.com/products/crm",
-    "accessed_on": "2026-11-14",
-    "notes": "Canonical HubSpot Free CRM product landing page detailing core CRM features and packaging."
   },
   {
     "source_id": "src_batch3_hubspot_pricing",
@@ -23,8 +19,13 @@
     "source_category": "Official Vendor Info",
     "source_permission_status": "approved_manual_only",
     "exact_source_url": "https://www.hubspot.com/pricing/crm",
-    "accessed_on": "2026-11-14",
-    "notes": "Canonical HubSpot CRM & Sales Hub pricing page detailing Free, Starter, Professional, and Enterprise tiers."
+    "accessed_on": "2026-11-15",
+    "access_method": "manual_browser_review",
+    "metadata_verification_method": "manual_browser_review",
+    "research_use_permission": "allowed_manual_research",
+    "reuse_restriction": "internal_research_only_no_republication",
+    "source_verification_status": "verified_canonical_url",
+    "notes": "Official HubSpot CRM Suite pricing matrix detailing Free, Starter, Professional, and Enterprise editions."
   },
   {
     "source_id": "src_batch3_hubspot_api",
@@ -32,17 +33,41 @@
     "source_category": "Official Vendor Info",
     "source_permission_status": "approved_manual_only",
     "exact_source_url": "https://developers.hubspot.com/docs/",
-    "accessed_on": "2026-11-14",
-    "notes": "Official HubSpot Developer documentation detailing REST APIs, rate limits, and authentication."
+    "accessed_on": "2026-11-15",
+    "access_method": "manual_browser_review",
+    "metadata_verification_method": "manual_browser_review",
+    "research_use_permission": "allowed_manual_research",
+    "reuse_restriction": "internal_research_only_no_republication",
+    "source_verification_status": "verified_canonical_url",
+    "notes": "Official HubSpot Developer Documentation outlining REST APIs, Private App tokens, rate limits, and webhooks."
+  },
+  {
+    "source_id": "src_batch3_hubspot_legal",
+    "hostname": "legal.hubspot.com",
+    "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
+    "exact_source_url": "https://legal.hubspot.com/jst-india",
+    "accessed_on": "2026-11-15",
+    "access_method": "manual_browser_review",
+    "metadata_verification_method": "manual_browser_review",
+    "research_use_permission": "allowed_manual_research",
+    "reuse_restriction": "internal_research_only_no_republication",
+    "source_verification_status": "verified_canonical_url",
+    "notes": "Official HubSpot Jurisdiction Specific Terms for India detailing contracting entity HubSpot India Private Limited and GST treatment."
   },
   {
     "source_id": "src_batch3_hubspot_terms",
-    "hostname": "www.hubspot.com",
+    "hostname": "legal.hubspot.com",
     "source_category": "Official Vendor Info",
     "source_permission_status": "approved_manual_only",
-    "exact_source_url": "https://www.hubspot.com/terms-of-service",
-    "accessed_on": "2026-11-14",
-    "notes": "Official HubSpot Customer Terms of Service detailing contracting entities, payment rules, and jurisdictions."
+    "exact_source_url": "https://legal.hubspot.com/terms-of-service",
+    "accessed_on": "2026-11-15",
+    "access_method": "manual_browser_review",
+    "metadata_verification_method": "manual_browser_review",
+    "research_use_permission": "allowed_manual_research",
+    "reuse_restriction": "internal_research_only_no_republication",
+    "source_verification_status": "verified_canonical_url",
+    "notes": "Official HubSpot Customer Terms of Service governing platform usage, support SLAs, and global parent contracting."
   },
   {
     "source_id": "src_batch3_pipedrive_corp",
@@ -50,8 +75,13 @@
     "source_category": "Official Vendor Info",
     "source_permission_status": "approved_manual_only",
     "exact_source_url": "https://www.pipedrive.com/",
-    "accessed_on": "2026-11-14",
-    "notes": "Official Pipedrive homepage detailing sales pipeline management and CRM automation."
+    "accessed_on": "2026-11-15",
+    "access_method": "manual_browser_review",
+    "metadata_verification_method": "manual_browser_review",
+    "research_use_permission": "allowed_manual_research",
+    "reuse_restriction": "internal_research_only_no_republication",
+    "source_verification_status": "verified_canonical_url",
+    "notes": "Official Pipedrive corporate homepage and visual CRM overview."
   },
   {
     "source_id": "src_batch3_pipedrive_pricing",
@@ -59,8 +89,13 @@
     "source_category": "Official Vendor Info",
     "source_permission_status": "approved_manual_only",
     "exact_source_url": "https://www.pipedrive.com/en/pricing",
-    "accessed_on": "2026-11-14",
-    "notes": "Canonical Pipedrive pricing page detailing Essential, Advanced, Professional, Power, and Enterprise plans."
+    "accessed_on": "2026-11-15",
+    "access_method": "manual_browser_review",
+    "metadata_verification_method": "manual_browser_review",
+    "research_use_permission": "allowed_manual_research",
+    "reuse_restriction": "internal_research_only_no_republication",
+    "source_verification_status": "verified_canonical_url",
+    "notes": "Official Pipedrive pricing table detailing Lite, Growth, Premium, and Ultimate tiers."
   },
   {
     "source_id": "src_batch3_pipedrive_api",
@@ -68,8 +103,13 @@
     "source_category": "Official Vendor Info",
     "source_permission_status": "approved_manual_only",
     "exact_source_url": "https://developers.pipedrive.com/docs/api/v1",
-    "accessed_on": "2026-11-14",
-    "notes": "Official Pipedrive Developer documentation for REST API v1, webhooks, and rate limits."
+    "accessed_on": "2026-11-15",
+    "access_method": "manual_browser_review",
+    "metadata_verification_method": "manual_browser_review",
+    "research_use_permission": "allowed_manual_research",
+    "reuse_restriction": "internal_research_only_no_republication",
+    "source_verification_status": "verified_canonical_url",
+    "notes": "Official Pipedrive API v1 reference documentation outlining rate limits, tokens, and webhooks."
   },
   {
     "source_id": "src_batch3_pipedrive_terms",
@@ -77,44 +117,13 @@
     "source_category": "Official Vendor Info",
     "source_permission_status": "approved_manual_only",
     "exact_source_url": "https://www.pipedrive.com/en/terms-of-service",
-    "accessed_on": "2026-11-14",
-    "notes": "Official Pipedrive Terms of Service detailing corporate entities, governing law, and subscription policies."
-  },
-  {
-    "source_id": "src_batch3_hunter_corp",
-    "hostname": "hunter.io",
-    "source_category": "Official Vendor Info",
-    "source_permission_status": "approved_manual_only",
-    "exact_source_url": "https://hunter.io/",
-    "accessed_on": "2026-11-14",
-    "notes": "Official Hunter.io homepage detailing email domain search, email finder, and verification tools."
-  },
-  {
-    "source_id": "src_batch3_hunter_pricing",
-    "hostname": "hunter.io",
-    "source_category": "Official Vendor Info",
-    "source_permission_status": "approved_manual_only",
-    "exact_source_url": "https://hunter.io/pricing",
-    "accessed_on": "2026-11-14",
-    "notes": "Canonical Hunter.io pricing page detailing Free, Starter, Growth, Business, and Enterprise plans."
-  },
-  {
-    "source_id": "src_batch3_hunter_api",
-    "hostname": "hunter.io",
-    "source_category": "Official Vendor Info",
-    "source_permission_status": "approved_manual_only",
-    "exact_source_url": "https://hunter.io/api-documentation",
-    "accessed_on": "2026-11-14",
-    "notes": "Official Hunter.io API v2 documentation detailing endpoints, quotas, rate limits, and authentication."
-  },
-  {
-    "source_id": "src_batch3_hunter_terms",
-    "hostname": "hunter.io",
-    "source_category": "Official Vendor Info",
-    "source_permission_status": "approved_manual_only",
-    "exact_source_url": "https://hunter.io/terms-of-service",
-    "accessed_on": "2026-11-14",
-    "notes": "Official Hunter.io Terms of Service detailing corporate entity, acceptable use, and data handling."
+    "accessed_on": "2026-11-15",
+    "access_method": "manual_browser_review",
+    "metadata_verification_method": "manual_browser_review",
+    "research_use_permission": "allowed_manual_research",
+    "reuse_restriction": "internal_research_only_no_republication",
+    "source_verification_status": "verified_canonical_url",
+    "notes": "Official Pipedrive Terms of Service governing corporate entities (Pipedrive Inc. / Pipedrive OU) and cross-border billing."
   },
   {
     "source_id": "src_batch3_zoominfo_corp",
@@ -122,8 +131,13 @@
     "source_category": "Official Vendor Info",
     "source_permission_status": "approved_manual_only",
     "exact_source_url": "https://www.zoominfo.com/",
-    "accessed_on": "2026-11-14",
-    "notes": "Official ZoomInfo homepage detailing B2B sales intelligence, data orchestration, and buyer intent."
+    "accessed_on": "2026-11-15",
+    "access_method": "manual_browser_review",
+    "metadata_verification_method": "manual_browser_review",
+    "research_use_permission": "allowed_manual_research",
+    "reuse_restriction": "internal_research_only_no_republication",
+    "source_verification_status": "verified_canonical_url",
+    "notes": "Official ZoomInfo corporate homepage and B2B data platform overview."
   },
   {
     "source_id": "src_batch3_zoominfo_pricing",
@@ -131,8 +145,13 @@
     "source_category": "Official Vendor Info",
     "source_permission_status": "approved_manual_only",
     "exact_source_url": "https://www.zoominfo.com/pricing",
-    "accessed_on": "2026-11-14",
-    "notes": "Canonical ZoomInfo pricing page detailing SalesOS packaging (Professional, Advanced, Elite)."
+    "accessed_on": "2026-11-15",
+    "access_method": "manual_browser_review",
+    "metadata_verification_method": "manual_browser_review",
+    "research_use_permission": "allowed_manual_research",
+    "reuse_restriction": "internal_research_only_no_republication",
+    "source_verification_status": "verified_canonical_url",
+    "notes": "Official ZoomInfo pricing page outlining quote-based packages for SalesOS, MarketingOS, and TalentOS."
   },
   {
     "source_id": "src_batch3_zoominfo_api",
@@ -140,8 +159,13 @@
     "source_category": "Official Vendor Info",
     "source_permission_status": "approved_manual_only",
     "exact_source_url": "https://api-docs.zoominfo.com/",
-    "accessed_on": "2026-11-14",
-    "notes": "Official ZoomInfo API documentation detailing enterprise data enrichment, search endpoints, and PKI authentication."
+    "accessed_on": "2026-11-15",
+    "access_method": "manual_browser_review",
+    "metadata_verification_method": "manual_browser_review",
+    "research_use_permission": "allowed_manual_research",
+    "reuse_restriction": "internal_research_only_no_republication",
+    "source_verification_status": "verified_canonical_url",
+    "notes": "Official ZoomInfo Enterprise API documentation detailing OAuth 2.0 Client Credentials, endpoints, and integration specifications."
   },
   {
     "source_id": "src_batch3_zoominfo_terms",
@@ -149,7 +173,12 @@
     "source_category": "Official Vendor Info",
     "source_permission_status": "approved_manual_only",
     "exact_source_url": "https://www.zoominfo.com/about-zoominfo/terms-of-service",
-    "accessed_on": "2026-11-14",
-    "notes": "Official ZoomInfo Terms of Service detailing corporate entities, acceptable use, and enterprise licensing."
+    "accessed_on": "2026-11-15",
+    "access_method": "manual_browser_review",
+    "metadata_verification_method": "manual_browser_review",
+    "research_use_permission": "allowed_manual_research",
+    "reuse_restriction": "internal_research_only_no_republication",
+    "source_verification_status": "verified_canonical_url",
+    "notes": "Official ZoomInfo Terms of Service governing corporate entities, enterprise contracts, and database restrictions."
   }
 ]
