@@ -4,12 +4,12 @@
 **Phase:** Phase 2.0.1: Cohort Reconciliation and Source Permission Assessment  
 **Version:** 1.0.0  
 **Date Established:** 14 November 2026  
-**Status:** Active Research Plan (13 Profiled, 13 Eligible for Assessment, 3 Administrative Holds, 1 Gated)  
+**Status:** Active Research Plan (13 Profiled, 2 Conditional Batch 4, 7 Scheduled Batch 5, 7 Administrative Holds, 1 Gated)  
 **Governing Documents:**
-- [`docs/SOURCE_REGISTER.md`](./SOURCE_REGISTER.md) (Public Source Register & Data Permission Assessment v1.4.1)
+- [`docs/SOURCE_REGISTER.md`](./SOURCE_REGISTER.md) (Public Source Register & Data Permission Assessment v1.4.3)
 - [`docs/RESEARCH_DATA_DICTIONARY.md`](./RESEARCH_DATA_DICTIONARY.md) (Canonical Research Schema Specification v1.5.3)
 - [`docs/PHASE_1_2_PRODUCT_UNIVERSE.md`](./PHASE_1_2_PRODUCT_UNIVERSE.md) (30-Product Research Universe Matrix)
-- [`docs/PHASE_2_SOURCE_ASSESSMENT.md`](./PHASE_2_SOURCE_ASSESSMENT.md) (Phase 2 Source Permission Assessment Report)
+- [`docs/PHASE_2_SOURCE_ASSESSMENT.md`](./PHASE_2_SOURCE_ASSESSMENT.md) (Phase 2 Source Permission Assessment Report v1.1.0)
 - [`docs/ROADMAP.md`](./ROADMAP.md) (Product Roadmap)
 
 ---
@@ -29,8 +29,9 @@ Structured product research was executed across two manual profiling batches in 
 | Status Category | Product Count | Percentage | Products |
 |---|---|---|---|
 | **Completed Product Profiles** | **13** | 43.3% | `Zoho CRM`, `Freshsales`, `HubSpot CRM`, `Pipedrive`, `Apollo.io`, `Clay`, `ZoomInfo`, `Smartlead.ai`, `Instantly`, `Customer.io`, `Make`, `Pabbly Connect`, `Mixpanel` |
-| **Eligible for Assessment & Profiling** | **13** | 43.3% | `Lemlist`, `Saleshandy`, `Outreach`, `ActiveCampaign`, `WebEngage`, `Factors.ai`, `Zapier`, `n8n`, `Workato`, `PostHog`, `Amplitude`, `Plausible Analytics`, `June.so` |
-| **Administrative Factual-Storage Holds** | **3** | 10.0% | `LeadSquared` (`cand_crm_004` — Terms 5.1 / WAF 403), `Lusha` (`cand_pro_003` — Terms 4 / Zero-PII boundary), `Hunter.io` (`cand_pro_004` — Terms copying/monitoring restriction) |
+| **Batch 4 Conditional (Internal Only)** | **2** | 6.7% | `Lemlist` (`cand_out_003`), `ActiveCampaign` (`cand_mkt_002`) — Steering Committee Approval Prerequisite |
+| **Batch 5 Scheduled for Assessment** | **7** | 23.3% | `Zapier`, `n8n`, `Workato`, `PostHog`, `Amplitude`, `Plausible Analytics`, `June.so` |
+| **Administrative Factual-Storage Holds** | **7** | 23.3% | `LeadSquared` (`cand_crm_004` — Terms 5.1 / WAF 403), `Lusha` (`cand_pro_003` — Terms 4 / Zero-PII), `Hunter.io` (`cand_pro_004` — Terms copying/monitoring restriction), `Saleshandy` (`cand_out_004` — Terms 6 copying restriction), `Outreach` (`cand_out_005` — Terms Responsibilities content restriction), `WebEngage` (`cand_mkt_004` — India MSA 3.8 / unverified public terms), `Factors.ai` (`cand_mkt_005` — Terms 2.2(viii) manual/automated scraping ban / Website Terms systematic data collection ban) |
 | **Legal Profiling Block / Gated** | **1** | 3.3% | `Brevo` (`cand_mkt_003` — Terms Section 5.4 / 8.2) |
 | **Total Universe** | **30** | 100.0% | 5 products across 6 canonical GTM categories |
 
@@ -54,14 +55,14 @@ The table below tracks all 30 candidate products across their canonical category
 | `cand_pro_005` | **ZoomInfo**<br>(ZoomInfo Technologies LLC) | Prospecting and Enrichment | Batch 3 | Complete | Approved (`approved_manual_only`) | 2 (`www.zoominfo.com`, `api-docs.zoominfo.com`) | Cloudflare anti-bot active; quote-based enterprise commercials | Profiled and merged via PR #14 (commit `e6bf5a6`) |
 | `cand_out_001` | **Smartlead.ai**<br>(521 Products Pty Ltd) | Sales Engagement and Outbound | Batch 2 | Complete | Approved (`approved_manual_only`) | 3 (`www.smartlead.ai`, `api.smartlead.ai`, `helpcenter.smartlead.ai`) | None | Profiled and merged via PR #12 (commit `8c2bf0e`) |
 | `cand_out_002` | **Instantly**<br>(Instantly Technologies Inc.) | Sales Engagement and Outbound | Batch 1 | Complete | Approved (`approved_manual_only`) | 2 (`instantly.ai`, `developer.instantly.ai`) | None | Profiled and merged via PR #9 (commit `ac78471`) |
-| `cand_out_003` | **Lemlist**<br>(lempire SAS) | Sales Engagement and Outbound | Batch 4 | Pending | Approved (`approved_manual_only`) | 2 (`www.lemlist.com`, `developer.lemlist.com`) | None | Profile in Batch 4 |
-| `cand_out_004` | **Saleshandy**<br>(Saleshandy Inc.) | Sales Engagement and Outbound | Batch 4 | Pending | Approved (`approved_manual_only`) | 2 (`www.saleshandy.com`, `open-api.saleshandy.com`) | Root doc `/` returns 404; active Swagger documentation at `/api-doc/` | Profile in Batch 4 |
-| `cand_out_005` | **Outreach**<br>(Outreach, Inc.) | Sales Engagement and Outbound | Batch 4 | Pending | Approved (`approved_manual_only`) | 4 (`www.outreach.io`, `www.outreach.ai`, `api.outreach.io`, `developers.outreach.io`) | HTTP 301 redirects; canonical destinations registered at `www.outreach.ai` & `developers.outreach.io` | Profile in Batch 4 |
+| `cand_out_003` | **Lemlist**<br>(lempire SAS) | Sales Engagement and Outbound | Batch 4 | Conditional (Internal Only) | Viewing: Allowed; Recording: Conditional (internal only); Storage: Conditional (Steering Comm. Approval Required) | 2 (`www.lemlist.com`, `developer.lemlist.com`) | Section 4.3.6.3(a) non-compete scope for commercial directories unresolved; manual recording conditional strictly for private internal research (zero verbatim assets); structured factual storage requires explicit steering committee approval before profiling begins; commercial publication requires permission | Await steering committee approval; internal research only (zero verbatim assets) |
+| `cand_out_004` | **Saleshandy**<br>(Saleshandy Inc.) | Sales Engagement and Outbound | Batch 4 | Held (Terms Section 6, 12) | Viewing: Allowed; Recording: Permission required; Storage: Permission required | 2 (`www.saleshandy.com`, `open-api.saleshandy.com`) | Terms (May 5, 2026) define Services to include websites; Section 6 prohibits crawling, scraping, copying, or reverse engineering Services; Section 12 restricts copyright, distribution, and derivative works; factual storage held pending written permission or documented legal review | Paused on Administrative Hold |
+| `cand_out_005` | **Outreach**<br>(Outreach, Inc.) | Sales Engagement and Outbound | Batch 4 | Held (Terms Your Responsibilities) | Viewing: Allowed; Recording: Permission required; Storage: Permission required | 4 (`www.outreach.io`, `www.outreach.ai`, `api.outreach.io`, `developers.outreach.io`) | Terms (April 12, 2024 at `https://www.outreach.ai/terms`) define Services to include websites; Your Responsibilities clause restricts copying or downloading content without rights; Software and Updates restricts reverse engineering; quote-based pricing; factual storage held pending written permission or documented legal review | Paused on Administrative Hold |
 | `cand_mkt_001` | **Customer.io**<br>(Peaberry Software, Inc.) | Marketing Automation and ABM | Batch 2 | Complete | Approved (`approved_manual_only`) | 1 (`customer.io`) | None | Profiled and merged via PR #12 (commit `8c2bf0e`) |
-| `cand_mkt_002` | **ActiveCampaign**<br>(ActiveCampaign, LLC) | Marketing Automation and ABM | Batch 4 | Pending | Approved (`approved_manual_only`) | 2 (`www.activecampaign.com`, `developers.activecampaign.com`) | None | Profile in Batch 4 |
+| `cand_mkt_002` | **ActiveCampaign**<br>(ActiveCampaign, LLC) | Marketing Automation and ABM | Batch 4 | Conditional (Internal Only) | Viewing: Allowed; Recording: Conditional (internal only); Storage: Conditional (Steering Comm. Approval Required) | 2 (`www.activecampaign.com`, `developers.activecampaign.com`) | Section 5.1 restricts automated scripts/scrapers; Section 8 restricts copying ActiveCampaign Content; manual recording conditional strictly for private internal research (zero verbatim assets); structured factual storage requires explicit steering committee approval before profiling begins; commercial publication requires permission | Await steering committee approval; internal research only (zero verbatim assets) |
 | `cand_mkt_003` | **Brevo**<br>(Brevo SAS) | Marketing Automation and ABM | Gated | Gated / Blocked | Unknown (`unknown`) | 2 (`www.brevo.com`, `developers.brevo.com`) | Terms Section 5.4 bans intelligent agents; Section 8.2 bans scraping and recording | Retain profiling block; seek steering committee guidance |
-| `cand_mkt_004` | **WebEngage**<br>(Webklipper Technologies Pvt. Ltd.) | Marketing Automation and ABM | Batch 4 | Pending | Approved (`approved_manual_only`) | 2 (`webengage.com`, `docs.webengage.com`) | Custom sales-led pricing based on MAU | Profile in Batch 4 |
-| `cand_mkt_005` | **Factors.ai**<br>(Factors.ai Inc.) | Marketing Automation and ABM | Batch 4 | Pending | Approved (`approved_manual_only`) | 3 (`www.factors.ai`, `docs.factors.ai`, `help.factors.ai`) | `docs.factors.ai` SSL mismatch & 404; research must cite canonical `help.factors.ai` | Profile in Batch 4 |
+| `cand_mkt_004` | **WebEngage**<br>(Webklipper Technologies Pvt. Ltd.) | Marketing Automation and ABM | Batch 4 | Held (MSA Section 3.8 / Unverified Public Terms) | Viewing: Allowed; Recording: Permission required; Storage: Permission required | 2 (`webengage.com`, `docs.webengage.com`) | India MSA (`https://dev.webengage.com/legal/msa-in/`, Dec 19, 2025; Section 3.8) restricts reverse engineering and derivative works for contracted users; standalone public website terms not identified; factual storage held pending identification of applicable public terms | Paused on Administrative Hold |
+| `cand_mkt_005` | **Factors.ai**<br>(Factors.ai Inc.) | Marketing Automation and ABM | Batch 4 | Held (Terms 2.2(viii) / Systematic Data Ban) | Viewing: Allowed; Recording: Permission required; Storage: Permission required; Republication: Restricted | 3 (`www.factors.ai`, `help.factors.ai`, `docs.factors.ai` [unknown]) | Customer Agreement (May 17, 2026 at `https://www.factors.ai/legal/customer-agreement`) §2.2(viii) manual/automated scraping ban; Website Terms (`https://www.factors.ai/legal/terms-and-conditions`) Section 4 systematic data collection ban; docs.factors.ai SSL mismatch & 404; Factual storage held pending written permission or documented legal review; Commercial republication: Restricted | Paused on Administrative Hold |
 | `cand_wrk_001` | **Make**<br>(Celonis SE / Make) | Workflow Automation | Batch 2 | Complete | Approved (`approved_manual_only`) | 2 (`www.make.com`, `apps.make.com`) | None | Profiled and merged via PR #12 (commit `8c2bf0e`) |
 | `cand_wrk_002` | **Zapier**<br>(Zapier, Inc.) | Workflow Automation | Batch 5 | Pending | Approved (`approved_manual_only`) | 3 (`zapier.com`, `platform.zapier.com`, `docs.zapier.com`) | `platform.zapier.com` 301 redirects; canonical platform docs at `docs.zapier.com` | Profile in Batch 5 |
 | `cand_wrk_003` | **n8n**<br>(n8n GmbH) | Workflow Automation | Batch 5 | Pending | Approved (`approved_manual_only`) | 2 (`n8n.io`, `docs.n8n.io`) | Core software under Sustainable Use License; cloud pricing transparent | Profile in Batch 5 |
@@ -77,7 +78,7 @@ The table below tracks all 30 candidate products across their canonical category
 
 ## 3. Phased Batch Plan Architecture
 
-To ensure meticulous source verification and schema compliance without overloading reviewer capacity, the remaining 13 eligible candidates are organized into two structured batches (Batches 4 and 5) aligned by functional taxonomy (alongside 3 candidates on administrative hold and 1 gated candidate):
+To ensure meticulous source verification and schema compliance without overloading reviewer capacity, the remaining universe of 17 candidates is organized across completed profiles, conditional research cohorts, scheduled batches, administrative holds, and legal gates:
 
 ```
 30-Product Research Universe
@@ -86,18 +87,19 @@ To ensure meticulous source verification and schema compliance without overloadi
 │   ├── Batch 2 (5 products): Zoho CRM, Apollo.io, Smartlead.ai, Customer.io, Make [PR #12 Merged]
 │   └── Batch 3 (3 products): HubSpot CRM, Pipedrive, ZoomInfo [PR #14 Merged]
 │
-├── Remaining Eligible Candidates (13 products)
-│   ├── Batch 4: Outbound & Marketing Automation (6 products)
-│   │   ├── Outbound (3): Lemlist, Saleshandy, Outreach
-│   │   └── Marketing (3): ActiveCampaign, WebEngage, Factors.ai
-│   │
-│   └── Batch 5: Workflow Automation & Analytics (7 products)
-│       ├── Workflow (3): Zapier, n8n, Workato
-│       └── Analytics (4): PostHog, Amplitude, Plausible Analytics, June.so
+├── Batch 4 Conditional Candidates (2 products — Private Internal Research Only; Steering Committee Approval Prerequisite)
+│   ├── Outbound (1): Lemlist [Conditional / Zero Verbatim Assets / Steering Committee Approval Prerequisite]
+│   └── Marketing (1): ActiveCampaign [Conditional / Zero Verbatim Assets / Steering Committee Approval Prerequisite]
 │
-├── Administrative Factual-Storage Holds (3 products)
+├── Batch 5 Scheduled Candidates (7 products)
+│   ├── Workflow (3): Zapier, n8n, Workato
+│   └── Analytics (4): PostHog, Amplitude, Plausible Analytics, June.so
+│
+├── Administrative Factual-Storage Holds (7 products)
 │   ├── CRM (1): LeadSquared [Terms 5.1 / WAF 403]
-│   └── Prospecting (2): Lusha [Terms 4 / Zero-PII], Hunter.io [Terms 4.1 Copying/Monitoring]
+│   ├── Prospecting (2): Lusha [Terms 4 / Zero-PII], Hunter.io [Terms 4.1 Copying/Monitoring]
+│   ├── Outbound (2): Saleshandy [Terms 6 Copying Restriction], Outreach [Terms Responsibilities]
+│   └── Marketing Automation (2): WebEngage [India MSA 3.8 / Unverified Public Terms], Factors.ai [Terms 2.2(viii) Scraping Ban]
 │
 └── Gated Candidate (1 product)
     └── Marketing (1): Brevo [Terms Section 5.4 / 8.2 intelligent agent & recording ban]
@@ -118,17 +120,22 @@ To ensure meticulous source verification and schema compliance without overloadi
   - **3 Held Candidates:** LeadSquared remains on administrative hold due to Terms Section 5.1 restrictions on copying/caching and Cloudflare WAF HTTP 403. Lusha remains on administrative hold due to Terms Section 4 restrictions and project Zero-PII boundaries against person-level directories. Hunter.io remains on administrative hold due to Terms of Service restrictions on manual copying/monitoring of website material without prior written consent.
   - **Deliverables & PR:** Merged via PR #14 into `main` (commit `e6bf5a6`). Dataset in `data/research/batch-3/`, report in [`docs/PHASE_2_BATCH_3_MANUAL_PRODUCT_PROFILES.md`](./PHASE_2_BATCH_3_MANUAL_PRODUCT_PROFILES.md), audit manifest in [`docs/BATCH_3_EVIDENCE_AUDIT_MANIFEST.md`](./BATCH_3_EVIDENCE_AUDIT_MANIFEST.md), validation in `scripts/validate_batch_3_research.js` and `scripts/test_batch_3_validation.js` (35 passing negative tests).
 
-### 3.2 Batch 4: Outbound Sales and Marketing Automation Cohort (6 Products)
+### 3.2 Batch 4: Outbound Sales and Marketing Automation Cohort (6 Candidates, 15 Evaluated Hostnames)
 - **Target Functional Scope:** Cold outbound sequencing, multichannel deliverability, lifecycle messaging, and ABM attribution.
 - **Candidate Products:**
-  1. `cand_out_003` — **Lemlist** (Multichannel outbound sequencing with dynamic personalization)
-  2. `cand_out_004` — **Saleshandy** (Email warmup and inbox rotation; MoR USD billing)
-  3. `cand_out_005` — **Outreach** (Enterprise sales execution platform benchmark)
-  4. `cand_mkt_002` — **ActiveCampaign** (Visual SMB customer journey automation)
-  5. `cand_mkt_004` — **WebEngage** (Indian omnichannel retention and CDP benchmark)
-  6. `cand_mkt_005` — **Factors.ai** (B2B account deanonymization and attribution)
-- **Hostnames Assessed:** 14 hostnames (including canonical redirectors `www.outreach.ai`, `developers.outreach.io`, and `help.factors.ai`).
-- **Research Complexity:** WebEngage and Outreach are enterprise sales-led; Factors.ai documentation must use `help.factors.ai` to avoid SSL errors on `docs.factors.ai`.
+  1. `cand_out_003` — **Lemlist** (Multichannel outbound sequencing with dynamic personalization) — *Conditional Proceed (Private Internal Research Only; Steering Committee Approval Prerequisite)*
+  2. `cand_out_004` — **Saleshandy** (Email warmup and inbox rotation; MoR USD billing) — *Administrative Hold (Terms Sections 6 & 12)*
+  3. `cand_out_005` — **Outreach** (Enterprise sales execution platform benchmark) — *Administrative Hold (Terms Your Responsibilities)*
+  4. `cand_mkt_002` — **ActiveCampaign** (Visual SMB customer journey automation) — *Conditional Proceed (Private Internal Research Only; Steering Committee Approval Prerequisite)*
+  5. `cand_mkt_004` — **WebEngage** (Indian omnichannel retention and CDP benchmark) — *Administrative Hold (India MSA Section 3.8 / Unverified Public Terms)*
+  6. `cand_mkt_005` — **Factors.ai** (B2B account deanonymization and attribution) — *Administrative Hold (Customer Agreement §2.2(viii) / Website Terms §4; Republication: Restricted)*
+- **Hostnames Assessed:** Exactly 15 unique hostnames evaluated:
+  - 14 `approved_manual_only`: `www.lemlist.com`, `developer.lemlist.com`, `www.saleshandy.com`, `open-api.saleshandy.com`, `www.outreach.io`, `www.outreach.ai`, `api.outreach.io`, `developers.outreach.io`, `www.activecampaign.com`, `developers.activecampaign.com`, `webengage.com`, `docs.webengage.com`, `www.factors.ai`, `help.factors.ai`.
+  - 1 `unknown` (excluded from citation): `docs.factors.ai` (SSL certificate mismatch and HTTP 404).
+- **Research Complexity & Execution State:**
+  - **2 Conditionally Cleared Candidates:** Lemlist and ActiveCampaign are conditional strictly for private internal research note-taking (zero verbatim asset capture); structured factual storage requires explicit steering committee approval before profiling begins. Steering Committee approval does NOT authorize commercial directory publication; commercial publication in a comparative directory remains `Permission required` pending formal legal advice.
+  - **4 Candidates on Administrative Hold:** Saleshandy, Outreach, WebEngage, and Factors.ai are placed on administrative hold due to broad terms restrictions on copying/services, unverified public terms, or systematic data extraction prohibitions. Strictly zero structured research records (`vendors.json`, `products.json`, etc.) will be created for these vendors in Batch 4.
+  - **Governing Review Report:** [`docs/PHASE_2_BATCH_4_SOURCE_ELIGIBILITY_REVIEW.md`](./PHASE_2_BATCH_4_SOURCE_ELIGIBILITY_REVIEW.md).
 
 ### 3.3 Batch 5: Workflow Automation and Analytics Cohort (7 Products)
 - **Target Functional Scope:** Low-code iPaaS integration, event-driven pipelines, product behavioral analytics, and privacy-first web tracking.
@@ -179,7 +186,7 @@ To ensure meticulous source verification and schema compliance without overloadi
 Before research on any batch begins:
 - All required hostnames must be formally registered with the appropriate hostname-level status in `docs/SOURCE_REGISTER.md`.
 - The specific `Manual Research` dimension must permit the proposed human inspection, and the specific `Factual Storage` dimension must be `Allowed` for every fact to be persisted. `approved_manual_only` alone is not sufficient authorization to copy or store facts.
-- Where factual storage is `Permission required` or `Unknown`, pause the affected vendor's structured profile and evidence records until written permission or a documented terms/legal review clears the exact activity. LeadSquared, Lusha, and Hunter.io are maintained on this administrative hold.
+- Where factual storage is `Permission required` or `Unknown`, pause the affected vendor's structured profile and evidence records until written permission or a documented terms/legal review clears the exact activity. LeadSquared, Lusha, Hunter.io, Saleshandy, Outreach, WebEngage, and Factors.ai are maintained on this administrative hold.
 - Canonical destination hostnames must be confirmed for all redirecting URLs.
 - The research branch must be cleanly branched from the latest `main` commit in an isolated worktree.
 - Root workspace and unrelated uncommitted files must be strictly preserved.

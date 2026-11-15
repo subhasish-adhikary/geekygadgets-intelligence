@@ -2,11 +2,12 @@
 
 **Document:** `docs/PHASE_2_SOURCE_ASSESSMENT.md`  
 **Phase:** Phase 2.0.1: Cohort Reconciliation and Source Permission Assessment  
-**Version:** 1.0.0  
+**Version:** 1.1.0  
 **Assessment Date:** 14 November 2026  
+**Date Updated:** 15 November 2026  
 **Status:** Completed (36 Candidate Hostnames & 4 Canonical Destinations Evaluated; Brevo Retained as Gated)  
 **Governing Documents:**
-- [`docs/SOURCE_REGISTER.md`](./SOURCE_REGISTER.md) (Public Source Register & Data Permission Assessment)
+- [`docs/SOURCE_REGISTER.md`](./SOURCE_REGISTER.md) (Public Source Register & Data Permission Assessment v1.4.3)
 - [`docs/RESEARCH_DATA_DICTIONARY.md`](./RESEARCH_DATA_DICTIONARY.md) (Canonical Research Schema Specification v1.5.3)
 - [`docs/PHASE_1_2_PRODUCT_UNIVERSE.md`](./PHASE_1_2_PRODUCT_UNIVERSE.md) (30-Product Research Universe)
 - [`docs/PHASE_2_COHORT_STATUS_AND_BATCH_PLAN.md`](./PHASE_2_COHORT_STATUS_AND_BATCH_PLAN.md) (Phase 2 Cohort Status & Batch Plan)
@@ -46,7 +47,7 @@ This assessment evaluates the **36 candidate hostnames** associated with the 20 
 
 | Status Determination | Hostname Count | Hostnames | Key Conditions & Operational Posture |
 |---|---|---|---|
-| **`approved_manual_only`** | **38** | `developers.hubspot.com`, `legal.hubspot.com`, `www.leadsquared.com`, `apidocs.leadsquared.com`, `www.pipedrive.com`, `developers.pipedrive.com`, `www.lusha.com`, `hunter.io`, `www.zoominfo.com`, `api-docs.zoominfo.com`, `www.lemlist.com`, `developer.lemlist.com`, `www.saleshandy.com`, `open-api.saleshandy.com`, `www.outreach.io`, `www.outreach.ai`, `api.outreach.io`, `developers.outreach.io`, `www.activecampaign.com`, `developers.activecampaign.com`, `webengage.com`, `docs.webengage.com`, `www.factors.ai`, `help.factors.ai`, `zapier.com`, `platform.zapier.com`, `docs.zapier.com`, `n8n.io`, `docs.n8n.io`, `www.workato.com`, `docs.workato.com`, `amplitude.com`, `www.amplitude.com`, `plausible.io`, `www.june.so`, `help.june.so`, plus existing `www.hubspot.com`, `posthog.com` | Approved strictly for human manual browser inspection and factual note-taking. Automated extraction, web scraping, and bulk archiving remain **strictly prohibited**. Account-holder APIs do **not** grant public research extraction rights. |
+| **`approved_manual_only`** | **38** | `developers.hubspot.com`, `legal.hubspot.com`, `www.leadsquared.com`, `apidocs.leadsquared.com`, `www.pipedrive.com`, `developers.pipedrive.com`, `www.lusha.com`, `hunter.io`, `www.zoominfo.com`, `api-docs.zoominfo.com`, `www.lemlist.com`, `developer.lemlist.com`, `www.saleshandy.com`, `open-api.saleshandy.com`, `www.outreach.io`, `www.outreach.ai`, `api.outreach.io`, `developers.outreach.io`, `www.activecampaign.com`, `developers.activecampaign.com`, `webengage.com`, `docs.webengage.com`, `www.factors.ai`, `help.factors.ai`, `zapier.com`, `platform.zapier.com`, `docs.zapier.com`, `n8n.io`, `docs.n8n.io`, `www.workato.com`, `docs.workato.com`, `amplitude.com`, `www.amplitude.com`, `plausible.io`, `www.june.so`, `help.june.so`, plus existing `www.hubspot.com`, `posthog.com` | Approved strictly for human manual browser inspection. Automated extraction, web scraping, and bulk archiving remain **strictly prohibited**. Visual viewing does NOT automatically imply affirmative contractual permission for systematic factual storage or structured database capture; factual storage is an independent operational dimension governed by candidate-level terms of service, acceptable use policies, and administrative hold determinations. Account-holder APIs do **not** grant public research extraction rights. |
 | **`unknown`** | **3** | `www.brevo.com`, `developers.brevo.com`, `docs.factors.ai` | **Brevo (2 hostnames):** Terms of Use (`www.brevo.com/legal/termsofuse/`) inspected; Section 5.4 broadly restricts intelligent agents, Section 8.2 bans scraping and commercial republication, and multi-entity jurisdiction rules introduce material ambiguity. Brevo remains **gated and blocked**.<br>**`docs.factors.ai` (1 hostname):** SSL certificate mismatch (`DNS:api-prod.factors.ai`) and HTTP 404; active documentation is served at `help.factors.ai`. |
 | **`approved_automated`** | **0** | None | No vendor website grants affirmative contractual permission for automated HTML scraping or DOM parsing. |
 | **`permission_required`** | **0** | (None in Category A; Category C maintains `github.com` and `www.reddit.com`) | Account-holder APIs require paid credentials; no public vendor research APIs exist. |
@@ -215,7 +216,7 @@ Permissions are never collapsed into a single boolean approval. Each hostname is
 
 ---
 
-### 3.3 Batch 4: Outbound and Marketing Automation (6 Candidates, 11 Hostnames)
+### 3.3 Batch 4: Outbound and Marketing Automation (6 Candidates, 15 Hostnames)
 
 #### 7. Lemlist (`cand_out_003`)
 - **Vendor:** lempire SAS (Paris, France)
@@ -224,18 +225,18 @@ Permissions are never collapsed into a single boolean approval. Each hostname is
   - Product: `https://www.lemlist.com/`
   - Pricing: `https://www.lemlist.com/pricing`
   - API Docs: `https://developer.lemlist.com/`
-  - Terms of Service: `https://www.lemlist.com/terms-of-service`
+  - Terms of Service: `https://www.lemlist.com/legal/terms`
   - Robots: `https://www.lemlist.com/robots.txt`
-- **Contractual Findings:** Terms of Service prohibit automated data harvesting, account sharing, or reverse engineering. French governing law (Paris commercial court).
+- **Contractual Findings:** Terms and Conditions of Sale & Terms of Service (updated November 4, 2026). Section 4.3.6.3(k) bans automated extraction tools. Section 4.3.6.3(a) restricts developing competing products and derivative works. Sections 1.1, 1.3, and 1.5 link formal contractual acceptance to Order Form validation.
 - **Technical Observations:** `developer.lemlist.com` returns HTTP 308 redirect to `/api-reference/getting-started/overview` (Mintlify-hosted portal).
 - **Six Dimensions:**
-  - Manual Research: `Allowed`
+  - Manual Research: `Viewing: Allowed; Recording: Conditional (internal research only; zero verbatim text capture)`
   - Public API Access: `Permission required` (API Key tied to active account)
   - Automated Monitoring: `Restricted`
   - Automated Extraction: `Prohibited`
-  - Factual Storage: `Allowed`
-  - Commercial Republication: `Restricted`
-- **Final Determination:** `approved_manual_only`
+  - Factual Storage: `Conditional` (Internal research only; Steering Committee approval required; zero verbatim assets)
+  - Commercial Republication: `Permission required`
+- **Final Determination:** `approved_manual_only` (hostname visual viewing only; internal storage conditional upon steering committee approval)
 
 #### 8. Saleshandy (`cand_out_004`)
 - **Vendor:** Saleshandy Inc. (Ahmedabad, Gujarat, India / Middletown, DE, USA)
@@ -244,18 +245,18 @@ Permissions are never collapsed into a single boolean approval. Each hostname is
   - Product: `https://www.saleshandy.com/`
   - Pricing: `https://www.saleshandy.com/pricing/`
   - API Docs: `https://open-api.saleshandy.com/api-doc/`
-  - Terms of Service: `https://www.saleshandy.com/terms-of-service/`
+  - Terms of Service: `https://www.saleshandy.com/terms`
   - Robots: `https://www.saleshandy.com/robots.txt`
-- **Contractual Findings:** Terms of Service restrict automated querying and scraping. Billing is processed via Paddle.com as Merchant of Record.
+- **Contractual Findings:** Terms of Service (May 5, 2026) define Services to include websites and state use constitutes agreement. Section 6 explicitly prohibits crawling, scraping, copying, or reverse engineering the Services. Section 12 governs intellectual property, content ownership, publication, distribution, and derivative works. Billing is processed via Paddle.com as Merchant of Record.
 - **Technical Observations:** `open-api.saleshandy.com` root returns 404, but `/api-doc` redirects 301 to `/api-doc/` serving Swagger UI.
 - **Six Dimensions:**
-  - Manual Research: `Allowed`
+  - Manual Research: `Viewing: Allowed; Recording: Permission required`
   - Public API Access: `Permission required` (API key required for outbound sequence actions)
   - Automated Monitoring: `Restricted`
   - Automated Extraction: `Prohibited`
-  - Factual Storage: `Allowed`
-  - Commercial Republication: `Restricted`
-- **Final Determination:** `approved_manual_only`
+  - Factual Storage: `Permission required` (Administrative Hold enforced due to Section 6 ban on copying Services/websites and Section 12 IP/derivative-work restrictions)
+  - Commercial Republication: `Permission required`
+- **Final Determination:** `approved_manual_only` (hostname visual viewing only; factual storage on administrative hold)
 
 #### 9. Outreach (`cand_out_005`)
 - **Vendor:** Outreach, Inc. (Seattle, WA, USA)
@@ -264,18 +265,18 @@ Permissions are never collapsed into a single boolean approval. Each hostname is
   - Product (Legacy): `https://www.outreach.io/` -> 301 Redirects to `https://www.outreach.ai/`
   - Pricing: `https://www.outreach.ai/pricing`
   - API Docs (Legacy): `https://api.outreach.io/api/v2/docs` -> 301 Redirects to S3 bridge -> `https://developers.outreach.io/api/`
-  - Terms of Service: `https://www.outreach.io/terms-of-service` (and `https://www.outreach.ai/terms-of-service`)
+  - Terms of Service: `https://www.outreach.ai/terms`
   - Robots: `https://www.outreach.ai/robots.txt`
-- **Contractual Findings:** Terms of Service Section 4 prohibit using crawlers, spiders, or automated scripts to copy or mirror site content. Enterprise contracts govern API access.
+- **Contractual Findings:** Outreach Services Terms of Service (last updated April 12, 2024; `https://www.outreach.ai/terms`) define Services to include websites and state use constitutes agreement. Under the **Your Responsibilities** heading, users are instructed not to copy, upload, download, or share content without required rights. Under the **Software and Updates** heading, reverse engineering the Software is prohibited. Pricing is 100% quote-based (`listed_price: null`).
 - **Technical Observations:** Outreach rebranded its primary marketing presence from `outreach.io` to `outreach.ai`. Both domain variants must be registered to prevent broken evidence linkages.
 - **Six Dimensions:**
-  - Manual Research: `Allowed`
+  - Manual Research: `Viewing: Allowed; Recording: Permission required`
   - Public API Access: `Permission required` (OAuth 2.0 customer credentials)
   - Automated Monitoring: `Restricted`
   - Automated Extraction: `Prohibited`
-  - Factual Storage: `Allowed`
-  - Commercial Republication: `Restricted`
-- **Final Determination:** `approved_manual_only` (across all 4 Outreach hostnames)
+  - Factual Storage: `Permission required` (Administrative Hold enforced due to copying restrictions on Services/websites under Your Responsibilities)
+  - Commercial Republication: `Permission required`
+- **Final Determination:** `approved_manual_only` (hostname visual viewing only; factual storage on administrative hold)
 
 #### 10. ActiveCampaign (`cand_mkt_002`)
 - **Vendor:** ActiveCampaign, LLC (Chicago, IL, USA)
@@ -287,16 +288,16 @@ Permissions are never collapsed into a single boolean approval. Each hostname is
   - Terms of Service: `https://www.activecampaign.com/legal/terms-of-service`
   - Developer Terms: `https://www.activecampaign.com/legal/developer-terms`
   - Robots: `https://www.activecampaign.com/robots.txt`
-- **Contractual Findings:** Terms of Service Section 3 explicitly bans automated extraction, scraping, and spidering. Developer portal terms govern app integrations.
+- **Contractual Findings:** Terms of Service (October 19, 2026; `https://www.activecampaign.com/legal/terms-of-service`) Section 5.1 restricts automated extraction/scraping devices. Section 8 broadly reserves intellectual property rights in websites, documentation, and content, restricting unauthorized copying, reproduction, or data-gathering.
 - **Technical Observations:** Returns HTTP 200. Standard robots.txt.
 - **Six Dimensions:**
-  - Manual Research: `Allowed`
+  - Manual Research: `Viewing: Allowed; Recording: Conditional (internal research only; zero verbatim text capture)`
   - Public API Access: `Permission required` (API URL + Key for account holders)
   - Automated Monitoring: `Restricted`
   - Automated Extraction: `Prohibited`
-  - Factual Storage: `Allowed`
-  - Commercial Republication: `Restricted`
-- **Final Determination:** `approved_manual_only`
+  - Factual Storage: `Conditional` (Internal research only; Steering Committee approval required; zero verbatim assets)
+  - Commercial Republication: `Permission required`
+- **Final Determination:** `approved_manual_only` (hostname visual viewing only; internal storage conditional upon steering committee approval)
 
 #### 11. WebEngage (`cand_mkt_004`)
 - **Vendor:** Webklipper Technologies Pvt. Ltd. (Mumbai, Maharashtra, India)
@@ -305,18 +306,18 @@ Permissions are never collapsed into a single boolean approval. Each hostname is
   - Product: `https://webengage.com/`
   - Pricing: `https://webengage.com/pricing/`
   - API Docs: `https://docs.webengage.com/docs/rest-api`
-  - Terms of Service: `https://webengage.com/terms-of-service/`
+  - Master Subscription Agreement (India): `https://dev.webengage.com/legal/msa-in/`
   - Robots: `https://webengage.com/robots.txt`
-- **Contractual Findings:** Terms of Service Section 6 bar reverse engineering, automated data extraction, and mirroring. Domestic Indian contracting entity (Webklipper Technologies Pvt. Ltd., Mumbai).
+- **Contractual Findings:** WebEngage India Master Subscription Agreement (last updated December 19, 2025; `https://dev.webengage.com/legal/msa-in/`) Section 3.8 restricts Platform reverse engineering, reproduction, and derivative works, but governs contracted customers executing an Order Form (§2.1). Standalone public website terms governing unauthenticated visitors on `webengage.com` and `docs.webengage.com` were not identified (Section 11 governs limitation of liability, not IP or derivative works). In the absence of verified public visitor terms, permission to systematically collect or store facts cannot be presumed.
 - **Technical Observations:** `docs.webengage.com` returns HTTP 302 redirecting to `/docs`. Clean HTTP 200 responses.
 - **Six Dimensions:**
-  - Manual Research: `Allowed`
+  - Manual Research: `Viewing: Allowed; Recording: Permission required`
   - Public API Access: `Permission required` (License Code + API Key)
   - Automated Monitoring: `Restricted`
   - Automated Extraction: `Prohibited`
-  - Factual Storage: `Allowed`
-  - Commercial Republication: `Restricted`
-- **Final Determination:** `approved_manual_only`
+  - Factual Storage: `Permission required` (Administrative Hold enforced due to unverified public visitor terms)
+  - Commercial Republication: `Permission required`
+- **Final Determination:** `approved_manual_only` (hostname visual viewing only; factual storage on administrative hold)
 
 #### 12. Factors.ai (`cand_mkt_005`)
 - **Vendor:** Factors.ai Inc. (Wilmington, DE, USA / Bengaluru, Karnataka, India)
@@ -326,23 +327,24 @@ Permissions are never collapsed into a single boolean approval. Each hostname is
   - Pricing: `https://www.factors.ai/pricing`
   - Legacy Docs Host: `https://docs.factors.ai/` (SSL Certificate Mismatch: cert issued for `api-prod.factors.ai`; returns 404)
   - Canonical Help & Docs: `https://help.factors.ai/` -> 302 redirects to `https://help.factors.ai/en/` (Intercom-hosted knowledge base)
-  - Terms of Service: `https://www.factors.ai/terms-of-service`
+  - Website Terms: `https://www.factors.ai/legal/terms-and-conditions`
+  - Customer Agreement: `https://www.factors.ai/legal/customer-agreement`
   - Robots: `https://www.factors.ai/robots.txt`
-- **Contractual Findings:** Terms of Service prohibit unauthorized automated querying, scraping, or compilation of competitive databases.
+- **Contractual Findings:** Governed for public visitors by Factors.ai Website Terms and Conditions (`https://www.factors.ai/legal/terms-and-conditions`, Section 4), which explicitly prohibit conducting "any systematic or automated data collection activities (including without limitation scraping, data mining, data extraction, and data harvesting)" on the Website without express written consent. In addition, the Factors.ai Customer Agreement (`https://www.factors.ai/legal/customer-agreement`, effective May 17, 2026; Section 2.2(viii)) governs account holders, prohibiting crawling, scraping, or spidering any page or data "through the use of manual or automated means" (Section 6 of the Customer Agreement governs AI Features, not data extraction).
 - **Technical Observations:** `docs.factors.ai` suffers from an unmaintained SSL certificate (`DNS:api-prod.factors.ai`) and returns HTTP 404. Factors.ai has consolidated its public user documentation on `help.factors.ai`.
 - **Six Dimensions:**
   - `www.factors.ai` and `help.factors.ai`:
-    - Manual Research: `Allowed`
+    - Manual Research: `Viewing: Allowed; Recording: Permission required`
     - Public API Access: `Permission required` (SDK token)
     - Automated Monitoring: `Restricted`
     - Automated Extraction: `Prohibited`
-    - Factual Storage: `Allowed`
+    - Factual Storage: `Permission required` (Administrative hold enforced due to Section 2.2(viii) manual/automated scraping prohibition and Website Terms systematic data collection restriction. Do not retain source-derived facts or create profile records until written permission or documented legal review confirms scope)
     - Commercial Republication: `Restricted`
-    - Final Determination: `approved_manual_only`
+    - Final Determination: `approved_manual_only` (hostname-level human-viewing classification only; does not clear factual storage)
   - `docs.factors.ai`:
     - All dimensions: `Unknown` (Technical SSL failure & 404; cannot be inspected)
     - Final Determination: `unknown`
-- **Operational Condition:** Sourcing must utilize `www.factors.ai` and `help.factors.ai`. `docs.factors.ai` must not be referenced in evidence records until resolved.
+- **Operational Hold:** Factors.ai remains in the Batch 4 planning ledger, but structured fact capture is placed on administrative hold. Do not create vendor, product, pricing, integration, or evidence records from Factors.ai sources until the factual-storage gate is cleared. See `docs/PHASE_2_BATCH_4_SOURCE_ELIGIBILITY_REVIEW.md`. Sourcing for general reference must utilize `www.factors.ai` and `help.factors.ai`; `docs.factors.ai` must not be referenced.
 
 ---
 
@@ -482,10 +484,10 @@ Ordinary browser navigation to `https://www.brevo.com/legal/termsofuse/` succeed
 Inspection of the full binding contract reveals the following explicit clauses:
 
 1. **Section 5.4 (Prohibited Use & Intelligent Agents):**
-   > *"You are strictly prohibited from violating or trying to violate the security features of the Site, the Software and the Services... use or try to use any engine, software, tool, agent or other device or mechanism (including browsers, spiders, robots, avatars, or intelligent agents) to navigate or search the Site, the Software and the Services other than the search engine and search agents that We make available."*
+   > *"You are strictly prohibited from... using any engine, software, tool, agent or other device or mechanism (including browsers, spiders, robots, avatars, or intelligent agents) to navigate or search the Site, the Software and the Services..."*
 
 2. **Section 8.2 (Our Intellectual Property Rights & Scraping Ban):**
-   > *"Unless otherwise expressly indicated, the information contained on the Site and the Services/Software and any updates or improvements thereto are owned, controlled, or licensed by Us... No license to or regarding any of the Contents is granted in connection with your use of the Services, except... reproduce, make derivative works from, distribute, republish, download, decompile, reverse-engineer, scrape, display, perform, post electronically or mechanically, transmit, record, or mirror any of the Contents without our prior written permission."*
+   > *"No license to or regarding any of the Contents is granted... reproduce, make derivative works from, distribute, republish... scrape, display, perform, post electronically or mechanically, transmit, record, or mirror any of the Contents without our prior written permission."*
 
 3. **Multi-Entity Contracting & Jurisdiction Complexity:**
    - Primary Entity: `Brevo SAS` (France)
@@ -507,7 +509,7 @@ While ordinary human viewing of public marketing pages is customary for commerci
 
 ---
 
-## 5. Comprehensive 40-Hostname Assessment Matrix
+## 5. Comprehensive 41-Hostname Assessment Matrix
 
 | # | Hostname | Role in Research | Associated Candidate | Category | Manual Research | Public API | Auto Monitoring | Auto Extraction | Fact Storage | Commercial Republication | Final Determination |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -518,26 +520,26 @@ While ordinary human viewing of public marketing pages is customary for commerci
 | 5 | `www.pipedrive.com` | Product & Pricing | Pipedrive (`cand_crm_005`) | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
 | 6 | `developers.pipedrive.com` | Developer Portal | Pipedrive (`cand_crm_005`) | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
 | 7 | `www.lusha.com` | Product, Pricing & Docs | Lusha (`cand_pro_003`) | Official Vendor | Allowed (public pages only) | Permission required | Restricted | Prohibited | Permission required | Restricted | `approved_manual_only` |
-| 8 | `hunter.io` | Product, Pricing & Docs | Hunter.io (`cand_pro_004`) | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
+| 8 | `hunter.io` | Product, Pricing & Docs | Hunter.io (`cand_pro_004`) | Official Vendor | Allowed (public pages only) | Permission required | Restricted | Prohibited | Permission required | Restricted | `approved_manual_only` |
 | 9 | `www.zoominfo.com` | Product & Pricing | ZoomInfo (`cand_pro_005`) | Official Vendor | Allowed | Permission required | Prohibited | Prohibited | Allowed | Restricted | `approved_manual_only` |
 | 10 | `api-docs.zoominfo.com` | API Documentation | ZoomInfo (`cand_pro_005`) | Official Vendor | Allowed | Permission required | Prohibited | Prohibited | Allowed | Restricted | `approved_manual_only` |
-| 11 | `www.lemlist.com` | Product & Pricing | Lemlist (`cand_out_003`) | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
-| 12 | `developer.lemlist.com` | Developer Docs Portal | Lemlist (`cand_out_003`) | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
-| 13 | `www.saleshandy.com` | Product & Pricing | Saleshandy (`cand_out_004`) | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
-| 14 | `open-api.saleshandy.com` | Swagger API Docs | Saleshandy (`cand_out_004`) | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
-| 15 | `www.outreach.io` | Product Redirector | Outreach (`cand_out_005`) | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
-| 16 | `www.outreach.ai` | Canonical Product Host | Outreach (`cand_out_005`) | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
-| 17 | `api.outreach.io` | API Docs Redirector | Outreach (`cand_out_005`) | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
-| 18 | `developers.outreach.io` | Canonical Developer Portal | Outreach (`cand_out_005`) | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
-| 19 | `www.activecampaign.com` | Product & Pricing | ActiveCampaign (`cand_mkt_002`) | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
-| 20 | `developers.activecampaign.com` | Developer Portal | ActiveCampaign (`cand_mkt_002`) | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
+| 11 | `www.lemlist.com` | Product & Pricing | Lemlist (`cand_out_003`) | Official Vendor | Viewing: Allowed; Recording: Conditional (internal only) | Permission required | Restricted | Prohibited | Conditional (Steering Committee approval required) | Permission required | `approved_manual_only` |
+| 12 | `developer.lemlist.com` | Developer Docs Portal | Lemlist (`cand_out_003`) | Official Vendor | Viewing: Allowed; Recording: Conditional (internal only) | Permission required | Restricted | Prohibited | Conditional (Steering Committee approval required) | Permission required | `approved_manual_only` |
+| 13 | `www.saleshandy.com` | Product & Pricing | Saleshandy (`cand_out_004`) | Official Vendor | Viewing: Allowed; Recording: Permission required | Permission required | Restricted | Prohibited | Permission required | Permission required | `approved_manual_only` |
+| 14 | `open-api.saleshandy.com` | Swagger API Docs | Saleshandy (`cand_out_004`) | Official Vendor | Viewing: Allowed; Recording: Permission required | Permission required | Restricted | Prohibited | Permission required | Permission required | `approved_manual_only` |
+| 15 | `www.outreach.io` | Product Redirector | Outreach (`cand_out_005`) | Official Vendor | Viewing: Allowed; Recording: Permission required | Not applicable | Restricted | Prohibited | Permission required | Permission required | `approved_manual_only` |
+| 16 | `www.outreach.ai` | Canonical Product Host | Outreach (`cand_out_005`) | Official Vendor | Viewing: Allowed; Recording: Permission required | Permission required | Restricted | Prohibited | Permission required | Permission required | `approved_manual_only` |
+| 17 | `api.outreach.io` | API Docs Redirector | Outreach (`cand_out_005`) | Official Vendor | Viewing: Allowed; Recording: Permission required | Not applicable | Restricted | Prohibited | Permission required | Permission required | `approved_manual_only` |
+| 18 | `developers.outreach.io` | Canonical Developer Portal | Outreach (`cand_out_005`) | Official Vendor | Viewing: Allowed; Recording: Permission required | Permission required | Restricted | Prohibited | Permission required | Permission required | `approved_manual_only` |
+| 19 | `www.activecampaign.com` | Product & Pricing | ActiveCampaign (`cand_mkt_002`) | Official Vendor | Viewing: Allowed; Recording: Conditional (internal only) | Permission required | Restricted | Prohibited | Conditional (Steering Committee approval required) | Permission required | `approved_manual_only` |
+| 20 | `developers.activecampaign.com` | Developer Portal | ActiveCampaign (`cand_mkt_002`) | Official Vendor | Viewing: Allowed; Recording: Conditional (internal only) | Permission required | Restricted | Prohibited | Conditional (Steering Committee approval required) | Permission required | `approved_manual_only` |
 | 21 | `www.brevo.com` | Product & Pricing | Brevo (`cand_mkt_003`) | Official Vendor | Unknown | Not applicable | Unknown | Unknown | Unknown | Unknown | `unknown` |
 | 22 | `developers.brevo.com` | Developer Docs | Brevo (`cand_mkt_003`) | Official Vendor | Unknown | Unknown | Unknown | Unknown | Unknown | Unknown | `unknown` |
-| 23 | `webengage.com` | Product & Pricing | WebEngage (`cand_mkt_004`) | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
-| 24 | `docs.webengage.com` | REST API Docs | WebEngage (`cand_mkt_004`) | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
-| 25 | `www.factors.ai` | Product & Pricing | Factors.ai (`cand_mkt_005`) | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
-| 26 | `docs.factors.ai` | Legacy Docs (SSL Error) | Factors.ai (`cand_mkt_005`) | Official Vendor | Unknown | Unknown | Unknown | Unknown | Unknown | Unknown | `unknown` |
-| 27 | `help.factors.ai` | Canonical Help & Docs | Factors.ai (`cand_mkt_005`) | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
+| 23 | `webengage.com` | Product & Pricing | WebEngage (`cand_mkt_004`) | Official Vendor | Viewing: Allowed; Recording: Permission required | Permission required | Restricted | Prohibited | Permission required | Permission required | `approved_manual_only` |
+| 24 | `docs.webengage.com` | REST API Docs | WebEngage (`cand_mkt_004`) | Official Vendor | Viewing: Allowed; Recording: Permission required | Permission required | Restricted | Prohibited | Permission required | Permission required | `approved_manual_only` |
+| 25 | `www.factors.ai` | Product & Pricing | Factors.ai (`cand_mkt_005`) | Official Vendor | Viewing: Allowed; Recording: Permission required | Permission required | Restricted | Prohibited | Permission required | Restricted | `approved_manual_only` |
+| 26 | `docs.factors.ai` | Legacy Docs (SSL Error) | Factors.ai (`cand_mkt_005`) | Official Vendor | Viewing: Unknown; Recording: Unknown | Unknown | Unknown | Unknown | Unknown | Unknown | `unknown` |
+| 27 | `help.factors.ai` | Canonical Help & Docs | Factors.ai (`cand_mkt_005`) | Official Vendor | Viewing: Allowed; Recording: Permission required | Permission required | Restricted | Prohibited | Permission required | Restricted | `approved_manual_only` |
 | 28 | `zapier.com` | Product & Pricing | Zapier (`cand_wrk_002`) | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
 | 29 | `platform.zapier.com` | Platform Redirector | Zapier (`cand_wrk_002`) | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
 | 30 | `docs.zapier.com` | Canonical Docs Platform | Zapier (`cand_wrk_002`) | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
@@ -551,6 +553,7 @@ While ordinary human viewing of public marketing pages is customary for commerci
 | 38 | `plausible.io` | Product, Pricing & Docs | Plausible Analytics (`cand_ana_004`) | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
 | 39 | `www.june.so` | Product & Pricing | June.so (`cand_ana_005`) | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
 | 40 | `help.june.so` | Help Center Docs | June.so (`cand_ana_005`) | Official Vendor | Allowed | Permission required | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
+| 41 | `legal.hubspot.com` | Terms & Legal Policies | HubSpot CRM (`cand_crm_002`) | Official Vendor | Allowed | Not applicable | Restricted | Prohibited | Allowed | Restricted | `approved_manual_only` |
 
 ---
 
