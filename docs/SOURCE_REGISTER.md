@@ -1291,7 +1291,7 @@ Official vendor hostnames provide primary, documented facts regarding positionin
   - Pricing: `https://www.factors.ai/pricing`
   - Terms of Service: `https://www.factors.ai/terms-of-service`
   - Robots.txt: `https://www.factors.ai/robots.txt`
-- **Terms Analysis:** Terms of Service Section 4 prohibit using bots, spiders, or automated scripts to scrape or monitor content.
+- **Terms Analysis:** Governed by Factors.ai Customer Agreement (effective May 17, 2026) Section 2.2(viii), which explicitly prohibits crawling, scraping, or spidering any page or data of the Website(s) or Services "through the use of manual or automated means", and Website Terms, which prohibit "systematic or automated data collection activities ... without Our express written consent".
 - **Robots.txt Analysis:** Standard marketing site rules; allows public routes.
 - **Access Controls:** Public marketing and pricing pages accessible via browser.
 - **Official API / Feed:** None on this hostname (see `help.factors.ai`).
@@ -1300,11 +1300,11 @@ Official vendor hostnames provide primary, documented facts regarding positionin
   - *Public API Access:* `Permission required` (Account token)
   - *Automated Monitoring:* `Restricted`
   - *Automated Extraction:* `Prohibited`
-  - *Factual Storage:* `Allowed`
+  - *Factual Storage:* `Permission required` (Administrative factual-storage hold enforced)
   - *Commercial Republication:* `Restricted`
 - **Final Source Decision:** `approved_manual_only`
-- **Operational Condition:** Manual browser review of visitor identification tiers and pricing features.
-- **Last Verified Date:** 2026-11-14
+- **Operational Condition:** Administrative factual-storage hold enforced. Human browser viewing permitted for general evaluation; zero structured research records to be stored pending written permission or documented legal review.
+- **Last Verified Date:** 2026-11-15
 
 ### 2.49 `docs.factors.ai`
 - **Hostname:** `docs.factors.ai`
@@ -1332,7 +1332,7 @@ Official vendor hostnames provide primary, documented facts regarding positionin
   - Canonical Help & Docs: `https://help.factors.ai/`
   - Terms of Service: `https://www.factors.ai/terms-of-service`
   - Robots.txt: `https://help.factors.ai/robots.txt`
-- **Terms Analysis:** Governed by Factors.ai Terms of Service. Intercom-hosted knowledge base documenting SDK setup, tracking scripts, and integrations (HubSpot, Salesforce, LinkedIn).
+- **Terms Analysis:** Governed by Factors.ai Customer Agreement and Website Terms. Section 2.2(viii) prohibits manual or automated crawling, scraping, or spidering of the Website(s) or Services. Intercom-hosted knowledge base documenting SDK setup, tracking scripts, and integrations (HubSpot, Salesforce, LinkedIn).
 - **Robots.txt Analysis:** Help articles crawlable.
 - **Access Controls:** Publicly accessible knowledge base.
 - **Official API / Feed:** Factors.ai Tracking & Integration Guide (Account-Holder SDK/API; project token required; does not support public research).
@@ -1341,11 +1341,11 @@ Official vendor hostnames provide primary, documented facts regarding positionin
   - *Public API Access:* `Permission required` (Project token)
   - *Automated Monitoring:* `Restricted`
   - *Automated Extraction:* `Prohibited`
-  - *Factual Storage:* `Allowed`
+  - *Factual Storage:* `Permission required` (Administrative factual-storage hold enforced)
   - *Commercial Republication:* `Restricted`
 - **Final Source Decision:** `approved_manual_only`
-- **Operational Condition:** Manual inspection of canonical integration articles and setup guides.
-- **Last Verified Date:** 2026-11-14
+- **Operational Condition:** Administrative factual-storage hold enforced. Human browser viewing permitted for general evaluation; zero structured research records to be stored pending written permission or documented legal review.
+- **Last Verified Date:** 2026-11-15
 
 ### 2.51 `zapier.com`
 - **Hostname:** `zapier.com`

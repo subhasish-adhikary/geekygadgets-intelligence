@@ -52,9 +52,9 @@
 
 ## B. Current Project Snapshot
 
-- **Current `main` Branch SHA:** `e6bf5a69cf7fb4811f631d8394535587c1ddef5e`
-- **Last Verified Update:** 15 November 2026, 11:07 IST (Phase 2 Batch 3 PR #14 merged into `main`; CI run #108 passed; post-Batch 3 status reconciliation)
-- **Current Phase & Milestone:** Phase 2: Data Foundation — Milestone Phase 2.2: Batch 4 Manual Product Profiles (Outbound & Marketing Automation) Preparation
+- **Current `main` Branch SHA:** `2932ae5979948fb2aa744af3dbf1ca0d1f053a55`
+- **Last Verified Update:** 15 November 2026, 11:45 IST (PR #15 merged into `main`; CI run #111 passed; Phase 2 Batch 4 Source Eligibility & Legal Scope Review)
+- **Current Phase & Milestone:** Phase 2: Data Foundation — Milestone Phase 2.2: Batch 4 Source Eligibility and Legal Scope Review
 - **Status Classification Legend:**
   - `Completed and merged` — Fully implemented, peer-reviewed, CI-passed, and merged into `main`.
   - `Implemented, awaiting review` — Fully coded, tested, CI-passed, and submitted via an open Pull Request.
@@ -72,22 +72,26 @@
   - Phase 1.3.2: Public Buyer-Pain Signals Pilot (30 signals) — `Completed and merged` (PR #11, commit `cbbf05c`)
   - Phase 2.0.1: Cohort Reconciliation & Source Permission Assessment — `Completed and merged` (PR #13, commit `d8bec59`)
   - Phase 2 Batch 3: Manual Product Profiles (3 products profiled, 3 held) — `Completed and merged` (PR #14, commit `e6bf5a6`)
+  - Phase 2 Post-Batch 3 Status Reconciliation — `Completed and merged` (PR #15, commit `2932ae5`)
+  - Phase 2 Batch 4: Source Eligibility & Legal Scope Review — `In progress` (branch `research/phase-2-batch-4-source-eligibility`)
   - Phase 1 Exit Activities (Evidence Map, Practitioner Feedback, Concierge Validation) — `Planned`
-  - Phase 2 Batches 4–5 (Remaining 13 candidate profiles) — `Planned` (Scheduled in Batch Plan)
+  - Phase 2 Batches 4–5 Manual Profiles (Remaining 12 candidate profiles) — `Planned` (Scheduled in Batch Plan)
 - **Active Branch & PR:**
-  - None (`main` branch clean and up to date at `e6bf5a6`; PR #14 merged; documentation reconciliation in progress on branch `docs/post-batch-3-status-reconciliation`)
+  - Branch: `research/phase-2-batch-4-source-eligibility`
+  - Worktree Path: `C:\Users\subh9\Downloads\geekygadgets\geekygadgets-intelligence-batch-4-eligibility`
+  - Status: `In progress`
 - **Latest Verified CI & Deployment Status:**
-  - PR #14 merged into `main` at `e6bf5a6` after passing all GitHub Actions checks and Vercel production preview.
-  - Main Branch Post-Merge CI Run #108 on `e6bf5a6`: **SUCCESS**.
-  - Phase 2 Batch 3 Verification: 35/35 negative tests passed; 149 historical tests passed; full typecheck, lint, Vitest, and Turbopack build passed.
+  - PR #15 merged into `main` at `2932ae5` after passing all GitHub Actions checks and Vercel production preview.
+  - Main Branch Post-Merge CI Run #111 on `2932ae5`: **SUCCESS**.
+  - All 184 regression tests passing; codebase lint, strict typecheck, Vitest unit suite (27 tests), and Turbopack build all green.
 - **Current Product Profile Coverage:** **13 / 30 products (43.3%)**
   - Profiled: 13 products (`Freshsales`, `Clay`, `Instantly`, `Pabbly Connect`, `Mixpanel`, `Zoho CRM`, `Apollo.io`, `Smartlead.ai`, `Customer.io`, `Make`, `HubSpot CRM`, `Pipedrive`, `ZoomInfo`)
-  - Remaining Eligible Candidates: **13 products** (scheduled across Batches 4 and 5; individual source dimensions govern whether facts may be recorded)
-  - Additional factual-storage holds: **3 products** (`LeadSquared`, `Lusha`, `Hunter.io`) pending written permission or documented terms/legal review
+  - Remaining Eligible Candidates: **12 products** (5 cleared in Batch 4 [`Lemlist`, `Saleshandy`, `Outreach`, `ActiveCampaign`, `WebEngage`], 7 scheduled in Batch 5)
+  - Additional factual-storage holds: **4 products** (`LeadSquared`, `Lusha`, `Hunter.io`, `Factors.ai`) pending written permission or documented terms/legal review
   - Gated Candidates: **1 product** (`Brevo`, `cand_mkt_003` — Terms of Use Section 5.4/8.2 restrictions)
 - **Immediate Next Action:**
-  1. Complete post-Batch 3 documentation reconciliation across `docs/PROJECT_STATUS.md`, `docs/PHASE_2_COHORT_STATUS_AND_BATCH_PLAN.md`, `docs/PHASE_2_SOURCE_ASSESSMENT.md`, and research reports.
-  2. Advance to Phase 2 Batch 4 (Outbound & Marketing Automation: 6 candidates [Lemlist, Saleshandy, Outreach, ActiveCampaign, WebEngage, Factors.ai], with Brevo gated).
+  1. Complete Phase 2 Batch 4 Source Eligibility and Legal Scope Review on branch `research/phase-2-batch-4-source-eligibility`.
+  2. Advance to Phase 2 Batch 4 manual product profiling for the 5 approved candidates (`Lemlist`, `Saleshandy`, `Outreach`, `ActiveCampaign`, `WebEngage`), enforcing administrative factual-storage holds on `LeadSquared`, `Lusha`, `Hunter.io`, and `Factors.ai`, and legal gate on `Brevo`.
 
 ---
 
@@ -218,6 +222,18 @@
   - PR #14: `Phase 2 Batch 3: CRM and Prospecting Manual Product Profiles`
   - Merge Commit: `e6bf5a69cf7fb4811f631d8394535587c1ddef5e` (Merged 15 Nov 2026, Post-merge CI Run #108 passed)
 
+### Phase 2.2: Post-Batch 3 Status Reconciliation
+- **Dates:** 15 November 2026
+- **Deliverables:**
+  - Reconciled all project documentation, status tracking ledgers, source assessments, and README with the merged Batch 3 repository state.
+  - Reconciled 30-product universe arithmetic: 13 completed product profiles (43.3%), 13 eligible candidates, 3 administrative factual-storage holds, 1 gated candidate.
+  - Corrected Batch 3 integration count across reports to 15 documented integrations (13 verified native, 2 vendor-claimed).
+  - Registered canonical legal destination hostname `legal.hubspot.com` across Source Register (78 total hostnames).
+  - Maintained 100% test pass rate across all 184 regression tests, ESLint, TypeScript, Vitest, and Turbopack production build.
+- **PR & Merge:**
+  - PR #15: `docs: post-Batch 3 project documentation reconciliation`
+  - Merge Commit: `2932ae5979948fb2aa744af3dbf1ca0d1f053a55` (Merged 15 Nov 2026, Post-merge CI Run #111 passed)
+
 ---
 
 ## D. Product Universe & Profiling Tracker (30 Candidates)
@@ -236,14 +252,14 @@
 | `cand_pro_005` | **ZoomInfo**<br>(ZoomInfo Technologies LLC) | Prospecting and Enrichment | Batch 3 | Complete | `approved_manual_only` | 3 pricing plans (quote-based: SalesOS, MarketingOS, TalentOS), 5 integrations (5 verified), 21 evidence claims in `data/research/batch-3/` | Quote-based enterprise commercials; zero price fabrication; public docs/pricing only |
 | `cand_out_001` | **Smartlead.ai**<br>(521 Products Pty Ltd) | Sales Engagement and Outbound | Batch 2 | Complete | `approved_manual_only` | 4 pricing plans, 5 integrations, 25 evidence claims in `data/research/batch-2/` | Active lead storage tier caps; Australian entity, USD billing |
 | `cand_out_002` | **Instantly**<br>(Instantly Technologies Inc.) | Sales Engagement and Outbound | Batch 1 | Complete | `approved_manual_only` | 32 pricing plans (monthly/annual split), 4 integrations, 34 claims in `batch-1/` | Subscriber terms competitive caveat noted; separate lead finder credits |
-| `cand_out_003` | **Lemlist**<br>(lempire SAS) | Sales Engagement and Outbound | Batch 4 | Pending | `approved_manual_only` | Not profiled | Per-seat pricing model scales with SDR team size |
-| `cand_out_004` | **Saleshandy**<br>(Saleshandy Inc.) | Sales Engagement and Outbound | Batch 4 | Pending | `approved_manual_only` | Not profiled | Root doc `/` returns 404; active Swagger documentation at `/api-doc/`; USD billing via Paddle MoR |
-| `cand_out_005` | **Outreach**<br>(Outreach, Inc.) | Sales Engagement and Outbound | Batch 4 | Pending | `approved_manual_only` | Not profiled | `www.outreach.io` 301 redirects to `www.outreach.ai`; quote-based enterprise pricing |
+| `cand_out_003` | **Lemlist**<br>(lempire SAS) | Sales Engagement and Outbound | Batch 4 | Pending | `approved_manual_only` | Not profiled | Per-seat pricing model scales with SDR team size; cleared for manual profiling in Batch 4 |
+| `cand_out_004` | **Saleshandy**<br>(Saleshandy Inc.) | Sales Engagement and Outbound | Batch 4 | Pending | `approved_manual_only` | Not profiled | Root doc `/` returns 404; active Swagger documentation at `/api-doc/`; USD billing via Paddle MoR; cleared for manual profiling |
+| `cand_out_005` | **Outreach**<br>(Outreach, Inc.) | Sales Engagement and Outbound | Batch 4 | Pending | `approved_manual_only` | Not profiled | `www.outreach.io` 301 redirects to `www.outreach.ai`; quote-based enterprise pricing; cleared for manual profiling |
 | `cand_mkt_001` | **Customer.io**<br>(Peaberry Software, Inc.) | Marketing Automation and ABM | Batch 2 | Complete | `approved_manual_only` | 18 pricing plans (profile tiers), 4 integrations, 25 claims in `data/research/batch-2/` | Usage escalates with event volume; USD billing |
-| `cand_mkt_002` | **ActiveCampaign**<br>(ActiveCampaign, LLC) | Marketing Automation and ABM | Batch 4 | Pending | `approved_manual_only` | Not profiled | Pricing escalates steeply above 10,000 active contacts |
+| `cand_mkt_002` | **ActiveCampaign**<br>(ActiveCampaign, LLC) | Marketing Automation and ABM | Batch 4 | Pending | `approved_manual_only` | Not profiled | Pricing escalates steeply above 10,000 active contacts; cleared for manual profiling in Batch 4 |
 | `cand_mkt_003` | **Brevo**<br>(Brevo SAS) | Marketing Automation and ABM | Gated | `Gated / Blocked` | `unknown` | Gated | Terms Section 5.4 bans intelligent agents; Section 8.2 bans scraping/recording; profiling strictly blocked |
-| `cand_mkt_004` | **WebEngage**<br>(Webklipper Technologies Pvt. Ltd.) | Marketing Automation and ABM | Batch 4 | Pending | `approved_manual_only` | Not profiled | Sales-led custom pricing based on MAU; domestic Indian contracting confirmed |
-| `cand_mkt_005` | **Factors.ai**<br>(Factors.ai Inc.) | Marketing Automation and ABM | Batch 4 | Pending | `approved_manual_only` | Not profiled | `docs.factors.ai` SSL mismatch & 404; research must cite canonical `help.factors.ai` |
+| `cand_mkt_004` | **WebEngage**<br>(Webklipper Technologies Pvt. Ltd.) | Marketing Automation and ABM | Batch 4 | Pending | `approved_manual_only` | Not profiled | Sales-led custom pricing based on MAU; domestic Indian contracting confirmed; cleared for manual profiling |
+| `cand_mkt_005` | **Factors.ai**<br>(Factors.ai Inc.) | Marketing Automation and ABM | Batch 4 | Held (Admin) | `approved_manual_only` (human viewing only) | Not profiled | Administrative hold: Customer Agreement §2.2(viii) manual/automated scraping ban; Website Terms systematic data collection ban; docs.factors.ai SSL mismatch & 404; Factual Storage: Permission required; strictly zero research records |
 | `cand_wrk_001` | **Make**<br>(Celonis SE / Make) | Workflow Automation | Batch 2 | Complete | `approved_manual_only` | 4 pricing plans, 5 integrations, 26 evidence claims in `data/research/batch-2/` | Cloudflare bot protection active; operations consumed on iteration loops |
 | `cand_wrk_002` | **Zapier**<br>(Zapier, Inc.) | Workflow Automation | Batch 5 | Pending | `approved_manual_only` | Not profiled | `platform.zapier.com` 301 redirects; canonical docs at `docs.zapier.com` |
 | `cand_wrk_003` | **n8n**<br>(n8n GmbH) | Workflow Automation | Batch 5 | Pending | `approved_manual_only` | Not profiled | Core software under Sustainable Use License; self-hosting requires DevOps maintenance |
@@ -281,17 +297,19 @@ In accordance with [`docs/SOURCE_REGISTER.md`](./SOURCE_REGISTER.md) v1.4.1, all
 
 ---
 
-## F. Current Phase & Active Execution: Phase 2 Batch 4 Preparation
+## F. Current Phase & Active Execution: Phase 2 Batch 4 Source Eligibility Review
 
-- **Milestone:** Phase 2: Data Foundation — Batch 4 Manual Product Profiles (Outbound & Marketing Automation) Preparation & Post-Batch 3 Status Reconciliation
-- **Branch:** `docs/post-batch-3-status-reconciliation`
-- **Status:** `In progress` (PR #14 merged into main; documentation reconciliation and Batch 4 pre-flight active)
+- **Milestone:** Phase 2: Data Foundation — Batch 4 Source Eligibility and Legal Scope Review
+- **Branch:** `research/phase-2-batch-4-source-eligibility`
+- **Status:** `In progress` (PR #15 merged into main; Batch 4 source eligibility review active)
 - **Scope & Objectives:**
-  1. Reconcile project status, roadmap, cohort plan, and source assessment with the merged Batch 3 dataset (13 of 30 products profiled, 43.3% coverage, 78 source hostnames).
-  2. Finalize candidate universe state: 13 profiled, 13 eligible across Batches 4–5, 3 administrative holds (LeadSquared, Lusha, Hunter.io), 1 gated (Brevo).
-  3. Prepare Batch 4 research protocol covering 6 candidates: Lemlist (`cand_out_003`), Saleshandy (`cand_out_004`), Outreach (`cand_out_005`), ActiveCampaign (`cand_mkt_002`), WebEngage (`cand_mkt_004`), Factors.ai (`cand_mkt_005`). Brevo (`cand_mkt_003`) remains gated.
+  1. Complete source eligibility and contractual-scope review across all 6 Batch 4 candidates: Lemlist (`cand_out_003`), Saleshandy (`cand_out_004`), Outreach (`cand_out_005`), ActiveCampaign (`cand_mkt_002`), WebEngage (`cand_mkt_004`), and Factors.ai (`cand_mkt_005`).
+  2. Reconcile 15 evaluated hostnames (14 `approved_manual_only`, 1 `unknown` [`docs.factors.ai`]).
+  3. Place Factors.ai (`cand_mkt_005`) on administrative factual-storage hold under Customer Agreement Section 2.2(viii) ("manual or automated means" crawling/scraping ban) and Website Terms ("systematic data collection" ban).
+  4. Finalize 30-product candidate universe state: 13 profiled (43.3%), 12 eligible across Batches 4–5 (5 in Batch 4, 7 in Batch 5), 4 administrative holds (`LeadSquared`, `Lusha`, `Hunter.io`, `Factors.ai`), 1 gated (`Brevo`).
+  5. Establish clear vendor-by-vendor parameters for subsequent Batch 4 manual profiling of the 5 cleared candidates (`Lemlist`, `Saleshandy`, `Outreach`, `ActiveCampaign`, `WebEngage`).
 - **Verification Baseline:**
-  - Main commit `e6bf5a6` verified clean via post-merge CI run #108.
+  - Main commit `2932ae5` verified clean via post-merge CI run #111.
   - All 184 regression tests passing (Batch 1: 22, Batch 2: 52, Batch 3: 35, Public Signals: 27, Buyer Pain: 48).
   - Codebase lint, strict typecheck, Vitest unit suite (27 tests), and Next.js Turbopack build all green.
 
@@ -327,11 +345,15 @@ In accordance with [`docs/SOURCE_REGISTER.md`](./SOURCE_REGISTER.md) v1.4.1, all
   - 13 of 30 product profiles completed and verified (Batches 1, 2, and 3).
   - Phase 2.0.1 Cohort Reconciliation, Source Permission Assessment, and Batch Plan (`Completed and merged` in PR #13, commit `d8bec59`).
   - Batch 3: CRM & Prospecting Manual Profiles (`Completed and merged` in PR #14, commit `e6bf5a6`).
+  - Post-Batch 3 Status Reconciliation (`Completed and merged` in PR #15, commit `2932ae5`).
+  - Batch 4: Source Eligibility and Legal Scope Review (`In progress` on branch `research/phase-2-batch-4-source-eligibility`).
 - **Pending Work:**
-  - Batch 4: Outbound & Marketing Automation Manual Profiles (6 products).
+  - Batch 4: Outbound & Marketing Automation Manual Profiles (5 approved products: `Lemlist`, `Saleshandy`, `Outreach`, `ActiveCampaign`, `WebEngage`).
   - Batch 5: Workflow Automation & Analytics Manual Profiles (7 products).
   - Resolve Brevo gate via steering committee guidance (seek written permission or designate alternate candidate).
-  - Administrative hold resolution (LeadSquared, Lusha, Hunter.io).
+  - Administrative hold resolution (`LeadSquared`, `Lusha`, `Hunter.io`, `Factors.ai`).
+  - Data review and publication standards agreement.
+- **Exit Criteria:** 30 usable, verified product records with source and verification metadata.
   - Data review and publication standards agreement.
 - **Exit Criteria:** 30 usable, verified product records with source and verification metadata.
 
@@ -416,6 +438,7 @@ In accordance with [`docs/SOURCE_REGISTER.md`](./SOURCE_REGISTER.md) v1.4.1, all
 11. **Isolated Worktree Development:** All development occurs in dedicated Git worktrees; root workspace is never reset or modified.
 12. **Lusha Source Restriction:** Restrict any viewing to public product/pricing pages and public documentation. Do not access or extract contact-directory, lead, or person-level records. Factual storage from Lusha sources remains on hold under the broad wording of Terms and Conditions Section 4 until written permission or documented terms/legal review clears the proposed activity.
 13. **Hunter.io Source Restriction:** Human viewing of public marketing and documentation pages is permitted for manual analysis, but factual storage remains on administrative hold because Terms of Service Section 4.1 restricts copying, monitoring, or storing materials without prior written consent pending written permission or documented terms/legal review. Strictly zero research records may be created for Hunter.io until formally cleared.
+14. **Factors.ai Source Restriction & Administrative Hold:** Human viewing of public marketing and documentation pages (`www.factors.ai`, `help.factors.ai`) is permissible for manual research, but factual storage remains on administrative hold because the Customer Agreement (effective 17 May 2026) Section 2.2(viii) prohibits crawling, scraping, or spidering any page or data "through the use of manual or automated means", and Website Terms prohibit systematic data collection without express written consent. In adherence to GeekyGadgets Intelligence conservative compliance standards, strictly zero structured research records may be stored for Factors.ai pending written permission or documented terms/legal review.
 
 ---
 
@@ -435,7 +458,8 @@ In accordance with [`docs/SOURCE_REGISTER.md`](./SOURCE_REGISTER.md) v1.4.1, all
 | 14 Nov 2026, 21:25 | Phase 2.0.1: Source Assessment & Cohort Plan | Reconciled 30-product universe (10 complete, 19 eligible, 1 gated); evaluated 40 hostnames; expanded Source Register to 77 hostnames; created Batch Plan | `docs/PHASE_2_SOURCE_ASSESSMENT.md`, `docs/PHASE_2_COHORT_STATUS_AND_BATCH_PLAN.md`, `docs/SOURCE_REGISTER.md` v1.4.0 | 149/149 regression tests, full build passed (CI #43612733604) | `89e31d5` | PR #13 | Merged | Vercel preview green | Complete review and merge PR #13 |
 | 14 Nov 2026, 22:50 | Phase 2.0.1: Merge & Remediation | Merged PR #13 into `main` after CI checks; enforced separate manual research vs factual storage dimensions; placed LeadSquared and Lusha on hold | `docs/PHASE_2_SOURCE_ASSESSMENT.md`, `docs/SOURCE_REGISTER.md` v1.4.1, `docs/PHASE_2_COHORT_STATUS_AND_BATCH_PLAN.md`, `docs/PROJECT_STATUS.md` | CI passed on `d8bec59` | `d8bec59` | PR #13 | Merged | Vercel production green | Begin Phase 2 Batch 3 |
 | 15 Nov 2026, 10:45 | Phase 2 Batch 3: Remediation & Merge | Remediated PR #14 (Hunter.io hold, 17 plans, 15 integrations [13 verified, 2 claimed], 71 claims, 35 negative tests); merged PR #14 into `main` | `data/research/batch-3/*`, `docs/*`, `scripts/*` | CI run #108 passed on `main`, all 184 tests passed | `e6bf5a6` | PR #14 | Merged | Vercel production green | Reconcile project documentation and prepare Batch 4 |
-| 15 Nov 2026, 11:15 | Post-Batch 3 Status Reconciliation | Reconciled project status, roadmap, cohort plan, source assessment, and README with merged Batch 3 state and 30-product universe metrics (13 profiled, 13 eligible, 3 held, 1 gated; 78 hostnames) | `docs/*`, `README.md` | All 184 regression tests, lint, typecheck, Vitest, build passed | pending | PR #15 | In progress | Vercel preview pending | Advance to Phase 2 Batch 4 |
+| 15 Nov 2026, 11:15 | Post-Batch 3 Status Reconciliation | Reconciled project status, roadmap, cohort plan, source assessment, and README with merged Batch 3 state and 30-product universe metrics (13 profiled, 13 eligible, 3 held, 1 gated; 78 hostnames) | `docs/*`, `README.md` | All 184 regression tests, lint, typecheck, Vitest, build passed | `2932ae5` | PR #15 | Merged | Vercel production green (CI #111) | Advance to Phase 2 Batch 4 Source Eligibility Review |
+| 15 Nov 2026, 11:45 | Phase 2 Batch 4: Source Eligibility Review | Conducted contractual-scope and source eligibility review for 6 Batch 4 candidates across 15 hostnames; cleared 5 candidates (Lemlist, Saleshandy, Outreach, ActiveCampaign, WebEngage); placed Factors.ai on administrative hold under §2.2(viii) | `docs/*`, `README.md` | All 184 regression tests, lint, typecheck, Vitest, build passed | pending | PR pending | In progress | Vercel preview pending | Open PR for Batch 4 Eligibility Review; proceed to Batch 4 manual profiling |
 
 ---
 

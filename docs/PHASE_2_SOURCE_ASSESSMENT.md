@@ -215,7 +215,7 @@ Permissions are never collapsed into a single boolean approval. Each hostname is
 
 ---
 
-### 3.3 Batch 4: Outbound and Marketing Automation (6 Candidates, 11 Hostnames)
+### 3.3 Batch 4: Outbound and Marketing Automation (6 Candidates, 15 Hostnames)
 
 #### 7. Lemlist (`cand_out_003`)
 - **Vendor:** lempire SAS (Paris, France)
@@ -328,21 +328,21 @@ Permissions are never collapsed into a single boolean approval. Each hostname is
   - Canonical Help & Docs: `https://help.factors.ai/` -> 302 redirects to `https://help.factors.ai/en/` (Intercom-hosted knowledge base)
   - Terms of Service: `https://www.factors.ai/terms-of-service`
   - Robots: `https://www.factors.ai/robots.txt`
-- **Contractual Findings:** Terms of Service prohibit unauthorized automated querying, scraping, or compilation of competitive databases.
+- **Contractual Findings:** Factors.ai Customer Agreement (effective May 17, 2026) Section 2.2(viii) explicitly prohibits crawling, scraping, or spidering any page or data of the Website(s) "through the use of manual or automated means". In addition, Factors.ai Website Terms prohibit "systematic or automated data collection activities (including without limitation scraping, data mining, data extraction, and data harvesting) on or in relation to this Website without Our express written consent". Section 2.2(x) restricts accessing the services to build competitive products.
 - **Technical Observations:** `docs.factors.ai` suffers from an unmaintained SSL certificate (`DNS:api-prod.factors.ai`) and returns HTTP 404. Factors.ai has consolidated its public user documentation on `help.factors.ai`.
 - **Six Dimensions:**
   - `www.factors.ai` and `help.factors.ai`:
-    - Manual Research: `Allowed`
+    - Manual Research: `Allowed` (for standard human-browser viewing of public marketing and help pages)
     - Public API Access: `Permission required` (SDK token)
     - Automated Monitoring: `Restricted`
     - Automated Extraction: `Prohibited`
-    - Factual Storage: `Allowed`
+    - Factual Storage: `Permission required` (Administrative hold enforced due to Section 2.2(viii) manual/automated scraping prohibition and Website Terms systematic data collection restriction. Do not retain source-derived facts or create profile records until written permission or documented legal review confirms scope)
     - Commercial Republication: `Restricted`
-    - Final Determination: `approved_manual_only`
+    - Final Determination: `approved_manual_only` (hostname-level human-viewing classification only; does not clear factual storage)
   - `docs.factors.ai`:
     - All dimensions: `Unknown` (Technical SSL failure & 404; cannot be inspected)
     - Final Determination: `unknown`
-- **Operational Condition:** Sourcing must utilize `www.factors.ai` and `help.factors.ai`. `docs.factors.ai` must not be referenced in evidence records until resolved.
+- **Operational Hold:** Factors.ai remains in the Batch 4 planning ledger, but structured fact capture is placed on administrative hold. Do not create vendor, product, pricing, integration, or evidence records from Factors.ai sources until the factual-storage gate is cleared. See `docs/PHASE_2_BATCH_4_SOURCE_ELIGIBILITY_REVIEW.md`. Sourcing for general reference must utilize `www.factors.ai` and `help.factors.ai`; `docs.factors.ai` must not be referenced.
 
 ---
 
