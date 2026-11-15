@@ -223,4 +223,4 @@ Batch 3 successfully establishes 3 high-fidelity product profiles across CRM and
 With the completion and merge of Batch 3 (PR #14, commit `e6bf5a6`):
 1. Product profile coverage stands at **13 of 30 products (43.3%)**.
 2. Advance to **Phase 2 Batch 4** (Outbound and Marketing Automation: Lemlist, Saleshandy, Outreach, ActiveCampaign, WebEngage, Factors.ai).
-3. Maintain Brevo, LeadSquared, Lusha, and Hunter.io on administrative hold until terms restrictions are resolved.
+3. Maintain Brevo as legally gated, and maintain LeadSquared, Lusha, and Hunter.io on administrative factual-storage holds.

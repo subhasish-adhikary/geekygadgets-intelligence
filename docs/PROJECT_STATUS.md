@@ -205,7 +205,7 @@
 - **Deliverables:**
   - Profiled 3 approved products in `data/research/batch-3/`: HubSpot CRM (`cand_crm_002`), Pipedrive (`cand_crm_005`), and ZoomInfo (`cand_pro_005`).
   - Enforced administrative factual-storage holds on 3 candidates: LeadSquared (`cand_crm_004`), Lusha (`cand_pro_003`), and Hunter.io (`cand_pro_004`), with strictly zero structured research records created.
-  - Captured 3 vendor records, 3 product records, 17 pricing plans, 15 integrations (13 verified native, 2 vendor-claimed Zapier connectors), 3 India suitability records (24 field-level citations across 8 dimensions), 13 evidence sources, and 71 active verified fact claims (68 verified against source, 3 partially supported; 18 verbatim quotes, 53 source-grounded paraphrases).
+  - Captured 3 vendor records, 3 product records, 17 pricing plans, 15 integrations (13 verified native, 2 vendor-claimed Zapier connectors), 3 India suitability records (24 field-level citations across 8 dimensions), 13 evidence sources, and 71 active fact claims (68 verified against source, 3 partially supported; 18 verbatim quotes, 53 source-grounded paraphrases).
   - Registered canonical legal destination hostname `legal.hubspot.com` in `docs/SOURCE_REGISTER.md` (Total 78 unique hostnames).
   - Documented HubSpot India contracting entity (`HubSpot India Private Limited` for contracts beginning on or after 14 July 2025; earlier contracts remain with `HubSpot, Inc.`) and tax treatment (`GST_invoice_status = "unknown"`).
   - Captured Pipedrive's current 2026 plan packaging (Lite, Growth, Premium, Ultimate across Monthly and Annual billing) and calibrated ZoomInfo quote-based plans (SalesOS, MarketingOS, TalentOS with `listed_price: null` and `pricing_status = "Custom / quote-based"`).
