@@ -18,15 +18,15 @@
   {
     "vendor_id": "ven_june",
     "candidate_id": "cand_ana_005",
-    "vendor_name": "June Technology Inc.",
+    "vendor_name": "June Inc.",
     "slug": "june",
     "hq_country": "USA",
     "website_url": "https://www.june.so/",
     "associated_legal_entities": [
       {
-        "entity_name": "June Technology Inc.",
-        "jurisdiction": "Delaware, USA",
-        "entity_role": "Operating company and cloud service provider",
+        "entity_name": "June Inc.",
+        "jurisdiction": "United States; specific state of incorporation not established by the reviewed Terms page",
+        "entity_role": "Service provider named in public Terms of Service last updated 11 January 2023; current order-form contracting entity should be reconfirmed",
         "evidence_reference": "evd_batch5_june_vendor_corp"
       }
     ]

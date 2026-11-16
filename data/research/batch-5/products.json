@@ -28,7 +28,7 @@
     "deployment_type": "Cloud / SaaS",
     "API_status": "Documented Public API",
     "free_plan_status": "Available",
-    "trial_status": "Free Trial Available"
+    "trial_status": "No Trial"
   },
   {
     "product_id": "prod_june",
@@ -57,8 +57,8 @@
     ],
     "deployment_type": "Cloud / SaaS",
     "API_status": "Documented Public API",
-    "free_plan_status": "Available",
-    "trial_status": "Free Trial Available"
+    "free_plan_status": "Unavailable",
+    "trial_status": "Unknown"
   },
   {
     "product_id": "prod_n8n",
@@ -149,7 +149,7 @@
     "deployment_type": "Cloud / SaaS",
     "API_status": "Documented Public API",
     "free_plan_status": "Available",
-    "trial_status": "Free Trial Available"
+    "trial_status": "No Trial"
   },
   {
     "product_id": "prod_workato",
@@ -209,6 +209,6 @@
     "deployment_type": "Cloud / SaaS",
     "API_status": "Documented Public API",
     "free_plan_status": "Available",
-    "trial_status": "Free Trial Available"
+    "trial_status": "Unknown"
   }
 ]
