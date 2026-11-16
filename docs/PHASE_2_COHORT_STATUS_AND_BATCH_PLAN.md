@@ -7,7 +7,7 @@
 **Status:** Active Research Plan (20 Profiled, 2 Conditional Batch 4, 7 Administrative Holds, 1 Gated)  
 **Governing Documents:**
 - [`docs/SOURCE_REGISTER.md`](./SOURCE_REGISTER.md) (Public Source Register & Data Permission Assessment v1.4.3)
-- [`docs/RESEARCH_DATA_DICTIONARY.md`](./RESEARCH_DATA_DICTIONARY.md) (Canonical Research Schema Specification v1.5.3)
+- [`docs/RESEARCH_DATA_DICTIONARY.md`](./RESEARCH_DATA_DICTIONARY.md) (Canonical Research Schema Specification v1.5.4)
 - [`docs/PHASE_1_2_PRODUCT_UNIVERSE.md`](./PHASE_1_2_PRODUCT_UNIVERSE.md) (30-Product Research Universe Matrix)
 - [`docs/PHASE_2_SOURCE_ASSESSMENT.md`](./PHASE_2_SOURCE_ASSESSMENT.md) (Phase 2 Source Permission Assessment Report v1.1.0)
 - [`docs/ROADMAP.md`](./ROADMAP.md) (Product Roadmap)
@@ -23,7 +23,7 @@ Structured product research was executed across two manual profiling batches in 
 - **Batch 1 (5 products):** `Freshsales` (`cand_crm_003`), `Clay` (`cand_pro_002`), `Instantly` (`cand_out_002`), `Pabbly Connect` (`cand_wrk_004`), `Mixpanel` (`cand_ana_002`) — merged into `main` via PR #9 (commit `ac78471`).
 - **Batch 2 (5 products):** `Zoho CRM` (`cand_crm_001`), `Apollo.io` (`cand_pro_001`), `Smartlead.ai` (`cand_out_001`), `Customer.io` (`cand_mkt_001`), `Make` (`cand_wrk_001`) — merged into `main` via PR #12 (commit `8c2bf0e`).
 - **Batch 3 (3 products):** `HubSpot CRM` (`cand_crm_002`), `Pipedrive` (`cand_crm_005`), `ZoomInfo` (`cand_pro_005`) — merged into `main` via PR #14 (commit `e6bf5a6`). (LeadSquared, Lusha, and Hunter.io paused under administrative factual-storage holds).
-- **Batch 5 (7 products):** `Zapier` (`cand_wrk_002`), `n8n` (`cand_wrk_003`), `Workato` (`cand_wrk_005`), `PostHog` (`cand_ana_001`), `Amplitude` (`cand_ana_003`), `Plausible Analytics` (`cand_ana_004`), `June.so` (`cand_ana_005`) — profiled in Phase 2 Batch 5 (146 fact claims, 34 pricing plans, 21 integrations, 7 India suitability records).
+- **Batch 5 (7 products):** `Zapier` (`cand_wrk_002`), `n8n` (`cand_wrk_003`), `Workato` (`cand_wrk_005`), `PostHog` (`cand_ana_001`), `Amplitude` (`cand_ana_003`), `Plausible Analytics` (`cand_ana_004`), `June.so` (`cand_ana_005`) — profiled in Phase 2 Batch 5 (139 fact claims, 27 pricing plans, 21 integrations, 7 India suitability records, 51 evidence sources across 13 hostnames).
 
 ### 1.2 Cohort Reconciliation Summary (30 Products)
 
@@ -193,7 +193,7 @@ Before research on any batch begins:
 
 ### 5.2 Batch Exit Criteria
 Before any batch pull request is merged:
-- 100% of candidate profiles in the batch contain complete JSON records matching the Data Dictionary v1.5.3 schema.
+- 100% of candidate profiles in the batch contain complete JSON records matching the Data Dictionary v1.5.4 schema.
 - Programmatic audit ledger (`data/research/batch-X/evidence_audit_manifest.json`) passes automated validation with 0 errors.
 - Both standalone test scripts (`test_batch_X_validation.js`) and Vitest unit tests pass.
 - Application test suite (`npm run lint`, `npm run typecheck`, `npm test`, `npm run build`) completes with zero failures.

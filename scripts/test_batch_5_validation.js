@@ -615,6 +615,58 @@ runNegativeTest(
   }
 );
 
+// Test 47: Reject page-level fallback without an actual title
+runNegativeTest(
+  47,
+  'Reject page-level fallback without an actual title',
+  (data) => {
+    data['fact_evidence.json'][0].source_section = 'Page-level citation only; exact subsection was not captured in the original evidence record.';
+  },
+  /generic placeholder source_section|invalid page-level fallback format/i
+);
+
+// Test 48: Reject generic data-residency placeholder source_section
+runNegativeTest(
+  48,
+  'Reject generic data-residency placeholder source_section',
+  (data) => {
+    data['fact_evidence.json'][0].source_section = 'Pricing or data-residency documentation > disclosed hosting locations.';
+  },
+  /generic placeholder source_section/i
+);
+
+// Test 49: Reject June fact evidence claim silently asserting June Technology Inc. for ven_june
+runNegativeTest(
+  49,
+  'Reject June fact evidence claim silently asserting June Technology Inc. for ven_june',
+  (data) => {
+    const juneFact = data['fact_evidence.json'].find(f => f.entity_id === 'ven_june');
+    juneFact.claim_value = 'June Technology Inc. is headquartered in San Francisco, California, USA.';
+  },
+  /silently asserts 'June Technology Inc\.'/i
+);
+
+// Test 50: Reject June fact evidence excerpt citing June Technology Inc. for ven_june
+runNegativeTest(
+  50,
+  'Reject June fact evidence excerpt citing June Technology Inc. for ven_june',
+  (data) => {
+    const juneFact = data['fact_evidence.json'].find(f => f.entity_id === 'ven_june');
+    juneFact.evidence_excerpt = 'June Technology Inc. is incorporated in Delaware and operates from San Francisco, CA.';
+  },
+  /cites 'June Technology Inc\.'/i
+);
+
+// Test 51: Reject page-level fallback missing explicit no-discrete-subsection indication
+runNegativeTest(
+  51,
+  'Reject page-level fallback missing explicit no-discrete-subsection indication',
+  (data) => {
+    data['fact_evidence.json'][0].source_section = 'Page-level citation: "Zapier Homepage"';
+  },
+  /invalid page-level fallback format/i
+);
+
 // Clean up temporary testing root
 try {
   fs.rmSync(tempRoot, { recursive: true, force: true });

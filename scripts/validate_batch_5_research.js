@@ -503,7 +503,10 @@ function validateDataset(
     /^terms of service$/i,
     /^privacy policy$/i,
     /^none$/i,
-    /^unknown$/i
+    /^unknown$/i,
+    /exact subsection was not captured/i,
+    /disclosed hosting locations/i,
+    /^page-level citation only/i
   ];
 
   factEvidence.forEach((ev, idx) => {
@@ -553,6 +556,14 @@ function validateDataset(
         !genericSectionPatterns.some(p => p.test(trimmed)),
         `Evidence ${ev.evidence_id} has generic placeholder source_section: '${trimmed}'`
       );
+
+      // Page-level fallback validation: must contain quoted title and explicit no-subsection statement
+      if (trimmed.toLowerCase().includes('page-level')) {
+        assert(
+          /^Page-level citation:\s*"[^"]+"\s*\(.*no discrete subsection displayed\)\.?$/i.test(trimmed),
+          `Evidence ${ev.evidence_id} has invalid page-level fallback format. Expected 'Page-level citation: "<Page Title>" (<explanation>; no discrete subsection displayed).', got: '${trimmed}'`
+        );
+      }
     }
 
     assert(sourceIds.has(ev.source_id), `Evidence ${ev.evidence_id} references non-existent source_id: ${ev.source_id}`);
@@ -575,6 +586,18 @@ function validateDataset(
     // Phone number pattern check
     const phonePattern = /\b(?:\+?\d{1,3}[-.\s]?)?\(?\d{3}\)?[-.\s]?\d{3}[-.\s]?\d{4}\b/;
     assert(!phonePattern.test(ev.evidence_excerpt), `Possible phone number PII detected in evidence ${ev.evidence_id}`);
+
+    // June corporate identity check: reject silent conflation of June Technology Inc. with June Inc.
+    if (ev.entity_id === 'ven_june') {
+      assert(
+        !ev.claim_value.includes('June Technology Inc.'),
+        `Evidence ${ev.evidence_id} for June vendor silently asserts 'June Technology Inc.' without establishing corporate relationship with June Inc.`
+      );
+      assert(
+        !ev.evidence_excerpt.includes('June Technology Inc.'),
+        `Evidence ${ev.evidence_id} excerpt for June vendor cites 'June Technology Inc.' without establishing corporate relationship with June Inc.`
+      );
+    }
 
     // Entity linkage check
     if (ev.entity_type === 'Vendor') {

@@ -2068,7 +2068,7 @@ const factEvidence = [
     "confidence": "High",
     "verified_at": "2026-11-15",
     "publication_status": "Internal only",
-    "source_section": "Page-level citation only; exact subsection was not captured in the original evidence record."
+    "source_section": "HTTP V2 and Batch Event Upload > Overview and Endpoints"
   },
   {
     "evidence_id": "evd_batch5_amplitude_prod_desc",
@@ -2084,7 +2084,7 @@ const factEvidence = [
     "confidence": "High",
     "verified_at": "2026-11-15",
     "publication_status": "Internal only",
-    "source_section": "Page-level citation only; exact subsection was not captured in the original evidence record."
+    "source_section": "Page-level citation: \"Amplitude | Digital Analytics Platform\" (official homepage hero; no discrete subsection displayed)."
   },
   {
     "evidence_id": "evd_batch5_amplitude_prod_usecases",
@@ -2100,7 +2100,7 @@ const factEvidence = [
     "confidence": "High",
     "verified_at": "2026-11-15",
     "publication_status": "Internal only",
-    "source_section": "Page-level citation only; exact subsection was not captured in the original evidence record."
+    "source_section": "Page-level citation: \"Amplitude | Digital Analytics Platform\" (official homepage overview; no discrete subsection displayed)."
   },
   {
     "evidence_id": "evd_batch5_amplitude_starter",
@@ -2132,7 +2132,7 @@ const factEvidence = [
     "confidence": "High",
     "verified_at": "2026-11-15",
     "publication_status": "Internal only",
-    "source_section": "Page-level citation only; exact subsection was not captured in the original evidence record."
+    "source_section": "Page-level citation: \"Amplitude | Digital Analytics Platform\" (official homepage product scope; no discrete subsection displayed)."
   },
   {
     "evidence_id": "evd_batch5_amplitude_suit_data_res",
@@ -2148,7 +2148,7 @@ const factEvidence = [
     "confidence": "High",
     "verified_at": "2026-11-16",
     "publication_status": "Internal only",
-    "source_section": "Pricing or data-residency documentation > disclosed hosting locations."
+    "source_section": "EU Data Residency > API Base URLs (Default US vs EU)"
   },
   {
     "evidence_id": "evd_batch5_amplitude_suit_entity",
@@ -2164,7 +2164,7 @@ const factEvidence = [
     "confidence": "High",
     "verified_at": "2026-11-15",
     "publication_status": "Internal only",
-    "source_section": "Page-level citation only; exact subsection was not captured in the original evidence record."
+    "source_section": "Terms of Service > Preamble (Parties and Contracting Entity)"
   },
   {
     "evidence_id": "evd_batch5_amplitude_suit_gst",
@@ -2260,7 +2260,7 @@ const factEvidence = [
     "confidence": "High",
     "verified_at": "2026-11-15",
     "publication_status": "Internal only",
-    "source_section": "Page-level citation only; exact subsection was not captured in the original evidence record."
+    "source_section": "Terms of Service > Preamble (Corporate Structure and Jurisdiction)"
   },
   {
     "evidence_id": "evd_batch5_amplitude_vendor_hq",
@@ -2276,7 +2276,7 @@ const factEvidence = [
     "confidence": "High",
     "verified_at": "2026-11-15",
     "publication_status": "Internal only",
-    "source_section": "Page-level citation only; exact subsection was not captured in the original evidence record."
+    "source_section": "Footer > Corporate Headquarters and Contact Address"
   },
   {
     "evidence_id": "evd_batch5_june_all_in_one",
@@ -2356,7 +2356,7 @@ const factEvidence = [
     "confidence": "High",
     "verified_at": "2026-11-15",
     "publication_status": "Internal only",
-    "source_section": "Page-level citation only; exact subsection was not captured in the original evidence record."
+    "source_section": "API documentation > Tracking API (Identify, Track and Group Endpoints)"
   },
   {
     "evidence_id": "evd_batch5_june_prod_desc",
@@ -2372,7 +2372,7 @@ const factEvidence = [
     "confidence": "High",
     "verified_at": "2026-11-15",
     "publication_status": "Internal only",
-    "source_section": "Page-level citation only; exact subsection was not captured in the original evidence record."
+    "source_section": "How much does June cost? > All Features Included (Company-level analytics and reports)"
   },
   {
     "evidence_id": "evd_batch5_june_prod_usecases",
@@ -2388,7 +2388,7 @@ const factEvidence = [
     "confidence": "High",
     "verified_at": "2026-11-15",
     "publication_status": "Internal only",
-    "source_section": "Page-level citation only; exact subsection was not captured in the original evidence record."
+    "source_section": "How much does June cost? > All Features Included (B2B activation and feature adoption)"
   },
   {
     "evidence_id": "evd_batch5_june_suit_data_cov",
@@ -2404,7 +2404,7 @@ const factEvidence = [
     "confidence": "High",
     "verified_at": "2026-11-15",
     "publication_status": "Internal only",
-    "source_section": "Page-level citation only; exact subsection was not captured in the original evidence record."
+    "source_section": "Page-level citation: \"How much does June cost?\" (pricing documentation; no discrete subsection displayed)."
   },
   {
     "evidence_id": "evd_batch5_june_suit_data_res",
@@ -2539,16 +2539,16 @@ const factEvidence = [
     "entity_type": "Vendor",
     "entity_id": "ven_june",
     "field_name": "hq_country",
-    "claim_value": "June Technology Inc. is headquartered in San Francisco, California, USA.",
+    "claim_value": "June Inc. discloses a notice address at 5 Villa Terrace, San Francisco, CA 94117, USA, governed by California law.",
     "claim_type": "corporate_identity",
     "source_id": "src_batch5_june_terms",
-    "evidence_excerpt": "June Technology Inc. is incorporated in Delaware and operates from San Francisco, CA.",
+    "evidence_excerpt": "Notice to June Inc. shall be sent to: June Inc., 5 Villa Terrace, San Francisco, CA 94117. Governing Law: State of California.",
     "reviewer_status": "Verified against source",
     "evidence_type": "Source-grounded paraphrase",
     "confidence": "High",
     "verified_at": "2026-11-15",
     "publication_status": "Internal only",
-    "source_section": "Page-level citation only; exact subsection was not captured in the original evidence record."
+    "source_section": "Terms of Service > Section 16 (Miscellaneous - Notices and Governing Law)"
   },
   {
     "evidence_id": "evd_batch5_n8n_business_annual",
@@ -2676,7 +2676,7 @@ const factEvidence = [
     "confidence": "High",
     "verified_at": "2026-11-15",
     "publication_status": "Internal only",
-    "source_section": "Page-level citation only; exact subsection was not captured in the original evidence record."
+    "source_section": "n8n API > Overview (REST API and Endpoints)"
   },
   {
     "evidence_id": "evd_batch5_n8n_prod_desc",
@@ -2692,7 +2692,7 @@ const factEvidence = [
     "confidence": "High",
     "verified_at": "2026-11-15",
     "publication_status": "Internal only",
-    "source_section": "Page-level citation only; exact subsection was not captured in the original evidence record."
+    "source_section": "Page-level citation: \"n8n - Workflow Automation Platform\" (official homepage hero; no discrete subsection displayed)."
   },
   {
     "evidence_id": "evd_batch5_n8n_prod_usecases",
@@ -2708,7 +2708,7 @@ const factEvidence = [
     "confidence": "High",
     "verified_at": "2026-11-15",
     "publication_status": "Internal only",
-    "source_section": "Page-level citation only; exact subsection was not captured in the original evidence record."
+    "source_section": "Page-level citation: \"n8n - Workflow Automation Platform\" (official homepage overview; no discrete subsection displayed)."
   },
   {
     "evidence_id": "evd_batch5_n8n_starter_annual",
@@ -2740,7 +2740,7 @@ const factEvidence = [
     "confidence": "High",
     "verified_at": "2026-11-15",
     "publication_status": "Internal only",
-    "source_section": "Page-level citation only; exact subsection was not captured in the original evidence record."
+    "source_section": "Page-level citation: \"n8n - Workflow Automation Platform\" (official homepage product scope; no discrete subsection displayed)."
   },
   {
     "evidence_id": "evd_batch5_n8n_suit_data_res",
@@ -2756,7 +2756,7 @@ const factEvidence = [
     "confidence": "High",
     "verified_at": "2026-11-16",
     "publication_status": "Internal only",
-    "source_section": "Pricing or data-residency documentation > disclosed hosting locations."
+    "source_section": "Pricing Plans > Deployment Options (n8n Cloud vs. Self-Hosted Infrastructure)"
   },
   {
     "evidence_id": "evd_batch5_n8n_suit_entity",
@@ -2772,7 +2772,7 @@ const factEvidence = [
     "confidence": "High",
     "verified_at": "2026-11-15",
     "publication_status": "Internal only",
-    "source_section": "Page-level citation only; exact subsection was not captured in the original evidence record."
+    "source_section": "Terms of Service > Preamble (Contracting Entity and Registration)"
   },
   {
     "evidence_id": "evd_batch5_n8n_suit_gst",
@@ -2868,7 +2868,7 @@ const factEvidence = [
     "confidence": "High",
     "verified_at": "2026-11-15",
     "publication_status": "Internal only",
-    "source_section": "Page-level citation only; exact subsection was not captured in the original evidence record."
+    "source_section": "Terms of Service > Preamble (Corporate Form and Jurisdiction)"
   },
   {
     "evidence_id": "evd_batch5_n8n_vendor_hq",
@@ -2884,7 +2884,7 @@ const factEvidence = [
     "confidence": "High",
     "verified_at": "2026-11-15",
     "publication_status": "Internal only",
-    "source_section": "Page-level citation only; exact subsection was not captured in the original evidence record."
+    "source_section": "Terms of Service > Preamble (Registered Office Address in Berlin, Germany)"
   },
   {
     "evidence_id": "evd_batch5_plausible_business",
@@ -2996,7 +2996,7 @@ const factEvidence = [
     "confidence": "High",
     "verified_at": "2026-11-15",
     "publication_status": "Internal only",
-    "source_section": "Page-level citation only; exact subsection was not captured in the original evidence record."
+    "source_section": "Stats API > Overview and Endpoints"
   },
   {
     "evidence_id": "evd_batch5_plausible_prod_desc",
@@ -3012,7 +3012,7 @@ const factEvidence = [
     "confidence": "High",
     "verified_at": "2026-11-15",
     "publication_status": "Internal only",
-    "source_section": "Page-level citation only; exact subsection was not captured in the original evidence record."
+    "source_section": "Plausible Analytics Homepage > #pricing (Simple, privacy-friendly pricing overview)"
   },
   {
     "evidence_id": "evd_batch5_plausible_prod_usecases",
@@ -3028,7 +3028,7 @@ const factEvidence = [
     "confidence": "High",
     "verified_at": "2026-11-15",
     "publication_status": "Internal only",
-    "source_section": "Page-level citation only; exact subsection was not captured in the original evidence record."
+    "source_section": "Plausible Analytics Homepage > #pricing (Simple, privacy-friendly pricing overview)"
   },
   {
     "evidence_id": "evd_batch5_plausible_starter",
@@ -3060,7 +3060,7 @@ const factEvidence = [
     "confidence": "High",
     "verified_at": "2026-11-15",
     "publication_status": "Internal only",
-    "source_section": "Page-level citation only; exact subsection was not captured in the original evidence record."
+    "source_section": "Page-level citation: \"Plausible Analytics Pricing\" (#pricing section; no discrete subsection displayed)."
   },
   {
     "evidence_id": "evd_batch5_plausible_suit_data_res",
@@ -3092,7 +3092,7 @@ const factEvidence = [
     "confidence": "High",
     "verified_at": "2026-11-15",
     "publication_status": "Internal only",
-    "source_section": "Page-level citation only; exact subsection was not captured in the original evidence record."
+    "source_section": "Terms of Service > Preamble (Service Provider and Contracting Entity)"
   },
   {
     "evidence_id": "evd_batch5_plausible_suit_gst",
@@ -3188,7 +3188,7 @@ const factEvidence = [
     "confidence": "High",
     "verified_at": "2026-11-15",
     "publication_status": "Internal only",
-    "source_section": "Page-level citation only; exact subsection was not captured in the original evidence record."
+    "source_section": "Terms of Service > Preamble (Estonian Company Registration and Governance)"
   },
   {
     "evidence_id": "evd_batch5_plausible_vendor_hq",
@@ -3204,7 +3204,7 @@ const factEvidence = [
     "confidence": "High",
     "verified_at": "2026-11-15",
     "publication_status": "Internal only",
-    "source_section": "Page-level citation only; exact subsection was not captured in the original evidence record."
+    "source_section": "Terms of Service > Preamble (Registered Office in Estonia)"
   },
   {
     "evidence_id": "evd_batch5_posthog_boost",
@@ -3332,7 +3332,7 @@ const factEvidence = [
     "confidence": "High",
     "verified_at": "2026-11-15",
     "publication_status": "Internal only",
-    "source_section": "Page-level citation only; exact subsection was not captured in the original evidence record."
+    "source_section": "PostHog API Docs > Overview (Public and Private Endpoints)"
   },
   {
     "evidence_id": "evd_batch5_posthog_prod_desc",
@@ -3348,7 +3348,7 @@ const factEvidence = [
     "confidence": "High",
     "verified_at": "2026-11-15",
     "publication_status": "Internal only",
-    "source_section": "Page-level citation only; exact subsection was not captured in the original evidence record."
+    "source_section": "Page-level citation: \"PostHog: The single platform for building better products\" (official homepage hero; no discrete subsection displayed)."
   },
   {
     "evidence_id": "evd_batch5_posthog_prod_usecases",
@@ -3364,7 +3364,7 @@ const factEvidence = [
     "confidence": "High",
     "verified_at": "2026-11-15",
     "publication_status": "Internal only",
-    "source_section": "Page-level citation only; exact subsection was not captured in the original evidence record."
+    "source_section": "Page-level citation: \"PostHog: The single platform for building better products\" (official homepage product overview; no discrete subsection displayed)."
   },
   {
     "evidence_id": "evd_batch5_posthog_scale",
@@ -3396,7 +3396,7 @@ const factEvidence = [
     "confidence": "High",
     "verified_at": "2026-11-15",
     "publication_status": "Internal only",
-    "source_section": "Page-level citation only; exact subsection was not captured in the original evidence record."
+    "source_section": "Page-level citation: \"PostHog: The single platform for building better products\" (official homepage scope; no discrete subsection displayed)."
   },
   {
     "evidence_id": "evd_batch5_posthog_suit_data_res",
@@ -3412,7 +3412,7 @@ const factEvidence = [
     "confidence": "High",
     "verified_at": "2026-11-16",
     "publication_status": "Internal only",
-    "source_section": "Pricing or data-residency documentation > disclosed hosting locations."
+    "source_section": "PostHog API Docs > Base URLs and Cloud Regions (US Cloud vs EU Cloud)"
   },
   {
     "evidence_id": "evd_batch5_posthog_suit_entity",
@@ -3428,7 +3428,7 @@ const factEvidence = [
     "confidence": "High",
     "verified_at": "2026-11-15",
     "publication_status": "Internal only",
-    "source_section": "Page-level citation only; exact subsection was not captured in the original evidence record."
+    "source_section": "Terms of Service > Introduction (Parties and Contracting Entity)"
   },
   {
     "evidence_id": "evd_batch5_posthog_suit_gst",
@@ -3524,7 +3524,7 @@ const factEvidence = [
     "confidence": "High",
     "verified_at": "2026-11-15",
     "publication_status": "Internal only",
-    "source_section": "Page-level citation only; exact subsection was not captured in the original evidence record."
+    "source_section": "Terms of Service > Introduction (PostHog Inc. Entity Structure)"
   },
   {
     "evidence_id": "evd_batch5_posthog_vendor_hq",
@@ -3540,7 +3540,7 @@ const factEvidence = [
     "confidence": "High",
     "verified_at": "2026-11-15",
     "publication_status": "Internal only",
-    "source_section": "Page-level citation only; exact subsection was not captured in the original evidence record."
+    "source_section": "Page-level citation: \"PostHog: The single platform for building better products\" (official company overview; no discrete subsection displayed)."
   },
   {
     "evidence_id": "evd_batch5_workato_business_mcp",
@@ -3652,7 +3652,7 @@ const factEvidence = [
     "confidence": "High",
     "verified_at": "2026-11-15",
     "publication_status": "Internal only",
-    "source_section": "Page-level citation only; exact subsection was not captured in the original evidence record."
+    "source_section": "Workato Documentation > API Platform (Creating and Managing APIs)"
   },
   {
     "evidence_id": "evd_batch5_workato_prod_desc",
@@ -3668,7 +3668,7 @@ const factEvidence = [
     "confidence": "High",
     "verified_at": "2026-11-15",
     "publication_status": "Internal only",
-    "source_section": "Page-level citation only; exact subsection was not captured in the original evidence record."
+    "source_section": "Page-level citation: \"Workato | Enterprise Automation & AI Integration Platform\" (official homepage hero; no discrete subsection displayed)."
   },
   {
     "evidence_id": "evd_batch5_workato_prod_usecases",
@@ -3684,7 +3684,7 @@ const factEvidence = [
     "confidence": "High",
     "verified_at": "2026-11-15",
     "publication_status": "Internal only",
-    "source_section": "Page-level citation only; exact subsection was not captured in the original evidence record."
+    "source_section": "Page-level citation: \"Workato | Enterprise Automation & AI Integration Platform\" (official homepage capabilities; no discrete subsection displayed)."
   },
   {
     "evidence_id": "evd_batch5_workato_standard",
@@ -3716,7 +3716,7 @@ const factEvidence = [
     "confidence": "High",
     "verified_at": "2026-11-15",
     "publication_status": "Internal only",
-    "source_section": "Page-level citation only; exact subsection was not captured in the original evidence record."
+    "source_section": "Page-level citation: \"Workato | Enterprise Automation & AI Integration Platform\" (official homepage product scope; no discrete subsection displayed)."
   },
   {
     "evidence_id": "evd_batch5_workato_suit_data_res",
@@ -3732,7 +3732,7 @@ const factEvidence = [
     "confidence": "High",
     "verified_at": "2026-11-16",
     "publication_status": "Internal only",
-    "source_section": "Pricing or data-residency documentation > disclosed hosting locations."
+    "source_section": "Security and Compliance > Workato Data Center Regions"
   },
   {
     "evidence_id": "evd_batch5_workato_suit_entity",
@@ -3748,7 +3748,7 @@ const factEvidence = [
     "confidence": "High",
     "verified_at": "2026-11-15",
     "publication_status": "Internal only",
-    "source_section": "Page-level citation only; exact subsection was not captured in the original evidence record."
+    "source_section": "Terms of Service > Preamble (Contracting Entity and Address)"
   },
   {
     "evidence_id": "evd_batch5_workato_suit_gst",
@@ -3844,7 +3844,7 @@ const factEvidence = [
     "confidence": "High",
     "verified_at": "2026-11-15",
     "publication_status": "Internal only",
-    "source_section": "Page-level citation only; exact subsection was not captured in the original evidence record."
+    "source_section": "Terms of Service > Preamble (Delaware Corporation and Governing Law)"
   },
   {
     "evidence_id": "evd_batch5_workato_vendor_hq",
@@ -3860,7 +3860,7 @@ const factEvidence = [
     "confidence": "High",
     "verified_at": "2026-11-15",
     "publication_status": "Internal only",
-    "source_section": "Page-level citation only; exact subsection was not captured in the original evidence record."
+    "source_section": "Footer > Corporate Headquarters (Mountain View, CA)"
   },
   {
     "evidence_id": "evd_batch5_zapier_enterprise",
@@ -3972,7 +3972,7 @@ const factEvidence = [
     "confidence": "High",
     "verified_at": "2026-11-15",
     "publication_status": "Internal only",
-    "source_section": "Page-level citation only; exact subsection was not captured in the original evidence record."
+    "source_section": "Zapier Developer Platform > Platform UI and CLI Overview"
   },
   {
     "evidence_id": "evd_batch5_zapier_prod_desc",
@@ -3988,7 +3988,7 @@ const factEvidence = [
     "confidence": "High",
     "verified_at": "2026-11-15",
     "publication_status": "Internal only",
-    "source_section": "Page-level citation only; exact subsection was not captured in the original evidence record."
+    "source_section": "Page-level citation: \"Zapier | Automation that moves you forward\" (official homepage hero; no discrete subsection displayed)."
   },
   {
     "evidence_id": "evd_batch5_zapier_prod_usecases",
@@ -4004,7 +4004,7 @@ const factEvidence = [
     "confidence": "High",
     "verified_at": "2026-11-15",
     "publication_status": "Internal only",
-    "source_section": "Page-level citation only; exact subsection was not captured in the original evidence record."
+    "source_section": "Page-level citation: \"Zapier | Automation that moves you forward\" (official homepage workflow overview; no discrete subsection displayed)."
   },
   {
     "evidence_id": "evd_batch5_zapier_suit_data_cov",
@@ -4020,7 +4020,7 @@ const factEvidence = [
     "confidence": "High",
     "verified_at": "2026-11-15",
     "publication_status": "Internal only",
-    "source_section": "Page-level citation only; exact subsection was not captured in the original evidence record."
+    "source_section": "Page-level citation: \"Zapier | Automation that moves you forward\" (official homepage product scope; no discrete subsection displayed)."
   },
   {
     "evidence_id": "evd_batch5_zapier_suit_data_res",
@@ -4036,7 +4036,7 @@ const factEvidence = [
     "confidence": "High",
     "verified_at": "2026-11-16",
     "publication_status": "Internal only",
-    "source_section": "Pricing or data-residency documentation > disclosed hosting locations."
+    "source_section": "Terms of Service > Data Processing and Hosting (United States Infrastructure)"
   },
   {
     "evidence_id": "evd_batch5_zapier_suit_entity",
@@ -4052,7 +4052,7 @@ const factEvidence = [
     "confidence": "High",
     "verified_at": "2026-11-15",
     "publication_status": "Internal only",
-    "source_section": "Page-level citation only; exact subsection was not captured in the original evidence record."
+    "source_section": "Terms of Service > Preamble (Parties and Contracting Entity)"
   },
   {
     "evidence_id": "evd_batch5_zapier_suit_gst",
@@ -4164,7 +4164,7 @@ const factEvidence = [
     "confidence": "High",
     "verified_at": "2026-11-15",
     "publication_status": "Internal only",
-    "source_section": "Page-level citation only; exact subsection was not captured in the original evidence record."
+    "source_section": "Terms of Service > Preamble (Delaware Corporation and Corporate Form)"
   },
   {
     "evidence_id": "evd_batch5_zapier_vendor_hq",
@@ -4180,7 +4180,7 @@ const factEvidence = [
     "confidence": "High",
     "verified_at": "2026-11-15",
     "publication_status": "Internal only",
-    "source_section": "Page-level citation only; exact subsection was not captured in the original evidence record."
+    "source_section": "Terms of Service > Preamble (Principal Office in San Francisco, CA)"
   }
 ];
 

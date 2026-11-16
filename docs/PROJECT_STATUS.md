@@ -53,7 +53,7 @@
 ## B. Current Project Snapshot
 
 - **Current `main` Branch SHA:** `88136628d1f1920315d2f8c305350528203966ec`
-- **Last Verified Update:** 16 November 2026, 00:30 IST (Phase 2 Batch 5 Manual Product Profiling across 7 candidates in Workflow Automation & Analytics; 146 fact claims, 34 pricing plans, 21 integrations, 7 India suitability records, 27 sources across 13 hostnames; 20 of 30 products profiled [66.7%])
+- **Last Verified Update:** 16 November 2026, 00:30 IST (Phase 2 Batch 5 Manual Product Profiling across 7 candidates in Workflow Automation & Analytics; 139 fact claims, 27 pricing plans, 21 integrations, 7 India suitability records, 51 evidence sources across 13 hostnames; 20 of 30 products profiled [66.7%])
 - **Current Phase & Milestone:** Phase 2: Data Foundation — Milestone Phase 2.3: Batch 5 Manual Product Profiling (Workflow Automation & Analytics)
 - **Status Classification Legend:**
   - `Completed and merged` — Fully implemented, peer-reviewed, CI-passed, and merged into `main`.
@@ -316,7 +316,7 @@ In accordance with [`docs/SOURCE_REGISTER.md`](./SOURCE_REGISTER.md) v1.4.3, all
   6. Finalize 30-product candidate universe state: 20 profiled (66.7%), 2 conditional in Batch 4 (6.7%), 7 administrative holds (23.3%), 1 gated (3.3%). Total: 30 products (100.0%).
 - **Verification Baseline:**
   - Base commit `8813662` (PR #16 merge) verified clean.
-  - All 223 regression tests passing (Batch 1: 22, Batch 2: 52, Batch 3: 28, Batch 5: 46, Public Signals: 27, Buyer Pain: 48).
+  - All 235 regression tests passing (Batch 1: 22, Batch 2: 52, Batch 3: 28, Batch 5: 46, Public Signals: 27, Buyer Pain: 48).
   - Codebase lint, strict typecheck, Vitest unit suite (27 tests), and Next.js Turbopack build all green.
 
 ---

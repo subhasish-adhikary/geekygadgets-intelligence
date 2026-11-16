@@ -49,6 +49,10 @@ const manifestRows = factEvidence.map(e => {
     }
   }
 
+  if (e.source_section && e.source_section.startsWith('Page-level citation:')) {
+    auditNotes += ' [Page-level fallback citation; audited against observed page content where no discrete subsection is displayed].';
+  }
+
   return {
     evidence_id: e.evidence_id,
     entity_type: e.entity_type,
@@ -83,6 +87,9 @@ const verifiedMedConf = manifestRows.filter(r => r.reviewer_status === 'Verified
 const partialHighConf = manifestRows.filter(r => r.reviewer_status === 'Partially supported' && r.confidence === 'High').length;
 const partialMedConf = manifestRows.filter(r => r.reviewer_status === 'Partially supported' && r.confidence === 'Medium').length;
 const unableUnknownConf = manifestRows.filter(r => r.reviewer_status === 'Unable to verify' && r.confidence === 'Unknown').length;
+
+const pageLevelCount = manifestRows.filter(r => r.source_section.startsWith('Page-level citation:')).length;
+const preciseSubsectionCount = manifestRows.length - pageLevelCount;
 
 const verifiedIntegrations = integrations.filter(i => i.verification_status === 'Verified').length;
 const vendorClaimedIntegrations = integrations.filter(i => i.verification_status === 'Vendor-claimed').length;
@@ -125,6 +132,10 @@ Lemlist and ActiveCampaign remain conditional pending Steering Committee review 
 ### Evidence Type Distribution:
 - **Verbatim:** ${verbatimCount} claims (all ${verbatimCount} active, Verified against source: ${manifestRows.filter(r => r.evidence_type === 'Verbatim' && r.reviewer_status === 'Verified against source').length}, Partially supported: ${manifestRows.filter(r => r.evidence_type === 'Verbatim' && r.reviewer_status === 'Partially supported').length})
 - **Source-grounded paraphrase:** ${paraphraseCount} claims (all ${paraphraseCount} active, Verified against source: ${manifestRows.filter(r => r.evidence_type === 'Source-grounded paraphrase' && r.reviewer_status === 'Verified against source').length}, Partially supported: ${manifestRows.filter(r => r.evidence_type === 'Source-grounded paraphrase' && r.reviewer_status === 'Partially supported').length}, Unable to verify: ${manifestRows.filter(r => r.evidence_type === 'Source-grounded paraphrase' && r.reviewer_status === 'Unable to verify').length})
+
+### Source Section Anchoring & Granularity:
+- **Precise Subsection & Structural Anchors:** ${preciseSubsectionCount} claims (audited against discrete headings, tables, or legal clauses)
+- **Page-Level Fallback Citations (with verified page title):** ${pageLevelCount} claims (audited against observed page content where no discrete subsection heading is displayed; not treated as equivalent to precise subsection citations)
 
 ### Integration Audit Findings:
 - **Retained & Verified (${verifiedIntegrations} records):** Supported by first-party developer documentation, setup guides, or native product configuration.
@@ -173,6 +184,8 @@ doc += `
 | Unknown Confidence Claims | ${unknownConfCount} | ${unknownConfCount} | 0 |
 | Verbatim Excerpts | ${verbatimCount} | ${verbatimCount} | 0 |
 | Source-Grounded Paraphrases | ${paraphraseCount} | ${paraphraseCount} | 0 |
+| Precise Subsection Citations | ${preciseSubsectionCount} | ${preciseSubsectionCount} | 0 |
+| Page-Level Fallback Citations | ${pageLevelCount} | ${pageLevelCount} | 0 |
 | Total Integrations Mapped | ${integrations.length} | ${integrations.length} | 0 |
 | Verified Integrations | ${verifiedIntegrations} | ${verifiedIntegrations} | 0 |
 | Vendor-Claimed Integrations | ${vendorClaimedIntegrations} | ${vendorClaimedIntegrations} | 0 |
