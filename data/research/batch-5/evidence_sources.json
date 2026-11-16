@@ -98,6 +98,20 @@
     "notes": "Official Amplitude Terms of Service establishing NASDAQ: AMPL corporate identity and data terms."
   },
   {
+    "source_id": "src_batch5_june_corp",
+    "hostname": "www.june.so",
+    "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
+    "exact_source_url": "https://www.june.so/",
+    "accessed_on": "2026-11-16",
+    "access_method": "manual_browser_review",
+    "metadata_verification_method": "manual_browser_review",
+    "research_use_permission": "allowed_manual_research",
+    "reuse_restriction": "internal_research_only_no_republication",
+    "source_verification_status": "verified_canonical_url",
+    "notes": "June official homepage; Source Register names June Technology Inc. as source owner, while the public Terms of Service names June Inc. as service provider. The relationship between the names is not established by the reviewed pages."
+  },
+  {
     "source_id": "src_batch5_june_docs",
     "hostname": "help.june.so",
     "source_category": "Official Vendor Info",
@@ -340,7 +354,7 @@
     "hostname": "plausible.io",
     "source_category": "Official Vendor Info",
     "source_permission_status": "approved_manual_only",
-    "exact_source_url": "https://plausible.io/",
+    "exact_source_url": "https://plausible.io/#pricing",
     "accessed_on": "2026-11-16",
     "access_method": "manual_browser_review",
     "metadata_verification_method": "manual_browser_review",
