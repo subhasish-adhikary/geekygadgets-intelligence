@@ -174,7 +174,7 @@ For Phase 0 (Task 1 Scaffold), **no environment variables or secrets are require
 - **Public Adoption Signals Pilot:** 8 verified signals across 7 organizations in `data/research/public-signals-pilot/` (PR #10).
 - **Public Buyer-Pain Signals Pilot:** 30 buyer-pain signals across 7 problem categories in `data/research/buyer-pain-pilot/` (PR #11).
 
-**Active task:** Phase 2 Batch 5 Manual Product Profiling (Workflow Automation & Analytics: Zapier, n8n, Workato, PostHog, Amplitude, Plausible Analytics, June.so). Complete claim-level research datasets delivered in `data/research/batch-5/` with 34 pricing plans, 21 integrations, 7 India suitability records, 27 sources across 13 hostnames, and 146 fact claims.
+**Active task:** Phase 2 Batch 5 Manual Product Profiling (Workflow Automation & Analytics: Zapier, n8n, Workato, PostHog, Amplitude, Plausible Analytics, June.so). Complete claim-level research datasets delivered in `data/research/batch-5/` with 27 pricing plans, 21 integrations, 7 India suitability records, 51 sources across 13 hostnames, and 139 fact claims.
 
 **Next permitted action:**
 1. Complete review and merge Batch 5 Manual Product Profiling PR.

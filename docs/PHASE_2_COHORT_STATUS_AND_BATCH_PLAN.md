@@ -72,7 +72,7 @@ The table below tracks all 30 candidate products across their canonical category
 | `cand_ana_002` | **Mixpanel**<br>(Mixpanel, Inc.) | Analytics and Attribution | Batch 1 | Complete | Approved (`approved_manual_only`) | 3 (`mixpanel.com`, `developer.mixpanel.com`, `docs.mixpanel.com`) | None | Profiled and merged via PR #9 (commit `ac78471`) |
 | `cand_ana_003` | **Amplitude**<br>(Amplitude, Inc.) | Analytics and Attribution | Batch 5 | Complete | Approved (`approved_manual_only`) | 2 (`amplitude.com`, `www.amplitude.com`) | Both root and www hostnames active without redirect | Profiled in Batch 5 |
 | `cand_ana_004` | **Plausible Analytics**<br>(Plausible Insights OÜ) | Analytics and Attribution | Batch 5 | Complete | Approved (`approved_manual_only`) | 1 (`plausible.io`) | Open-source & cloud analytics; Stats API requires token | Profiled in Batch 5 |
-| `cand_ana_005` | **June.so**<br>(June Technology Inc.) | Analytics and Attribution | Batch 5 | Complete | Approved (`approved_manual_only`) | 2 (`www.june.so`, `help.june.so`) | None | Profiled in Batch 5 |
+| `cand_ana_005` | **June.so**<br>(June Inc.) | Analytics and Attribution | Batch 5 | Complete | Approved (`approved_manual_only`) | 2 (`www.june.so`, `help.june.so`) | None | Profiled in Batch 5 |
 
 ---
 
@@ -146,7 +146,7 @@ To ensure meticulous source verification and schema compliance without overloadi
   7. `cand_ana_005` — **June.so** (B2B SaaS product analytics on Segment/PostHog) — *Profiled in Batch 5*
 - **Hostnames Assessed:** 13 total hostnames across 7 candidates (12 newly evaluated hostnames plus 1 previously registered hostname `posthog.com`).
 - **Research Complexity & Execution State:**
-  - Completed with 7 product profiles, 7 vendors, 34 pricing plans, 21 integrations, 7 India suitability records, 27 evidence sources, and 146 fact claims (132 verified against source, 14 partially supported).
+  - Completed with 7 product profiles, 7 vendors, 27 pricing plans, 21 integrations, 7 India suitability records, 51 evidence sources, and 139 fact claims (108 verified against source, 9 partially supported, 22 unable to verify; 108 High, 9 Medium, 22 Unknown).
   - Open-core/fair-code licensing models (`n8n`, `PostHog`, `Plausible`) balanced against enterprise iPaaS contracts (`Workato`) and volume-based SaaS pricing (`Zapier`, `Amplitude`, `June.so`).
   - Governed by [`docs/PHASE_2_BATCH_5_MANUAL_PRODUCT_PROFILES.md`](./PHASE_2_BATCH_5_MANUAL_PRODUCT_PROFILES.md) and [`docs/BATCH_5_EVIDENCE_AUDIT_MANIFEST.md`](./BATCH_5_EVIDENCE_AUDIT_MANIFEST.md).
 

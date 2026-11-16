@@ -27,16 +27,10 @@ const manifestRows = factEvidence.map(e => {
   const isPricing = e.entity_type === 'Pricing';
   const evidenceType = e.evidence_type;
   const reviewerStatus = e.reviewer_status;
-  
-  let sectionHeading = 'Official Overview & Platform Features';
-  if (isPricing) sectionHeading = 'Published Pricing & Tier Specifications';
-  else if (e.entity_type === 'Vendor') sectionHeading = 'Corporate & Legal Disclosures';
-  else if (e.entity_type === 'Integration') sectionHeading = 'Integration Architecture & Developer Guides';
-  else if (e.entity_type === 'IndiaSuitability') sectionHeading = 'Regional Terms, Support & Infrastructure';
 
   let auditNotes = `Audited against official vendor documentation (${src ? src.hostname : 'unknown'}).`;
   if (isPricing) {
-    if (e.claim_value.includes('Custom / quote-based')) {
+    if (e.claim_value.includes('Custom / quote-based') || e.claim_value.includes('quote-based')) {
       auditNotes = 'Custom quote-based packaging verified via pricing page; pricing_status is Custom / quote-based with null listed_price.';
     } else {
       auditNotes = 'Plan pricing, cadence, and packaging allowances verified against public pricing table.';
@@ -48,6 +42,8 @@ const manifestRows = factEvidence.map(e => {
   } else if (e.entity_type === 'IndiaSuitability') {
     if (reviewerStatus === 'Partially supported') {
       auditNotes = 'Regional operational dimension directionally supported by global enterprise documentation; specific India coverage is partially supported.';
+    } else if (reviewerStatus === 'Unable to verify') {
+      auditNotes = 'Regional operational dimension unconfirmed on reviewed official public pages; recorded as Unknown.';
     } else {
       auditNotes = 'Regional operational dimension verified against vendor terms, support documentation, and cloud infrastructure disclosures.';
     }
@@ -58,7 +54,7 @@ const manifestRows = factEvidence.map(e => {
     entity_type: e.entity_type,
     entity_id: e.entity_id,
     exact_source_url: src ? src.exact_source_url : 'Unknown',
-    source_section: sectionHeading,
+    source_section: e.source_section || 'Official Documentation',
     evidence_type: evidenceType,
     reviewer_status: reviewerStatus,
     confidence: e.confidence,
@@ -70,8 +66,8 @@ const manifestRows = factEvidence.map(e => {
 const totalActive = manifestRows.length;
 const verifiedAgainstSource = manifestRows.filter(r => r.reviewer_status === 'Verified against source').length;
 const partiallySupported = manifestRows.filter(r => r.reviewer_status === 'Partially supported').length;
+const unableToVerify = manifestRows.filter(r => r.reviewer_status === 'Unable to verify').length;
 const unsupportedRemoved = 0;
-const unableToVerify = 0;
 const totalLedger = totalActive + unsupportedRemoved;
 
 const verbatimCount = manifestRows.filter(r => r.evidence_type === 'Verbatim').length;
@@ -80,11 +76,13 @@ const paraphraseCount = manifestRows.filter(r => r.evidence_type === 'Source-gro
 const highConfCount = manifestRows.filter(r => r.confidence === 'High').length;
 const medConfCount = manifestRows.filter(r => r.confidence === 'Medium').length;
 const lowConfCount = manifestRows.filter(r => r.confidence === 'Low').length;
+const unknownConfCount = manifestRows.filter(r => r.confidence === 'Unknown').length;
 
 const verifiedHighConf = manifestRows.filter(r => r.reviewer_status === 'Verified against source' && r.confidence === 'High').length;
 const verifiedMedConf = manifestRows.filter(r => r.reviewer_status === 'Verified against source' && r.confidence === 'Medium').length;
 const partialHighConf = manifestRows.filter(r => r.reviewer_status === 'Partially supported' && r.confidence === 'High').length;
 const partialMedConf = manifestRows.filter(r => r.reviewer_status === 'Partially supported' && r.confidence === 'Medium').length;
+const unableUnknownConf = manifestRows.filter(r => r.reviewer_status === 'Unable to verify' && r.confidence === 'Unknown').length;
 
 const verifiedIntegrations = integrations.filter(i => i.verification_status === 'Verified').length;
 const vendorClaimedIntegrations = integrations.filter(i => i.verification_status === 'Vendor-claimed').length;
@@ -121,12 +119,12 @@ Lemlist and ActiveCampaign remain conditional pending Steering Committee review 
 - **Verified against source:** ${verifiedAgainstSource} claims (${verifiedHighConf} High confidence, ${verifiedMedConf} Medium confidence)
 - **Partially supported:** ${partiallySupported} claims (${partialHighConf} High confidence, ${partialMedConf} Medium confidence)
 - **Unsupported (Removed from Active Dataset):** ${unsupportedRemoved} claims
-- **Unable to verify:** ${unableToVerify} claims
+- **Unable to verify:** ${unableToVerify} claims (${unableUnknownConf} Unknown confidence)
 - **Total Ledger Tracked:** ${totalLedger} claims (${totalActive} active in \`data/research/batch-5/fact_evidence.json\`, 0 removed)
 
 ### Evidence Type Distribution:
 - **Verbatim:** ${verbatimCount} claims (all ${verbatimCount} active, Verified against source: ${manifestRows.filter(r => r.evidence_type === 'Verbatim' && r.reviewer_status === 'Verified against source').length}, Partially supported: ${manifestRows.filter(r => r.evidence_type === 'Verbatim' && r.reviewer_status === 'Partially supported').length})
-- **Source-grounded paraphrase:** ${paraphraseCount} claims (all ${paraphraseCount} active, Verified against source: ${manifestRows.filter(r => r.evidence_type === 'Source-grounded paraphrase' && r.reviewer_status === 'Verified against source').length}, Partially supported: ${manifestRows.filter(r => r.evidence_type === 'Source-grounded paraphrase' && r.reviewer_status === 'Partially supported').length})
+- **Source-grounded paraphrase:** ${paraphraseCount} claims (all ${paraphraseCount} active, Verified against source: ${manifestRows.filter(r => r.evidence_type === 'Source-grounded paraphrase' && r.reviewer_status === 'Verified against source').length}, Partially supported: ${manifestRows.filter(r => r.evidence_type === 'Source-grounded paraphrase' && r.reviewer_status === 'Partially supported').length}, Unable to verify: ${manifestRows.filter(r => r.evidence_type === 'Source-grounded paraphrase' && r.reviewer_status === 'Unable to verify').length})
 
 ### Integration Audit Findings:
 - **Retained & Verified (${verifiedIntegrations} records):** Supported by first-party developer documentation, setup guides, or native product configuration.
@@ -134,7 +132,7 @@ Lemlist and ActiveCampaign remain conditional pending Steering Committee review 
 - **Removed (0 records):** Zero unsupported integrations retained.
 
 ### Source Hostname Distribution:
-${Object.entries(hostCounts).map(([host, count]) => `- \`${host}\`: ${count} claims`).join('\n')}
+${Object.entries(hostCounts).sort((a,b) => b[1] - a[1]).map(([host, count]) => `- \`${host}\`: ${count} claims`).join('\n')}
 
 ---
 
@@ -168,9 +166,11 @@ doc += `
 | Removed / Unsupported Claims | ${unsupportedRemoved} | ${unsupportedRemoved} | 0 |
 | Verified Against Source | ${verifiedAgainstSource} | ${verifiedAgainstSource} | 0 |
 | Partially Supported | ${partiallySupported} | ${partiallySupported} | 0 |
+| Unable to Verify | ${unableToVerify} | ${unableToVerify} | 0 |
 | High Confidence Claims | ${highConfCount} | ${highConfCount} | 0 |
 | Medium Confidence Claims | ${medConfCount} | ${medConfCount} | 0 |
-| Low / Unknown Confidence | ${lowConfCount} | ${lowConfCount} | 0 |
+| Low Confidence Claims | ${lowConfCount} | ${lowConfCount} | 0 |
+| Unknown Confidence Claims | ${unknownConfCount} | ${unknownConfCount} | 0 |
 | Verbatim Excerpts | ${verbatimCount} | ${verbatimCount} | 0 |
 | Source-Grounded Paraphrases | ${paraphraseCount} | ${paraphraseCount} | 0 |
 | Total Integrations Mapped | ${integrations.length} | ${integrations.length} | 0 |

@@ -37,7 +37,7 @@ const tempRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'batch5-regression-'));
 let passedTests = 0;
 let failedTests = 0;
 
-function runNegativeTest(testId, description, modifierFn, expectedErrorMatcher) {
+function runNegativeTest(testId, description, modifierFn, expectedErrorMatcher, customRegisterModifier) {
   const caseDir = path.join(tempRoot, `case-${testId}`);
   fs.mkdirSync(caseDir, { recursive: true });
 
@@ -69,8 +69,16 @@ function runNegativeTest(testId, description, modifierFn, expectedErrorMatcher) 
     }
   }
 
+  let caseSourceRegisterPath = sourceRegisterPath;
+  if (customRegisterModifier) {
+    caseSourceRegisterPath = path.join(caseDir, 'SOURCE_REGISTER.md');
+    let regContent = fs.readFileSync(sourceRegisterPath, 'utf8');
+    regContent = customRegisterModifier(regContent);
+    fs.writeFileSync(caseSourceRegisterPath, regContent, 'utf8');
+  }
+
   // Run validation
-  const result = validateDataset(caseDir, sourceRegisterPath, manifestPath, defaultReportPath);
+  const result = validateDataset(caseDir, caseSourceRegisterPath, manifestPath, defaultReportPath);
 
   if (result.passed) {
     console.error(`✗ [FAIL] Test ${testId}: Expected failure, but validation passed! (${description})`);
@@ -293,7 +301,8 @@ runNegativeTest(
   17,
   'Reject publicly listed pricing plan with negative price',
   (data) => {
-    data['pricing_plans.json'][0].listed_price = -25;
+    const pub = data['pricing_plans.json'].find(p => p.pricing_status === 'Publicly listed');
+    pub.listed_price = -25;
   },
   /must have listed_price >= 0/i
 );
@@ -303,7 +312,8 @@ runNegativeTest(
   18,
   'Reject publicly listed pricing plan with null price',
   (data) => {
-    data['pricing_plans.json'][0].listed_price = null;
+    const pub = data['pricing_plans.json'].find(p => p.pricing_status === 'Publicly listed');
+    pub.listed_price = null;
   },
   /must have listed_price >= 0/i
 );
@@ -489,6 +499,120 @@ runNegativeTest(
     data['fact_evidence.json'][0].publication_status = 'Public';
   },
   /publication_status must be 'Internal only'/i
+);
+
+// Test 37: Reject missing source_section in fact_evidence.json
+runNegativeTest(
+  37,
+  'Reject missing source_section in fact_evidence.json',
+  (data) => {
+    data['fact_evidence.json'][0].source_section = '';
+  },
+  /missing source_section/i
+);
+
+// Test 38: Reject generic placeholder source_section in fact_evidence.json
+runNegativeTest(
+  38,
+  'Reject generic placeholder source_section in fact_evidence.json',
+  (data) => {
+    data['fact_evidence.json'][0].source_section = 'Pricing Section';
+  },
+  /generic placeholder source_section/i
+);
+
+// Test 39: Reject source citing hostname outside 13 permitted Batch 5 hostnames
+runNegativeTest(
+  39,
+  'Reject source citing hostname outside 13 permitted Batch 5 hostnames',
+  (data) => {
+    data['evidence_sources.json'][0].hostname = 'hubspot.com';
+    data['evidence_sources.json'][0].exact_source_url = 'https://hubspot.com/';
+  },
+  /outside the 13 permitted Batch 5 hostnames/i
+);
+
+// Test 40: Reject mismatched integration evidence_reference linking to wrong entity_id
+runNegativeTest(
+  40,
+  'Reject mismatched integration evidence_reference linking to wrong entity_id',
+  (data) => {
+    data['integrations.json'][0].evidence_reference = data['fact_evidence.json'].find(f => f.entity_type === 'Product').evidence_id;
+  },
+  /has mismatched entity_id|expected 'Integration'/i
+);
+
+// Test 41: Reject integration referencing unregistered API_documentation_url hostname
+runNegativeTest(
+  41,
+  'Reject integration referencing unregistered API_documentation_url hostname',
+  (data) => {
+    data['integrations.json'][0].API_documentation_url = 'https://unregistered-docs.example.com/api';
+  },
+  /is not registered/i
+);
+
+// Test 42: Reject unapproved legal entity jurisdiction for June.so asserting Delaware without evidence
+runNegativeTest(
+  42,
+  'Reject unapproved legal entity jurisdiction for June.so asserting Delaware without evidence',
+  (data) => {
+    const june = data['vendors.json'].find(v => v.vendor_id === 'ven_june');
+    june.associated_legal_entities[0].jurisdiction = 'Delaware, USA';
+  },
+  /June legal entity improperly asserted Delaware/i
+);
+
+// Test 43: Reject Verified against source evidence with Unknown confidence
+runNegativeTest(
+  43,
+  'Reject Verified against source evidence with Unknown confidence',
+  (data) => {
+    const verified = data['fact_evidence.json'].find(f => f.reviewer_status === 'Verified against source');
+    verified.confidence = 'Unknown';
+  },
+  /must have High or Medium confidence/i
+);
+
+// Test 44: Reject candidate cross-contamination with unapproved candidate ID
+runNegativeTest(
+  44,
+  'Reject candidate cross-contamination with unapproved candidate ID',
+  (data) => {
+    data['vendors.json'][0].candidate_id = 'cand_crm_001';
+  },
+  /Unexpected candidate_id in Batch 5/i
+);
+
+// Test 45: Reject duplicate hostname in Section 6 of Source Register
+runNegativeTest(
+  45,
+  'Reject duplicate hostname in Section 6 of Source Register',
+  null,
+  /Duplicate hostname in Source Register Section 6/i,
+  (regContent) => {
+    const match = regContent.match(/(\|\s*1\s*\|\s*`www\.zoho\.com`[\s\S]*?\r?\n)/);
+    if (match) {
+      return regContent.replace(match[1], match[1] + match[1].replace(/\|\s*1\s*\|/, '| 79 |'));
+    }
+    return regContent;
+  }
+);
+
+// Test 46: Reject fewer than 78 hostnames in Section 6 of Source Register
+runNegativeTest(
+  46,
+  'Reject fewer than 78 hostnames in Section 6 of Source Register',
+  null,
+  /Expected exactly 78 hostnames in Source Register/i,
+  (regContent) => {
+    const lines = regContent.split(/\r?\n/);
+    const idx = lines.findIndex(l => l.includes('| 78 |'));
+    if (idx !== -1) {
+      lines.splice(idx, 1);
+    }
+    return lines.join('\n');
+  }
 );
 
 // Clean up temporary testing root

@@ -352,7 +352,7 @@
     "source_section": "HubSpot integration > Configure"
   },
   {
-    "evidence_id": "evd_batch5_june_int_segment",
+    "evidence_id": "evd_batch5_june_int_attio",
     "entity_type": "Integration",
     "entity_id": "int_batch5_june_attio",
     "field_name": "directionality",
@@ -368,7 +368,7 @@
     "source_section": "Attio integration > How does it work?"
   },
   {
-    "evidence_id": "evd_batch5_june_int_slack",
+    "evidence_id": "evd_batch5_june_int_salesforce",
     "entity_type": "Integration",
     "entity_id": "int_batch5_june_salesforce",
     "field_name": "directionality",
@@ -976,7 +976,7 @@
     "source_section": "Homepage pricing section > Growth"
   },
   {
-    "evidence_id": "evd_batch5_plausible_int_ghost",
+    "evidence_id": "evd_batch5_plausible_int_gtm",
     "entity_type": "Integration",
     "entity_id": "int_batch5_plausible_gtm",
     "field_name": "directionality",

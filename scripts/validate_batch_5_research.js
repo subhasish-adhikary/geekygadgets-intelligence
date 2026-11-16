@@ -6,17 +6,20 @@
  * Repository: subhasish-adhikary/geekygadgets-intelligence
  *
  * Enforces:
- * 1. Canonical schema compliance & foreign key referential integrity per Data Dictionary v1.5.3.
+ * 1. Canonical schema compliance & foreign key referential integrity per Data Dictionary v1.5.4.
  * 2. Exactly 7 approved products (Zapier, n8n, Workato, PostHog, Amplitude, Plausible, June.so) & 7 vendors.
  * 3. Strict exclusion of held candidates (LeadSquared, Lusha, Hunter.io, Brevo, Saleshandy, Outreach, WebEngage, Factors.ai)
  *    and conditional candidates pending approval (Lemlist, ActiveCampaign).
  * 4. Dynamic Source Register Section 6 table parsing by column header to enforce:
- *    - Manual Research == Allowed
- *    - Factual Storage == Allowed (rejects Permission required / Prohibited / Unknown)
- *    - Final Determination == approved_manual_only
- * 5. Full 8-dimension India suitability with nested evidence references.
- * 6. Integration types, directionality, trigger models, and developer doc citations for API assertions.
- * 7. Evidence authenticity, non-synthetic excerpts (<=300 chars), zero PII, and canonical entity_type ("Pricing") and claim_type enums.
+ *    - Exactly 78 registered hostnames with zero duplicates
+ *    - All 13 Batch 5 hostnames registered with:
+ *      * Manual Research == Allowed
+ *      * Factual Storage == Allowed (rejects Permission required / Prohibited / Unknown)
+ *      * Final Determination == approved_manual_only
+ *    - All evidence sources cite only the 13 permitted Batch 5 Category A hostnames
+ * 5. Full 8-dimension India suitability with nested evidence references and conservative unverified handling.
+ * 6. Integration types, directionality, trigger models, and developer doc citations with matching evidence references and URLs.
+ * 7. Evidence authenticity, non-synthetic excerpts (<=300 chars), zero PII, canonical enums, and claim-specific source_section.
  * 8. Decoupled reviewer_status and evidence_type evaluation.
  * 9. Cross-reconciliation with BATCH_5_EVIDENCE_AUDIT_MANIFEST.md and research report.
  */
@@ -109,8 +112,19 @@ function validateDataset(
     'ven_june'
   ]);
 
+  const approvedCandidateIds = new Set([
+    'cand_wrk_002',
+    'cand_wrk_003',
+    'cand_wrk_005',
+    'cand_ana_001',
+    'cand_ana_003',
+    'cand_ana_004',
+    'cand_ana_005'
+  ]);
+
   for (const v of vendors) {
     assert(approvedVendorIds.has(v.vendor_id), `Unexpected vendor_id in Batch 5: ${v.vendor_id}`);
+    assert(approvedCandidateIds.has(v.candidate_id), `Unexpected candidate_id in Batch 5: ${v.candidate_id}`);
   }
   for (const p of products) {
     assert(approvedProductIds.has(p.product_id), `Unexpected product_id in Batch 5: ${p.product_id}`);
@@ -150,6 +164,7 @@ function validateDataset(
 
   const registeredHostnames = new Map();
   const backtick = String.fromCharCode(96);
+  let duplicateHostnamesCount = 0;
 
   if (section6Match) {
     const tableLines = section6Match[1].trim().split(/\r?\n/);
@@ -161,7 +176,11 @@ function validateDataset(
     const colHostname = headerParts.findIndex(h => h.includes('hostname'));
     const colCategory = headerParts.findIndex(h => h.includes('category'));
     const colManual = headerParts.findIndex(h => h.includes('manual research'));
+    const colPublicApi = headerParts.findIndex(h => h.includes('public api'));
+    const colAutoMon = headerParts.findIndex(h => h.includes('auto monitoring'));
+    const colAutoExt = headerParts.findIndex(h => h.includes('auto extraction'));
     const colFactStorage = headerParts.findIndex(h => h.includes('fact storage'));
+    const colRepub = headerParts.findIndex(h => h.includes('commercial republication'));
     const colDetermination = headerParts.findIndex(h => h.includes('final source decision') || h.includes('determination'));
 
     assert(colHostname !== -1, "Could not find 'Source Hostname' column header in Section 6 table");
@@ -183,15 +202,27 @@ function validateDataset(
         const rawHost = parts[colHostname].replaceAll(backtick, '').toLowerCase();
         const rawCat = parts[colCategory] ? parts[colCategory].replaceAll(backtick, '').toLowerCase() : '';
         const rawManual = parts[colManual] ? parts[colManual].replaceAll(backtick, '').toLowerCase() : '';
+        const rawApi = colPublicApi !== -1 && parts[colPublicApi] ? parts[colPublicApi].replaceAll(backtick, '').toLowerCase() : '';
+        const rawAutoMon = colAutoMon !== -1 && parts[colAutoMon] ? parts[colAutoMon].replaceAll(backtick, '').toLowerCase() : '';
+        const rawAutoExt = colAutoExt !== -1 && parts[colAutoExt] ? parts[colAutoExt].replaceAll(backtick, '').toLowerCase() : '';
         const rawFact = parts[colFactStorage] ? parts[colFactStorage].replaceAll(backtick, '').toLowerCase() : '';
+        const rawRepub = colRepub !== -1 && parts[colRepub] ? parts[colRepub].replaceAll(backtick, '').toLowerCase() : '';
         const rawDet = parts[colDetermination] ? parts[colDetermination].replaceAll(backtick, '').toLowerCase() : '';
 
         if (rawHost) {
+          if (registeredHostnames.has(rawHost)) {
+            duplicateHostnamesCount++;
+            errors.push(`Duplicate hostname in Source Register Section 6: '${rawHost}'`);
+          }
           registeredHostnames.set(rawHost, {
             hostname: rawHost,
             expectedCategory: categoryMapping[rawCat] || rawCat,
             manualResearch: rawManual,
+            publicApi: rawApi,
+            autoMonitoring: rawAutoMon,
+            autoExtraction: rawAutoExt,
             factStorage: rawFact,
+            commercialRepublication: rawRepub,
             determination: rawDet
           });
         }
@@ -199,7 +230,29 @@ function validateDataset(
     }
   }
 
-  assert(registeredHostnames.size >= 70, `Expected at least 70 hostnames in Source Register, parsed ${registeredHostnames.size}`);
+  assert(duplicateHostnamesCount === 0, `Section 6 contains duplicate hostnames (found ${duplicateHostnamesCount})`);
+  assert(registeredHostnames.size === 78, `Expected exactly 78 hostnames in Source Register Section 6, parsed ${registeredHostnames.size}`);
+
+  // Permitted 13 Batch 5 Category A Hostnames
+  const permittedBatch5Hostnames = new Set([
+    'amplitude.com',
+    'docs.n8n.io',
+    'docs.workato.com',
+    'docs.zapier.com',
+    'help.june.so',
+    'n8n.io',
+    'platform.zapier.com',
+    'plausible.io',
+    'posthog.com',
+    'www.amplitude.com',
+    'www.june.so',
+    'www.workato.com',
+    'zapier.com'
+  ]);
+
+  for (const host of permittedBatch5Hostnames) {
+    assert(registeredHostnames.has(host), `Required Batch 5 hostname '${host}' missing from Source Register Section 6`);
+  }
 
   // 4. Validate Evidence Sources
   const sourceIds = new Set();
@@ -214,7 +267,15 @@ function validateDataset(
 
     assert(src.hostname, `Missing hostname in source ${src.source_id}`);
     const hostLower = src.hostname.toLowerCase();
+    
+    // Check registration in Source Register
     assert(registeredHostnames.has(hostLower), `Source ${src.source_id} hostname '${src.hostname}' is not registered in docs/SOURCE_REGISTER.md`);
+
+    // Strict check: Must be in permitted 13 Batch 5 hostnames
+    assert(
+      permittedBatch5Hostnames.has(hostLower),
+      `Source ${src.source_id} cites hostname '${src.hostname}' which is outside the 13 permitted Batch 5 hostnames`
+    );
 
     const hostData = registeredHostnames.get(hostLower);
     if (hostData) {
@@ -243,7 +304,7 @@ function validateDataset(
       );
     }
 
-    // 5 Required Metadata Fields per Data Dictionary v1.5.3 Section 3.7 Entity 7A
+    // 5 Required Metadata Fields per Data Dictionary Section 3.7 Entity 7A
     assert(validAccessMethods.has(src.access_method), `Source ${src.source_id} has invalid access_method: ${src.access_method}`);
     assert(typeof src.metadata_verification_method === 'string' && src.metadata_verification_method.length > 0, `Source ${src.source_id} missing metadata_verification_method`);
     assert(typeof src.research_use_permission === 'string' && src.research_use_permission.length > 0, `Source ${src.source_id} missing research_use_permission`);
@@ -278,6 +339,18 @@ function validateDataset(
       assert(ent.jurisdiction, `Missing jurisdiction in ${v.vendor_id}`);
       assert(ent.entity_role, `Missing entity_role in ${v.vendor_id}`);
       assert(ent.evidence_reference, `Missing evidence_reference in legal entity for ${v.vendor_id}`);
+    }
+
+    // June vendor entity reconciliation: June Inc. must be named, and Delaware incorporation must not be asserted without support
+    if (v.vendor_id === 'ven_june') {
+      assert(v.vendor_name === 'June Inc.', `June vendor_name must be 'June Inc.', got '${v.vendor_name}'`);
+      for (const ent of v.associated_legal_entities) {
+        assert(ent.entity_name === 'June Inc.', `June legal entity_name must be 'June Inc.', got '${ent.entity_name}'`);
+        assert(
+          !ent.jurisdiction.toLowerCase().includes('delaware') || ent.jurisdiction.toLowerCase().includes('not established') || ent.jurisdiction.toLowerCase().includes('unverified'),
+          `June legal entity improperly asserted Delaware incorporation without source evidence`
+        );
+      }
     }
   });
 
@@ -320,7 +393,10 @@ function validateDataset(
     assert(validBillingBases.has(plan.billing_basis), `Invalid billing_basis in ${plan.pricing_id}: ${plan.billing_basis}`);
     assert(validPricingStatuses.has(plan.pricing_status), `Invalid pricing_status in ${plan.pricing_id}: ${plan.pricing_status}`);
     assert(validTaxTreatments.has(plan.tax_treatment), `Invalid tax_treatment in ${plan.pricing_id}: ${plan.tax_treatment}`);
-    assert(typeof plan.annual_commitment === 'boolean', `annual_commitment must be boolean in ${plan.pricing_id}`);
+    assert(
+      typeof plan.annual_commitment === 'boolean' || plan.annual_commitment === null,
+      `annual_commitment must be boolean or null in ${plan.pricing_id}`
+    );
 
     // If publicly listed, price must be a valid number >= 0
     if (plan.pricing_status === 'Publicly listed') {
@@ -414,6 +490,22 @@ function validateDataset(
     /<fill\s+/i
   ];
 
+  const genericSectionPatterns = [
+    /^general$/i,
+    /^pricing$/i,
+    /^pricing section$/i,
+    /^documentation$/i,
+    /^official documentation$/i,
+    /^overview$/i,
+    /^features$/i,
+    /^support$/i,
+    /^terms$/i,
+    /^terms of service$/i,
+    /^privacy policy$/i,
+    /^none$/i,
+    /^unknown$/i
+  ];
+
   factEvidence.forEach((ev, idx) => {
     assert(ev.evidence_id && !evidenceIds.has(ev.evidence_id), `Duplicate or missing evidence_id in fact_evidence[${idx}]: ${ev.evidence_id}`);
     evidenceIds.add(ev.evidence_id);
@@ -430,6 +522,37 @@ function validateDataset(
     }
     if (ev.evidence_type) {
       assert(validEvidenceTypes.has(ev.evidence_type), `Invalid evidence_type '${ev.evidence_type}' in evidence ${ev.evidence_id}`);
+    }
+
+    // Decoupling and Confidence Calibration Validation
+    if (ev.reviewer_status === 'Verified against source') {
+      assert(
+        ['High', 'Medium'].includes(ev.confidence),
+        `Evidence ${ev.evidence_id} with reviewer_status 'Verified against source' must have High or Medium confidence, got '${ev.confidence}'`
+      );
+    } else if (ev.reviewer_status === 'Partially supported') {
+      assert(
+        ['High', 'Medium'].includes(ev.confidence),
+        `Evidence ${ev.evidence_id} with reviewer_status 'Partially supported' must have High or Medium confidence, got '${ev.confidence}'`
+      );
+    } else if (ev.reviewer_status === 'Unable to verify') {
+      assert(
+        ev.confidence === 'Unknown',
+        `Evidence ${ev.evidence_id} with reviewer_status 'Unable to verify' must have 'Unknown' confidence, got '${ev.confidence}'`
+      );
+    }
+
+    // Validate source_section presence and non-generic nature
+    assert(
+      typeof ev.source_section === 'string' && ev.source_section.trim().length > 0,
+      `Evidence ${ev.evidence_id} is missing source_section`
+    );
+    if (ev.source_section) {
+      const trimmed = ev.source_section.trim();
+      assert(
+        !genericSectionPatterns.some(p => p.test(trimmed)),
+        `Evidence ${ev.evidence_id} has generic placeholder source_section: '${trimmed}'`
+      );
     }
 
     assert(sourceIds.has(ev.source_id), `Evidence ${ev.evidence_id} references non-existent source_id: ${ev.source_id}`);
@@ -503,6 +626,26 @@ function validateDataset(
   }
   for (const i of integrations) {
     assert(evidenceIds.has(i.evidence_reference), `Integration ${i.integration_id} references missing evidence_reference: ${i.evidence_reference}`);
+    const linkedFact = factEvidence.find(f => f.evidence_id === i.evidence_reference);
+    if (linkedFact) {
+      assert(
+        linkedFact.entity_id === i.integration_id,
+        `Integration ${i.integration_id} linked evidence ${linkedFact.evidence_id} has mismatched entity_id '${linkedFact.entity_id}'`
+      );
+      assert(
+        linkedFact.entity_type === 'Integration',
+        `Integration ${i.integration_id} linked evidence ${linkedFact.evidence_id} has entity_type '${linkedFact.entity_type}' (expected 'Integration')`
+      );
+      if (i.API_documentation_url) {
+        const linkedSource = evidenceSourcesMap.get(linkedFact.source_id);
+        if (linkedSource) {
+          assert(
+            linkedSource.exact_source_url === i.API_documentation_url,
+            `Integration ${i.integration_id} API_documentation_url does not match linked source exact_source_url`
+          );
+        }
+      }
+    }
   }
   for (const ind of indiaSuitability) {
     assert(evidenceIds.has(ind.evidence_reference), `India record ${ind.product_id} references missing primary evidence_reference`);
@@ -539,6 +682,13 @@ function validateDataset(
       const statedPartial = parseInt(partialMatch[1], 10);
       const actualPartial = factEvidence.filter(e => e.reviewer_status === 'Partially supported').length;
       assert(statedPartial === actualPartial, `Manifest partially supported count (${statedPartial}) does not match fact_evidence count (${actualPartial})`);
+    }
+
+    const unableMatch = manifestContent.match(/Unable to verify:\*\*?\s*(\d+)\s*claims/i);
+    if (unableMatch) {
+      const statedUnable = parseInt(unableMatch[1], 10);
+      const actualUnable = factEvidence.filter(e => e.reviewer_status === 'Unable to verify').length;
+      assert(statedUnable === actualUnable, `Manifest unable-to-verify count (${statedUnable}) does not match fact_evidence count (${actualUnable})`);
     }
 
     const verbatimMatch = manifestContent.match(/Verbatim:\*\*?\s*(\d+)\s*claims/i);
@@ -603,8 +753,8 @@ if (require.main === module) {
     console.log(`India suitability records:  ${res.metrics.indiaSuitability}`);
     console.log(`Evidence sources accessed:  ${res.metrics.evidenceSources}`);
     console.log(`Fact claims verified:       ${res.metrics.factEvidence}`);
-    console.log(`Confidence distribution:    High=${res.metrics.confidenceDistribution.High}, Medium=${res.metrics.confidenceDistribution.Medium}, Low=${res.metrics.confidenceDistribution.Low}`);
-    console.log(`Reviewer status breakdown:  Verified=${res.metrics.reviewerStatusDistribution.verifiedAgainstSource}, PartiallySupported=${res.metrics.reviewerStatusDistribution.partiallySupported}`);
+    console.log(`Confidence distribution:    High=${res.metrics.confidenceDistribution.High}, Medium=${res.metrics.confidenceDistribution.Medium}, Low=${res.metrics.confidenceDistribution.Low}, Unknown=${res.metrics.confidenceDistribution.Unknown}`);
+    console.log(`Reviewer status breakdown:  Verified=${res.metrics.reviewerStatusDistribution.verifiedAgainstSource}, PartiallySupported=${res.metrics.reviewerStatusDistribution.partiallySupported}, UnableToVerify=${res.metrics.reviewerStatusDistribution.unableToVerify}`);
     console.log(`Evidence type breakdown:    Verbatim=${res.metrics.evidenceTypeDistribution.verbatim}, Paraphrase=${res.metrics.evidenceTypeDistribution.sourceGroundedParaphrase}`);
     console.log('\nAll validation checks PASSED successfully!');
     process.exit(0);

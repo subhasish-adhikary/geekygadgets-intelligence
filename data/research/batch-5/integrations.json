@@ -53,7 +53,7 @@
     "plan_dependency": "A June workspace and Attio workspace authorization are required; plan eligibility is not specified in the cited guide.",
     "API_documentation_url": "https://help.june.so/en/articles/8376351-attio-integration",
     "verification_status": "Verified",
-    "evidence_reference": "evd_batch5_june_int_segment"
+    "evidence_reference": "evd_batch5_june_int_attio"
   },
   {
     "integration_id": "int_batch5_june_hubspot",
@@ -81,7 +81,7 @@
     "plan_dependency": "The integration may require enablement for a June workspace; plan eligibility is not specified in the cited guide.",
     "API_documentation_url": "https://help.june.so/en/articles/10576277-salesforce-integration",
     "verification_status": "Verified",
-    "evidence_reference": "evd_batch5_june_int_slack"
+    "evidence_reference": "evd_batch5_june_int_salesforce"
   },
   {
     "integration_id": "int_batch5_n8n_github",
@@ -151,7 +151,7 @@
     "plan_dependency": "Requires a Plausible account and permission to publish a Google Tag Manager container; plan dependency is not specified in the cited guide.",
     "API_documentation_url": "https://plausible.io/docs/google-tag-manager-integration",
     "verification_status": "Verified",
-    "evidence_reference": "evd_batch5_plausible_int_ghost"
+    "evidence_reference": "evd_batch5_plausible_int_gtm"
   },
   {
     "integration_id": "int_batch5_plausible_wordpress",
