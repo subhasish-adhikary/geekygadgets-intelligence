@@ -1,0 +1,156 @@
+[
+  {
+    "product_id": "prod_amplitude",
+    "legal_contracting_entity": "Amplitude, Inc. (Delaware corporation, USA; NASDAQ: AMPL; contracts execute under US Master Services Agreement)",
+    "INR_billing_status": "unknown",
+    "GST_invoice_status": "unknown",
+    "support_region": "Unknown; India-specific support-region coverage is not disclosed in the reviewed official pages.",
+    "support_hours": "Unknown; India-specific support hours or an IST support commitment are not disclosed in the reviewed official pages.",
+    "India_data_coverage": "Not applicable",
+    "data_residency_options": "US and EU hosting options are documented (including US-West and Frankfurt); the reviewed page does not identify an India-specific region.",
+    "local_availability": "Cross-border SaaS (Foreign Entity)",
+    "evidence_reference": "evd_batch5_amplitude_suit_entity",
+    "evidence_references": [
+      "evd_batch5_amplitude_suit_entity",
+      "evd_batch5_amplitude_suit_inr",
+      "evd_batch5_amplitude_suit_gst",
+      "evd_batch5_amplitude_suit_sup_reg",
+      "evd_batch5_amplitude_suit_sup_hrs",
+      "evd_batch5_amplitude_suit_data_cov",
+      "evd_batch5_amplitude_suit_data_res",
+      "evd_batch5_amplitude_suit_local_avail"
+    ]
+  },
+  {
+    "product_id": "prod_june",
+    "legal_contracting_entity": "June Inc. (United States; contracting entity named in public Terms of Service; specific state of incorporation and relation to June Technology Inc. unverified; no domestic Indian legal entity disclosed)",
+    "INR_billing_status": "unknown",
+    "GST_invoice_status": "unknown",
+    "support_region": "Unknown; India-specific support-region coverage is not disclosed in the reviewed official pages.",
+    "support_hours": "Unknown; India-specific support hours or an IST support commitment are not disclosed in the reviewed official pages.",
+    "India_data_coverage": "Not applicable",
+    "data_residency_options": "Unknown. The reviewed public product, pricing and terms sources do not specify June's cloud data-centre locations.",
+    "local_availability": "Cross-border SaaS (Foreign Entity)",
+    "evidence_reference": "evd_batch5_june_suit_entity",
+    "evidence_references": [
+      "evd_batch5_june_suit_entity",
+      "evd_batch5_june_suit_inr",
+      "evd_batch5_june_suit_gst",
+      "evd_batch5_june_suit_sup_reg",
+      "evd_batch5_june_suit_sup_hrs",
+      "evd_batch5_june_suit_data_cov",
+      "evd_batch5_june_suit_data_res",
+      "evd_batch5_june_suit_local_avail"
+    ]
+  },
+  {
+    "product_id": "prod_n8n",
+    "legal_contracting_entity": "n8n GmbH (Berlin, Germany registration; no domestic Indian subsidiary or local entity)",
+    "INR_billing_status": "unknown",
+    "GST_invoice_status": "unknown",
+    "support_region": "Unknown; India-specific support-region coverage is not disclosed in the reviewed official pages.",
+    "support_hours": "Unknown; India-specific support hours or an IST support commitment are not disclosed in the reviewed official pages.",
+    "India_data_coverage": "Not applicable",
+    "data_residency_options": "Self-hosted deployments use infrastructure selected by the customer; the reviewed pricing page does not specify n8n Cloud's exact hosting region.",
+    "local_availability": "Cross-border SaaS (Foreign Entity)",
+    "evidence_reference": "evd_batch5_n8n_suit_entity",
+    "evidence_references": [
+      "evd_batch5_n8n_suit_entity",
+      "evd_batch5_n8n_suit_inr",
+      "evd_batch5_n8n_suit_gst",
+      "evd_batch5_n8n_suit_sup_reg",
+      "evd_batch5_n8n_suit_sup_hrs",
+      "evd_batch5_n8n_suit_data_cov",
+      "evd_batch5_n8n_suit_data_res",
+      "evd_batch5_n8n_suit_local_avail"
+    ]
+  },
+  {
+    "product_id": "prod_plausible",
+    "legal_contracting_entity": "Plausible Insights OÜ (Estonian private limited company, EU registration code 14856094)",
+    "INR_billing_status": "unknown",
+    "GST_invoice_status": "unknown",
+    "support_region": "Unknown; India-specific support-region coverage is not disclosed in the reviewed official pages.",
+    "support_hours": "Unknown; India-specific support hours or an IST support commitment are not disclosed in the reviewed official pages.",
+    "India_data_coverage": "Not applicable",
+    "data_residency_options": "Visitor data is processed on European-owned infrastructure and does not leave the EU, according to the official homepage.",
+    "local_availability": "Cross-border SaaS (Foreign Entity)",
+    "evidence_reference": "evd_batch5_plausible_suit_entity",
+    "evidence_references": [
+      "evd_batch5_plausible_suit_entity",
+      "evd_batch5_plausible_suit_inr",
+      "evd_batch5_plausible_suit_gst",
+      "evd_batch5_plausible_suit_sup_reg",
+      "evd_batch5_plausible_suit_sup_hrs",
+      "evd_batch5_plausible_suit_data_cov",
+      "evd_batch5_plausible_suit_data_res",
+      "evd_batch5_plausible_suit_local_avail"
+    ]
+  },
+  {
+    "product_id": "prod_posthog",
+    "legal_contracting_entity": "PostHog, Inc. (Delaware corporation, USA; no domestic Indian entity)",
+    "INR_billing_status": "unknown",
+    "GST_invoice_status": "unknown",
+    "support_region": "Unknown; India-specific support-region coverage is not disclosed in the reviewed official pages.",
+    "support_hours": "Unknown; India-specific support hours or an IST support commitment are not disclosed in the reviewed official pages.",
+    "India_data_coverage": "Not applicable",
+    "data_residency_options": "US Cloud (Virginia) and EU Cloud (Frankfurt) regions are documented; the reviewed page does not identify an India-specific region.",
+    "local_availability": "Cross-border SaaS (Foreign Entity)",
+    "evidence_reference": "evd_batch5_posthog_suit_entity",
+    "evidence_references": [
+      "evd_batch5_posthog_suit_entity",
+      "evd_batch5_posthog_suit_inr",
+      "evd_batch5_posthog_suit_gst",
+      "evd_batch5_posthog_suit_sup_reg",
+      "evd_batch5_posthog_suit_sup_hrs",
+      "evd_batch5_posthog_suit_data_cov",
+      "evd_batch5_posthog_suit_data_res",
+      "evd_batch5_posthog_suit_local_avail"
+    ]
+  },
+  {
+    "product_id": "prod_workato",
+    "legal_contracting_entity": "Workato, Inc. (Delaware corporation, USA; contracting via US master subscription agreement)",
+    "INR_billing_status": "unknown",
+    "GST_invoice_status": "unknown",
+    "support_region": "Unknown; India-specific support-region coverage is not disclosed in the reviewed official pages.",
+    "support_hours": "Unknown; India-specific support hours or an IST support commitment are not disclosed in the reviewed official pages.",
+    "India_data_coverage": "Not applicable",
+    "data_residency_options": "Public material identifies data-centre regions in the United States, European Union, Singapore and Australia; it does not establish an India-specific region.",
+    "local_availability": "Cross-border SaaS (Foreign Entity)",
+    "evidence_reference": "evd_batch5_workato_suit_entity",
+    "evidence_references": [
+      "evd_batch5_workato_suit_entity",
+      "evd_batch5_workato_suit_inr",
+      "evd_batch5_workato_suit_gst",
+      "evd_batch5_workato_suit_sup_reg",
+      "evd_batch5_workato_suit_sup_hrs",
+      "evd_batch5_workato_suit_data_cov",
+      "evd_batch5_workato_suit_data_res",
+      "evd_batch5_workato_suit_local_avail"
+    ]
+  },
+  {
+    "product_id": "prod_zapier",
+    "legal_contracting_entity": "Zapier Inc. (Delaware corporation, USA; no domestic Indian subsidiary or direct contracting entity)",
+    "INR_billing_status": "unknown",
+    "GST_invoice_status": "unknown",
+    "support_region": "Unknown; India-specific support-region coverage is not disclosed in the reviewed official pages.",
+    "support_hours": "Unknown; India-specific support hours or an IST support commitment are not disclosed in the reviewed official pages.",
+    "India_data_coverage": "Not applicable",
+    "data_residency_options": "The cited terms describe cloud data centres primarily in the United States; the reviewed source does not identify an India-specific region.",
+    "local_availability": "Cross-border SaaS (Foreign Entity)",
+    "evidence_reference": "evd_batch5_zapier_suit_entity",
+    "evidence_references": [
+      "evd_batch5_zapier_suit_entity",
+      "evd_batch5_zapier_suit_inr",
+      "evd_batch5_zapier_suit_gst",
+      "evd_batch5_zapier_suit_sup_reg",
+      "evd_batch5_zapier_suit_sup_hrs",
+      "evd_batch5_zapier_suit_data_cov",
+      "evd_batch5_zapier_suit_data_res",
+      "evd_batch5_zapier_suit_local_avail"
+    ]
+  }
+]

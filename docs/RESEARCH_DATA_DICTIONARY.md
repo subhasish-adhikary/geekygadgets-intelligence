@@ -2,7 +2,7 @@
 
 **Document:** `docs/RESEARCH_DATA_DICTIONARY.md`  
 **Phase:** Consolidated Research Schema (Phase 1.2.3 Batch 2 & Phase 1.3.2 Buyer-Pain Pilot)  
-**Version:** 1.5.3 (Consolidated Integration Flow, Execution Trigger, Evidence Fidelity & Buyer-Pain Schema)  
+**Version:** 1.5.4 (Claim-Level Source Section Anchoring & Batch 5 Research Schema)  
 **Date Established:** 13 November 2026  
 **Last Updated:** 14 November 2026  
 **Status:** Consolidated Canonical Research Data Dictionary (PR #12 additions accepted into main; PR #11 buyer-pain additions remain under review)  
@@ -275,7 +275,10 @@ Represents an individual verifiable claim extracted from an evidence source.
 | `claim_value` | String | Yes | Free text | Exact value or assertion made in the source. |
 | `claim_type` | Enum | Yes | `corporate_identity`, `pricing_fact`, `capability_statement`, `technical_specification`, `support_sla`, `integration_evidence`, `regional_billing`, `customer_reference`, `vendor_engineering_reference`, `public_adoption_signal`, `public_buyer_pain` | Functional nature of the claim (canonical enum). See Section 4.3 for adoption signals and Section 4.5 for buyer-pain claims. |
 | `source_id` | String | Yes | Foreign key to `evidence_sources.source_id` | Source document supporting this claim. |
+| `source_section` | String | Yes | Free text (e.g. `Pricing FAQ > Enterprise plan`, `GitHub Trigger > Trigger events`) | Explicit heading, subheader, or structural anchor on the cited page establishing granular claim-level provenance. Where a page has no discrete subsection (e.g. an official homepage hero/overview), an honest, explicit page-level fallback is permitted if and only if it follows the format `Page-level citation: "<Page Title>" (<explanation>; no discrete subsection displayed).` Generic placeholders (e.g. 'overview', 'general', 'documentation') or page-level citations without the verified page title are strictly rejected. |
 | `evidence_excerpt` | String | Yes | Max 300 characters | Brief verbatim excerpt or concise source-grounded paraphrase showing context. |
+| `reviewer_status` | Enum | Yes | `Verified against source`, `Partially supported`, `Unsupported`, `Unable to verify` | Evaluates factual accuracy and degree of claim support against cited source documentation per Section 4.4 (orthogonal to evidence_type). |
+| `evidence_type` | Enum | Yes | `Verbatim`, `Source-grounded paraphrase` | Evaluates excerpt textual fidelity and structure per Section 4.4 (orthogonal to reviewer_status). |
 | `verified_at` | Date | Yes | `YYYY-MM-DD` | Date of human verification. |
 | `confidence` | Enum | Yes | `High`, `Medium`, `Low`, `Unknown` | Confidence grade per Section 4. |
 | `publication_status` | Enum | Yes | `Approved for publication`, `Public with caveat`, `Requires verification`, `Internal only`, `Excluded` | Editorial gate status (canonical enum). |
@@ -403,4 +406,5 @@ When executing research and populating sample or production datasets, researcher
 | `1.5.1` | 14 Nov 2026 | PR #11 Remediation | Research integrity and provenance remediation: extended Entity 7A with `access_method`, `research_use_permission`, `reuse_restriction`, and `source_verification_status`; extended Entity 8 with controlled `evidence_classification` enum; added Section 4.5 confidence calibration rules distinguishing buyer complaints from technical defects and regulatory context. |
 | `1.5.2` | 14 Nov 2026 | PR #11 Final Integrity Patch | Reconciled source provenance: added `metadata_verification_method` to Entity 7A to distinguish content collection (`manual_browser_review`) from date/metadata verification (`authoritative_api_lookup` vs `unverified_static_inspection`); updated header to Phase 1.3.2 / PR #11; aligned recurrence taxonomy, date audit, and claim-level excerpts. |
 | `1.5.3` | 14 Nov 2026 | PR #11 / Main Synchronization | Consolidated canonical research data dictionary following PR #12 merge into main: integrated formal integration data flow direction (`data_flow_direction`) and execution trigger models (`trigger_model`), reviewer status vs evidence type orthogonal decoupling (Section 4.4), regional contracting entity precision for Zoho jurisdictions, with additive public buyer-pain schema extensions (Entity 7A/7B, Entity 8, Sections 4.5 and 4.6). PR #12 merged into main; PR #11 remains under review. |
+| `1.5.4` | 16 Nov 2026 | PR #17 / Batch 5 Evidence Integrity | Formalised claim-level source section anchoring (`source_section`) in Entity 7B; codified `reviewer_status` (`Verified against source`, `Partially supported`, `Unsupported`, `Unable to verify`) and `evidence_type` (`Verbatim`, `Source-grounded paraphrase`) decoupling in Entity 7B table; updated Batch 5 validation rules and cross-reconciled 27 pricing plans and 21 integrations. |
 

@@ -1,0 +1,214 @@
+[
+  {
+    "product_id": "prod_amplitude",
+    "vendor_id": "ven_amplitude",
+    "candidate_id": "cand_ana_003",
+    "product_name": "Amplitude",
+    "slug": "amplitude",
+    "primary_category": "Analytics and Attribution",
+    "secondary_category": [
+      "behavioral-analytics",
+      "customer-journey",
+      "cohort-analysis",
+      "session-replay",
+      "experimentation"
+    ],
+    "product_url": "https://amplitude.com/",
+    "product_description": "Enterprise digital analytics platform providing behavioral cohort analysis, cross-channel customer journey mapping, feature experimentation, and session replay at high data volume.",
+    "primary_use_cases": [
+      "Deep behavioral cohort segmentation and retention driver discovery across complex product journeys",
+      "Conversion funnel drop-off analysis correlated with session replays and user cohorts",
+      "Product feature flag release tracking and metric impact measurement via Experiment"
+    ],
+    "target_customer_segments": [
+      "Growth / Scaleup",
+      "Mid-Market",
+      "Enterprise"
+    ],
+    "deployment_type": "Cloud / SaaS",
+    "API_status": "Documented Public API",
+    "free_plan_status": "Available",
+    "trial_status": "No Trial"
+  },
+  {
+    "product_id": "prod_june",
+    "vendor_id": "ven_june",
+    "candidate_id": "cand_ana_005",
+    "product_name": "June.so",
+    "slug": "june",
+    "primary_category": "Analytics and Attribution",
+    "secondary_category": [
+      "b2b-product-analytics",
+      "account-level-analytics",
+      "feature-adoption",
+      "customer-activation",
+      "churn-alerts"
+    ],
+    "product_url": "https://www.june.so/",
+    "product_description": "B2B product analytics tool built for SaaS teams, providing automated company-level activation reports, feature adoption tracking, account engagement scoring, and retention analytics.",
+    "primary_use_cases": [
+      "Automated company-level account activation tracking from existing Segment or PostHog event streams",
+      "Feature adoption scoring and power-user discovery across multi-tenant B2B accounts",
+      "Slack notifications for high-intent milestone achievements, qualified leads, and at-risk accounts"
+    ],
+    "target_customer_segments": [
+      "Early-stage Startup",
+      "Growth / Scaleup"
+    ],
+    "deployment_type": "Cloud / SaaS",
+    "API_status": "Documented Public API",
+    "free_plan_status": "Unavailable",
+    "trial_status": "Unknown"
+  },
+  {
+    "product_id": "prod_n8n",
+    "vendor_id": "ven_n8n",
+    "candidate_id": "cand_wrk_003",
+    "product_name": "n8n",
+    "slug": "n8n",
+    "primary_category": "Workflow Automation",
+    "secondary_category": [
+      "fair-code-automation",
+      "self-hosted-workflows",
+      "developer-automation",
+      "api-orchestration"
+    ],
+    "product_url": "https://n8n.io/",
+    "product_description": "Fair-code workflow automation platform available as self-hosted software or managed cloud service, supporting visual node orchestration, custom JavaScript/Python, and execution-based pricing.",
+    "primary_use_cases": [
+      "Self-hosted workflow execution for internal privacy-sensitive engineering and database pipelines",
+      "Multi-node data transformation with embedded JavaScript, Python, and webhook listeners",
+      "API orchestration linking internal microservices, PostgreSQL databases, and external SaaS platforms"
+    ],
+    "target_customer_segments": [
+      "Growth / Scaleup",
+      "Mid-Market",
+      "Enterprise"
+    ],
+    "deployment_type": "Hybrid",
+    "API_status": "Documented Public API",
+    "free_plan_status": "Available",
+    "trial_status": "Free Trial Available"
+  },
+  {
+    "product_id": "prod_plausible",
+    "vendor_id": "ven_plausible",
+    "candidate_id": "cand_ana_004",
+    "product_name": "Plausible Analytics",
+    "slug": "plausible-analytics",
+    "primary_category": "Analytics and Attribution",
+    "secondary_category": [
+      "privacy-first-analytics",
+      "cookieless-tracking",
+      "lightweight-web-analytics",
+      "gdpr-compliant-metrics"
+    ],
+    "product_url": "https://plausible.io/",
+    "product_description": "Lightweight, open-source, privacy-first web analytics platform offering cookieless visitor tracking, simple single-page dashboard metrics, and strict GDPR, CCPA, and PECR compliance.",
+    "primary_use_cases": [
+      "GDPR/CCPA-compliant website traffic and referral source analysis without cookie consent banners",
+      "Lightweight (<1 KB script) pageview and custom goal conversion tracking for high-performance sites",
+      "Public or shared web analytics dashboards for transparent community or client reporting"
+    ],
+    "target_customer_segments": [
+      "Early-stage Startup",
+      "Growth / Scaleup",
+      "Agency"
+    ],
+    "deployment_type": "Cloud / SaaS",
+    "API_status": "Documented Public API",
+    "free_plan_status": "Unavailable",
+    "trial_status": "Free Trial Available"
+  },
+  {
+    "product_id": "prod_posthog",
+    "vendor_id": "ven_posthog",
+    "candidate_id": "cand_ana_001",
+    "product_name": "PostHog",
+    "slug": "posthog",
+    "primary_category": "Analytics and Attribution",
+    "secondary_category": [
+      "product-analytics",
+      "session-replay",
+      "feature-flags",
+      "ab-testing",
+      "web-analytics"
+    ],
+    "product_url": "https://posthog.com/",
+    "product_description": "All-in-one open-core product analytics suite combining event capture, session replay, feature flags, A/B testing, user surveys, and data warehouse sync under transparent usage-based billing.",
+    "primary_use_cases": [
+      "Funnel, trend, and retention analysis across web and mobile product user interactions",
+      "Session replay inspection linked to error logs and user drop-off points",
+      "Targeted feature flag rollout with integrated multivariate A/B testing experimentation"
+    ],
+    "target_customer_segments": [
+      "Early-stage Startup",
+      "Growth / Scaleup",
+      "Mid-Market"
+    ],
+    "deployment_type": "Cloud / SaaS",
+    "API_status": "Documented Public API",
+    "free_plan_status": "Available",
+    "trial_status": "No Trial"
+  },
+  {
+    "product_id": "prod_workato",
+    "vendor_id": "ven_workato",
+    "candidate_id": "cand_wrk_005",
+    "product_name": "Workato",
+    "slug": "workato",
+    "primary_category": "Workflow Automation",
+    "secondary_category": [
+      "enterprise-ipaas",
+      "recipe-governance",
+      "api-management",
+      "enterprise-orchestration"
+    ],
+    "product_url": "https://www.workato.com/",
+    "product_description": "Enterprise integration platform as a service (iPaaS) providing governed recipe orchestration, API platform management, connector SDKs, and enterprise data pipeline automation.",
+    "primary_use_cases": [
+      "Mission-critical enterprise ERP, CRM, and HRIS synchronization with audit logging and rollbacks",
+      "API platform management for exposing internal data pipelines as governed microservices",
+      "Cross-departmental enterprise bot automation embedded in Slack and Microsoft Teams"
+    ],
+    "target_customer_segments": [
+      "Mid-Market",
+      "Enterprise"
+    ],
+    "deployment_type": "Cloud / SaaS",
+    "API_status": "Documented Public API",
+    "free_plan_status": "Unavailable",
+    "trial_status": "Free Trial Available"
+  },
+  {
+    "product_id": "prod_zapier",
+    "vendor_id": "ven_zapier",
+    "candidate_id": "cand_wrk_002",
+    "product_name": "Zapier",
+    "slug": "zapier",
+    "primary_category": "Workflow Automation",
+    "secondary_category": [
+      "no-code-integration",
+      "workflow-automation",
+      "app-connector",
+      "webhook-triggers"
+    ],
+    "product_url": "https://zapier.com/",
+    "product_description": "No-code workflow automation and iPaaS platform connecting thousands of SaaS applications via automated Zaps, multi-step workflows, webhooks, filters, and built-in data tables.",
+    "primary_use_cases": [
+      "Multi-step automated Zaps linking CRM, email marketing, and communication tools upon event triggers",
+      "Webhook-based payload capture and custom JSON transformation for non-native cloud integrations",
+      "Conditional branch routing with Path filters, delayed actions, and internal Zapier Tables sync"
+    ],
+    "target_customer_segments": [
+      "Early-stage Startup",
+      "Growth / Scaleup",
+      "Mid-Market",
+      "Enterprise"
+    ],
+    "deployment_type": "Cloud / SaaS",
+    "API_status": "Documented Public API",
+    "free_plan_status": "Available",
+    "trial_status": "Unknown"
+  }
+]
