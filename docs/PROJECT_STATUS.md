@@ -53,7 +53,7 @@
 ## B. Current Project Snapshot
 
 - **Current `main` Branch SHA:** `88136628d1f1920315d2f8c305350528203966ec`
-- **Last Verified Update:** 16 November 2026, 00:30 IST (Phase 2 Batch 5 Manual Product Profiling across 7 candidates in Workflow Automation & Analytics; 139 fact claims, 27 pricing plans, 21 integrations, 7 India suitability records, 51 evidence sources across 13 hostnames; 20 of 30 products profiled [66.7%])
+- **Last Verified Update:** 17 November 2026, 23:15 IST (Phase 2 Batch 5 Documentation Consistency Closure; 139 fact claims, 27 pricing plans, 21 integrations, 7 India suitability records, 51 evidence sources across 13 hostnames; 20 of 30 products profiled [66.7%]; 235/235 regression tests passed)
 - **Current Phase & Milestone:** Phase 2: Data Foundation — Milestone Phase 2.3: Batch 5 Manual Product Profiling (Workflow Automation & Analytics)
 - **Status Classification Legend:**
   - `Completed and merged` — Fully implemented, peer-reviewed, CI-passed, and merged into `main`.
@@ -79,13 +79,13 @@
   - Phase 2 Batch 4 Manual Profiles (2 conditional candidates: Lemlist, ActiveCampaign) — `Planned` (Pending Steering Committee Approval)
 - **Active Branch & PR:**
   - Branch: `research/phase-2-batch-5-manual-profiles`
-  - Pull Request: Open PR (pending review)
+  - Pull Request: PR #17 (open, unmerged, awaiting review)
   - Worktree Path: `C:\Users\subh9\Downloads\geekygadgets\geekygadgets-intelligence-batch-5`
   - Status: `Implemented, awaiting review`
 - **Latest Verified CI & Deployment Status:**
   - PR #16 merged into `main` at `8813662` after passing all GitHub Actions checks and Vercel production preview.
-  - Main Branch Post-Merge CI Run on `8813662`: **SUCCESS**.
-  - All 220 regression tests passing; codebase lint, strict typecheck, Vitest unit suite (27 tests), and Turbopack build all green.
+  - PR #17 (Branch `research/phase-2-batch-5-manual-profiles` on commit `238a839`): GitHub Actions runs #43915733392 (1m 45s) and #43915745794 (1m 8s) passed; Vercel preview deployment completed.
+  - All 235 regression tests passing (Batch 1: 22, Batch 2: 52, Batch 3: 35, Batch 5: 51, Public Signals: 27, Buyer Pain: 48); codebase lint, strict typecheck, Vitest unit suite (27 tests), and Turbopack build all green.
 - **Current Product Profile Coverage:** **20 / 30 products (66.7%)**
   - Profiled: **20 products** (`Freshsales` [`cand_crm_003`], `Clay` [`cand_pro_002`], `Instantly` [`cand_out_002`], `Pabbly Connect` [`cand_wrk_004`], `Mixpanel` [`cand_ana_002`], `Zoho CRM` [`cand_crm_001`], `Apollo.io` [`cand_pro_001`], `Smartlead.ai` [`cand_out_001`], `Customer.io` [`cand_mkt_001`], `Make` [`cand_wrk_001`], `HubSpot CRM` [`cand_crm_002`], `Pipedrive` [`cand_crm_005`], `ZoomInfo` [`cand_pro_005`], `Zapier` [`cand_wrk_002`], `n8n` [`cand_wrk_003`], `Workato` [`cand_wrk_005`], `PostHog` [`cand_ana_001`], `Amplitude` [`cand_ana_003`], `Plausible Analytics` [`cand_ana_004`], `June.so` [`cand_ana_005`])
   - Batch 4 Conditionally Cleared for Internal Research: **2 products** (`Lemlist` [`cand_out_003`], `ActiveCampaign` [`cand_mkt_002`])
@@ -310,13 +310,13 @@ In accordance with [`docs/SOURCE_REGISTER.md`](./SOURCE_REGISTER.md) v1.4.3, all
 - **Scope & Objectives:**
   1. Complete manual product profiling across all 7 approved Batch 5 candidates: Zapier (`cand_wrk_002`), n8n (`cand_wrk_003`), Workato (`cand_wrk_005`), PostHog (`cand_ana_001`), Amplitude (`cand_ana_003`), Plausible Analytics (`cand_ana_004`), and June.so (`cand_ana_005`).
   2. Deliver 7 complete research datasets in `data/research/batch-5/`: 7 vendors, 7 products, 27 pricing plans, 21 integrations, 7 India suitability records, 51 evidence sources across 13 approved hostnames, and 139 fact claims.
-  3. Enforce deterministic generation (`scripts/generate_batch_5_research.js`), validation (`scripts/validate_batch_5_research.js`), regression testing (`scripts/test_batch_5_validation.js`, 36 tests), and audit manifest reproduction (`scripts/generate_batch_5_manifest.js`, `docs/BATCH_5_EVIDENCE_AUDIT_MANIFEST.md`).
+  3. Enforce deterministic generation (`scripts/generate_batch_5_research.js`), validation (`scripts/validate_batch_5_research.js`), regression testing (`scripts/test_batch_5_validation.js`, 51 tests), and audit manifest reproduction (`scripts/generate_batch_5_manifest.js`, `docs/BATCH_5_EVIDENCE_AUDIT_MANIFEST.md`).
   4. Preserve zero modification to `src/` or frontend application behavior.
   5. Strictly exclude Batch 4 conditional candidates (Lemlist, ActiveCampaign), administrative holds (LeadSquared, Lusha, Hunter.io, Saleshandy, Outreach, WebEngage, Factors.ai), and legal gate (Brevo).
   6. Finalize 30-product candidate universe state: 20 profiled (66.7%), 2 conditional in Batch 4 (6.7%), 7 administrative holds (23.3%), 1 gated (3.3%). Total: 30 products (100.0%).
 - **Verification Baseline:**
   - Base commit `8813662` (PR #16 merge) verified clean.
-  - All 235 regression tests passing (Batch 1: 22, Batch 2: 52, Batch 3: 28, Batch 5: 46, Public Signals: 27, Buyer Pain: 48).
+  - All 235 regression tests passing (Batch 1: 22, Batch 2: 52, Batch 3: 35, Batch 5: 51, Public Signals: 27, Buyer Pain: 48).
   - Codebase lint, strict typecheck, Vitest unit suite (27 tests), and Next.js Turbopack build all green.
 
 ---
@@ -472,7 +472,9 @@ In accordance with [`docs/SOURCE_REGISTER.md`](./SOURCE_REGISTER.md) v1.4.3, all
 | 15 Nov 2026, 17:15 | Phase 2 Batch 4: Hostname Permission Matrix Reconciliation | Reconciled Table 5 in `docs/PHASE_2_SOURCE_ASSESSMENT.md` across all 15 Batch 4 hostnames and hunter.io with Source Register v1.4.2; eliminated stale factual storage approvals for administrative hold candidates | `docs/PHASE_2_SOURCE_ASSESSMENT.md`, `docs/PROJECT_STATUS.md` | 15-hostname consistency audit (0 errors), excerpt scan (0 violations), candidate ID check (0 mismatches), Vitest (27 tests), 184 regression tests, build clean | `e58ac3a` | PR #16 | Open | Vercel preview green (CI #43709672155) | Resolve Manual Research subactivity and legal citations |
 | 15 Nov 2026, 22:45 | Phase 2 Batch 4: Final Governance & Legal Citation Remediation | Decoupled Human Viewing and Manual Recording within canonical Dimension 1 across all 15 Batch 4 hostnames; corrected legal section citations for Saleshandy (§6, §12), Outreach (Your Responsibilities, Software and Updates), WebEngage (§3.8), and Factors.ai (Website Terms §4, Customer Agreement §2.2(viii)); reconciled Factors.ai commercial republication to Restricted; confirmed Steering Committee approval applies solely to internal research storage | `docs/*`, `README.md` | 15-hostname subactivity audit, legal citation check, excerpt length check (0 violations), candidate ID check (0 mismatches), Vitest (27 tests), 184 regression tests, build clean | `f5102be` | PR #16 | Open | Vercel preview green (CI #43739837083) | Resolve permission vocabulary, Outreach citation, and 41-hostname matrix |
 | 15 Nov 2026, 23:25 | Phase 2 Batch 4: Final Consistency Closure | Formally defined Conditional permission state in Source Register §1.2; bumped to v1.4.3; calibrated Outreach legal citation in Source Assessment §3.3; reconciled Table 5 to 41 hostnames by adding legal.hubspot.com; reconciled docs.factors.ai Manual Research across docs; merged PR #16 | `docs/*`, `README.md` | 41-hostname matrix audit, permission vocabulary check, excerpt scan, Vitest (27 tests), 184 regression tests, build clean | `8813662` | PR #16 | Merged | Vercel production green | Advance to Phase 2 Batch 5 Manual Profiling |
-| 16 Nov 2026, 00:30 | Phase 2 Batch 5: Manual Product Profiling | Profiled 7 products in Workflow Automation & Analytics (Zapier, n8n, Workato, PostHog, Amplitude, Plausible Analytics, June.so); delivered 27 pricing plans, 21 integrations, 7 India suitability records, 51 sources across 13 hostnames, 139 fact claims (108 verified against source, 9 partially supported, 22 unable to verify); authored report, audit manifest, validator, and 46-test regression suite | `data/research/batch-5/*`, `scripts/*batch_5*`, `docs/*BATCH_5*`, `docs/*` | All 223 regression tests passed (46 Batch 5 tests), lint clean, typecheck green, Vitest (27 tests), build green | HEAD | PR #17 | Implemented, awaiting review | Vercel preview green | Submit PR for review |
+| 16 Nov 2026, 00:30 | Phase 2 Batch 5: Manual Product Profiling | Profiled 7 products in Workflow Automation & Analytics (Zapier, n8n, Workato, PostHog, Amplitude, Plausible Analytics, June.so); delivered 27 pricing plans, 21 integrations, 7 India suitability records, 51 sources across 13 hostnames, 139 fact claims (108 verified against source, 9 partially supported, 22 unable to verify); authored report, audit manifest, validator, and 46-test regression suite | `data/research/batch-5/*`, `scripts/*batch_5*`, `docs/*BATCH_5*`, `docs/*` | All 223 regression tests passed (46 Batch 5 tests), lint clean, typecheck green, Vitest (27 tests), build green | `7091681` | PR #17 | Implemented, awaiting review | Vercel preview green | Submit PR for review |
+| 16 Nov 2026, 22:45 | Phase 2 Batch 5: Final Evidence & Governance Reconciliation | Resolved June Inc. vs June Technology Inc. corporate identity; audited 52 generic source_section anchors (34 discrete subsections, 18 page-level fallbacks); expanded Batch 5 regression suite to 51 tests; reconciled documentation metrics across all docs | `data/research/batch-5/*`, `scripts/*batch_5*`, `docs/*` | All 235 regression tests passed (51 Batch 5 tests, 22 Batch 1, 52 Batch 2, 35 Batch 3, 27 Public Signals, 48 Buyer Pain), lint clean, typecheck green, Vitest (27 tests), Next.js build green (CI runs #43915733392, #43915745794 passed) | `238a839` | PR #17 | Implemented, awaiting review | Vercel preview green | Complete documentation consistency closure |
+| 17 Nov 2026, 23:15 | Phase 2 Batch 5: Documentation Consistency Closure | Reconciled stale test count references across docs/PROJECT_STATUS.md (lines 88, 313, 319) and docs/PHASE_2_BATCH_5_MANUAL_PRODUCT_PROFILES.md (QA section); preserved historical 223/46-test milestones while recording verified 235-test (51 Batch 5) baseline | `docs/PROJECT_STATUS.md`, `docs/PHASE_2_BATCH_5_MANUAL_PRODUCT_PROFILES.md` | All 235 regression tests passed (Batch 1: 22, Batch 2: 52, Batch 3: 35, Batch 5: 51, Public Signals: 27, Buyer Pain: 48), Vitest (27 tests), lint clean, typecheck green, build green | HEAD | PR #17 | Implemented, awaiting review | Vercel preview green | Await PR review and merge approval |
 
 ---
 

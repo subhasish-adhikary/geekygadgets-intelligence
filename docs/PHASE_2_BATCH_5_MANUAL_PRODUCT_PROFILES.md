@@ -296,7 +296,7 @@ All seven products were evaluated across eight operational dimensions:
 - **Unable to Verify:** 22 (all 22 Unknown confidence)
 - **Unsupported Claims:** 0 (zero unevidenced or fabricated claims retained)
 - **Evidence Formatting:** 20 Verbatim excerpts (14.4%), 119 Source-grounded paraphrases (85.6%).
-- **Section Anchoring:** 100% of fact evidence claims carry granular, claim-specific `source_section` anchors.
+- **Section Anchoring:** 100% of fact evidence claims carry granular, claim-specific `source_section` anchors (34 precise source anchors to discrete subsections/headings, 18 structured page-level fallbacks for flat single-page sources).
 - **Cross-Reconciliation:** Full reconciliation against `docs/BATCH_5_EVIDENCE_AUDIT_MANIFEST.md` with 0 discrepancies.
 
 ---
@@ -305,8 +305,9 @@ All seven products were evaluated across eight operational dimensions:
 
 The Batch 5 research dataset has undergone rigorous programmatic validation:
 1. `scripts/validate_batch_5_research.js`: Passed with 0 errors, validating all schema rules, cohort boundaries, dynamic Source Register Section 6 table parsing (78 hostnames, 0 duplicates, 13 permitted Batch 5 hostnames), 27 pricing plans, 21 integrations, 7 India suitability records, 51 evidence sources, and 139 fact evidence claims.
-2. `scripts/test_batch_5_validation.js`: Passed with 46 out of 46 regression tests, verifying strict rejection of held candidates, prohibited hostnames, corrupted pricing rules, unapproved legal entities, missing/generic source sections, and Source Register defects.
-3. Full codebase validation (`npm test`, `npm run lint`, `npm run typecheck`, `npm run build`): All passed cleanly.
+2. `scripts/test_batch_5_validation.js`: Passed with 51 out of 51 regression tests, verifying strict rejection of held candidates, prohibited hostnames, corrupted pricing rules, unapproved legal entities, missing/generic source sections, invalid page-level fallback formats, and Source Register defects.
+3. Full codebase validation (`npm test`, `npm run lint`, `npm run typecheck`, `npm run build`): All passed cleanly across 9 Vitest test files (27 unit tests) and 235 total repository regression tests (Batch 1: 22, Batch 2: 52, Batch 3: 35, Batch 5: 51, Public Signals: 27, Buyer Pain: 48).
+4. Continuous Integration & Production Build: GitHub Actions runs #43915733392 (1m 45s) and #43915745794 (1m 8s) passed with 100% success; Vercel deployment completed successfully.
 
 ---
 
