@@ -4,8 +4,8 @@
 **Milestone:** Phase 3A (Data Architecture Audit and Software Catalogue Technical Discovery)  
 **Repository:** `subhasish-adhikary/geekygadgets-intelligence`  
 **Branch:** `architecture/phase-3a-data-architecture-audit`  
-**Base Commit:** `cfbb2632fd19a358aede7b359d531fe0cc98c6d9` (`main` post-PR #17 merge commit)  
-**Governance PR State:** PR #18 open (Post-Merge Governance Reconciliation)  
+**Base Commit:** `78d71af40691e37f619a10fe164b4c7577709740` (`main` post-PR #18 merge commit)
+**Governance PR State:** PR #18 merged into `main` via commit `78d71af40691e37f619a10fe164b4c7577709740`
 **Date:** 18 November 2026  
 **Status:** Canonical Technical Architecture Specification & Discovery Baseline  
 
@@ -14,7 +14,7 @@
 ## 1. Executive Summary
 
 ### 1.1 Objective & Context
-GeekyGadgets Intelligence has successfully concluded its research foundation phase across five research batches and two public signal pilots, achieving 66.7% coverage (20 of 30 candidate products) across six canonical B2B GTM software categories.
+GeekyGadgets Intelligence has concluded its research foundation phase across four manual product profiling batches (Batches 1, 2, 3, and 5) alongside the Phase 2 Batch 4 source eligibility and legal scope review and two public signal pilots, achieving 66.7% candidate coverage (20 of 30 candidate products) across six canonical B2B GTM software categories. Batch 4 was an eligibility and legal boundary assessment rather than a product dataset batch.
 
 Before implementing the user-facing Software Catalogue (`/software`), Product Profile detail pages (`/software/[slug]`), and Product Comparison Engine (`/compare`), this technical audit establishes the source-backed architecture specification. 
 
@@ -23,16 +23,16 @@ This is strictly a technical audit and data-discovery milestone. It introduces z
 ### 1.2 Core Audit Findings
 
 1. **Current Candidate Universe State (30 Products / 100.0% Accounted For):**
-   - **20 Products Profiled (66.7%):** Delivered across Batch 1 (Freshsales, Clay, Instantly, Pabbly Connect, Mixpanel; PR #9), Batch 2 (Zoho CRM, Apollo.io, Smartlead.ai, Customer.io, Make; PR #12), Batch 3 (HubSpot CRM, Pipedrive, ZoomInfo; PR #14), and Batch 5 (Zapier, n8n, Workato, PostHog, Amplitude, Plausible Analytics, June.so; PR #17). Field-level confidence and reviewer status distinctions are preserved.
+   - **20 Products Profiled (66.7%):** Delivered across Batch 1 (Freshsales, Clay, Instantly, Pabbly Connect, Mixpanel; PR #9), Batch 2 (Zoho CRM, Apollo.io, Smartlead.ai, Customer.io, Make; PR #12), Batch 3 (HubSpot CRM, Pipedrive, ZoomInfo; PR #14), and Batch 5 (Zapier, n8n, Workato, PostHog, Amplitude, Plausible Analytics, June.so; PR #17). Field-level confidence and reviewer status distinctions are preserved; publication eligibility remains subject to source-specific clearance.
    - **Conditionally Cleared for Internal Research (2 products / 6.7%):** Lemlist (`cand_out_003`) and ActiveCampaign (`cand_mkt_002`) conditionally approved strictly for private internal research under an explicit steering committee approval prerequisite (Batch 4 source eligibility review; PR #16).
    - **Administrative Factual-Storage Holds (7 products / 23.3%):** LeadSquared (`cand_crm_004`), Lusha (`cand_pro_003`), Hunter.io (`cand_pro_004`), Saleshandy (`cand_out_004`), Outreach (`cand_out_005`), WebEngage (`cand_mkt_004`), and Factors.ai (`cand_mkt_005`) retained on administrative hold with strictly zero research records.
    - **Legally Gated (1 product / 3.3%):** Brevo (`cand_mkt_003`) retained under legal gate due to broad automated-agent and scraping restrictions in Brevo Terms of Use (Section 5.4 / 8.2).
 
 2. **Research Dataset Entity Totals (Programmatically Audited):**
-   - **Vendors:** 20 corporate entities across 4 batches.
+   - **Vendors:** 20 corporate entities across 4 product profiling batches (Batches 1, 2, 3, and 5).
    - **Products:** 20 software products across 6 canonical categories.
    - **Pricing Plans:** 123 structured plans (97 publicly listed, 20 custom/quote-based, 6 requiring verification).
-   - **Integrations:** 78 verified connections (59 native, 7 third-party, 7 webhook, 5 API).
+   - **Integrations:** 78 integration records (59 native, 7 third-party, 7 webhook, 5 API).
    - **India Suitability Records:** 20 records (100% evaluated across all 8 discrete operational dimensions, backed by 160 claim-level evidence links).
    - **Evidence Sources:** 170 sources (133 batch sources + 7 public signals sources + 30 buyer-pain sources).
    - **Fact Evidence:** 523 claim-level evidence records (485 batch records + 8 public signals records + 30 buyer-pain records).
@@ -44,7 +44,7 @@ This is strictly a technical audit and data-discovery milestone. It introduces z
    - **100% of fact-level evidence records (523 records) are currently marked `publication_status: "Internal only"`.**
    - **100% of public technology signals (8 records) and buyer-pain signals (30 records) are marked `publication_status: "Internal only"`.**
    - **The audit has not established blanket commercial republication permission.** Applicable contractual restrictions and source-specific reuse limitations must be reviewed separately.
-   - Publication of source-derived information is conditional upon source-specific commercial republication clearances, documented reuse permissions, and explicit field-level eligibility verification. Factual status does not confer automatic republication authorization; all internal evidence excerpts, reviewer notes, and unverified attributes remain strictly restricted.
+   - Publication of source-derived information is contingent upon source-specific commercial republication clearances, documented reuse permissions, and explicit field-level eligibility verification. Factual status does not confer automatic republication authorization; all internal evidence excerpts, reviewer notes, and unverified attributes remain strictly restricted.
    - Raw excerpts (`evidence_excerpt`), verbatim quotes from proprietary vendor documentation, and internal reviewer notes must **never** be exposed in public catalogue API/UI responses.
 
 4. **Schema Evolution & Drift:**
@@ -54,7 +54,7 @@ This is strictly a technical audit and data-discovery milestone. It introduces z
 
 5. **Recommended Data Access Architecture:**
    - **Build-Time Compiled Static TypeScript/JSON Data Modules** with a dedicated pre-build sanitization pipeline.
-   - Zero external database latency, zero database operational cost, instant Vercel edge delivery, complete Git auditability, and logical separation between internal research records and public catalogue payloads (to be hardened into physical build-artifact isolation in Phase 3B via explicit acceptance test gates).
+   - Eliminates external database network latency, zero database operational cost, instant Vercel edge delivery, complete Git auditability, and logical separation between internal research records and public catalogue payloads (to be hardened into physical build-artifact isolation in Phase 3B via explicit acceptance test gates).
    - Managed database provisioning (PostgreSQL / Supabase / Neon) is formally deferred to Phase 5 when user accounts, custom saved stacks, and collaborative workflows are introduced.
 
 ---
@@ -566,8 +566,8 @@ The repository currently uses Zod `v4.6.7`. When implementing runtime validators
 
 ## 7. Publication Eligibility Matrix & Data Safety Contract
 
-### 7.1 Four-Dimension Governance Framework
-The audit enforces an absolute operational distinction between internal research permissions and external publication rights:
+### 7.1 Four-Dimension Governance Framework & State Normalization
+The audit enforces an absolute operational distinction between internal research permissions and external publication rights across four distinct operational dimensions:
 
 ```
 ┌────────────────────────────────────────────────────────────────────────┐
@@ -593,33 +593,48 @@ The audit enforces an absolute operational distinction between internal research
 > - No legal clearance should be inferred from manual viewing or internal factual storage approval.
 > - This technical audit is an operational and architecture specification, **not** a formal legal opinion.
 
+#### Canonical Publication Eligibility Taxonomy
+The audit strictly normalizes publication eligibility to five discrete states:
+1. `approved_for_publication`: Documented affirmative source-specific clearance for commercial republication.
+2. `internal_only`: Factual information or evidence restricted strictly to internal research storage.
+3. `permission_required`: Information awaiting source-specific commercial republication clearance or licence terms review.
+4. `restricted`: Information prohibited or restricted from downstream publication by contract or source terms.
+5. `unknown`: Publication eligibility is unassessed, indeterminate, or lacks necessary evidence.
+
+**Default operational behavior is DENY.** No intermediate "conditional" state exists; records pending review are classified strictly as `permission_required` or `unknown`.
+
+#### Decoupling Publication Eligibility from Claim Verification
+Publication eligibility governs downstream distribution rights and must remain strictly decoupled from claim verification, which evaluates factual support against cited source documentation:
+- `Verified against source`: Claim is completely and unambiguously supported by cited documentation.
+- `Partially supported`: Claim is directionally supported or synthesized from multiple parameters, but lacks explicit documentation for a specific nuance.
+- `Unable to verify`: Source is unavailable, paywalled, or indeterminate.
+- Confidence tiers: `High`, `Medium`, `Low`, `Unknown`.
+
+Crucial safeguards:
+- A `Verified against source` claim does **not** grant or imply publication permission.
+- An unverified claim must **never** become a public confirmed attribute.
+- Publication requires that both claim verification AND publication eligibility (`approved_for_publication`) are independently satisfied.
+
 ### 7.2 Publication Eligibility Matrix
 
-All proposed public disclosures are evaluated under conservative proposed states:
-- `approved_for_publication`
-- `internal_only`
-- `permission_required`
-- `restricted`
-- `unknown`
+All proposed public disclosures are evaluated under the five canonical states:
 
-**The default operational behavior is DENY.**
-
-| Data Classification / Field | Proposed Publication Eligibility State | Governance Conditions & Required Verifications |
+| Data Classification / Field | Publication Eligibility State | Governance Conditions & Required Verifications |
 |---|:---:|---|
-| **Product Factual Metadata** (`name`, `slug`, `category`, `description`, `use_cases`, `customer_segments`, `deployment`, `API_status`) | `conditional (pending field-level review)` | Requires: (1) identifiable supporting source references, (2) confirmed source-specific commercial republication eligibility, (3) original editorial synthesis without verbatim copying of marketing text, and (4) current verification status. If source terms restrict reuse, default to `internal_only` or `permission_required`. |
-| **Vendor Corporate Facts** (`vendor_name`, `hq_country`, `website_url`) | `conditional (pending source-specific clearance)` | Public corporate registration facts; requires verified source references and absence of proprietary directory reuse restrictions. |
-| **Pricing Plan Facts** (`plan_name`, `listed_price`, `currency`, `billing_interval`, `minimum_seats`, `usage_limits`, `tax_treatment`) | `conditional (pending source-specific clearance)` | Preserves original listed currency and documented billing basis; quote-based tiers must not contain estimated numeric pricing; requires verified official pricing page source and source terms permitting commercial reference. |
-| **Integration Compatibility** (`target_product_or_service`, `integration_type`, `direction`, `trigger_model`, `plan_dependency`) | `conditional (pending technical doc clearance)` | Technical interoperability facts; requires verified official documentation references and absence of proprietary connector terms. |
-| **India Suitability Attributes** (INR billing, GST invoicing, support hours, data residency) | `conditional (pending claim-level clearance)` | Displays discrete verified status badges; requires verified official documentation references; never flattened into a synthetic score. |
-| **Unknown / Unverified Attributes** | `conditional (mandatory caveat)` | Must be displayed with explicit `"Unknown"` or `"Requires verification"` badges; never converted into confirmed public claims or simulated estimates. |
-| **Verification Timestamps & Confidence Tiers** (`verification_date`, `confidence`) | `conditional (metadata only)` | Publishable as metadata attributes supporting verified claims; preserves field-level confidence (`High` / `Medium` / `Low` / `Unknown`) and reviewer status (`Verified against source` / `Partially supported` / `Unable to verify`). |
-| **Batch 5 Evidence Sources with `internal_research_only_no_republication`** | `restricted / internal_only` | **STRICTLY EXCLUDED.** Must not be treated as publicly cleared. |
+| **Product Factual Metadata** (`name`, `slug`, `category`, `description`, `use_cases`, `customer_segments`, `deployment`, `API_status`) | `permission_required` | Awaiting source-specific commercial republication clearance. Public use requires: (1) identifiable supporting source references, (2) confirmed source-specific commercial republication eligibility, (3) original editorial synthesis without verbatim copying of marketing text, and (4) verified claim status. If source terms restrict reuse, default to `internal_only` or `restricted`. |
+| **Vendor Corporate Facts** (`vendor_name`, `hq_country`, `website_url`) | `permission_required` | Public corporate registration facts; requires verified source references and confirmed source-specific commercial republication clearance without proprietary directory reuse restrictions. |
+| **Pricing Plan Facts** (`plan_name`, `listed_price`, `currency`, `billing_interval`, `minimum_seats`, `usage_limits`, `tax_treatment`) | `permission_required` | Preserves original listed currency and documented billing basis; quote-based tiers must not contain estimated numeric pricing; requires verified official pricing page source and source terms permitting commercial reference. |
+| **Integration Compatibility** (`target_product_or_service`, `integration_type`, `direction`, `trigger_model`, `plan_dependency`) | `permission_required` | Technical interoperability facts; requires verified official documentation references and absence of proprietary connector terms. |
+| **India Suitability Attributes** (INR billing, GST invoicing, support hours, data residency) | `permission_required` | Displays discrete verified status badges; requires verified official documentation references; never flattened into a synthetic score. |
+| **Unknown / Unverified Attributes** | `unknown` | Must be displayed with explicit `"Unknown"` or `"Requires verification"` badges; never converted into confirmed public claims or simulated estimates; publication eligibility itself must be approved before public display. |
+| **Verification Timestamps & Confidence Tiers** (`verification_date`, `confidence`) | `permission_required` | Publishable as metadata attributes supporting verified claims only when underlying claims are cleared for publication; preserves field-level confidence (`High` / `Medium` / `Low` / `Unknown`) and reviewer status (`Verified against source` / `Partially supported` / `Unable to verify`). |
+| **Batch 5 Evidence Sources with `internal_research_only_no_republication`** | `restricted` | **STRICTLY EXCLUDED.** Must not be treated as publicly cleared. |
 | **All Fact Evidence Records Marked `Internal only` (523 records)** | `internal_only` | **STRICTLY EXCLUDED.** Cannot be returned through public API/UI responses. |
-| **Raw Evidence Excerpts (`evidence_excerpt`)** | `restricted / internal_only` | **STRICTLY EXCLUDED.** Contains verbatim text quotes from vendor docs that may trigger copyright or republication restrictions. |
-| **Internal Reviewer Notes (`notes`)** | `restricted / internal_only` | **STRICTLY EXCLUDED.** Internal methodology notes and researcher annotations must remain strictly private. |
+| **Raw Evidence Excerpts (`evidence_excerpt`)** | `restricted` | **STRICTLY EXCLUDED.** Contains verbatim text quotes from vendor docs that may trigger copyright or republication restrictions. |
+| **Internal Reviewer Notes (`notes`)** | `internal_only` | **STRICTLY EXCLUDED.** Internal methodology notes and researcher annotations must remain strictly private. |
 | **Public Adoption Signals Pilot Records** | `internal_only` | **STRICTLY EXCLUDED.** Restricted to internal research; excluded from Phase 3 public catalogue. |
 | **Buyer-Pain Signals Pilot Records** | `internal_only` | **STRICTLY EXCLUDED.** Sourced from Reddit/GitHub/Community threads; restricted to internal research; excluded from Phase 3 public catalogue. |
-| **Unapproved / Held Candidates (10 products)** | `restricted / excluded` | **STRICTLY EXCLUDED.** Zero records exist in research batches; must never enter public catalogue outputs. |
+| **Unapproved / Held Candidates (10 products)** | `restricted` | **STRICTLY EXCLUDED.** Zero records exist in research batches; must never enter public catalogue outputs. |
 
 ### 7.3 Proposed Publication Eligibility Contract
 
@@ -667,14 +682,14 @@ The four architectural patterns were evaluated across eight operational criteria
 
 | Evaluation Dimension | Option 1: Static JSON Modules (Pre-compiled) | Option 2: Server Filesystem Access (`fs.readFile`) | Option 3: Managed Database (PostgreSQL / Supabase) | Option 4: Hybrid Static + Database |
 |---|---|---|---|---|
-| **1. Runtime Performance** | **Instant (0ms latency).** Data is in-memory or inlined into static page bundles during build. | Very fast (1–3ms), but incurs filesystem I/O on every serverless execution. | Moderate (20–80ms). Incurs network roundtrips and connection pool latency. | Fast for catalogue (0ms), moderate for user data (40ms). |
+| **1. Runtime Performance** | **Fast (illustrative estimate: in-memory or build-time inlined data access, eliminating runtime database roundtrips).** | Fast (illustrative estimate: filesystem reads, but incurs I/O on cold executions). | Moderate (illustrative estimate: network roundtrips and connection pool overhead). | Mixed (illustrative estimate: static catalogue combined with database queries). |
 | **2. Deployment Complexity** | **Zero.** Zero external services, zero connection string secrets, zero database connection pool limits. | Low. Requires ensuring raw JSON files are included in Vercel lambda bundles. | High. Requires DB provisioning, migrations, VPC/pooling, and secret rotation. | Very High. Requires dual maintenance of static files and live database. |
 | **3. Version Control & Auditability** | **Absolute (100% in Git).** Every product, price, and suitability update is a cryptographically signed commit. | Absolute (100% in Git). Matches Option 1. | Poor. Database state drifts from repository commit history unless sync pipelines exist. | Mixed. Research in Git, user state in DB. |
 | **4. Data Update Frequency** | **Ideal for weekly/monthly research cycles.** Rebuild triggered via Vercel webhook on git push. | Matches Option 1. | Suited for continuous second-by-second updates (unnecessary for research data). | Suited for mixed cadence. |
 | **5. Referential Integrity** | Enforced by existing CI regression suites (`validate_batch_*` scripts run before merge). | Enforced by CI suites before merge. | Enforced via foreign key database constraints. | Enforced across both layers. |
-| **6. Query Flexibility** | High for prototype scale (20–30 products). In-memory `.filter()`, `.map()`, and `.sort()` run in < 1ms. | High for prototype scale. In-memory queries. | Maximum. Full SQL indexing, full-text search, complex joins, dynamic aggregations. | Maximum. SQL for dynamic features. |
-| **7. Cost at Prototype Scale** | **$0 / month.** Zero infrastructure cost on standard Vercel tier. | **$0 / month.** Zero infrastructure cost. | **$15–$50 / month.** Managed DB hosting, connection pooler, backup storage. | **$15–$50 / month.** |
-| **8. Security & Publication Controls** | **Maximum.** Pre-build transformation strips all internal excerpts and notes during static module compilation. | Moderate. Requires defensive coding in RSC to prevent leaking internal fields. | Moderate. Requires row-level security (RLS) or view masks to prevent leaking internal tables. | Moderate. |
+| **6. Query Flexibility** | High for prototype scale (20–30 products). In-memory `.filter()`, `.map()`, and `.sort()` operations are estimated to execute in low single-digit milliseconds (illustrative target, unbenchmarked). | High for prototype scale. In-memory queries. | Maximum. Full SQL indexing, full-text search, complex joins, dynamic aggregations. | Maximum. SQL for dynamic features. |
+| **7. Cost at Prototype Scale** | **$0 / month.** Zero infrastructure cost on standard Vercel tier. | **$0 / month.** Zero infrastructure cost. | **Illustrative estimate: ~$15–$50 / month.** Managed DB hosting, connection pooler, backup storage (preliminary unbenchmarked estimate, not a verified vendor quote; actual costs depend on provider and usage). | **Illustrative estimate: ~$15–$50 / month.** (preliminary unbenchmarked estimate). |
+| **8. Security & Publication Controls** | **Target: Strong isolation.** Dependent on implementing pre-build sanitization allowlists and passing all Phase 3B security acceptance gates. | Moderate. Requires defensive coding in RSC to prevent leaking internal fields. | Moderate. Requires row-level security (RLS) or view masks to prevent leaking internal tables. | Moderate. |
 
 ---
 
@@ -725,7 +740,7 @@ For Phase 3 (Software Catalogue & Comparison MVP), **Option 1 (Static TypeScript
 ```
 
 ### 9.3 Why Avoid Premature Database Provisioning?
-1. **Scale Reality:** 20 products, 123 pricing tiers, and 78 integrations consume under 350 KB of uncompressed JSON. Loading this entire dataset into Node.js memory takes less than 2 milliseconds. An external database query across a serverless network connection would introduce 30–80 milliseconds of unnecessary latency.
+1. **Scale Reality (Illustrative, Unbenchmarked Estimates):** The 20 profiled products, 123 pricing tiers, and 78 integration records comprise approximately 350 KB of uncompressed JSON across research directories. In-memory data access during static build or server execution is estimated at low single-digit milliseconds, eliminating external database network hops during prototype validation. (Note: These figures are illustrative estimates rather than benchmarked production measurements.)
 2. **Editorial Governance:** The primary value of GeekyGadgets Intelligence is claim-level verification and auditability. Maintaining data in Git ensures that every price correction or suitability revision is subject to code review, automated regression tests, and exact blame tracking.
 3. **Simplicity:** Eliminates ORM configuration (Prisma/Drizzle), connection pool management, database migrations, and cloud hosting costs during prototype validation.
 
@@ -738,8 +753,9 @@ When user accounts, saved custom stacks, collaborative comments, and community t
 
 ### 10.1 `/software` (Catalogue Index Page)
 1. **Product Grid / Table View:**
-   - Displays all 20 verified products with logo/avatar placeholder, name, vendor, primary category pill, and brief description.
-   - Prominent India suitability indicators: INR billing badge, GST invoice badge, and IST support badge.
+   - Displays profiled products whose public publication eligibility has been explicitly approved via the field-level allowlist (do not assume all 20 profiled products are cleared for public display without prior source-specific clearance).
+   - Renders logo/avatar placeholder, name, vendor, primary category pill, and brief synthesized description.
+   - Prominent India suitability indicators: Displays discrete status badges (e.g. INR billing, GST invoicing, IST support). Displays unknown or unverified attributes only when their publication eligibility itself has been approved; avoids describing all India suitability or integration values as confirmed.
    - Pricing summary: Entry plan starting price and billing interval (or "Free tier available" / "Contact Sales").
 2. **Category Navigation:**
    - Filter tabs for the 6 canonical categories plus an "All Software" view.
@@ -753,7 +769,7 @@ When user accounts, saved custom stacks, collaborative comments, and community t
    - Instant client-side search across product name, vendor name, use cases, and capability tags.
    - Sort by: Name (A–Z), Category, Starting Price (Low to High), Recently Verified.
 5. **Transparency & Caveats:**
-   - Prominent indicator that all profiles reflect verified public documentation and no sponsored rankings exist.
+   - Prominent indicator that profiles reflect publicly researched documentation, that field-level verification and reviewer status varies across claims, and that no sponsored rankings exist.
 
 ### 10.2 `/software/[slug]` (Product Detail Page)
 1. **Hero Header:**
@@ -764,12 +780,15 @@ When user accounts, saved custom stacks, collaborative comments, and community t
    - List of primary use cases (1 to 5 jobs-to-be-done).
    - Target customer segments.
    - Technical specifications: Deployment type, API status, free plan availability, trial terms.
-3. **Verified Pricing Plans Table:**
-   - Side-by-side or stacked tier breakdown for all plans associated with the product.
+3. **Structured Pricing Plans Table:**
+   - Side-by-side or stacked tier breakdown for plans associated with the product where publication eligibility is cleared.
+   - Does not imply every pricing record is verified; preserves pricing verification status, quote-based null prices, and unknown values.
    - Columns: Plan Name, Listed Price, Currency (explicitly displaying USD or INR without conversion), Billing Interval, Billing Basis, Minimum Seat Floor, Usage Limits, Annual Commitment Requirement, Tax/GST Treatment, and Pricing Status.
    - Direct link to official vendor pricing table.
 4. **Integration Matrix:**
-   - Filterable list of supported integrations.
+   - Filterable list of supported integrations whose publication eligibility is approved.
+   - Displays integration verification status accurately (Verified, Vendor-claimed, Community-reported, Unverified).
+   - Does not expose internal evidence references, excerpts, or reviewer notes.
    - Columns: Target Tool / Service, Integration Type (Native, Webhook, API, Third-party), Data Flow Direction (Bi-directional, Inbound, Outbound), Execution Trigger Model (Event, Polling, Scheduled), Required Plan Tier, and Verification Status.
 5. **India-Market Operational Evaluation:**
    - Dedicated 8-dimension assessment card:
@@ -792,7 +811,7 @@ When user accounts, saved custom stacks, collaborative comments, and community t
    - **Overview:** Category, Vendor, Headquarters, Deployment Type, Target Customer Profile.
    - **Pricing Comparison:** Entry tier price, seat floors, billing basis, mandatory annual commitments, and tax treatment. Explicit disclaimer highlighting currency differences (e.g. USD requires bank FX and recurring cross-border handling).
    - **Technical Capabilities:** API availability, perpetual free tier, self-serve trial terms.
-   - **Integration Overlap:** Matrix highlighting tools integrated by both products vs exclusive integrations.
+   - **Integration Overlap:** Matrix highlighting tools integrated by both products vs exclusive integrations. Displays integration verification status accurately. Does not expose internal evidence references, excerpts, or reviewer notes.
    - **India Suitability Comparison:** Direct row-by-row comparison of the 8 India-market operational vectors.
 3. **Export & Sharing:**
    - Shareable URL encoding selected product slugs (e.g. `/compare?products=freshsales,zoho-crm,hubspot-crm`).
