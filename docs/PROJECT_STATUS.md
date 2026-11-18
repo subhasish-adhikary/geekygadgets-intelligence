@@ -52,9 +52,9 @@
 
 ## B. Current Project Snapshot
 
-- **Current `main` Branch SHA:** `88136628d1f1920315d2f8c305350528203966ec`
-- **Last Verified Update:** 17 November 2026, 23:06 IST (Commit 61ccb8f; Phase 2 Batch 5 Documentation Consistency Closure; 139 fact claims, 27 pricing plans, 21 integrations, 7 India suitability records, 51 evidence sources across 13 hostnames; 20 of 30 products profiled [66.7%]; 235/235 regression tests passed)
-- **Current Phase & Milestone:** Phase 2: Data Foundation — Milestone Phase 2.3: Batch 5 Manual Product Profiling (Workflow Automation & Analytics)
+- **Current `main` Branch SHA:** `cfbb2632fd19a358aede7b359d531fe0cc98c6d9`
+- **Last Verified Update:** 18 November 2026, 21:35 IST (Phase 2 Batch 5 Post-Merge Status Reconciliation; 20 of 30 products profiled [66.7%]; 27 pricing plans, 21 integrations, 7 India suitability records, 51 evidence sources across 13 hostnames, 139 fact claims; 235/235 regression tests passed)
+- **Current Phase & Milestone:** Phase 1 Exit Activities & Post-Batch 5 Data Architecture Planning
 - **Status Classification Legend:**
   - `Completed and merged` — Fully implemented, peer-reviewed, CI-passed, and merged into `main`.
   - `Implemented, awaiting review` — Fully coded, tested, CI-passed, and submitted via an open Pull Request.
@@ -74,18 +74,19 @@
   - Phase 2 Batch 3: Manual Product Profiles (3 products profiled, 3 held) — `Completed and merged` (PR #14, commit `e6bf5a6`)
   - Phase 2 Post-Batch 3 Status Reconciliation — `Completed and merged` (PR #15, commit `2932ae5`)
   - Phase 2 Batch 4: Source Eligibility & Legal Scope Review — `Completed and merged` (PR #16, commit `8813662`)
-  - Phase 2 Batch 5: Manual Product Profiles (7 products) — `Implemented, awaiting review` (branch `research/phase-2-batch-5-manual-profiles`)
+  - Phase 2 Batch 5: Manual Product Profiles (7 products) — `Completed and merged` (PR #17, commit `cfbb263`)
   - Phase 1 Exit Activities (Evidence Map, Practitioner Feedback, Concierge Validation) — `Planned`
   - Phase 2 Batch 4 Manual Profiles (2 conditional candidates: Lemlist, ActiveCampaign) — `Planned` (Pending Steering Committee Approval)
 - **Active Branch & PR:**
-  - Branch: `research/phase-2-batch-5-manual-profiles`
-  - Pull Request: PR #17 (open, unmerged, awaiting review)
-  - Worktree Path: `C:\Users\subh9\Downloads\geekygadgets\geekygadgets-intelligence-batch-5`
-  - Status: `Implemented, awaiting review`
+  - Branch: `chore/post-pr17-merge-reconciliation`
+  - Pull Request: Post-Merge Governance Reconciliation PR (pending submission)
+  - Worktree Path: `C:\Users\subh9\Downloads\geekygadgets\geekygadgets-intelligence-post-pr17`
+  - Status: `In progress`
 - **Latest Verified CI & Deployment Status:**
-  - PR #16 merged into `main` at `8813662` after passing all GitHub Actions checks and Vercel production preview.
-  - PR #17 (Branch `research/phase-2-batch-5-manual-profiles` on commit `61ccb8f`): GitHub Actions push workflow run #44138966031 (1m 32s, success) and pull-request workflow run #44138977757 (1m 48s, success) passed; Vercel preview deployment completed successfully (`https://vercel.com/logicalnerds-9435s-projects/geekygadgets-intelligence/9oaBpD9fQVDPVkMkovLGiPfKiqCv`).
-  - All 235 regression tests passing (Batch 1: 22, Batch 2: 52, Batch 3: 35, Batch 5: 51, Public Signals: 27, Buyer Pain: 48); codebase lint, strict typecheck, Vitest unit suite (27 tests), and Turbopack build all green.
+  - PR #17 merged into `main` at `cfbb263` after passing all GitHub Actions checks and Vercel production preview.
+  - Main Branch Post-Merge CI Run on `cfbb263`: **SUCCESS** (GitHub Actions run #44143130479, 1m 35s).
+  - Vercel Production Deployment on `cfbb263`: **SUCCESS** (`https://vercel.com/logicalnerds-9435s-projects/geekygadgets-intelligence/CPQiD4bx4mg7bZ6GCRvikDf9YfkV`).
+  - All 235 regression tests passing (Batch 1: 22, Batch 2: 52, Batch 3: 35, Batch 5: 51, Public Signals: 27, Buyer Pain: 48); codebase lint, strict typecheck, Vitest unit suite (27 tests across 9 files), and Turbopack build all green.
 - **Current Product Profile Coverage:** **20 / 30 products (66.7%)**
   - Profiled: **20 products** (`Freshsales` [`cand_crm_003`], `Clay` [`cand_pro_002`], `Instantly` [`cand_out_002`], `Pabbly Connect` [`cand_wrk_004`], `Mixpanel` [`cand_ana_002`], `Zoho CRM` [`cand_crm_001`], `Apollo.io` [`cand_pro_001`], `Smartlead.ai` [`cand_out_001`], `Customer.io` [`cand_mkt_001`], `Make` [`cand_wrk_001`], `HubSpot CRM` [`cand_crm_002`], `Pipedrive` [`cand_crm_005`], `ZoomInfo` [`cand_pro_005`], `Zapier` [`cand_wrk_002`], `n8n` [`cand_wrk_003`], `Workato` [`cand_wrk_005`], `PostHog` [`cand_ana_001`], `Amplitude` [`cand_ana_003`], `Plausible Analytics` [`cand_ana_004`], `June.so` [`cand_ana_005`])
   - Batch 4 Conditionally Cleared for Internal Research: **2 products** (`Lemlist` [`cand_out_003`], `ActiveCampaign` [`cand_mkt_002`])
@@ -93,9 +94,13 @@
   - Legally Gated Candidates: **1 product** (`Brevo` [`cand_mkt_003`] — Terms of Use Section 5.4/8.2 restrictions)
   - Total Universe: 20 + 2 + 7 + 1 = 30 products (100.0%)
 - **Immediate Next Action:**
-  1. Complete review and merge Batch 5 Manual Product Profiling PR.
-  2. Await Steering Committee review and authorization regarding Batch 4 conditional profiling (`Lemlist`, `ActiveCampaign`).
-  3. Maintain administrative factual-storage holds on `LeadSquared`, `Lusha`, `Hunter.io`, `Saleshandy`, `Outreach`, `WebEngage`, and `Factors.ai`, and legal gate on `Brevo`.
+  1. Complete Phase 1 exit activities.
+  2. Produce the India B2B SaaS GTM Stack and Software Evidence Map.
+  3. Conduct practitioner feedback and concierge validation.
+  4. Record evidence gaps, maintenance costs, and a proceed/narrow/pause decision.
+  5. Begin the data architecture and Software Catalogue MVP planning.
+  6. Await Steering Committee review and authorization regarding Batch 4 conditional profiling (`Lemlist`, `ActiveCampaign`).
+  7. Maintain administrative factual-storage holds on `LeadSquared`, `Lusha`, `Hunter.io`, `Saleshandy`, `Outreach`, `WebEngage`, and `Factors.ai`, and legal gate on `Brevo`.
 
 ---
 
@@ -301,23 +306,23 @@ In accordance with [`docs/SOURCE_REGISTER.md`](./SOURCE_REGISTER.md) v1.4.3, all
 
 ---
 
-## F. Current Phase & Active Execution: Phase 2 Batch 5 Manual Product Profiling
+## F. Current Phase & Active Execution: Phase 1 Exit Activities & Post-Batch 5 Data Architecture Planning
 
-- **Milestone:** Phase 2: Data Foundation — Batch 5 Manual Product Profiling (Workflow Automation & Analytics)
-- **Branch:** `research/phase-2-batch-5-manual-profiles`
-- **Pull Request:** Open PR (pending review)
-- **Status:** `Implemented, awaiting review`
+- **Milestone:** Phase 1 Exit Activities & Post-Batch 5 Data Architecture Planning
+- **Branch:** `chore/post-pr17-merge-reconciliation`
+- **Pull Request:** Post-Merge Governance Reconciliation PR (pending submission)
+- **Status:** `In progress`
 - **Scope & Objectives:**
-  1. Complete manual product profiling across all 7 approved Batch 5 candidates: Zapier (`cand_wrk_002`), n8n (`cand_wrk_003`), Workato (`cand_wrk_005`), PostHog (`cand_ana_001`), Amplitude (`cand_ana_003`), Plausible Analytics (`cand_ana_004`), and June.so (`cand_ana_005`).
-  2. Deliver 7 complete research datasets in `data/research/batch-5/`: 7 vendors, 7 products, 27 pricing plans, 21 integrations, 7 India suitability records, 51 evidence sources across 13 approved hostnames, and 139 fact claims.
-  3. Enforce deterministic generation (`scripts/generate_batch_5_research.js`), validation (`scripts/validate_batch_5_research.js`), regression testing (`scripts/test_batch_5_validation.js`, 51 tests), and audit manifest reproduction (`scripts/generate_batch_5_manifest.js`, `docs/BATCH_5_EVIDENCE_AUDIT_MANIFEST.md`).
-  4. Preserve zero modification to `src/` or frontend application behavior.
-  5. Strictly exclude Batch 4 conditional candidates (Lemlist, ActiveCampaign), administrative holds (LeadSquared, Lusha, Hunter.io, Saleshandy, Outreach, WebEngage, Factors.ai), and legal gate (Brevo).
+  1. Reconcile all project documentation with merged PR #17 (commit `cfbb263`).
+  2. Complete Phase 1 exit activities: produce India B2B SaaS GTM Stack & Software Evidence Map.
+  3. Conduct practitioner feedback and concierge stack validation sessions.
+  4. Record evidence gaps, data maintenance costs, and proceed/narrow/pause decisions.
+  5. Begin planning data architecture and Software Catalogue MVP schemas.
   6. Finalize 30-product candidate universe state: 20 profiled (66.7%), 2 conditional in Batch 4 (6.7%), 7 administrative holds (23.3%), 1 gated (3.3%). Total: 30 products (100.0%).
 - **Verification Baseline:**
-  - Base commit `8813662` (PR #16 merge) verified clean.
+  - Base commit `cfbb263` (PR #17 merge) verified clean on `main`.
   - All 235 regression tests passing (Batch 1: 22, Batch 2: 52, Batch 3: 35, Batch 5: 51, Public Signals: 27, Buyer Pain: 48).
-  - Codebase lint, strict typecheck, Vitest unit suite (27 tests), and Next.js Turbopack build all green.
+  - Codebase lint, strict typecheck, Vitest unit suite (27 tests across 9 files), and Next.js Turbopack build all green on `main` (CI run #44143130479).
 
 ---
 
@@ -353,13 +358,12 @@ In accordance with [`docs/SOURCE_REGISTER.md`](./SOURCE_REGISTER.md) v1.4.3, all
   - Batch 3: CRM & Prospecting Manual Profiles (`Completed and merged` in PR #14, commit `e6bf5a6`).
   - Post-Batch 3 Status Reconciliation (`Completed and merged` in PR #15, commit `2932ae5`).
   - Batch 4: Source Eligibility and Legal Scope Review (`Completed and merged` in PR #16, commit `8813662`).
-  - Batch 5: Workflow Automation & Analytics Manual Profiles (`Implemented, awaiting review` on branch `research/phase-2-batch-5-manual-profiles`).
+  - Batch 5: Workflow Automation & Analytics Manual Profiles (`Completed and merged` in PR #17, commit `cfbb263`).
 - **Pending Work:**
   - Batch 4: Outbound & Marketing Automation Manual Profiles (2 conditionally approved products for private internal research: `Lemlist`, `ActiveCampaign`, pending Steering Committee review).
   - Resolve Brevo gate via steering committee guidance (seek written permission or designate alternate candidate).
   - Administrative hold resolution (`LeadSquared`, `Lusha`, `Hunter.io`, `Saleshandy`, `Outreach`, `WebEngage`, `Factors.ai`).
   - Data review and publication standards agreement.
-- **Exit Criteria:** 30 usable, verified product records with source and verification metadata.
 - **Exit Criteria:** 30 usable, verified product records with source and verification metadata.
 
 ### Phase 3: Catalogue and Comparison MVP
@@ -475,6 +479,8 @@ In accordance with [`docs/SOURCE_REGISTER.md`](./SOURCE_REGISTER.md) v1.4.3, all
 | 16 Nov 2026, 00:30 | Phase 2 Batch 5: Manual Product Profiling | Profiled 7 products in Workflow Automation & Analytics (Zapier, n8n, Workato, PostHog, Amplitude, Plausible Analytics, June.so); delivered 27 pricing plans, 21 integrations, 7 India suitability records, 51 sources across 13 hostnames, 139 fact claims (108 verified against source, 9 partially supported, 22 unable to verify); authored report, audit manifest, validator, and 46-test regression suite | `data/research/batch-5/*`, `scripts/*batch_5*`, `docs/*BATCH_5*`, `docs/*` | All 223 regression tests passed (46 Batch 5 tests), lint clean, typecheck green, Vitest (27 tests), build green | `7091681` | PR #17 | Implemented, awaiting review | Vercel preview green | Submit PR for review |
 | 16 Nov 2026, 22:45 | Phase 2 Batch 5: Final Evidence & Governance Reconciliation | Resolved June Inc. vs June Technology Inc. corporate identity; audited 52 generic source_section anchors (34 discrete subsections, 18 page-level fallbacks); expanded Batch 5 regression suite to 51 tests; reconciled documentation metrics across all docs | `data/research/batch-5/*`, `scripts/*batch_5*`, `docs/*` | All 235 regression tests passed (51 Batch 5 tests, 22 Batch 1, 52 Batch 2, 35 Batch 3, 27 Public Signals, 48 Buyer Pain), lint clean, typecheck green, Vitest (27 tests), Next.js build green (CI runs #43915733392, #43915745794 passed) | `238a839` | PR #17 | Implemented, awaiting review | Vercel preview green | Complete documentation consistency closure |
 | 17 Nov 2026, 23:06 | Phase 2 Batch 5: Documentation Consistency Closure | Reconciled stale test count references across docs/PROJECT_STATUS.md (lines 88, 313, 319) and docs/PHASE_2_BATCH_5_MANUAL_PRODUCT_PROFILES.md (QA section); preserved historical 223/46-test milestones while recording verified 235-test (51 Batch 5) baseline | `docs/PROJECT_STATUS.md`, `docs/PHASE_2_BATCH_5_MANUAL_PRODUCT_PROFILES.md` | All 235 regression tests passed (Batch 1: 22, Batch 2: 52, Batch 3: 35, Batch 5: 51, Public Signals: 27, Buyer Pain: 48), Vitest (27 tests), lint clean, typecheck green, build green | `61ccb8f` | PR #17 | Implemented, awaiting review | Vercel preview green (CI #44138966031, #44138977757) | Await PR review and merge approval |
+| 17 Nov 2026, 23:30 | Phase 2 Batch 5: Merge & Production Deployment | Merged PR #17 into `main` via merge commit `cfbb263`; delivers 7 verified manual profiles in Workflow Automation & Analytics (Zapier, n8n, Workato, PostHog, Amplitude, Plausible Analytics, June.so); 27 plans, 21 integrations, 7 India suitability records, 51 sources, 139 fact claims; 20/30 universe profiled (66.7%) | `data/research/batch-5/*`, `scripts/*batch_5*`, `docs/*` | All 235 regression tests passed, Vitest (27 tests), lint clean, typecheck green, production build green (CI #44143130479) | `cfbb263` | PR #17 | Merged | Vercel production green | Reconcile post-merge governance docs |
+| 18 Nov 2026, 21:35 | Post-Batch 5 Merge Status Reconciliation | Reconciled project status, roadmap, README, and PR #17 description with merged Batch 5 state (commit `cfbb263`); updated active milestone to Phase 1 exit activities and Software Catalogue MVP data architecture planning | `docs/PROJECT_STATUS.md`, `docs/ROADMAP.md`, `README.md` | All 235 regression tests passed, Vitest (27 tests), lint clean, typecheck green, build green | HEAD | PR pending | In progress | Vercel preview pending | Submit post-merge reconciliation PR |
 
 ---
 
