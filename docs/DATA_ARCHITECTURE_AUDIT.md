@@ -23,7 +23,7 @@ This is strictly a technical audit and data-discovery milestone. It introduces z
 ### 1.2 Core Audit Findings
 
 1. **Current Candidate Universe State (30 Products / 100.0% Accounted For):**
-   - **Profiled & Verified (20 products / 66.7%):** Delivered across Batch 1 (Freshsales, Clay, Instantly, Pabbly Connect, Mixpanel; PR #9), Batch 2 (Zoho CRM, Apollo.io, Smartlead.ai, Customer.io, Make; PR #12), Batch 3 (HubSpot CRM, Pipedrive, ZoomInfo; PR #14), and Batch 5 (Zapier, n8n, Workato, PostHog, Amplitude, Plausible Analytics, June.so; PR #17).
+   - **20 Products Profiled (66.7%):** Delivered across Batch 1 (Freshsales, Clay, Instantly, Pabbly Connect, Mixpanel; PR #9), Batch 2 (Zoho CRM, Apollo.io, Smartlead.ai, Customer.io, Make; PR #12), Batch 3 (HubSpot CRM, Pipedrive, ZoomInfo; PR #14), and Batch 5 (Zapier, n8n, Workato, PostHog, Amplitude, Plausible Analytics, June.so; PR #17). Field-level confidence and reviewer status distinctions are preserved.
    - **Conditionally Cleared for Internal Research (2 products / 6.7%):** Lemlist (`cand_out_003`) and ActiveCampaign (`cand_mkt_002`) conditionally approved strictly for private internal research under an explicit steering committee approval prerequisite (Batch 4 source eligibility review; PR #16).
    - **Administrative Factual-Storage Holds (7 products / 23.3%):** LeadSquared (`cand_crm_004`), Lusha (`cand_pro_003`), Hunter.io (`cand_pro_004`), Saleshandy (`cand_out_004`), Outreach (`cand_out_005`), WebEngage (`cand_mkt_004`), and Factors.ai (`cand_mkt_005`) retained on administrative hold with strictly zero research records.
    - **Legally Gated (1 product / 3.3%):** Brevo (`cand_mkt_003`) retained under legal gate due to broad automated-agent and scraping restrictions in Brevo Terms of Use (Section 5.4 / 8.2).
@@ -40,11 +40,12 @@ This is strictly a technical audit and data-discovery milestone. It introduces z
    - **Buyer-Pain Signals:** 30 buyer-pain signals structured into 5 recurrence clusters (25 signals) and 5 unclustered observations.
    - **Referential Integrity:** 100% verified foreign key consistency; 0 broken references across the entire repository.
 
-3. **Publication Safety Guardrail:**
+3. **Publication Safety Guardrail & Governance Posture:**
    - **100% of fact-level evidence records (523 records) are currently marked `publication_status: "Internal only"`.**
    - **100% of public technology signals (8 records) and buyer-pain signals (30 records) are marked `publication_status: "Internal only"`.**
-   - Raw excerpts (`evidence_excerpt`), verbatim quotes from proprietary vendor documentation, and internal reviewer notes must **never** be exposed in public catalogue API/UI responses without explicit legal vetting.
-   - Factual metadata (product names, vendor entities, categories, listed pricing figures, integration types, and discrete India suitability statuses) are original editorial syntheses and are safely publishable.
+   - **The audit has not established blanket commercial republication permission.** Applicable contractual restrictions and source-specific reuse limitations must be reviewed separately.
+   - Publication of source-derived information is conditional upon source-specific commercial republication clearances, documented reuse permissions, and explicit field-level eligibility verification. Factual status does not confer automatic republication authorization; all internal evidence excerpts, reviewer notes, and unverified attributes remain strictly restricted.
+   - Raw excerpts (`evidence_excerpt`), verbatim quotes from proprietary vendor documentation, and internal reviewer notes must **never** be exposed in public catalogue API/UI responses.
 
 4. **Schema Evolution & Drift:**
    - The research data dictionary progressed through three distinct versions: v1.4.0 (Batches 1 & 2), v1.5.3 (Batch 3 & Public Signals), and v1.5.4 (Batch 5 & Buyer-Pain).
@@ -53,7 +54,7 @@ This is strictly a technical audit and data-discovery milestone. It introduces z
 
 5. **Recommended Data Access Architecture:**
    - **Build-Time Compiled Static TypeScript/JSON Data Modules** with a dedicated pre-build sanitization pipeline.
-   - Zero external database latency, zero database operational cost, instant Vercel edge delivery, complete Git auditability, and absolute physical isolation between internal research excerpts and public catalogue payloads.
+   - Zero external database latency, zero database operational cost, instant Vercel edge delivery, complete Git auditability, and logical separation between internal research records and public catalogue payloads (to be hardened into physical build-artifact isolation in Phase 3B via explicit acceptance test gates).
    - Managed database provisioning (PostgreSQL / Supabase / Neon) is formally deferred to Phase 5 when user accounts, custom saved stacks, and collaborative workflows are introduced.
 
 ---
@@ -160,9 +161,9 @@ The following matrix documents the complete routing and component architecture:
 ## 4. Research Dataset Inventory
 
 ### 4.1 Programmatic File-by-File Audit
-The table below documents the exact entity counts across all active research datasets in `data/research/`, verified programmatically via file-system inspection:
+The table below documents the exact entity and record counts across all active research datasets in `data/research/`, verified programmatically via local file-system inspection:
 
-| Dataset Directory | `vendors.json` | `products.json` | `pricing_plans.json` | `integrations.json` | `india_suitability.json` | `evidence_sources.json` | `fact_evidence.json` | Pilot-Specific Files | Total Entities |
+| Dataset Directory | `vendors.json` | `products.json` | `pricing_plans.json` | `integrations.json` | `india_suitability.json` | `evidence_sources.json` | `fact_evidence.json` | Pilot-Specific Files | Total Records |
 |---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|---|:---:|
 | `batch-1` | 5 | 5 | 44 | 19 | 5 | 25 | 150 | — | 253 |
 | `batch-2` | 5 | 5 | 35 | 23 | 5 | 44 | 125 | — | 242 |
@@ -170,9 +171,12 @@ The table below documents the exact entity counts across all active research dat
 | `batch-5` | 7 | 7 | 27 | 21 | 7 | 51 | 139 | — | 259 |
 | **Batch Subtotals** | **20** | **20** | **123** | **78** | **20** | **133** | **485** | — | **879** |
 | `public-signals-pilot` | — | — | — | — | — | 7 | 8 | 8 (`public_technology_signals.json`) | 23 |
-| `buyer-pain-pilot` | — | — | — | — | — | 30 | 30 | 30 (`buyer_pain_signals.json`)<br>10 clusters (`recurrence_clusters.json`: 5 themes, 5 unclustered) | 100 |
+| `buyer-pain-pilot` | — | — | — | — | — | 30 | 30 | 30 (`buyer_pain_signals.json`)<br>10 cluster elements (`recurrence_clusters.json`: 5 themes, 5 unclustered) | 100 |
 | **Pilot Subtotals** | **0** | **0** | **0** | **0** | **0** | **37** | **38** | **48** | **123** |
 | **Grand Totals** | **20** | **20** | **123** | **78** | **20** | **170** | **523** | **48** | **1,002** |
+
+> [!NOTE]
+> **Local Execution & Verification Notice:** The entity and record totals above were verified via local execution of an audit utility (`scratch/audit_datasets.js`). CI workflows currently validate individual batch schemas and regression suites; establishing a permanent, reproducible repository-level count and foreign-key audit utility is recommended as a Phase 3B implementation task.
 
 ### 4.2 Candidate Universe Breakdown by Category (30 Products)
 The 30-product universe established in `docs/PHASE_1_2_PRODUCT_UNIVERSE.md` and reconciled in `docs/PHASE_2_COHORT_STATUS_AND_BATCH_PLAN.md` is distributed across the six canonical GTM categories:
@@ -181,7 +185,7 @@ The 30-product universe established in `docs/PHASE_1_2_PRODUCT_UNIVERSE.md` and 
 ┌──────────────────────────────────────────────────────────────────────────┐
 │                   30-PRODUCT CANDIDATE UNIVERSE (100.0%)                  │
 ├───────────────────────────────┬──────────────────────────────────────────┤
-│ Profiled (20 products / 66.7%)│ Unprofiled / Gated (10 products / 33.3%) │
+│ 20 Products Profiled (66.7%)  │ Unprofiled / Gated (10 products / 33.3%) │
 ├───────────────────────────────┼──────────────────────────────────────────┤
 │ CRM & RevOps (4)              │ Administrative Factual-Storage Hold (7)  │
 │ Prospecting & Enrichment (3)  │   LeadSquared, Lusha, Hunter.io,         │
@@ -576,34 +580,71 @@ The audit enforces an absolute operational distinction between internal research
 └────────────────────────────────────────────────────────────────────────┘
 ```
 
-1. **Permission to Access a Source:** Governed by `docs/SOURCE_REGISTER.md`. All 20 profiled products were inspected strictly via `approved_manual_only` human browser review.
-2. **Permission to Record Facts Internally:** Evaluated under `Factual Storage` dimension. Capturing objective prices, limits, and compatibility in internal JSON files is legally and contractually permitted.
-3. **Permission to Republish Factual Claims:** Facts (e.g. "Zoho CRM Standard costs ₹800/user/month") are not copyrightable under Indian or US intellectual property law. Synthesized comparisons, normalized feature matrices, and independent suitability findings are fully publishable.
-4. **Permission to Reproduce Excerpts or Assets:** Verbatim excerpts, raw documentation text, and screenshots are subject to vendor copyright, terms of service, and fair-use restrictions.
+1. **Permission to Access and View a Source:** Evaluated under Dimension 1 of `docs/SOURCE_REGISTER.md`. All 20 profiled products were inspected strictly via `approved_manual_only` human browser review.
+2. **Permission to Record Facts Internally:** Evaluated under `Factual Storage` (Dimension 5). Capturing objective numbers, tiers, limits, and compatibility in internal JSON files is an internal research activity.
+3. **Permission to Commercially Republish Factual Claims:** Evaluated under `Commercial Republication` (Dimension 6). **The audit has not established blanket commercial republication permission.** Applicable contractual restrictions, terms of use, and source-specific reuse limitations must be reviewed separately. Original editorial synthesis does not automatically remove source reuse restrictions.
+4. **Permission to Reproduce Excerpts, Assets, or Documentation:** Verbatim excerpts, raw documentation text, screenshots, trademarks, and logos are subject to vendor terms, copyright, and trademark boundaries.
+
+> [!WARNING]
+> **Strict Operational Governance Rules:**
+> - Do **not** treat `approved_manual_only` as republication authorization.
+> - Do **not** treat `Factual Storage: Allowed` as `Commercial Republication: Allowed`.
+> - Do **not** infer republication rights merely from the fact that a claim is factual or non-copyrightable.
+> - No legal clearance should be inferred from manual viewing or internal factual storage approval.
+> - This technical audit is an operational and architecture specification, **not** a formal legal opinion.
 
 ### 7.2 Publication Eligibility Matrix
 
-| Data Classification / Field | Allowed in Public Catalogue API / UI? | Governance Condition & Display Treatment |
+All proposed public disclosures are evaluated under conservative proposed states:
+- `approved_for_publication`
+- `internal_only`
+- `permission_required`
+- `restricted`
+- `unknown`
+
+**The default operational behavior is DENY.**
+
+| Data Classification / Field | Proposed Publication Eligibility State | Governance Conditions & Required Verifications |
 |---|:---:|---|
-| **Product Factual Metadata** (`name`, `slug`, `category`, `description`, `use_cases`, `customer_segments`, `deployment`, `API_status`) | **YES** | Synthesized original descriptions only. No direct copying of vendor marketing text. |
-| **Vendor Corporate Facts** (`vendor_name`, `hq_country`, `website_url`) | **YES** | Public corporate registration facts. |
-| **Pricing Plan Facts** (`plan_name`, `listed_price`, `currency`, `billing_interval`, `minimum_seats`, `usage_limits`, `tax_treatment`) | **YES** | Preserves original currency and pricing status. Quote-based tiers displayed without fabricated numbers. |
-| **Integration Compatibility** (`target_product_or_service`, `integration_type`, `direction`, `trigger_model`, `plan_dependency`) | **YES** | Technical interoperability facts. Label clearly as Native vs Webhook vs Third-party. |
-| **India Suitability Attributes** (INR billing, GST invoicing, support hours, data residency) | **YES** | Displays discrete verified status badges. Never flatten into a synthetic score. |
-| **Unknown / Unverified Attributes** | **YES (with caveat)** | **Must** be displayed with explicit `"Unknown"` or `"Requires verification"` badges. Never hide or simulate. |
-| **Verification Timestamps & Confidence Tiers** (`verification_date`, `confidence: High / Medium`) | **YES** | Transparency indicators proving editorial freshness. |
-| **Raw Evidence Excerpts (`evidence_excerpt`)** | **NO** | **STRICTLY EXCLUDED.** Contains verbatim text quotes from vendor docs that may trigger copyright or republication restrictions. |
-| **Internal Reviewer Notes (`notes`)** | **NO** | **STRICTLY EXCLUDED.** Internal methodology notes and researcher annotations must remain private. |
-| **Public Adoption Signals Pilot Records** | **NO (in Phase 3)** | **STRICTLY EXCLUDED.** Currently approved only for internal research (`publication_status: "Internal only"`). |
-| **Buyer-Pain Signals Pilot Records** | **NO (in Phase 3)** | **STRICTLY EXCLUDED.** Sourced from Reddit/GitHub/Community threads; restricted to internal research until individual thread fair-use clearance is completed. |
-| **Unapproved Candidates** (Lemlist, ActiveCampaign, LeadSquared, Lusha, Hunter.io, Saleshandy, Outreach, WebEngage, Factors.ai, Brevo) | **NO** | **STRICTLY EXCLUDED.** 0 records exist in research batches; must never appear in public catalogue results. |
+| **Product Factual Metadata** (`name`, `slug`, `category`, `description`, `use_cases`, `customer_segments`, `deployment`, `API_status`) | `conditional (pending field-level review)` | Requires: (1) identifiable supporting source references, (2) confirmed source-specific commercial republication eligibility, (3) original editorial synthesis without verbatim copying of marketing text, and (4) current verification status. If source terms restrict reuse, default to `internal_only` or `permission_required`. |
+| **Vendor Corporate Facts** (`vendor_name`, `hq_country`, `website_url`) | `conditional (pending source-specific clearance)` | Public corporate registration facts; requires verified source references and absence of proprietary directory reuse restrictions. |
+| **Pricing Plan Facts** (`plan_name`, `listed_price`, `currency`, `billing_interval`, `minimum_seats`, `usage_limits`, `tax_treatment`) | `conditional (pending source-specific clearance)` | Preserves original listed currency and documented billing basis; quote-based tiers must not contain estimated numeric pricing; requires verified official pricing page source and source terms permitting commercial reference. |
+| **Integration Compatibility** (`target_product_or_service`, `integration_type`, `direction`, `trigger_model`, `plan_dependency`) | `conditional (pending technical doc clearance)` | Technical interoperability facts; requires verified official documentation references and absence of proprietary connector terms. |
+| **India Suitability Attributes** (INR billing, GST invoicing, support hours, data residency) | `conditional (pending claim-level clearance)` | Displays discrete verified status badges; requires verified official documentation references; never flattened into a synthetic score. |
+| **Unknown / Unverified Attributes** | `conditional (mandatory caveat)` | Must be displayed with explicit `"Unknown"` or `"Requires verification"` badges; never converted into confirmed public claims or simulated estimates. |
+| **Verification Timestamps & Confidence Tiers** (`verification_date`, `confidence`) | `conditional (metadata only)` | Publishable as metadata attributes supporting verified claims; preserves field-level confidence (`High` / `Medium` / `Low` / `Unknown`) and reviewer status (`Verified against source` / `Partially supported` / `Unable to verify`). |
+| **Batch 5 Evidence Sources with `internal_research_only_no_republication`** | `restricted / internal_only` | **STRICTLY EXCLUDED.** Must not be treated as publicly cleared. |
+| **All Fact Evidence Records Marked `Internal only` (523 records)** | `internal_only` | **STRICTLY EXCLUDED.** Cannot be returned through public API/UI responses. |
+| **Raw Evidence Excerpts (`evidence_excerpt`)** | `restricted / internal_only` | **STRICTLY EXCLUDED.** Contains verbatim text quotes from vendor docs that may trigger copyright or republication restrictions. |
+| **Internal Reviewer Notes (`notes`)** | `restricted / internal_only` | **STRICTLY EXCLUDED.** Internal methodology notes and researcher annotations must remain strictly private. |
+| **Public Adoption Signals Pilot Records** | `internal_only` | **STRICTLY EXCLUDED.** Restricted to internal research; excluded from Phase 3 public catalogue. |
+| **Buyer-Pain Signals Pilot Records** | `internal_only` | **STRICTLY EXCLUDED.** Sourced from Reddit/GitHub/Community threads; restricted to internal research; excluded from Phase 3 public catalogue. |
+| **Unapproved / Held Candidates (10 products)** | `restricted / excluded` | **STRICTLY EXCLUDED.** Zero records exist in research batches; must never enter public catalogue outputs. |
 
 ### 7.3 Proposed Publication Eligibility Contract
-The application must implement a strict sanitization boundary:
-1. Research datasets (`data/research/`) are canonical internal truth.
-2. A build-time or runtime transformer produces a sanitized `PublicProductProfile` schema.
-3. The sanitized schema strips `evidence_excerpt`, `notes`, `source_section`, and raw internal URLs.
-4. If a record has `publication_status === 'Internal only'`, the entire record is barred from public catalogue search and detail pages.
+
+To enforce data safety in the application layer, the catalogue pipeline must operate under an explicit publication eligibility contract:
+
+1. **Explicit Allowlist Generation:** Every public field in the generated catalogue schema must be populated through an explicit allowlist mapping. No wholesale passthrough of internal research objects is permitted.
+2. **Default-Deny Policy:** For any field with missing, restricted, or unresolved publication permission:
+   - Exclude it from public output.
+   - Do not infer or assume permission.
+   - Do not silently substitute internal-only evidence.
+   - Fail build-time validation when a required eligibility decision is missing.
+3. **Decoupled Product-Level Exposure:** An `Internal only` fact evidence record cannot be returned through public API/UI responses. A separate, explicitly approved product-level data record may only be exposed when all fields included in that record independently satisfy the publication eligibility contract.
+4. **Product-Level Derivation:** Product-level publication must be derived from explicit field-level publication eligibility, not assumed merely from the product's existence in the research universe.
+
+### 7.4 Mandatory Phase 3B Acceptance Test Gates
+
+The data access architecture must not be described as physically isolated until the following specific acceptance tests are implemented, automated, and passed in Phase 3B:
+
+1. **Sanitizer Allowlist Tests:** Unit tests verifying that only fields explicitly declared on the public allowlist are included in generated public catalogue datasets.
+2. **Rejection Tests for Restricted/Unknown States:** Tests asserting that records or fields marked `internal_only`, `restricted`, `permission_required`, or `unknown` are rejected and excluded from public outputs.
+3. **Missing Source Reference Rejection Tests:** Tests asserting that any fact lacking an identifiable, registered source reference fails validation immediately.
+4. **Missing Commercial Republication Permission Tests:** Tests asserting that data originating from hostnames without verified `Commercial Republication` eligibility cannot be transformed into public output.
+5. **Leakage Prevention Tests:** Tests asserting that `evidence_excerpt`, `notes`, `source_section`, and raw researcher annotations are completely absent from generated public JSON, static HTML, RSC payloads, and client JavaScript bundles.
+6. **Production Artifact Scans:** Automated post-build inspection scanning all generated HTML files, RSC payloads, and JS chunks in `.next/` to ensure zero internal evidence keys or excerpts appear.
+7. **Sentinel String Tests:** Automated test injecting unique synthetic sentinel strings (e.g. `SENTINEL_INTERNAL_NOTE_XYZ`) into internal fixture fields and asserting that grep across all build artifacts produces zero matches.
 
 ---
 
@@ -633,7 +674,7 @@ The four architectural patterns were evaluated across eight operational criteria
 | **5. Referential Integrity** | Enforced by existing CI regression suites (`validate_batch_*` scripts run before merge). | Enforced by CI suites before merge. | Enforced via foreign key database constraints. | Enforced across both layers. |
 | **6. Query Flexibility** | High for prototype scale (20–30 products). In-memory `.filter()`, `.map()`, and `.sort()` run in < 1ms. | High for prototype scale. In-memory queries. | Maximum. Full SQL indexing, full-text search, complex joins, dynamic aggregations. | Maximum. SQL for dynamic features. |
 | **7. Cost at Prototype Scale** | **$0 / month.** Zero infrastructure cost on standard Vercel tier. | **$0 / month.** Zero infrastructure cost. | **$15–$50 / month.** Managed DB hosting, connection pooler, backup storage. | **$15–$50 / month.** |
-| **8. Security & Publication Controls** | **Maximum.** Sanitization script strips all internal excerpts and notes during static module compilation. | Moderate. Requires defensive coding in RSC to prevent leaking internal fields. | Moderate. Requires row-level security (RLS) or view masks to prevent leaking internal tables. | Moderate. |
+| **8. Security & Publication Controls** | **Maximum.** Pre-build transformation strips all internal excerpts and notes during static module compilation. | Moderate. Requires defensive coding in RSC to prevent leaking internal fields. | Moderate. Requires row-level security (RLS) or view masks to prevent leaking internal tables. | Moderate. |
 
 ---
 
@@ -656,8 +697,8 @@ For Phase 3 (Software Catalogue & Comparison MVP), **Option 1 (Static TypeScript
 │   scripts/build_catalogue_dataset.ts                                   │
 │   - Validates referential integrity                                    │
 │   - Resolves historical batch schema drift                             │
-│   - Strips internal excerpts & notes                                   │
-│   - Applies publication eligibility gate                               │
+│   - Strips internal excerpts & notes via allowlist                     │
+│   - Applies publication eligibility contract                           │
 │                           │                                            │
 │                           ▼                                            │
 │   src/data/catalogue/                                                  │
@@ -749,7 +790,7 @@ When user accounts, saved custom stacks, collaborative comments, and community t
    - Capability to select 2 or 3 products from the catalogue (constrained by default to the same category).
 2. **Normalized Evaluation Matrix:**
    - **Overview:** Category, Vendor, Headquarters, Deployment Type, Target Customer Profile.
-   - **Pricing Comparison:** Entry tier price, seat floors, billing basis, mandatory annual commitments, and tax treatment. Explicit disclaimer highlighting currency differences (e.g. USD requires bank FX and 2FA handling).
+   - **Pricing Comparison:** Entry tier price, seat floors, billing basis, mandatory annual commitments, and tax treatment. Explicit disclaimer highlighting currency differences (e.g. USD requires bank FX and recurring cross-border handling).
    - **Technical Capabilities:** API availability, perpetual free tier, self-serve trial terms.
    - **Integration Overlap:** Matrix highlighting tools integrated by both products vs exclusive integrations.
    - **India Suitability Comparison:** Direct row-by-row comparison of the 8 India-market operational vectors.
@@ -768,15 +809,21 @@ When user accounts, saved custom stacks, collaborative comments, and community t
 
 2. **Risk 2: Publication Status Compliance:**
    - *Impact:* All 523 fact evidence records are marked `Internal only`. Exposing raw evidence objects to the frontend would violate source governance.
-   - *Mitigation:* The public catalogue data model must be strictly decoupled from internal research ledgers. Only synthesized factual fields enter the catalogue bundle.
+   - *Mitigation:* The public catalogue data model must be strictly decoupled from internal research ledgers. Only explicitly approved, synthesized factual fields enter the catalogue bundle through an explicit allowlist.
 
 3. **Risk 3: Unhandled Route Errors:**
    - *Impact:* The application currently lacks `src/app/error.tsx` and `src/app/loading.tsx`. Unexpected client errors would show unstyled Next.js error screens.
    - *Mitigation:* Implement standard App Router error boundaries and loading skeletons in Phase 3B.
 
-4. **Risk 4: Pricing Currency Misinterpretation:**
-   - *Impact:* Users may attempt to directly compare a $15/user/mo plan against an ₹800/user/mo plan without accounting for FX fees, GST, or RBI mandate failures.
-   - *Mitigation:* The UI must display an explicit currency-invariance banner stating that USD figures exclude bank cross-border transaction markups (~3.5%) and Indian GST (18%).
+4. **Risk 4: Pricing Currency and Tax Basis Disclaimers:**
+   - *Impact:* Users may attempt to directly compare foreign-currency plans against domestic INR pricing without accounting for tax or currency differences.
+   - *Mitigation:* The catalogue must:
+     - Preserve the vendor-listed currency exactly as documented.
+     - Preserve documented billing basis.
+     - Display documented tax treatment.
+     - Clearly label unknown tax and billing conditions.
+     - Avoid invented conversions, bank surcharges, or speculative tax calculations.
+     - Any future FX or tax calculation feature must use separately verified authoritative sources, a dated exchange rate, and explicit calculation assumptions.
 
 ---
 
@@ -786,16 +833,17 @@ To deliver the Software Catalogue MVP cleanly, reliably, and without regressions
 
 ```mermaid
 flowchart LR
-    P3A["Phase 3A: Data Architecture Audit\n(Complete)"] --> P3B["Phase 3B: Data Sanitization & Types\n(src/data, src/types, sanitization script)"]
+    P3A["Phase 3A: Data Architecture Audit\n(Complete)"] --> P3B["Phase 3B: Data Sanitization, Security Gates & Types\n(src/data, src/types, allowlist, acceptance tests)"]
     P3B --> P3C["Phase 3C: Software Catalogue Page\n(/software: browse, search, filters)"]
     P3C --> P3D["Phase 3D: Product Detail Route\n(/software/[slug]: pricing, integrations, India lens)"]
     P3D --> P3E["Phase 3E: Comparison Engine\n(/compare: side-by-side matrices)"]
     P3E --> P3F["Phase 3F: Verification & Testing\n(A11y, vitest, build, CI checks)"]
 ```
 
-### Stage 1: Phase 3B — Data Sanitization, Normalization & Domain Typing
+### Stage 1: Phase 3B — Data Sanitization, Normalization, Security Gates & Domain Typing
 - Define canonical TypeScript interfaces in `src/types/catalogue.ts`.
-- Implement build-time sanitization script (`scripts/build_catalogue_dataset.ts`) that reads Batches 1, 2, 3, and 5, resolves schema drift, filters internal-only fields, and outputs clean static JSON to `src/data/catalogue/`.
+- Implement build-time sanitization script (`scripts/build_catalogue_dataset.ts`) that reads Batches 1, 2, 3, and 5, resolves schema drift, applies publication allowlists, and outputs clean static JSON to `src/data/catalogue/`.
+- Implement mandatory security acceptance tests: allowlist tests, rejection tests for restricted/unknown publication states, missing source reference tests, missing commercial republication permission tests, leakage prevention tests, production artifact scans, and sentinel string tests.
 - Implement typed data access functions in `src/lib/data/catalogue.ts`.
 - Add `src/app/error.tsx` and `src/app/loading.tsx`.
 
