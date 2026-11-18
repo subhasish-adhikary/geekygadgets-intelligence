@@ -87,6 +87,7 @@ Do not build a WordPress integration, reuse WordPress plugins/themes/CMS, or mak
 - [Phase 2 Batch 4 source eligibility and legal scope review](docs/PHASE_2_BATCH_4_SOURCE_ELIGIBILITY_REVIEW.md)
 - [Phase 2 Batch 5 manual product profiles](docs/PHASE_2_BATCH_5_MANUAL_PRODUCT_PROFILES.md)
 - [Phase 2 Batch 5 evidence audit manifest](docs/BATCH_5_EVIDENCE_AUDIT_MANIFEST.md)
+- [Phase 3A data architecture audit and software catalogue technical discovery](docs/DATA_ARCHITECTURE_AUDIT.md)
 - [Editorial and evidence standards](docs/EDITORIAL_STANDARDS.md)
 - [Decision log](docs/DECISIONS.md)
 - [Development working agreement](docs/WORKING_AGREEMENT.md)
@@ -168,25 +169,28 @@ For Phase 0 (Task 1 Scaffold), **no environment variables or secrets are require
 
 > **Single Source of Truth:** For complete project execution history, candidate tracking, source governance registers, milestone progress, and the session handover protocol, see the canonical [Project Status Document](docs/PROJECT_STATUS.md).
 
-**Stage:** Phase 0 (Application Foundation), Phase 1 research pilots, and Phase 2 Batch 3, Batch 4 source eligibility review, and Batch 5 manual product profiles completed and merged into `main` (PR #17, commit `cfbb263`):
+**Stage:** Phase 0 (Application Foundation), Phase 1 research pilots, Phase 2 product profiling batches (Batches 1, 2, 3, and 5; PR #9, #12, #14, #17), Phase 2 Batch 4 source eligibility review (PR #16), and Phase 3A Data Architecture Audit (PR #19, merge commit `709ff09bc76c32c8db5d0ce548804e8df31b2ab7`) completed and merged into `main`:
 - **Manual Product Profiles:** 20 of 30 products profiled (66.7% coverage) across Batch 1 (Freshsales, Clay, Instantly, Pabbly Connect, Mixpanel; PR #9), Batch 2 (Zoho CRM, Apollo.io, Smartlead.ai, Customer.io, Make; PR #12), Batch 3 (HubSpot CRM, Pipedrive, ZoomInfo; PR #14), and Batch 5 (Zapier, n8n, Workato, PostHog, Amplitude, Plausible Analytics, June.so; PR #17, commit `cfbb263`).
+- **Research Dataset Totals:** 20 vendors, 20 products, 123 pricing plans, 78 integration records, 20 India suitability records (backed by 160 claim-level evidence links), 170 evidence sources, 523 fact evidence records, 8 public technology signals, and 30 buyer-pain signals. 100% referential integrity with zero broken foreign keys.
 - **Candidate Universe State:** 20 profiled (66.7%), 2 conditionally cleared for private internal research note-taking in Batch 4 (Lemlist [`cand_out_003`], ActiveCampaign [`cand_mkt_002`]; steering committee approval prerequisite), 7 candidates held on administrative factual-storage boundaries (LeadSquared [`cand_crm_004`], Lusha [`cand_pro_003`], Hunter.io [`cand_pro_004`], Saleshandy [`cand_out_004`], Outreach [`cand_out_005`], WebEngage [`cand_mkt_004`], Factors.ai [`cand_mkt_005`]) with strictly zero research records, and 1 candidate legally gated (Brevo [`cand_mkt_003`]). Total: 30 products (100.0%).
-- **Public Adoption Signals Pilot:** 8 verified signals across 7 organizations in `data/research/public-signals-pilot/` (PR #10).
-- **Public Buyer-Pain Signals Pilot:** 30 buyer-pain signals across 7 problem categories in `data/research/buyer-pain-pilot/` (PR #11).
+- **Verification Baseline:** 235 repository regression tests and 27 Vitest unit/smoke tests all green.
+- **Phase 3A Architecture Specification:** Technical audit completed in [`docs/DATA_ARCHITECTURE_AUDIT.md`](docs/DATA_ARCHITECTURE_AUDIT.md), establishing build-time static JSON module delivery (Option 1), canonical 5-state publication taxonomy, decoupled verification safeguards, and 7 mandatory security acceptance gates.
 
-**Active task:** Phase 1 Exit Activities & Post-Batch 5 Data Architecture Planning. All 20 approved profiles delivered across Batches 1, 2, 3, and 5 with 235 verified regression tests and 27 Vitest unit/smoke tests.
+**Active task:** Handover to Phase 3B: Data Sanitization, Normalization, Security Gates and Domain Typing (planned).
 
 **Next permitted action:**
-1. Complete Phase 1 exit activities: produce India B2B SaaS GTM Stack & Software Evidence Map.
-2. Conduct practitioner feedback and concierge validation sessions.
-3. Record evidence gaps, data maintenance costs, and a proceed/narrow/pause decision.
-4. Begin data architecture and Software Catalogue MVP planning.
-5. Await Steering Committee guidance on Batch 4 conditional candidates (`Lemlist`, `ActiveCampaign`).
-6. Maintain administrative factual-storage holds on `LeadSquared` [`cand_crm_004`], `Lusha` [`cand_pro_003`], `Hunter.io` [`cand_pro_004`], `Saleshandy` [`cand_out_004`], `Outreach` [`cand_out_005`], `WebEngage` [`cand_mkt_004`], and `Factors.ai` [`cand_mkt_005`].
-7. Retain `Brevo` [`cand_mkt_003`] profiling block until Terms of Use (Section 5.4 / 8.2) restrictions are resolved or an alternate candidate is designated.
-8. Database provisioning, automated scraping, and public release of incomplete profiles remain deferred.
+1. Implement canonical TypeScript domain interfaces in `src/types/catalogue.ts`.
+2. Implement build-time sanitization script at `scripts/build_catalogue_dataset.ts`.
+3. Normalize historical batch schemas (Batches 1, 2, 3, 5) into clean static JSON in `src/data/catalogue/`.
+4. Enforce explicit field-level publication allowlists with default-deny policy.
+5. Implement seven mandatory security acceptance gates as release blockers (sanitizer allowlists, rejection tests for `internal_only`/`restricted`/`permission_required`/`unknown`, missing source reference rejection, missing commercial republication permission rejection, leakage prevention tests, production artifact scans, and sentinel string tests).
+6. Implement typed data access functions in `src/lib/data/catalogue.ts`.
+7. Add root `src/app/error.tsx` and `src/app/loading.tsx`.
+8. Implement reproducible repository dataset count and foreign-key audit utility.
+9. Maintain administrative factual-storage holds on 7 products, 2 conditional candidates in Batch 4, and legal gate on `Brevo`.
+10. Critical publication rule: Do not infer publication eligibility from product existence, source access, factual storage permission, or claim verification. The 523 fact evidence records and 38 signal records remain internal-only unless explicit eligibility decisions change through approved governance.
 
-Unrestricted execution of detailed product profiles, database provisioning, and automated extraction pipelines remain deferred.
+Unrestricted execution of detailed product profiles, database provisioning, automated extraction pipelines, and public exposure of unapproved internal evidence remain strictly deferred.
 
 ## License
 
