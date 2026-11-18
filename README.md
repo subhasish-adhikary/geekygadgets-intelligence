@@ -168,20 +168,23 @@ For Phase 0 (Task 1 Scaffold), **no environment variables or secrets are require
 
 > **Single Source of Truth:** For complete project execution history, candidate tracking, source governance registers, milestone progress, and the session handover protocol, see the canonical [Project Status Document](docs/PROJECT_STATUS.md).
 
-**Stage:** Phase 0 (Application Foundation), Phase 1 research pilots, and Phase 2 Batch 3 & Batch 4 source eligibility review completed and merged into `main`. Phase 2 Batch 5 (Workflow Automation & Analytics Manual Profiles) implemented on branch `research/phase-2-batch-5-manual-profiles` in PR #17 (open, unmerged, awaiting review):
-- **Manual Product Profiles:** 20 of 30 products profiled (66.7% coverage) across Batch 1 (Freshsales, Clay, Instantly, Pabbly Connect, Mixpanel; PR #9), Batch 2 (Zoho CRM, Apollo.io, Smartlead.ai, Customer.io, Make; PR #12), Batch 3 (HubSpot CRM, Pipedrive, ZoomInfo; PR #14), and Batch 5 (Zapier, n8n, Workato, PostHog, Amplitude, Plausible Analytics, June.so).
+**Stage:** Phase 0 (Application Foundation), Phase 1 research pilots, and Phase 2 Batch 3, Batch 4 source eligibility review, and Batch 5 manual product profiles completed and merged into `main` (PR #17, commit `cfbb263`):
+- **Manual Product Profiles:** 20 of 30 products profiled (66.7% coverage) across Batch 1 (Freshsales, Clay, Instantly, Pabbly Connect, Mixpanel; PR #9), Batch 2 (Zoho CRM, Apollo.io, Smartlead.ai, Customer.io, Make; PR #12), Batch 3 (HubSpot CRM, Pipedrive, ZoomInfo; PR #14), and Batch 5 (Zapier, n8n, Workato, PostHog, Amplitude, Plausible Analytics, June.so; PR #17, commit `cfbb263`).
 - **Candidate Universe State:** 20 profiled (66.7%), 2 conditionally cleared for private internal research note-taking in Batch 4 (Lemlist [`cand_out_003`], ActiveCampaign [`cand_mkt_002`]; steering committee approval prerequisite), 7 candidates held on administrative factual-storage boundaries (LeadSquared [`cand_crm_004`], Lusha [`cand_pro_003`], Hunter.io [`cand_pro_004`], Saleshandy [`cand_out_004`], Outreach [`cand_out_005`], WebEngage [`cand_mkt_004`], Factors.ai [`cand_mkt_005`]) with strictly zero research records, and 1 candidate legally gated (Brevo [`cand_mkt_003`]). Total: 30 products (100.0%).
 - **Public Adoption Signals Pilot:** 8 verified signals across 7 organizations in `data/research/public-signals-pilot/` (PR #10).
 - **Public Buyer-Pain Signals Pilot:** 30 buyer-pain signals across 7 problem categories in `data/research/buyer-pain-pilot/` (PR #11).
 
-**Active task:** Phase 2 Batch 5 Manual Product Profiling (Workflow Automation & Analytics: Zapier, n8n, Workato, PostHog, Amplitude, Plausible Analytics, June.so). Complete claim-level research datasets delivered in `data/research/batch-5/` with 27 pricing plans, 21 integrations, 7 India suitability records, 51 sources across 13 hostnames, and 139 fact claims.
+**Active task:** Phase 1 Exit Activities & Post-Batch 5 Data Architecture Planning. All 20 approved profiles delivered across Batches 1, 2, 3, and 5 with 235 verified regression tests and 27 Vitest unit/smoke tests.
 
 **Next permitted action:**
-1. Complete review and merge Batch 5 Manual Product Profiling PR.
-2. Await Steering Committee guidance on Batch 4 conditional candidates (`Lemlist`, `ActiveCampaign`).
-3. Maintain administrative factual-storage holds on `LeadSquared` [`cand_crm_004`], `Lusha` [`cand_pro_003`], `Hunter.io` [`cand_pro_004`], `Saleshandy` [`cand_out_004`], `Outreach` [`cand_out_005`], `WebEngage` [`cand_mkt_004`], and `Factors.ai` [`cand_mkt_005`].
-4. Retain `Brevo` [`cand_mkt_003`] profiling block until Terms of Use (Section 5.4 / 8.2) restrictions are resolved or an alternate candidate is designated.
-5. Database provisioning, automated scraping, and public release of incomplete profiles remain deferred.
+1. Complete Phase 1 exit activities: produce India B2B SaaS GTM Stack & Software Evidence Map.
+2. Conduct practitioner feedback and concierge validation sessions.
+3. Record evidence gaps, data maintenance costs, and a proceed/narrow/pause decision.
+4. Begin data architecture and Software Catalogue MVP planning.
+5. Await Steering Committee guidance on Batch 4 conditional candidates (`Lemlist`, `ActiveCampaign`).
+6. Maintain administrative factual-storage holds on `LeadSquared` [`cand_crm_004`], `Lusha` [`cand_pro_003`], `Hunter.io` [`cand_pro_004`], `Saleshandy` [`cand_out_004`], `Outreach` [`cand_out_005`], `WebEngage` [`cand_mkt_004`], and `Factors.ai` [`cand_mkt_005`].
+7. Retain `Brevo` [`cand_mkt_003`] profiling block until Terms of Use (Section 5.4 / 8.2) restrictions are resolved or an alternate candidate is designated.
+8. Database provisioning, automated scraping, and public release of incomplete profiles remain deferred.
 
 Unrestricted execution of detailed product profiles, database provisioning, and automated extraction pipelines remain deferred.
 
