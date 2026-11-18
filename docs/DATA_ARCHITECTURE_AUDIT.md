@@ -23,7 +23,7 @@ This is strictly a technical audit and data-discovery milestone. It introduces z
 ### 1.2 Core Audit Findings
 
 1. **Current Candidate Universe State (30 Products / 100.0% Accounted For):**
-   - **20 Products Profiled (66.7%):** Delivered across Batch 1 (Freshsales, Clay, Instantly, Pabbly Connect, Mixpanel; PR #9), Batch 2 (Zoho CRM, Apollo.io, Smartlead.ai, Customer.io, Make; PR #12), Batch 3 (HubSpot CRM, Pipedrive, ZoomInfo; PR #14), and Batch 5 (Zapier, n8n, Workato, PostHog, Amplitude, Plausible Analytics, June.so; PR #17). Field-level confidence and reviewer status distinctions are preserved; publication eligibility remains subject to source-specific clearance.
+   - **20 Products Profiled (66.7%):** Delivered across Batch 1 (Freshsales, Clay, Instantly, Pabbly Connect, Mixpanel; PR #9), Batch 2 (Zoho CRM, Apollo.io, Smartlead.ai, Customer.io, Make; PR #12), Batch 3 (HubSpot CRM, Pipedrive, ZoomInfo; PR #14), and Batch 5 (Zapier, n8n, Workato, PostHog, Amplitude, Plausible Analytics, June.so; PR #17). Field-level confidence and reviewer status distinctions are preserved; publication eligibility remains subject to source-specific clearance. The existence of a product profile in research records confers neither automatic claim verification nor automatic publication permission.
    - **Conditionally Cleared for Internal Research (2 products / 6.7%):** Lemlist (`cand_out_003`) and ActiveCampaign (`cand_mkt_002`) conditionally approved strictly for private internal research under an explicit steering committee approval prerequisite (Batch 4 source eligibility review; PR #16).
    - **Administrative Factual-Storage Holds (7 products / 23.3%):** LeadSquared (`cand_crm_004`), Lusha (`cand_pro_003`), Hunter.io (`cand_pro_004`), Saleshandy (`cand_out_004`), Outreach (`cand_out_005`), WebEngage (`cand_mkt_004`), and Factors.ai (`cand_mkt_005`) retained on administrative hold with strictly zero research records.
    - **Legally Gated (1 product / 3.3%):** Brevo (`cand_mkt_003`) retained under legal gate due to broad automated-agent and scraping restrictions in Brevo Terms of Use (Section 5.4 / 8.2).
@@ -44,7 +44,7 @@ This is strictly a technical audit and data-discovery milestone. It introduces z
    - **100% of fact-level evidence records (523 records) are currently marked `publication_status: "Internal only"`.**
    - **100% of public technology signals (8 records) and buyer-pain signals (30 records) are marked `publication_status: "Internal only"`.**
    - **The audit has not established blanket commercial republication permission.** Applicable contractual restrictions and source-specific reuse limitations must be reviewed separately.
-   - Publication of source-derived information is contingent upon source-specific commercial republication clearances, documented reuse permissions, and explicit field-level eligibility verification. Factual status does not confer automatic republication authorization; all internal evidence excerpts, reviewer notes, and unverified attributes remain strictly restricted.
+   - Publication of source-derived information is contingent upon source-specific commercial republication clearances, documented reuse permissions, and explicit field-level eligibility verification. Factual status does not confer automatic republication authorization; all internal evidence excerpts, reviewer notes, and unverified attributes remain strictly restricted. Product profile existence confers neither automatic verification nor automatic publication permission.
    - Raw excerpts (`evidence_excerpt`), verbatim quotes from proprietary vendor documentation, and internal reviewer notes must **never** be exposed in public catalogue API/UI responses.
 
 4. **Schema Evolution & Drift:**
@@ -54,7 +54,7 @@ This is strictly a technical audit and data-discovery milestone. It introduces z
 
 5. **Recommended Data Access Architecture:**
    - **Build-Time Compiled Static TypeScript/JSON Data Modules** with a dedicated pre-build sanitization pipeline.
-   - Eliminates external database network latency, zero database operational cost, instant Vercel edge delivery, complete Git auditability, and logical separation between internal research records and public catalogue payloads (to be hardened into physical build-artifact isolation in Phase 3B via explicit acceptance test gates).
+   - Eliminates external database network latency, zero database operational cost, instant Vercel edge delivery, improved change traceability through Git history, and logical separation between internal research records and public catalogue payloads. Static delivery reduces external runtime dependencies and improves change traceability, but does not itself establish security isolation or eliminate leakage risk; those outcomes depend on the Phase 3B pre-build sanitizer, explicit allowlists, and passed artifact-scanning tests.
    - Managed database provisioning (PostgreSQL / Supabase / Neon) is formally deferred to Phase 5 when user accounts, custom saved stacks, and collaborative workflows are introduced.
 
 ---
@@ -567,7 +567,7 @@ The repository currently uses Zod `v4.6.7`. When implementing runtime validators
 ## 7. Publication Eligibility Matrix & Data Safety Contract
 
 ### 7.1 Four-Dimension Governance Framework & State Normalization
-The audit enforces an absolute operational distinction between internal research permissions and external publication rights across four distinct operational dimensions:
+The audit enforces a strict operational distinction between internal research permissions and external publication rights across four distinct operational dimensions:
 
 ```
 ┌────────────────────────────────────────────────────────────────────────┐
@@ -614,6 +614,7 @@ Crucial safeguards:
 - A `Verified against source` claim does **not** grant or imply publication permission.
 - An unverified claim must **never** become a public confirmed attribute.
 - Publication requires that both claim verification AND publication eligibility (`approved_for_publication`) are independently satisfied.
+- Verification timestamps, reviewer status, and confidence metadata are public only when each metadata field has its own `approved_for_publication` decision. Publication approval of the underlying claim does not automatically authorize every associated metadata field.
 
 ### 7.2 Publication Eligibility Matrix
 
@@ -627,7 +628,7 @@ All proposed public disclosures are evaluated under the five canonical states:
 | **Integration Compatibility** (`target_product_or_service`, `integration_type`, `direction`, `trigger_model`, `plan_dependency`) | `permission_required` | Technical interoperability facts; requires verified official documentation references and absence of proprietary connector terms. |
 | **India Suitability Attributes** (INR billing, GST invoicing, support hours, data residency) | `permission_required` | Displays discrete verified status badges; requires verified official documentation references; never flattened into a synthetic score. |
 | **Unknown / Unverified Attributes** | `unknown` | Must be displayed with explicit `"Unknown"` or `"Requires verification"` badges; never converted into confirmed public claims or simulated estimates; publication eligibility itself must be approved before public display. |
-| **Verification Timestamps & Confidence Tiers** (`verification_date`, `confidence`) | `permission_required` | Publishable as metadata attributes supporting verified claims only when underlying claims are cleared for publication; preserves field-level confidence (`High` / `Medium` / `Low` / `Unknown`) and reviewer status (`Verified against source` / `Partially supported` / `Unable to verify`). |
+| **Verification Timestamps, Reviewer Status & Confidence Metadata** (`verification_date`, `reviewer_status`, `confidence`) | `permission_required` | Verification timestamps, reviewer status, and confidence metadata are public only when each metadata field has its own `approved_for_publication` decision. Publication approval of the underlying claim does not automatically authorize every associated metadata field. Preserves field-level confidence (`High` / `Medium` / `Low` / `Unknown`) and reviewer status (`Verified against source` / `Partially supported` / `Unable to verify`) distinctions without exposing private researcher annotations. |
 | **Batch 5 Evidence Sources with `internal_research_only_no_republication`** | `restricted` | **STRICTLY EXCLUDED.** Must not be treated as publicly cleared. |
 | **All Fact Evidence Records Marked `Internal only` (523 records)** | `internal_only` | **STRICTLY EXCLUDED.** Cannot be returned through public API/UI responses. |
 | **Raw Evidence Excerpts (`evidence_excerpt`)** | `restricted` | **STRICTLY EXCLUDED.** Contains verbatim text quotes from vendor docs that may trigger copyright or republication restrictions. |
@@ -647,7 +648,8 @@ To enforce data safety in the application layer, the catalogue pipeline must ope
    - Do not silently substitute internal-only evidence.
    - Fail build-time validation when a required eligibility decision is missing.
 3. **Decoupled Product-Level Exposure:** An `Internal only` fact evidence record cannot be returned through public API/UI responses. A separate, explicitly approved product-level data record may only be exposed when all fields included in that record independently satisfy the publication eligibility contract.
-4. **Product-Level Derivation:** Product-level publication must be derived from explicit field-level publication eligibility, not assumed merely from the product's existence in the research universe.
+4. **Product-Level Derivation:** Product-level publication and claim verification must be derived from explicit field-level decisions, not assumed or inferred from a product profile's existence in the research universe. The existence of a profiled product in research records confers neither automatic claim verification nor automatic publication permission.
+5. **Metadata Field Authorization:** Verification timestamps, reviewer status, and confidence metadata are public only when each metadata field has its own `approved_for_publication` decision. Publication approval of the underlying claim does not automatically authorize every associated metadata field.
 
 ### 7.4 Mandatory Phase 3B Acceptance Test Gates
 
@@ -684,12 +686,15 @@ The four architectural patterns were evaluated across eight operational criteria
 |---|---|---|---|---|
 | **1. Runtime Performance** | **Fast (illustrative estimate: in-memory or build-time inlined data access, eliminating runtime database roundtrips).** | Fast (illustrative estimate: filesystem reads, but incurs I/O on cold executions). | Moderate (illustrative estimate: network roundtrips and connection pool overhead). | Mixed (illustrative estimate: static catalogue combined with database queries). |
 | **2. Deployment Complexity** | **Zero.** Zero external services, zero connection string secrets, zero database connection pool limits. | Low. Requires ensuring raw JSON files are included in Vercel lambda bundles. | High. Requires DB provisioning, migrations, VPC/pooling, and secret rotation. | Very High. Requires dual maintenance of static files and live database. |
-| **3. Version Control & Auditability** | **Absolute (100% in Git).** Every product, price, and suitability update is a cryptographically signed commit. | Absolute (100% in Git). Matches Option 1. | Poor. Database state drifts from repository commit history unless sync pipelines exist. | Mixed. Research in Git, user state in DB. |
+| **3. Version Control & Auditability** | **High change traceability (100% in Git).** Every product, price, and suitability update is tracked via signed commits in repository history. Static delivery improves change traceability, but does not itself establish security isolation or eliminate leakage risk. | High change traceability (100% in Git). Matches Option 1. | Poor. Database state drifts from repository commit history unless sync pipelines exist. | Mixed. Research in Git, user state in DB. |
 | **4. Data Update Frequency** | **Ideal for weekly/monthly research cycles.** Rebuild triggered via Vercel webhook on git push. | Matches Option 1. | Suited for continuous second-by-second updates (unnecessary for research data). | Suited for mixed cadence. |
 | **5. Referential Integrity** | Enforced by existing CI regression suites (`validate_batch_*` scripts run before merge). | Enforced by CI suites before merge. | Enforced via foreign key database constraints. | Enforced across both layers. |
 | **6. Query Flexibility** | High for prototype scale (20–30 products). In-memory `.filter()`, `.map()`, and `.sort()` operations are estimated to execute in low single-digit milliseconds (illustrative target, unbenchmarked). | High for prototype scale. In-memory queries. | Maximum. Full SQL indexing, full-text search, complex joins, dynamic aggregations. | Maximum. SQL for dynamic features. |
 | **7. Cost at Prototype Scale** | **$0 / month.** Zero infrastructure cost on standard Vercel tier. | **$0 / month.** Zero infrastructure cost. | **Illustrative estimate: ~$15–$50 / month.** Managed DB hosting, connection pooler, backup storage (preliminary unbenchmarked estimate, not a verified vendor quote; actual costs depend on provider and usage). | **Illustrative estimate: ~$15–$50 / month.** (preliminary unbenchmarked estimate). |
-| **8. Security & Publication Controls** | **Target: Strong isolation.** Dependent on implementing pre-build sanitization allowlists and passing all Phase 3B security acceptance gates. | Moderate. Requires defensive coding in RSC to prevent leaking internal fields. | Moderate. Requires row-level security (RLS) or view masks to prevent leaking internal tables. | Moderate. |
+| **8. Security & Publication Controls** | **Dependent on Phase 3B gates.** Static delivery reduces external runtime dependencies and improves change traceability, but does not itself establish security isolation or eliminate leakage risk. Those outcomes depend on the Phase 3B sanitizer, allowlists and passed artifact-scanning tests. | Moderate. Requires defensive coding in RSC to prevent leaking internal fields. | Moderate. Requires row-level security (RLS) or view masks to prevent leaking internal tables. | Moderate. |
+
+> [!NOTE]
+> **Architecture Comparison Qualification:** Static delivery reduces external runtime dependencies and improves change traceability, but does not itself establish security isolation or eliminate leakage risk. Those outcomes depend strictly on the Phase 3B pre-build sanitizer, explicit field allowlists, and passed artifact-scanning tests.
 
 ---
 
@@ -809,7 +814,7 @@ When user accounts, saved custom stacks, collaborative comments, and community t
    - Capability to select 2 or 3 products from the catalogue (constrained by default to the same category).
 2. **Normalized Evaluation Matrix:**
    - **Overview:** Category, Vendor, Headquarters, Deployment Type, Target Customer Profile.
-   - **Pricing Comparison:** Entry tier price, seat floors, billing basis, mandatory annual commitments, and tax treatment. Explicit disclaimer highlighting currency differences (e.g. USD requires bank FX and recurring cross-border handling).
+   - **Pricing Comparison:** Entry tier price, seat floors, billing basis, mandatory annual commitments, and tax treatment. Products priced in different currencies must be displayed in their original listed currencies. Do not calculate cross-currency equivalence unless a separately sourced, dated conversion method is explicitly introduced.
    - **Technical Capabilities:** API availability, perpetual free tier, self-serve trial terms.
    - **Integration Overlap:** Matrix highlighting tools integrated by both products vs exclusive integrations. Displays integration verification status accurately. Does not expose internal evidence references, excerpts, or reviewer notes.
    - **India Suitability Comparison:** Direct row-by-row comparison of the 8 India-market operational vectors.
