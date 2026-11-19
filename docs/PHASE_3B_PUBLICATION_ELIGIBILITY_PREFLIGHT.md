@@ -1,12 +1,12 @@
 # Phase 3B Preflight: Field-Level Publication Eligibility & Data Readiness Audit
 
 **Document:** `docs/PHASE_3B_PUBLICATION_ELIGIBILITY_PREFLIGHT.md`
-**Milestone:** Phase 3B Preflight (Data Readiness and Publication Eligibility Remediation)
+**Milestone:** Phase 3B Preflight (Data Readiness and Publication Eligibility Final Remediation)
 **Repository:** `subhasish-adhikary/geekygadgets-intelligence`
 **Base Commit:** `709ff09bc76c32c8db5d0ce548804e8df31b2ab7` (`main` post-PR #19 merge commit)
 **Branch:** `research/phase-3b-publication-eligibility-audit`
 **Date:** 19 November 2026
-**Status:** Canonical Audit Baseline & Sanitizer Implementation Preflight (Remediated)
+**Status:** Canonical Preflight Audit Baseline (Final Consistency Remediation)
 
 ---
 
@@ -31,24 +31,24 @@ This document is strictly an audit and technical preflight specification. It int
    - **0 out of 523 fact evidence records (0.0%)** have received an affirmative `approved_for_publication` decision. 100% of fact evidence records (523 of 523) are explicitly marked `publication_status: "Internal only"`.
    - **0 out of 78 registered hostnames (0.0%)** in `docs/SOURCE_REGISTER.md` possess an affirmative grant for commercial republication under Dimension 6 (`Commercial Republication: Allowed`).
    - **0 out of 20 profiled products (0.0%)** have explicit, documented clearance for public catalogue publication.
-   - **Operational Impact:** Under the strict default-deny policy established in the Phase 3A Architecture Audit (`docs/DATA_ARCHITECTURE_AUDIT.md`), running an automated sanitizer today against a valid clearance manifest containing zero approved entries would output a completely empty public catalogue (`[]`). The application UI must handle this valid empty state gracefully.
+   - **Operational Consequence:** Under the strict default-deny policy established in the Phase 3A Architecture Audit (`docs/DATA_ARCHITECTURE_AUDIT.md`), running an automated sanitizer today against a valid clearance manifest containing zero approved entries would output a completely empty public catalogue (`[]`). The application UI must handle this valid empty state gracefully.
 
 2. **Reconciliation of Source Register Decisions vs. Cited Research Sources:**
    - **Master Register Scope (78 Registered Hostnames):**
-     - *Dimension 6 (Commercial Republication):* 59 Restricted, 12 Permission required, 4 Prohibited, 3 Unknown, 0 Allowed.
-     - *Final Master Decision:* 69 `approved_manual_only`, 4 `prohibited`, 3 `unknown`, 2 `permission_required`.
+     - *Dimension 6 (Commercial Republication):* 59 Restricted, 12 Permission required, 4 Prohibited, 3 Unknown, 0 Allowed. Category subtotals sum exactly to 78.
+     - *Final Master Decision:* 69 `approved_manual_only`, 4 `prohibited`, 3 `unknown`, 2 `permission_required`. Decision totals sum exactly to 78.
    - **Research Corpus Scope (49 Unique Cited Hostnames across 170 Cited Sources):**
-     - *Dimension 6 (Commercial Republication):* Exactly 49 out of 49 cited hostnames (100.0%)—and all 170 cited source records (100.0%)—are classified as `Restricted`. Zero cited sources or hostnames have `Allowed` or `Permission required` on the Commercial Republication dimension.
-     - *Final Source Decision:* 47 cited hostnames (accounting for 150 cited sources) have the decision `approved_manual_only`. Exactly 2 cited hostnames (accounting for 20 cited sources) have the decision `permission_required` (`github.com` with 8 sources and `www.reddit.com` with 12 sources).
+     - *Dimension 6 (Commercial Republication):* Exactly 49 out of 49 cited hostnames (100.0%)—and all 170 cited source records (100.0%)—are classified as `Restricted`. Zero cited sources or hostnames have `Allowed` or `Permission required` on Dimension 6.
+     - *Final Source Decision Breakdown:* 47 cited hostnames (accounting for 150 cited sources) have the decision `approved_manual_only`. Exactly 2 cited hostnames (accounting for 20 cited sources) have the decision `permission_required` (`github.com` with 8 sources and `www.reddit.com` with 12 sources).
    - *Crucial Distinction:* The 150 / 20 source breakdown reflects the Source Register's **Final Source Decision** (`approved_manual_only` vs `permission_required`), not the Commercial Republication dimension (where 100% of cited sources are `Restricted`).
 
 3. **Separation of Four Permission and Governance Layers:**
    The audit strictly separates four distinct conceptual layers that must all be satisfied before public display:
-   - *Layer 1: Source Permission (Hostname Level):* Terms and conditions of the originating website.
-   - *Layer 2: Factual Provenance (Record Level):* Verifiability of the raw recorded fact against cited primary documentation.
-   - *Layer 3: Editorial Synthesis (Content Level):* Transformation of raw vendor descriptions into independently authored, fair-use factual summaries.
+   - *Layer 1: Source Permission (Hostname Level):* Evaluated in `docs/SOURCE_REGISTER.md`. Terms and conditions of the originating website.
+   - *Layer 2: Factual Provenance (Record Level):* Sourced in `evidence_sources.json` and `fact_evidence.json`. Verifiability of the raw recorded fact against cited primary documentation.
+   - *Layer 3: Editorial Synthesis (Content Level):* Transformation of raw vendor descriptions into independently authored, factual summaries. This is an internal content-production control; it does not confer legal authorization or override source terms.
    - *Layer 4: Explicit Field-Level Publication Authorization (Governance Level):* An affirmative decision in an independent publication clearance manifest approving a specific field of a specific entity for public display.
-   Fulfilling Layers 1, 2, or 3 does **not** grant publication clearance. Only Layer 4 establishes publication eligibility.
+   *Rule:* Fulfilling Layers 1, 2, or 3 does **not** grant publication clearance. Only Layer 4 establishes publication eligibility.
 
 4. **Accurate Fact Verification and Reviewer Status Distribution:**
    - Direct evidence records must not be conflated with verified facts.
@@ -62,6 +62,15 @@ This document is strictly an audit and technical preflight specification. It int
    - **Zero Broken Foreign Keys:** Programmatic audit confirmed 100% referential integrity across all 1,002 research records.
    - **Zero Unregistered Sources:** All 170 cited source records resolve to canonical hostnames registered in `docs/SOURCE_REGISTER.md` (covering 49 unique hostnames).
    - **100% India Dimension Coverage:** All 20 profiled products possess 8 discrete operational suitability evaluations, backed by 160 claim-level evidence links.
+
+6. **Complete Exclusion of Internal Tracking Metadata (`candidate_id`):**
+   - `candidate_id` is internal research tracking metadata introduced in Batch 3.
+   - It must never appear in public catalogue types or serialized output, must not be retained as a null placeholder, must be excluded by the public-field allowlist, and must be verified as absent by automated leakage prevention tests.
+
+7. **Deterministic Partial-Entity Handling & Valid Empty Catalogue:**
+   - A product is publishable only when the product entity and every mandatory public field (`name`, `slug`, `category`, `description`) are affirmatively cleared. If any mandatory field is missing clearance, the entire product and its dependent public records (pricing, integrations, India suitability) are completely excluded.
+   - Child records (pricing plans, integrations) are evaluated independently only after the parent product passes mandatory-field clearance.
+   - A valid manifest clearing 0 products outputs a valid empty catalogue (`[]`) with a successful build. In contrast, a malformed manifest (syntax error, schema violation, non-existent entity IDs, or contradictory rules) causes the build to fail with a non-zero exit code.
 
 ---
 
@@ -107,54 +116,105 @@ In accordance with `docs/SOURCE_REGISTER.md` v1.4.3, source permissions are eval
 5. `Factual Storage / Internal Representation`
 6. `Commercial Republication / Public Distribution`
 
-### 3.1 Master Register Status vs. Cited Research Sources
+### 3.1 Master Register Scope (78 Registered Hostnames)
 
-The canonical Master Source Hostname Registry evaluates 78 unique hostnames. The research datasets cite sources across 49 unique hostnames:
+An independent, row-by-row enumeration of all 78 registered hostnames in `docs/SOURCE_REGISTER.md` Section 6 produces two rigorous reconciliations:
 
-| Source Category | Hostnames in Register | Hostnames Cited in Data | Dimension 1: Manual Viewing | Dimension 5: Factual Storage | Dimension 6: Commercial Republication | Final Master Decision |
+#### A. Dimension 6 (Commercial Republication) Reconciliation by Category
+
+| Category Name | Restricted | Permission Required | Prohibited | Unknown | Allowed | Category Total |
 |---|:---:|:---:|:---:|:---:|:---:|:---:|
-| **Category A: Official Vendor Info** | 65 | 45 | 62 Allowed, 3 Unknown | 62 Allowed, 3 Unknown | 50 Restricted, 12 Permission Required, 3 Unknown | 62 `approved_manual_only`, 3 `unknown` |
-| **Category B: Technology Adoption Signals** | 5 | 2 | 5 Allowed | 5 Allowed | 5 Restricted | 5 `approved_manual_only` |
-| **Category C: Buyer-Pain & Tech Limitations** | 4 | 2 | 2 Allowed, 2 Permission Req. | 2 Allowed, 2 Permission Req. | 4 Restricted | 2 `approved_manual_only`, 2 `permission_required` |
-| **Category D: Category Research & Directories** | 4 | 0 | 0 Prohibited | 0 Prohibited | 4 Prohibited | 4 `prohibited` |
-| **Total** | **78** | **49** | — | — | — | **69 Approved Manual, 4 Prohibited, 3 Unknown, 2 Perm. Req.** |
+| **Official Vendor** (Rows 1–9, 23–78) | 50 | 12 | 0 | 3 | 0 | **65** |
+| **Adoption Signals** (Rows 10–14) | 5 | 0 | 0 | 0 | 0 | **5** |
+| **Buyer-Pain Signals** (Rows 15, 17, 18) | 3 | 0 | 0 | 0 | 0 | **3** |
+| **Tech Limitations** (Row 16: `github.com`) | 1 | 0 | 0 | 0 | 0 | **1** |
+| **Category Directory** (Rows 19–22) | 0 | 0 | 4 | 0 | 0 | **4** |
+| **REGISTER TOTALS** | **59** | **12** | **4** | **3** | **0** | **78** |
 
-### 3.2 Detailed Distribution of Cited Sources (170 Records)
+*Calculation Notes:*
+- Category subtotals sum exactly to 78 (65 + 5 + 3 + 1 + 4 = 78).
+- Dimension 6 status totals sum exactly to 78 (59 + 12 + 4 + 3 + 0 = 78).
+- 0 out of 78 registered hostnames (0.0%) permit commercial republication (`Allowed: 0`).
 
-Mapping each of the 170 cited source records back to its source hostname in the canonical register reveals:
+#### B. Final Source Decision Reconciliation by Category
 
-```
-┌────────────────────────────────────────────────────────────────────────┐
-│               COMMERCIAL REPUBLICATION STATUS OF CITED SOURCES         │
-├────────────────────────────────────────┬───────────────────────────────┤
-│ Dimension 6: Restricted                │ 170 / 170 sources (100.0%)    │
-│ Dimension 6: Permission Required       │ 0 / 170 sources   (0.0%)      │
-│ Dimension 6: Prohibited                │ 0 / 170 sources   (0.0%)      │
-│ Dimension 6: Unknown                   │ 0 / 170 sources   (0.0%)      │
-│ Dimension 6: Allowed                   │ 0 / 170 sources   (0.0%)      │
-├────────────────────────────────────────┼───────────────────────────────┤
-│               FINAL SOURCE DECISION OF CITED SOURCES                   │
-├────────────────────────────────────────┼───────────────────────────────┤
-│ Decision: approved_manual_only         │ 150 / 170 sources (88.2%)     │
-│ Decision: permission_required          │ 20 / 170 sources  (11.8%)     │
-│ Decision: prohibited                   │ 0 / 170 sources   (0.0%)      │
-│ Decision: unknown                      │ 0 / 170 sources   (0.0%)      │
-└────────────────────────────────────────┴───────────────────────────────┘
-```
+| Category Name | `approved_manual_only` | `permission_required` | `prohibited` | `unknown` | Category Total |
+|---|:---:|:---:|:---:|:---:|:---:|
+| **Official Vendor** | 62 | 0 | 0 | 3 | **65** |
+| **Adoption Signals** | 5 | 0 | 0 | 0 | **5** |
+| **Buyer-Pain Signals** | 2 | 1 | 0 | 0 | **3** |
+| **Tech Limitations** (`github.com`) | 0 | 1 | 0 | 0 | **1** |
+| **Category Directory** | 0 | 0 | 4 | 0 | **4** |
+| **REGISTER TOTALS** | **69** | **2** | **4** | **3** | **78** |
 
-- **Commercial Republication Dimension:** All 49 cited hostnames—and therefore all 170 cited sources—are classified as `Restricted` on Dimension 6. Not a single cited source originates from a hostname granting commercial republication rights.
-- **Final Source Decision Breakdown:**
-  - 150 sources map to 47 hostnames with final decision `approved_manual_only` (e.g. `www.zoho.com`, `docs.apollo.io`, `posthog.com`).
-  - 20 sources map to 2 hostnames with final decision `permission_required`: `github.com` (8 sources) and `www.reddit.com` (12 sources).
+*Calculation Notes:*
+- The two hostnames with Final Source Decision `permission_required` are `www.reddit.com` (Row 18) and `github.com` (Row 16).
+- The three hostnames with Final Source Decision `unknown` are Rows 76–78 in the register.
+- The four hostnames with Final Source Decision `prohibited` are Rows 19–22 (`trustradius.com`, `g2.com`, `capterra.com`, `linkedin.com`).
+- Decision totals sum exactly to 78 (69 + 2 + 4 + 3 = 78).
 
-### 3.3 The Core Governance Boundaries
+---
+
+### 3.2 Research Corpus Scope (49 Distinct Cited Hostnames across 170 Cited Sources)
+
+Cross-referencing the 170 cited source records across all six research directories against the registered hostnames produces the following exact mappings:
+
+#### A. Cited Hostnames and Sources by Dimension 6 (Commercial Republication)
+
+| Dimension 6 Status | Distinct Cited Hostnames (Count & %) | Cited Source Records (Count & %) | Operational Interpretation |
+|---|:---:|:---:|---|
+| **Restricted** | 49 (100.0%) | 170 (100.0%) | Proprietary website terms prohibit commercial redistribution. |
+| **Permission required** | 0 (0.0%) | 0 (0.0%) | No cited hostname possesses this status on Dimension 6. |
+| **Prohibited** | 0 (0.0%) | 0 (0.0%) | No prohibited hostnames are cited in the research corpus. |
+| **Unknown** | 0 (0.0%) | 0 (0.0%) | Zero cited hostnames have unassessed Dimension 6 status. |
+| **Allowed** | 0 (0.0%) | 0 (0.0%) | Zero cited hostnames permit commercial republication. |
+| **TOTALS** | **49 (100.0%)** | **170 (100.0%)** | **100% of cited sources are Dimension 6 Restricted.** |
+
+#### B. Cited Hostnames and Sources by Final Source Decision
+
+| Final Source Decision | Distinct Cited Hostnames (Count & %) | Cited Source Records (Count & %) | Detailed Breakdown of Sources |
+|---|:---:|:---:|---|
+| `approved_manual_only` | 47 (95.9%) | 150 (88.2%) | 133 Official Vendor + 7 Adoption Signals + 10 Buyer-Pain Signals |
+| `permission_required` | 2 (4.1%) | 20 (11.8%) | 12 `www.reddit.com` + 8 `github.com` |
+| `prohibited` | 0 (0.0%) | 0 (0.0%) | Zero sources cited from prohibited directory hostnames. |
+| `unknown` | 0 (0.0%) | 0 (0.0%) | Zero sources cited from unassessed hostnames. |
+| **TOTALS** | **49 (100.0%)** | **170 (100.0%)** | **170 total cited source records.** |
+
+#### C. Full Enumeration of the 20 Sources with Decision `permission_required`
+- **`www.reddit.com` (Row 18 in register, Category: Buyer-Pain Signals):**
+  - Dimension 6: `Restricted`
+  - Final Source Decision: `permission_required`
+  - Cited by **12 source records** in `data/research/buyer-pain-pilot/evidence_sources.json` (`src_reddit_freshsales_limits`, `src_reddit_clay_pricing`, `src_reddit_instantly_warmup`, etc.).
+- **`github.com` (Row 16 in register, Category: Tech Limitations):**
+  - Dimension 6: `Restricted`
+  - Final Source Decision: `permission_required`
+  - Cited by **8 source records** in `data/research/buyer-pain-pilot/evidence_sources.json` (`src_github_issues_mixpanel`, `src_github_posthog_selfhost`, etc.).
+- **Subtotal:** 12 + 8 = **20 cited sources** across 2 distinct hostnames.
+
+#### D. Full Enumeration of the 150 Sources with Decision `approved_manual_only`
+- **42 Official Vendor Hostnames:** Account for all **133 official vendor source records** across Batches 1, 2, 3, and 5 (e.g. `www.zoho.com`, `docs.apollo.io`, `api.smartlead.ai`, `customer.io`, `www.make.com`, `posthog.com`, `www.hubspot.com`, `www.amplitude.com`).
+- **3 Adoption Signals Hostnames:** Account for **7 source records** in `data/research/public-signals-pilot/evidence_sources.json` (`boards.greenhouse.io` [4 sources], `jobs.lever.co` [2 sources], `saasboomi.org` [1 source]).
+- **2 Buyer-Pain Signals Hostnames:** Account for **10 source records** in `data/research/buyer-pain-pilot/evidence_sources.json` (`community.hubspot.com` [5 sources], `news.ycombinator.com` [5 sources]).
+- **Subtotal:** 133 + 7 + 10 = **150 cited sources** across 47 distinct hostnames.
+- **Grand Total:** 150 + 20 = **170 cited sources** across 47 + 2 = **49 distinct hostnames**.
+
+---
+
+### 3.3 The Core Governance Boundaries & Editorial Synthesis Policy
 
 The audit re-enforces six fundamental governance rules:
 1. **`approved_manual_only` is NOT republication permission:** It authorizes a human researcher to view a public webpage in a standard browser. It grants zero downstream distribution rights.
 2. **`Factual Storage: Allowed` is NOT republication permission:** Capturing facts in internal JSON files for research does not grant permission to commercially republish those facts downstream.
 3. **`Verified against source` is NOT republication permission:** Verification evaluates factual accuracy against cited source documentation; it does not alter copyright, trademark, or contractual boundaries.
 4. **`Internal only` is an absolute publication block:** 100% of fact evidence records (523/523) are marked `publication_status: "Internal only"`. Under default-deny, they must never enter public API or UI responses.
-5. **`internal_research_only_no_republication` is a hard exclusion:** Applies strictly to internal research workflows; downstream publication is prohibited.
+5. **Editorial Synthesis Policy & Separation of Controls:**
+   - Independently authored summaries are a project editorial requirement and a content-production control.
+   - Paraphrasing, original wording, factual abstraction, or public web accessibility does **not** automatically establish legal permission, copyright clearance, or fair use.
+   - The project maintains three completely distinct governance controls:
+     1. *Editorial Transformation:* Internal standard ensuring descriptions are original GeekyGadgets analysis rather than raw copied excerpts.
+     2. *Source Permission:* Host-level legal assessment recorded in `docs/SOURCE_REGISTER.md`.
+     3. *Field-Level Publication Authorization:* Explicit affirmative decision in the publication clearance manifest.
+   - This audit does not provide legal advice or assert legal conclusions.
 6. **Product existence confers zero publication rights:** The presence of a vendor or product record in research directories does not imply that its attributes are cleared for publication.
 
 ---
@@ -165,7 +225,7 @@ Every field proposed for the user-facing Software Catalogue (`/software`), Produ
 
 The matrix classifies each field under the five canonical publication eligibility states defined in `docs/RESEARCH_DATA_DICTIONARY.md`:
 - `approved_for_publication`: Documented affirmative source-specific clearance for commercial republication. (Currently 0 records).
-- `internal_only`: Factual information, relational keys, or evidence restricted strictly to internal research storage.
+- `internal_only`: Factual information, relational keys, internal metadata, or evidence restricted strictly to internal research storage.
 - `permission_required`: Information awaiting source-specific commercial republication clearance or licence terms review.
 - `restricted`: Information prohibited or restricted from downstream publication by contract or source terms.
 - `unknown`: Publication eligibility is unassessed, indeterminate, or lacks necessary documented evidence. Under default-deny, `unknown` fields are strictly withheld from publication.
@@ -187,7 +247,7 @@ The matrix classifies each field under the five canonical publication eligibilit
 |---|---|---|:---:|:---:|:---:|---|
 | `product_id` | Internal primary key (`prod_*`) | 20 records (Batches 1, 2, 3, 5) | None (Synthetic Key) | N/A | `internal_only` | Internal identifier. Strictly excluded from public outputs. |
 | `vendor_id` | Foreign key referencing vendor | 20 records | None (Foreign Key) | N/A | `internal_only` | Internal relational key. Resolved at build time. |
-| `product_name` | Public trade name | 20 records | None (Entity attribute) | Restricted | `unknown` | Trademarks and trade names; requires independent factual clearance under nominative fair use principles. Currently unapproved. |
+| `product_name` | Public trade name | 20 records | None (Entity attribute) | Restricted | `unknown` | Trademarks and trade names; objective factual reference requires independent editorial clearance under project attribution guidelines. Does not constitute legal advice. Currently unapproved (`unknown`). |
 | `slug` | URL routing token | 20 records | None (Synthetic / Attribute) | N/A | `unknown` | Internal routing token. Synthetic generation does not confer public approval. Permitted only if product profile is explicitly cleared. |
 | `primary_category` | Canonical GTM category slug | 20 records | None (Taxonomy) | N/A | `unknown` | Editorial taxonomy classification. Unapproved; lacks documented publication clearance. |
 | `product_description` | Synthesized product overview | 20 records | 20/20 (100.0%) | Restricted | `unknown` | Sourced from official vendor pages. Must be verified as original editorial synthesis (not verbatim quotes) prior to clearance. Currently unapproved. |
@@ -212,7 +272,7 @@ The matrix classifies each field under the five canonical publication eligibilit
 | `usage_limits` | Documented tier caps | 123 records | 109/123 | Restricted | `unknown` | Feature and volume limits. Currently unapproved. |
 | `annual_commitment` | Mandatory annual contract flag | 123 records | 109/123 | Restricted | `unknown` | Commercial terms fact. Currently unapproved. |
 | `tax_treatment` | Documented tax/GST inclusion | 123 records | 109/123 | Restricted | `unknown` | Sourced from pricing disclosures. Currently unapproved. |
-| `pricing_status` | `Publicly listed` vs `Custom` | 123 records | 14/123 (Quote plans) | Restricted | `unknown` | Verification state attribute. Currently unapproved. |
+| `pricing_status` | `Publicly listed` vs `Custom` | 123 records | 14/123 (Quote plans) | Restricted | `unknown` | Verification state attribute. Plans with `Requires verification` withheld. Currently unapproved. |
 | `pricing_source` | Foreign key referencing source | 123 records | 123/123 (100.0%) | Restricted | `internal_only` | Internal source ID link. Must be excluded from public payloads. |
 | `verification_date` | Date price was audited | 123 records | 123/123 (100.0%) | Restricted | `unknown` | Audit metadata field; publishable only under independent field-level authorization. |
 
@@ -221,13 +281,14 @@ The matrix classifies each field under the five canonical publication eligibilit
 | Field Name | Description & Proposed Catalogue Use | Supporting Research Records | Direct Fact Evidence Coverage | Hostname Republication Status | Publication Status Under Documented Evidence | Technical Justification & Governance Action |
 |---|---|---|:---:|:---:|:---:|---|
 | `integration_id` | Internal primary key (`int_*`) | 78 records | None (Synthetic Key) | N/A | `internal_only` | Internal identifier. Must be excluded from public outputs. |
-| `target_product_or_service` | Target software or service name | 78 records | None (Entity attribute) | Restricted | `unknown` | Interoperability partner name. Sourced from vendor docs. Currently unapproved. |
-| `integration_type` | `Native` / `Webhook` / `API` | 78 records | 25/78 (32.1%) | Restricted | `unknown` | Technical mechanism fact. Sourced from documentation. Currently unapproved. |
-| `directionality` / `data_flow_direction` | `Inbound` / `Outbound` / `Bi-directional` | 78 records | 53/78 (67.9%) | Restricted | `unknown` | Technical data flow fact. Sourced from documentation. Currently unapproved. |
-| `trigger_model` | `Event` / `Polling` / `Scheduled` | 59 records (Batches 2, 3, 5) | None (Entity attribute) | Restricted | `unknown` | Execution trigger fact. Absent in Batch 1. Currently unapproved. |
+| `target_name` / `target_system` | Target system or integration name | 78 records | None (Entity attribute) | Restricted | `unknown` | Interoperability target name. In Batch 1, maps broad target systems; in Batches 2, 3, 5 maps product/service. Currently unapproved. |
+| `target_product_name` | Integrated product trade name | 59 records (Batches 2, 3, 5) | None (Entity attribute) | Restricted | `unknown` | Integrated software product name. Absent in Batch 1 (nullable). Currently unapproved. |
+| `integration_type` | `Native integration`, `Webhook`, etc. | 78 records | 25/78 (32.1%) | Restricted | `unknown` | Technical mechanism fact. Sourced from documentation. Currently unapproved. |
+| `data_flow_direction` | `Inbound` / `Outbound` / `Bi-directional` | 78 records | 53/78 (67.9%) | Restricted | `unknown` | Technical data flow fact. Sourced from documentation. Currently unapproved. |
+| `trigger_model` | `Event` / `Polling` / `Scheduled` / `Mixed` | 59 records (Batches 2, 3, 5) | None (Entity attribute) | Restricted | `unknown` | Execution trigger fact. Absent in Batch 1 (`null`). Batches 2, 3, 5 contain 5 verified `"Unknown"` records. Currently unapproved. |
 | `plan_dependency` | Required tier for integration | 78 records | None (Entity attribute) | Restricted | `unknown` | Commercial tier requirement. Currently unapproved. |
 | `verification_status` | `Verified` / `Vendor-claimed` | 78 records | 78/78 (100.0%) | Restricted | `unknown` | Audit status attribute; requires independent metadata authorization. |
-| `API_documentation_url` | Link to official developer docs | 59 records (Batches 2, 3, 5) | None (Entity attribute) | Restricted | `unknown` | Direct reference link. Absent in Batch 1. Currently unapproved. |
+| `API_documentation_url` | Link to official developer docs | 59 records (Batches 2, 3, 5) | None (Entity attribute) | Restricted | `unknown` | Direct reference link. Absent in Batch 1 (`null`). Currently unapproved. |
 | `evidence_reference` | Link to fact evidence record | 78 records | 78/78 (100.0%) | Restricted | `internal_only` | Internal evidence reference. Must be stripped by sanitizer. |
 
 ### 4.5 India Suitability Fields (`india_suitability.json`)
@@ -249,6 +310,7 @@ The matrix classifies each field under the five canonical publication eligibilit
 
 | Internal Research Entity / Field | Record Count | Assigned State | Rationale for Absolute Public Exclusion |
 |---|:---:|:---:|---|
+| **`candidate_id` (Candidate Tracking ID)** | 20 records (Batches 3 & 5) | `internal_only` | Internal research cohort identifier. Must never appear in public catalogue types or output. |
 | **Fact Evidence Records (`fact_evidence.json`)** | 523 records | `internal_only` | 100% marked `publication_status: "Internal only"`. Contains raw researcher audit trails. |
 | **Evidence Excerpts (`evidence_excerpt`)** | 523 records | `restricted` | Verbatim quotations from proprietary vendor websites and legal terms. Extreme copyright risk. |
 | **Researcher Notes (`notes`)** | 523 records | `internal_only` | Private methodology commentary, internal flags, and operational caveats. |
@@ -263,7 +325,7 @@ The matrix classifies each field under the five canonical publication eligibilit
 
 ## 5. Schema Drift & Field Mapping Findings
 
-The technical audit identified significant property name variations and optional field patterns across the historical research batches that the Phase 3B sanitizer must normalize:
+The technical audit identified significant property name variations and optional field patterns across historical research batches that the Phase 3B sanitizer must normalize:
 
 ```
 ┌────────────────────────────────────────────────────────────────────────┐
@@ -275,8 +337,8 @@ The technical audit identified significant property name variations and optional
 │   vendors.json:                   vendors.json:                        │
 │   - official_website       ───►   - website_url                        │
 │   - headquarters_country   ───►   - hq_country                         │
-│   - company_type (deprecated)     - candidate_id (added)               │
-│   - vendor_status (deprecated)    - slug (added)                       │
+│   - company_type (deprecated)     - candidate_id (internal metadata)   │
+│   - vendor_status (deprecated)    - slug (internal routing token)      │
 │                                                                        │
 │   pricing_plans.json:             pricing_plans.json:                  │
 │   - documented_limits      ───►   - usage_limits                       │
@@ -299,11 +361,11 @@ The technical audit identified significant property name variations and optional
 1. `website_url`: Maps from `row.website_url ?? row.official_website`.
 2. `hq_country`: Maps from `row.hq_country ?? row.headquarters_country`.
 3. `slug`: For Batches 1 & 2, vendor slugs exist only in internal routing context. Algorithmic derivation of a slug does **not** imply or grant publication approval. Both the vendor entity and its public slug require explicit approval in the publication clearance manifest.
-4. `candidate_id`: Retain for Batches 3 & 5; set to `null` for Batches 1 & 2.
+4. `candidate_id`: Internal research tracking metadata. It must never appear in public catalogue types or serialized output, must not be retained as a null placeholder, must be excluded by the public-field allowlist, and must be tested in leakage prevention.
 5. `company_type`, `vendor_status`, `source_reference`: Discarded during public sanitization.
 
 ### 5.2 Product Entity Normalization Rules
-1. `candidate_id`: Retain for Batches 3 & 5; set to `null` for Batches 1 & 2.
+1. `candidate_id`: Internal research tracking metadata. Excluded from all public types and serialized JSON payloads; must not be retained as a null placeholder.
 2. `primary_use_cases`: Ensure array of strings (`string[]`).
 3. `target_customer_segments`: Ensure array of strings (`string[]`).
 4. `slug`: In Batches 1, 2, 3, and 5, product slugs exist as schema attributes. However, having a slug attribute does not confer public publication rights. A product and its slug are published only when explicitly cleared in the clearance manifest.
@@ -314,13 +376,21 @@ The technical audit identified significant property name variations and optional
 3. `currency`: Preserves listed currency string (`USD`, `INR`, etc.). Never convert.
 4. `pricing_source`: Discarded from public output.
 
-### 5.4 Integration Normalization Rules
-1. `target_product_or_service`: Maps from `row.target_product_or_service ?? row.target_system`.
-2. `target_product_name`: Maps from `row.target_product_name ?? row.target_system`.
-3. `trigger_model`: Maps from `row.trigger_model ?? "Unknown"`.
-4. `data_flow_direction`: Maps from `row.data_flow_direction ?? row.directionality`.
-5. `API_documentation_url`: Maps from `row.API_documentation_url ?? null`.
-6. `evidence_reference`: Discarded from public output.
+### 5.4 Integration Normalization Rules (Comprehensive Batch Comparison)
+
+Direct schema inspection of `integrations.json` across all four cohorts reveals structural and semantic differences that must be handled deterministically without masking missing facts:
+
+| Target Canonical Field | Source Field (Batch 1) | Source Field (Batches 2, 3, 5) | Semantic Equivalence Verified? | Normalization Rule & Missing Value Handling |
+|---|---|---|:---:|---|
+| `target_name` | `target_system` | `target_product_or_service` | **Verified** | Maps from `row.target_product_or_service ?? row.target_system`. Represents the broad integration target name. |
+| `target_product_name` | `target_system` (ambiguous) | `target_product_name` | **Partial** | In Batches 2, 3, 5, `target_product_name` is 100% identical to `target_product_or_service`. In Batch 1, `target_system` includes non-product endpoint descriptors (e.g. `HTTP Webhook Endpoints`, `Freshsales REST API`). For Batch 1, `target_product_name` must be set to `null` unless the integration type is native/connector to a named software product. |
+| `data_flow_direction` | `directionality` | `data_flow_direction` & `directionality` | **Verified** | In Batches 2, 3, 5, `directionality` and `data_flow_direction` are 100% identical. In Batch 1, `directionality` maps directly to canonical `data_flow_direction` (`Inbound`, `Outbound`, `Bi-directional`). |
+| `trigger_model` | *(Absent)* | `trigger_model` | **Incompatible** | In Batches 2, 3, 5, `trigger_model` contains researched values: `Mixed` (27), `Event` (19), `Scheduled` (5), `Polling` (2), `Manual` (1), and verified `Unknown` (5). In Batch 1, the field is unrecorded. **Rule:** For Batch 1, the field must be normalized as `null`. Missing values must **never** be defaulted to `"Unknown"`, which would falsely mask unresearched data as a verified research finding. |
+| `api_documentation_url` | *(Absent)* | `API_documentation_url` | **Incompatible** | Present in Batches 2, 3, 5; absent in Batch 1. **Rule:** Normalized as `string | null`. For Batch 1, maps strictly to `null`. |
+| `integration_type` | `integration_type` | `integration_type` | **Verified** | Present across all batches (`Native integration`, `Webhook trigger / Action`, `Third-party connector / App`, `Direct API connection`). |
+| `plan_dependency` | `plan_dependency` | `plan_dependency` | **Verified** | Present across all batches. |
+| `verification_status` | `verification_status` | `verification_status` | **Verified** | Present across all batches (`Verified` across 78/78 records). |
+| `evidence_reference` | `evidence_reference` | `evidence_reference` | **Internal** | Stripped from public payloads by the sanitizer. |
 
 ---
 
@@ -351,7 +421,7 @@ The audit reveals five explicit technical and governance blockers that prevent i
   2. *Claim-level evidence records* in `fact_evidence.json` used for internal verification audit trails.
 
 ### Blocker 5: Absence of Automated Artifact Scanning in CI
-- **Finding:** While unit tests verify TypeScript objects, no automated build step currently asserts that `.next/static/` chunks and RSC payloads contain zero internal evidence keys (`evidence_excerpt`, `notes`, `source_section`).
+- **Finding:** While unit tests verify TypeScript objects, no automated build step currently asserts that `.next/static/` chunks and RSC payloads contain zero internal evidence keys (`evidence_excerpt`, `notes`, `source_section`, `candidate_id`).
 - **Impact:** Potential data leakage could occur silently in production bundles.
 - **Resolution Path:** Phase 3B must implement the 7 mandatory security acceptance gates as automated CI test suites.
 
@@ -368,7 +438,7 @@ Based on the audit findings, the Phase 3B implementation must adhere to the foll
 │                                                                        │
 │   CANONICAL RESEARCH DATA (Private / Git)                              │
 │   data/research/batch-{1,2,3,5}/*.json                                 │
-│   (Raw Excerpts, Internal Notes, Source Section Anchors)               │
+│   (Raw Excerpts, Internal Notes, Source Section Anchors, Candidate ID) │
 │                            │                                           │
 │                            ▼                                           │
 │   GOVERNANCE CLEARANCE CONFIGURATION (Version-Controlled Manifest)      │
@@ -412,15 +482,17 @@ Based on the audit findings, the Phase 3B implementation must adhere to the foll
 - Store field-level publication decisions in a dedicated, version-controlled configuration file: `src/config/catalogue_governance.json` (or `src/config/catalogue_allowlist.ts`).
 - Research datasets (`data/research/`) must remain the immutable, internal record of research facts and must **never** be edited to force artificial publication flags.
 
-### Recommendation 2: Distinguish Valid Empty Catalogue from Malformed-Manifest Failure
-The sanitizer must sharply distinguish between two operational outcomes:
-1. **Valid Empty Catalogue Output (Expected Default-Deny State):**
-   - When the clearance manifest is structurally valid and well-formed, but contains zero cleared products (or all candidate entities have unapproved mandatory fields), the sanitizer executes successfully and outputs valid, empty collections (`[]` or `{ products: [] }`).
-   - The build succeeds without error.
-   - The frontend catalogue UI components must handle an empty array gracefully, displaying an intentional, accessible empty state (e.g. "No software products currently published in the catalogue").
-2. **Malformed-Manifest Build Failure (Fatal Configuration Error):**
-   - If the clearance manifest is invalid JSON, fails schema validation, references non-existent entity IDs, contains unparseable metadata, or violates integrity constraints, the sanitizer MUST fail the build loudly (throwing a fatal error and exiting with code 1).
-   - CI will block deployment.
+### Recommendation 2: Deterministic Partial-Entity Handling & Build Failures
+The sanitizer must enforce deterministic handling for partially cleared entities and manifest evaluations:
+1. **Mandatory Product Field Clearance Rule:**
+   - A product is publishable only when the product entity and every mandatory public field (`name`, `slug`, `category`, `description`) are affirmatively cleared in the governance manifest.
+   - If any mandatory field lacks affirmative clearance, the sanitizer must exclude the entire product and all its dependent child records (all pricing plans, all integrations, and its India suitability evaluation). Partial products must never be published.
+2. **Independent Child Record Evaluation:**
+   - Child records (pricing plans, integrations) are evaluated independently only after the parent product passes mandatory-field clearance.
+   - An approved product with 5 pricing plans where only 3 are cleared will output only the 3 cleared plans. If 0 plans are cleared, the product renders with `pricing_plans: []` and an explicit note that pricing requires verification.
+3. **Valid Empty Catalogue vs. Malformed-Manifest Build Failure:**
+   - *Valid Empty Output:* When the clearance manifest is structurally valid and well-formed, but contains zero cleared products (or all candidate entities have unapproved mandatory fields), the sanitizer executes successfully and outputs valid, empty collections (`[]` or `{ products: [] }`). The build succeeds, and the frontend catalogue UI renders an intentional, accessible empty state (e.g. "No software products currently published in the catalogue").
+   - *Malformed-Manifest Failure:* If the clearance manifest contains syntax errors, fails schema validation, references non-existent entity IDs, contains contradictory instructions, or violates integrity constraints, the sanitizer MUST fail the build loudly (throwing a fatal error and exiting with code 1). CI will block deployment.
 
 ### Recommendation 3: Join Resolution Order in Build-Time Sanitizer
 The sanitizer (`scripts/build_catalogue_dataset.ts`) must execute in five deterministic stages:
@@ -430,14 +502,19 @@ The sanitizer (`scripts/build_catalogue_dataset.ts`) must execute in five determ
 4. **Allowlist Filtering (Default-Deny):** For each entity, evaluate whether it and its specific fields are explicitly approved in the governance configuration. Any entity or field not listed is dropped.
 5. **Leakage Scrubbing:** Explicitly delete all internal keys (`evidence_excerpt`, `notes`, `source_section`, `pricing_source`, `evidence_references`, `candidate_id`).
 
-### Recommendation 4: Multi-Source Permission Conflict Resolution
-When an entity or claim is supported by multiple sources with different permissions:
-- The sanitizer must apply the **principle of maximum restriction**: if any supporting source is `restricted` or `prohibited`, the field must remain `restricted` / `unknown` unless a separately cleared public source independently supports the claim.
+### Recommendation 4: Deterministic Field-Level Multi-Source Evidence Permission Rule
+When evaluating supporting sources for any public field:
+- Each candidate public field must resolve to one or more explicit evidence references (`evidence_reference` or `pricing_source`).
+- Every cited reference must resolve to a canonical source record in `evidence_sources.json` and its exact registered hostname in `docs/SOURCE_REGISTER.md`.
+- The source's permission state must be verified directly against the Source Register's Dimension 6 determination.
+- If a field is supported by multiple sources, a separately cleared source may support the field **only if it independently supports the exact field value**.
+- A source that does not support the exact field value cannot override a `Restricted` or `Prohibited` supporting source. The presence of a cleared source elsewhere on the entity (e.g. for a different field or description) does **not** confer clearance to other fields.
+- If source attribution is ambiguous, source permission is `Unknown`, or no independently supporting cleared source exists, the field must be withheld under default-deny.
 
-### Recommendation 5: Prevention of Partial-Entity Leaks & Synthetic Slugs
-- A product record must not be published if its mandatory public fields (`name`, `slug`, `category`, `description`) are unapproved.
-- Generating a synthetic slug does **not** imply publication approval. Both the entity and its public slug must be explicitly cleared in the clearance manifest.
-- Child entities (pricing plans, integrations) must be evaluated independently: an approved product with 5 pricing plans where only 3 are cleared will output only the 3 cleared plans. If 0 plans are cleared, the product renders with `pricing_plans: []` and an explicit note that pricing requires verification.
+### Recommendation 5: Exclusion of `candidate_id` and Internal Metadata from Public Output
+- `candidate_id` must never appear in public domain types, API responses, or serialized JSON payloads in `src/data/catalogue/`.
+- It must not be retained as a null placeholder in public structures.
+- Automated CI leakage tests must assert that `candidate_id` is absent from all public JSON and client bundles.
 
 ### Recommendation 6: Independent Authorization for Metadata
 - Verification dates, reviewer status (`Verified against source`), and confidence ratings (`High`/`Medium`) must not be bundled with factual values.
@@ -449,7 +526,7 @@ Phase 3B must implement automated test suites enforcing all seven security gates
 2. `test_rejection_states.test.ts`: Asserts that `internal_only`, `restricted`, and `unknown` records fail build-time inclusion.
 3. `test_missing_source_refs.test.ts`: Asserts that facts without valid source IDs are rejected.
 4. `test_republication_permissions.test.ts`: Asserts that data from prohibited hostnames is excluded.
-5. `test_leakage_prevention.test.ts`: Asserts that `evidence_excerpt`, `notes`, and researcher comments do not appear in public data files.
+5. `test_leakage_prevention.test.ts`: Asserts that `evidence_excerpt`, `notes`, `source_section`, and `candidate_id` do not appear in public data files.
 6. `test_production_artifact_scans.test.ts`: Post-build scan inspecting `.next/` bundles for internal keys.
 7. `test_sentinel_strings.test.ts`: Injects test fixture tokens into internal fields and proves they never appear in build outputs.
 
