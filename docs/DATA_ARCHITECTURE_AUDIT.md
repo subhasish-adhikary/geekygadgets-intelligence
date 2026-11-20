@@ -434,10 +434,10 @@ Because the research program spanned multiple weeks and milestones, the schema e
 | **Vendor** | Omitted | `candidate_id`, `slug` | `candidate_id`, `slug` | Optional candidate tracking metadata; canonicalize `slug`. |
 | **Product** | Omitted | `candidate_id` | `candidate_id` | Optional candidate reference string. |
 | **Pricing** | `documented_limits` | `usage_limits` | `usage_limits` | Canonicalize to `usage_limits`. Fallback to `documented_limits`. |
-| **Integration** | `target_system` | `target_product_or_service` | `target_product_or_service` | Canonicalize to `target_product_or_service`. Fallback to `target_system`. |
-| **Integration** | `directionality` | `directionality` & `data_flow_direction` | `directionality` & `data_flow_direction` | Canonicalize to `data_flow_direction`. Fallback to `directionality`. |
-| **Integration** | Omitted | `trigger_model` | `trigger_model` | Optional property; defaults to `'Unknown'` for Batch 1. |
-| **Integration** | Omitted | `API_documentation_url` | `API_documentation_url` | Optional property; `null` for Batch 1. |
+| **Integration** | `target_system` | `target_product_or_service` | `target_product_or_service` | Canonicalize to `target_name`. In Batch 1, `target_system` represents broad endpoints or systems; in Batches 2, 3, 5, `target_product_or_service` and `target_product_name` distinguish specific integrated software products from broad target systems. |
+| **Integration** | `directionality` | `directionality` & `data_flow_direction` | `directionality` & `data_flow_direction` | Canonicalize to `data_flow_direction`. Fallback to `directionality` (verified 100% identical in Batches 2, 3, 5). |
+| **Integration** | Omitted | `trigger_model` | `trigger_model` | Optional property; normalized to `null` for Batch 1. Explicit `'Unknown'` values in Batches 2, 3, 5 remain explicit research findings and are never used as a default for unrecorded Batch 1 fields. |
+| **Integration** | Omitted | `API_documentation_url` | `API_documentation_url` | Optional property; normalized to `null` for Batch 1. |
 | **Evidence Source** | Baseline (7 fields) | Extended (12 fields) | Extended (12 fields) | Optional governance fields on `EvidenceSource` interface. |
 | **Fact Evidence** | Baseline (11 fields) | Extended with `reviewer_status`, `evidence_type` | Extended with `source_section` | Optional fields; `source_section` defaults to `null` for Batches 1–3. |
 
@@ -526,13 +526,14 @@ export type TriggerModel = 'Event' | 'Polling' | 'Scheduled' | 'Manual' | 'Mixed
 export interface Integration {
   integration_id: string;
   product_id: string;
-  target_product_or_service: string;
-  target_product_name?: string;
+  target_name: string;
+  target_product_name?: string | null;
+  target_product_or_service?: string;
   target_system?: string;
   integration_type: IntegrationType;
   data_flow_direction: DataFlowDirection;
   directionality?: string;
-  trigger_model?: TriggerModel;
+  trigger_model?: TriggerModel | null;
   plan_dependency: string;
   API_documentation_url?: string | null;
   verification_status: 'Verified' | 'Vendor-claimed' | 'Community-reported' | 'Unverified';
@@ -559,7 +560,7 @@ export interface IndiaSuitability {
 ### 6.3 Zod Validator Implementation Strategy
 The repository currently uses Zod `v4.6.7`. When implementing runtime validators in Phase 3B:
 1. Avoid deprecated Zod v3 methods.
-2. Build schema transformers that map legacy field names (`documented_limits` $\rightarrow$ `usage_limits`, `headquarters_country` $\rightarrow$ `hq_country`, `target_system` $\rightarrow$ `target_product_or_service`) into the canonical structure during loading.
+2. Build schema transformers that map legacy field names (`documented_limits` $\rightarrow$ `usage_limits`, `headquarters_country` $\rightarrow$ `hq_country`, `target_system` / `target_product_or_service` $\rightarrow$ `target_name`, missing `trigger_model` $\rightarrow$ `null`) into the canonical structure during loading.
 3. Validate datasets at build time to fail the build immediately if research data fails contract compliance.
 
 ---
