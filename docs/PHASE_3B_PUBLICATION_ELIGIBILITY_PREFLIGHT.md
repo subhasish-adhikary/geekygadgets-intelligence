@@ -1,12 +1,12 @@
 # Phase 3B Preflight: Field-Level Publication Eligibility & Data Readiness Audit
 
 **Document:** `docs/PHASE_3B_PUBLICATION_ELIGIBILITY_PREFLIGHT.md`
-**Milestone:** Phase 3B Preflight (Data Readiness and Publication Eligibility Final Remediation)
+**Milestone:** Phase 3B Preflight (Data Readiness and Publication Eligibility Final Reconciliation)
 **Repository:** `subhasish-adhikary/geekygadgets-intelligence`
 **Base Commit:** `709ff09bc76c32c8db5d0ce548804e8df31b2ab7` (`main` post-PR #19 merge commit)
 **Branch:** `research/phase-3b-publication-eligibility-audit`
-**Date:** 19 November 2026
-**Status:** Canonical Preflight Audit Baseline (Final Consistency Remediation)
+**Date:** 20 November 2026
+**Status:** Canonical Preflight Audit Baseline (Fully Reconciled)
 
 ---
 
@@ -33,24 +33,34 @@ This document is strictly an audit and technical preflight specification. It int
    - **0 out of 20 profiled products (0.0%)** have explicit, documented clearance for public catalogue publication.
    - **Operational Consequence:** Under the strict default-deny policy established in the Phase 3A Architecture Audit (`docs/DATA_ARCHITECTURE_AUDIT.md`), running an automated sanitizer today against a valid clearance manifest containing zero approved entries would output a completely empty public catalogue (`[]`). The application UI must handle this valid empty state gracefully.
 
-2. **Reconciliation of Source Register Decisions vs. Cited Research Sources:**
-   - **Master Register Scope (78 Registered Hostnames):**
-     - *Dimension 6 (Commercial Republication):* 59 Restricted, 12 Permission required, 4 Prohibited, 3 Unknown, 0 Allowed. Category subtotals sum exactly to 78.
-     - *Final Master Decision:* 69 `approved_manual_only`, 4 `prohibited`, 3 `unknown`, 2 `permission_required`. Decision totals sum exactly to 78.
-   - **Research Corpus Scope (49 Unique Cited Hostnames across 170 Cited Sources):**
-     - *Dimension 6 (Commercial Republication):* Exactly 49 out of 49 cited hostnames (100.0%)—and all 170 cited source records (100.0%)—are classified as `Restricted`. Zero cited sources or hostnames have `Allowed` or `Permission required` on Dimension 6.
-     - *Final Source Decision Breakdown:* 47 cited hostnames (accounting for 150 cited sources) have the decision `approved_manual_only`. Exactly 2 cited hostnames (accounting for 20 cited sources) have the decision `permission_required` (`github.com` with 8 sources and `www.reddit.com` with 12 sources).
-   - *Crucial Distinction:* The 150 / 20 source breakdown reflects the Source Register's **Final Source Decision** (`approved_manual_only` vs `permission_required`), not the Commercial Republication dimension (where 100% of cited sources are `Restricted`).
+2. **Reconciliation of Research Inventory (992 Core Records vs. 997 / 1,002 Aggregates):**
+   - **Core Research Records:** The six research directories contain exactly **992 core records** across 34 tabular JSON files.
+   - **Analytical Recurrence Clusters:** In addition to the 992 core records, `data/research/buyer-pain-pilot/recurrence_clusters.json` contains **5 analytical recurrence cluster themes** (grouping 25 buyer-pain signals) and 5 unclustered observation structures.
+   - **Inventory Derivation:**
+     - Primary Tabular Corpus: Exactly **992 core records** (Batch 1: 253 + Batch 2: 242 + Batch 3: 125 + Batch 5: 259 + Public Signals: 23 + Buyer Pain: 90 = 992).
+     - Full Analytical Corpus: **997 records** (992 core records + 5 analytical recurrence cluster entities).
+     - The previous 1,002 aggregate figure combined 992 core records + 5 cluster themes + 5 unclustered signal structures (992 + 10 = 1,002). To eliminate mathematical discrepancies where table rows and columns sum to 992, the canonical primary record denominator is established as **992 core records**, with the 5 analytical clusters accounted for separately.
 
-3. **Separation of Four Permission and Governance Layers:**
+3. **Reconciliation of Source Register Hostnames (76 Profiles vs. 78 Total Hostnames):**
+   - **Register Architecture:** `docs/SOURCE_REGISTER.md` defines 76 detailed hostname profile sections (63 Category A, 5 Category B, 4 Category C, 4 Category D) and 2 approved subdomain mappings (`docs.apollo.io` → `www.apollo.io` and `api.smartlead.ai` → `www.smartlead.ai` in Section 1.4). Together, these form the **78 registered hostnames** in Section 6.
+   - **Internal Text Discrepancy Disclosed:** The Source Register's Section 1.3 summary cites 65 Category A hostnames, while its Section 2 heading states 64, and its detailed profile subheadings number 63. The two subdomain mappings reconcile this difference (63 detailed profiles + 2 subdomains = 65 Category A hostnames).
+   - **Commercial Republication (Dimension 6):**
+     - Across the 76 detailed profiles: 57 Restricted, 12 Permission required, 4 Prohibited, 3 Unknown, 0 Allowed.
+     - The two mapped subdomains (`docs.apollo.io` and `api.smartlead.ai`) map to parent hostnames (`www.apollo.io` [Profile 2.2] and `www.smartlead.ai` [Profile 2.3]) that are both explicitly `Restricted` on Dimension 6. In Section 6 (Rows 3 and 5), both subdomains are explicitly tabulated as `Restricted`, bringing the Section 6 total to **59 Restricted** across all 78 registered hostnames.
+   - **Research Corpus Scope (49 Distinct Cited Hostnames across 170 Cited Sources):**
+     - *Dimension 6 (Commercial Republication):* Exactly 49 out of 49 cited hostnames (100.0%)—and all 170 cited source records (100.0%)—are classified as `Restricted`. Zero cited sources or hostnames have `Allowed` or `Permission required` on Dimension 6.
+     - *Final Source Decision Breakdown:* 47 cited hostnames (150 sources) have the decision `approved_manual_only`. Exactly 2 cited hostnames (20 sources) have the decision `permission_required` (`github.com` [8 sources] and `www.reddit.com` [12 sources]).
+   - *Crucial Distinction:* The 150 / 20 source breakdown reflects the Source Register's **Final Source Decision**, not the Commercial Republication dimension (where 100% of cited sources are `Restricted`).
+
+4. **Separation of Four Permission and Governance Layers:**
    The audit strictly separates four distinct conceptual layers that must all be satisfied before public display:
    - *Layer 1: Source Permission (Hostname Level):* Evaluated in `docs/SOURCE_REGISTER.md`. Terms and conditions of the originating website.
    - *Layer 2: Factual Provenance (Record Level):* Sourced in `evidence_sources.json` and `fact_evidence.json`. Verifiability of the raw recorded fact against cited primary documentation.
-   - *Layer 3: Editorial Synthesis (Content Level):* Transformation of raw vendor descriptions into independently authored, factual summaries. This is an internal content-production control; it does not confer legal authorization or override source terms.
+   - *Layer 3: Editorial Synthesis (Content Level):* Transformation of raw vendor descriptions into independently authored factual summaries. This is an internal content-production control; it does not confer legal authorization or override source terms.
    - *Layer 4: Explicit Field-Level Publication Authorization (Governance Level):* An affirmative decision in an independent publication clearance manifest approving a specific field of a specific entity for public display.
    *Rule:* Fulfilling Layers 1, 2, or 3 does **not** grant publication clearance. Only Layer 4 establishes publication eligibility.
 
-4. **Accurate Fact Verification and Reviewer Status Distribution:**
+5. **Accurate Fact Verification and Reviewer Status Distribution:**
    - Direct evidence records must not be conflated with verified facts.
    - Of the 523 fact evidence records, only **176 records (33.7%)** are marked `reviewer_status: "Verified against source"` (68 in Batch 3, 108 in Batch 5).
    - **12 records (2.3%)** are marked `reviewer_status: "Partially supported"` (3 in Batch 3, 9 in Batch 5).
@@ -58,16 +68,23 @@ This document is strictly an audit and technical preflight specification. It int
    - **275 records (52.6%)** (all 150 records in Batch 1 and all 125 records in Batch 2) lack a `reviewer_status` field entirely (`None` / unassessed by the dual-reviewer verification protocol).
    - **38 records (7.3%)** (8 public signals, 30 buyer pain) represent exploratory pilot observations without dual-reviewer governance metadata.
 
-5. **Complete Referential Integrity:**
-   - **Zero Broken Foreign Keys:** Programmatic audit confirmed 100% referential integrity across all 1,002 research records.
-   - **Zero Unregistered Sources:** All 170 cited source records resolve to canonical hostnames registered in `docs/SOURCE_REGISTER.md` (covering 49 unique hostnames).
-   - **100% India Dimension Coverage:** All 20 profiled products possess 8 discrete operational suitability evaluations, backed by 160 claim-level evidence links.
+6. **Complete Referential Integrity Across Verified Relationships:**
+   - Programmatic audit confirmed 100% referential integrity across all core entity relationships:
+     - `products.vendor_id` → `vendors.vendor_id`: 20/20 valid (100.0%)
+     - `pricing_plans.product_id` → `products.product_id`: 123/123 valid (100.0%)
+     - `pricing_plans.pricing_source` → `evidence_sources.exact_source_url`: 123/123 resolved (100.0%)
+     - `integrations.product_id` → `products.product_id`: 78/78 valid (100.0%)
+     - `integrations.evidence_reference` → `fact_evidence.evidence_id`: 78/78 valid (100.0%)
+     - `india_suitability.product_id` → `products.product_id`: 20/20 valid (100.0%)
+     - `india_suitability.evidence_references` → `fact_evidence.evidence_id`: 160/160 valid (100.0%)
+     - `fact_evidence.source_id` → `evidence_sources.source_id`: 523/523 valid (100.0%)
+     - `evidence_sources.hostname` → `docs/SOURCE_REGISTER.md`: 170/170 resolved across 49 distinct hostnames (100.0%)
 
-6. **Complete Exclusion of Internal Tracking Metadata (`candidate_id`):**
+7. **Complete Exclusion of Internal Tracking Metadata (`candidate_id`):**
    - `candidate_id` is internal research tracking metadata introduced in Batch 3.
    - It must never appear in public catalogue types or serialized output, must not be retained as a null placeholder, must be excluded by the public-field allowlist, and must be verified as absent by automated leakage prevention tests.
 
-7. **Deterministic Partial-Entity Handling & Valid Empty Catalogue:**
+8. **Deterministic Partial-Entity Handling & Valid Empty Catalogue:**
    - A product is publishable only when the product entity and every mandatory public field (`name`, `slug`, `category`, `description`) are affirmatively cleared. If any mandatory field is missing clearance, the entire product and its dependent public records (pricing, integrations, India suitability) are completely excluded.
    - Child records (pricing plans, integrations) are evaluated independently only after the parent product passes mandatory-field clearance.
    - A valid manifest clearing 0 products outputs a valid empty catalogue (`[]`) with a successful build. In contrast, a malformed manifest (syntax error, schema violation, non-existent entity IDs, or contradictory rules) causes the build to fail with a non-zero exit code.
@@ -76,23 +93,84 @@ This document is strictly an audit and technical preflight specification. It int
 
 ## 2. Research Data Inventory & Reconciliation
 
-### 2.1 Entity Counts by Research Directory
+### 2.1 Complete File-by-File Enumeration of All 35 Tracked Research Files
 
-An exhaustive programmatic inventory across all six research directories yields 1,002 active data records:
+An exhaustive programmatic inventory across all tracked JSON files under `data/research/` establishes the exact file paths, entity types, and record counts:
 
-| Research Directory | Milestone / Cohort | Vendors | Products | Pricing Plans | Integrations | India Suitability | Evidence Sources | Fact Evidence | Adoption Signals | Buyer-Pain Signals | Total Records |
+| File Path | Entity Type / Contents | Schema Structure | Record Count |
+|---|---|---|:---:|
+| `data/research/batch-1/vendors.json` | Vendor corporate identities | Array of objects | 5 |
+| `data/research/batch-1/products.json` | Software product profiles | Array of objects | 5 |
+| `data/research/batch-1/pricing_plans.json` | Tiered pricing structures | Array of objects | 44 |
+| `data/research/batch-1/integrations.json` | Bilateral integration records | Array of objects | 19 |
+| `data/research/batch-1/india_suitability.json` | Operational compliance profiles | Array of objects | 5 |
+| `data/research/batch-1/evidence_sources.json` | Cited primary documentation URLs | Array of objects | 25 |
+| `data/research/batch-1/fact_evidence.json` | Claim-level audit records | Array of objects | 150 |
+| **Batch 1 Subtotal** | **Manual Profiles Cohort 1 (PR #9)** | | **253** |
+| `data/research/batch-2/vendors.json` | Vendor corporate identities | Array of objects | 5 |
+| `data/research/batch-2/products.json` | Software product profiles | Array of objects | 5 |
+| `data/research/batch-2/pricing_plans.json` | Tiered pricing structures | Array of objects | 35 |
+| `data/research/batch-2/integrations.json` | Bilateral integration records | Array of objects | 23 |
+| `data/research/batch-2/india_suitability.json` | Operational compliance profiles | Array of objects | 5 |
+| `data/research/batch-2/evidence_sources.json` | Cited primary documentation URLs | Array of objects | 44 |
+| `data/research/batch-2/fact_evidence.json` | Claim-level audit records | Array of objects | 125 |
+| **Batch 2 Subtotal** | **Manual Profiles Cohort 2 (PR #12)** | | **242** |
+| `data/research/batch-3/vendors.json` | Vendor corporate identities | Array of objects | 3 |
+| `data/research/batch-3/products.json` | Software product profiles | Array of objects | 3 |
+| `data/research/batch-3/pricing_plans.json` | Tiered pricing structures | Array of objects | 17 |
+| `data/research/batch-3/integrations.json` | Bilateral integration records | Array of objects | 15 |
+| `data/research/batch-3/india_suitability.json` | Operational compliance profiles | Array of objects | 3 |
+| `data/research/batch-3/evidence_sources.json` | Cited primary documentation URLs | Array of objects | 13 |
+| `data/research/batch-3/fact_evidence.json` | Claim-level audit records | Array of objects | 71 |
+| **Batch 3 Subtotal** | **Manual Profiles Cohort 3 (PR #14)** | | **125** |
+| `data/research/batch-5/vendors.json` | Vendor corporate identities | Array of objects | 7 |
+| `data/research/batch-5/products.json` | Software product profiles | Array of objects | 7 |
+| `data/research/batch-5/pricing_plans.json` | Tiered pricing structures | Array of objects | 27 |
+| `data/research/batch-5/integrations.json` | Bilateral integration records | Array of objects | 21 |
+| `data/research/batch-5/india_suitability.json` | Operational compliance profiles | Array of objects | 7 |
+| `data/research/batch-5/evidence_sources.json` | Cited primary documentation URLs | Array of objects | 51 |
+| `data/research/batch-5/fact_evidence.json` | Claim-level audit records | Array of objects | 139 |
+| **Batch 5 Subtotal** | **Manual Profiles Cohort 5 (PR #17)** | | **259** |
+| `data/research/public-signals-pilot/public_technology_signals.json` | Technology adoption signals | Array of objects | 8 |
+| `data/research/public-signals-pilot/evidence_sources.json` | Cited primary documentation URLs | Array of objects | 7 |
+| `data/research/public-signals-pilot/fact_evidence.json` | Claim-level audit records | Array of objects | 8 |
+| **Public Signals Pilot Subtotal** | **Technology Signals Pilot (PR #10)** | | **23** |
+| `data/research/buyer-pain-pilot/buyer_pain_signals.json` | Public buyer-pain signals | Array of objects | 30 |
+| `data/research/buyer-pain-pilot/evidence_sources.json` | Cited primary discussion threads | Array of objects | 30 |
+| `data/research/buyer-pain-pilot/fact_evidence.json` | Claim-level audit records | Array of objects | 30 |
+| **Buyer-Pain Pilot Primary Subtotal** | **Buyer-Pain Pilot (PR #11)** | | **90** |
+| **TOTAL CORE RESEARCH RECORDS** | **34 Tabular Array Files** | | **992** |
+| `data/research/buyer-pain-pilot/recurrence_clusters.json` | Secondary analytical recurrence clusters | Key-value dictionary | 5 clusters + 5 unclustered structures |
+| **TOTAL RESEARCH ARTIFACTS** | **35 Total Research JSON Files** | | **997 (992 core + 5 clusters)** |
+
+---
+
+### 2.2 Reconciled Research Dataset Summary
+
+The table below reconciles row totals, column totals, and the canonical grand total across all core entity types:
+
+| Research Directory | Milestone / Cohort | Vendors | Products | Pricing Plans | Integrations | India Suitability | Evidence Sources | Fact Evidence | Adoption Signals | Buyer-Pain Signals | Cohort Total |
 |---|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| `data/research/batch-1/` | Batch 1 Manual Profiles (PR #9) | 5 | 5 | 44 | 19 | 5 | 25 | 150 | — | — | 253 |
-| `data/research/batch-2/` | Batch 2 Manual Profiles (PR #12) | 5 | 5 | 35 | 23 | 5 | 44 | 125 | — | — | 242 |
-| `data/research/batch-3/` | Batch 3 Manual Profiles (PR #14) | 3 | 3 | 17 | 15 | 3 | 13 | 71 | — | — | 125 |
-| `data/research/batch-5/` | Batch 5 Manual Profiles (PR #17) | 7 | 7 | 27 | 21 | 7 | 51 | 139 | — | — | 259 |
-| `data/research/public-signals-pilot/` | Public Adoption Signals (PR #10) | — | — | — | — | — | 7 | 8 | 8 | — | 23 |
-| `data/research/buyer-pain-pilot/` | Buyer-Pain Signals Pilot (PR #11) | — | — | — | — | — | 30 | 30 | — | 30 | 90 |
-| **Active Dataset Totals** | **Full Research Foundation** | **20** | **20** | **123** | **78** | **20** | **170** | **523** | **8** | **30** | **1,002** |
+| `data/research/batch-1/` | Batch 1 Manual Profiles (PR #9) | 5 | 5 | 44 | 19 | 5 | 25 | 150 | — | — | **253** |
+| `data/research/batch-2/` | Batch 2 Manual Profiles (PR #12) | 5 | 5 | 35 | 23 | 5 | 44 | 125 | — | — | **242** |
+| `data/research/batch-3/` | Batch 3 Manual Profiles (PR #14) | 3 | 3 | 17 | 15 | 3 | 13 | 71 | — | — | **125** |
+| `data/research/batch-5/` | Batch 5 Manual Profiles (PR #17) | 7 | 7 | 27 | 21 | 7 | 51 | 139 | — | — | **259** |
+| `data/research/public-signals-pilot/` | Public Adoption Signals (PR #10) | — | — | — | — | — | 7 | 8 | 8 | — | **23** |
+| `data/research/buyer-pain-pilot/` | Buyer-Pain Signals Pilot (PR #11) | — | — | — | — | — | 30 | 30 | — | 30 | **90** |
+| **CORE DATASET TOTALS** | **Canonical Record Foundation** | **20** | **20** | **123** | **78** | **20** | **170** | **523** | **8** | **30** | **992** |
 
-*(Note: In addition to the 30 individual buyer-pain signals, `data/research/buyer-pain-pilot/recurrence_clusters.json` structures 25 of the signals into 5 recurrence clusters alongside 5 unclustered observations).*
+*Reconciliation Methodology & Derivation Notes:*
+1. **Row Total Verification:** 253 + 242 + 125 + 259 + 23 + 90 = **992 core records**.
+2. **Column Total Verification:** 20 (Vendors) + 20 (Products) + 123 (Pricing Plans) + 78 (Integrations) + 20 (India Suitability) + 170 (Evidence Sources) + 523 (Fact Evidence) + 8 (Adoption Signals) + 30 (Buyer-Pain Signals) = **992 core records**.
+3. **Recurrence Clusters Accounting:** `data/research/buyer-pain-pilot/recurrence_clusters.json` is a distinct secondary synthesis file containing:
+   - `themes`: 5 recurrence cluster entities grouping 25 buyer-pain signals.
+   - `unclustered_observations`: 5 unclustered signal structures.
+   - `summary`: metadata dictionary.
+4. **Resolution of the Historical 1,002 Figure:** The 1,002 figure in prior draft reports arose from adding 992 core records + 5 cluster themes + 5 unclustered signal structures = 1,002 without disclosing that 10 records came from `recurrence_clusters.json`. The canonical primary record denominator is formally established as **992 core records**, and **997 total research artifacts** when including the 5 analytical recurrence cluster themes.
 
-### 2.2 Reconciliation with Phase 3A Architecture Audit
+---
+
+### 2.3 Reconciliation with Phase 3A Architecture Audit
 The record counts match the figures established in `docs/DATA_ARCHITECTURE_AUDIT.md` with zero deviations:
 - **Vendors:** 20 corporate entities across 4 product profiling batches (Batches 1, 2, 3, and 5).
 - **Products:** 20 software products across 6 canonical B2B GTM categories.
@@ -118,9 +196,29 @@ In accordance with `docs/SOURCE_REGISTER.md` v1.4.3, source permissions are eval
 
 ### 3.1 Master Register Scope (78 Registered Hostnames)
 
-An independent, row-by-row enumeration of all 78 registered hostnames in `docs/SOURCE_REGISTER.md` Section 6 produces two rigorous reconciliations:
+An independent, row-by-row enumeration of all registered hostnames in `docs/SOURCE_REGISTER.md` reveals an internal structural distinction:
+- **76 Detailed Hostname Profiles:** Sections 2 through 5 contain 76 detailed profile sections (63 Category A, 5 Category B, 4 Category C, 4 Category D).
+- **2 Approved Subdomain Mappings:** Section 1.4 defines two approved subdomain mappings (`docs.apollo.io` → `www.apollo.io` and `api.smartlead.ai` → `www.smartlead.ai`).
+- **78 Section 6 Registered Records:** Section 6 combines the 76 profile hostnames and the 2 mapped subdomains into 78 sequentially numbered records.
+- **Internal Text Discrepancy Disclosed:** The Source Register's Section 1.3 summary cites 65 Category A hostnames, while its Section 2 heading states 64, and its detailed profile subheadings count 63. The two subdomain mappings reconcile this difference (63 detailed profiles + 2 subdomains = 65 Category A hostnames in Section 6).
 
-#### A. Dimension 6 (Commercial Republication) Reconciliation by Category
+#### A1. Dimension 6 (Commercial Republication) Breakdown — 76 Detailed Hostname Profiles Only
+
+| Category Name | Restricted | Permission Required | Prohibited | Unknown | Allowed | Category Total |
+|---|:---:|:---:|:---:|:---:|:---:|:---:|
+| **Official Vendor** (Section 2, Profiles 2.1–2.63) | 48 | 12 | 0 | 3 | 0 | **63** |
+| **Adoption Signals** (Section 3, Profiles 3.1–3.5) | 5 | 0 | 0 | 0 | 0 | **5** |
+| **Buyer-Pain Signals** (Section 4, Profiles 4.1–4.3) | 3 | 0 | 0 | 0 | 0 | **3** |
+| **Tech Limitations** (Section 4, Profile 4.4: `github.com`) | 1 | 0 | 0 | 0 | 0 | **1** |
+| **Category Directory** (Section 5, Profiles 5.1–5.4) | 0 | 0 | 4 | 0 | 0 | **4** |
+| **DETAILED PROFILE TOTALS** | **57** | **12** | **4** | **3** | **0** | **76** |
+
+#### A2. Subdomain Mapping Inheritance & Section 6 Reconciled Totals (78 Hostnames)
+The two approved subdomain mappings defined in Section 1.4 map to parent profiles with the following Dimension 6 statuses:
+- `docs.apollo.io`: Mapped to `www.apollo.io` (Profile 2.2). Parent Profile 2.2 explicitly records Dimension 6 as **`Restricted`**. Section 6 (Row 3) explicitly tabulates `docs.apollo.io` as **`Restricted`**.
+- `api.smartlead.ai`: Mapped to `www.smartlead.ai` (Profile 2.3). Parent Profile 2.3 explicitly records Dimension 6 as **`Restricted`**. Section 6 (Row 5) explicitly tabulates `api.smartlead.ai` as **`Restricted`**.
+- **Inheritance Rule:** Section 1.4 establishes deterministic subdomain mappings under parent vendor governance. Because both parent profiles and Section 6 explicitly document Dimension 6 as `Restricted`, both subdomains inherit `Restricted` status.
+- Adding the 2 mapped subdomains (2 Restricted) to the 76 detailed profiles (57 Restricted) yields the complete 78-hostname Section 6 distribution:
 
 | Category Name | Restricted | Permission Required | Prohibited | Unknown | Allowed | Category Total |
 |---|:---:|:---:|:---:|:---:|:---:|:---:|
@@ -129,28 +227,28 @@ An independent, row-by-row enumeration of all 78 registered hostnames in `docs/S
 | **Buyer-Pain Signals** (Rows 15, 17, 18) | 3 | 0 | 0 | 0 | 0 | **3** |
 | **Tech Limitations** (Row 16: `github.com`) | 1 | 0 | 0 | 0 | 0 | **1** |
 | **Category Directory** (Rows 19–22) | 0 | 0 | 4 | 0 | 0 | **4** |
-| **REGISTER TOTALS** | **59** | **12** | **4** | **3** | **0** | **78** |
+| **REGISTER SECTION 6 TOTALS** | **59** | **12** | **4** | **3** | **0** | **78** |
 
-*Calculation Notes:*
-- Category subtotals sum exactly to 78 (65 + 5 + 3 + 1 + 4 = 78).
-- Dimension 6 status totals sum exactly to 78 (59 + 12 + 4 + 3 + 0 = 78).
-- 0 out of 78 registered hostnames (0.0%) permit commercial republication (`Allowed: 0`).
+*(Note: Under strict non-inheritance where subdomains are excluded from profile counts, the total is 57 Restricted across 76 profiles with 2 mapped subdomains categorized separately; in Section 6, the combined total is 59 Restricted across 78 registered records. Zero hostnames allow commercial republication).*
 
-#### B. Final Source Decision Reconciliation by Category
+#### B. Final Source Decision Reconciliation by Category (78 Hostnames)
 
 | Category Name | `approved_manual_only` | `permission_required` | `prohibited` | `unknown` | Category Total |
 |---|:---:|:---:|:---:|:---:|:---:|
-| **Official Vendor** | 62 | 0 | 0 | 3 | **65** |
-| **Adoption Signals** | 5 | 0 | 0 | 0 | **5** |
-| **Buyer-Pain Signals** | 2 | 1 | 0 | 0 | **3** |
-| **Tech Limitations** (`github.com`) | 0 | 1 | 0 | 0 | **1** |
-| **Category Directory** | 0 | 0 | 4 | 0 | **4** |
-| **REGISTER TOTALS** | **69** | **2** | **4** | **3** | **78** |
+| **Official Vendor** (63 profiles + 2 subdomains) | 62 | 0 | 0 | 3 | **65** |
+| **Adoption Signals** (5 profiles) | 5 | 0 | 0 | 0 | **5** |
+| **Buyer-Pain Signals** (3 profiles) | 2 | 1 | 0 | 0 | **3** |
+| **Tech Limitations** (1 profile: `github.com`) | 0 | 1 | 0 | 0 | **1** |
+| **Category Directory** (4 profiles) | 0 | 0 | 4 | 0 | **4** |
+| **REGISTER SECTION 6 TOTALS** | **69** | **2** | **4** | **3** | **78** |
 
 *Calculation Notes:*
-- The two hostnames with Final Source Decision `permission_required` are `www.reddit.com` (Row 18) and `github.com` (Row 16).
-- The three hostnames with Final Source Decision `unknown` are Rows 76–78 in the register.
-- The four hostnames with Final Source Decision `prohibited` are Rows 19–22 (`trustradius.com`, `g2.com`, `capterra.com`, `linkedin.com`).
+- Detailed Profiles subtotal for `approved_manual_only`: 60 (Official Vendor) + 5 (Adoption) + 2 (Buyer Pain) = 67 hostnames.
+- Mapped Subdomains: Section 1.4 explicitly designates both `docs.apollo.io` and `api.smartlead.ai` as `approved_manual_only` (2 hostnames).
+- Combined `approved_manual_only`: 67 + 2 = **69 hostnames**.
+- The two hostnames with Final Decision `permission_required` are `www.reddit.com` (Row 18) and `github.com` (Row 16).
+- The three hostnames with Final Decision `unknown` are Rows 76–78 in the register.
+- The four hostnames with Final Decision `prohibited` are Rows 19–22 (`trustradius.com`, `g2.com`, `capterra.com`, `linkedin.com`).
 - Decision totals sum exactly to 78 (69 + 2 + 4 + 3 = 78).
 
 ---
@@ -180,27 +278,74 @@ Cross-referencing the 170 cited source records across all six research directori
 | `unknown` | 0 (0.0%) | 0 (0.0%) | Zero sources cited from unassessed hostnames. |
 | **TOTALS** | **49 (100.0%)** | **170 (100.0%)** | **170 total cited source records.** |
 
-#### C. Full Enumeration of the 20 Sources with Decision `permission_required`
-- **`www.reddit.com` (Row 18 in register, Category: Buyer-Pain Signals):**
-  - Dimension 6: `Restricted`
-  - Final Source Decision: `permission_required`
-  - Cited by **12 source records** in `data/research/buyer-pain-pilot/evidence_sources.json` (`src_reddit_freshsales_limits`, `src_reddit_clay_pricing`, `src_reddit_instantly_warmup`, etc.).
-- **`github.com` (Row 16 in register, Category: Tech Limitations):**
-  - Dimension 6: `Restricted`
-  - Final Source Decision: `permission_required`
-  - Cited by **8 source records** in `data/research/buyer-pain-pilot/evidence_sources.json` (`src_github_issues_mixpanel`, `src_github_posthog_selfhost`, etc.).
-- **Subtotal:** 12 + 8 = **20 cited sources** across 2 distinct hostnames.
+---
 
-#### D. Full Enumeration of the 150 Sources with Decision `approved_manual_only`
-- **42 Official Vendor Hostnames:** Account for all **133 official vendor source records** across Batches 1, 2, 3, and 5 (e.g. `www.zoho.com`, `docs.apollo.io`, `api.smartlead.ai`, `customer.io`, `www.make.com`, `posthog.com`, `www.hubspot.com`, `www.amplitude.com`).
-- **3 Adoption Signals Hostnames:** Account for **7 source records** in `data/research/public-signals-pilot/evidence_sources.json` (`boards.greenhouse.io` [4 sources], `jobs.lever.co` [2 sources], `saasboomi.org` [1 source]).
-- **2 Buyer-Pain Signals Hostnames:** Account for **10 source records** in `data/research/buyer-pain-pilot/evidence_sources.json` (`community.hubspot.com` [5 sources], `news.ycombinator.com` [5 sources]).
-- **Subtotal:** 133 + 7 + 10 = **150 cited sources** across 47 distinct hostnames.
-- **Grand Total:** 150 + 20 = **170 cited sources** across 47 + 2 = **49 distinct hostnames**.
+### 3.3 Appendix: Comprehensive Enumeration of All 49 Distinct Cited Hostnames
+
+Every cited source record across `evidence_sources.json` in all six research cohorts was extracted using standard URL parsing (`new URL(exact_source_url).hostname`). The table below enumerates all 49 distinct cited hostnames, their cited source record counts (summing exactly to 170), their Source Register classification, their Dimension 6 status, and their hostname registration type:
+
+| # | Exact Hostname | Cited Records | Category | Final Source Decision | Dimension 6 (Commercial) | Hostname Type | Parent Hostname |
+|---|---|:---:|---|---|---|---|---|
+| 1 | `amplitude.com` | 3 | Official Vendor | `approved_manual_only` | Restricted | Detailed Profile | — |
+| 2 | `api-docs.zoominfo.com` | 1 | Official Vendor | `approved_manual_only` | Restricted | Detailed Profile | — |
+| 3 | `api.smartlead.ai` | 2 | Official Vendor | `approved_manual_only` | Restricted | Mapped Subdomain | `www.smartlead.ai` |
+| 4 | `apps.make.com` | 5 | Official Vendor | `approved_manual_only` | Restricted | Detailed Profile | — |
+| 5 | `boards.greenhouse.io` | 4 | Adoption Signals | `approved_manual_only` | Restricted | Detailed Profile | — |
+| 6 | `community.hubspot.com` | 5 | Buyer-Pain Signals | `approved_manual_only` | Restricted | Detailed Profile | — |
+| 7 | `customer.io` | 9 | Official Vendor | `approved_manual_only` | Restricted | Detailed Profile | — |
+| 8 | `developer.freshsales.io` | 1 | Official Vendor | `approved_manual_only` | Restricted | Detailed Profile | — |
+| 9 | `developer.instantly.ai` | 1 | Official Vendor | `approved_manual_only` | Restricted | Detailed Profile | — |
+| 10 | `developers.clay.com` | 1 | Official Vendor | `approved_manual_only` | Restricted | Detailed Profile | — |
+| 11 | `developers.hubspot.com` | 1 | Official Vendor | `approved_manual_only` | Restricted | Detailed Profile | — |
+| 12 | `developers.pipedrive.com` | 1 | Official Vendor | `approved_manual_only` | Restricted | Detailed Profile | — |
+| 13 | `docs.apollo.io` | 1 | Official Vendor | `approved_manual_only` | Restricted | Mapped Subdomain | `www.apollo.io` |
+| 14 | `docs.mixpanel.com` | 1 | Official Vendor | `approved_manual_only` | Restricted | Detailed Profile | — |
+| 15 | `docs.n8n.io` | 4 | Official Vendor | `approved_manual_only` | Restricted | Detailed Profile | — |
+| 16 | `docs.pabbly.com` | 1 | Official Vendor | `approved_manual_only` | Restricted | Detailed Profile | — |
+| 17 | `docs.workato.com` | 4 | Official Vendor | `approved_manual_only` | Restricted | Detailed Profile | — |
+| 18 | `docs.zapier.com` | 1 | Official Vendor | `approved_manual_only` | Restricted | Detailed Profile | — |
+| 19 | `github.com` | 8 | Tech Limitations | `permission_required` | Restricted | Detailed Profile | — |
+| 20 | `help.june.so` | 6 | Official Vendor | `approved_manual_only` | Restricted | Detailed Profile | — |
+| 21 | `help.zoho.com` | 2 | Official Vendor | `approved_manual_only` | Restricted | Detailed Profile | — |
+| 22 | `helpcenter.smartlead.ai` | 1 | Official Vendor | `approved_manual_only` | Restricted | Detailed Profile | — |
+| 23 | `instantly.ai` | 3 | Official Vendor | `approved_manual_only` | Restricted | Detailed Profile | — |
+| 24 | `jobs.lever.co` | 2 | Adoption Signals | `approved_manual_only` | Restricted | Detailed Profile | — |
+| 25 | `knowledge.apollo.io` | 3 | Official Vendor | `approved_manual_only` | Restricted | Detailed Profile | — |
+| 26 | `legal.hubspot.com` | 2 | Official Vendor | `approved_manual_only` | Restricted | Detailed Profile | — |
+| 27 | `mixpanel.com` | 3 | Official Vendor | `approved_manual_only` | Restricted | Detailed Profile | — |
+| 28 | `n8n.io` | 3 | Official Vendor | `approved_manual_only` | Restricted | Detailed Profile | — |
+| 29 | `news.ycombinator.com` | 5 | Buyer-Pain Signals | `approved_manual_only` | Restricted | Detailed Profile | — |
+| 30 | `platform.zapier.com` | 1 | Official Vendor | `approved_manual_only` | Restricted | Detailed Profile | — |
+| 31 | `plausible.io` | 6 | Official Vendor | `approved_manual_only` | Restricted | Detailed Profile | — |
+| 32 | `posthog.com` | 9 | Official Vendor | `approved_manual_only` | Restricted | Detailed Profile | — |
+| 33 | `saasboomi.org` | 1 | Adoption Signals | `approved_manual_only` | Restricted | Detailed Profile | — |
+| 34 | `university.clay.com` | 1 | Official Vendor | `approved_manual_only` | Restricted | Detailed Profile | — |
+| 35 | `www.amplitude.com` | 4 | Official Vendor | `approved_manual_only` | Restricted | Detailed Profile | — |
+| 36 | `www.apollo.io` | 3 | Official Vendor | `approved_manual_only` | Restricted | Detailed Profile | — |
+| 37 | `www.clay.com` | 5 | Official Vendor | `approved_manual_only` | Restricted | Detailed Profile | — |
+| 38 | `www.freshworks.com` | 4 | Official Vendor | `approved_manual_only` | Restricted | Detailed Profile | — |
+| 39 | `www.hubspot.com` | 2 | Official Vendor | `approved_manual_only` | Restricted | Detailed Profile | — |
+| 40 | `www.june.so` | 1 | Official Vendor | `approved_manual_only` | Restricted | Detailed Profile | — |
+| 41 | `www.make.com` | 4 | Official Vendor | `approved_manual_only` | Restricted | Detailed Profile | — |
+| 42 | `www.pabbly.com` | 4 | Official Vendor | `approved_manual_only` | Restricted | Detailed Profile | — |
+| 43 | `www.pipedrive.com` | 3 | Official Vendor | `approved_manual_only` | Restricted | Detailed Profile | — |
+| 44 | `www.reddit.com` | 12 | Buyer-Pain Signals | `permission_required` | Restricted | Detailed Profile | — |
+| 45 | `www.smartlead.ai` | 4 | Official Vendor | `approved_manual_only` | Restricted | Detailed Profile | — |
+| 46 | `www.workato.com` | 3 | Official Vendor | `approved_manual_only` | Restricted | Detailed Profile | — |
+| 47 | `www.zoho.com` | 10 | Official Vendor | `approved_manual_only` | Restricted | Detailed Profile | — |
+| 48 | `www.zoominfo.com` | 3 | Official Vendor | `approved_manual_only` | Restricted | Detailed Profile | — |
+| 49 | `zapier.com` | 6 | Official Vendor | `approved_manual_only` | Restricted | Detailed Profile | — |
+| **TOTALS** | **49 Distinct Hostnames** | **170** | — | **47 `manual`, 2 `perm_req`** | **49 Restricted (100%)** | **47 Profiles, 2 Subdomains** | — |
+
+*Appendix Table Verification:*
+- Exactly 49 distinct hostnames cited across all 170 source records.
+- 100% of cited hostnames match URL-parsed hostnames from `exact_source_url` with zero discrepancies.
+- Source records sum exactly to 170 (133 official vendor + 7 adoption signals + 30 buyer-pain discussions).
+- Subdomains `docs.apollo.io` (1 record) and `api.smartlead.ai` (2 records) are explicitly identified as mapped subdomains under parent profiles `www.apollo.io` and `www.smartlead.ai`.
 
 ---
 
-### 3.3 The Core Governance Boundaries & Editorial Synthesis Policy
+### 3.4 The Core Governance Boundaries & Editorial Synthesis Policy
 
 The audit re-enforces six fundamental governance rules:
 1. **`approved_manual_only` is NOT republication permission:** It authorizes a human researcher to view a public webpage in a standard browser. It grants zero downstream distribution rights.
@@ -273,7 +418,7 @@ The matrix classifies each field under the five canonical publication eligibilit
 | `annual_commitment` | Mandatory annual contract flag | 123 records | 109/123 | Restricted | `unknown` | Commercial terms fact. Currently unapproved. |
 | `tax_treatment` | Documented tax/GST inclusion | 123 records | 109/123 | Restricted | `unknown` | Sourced from pricing disclosures. Currently unapproved. |
 | `pricing_status` | `Publicly listed` vs `Custom` | 123 records | 14/123 (Quote plans) | Restricted | `unknown` | Verification state attribute. Plans with `Requires verification` withheld. Currently unapproved. |
-| `pricing_source` | Foreign key referencing source | 123 records | 123/123 (100.0%) | Restricted | `internal_only` | Internal source ID link. Must be excluded from public payloads. |
+| `pricing_source` | External source documentation URL | 123 records | 123/123 (100.0%) | Restricted | `internal_only` | Direct evidence URL resolving to registered sources. Excluded from public payloads. |
 | `verification_date` | Date price was audited | 123 records | 123/123 (100.0%) | Restricted | `unknown` | Audit metadata field; publishable only under independent field-level authorization. |
 
 ### 4.4 Integration Fields (`integrations.json`)
@@ -450,7 +595,7 @@ Based on the audit findings, the Phase 3B implementation must adhere to the foll
 │                            ▼                                           │
 │   BUILD-TIME SANITIZER SCRIPT                                          │
 │   scripts/build_catalogue_dataset.ts                                   │
-│   1. Validates 100% referential integrity                              │
+│   1. Validates 100% referential integrity across 992 core records      │
 │   2. Normalizes historical batch schema drift                          │
 │   3. Strips internal keys: evidence_excerpt, notes, source_section,    │
 │      pricing_source, evidence_references, candidate_id                 │
@@ -496,7 +641,7 @@ The sanitizer must enforce deterministic handling for partially cleared entities
 
 ### Recommendation 3: Join Resolution Order in Build-Time Sanitizer
 The sanitizer (`scripts/build_catalogue_dataset.ts`) must execute in five deterministic stages:
-1. **Load & Validate:** Load all batch files; assert 100% foreign key validity and zero broken references.
+1. **Load & Validate:** Load all batch files; assert 100% foreign key validity and zero broken references across all 992 core records.
 2. **Schema Normalization:** Apply the property mapping rules from Section 5 to unify historical batch schemas.
 3. **Manifest Validation:** Validate the governance clearance manifest schema. Fail the build if malformed.
 4. **Allowlist Filtering (Default-Deny):** For each entity, evaluate whether it and its specific fields are explicitly approved in the governance configuration. Any entity or field not listed is dropped.
@@ -534,7 +679,7 @@ Phase 3B must implement automated test suites enforcing all seven security gates
 
 ## 8. Recommended Next Implementation Task
 
-With this remediated preflight audit complete, the immediate next implementation task is:
+With this fully reconciled preflight audit complete, the immediate next implementation task is:
 
 **Phase 3B: Data Sanitization, Normalization, Security Gates and Domain Typing**
 1. Define canonical TypeScript domain interfaces in `src/types/catalogue.ts`.
