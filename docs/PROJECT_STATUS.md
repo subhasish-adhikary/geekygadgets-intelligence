@@ -52,9 +52,9 @@
 
 ## B. Current Project Snapshot
 
-- **Current `main` Branch SHA:** `cfbb2632fd19a358aede7b359d531fe0cc98c6d9`
-- **Last Verified Update:** 18 November 2026, 21:35 IST (Phase 2 Batch 5 Post-Merge Status Reconciliation; 20 of 30 products profiled [66.7%]; 27 pricing plans, 21 integrations, 7 India suitability records, 51 evidence sources across 13 hostnames, 139 fact claims; 235/235 regression tests passed)
-- **Current Phase & Milestone:** Phase 1 Exit Activities & Post-Batch 5 Data Architecture Planning
+- **Current `main` Branch SHA:** `709ff09bc76c32c8db5d0ce548804e8df31b2ab7`
+- **Last Verified Update:** 18 November 2026, 23:35 IST (Phase 3A Data Architecture Audit Merge & Governance Reconciliation; PR #19 merged via commit `709ff09`; 20 of 30 products profiled [66.7%]; 123 pricing plans, 78 integration records, 20 India suitability records, 170 evidence sources, 523 fact evidence records, 8 public technology signals, 30 buyer-pain signals; 235/235 regression tests passed, 27 Vitest unit/smoke tests passed)
+- **Current Phase & Milestone:** Phase 3A Completed — Phase 3B Planned (Data Sanitization, Normalization, Security Gates and Domain Typing)
 - **Status Classification Legend:**
   - `Completed and merged` — Fully implemented, peer-reviewed, CI-passed, and merged into `main`.
   - `Implemented, awaiting review` — Fully coded, tested, CI-passed, and submitted via an open Pull Request.
@@ -75,17 +75,20 @@
   - Phase 2 Post-Batch 3 Status Reconciliation — `Completed and merged` (PR #15, commit `2932ae5`)
   - Phase 2 Batch 4: Source Eligibility & Legal Scope Review — `Completed and merged` (PR #16, commit `8813662`)
   - Phase 2 Batch 5: Manual Product Profiles (7 products) — `Completed and merged` (PR #17, commit `cfbb263`)
+  - Phase 2 Post-PR #17 Merge Status Reconciliation — `Completed and merged` (PR #18, commit `78d71af`)
+  - Phase 3A: Data Architecture Audit & Software Catalogue Technical Discovery — `Completed and merged` (PR #19, commit `709ff09`, deliverable `docs/DATA_ARCHITECTURE_AUDIT.md`)
+  - Phase 3B: Data Sanitization, Normalization, Security Gates and Domain Typing — `Planned`
   - Phase 1 Exit Activities (Evidence Map, Practitioner Feedback, Concierge Validation) — `Planned`
   - Phase 2 Batch 4 Manual Profiles (2 conditional candidates: Lemlist, ActiveCampaign) — `Planned` (Pending Steering Committee Approval)
 - **Active Branch & PR:**
-  - Branch: `chore/post-pr17-merge-reconciliation`
-  - Pull Request: Post-Merge Governance Reconciliation PR (pending submission)
-  - Worktree Path: `C:\Users\subh9\Downloads\geekygadgets\geekygadgets-intelligence-post-pr17`
+  - Branch: `chore/post-pr19-merge-reconciliation`
+  - Pull Request: `docs(project): reconcile Phase 3A completion and Phase 3B handover` (PR pending submission)
+  - Worktree Path: `C:\Users\subh9\Downloads\geekygadgets\geekygadgets-intelligence-phase-3a-reconcile`
   - Status: `In progress`
 - **Latest Verified CI & Deployment Status:**
-  - PR #17 merged into `main` at `cfbb263` after passing all GitHub Actions checks and Vercel production preview.
-  - Main Branch Post-Merge CI Run on `cfbb263`: **SUCCESS** (GitHub Actions run #44143130479, 1m 35s).
-  - Vercel Production Deployment on `cfbb263`: **SUCCESS** (`https://vercel.com/logicalnerds-9435s-projects/geekygadgets-intelligence/CPQiD4bx4mg7bZ6GCRvikDf9YfkV`).
+  - PR #19 merged into `main` at `709ff09` after passing all GitHub Actions checks (PR-head run #149, run ID #44364400357, commit `21678df`) and Vercel preview checks.
+  - Main Branch Post-Merge CI Run on `709ff09`: **SUCCESS** (GitHub Actions run #150, run ID #44365850366, 1m 53s).
+  - Vercel Production Deployment on `709ff09`: **SUCCESS** (`https://vercel.com/logicalnerds-9435s-projects/geekygadgets-intelligence/JCYjJmu1TTPo94NKSdWqCmD7rtV7`, status: "Deployment has completed").
   - All 235 regression tests passing (Batch 1: 22, Batch 2: 52, Batch 3: 35, Batch 5: 51, Public Signals: 27, Buyer Pain: 48); codebase lint, strict typecheck, Vitest unit suite (27 tests across 9 files), and Turbopack build all green.
 - **Current Product Profile Coverage:** **20 / 30 products (66.7%)**
   - Profiled: **20 products** (`Freshsales` [`cand_crm_003`], `Clay` [`cand_pro_002`], `Instantly` [`cand_out_002`], `Pabbly Connect` [`cand_wrk_004`], `Mixpanel` [`cand_ana_002`], `Zoho CRM` [`cand_crm_001`], `Apollo.io` [`cand_pro_001`], `Smartlead.ai` [`cand_out_001`], `Customer.io` [`cand_mkt_001`], `Make` [`cand_wrk_001`], `HubSpot CRM` [`cand_crm_002`], `Pipedrive` [`cand_crm_005`], `ZoomInfo` [`cand_pro_005`], `Zapier` [`cand_wrk_002`], `n8n` [`cand_wrk_003`], `Workato` [`cand_wrk_005`], `PostHog` [`cand_ana_001`], `Amplitude` [`cand_ana_003`], `Plausible Analytics` [`cand_ana_004`], `June.so` [`cand_ana_005`])
@@ -94,13 +97,17 @@
   - Legally Gated Candidates: **1 product** (`Brevo` [`cand_mkt_003`] — Terms of Use Section 5.4/8.2 restrictions)
   - Total Universe: 20 + 2 + 7 + 1 = 30 products (100.0%)
 - **Immediate Next Action:**
-  1. Complete Phase 1 exit activities.
-  2. Produce the India B2B SaaS GTM Stack and Software Evidence Map.
-  3. Conduct practitioner feedback and concierge validation.
-  4. Record evidence gaps, maintenance costs, and a proceed/narrow/pause decision.
-  5. Begin the data architecture and Software Catalogue MVP planning.
-  6. Await Steering Committee review and authorization regarding Batch 4 conditional profiling (`Lemlist`, `ActiveCampaign`).
-  7. Maintain administrative factual-storage holds on `LeadSquared`, `Lusha`, `Hunter.io`, `Saleshandy`, `Outreach`, `WebEngage`, and `Factors.ai`, and legal gate on `Brevo`.
+  1. Handover to Phase 3B: Data Sanitization, Normalization, Security Gates and Domain Typing.
+  2. Implement canonical TypeScript domain interfaces in `src/types/catalogue.ts`.
+  3. Implement build-time sanitization script at `scripts/build_catalogue_dataset.ts`.
+  4. Normalize schemas across Batches 1, 2, 3, and 5 into unified catalogue JSON files in `src/data/catalogue/`.
+  5. Enforce explicit field-level publication allowlists with default-deny policy.
+  6. Implement 7 mandatory Phase 3B security acceptance gates (allowlist tests, rejection tests for `internal_only`/`restricted`/`permission_required`/`unknown`, missing source reference rejection, missing commercial republication permission rejection, leakage prevention tests, production artifact scans, and sentinel string tests).
+  7. Implement typed data access functions in `src/lib/data/catalogue.ts`.
+  8. Add root `src/app/error.tsx` and `src/app/loading.tsx`.
+  9. Add reproducible repository-level dataset count and foreign-key audit utility.
+  10. Maintain administrative factual-storage holds on 7 products (`LeadSquared`, `Lusha`, `Hunter.io`, `Saleshandy`, `Outreach`, `WebEngage`, `Factors.ai`), 2 conditional candidates in Batch 4 (`Lemlist`, `ActiveCampaign`), and legal gate on `Brevo`.
+  11. Enforce critical publication rule: Do not infer publication eligibility from product existence, source access, factual storage permission, or claim verification. The 523 fact evidence records and 38 signal records remain internal-only unless explicit eligibility decisions change through approved governance.
 
 ---
 
@@ -306,23 +313,31 @@ In accordance with [`docs/SOURCE_REGISTER.md`](./SOURCE_REGISTER.md) v1.4.3, all
 
 ---
 
-## F. Current Phase & Active Execution: Phase 1 Exit Activities & Post-Batch 5 Data Architecture Planning
+## F. Current Phase & Active Execution: Phase 3A Completed — Phase 3B Data Sanitization, Normalization, Security Gates & Domain Typing Planned
 
-- **Milestone:** Phase 1 Exit Activities & Post-Batch 5 Data Architecture Planning
-- **Branch:** `chore/post-pr17-merge-reconciliation`
-- **Pull Request:** Post-Merge Governance Reconciliation PR (pending submission)
-- **Status:** `In progress`
+- **Milestone:** Phase 3A Completed — Phase 3B Planned (Data Sanitization, Normalization, Security Gates and Domain Typing)
+- **Branch:** `chore/post-pr19-merge-reconciliation`
+- **Pull Request:** Post-PR #19 Merge Reconciliation PR (pending submission)
+- **Status:** `In progress` (Governance reconciliation); Phase 3B remains `Planned` (work has not yet started)
 - **Scope & Objectives:**
-  1. Reconcile all project documentation with merged PR #17 (commit `cfbb263`).
-  2. Complete Phase 1 exit activities: produce India B2B SaaS GTM Stack & Software Evidence Map.
-  3. Conduct practitioner feedback and concierge stack validation sessions.
-  4. Record evidence gaps, data maintenance costs, and proceed/narrow/pause decisions.
-  5. Begin planning data architecture and Software Catalogue MVP schemas.
-  6. Finalize 30-product candidate universe state: 20 profiled (66.7%), 2 conditional in Batch 4 (6.7%), 7 administrative holds (23.3%), 1 gated (3.3%). Total: 30 products (100.0%).
+  1. Reconcile all project documentation with merged PR #19 (merge commit `709ff09bc76c32c8db5d0ce548804e8df31b2ab7`).
+  2. Document Phase 3A completion: delivered comprehensive Next.js 16 application and research data architecture audit in [`docs/DATA_ARCHITECTURE_AUDIT.md`](./DATA_ARCHITECTURE_AUDIT.md), established build-time static JSON module architecture (Option 1), codified canonical 5-state publication taxonomy (`approved_for_publication`, `internal_only`, `permission_required`, `restricted`, `unknown`), and established default-deny publication contract.
+  3. Formalize Phase 3B handover scope and technical implementation sequence:
+     - Canonical TypeScript domain interfaces in `src/types/catalogue.ts`
+     - Build-time sanitization script at `scripts/build_catalogue_dataset.ts`
+     - Historical batch schema normalization across Batches 1, 2, 3, and 5 into static JSON modules in `src/data/catalogue/`
+     - Explicit field-level publication allowlists and default-deny behaviour
+     - Seven mandatory security acceptance gates (release blockers)
+     - Typed data access functions in `src/lib/data/catalogue.ts`
+     - Root `src/app/error.tsx` and `src/app/loading.tsx`
+     - Reproducible repository-level dataset count and foreign-key audit utility
+  4. Enforce strict publication rule: Do not infer publication eligibility from product existence, source access, factual storage permission, or claim verification. The 523 fact evidence records and 38 signal records remain internal-only unless explicit eligibility decisions change through approved governance.
+  5. Maintain 30-product candidate universe governance: 20 profiled (66.7%), 2 conditional in Batch 4 (6.7%), 7 administrative holds (23.3%), 1 gated (3.3%). Total: 30 products (100.0%).
 - **Verification Baseline:**
-  - Base commit `cfbb263` (PR #17 merge) verified clean on `main`.
+  - Base commit `709ff09` (PR #19 merge) verified clean on `main`.
   - All 235 regression tests passing (Batch 1: 22, Batch 2: 52, Batch 3: 35, Batch 5: 51, Public Signals: 27, Buyer Pain: 48).
-  - Codebase lint, strict typecheck, Vitest unit suite (27 tests across 9 files), and Next.js Turbopack build all green on `main` (CI run #44143130479).
+  - Codebase lint, strict typecheck, Vitest unit suite (27 tests across 9 files), and Next.js Turbopack build all green on `main` (CI push run #150, run ID #44365850366).
+  - Vercel production deployment verified successful on `709ff09`.
 
 ---
 
@@ -367,9 +382,16 @@ In accordance with [`docs/SOURCE_REGISTER.md`](./SOURCE_REGISTER.md) v1.4.3, all
 - **Exit Criteria:** 30 usable, verified product records with source and verification metadata.
 
 ### Phase 3: Catalogue and Comparison MVP
-- **Objective:** Build public browsing, search, filtering, and side-by-side comparison interfaces for the 30 products.
-- **Pending Work:** Search/filters, structured profile pages, side-by-side comparison matrix, evidence display modals, accessibility audit, analytics instrumentation.
-- **Exit Criteria:** A user can discover, inspect, and compare the initial products.
+- **Objective:** Build public browsing, search, filtering, and side-by-side comparison interfaces for the 30 products without leaking internal research evidence or unverified attributes.
+- **Completed Work:**
+  - Phase 3A: Data Architecture Audit & Software Catalogue Technical Discovery (`Completed and merged` in PR #19, commit `709ff09bc76c32c8db5d0ce548804e8df31b2ab7`; deliverable [`docs/DATA_ARCHITECTURE_AUDIT.md`](./DATA_ARCHITECTURE_AUDIT.md)).
+- **Planned Work (Implementation Sequence):**
+  - Phase 3B: Data Sanitization, Normalization, Security Gates & Domain Typing (`Planned`).
+  - Phase 3C: Software Catalogue Index (`/software`) (`Planned`).
+  - Phase 3D: Product Profile Detail Page (`/software/[slug]`) (`Planned`).
+  - Phase 3E: Product Comparison Engine (`/compare`) (`Planned`).
+  - Phase 3F: Verification, Accessibility and CI Sign-Off (`Planned`).
+- **Exit Criteria:** A user can discover, inspect, and compare the initial products without leaking internal research records or unverified attributes.
 
 ### Phase 4: GTM Stack Builder
 - **Objective:** Implement deterministic, rules-based recommendation engine for GTM stacks based on user business context and constraints.
@@ -480,7 +502,8 @@ In accordance with [`docs/SOURCE_REGISTER.md`](./SOURCE_REGISTER.md) v1.4.3, all
 | 16 Nov 2026, 22:45 | Phase 2 Batch 5: Final Evidence & Governance Reconciliation | Resolved June Inc. vs June Technology Inc. corporate identity; audited 52 generic source_section anchors (34 discrete subsections, 18 page-level fallbacks); expanded Batch 5 regression suite to 51 tests; reconciled documentation metrics across all docs | `data/research/batch-5/*`, `scripts/*batch_5*`, `docs/*` | All 235 regression tests passed (51 Batch 5 tests, 22 Batch 1, 52 Batch 2, 35 Batch 3, 27 Public Signals, 48 Buyer Pain), lint clean, typecheck green, Vitest (27 tests), Next.js build green (CI runs #43915733392, #43915745794 passed) | `238a839` | PR #17 | Implemented, awaiting review | Vercel preview green | Complete documentation consistency closure |
 | 17 Nov 2026, 23:06 | Phase 2 Batch 5: Documentation Consistency Closure | Reconciled stale test count references across docs/PROJECT_STATUS.md (lines 88, 313, 319) and docs/PHASE_2_BATCH_5_MANUAL_PRODUCT_PROFILES.md (QA section); preserved historical 223/46-test milestones while recording verified 235-test (51 Batch 5) baseline | `docs/PROJECT_STATUS.md`, `docs/PHASE_2_BATCH_5_MANUAL_PRODUCT_PROFILES.md` | All 235 regression tests passed (Batch 1: 22, Batch 2: 52, Batch 3: 35, Batch 5: 51, Public Signals: 27, Buyer Pain: 48), Vitest (27 tests), lint clean, typecheck green, build green | `61ccb8f` | PR #17 | Implemented, awaiting review | Vercel preview green (CI #44138966031, #44138977757) | Await PR review and merge approval |
 | 17 Nov 2026, 23:30 | Phase 2 Batch 5: Merge & Production Deployment | Merged PR #17 into `main` via merge commit `cfbb263`; delivers 7 verified manual profiles in Workflow Automation & Analytics (Zapier, n8n, Workato, PostHog, Amplitude, Plausible Analytics, June.so); 27 plans, 21 integrations, 7 India suitability records, 51 sources, 139 fact claims; 20/30 universe profiled (66.7%) | `data/research/batch-5/*`, `scripts/*batch_5*`, `docs/*` | All 235 regression tests passed, Vitest (27 tests), lint clean, typecheck green, production build green (CI #44143130479) | `cfbb263` | PR #17 | Merged | Vercel production green | Reconcile post-merge governance docs |
-| 18 Nov 2026, 21:35 | Post-Batch 5 Merge Status Reconciliation | Reconciled project status, roadmap, README, and PR #17 description with merged Batch 5 state (commit `cfbb263`); updated active milestone to Phase 1 exit activities and Software Catalogue MVP data architecture planning | `docs/PROJECT_STATUS.md`, `docs/ROADMAP.md`, `README.md` | All 235 regression tests passed, Vitest (27 tests), lint clean, typecheck green, build green | HEAD | PR pending | In progress | Vercel preview pending | Submit post-merge reconciliation PR |
+| 18 Nov 2026, 21:35 | Post-Batch 5 Merge Status Reconciliation | Reconciled project status, roadmap, README, and PR #17 description with merged Batch 5 state (commit `cfbb263`); updated active milestone to Phase 1 exit activities and Software Catalogue MVP data architecture planning | `docs/PROJECT_STATUS.md`, `docs/ROADMAP.md`, `README.md` | All 235 regression tests passed, Vitest (27 tests), lint clean, typecheck green, build green | `744d828` | PR #18 | Merged | Vercel production green (commit `78d71af`) | Advance to Phase 3A Data Architecture Audit |
+| 18 Nov 2026, 23:35 | Phase 3A: Data Architecture Audit | Technical audit of Next.js 16 app and research data architecture; established build-time static JSON module pattern (Option 1), codified canonical 5-state publication taxonomy, decoupled verification from publication clearance, and defined 7 mandatory Phase 3B security test gates; deliverable `docs/DATA_ARCHITECTURE_AUDIT.md` | `docs/DATA_ARCHITECTURE_AUDIT.md` | All 235 regression tests passed, Vitest (27 tests), lint clean, typecheck green, build green (PR run #149, #44364400357; merge push run #150, #44365850366) | `709ff09` | PR #19 | Merged | Vercel production green | Phase 3B implementation |
 
 ---
 

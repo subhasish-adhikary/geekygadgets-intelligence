@@ -52,14 +52,30 @@ Dates are planning targets, not delivery guarantees.
 
 ## Phase 3: Catalogue and comparison MVP
 **Target:** 9–22 December
-- [ ] Build catalogue search and filters.
-- [ ] Build structured product profiles.
-- [ ] Build side-by-side comparison.
-- [ ] Add pricing basis and evidence display.
-- [ ] Add responsive and accessibility QA.
-- [ ] Add product analytics events.
+- [x] Phase 3A: Data Architecture Audit and Software Catalogue Technical Discovery (Completed via PR #19, merge commit `709ff09bc76c32c8db5d0ce548804e8df31b2ab7`; deliverable `docs/DATA_ARCHITECTURE_AUDIT.md`; evaluated 4 architecture options, selected Option 1 build-time static JSON modules, codified canonical 5-state publication taxonomy, decoupled verification from publication clearance, and defined 7 mandatory Phase 3B security test gates).
+- [ ] Phase 3B: Data Sanitization, Normalization, Security Gates and Domain Typing (Next planned milestone):
+  - [ ] Canonical TypeScript domain interfaces in `src/types/catalogue.ts`.
+  - [ ] Build-time sanitization script at `scripts/build_catalogue_dataset.ts`.
+  - [ ] Schema normalization across historical research batches (Batches 1, 2, 3, and 5) into clean static JSON in `src/data/catalogue/`.
+  - [ ] Explicit field-level publication allowlists with default-deny behavior.
+  - [ ] Seven mandatory security acceptance gates (release blockers):
+    1. Sanitizer allowlist tests (unit tests verifying only allowlisted fields enter public datasets).
+    2. Rejection tests for `internal_only`, `restricted`, `permission_required`, and `unknown` publication states.
+    3. Missing source reference rejection tests.
+    4. Missing commercial republication permission rejection tests.
+    5. Leakage prevention tests asserting absence of `evidence_excerpt`, `notes`, and researcher annotations across public JSON, static HTML, RSC payloads, and client JS chunks.
+    6. Production artifact scans across `.next/` build outputs.
+    7. Sentinel string tests proving internal fixture tokens do not appear in build artifacts.
+  - [ ] Typed data access functions in `src/lib/data/catalogue.ts`.
+  - [ ] Root `src/app/error.tsx` and `src/app/loading.tsx`.
+  - [ ] Reproducible repository-level dataset count and foreign-key audit utility.
+  - *Critical Publication Rule:* Do not infer publication eligibility from product existence, source access, factual storage permission, or claim verification. The 523 fact evidence records and 38 signal records remain internal-only unless explicit eligibility decisions change through approved governance.
+- [ ] Phase 3C: Software Catalogue Index (`/software` search, category filter tabs, starting price indicators, India suitability badges).
+- [ ] Phase 3D: Product Profile Detail Page (`/software/[slug]` hero header, primary use cases, structured pricing table, verified integrations list, India-market operational evaluation card).
+- [ ] Phase 3E: Product Comparison Engine (`/compare` side-by-side product selector, normalized evaluation matrix, listed-currency pricing comparison, integration overlap, India suitability comparison).
+- [ ] Phase 3F: Verification, Accessibility and CI Sign-Off (WCAG AA accessibility audit, responsive QA, production artifact scans, end-to-end regression validation).
 
-**Exit:** A user can discover, inspect, and compare the initial products.
+**Exit:** A user can discover, inspect, and compare the initial products without leaking internal research evidence or unverified attributes.
 
 ## Phase 4: Stack Builder
 **Target:** 23 December–5 January
