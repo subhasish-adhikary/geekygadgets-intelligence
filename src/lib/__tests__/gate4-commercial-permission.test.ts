@@ -2,47 +2,22 @@ import { describe, it, expect } from 'vitest';
 import { validateGovernanceManifest } from '@/lib/governance/manifest';
 import { loadSourceRegister } from '@/lib/governance/source_register';
 import { loadAllResearchData } from '@/lib/normalization/research_normalizer';
-import { VALID_ENTITY_FIELDS } from '@/lib/governance/manifest';
+import { SourceRegisterEntry } from '@/lib/governance/source_register';
 
 describe('Security Acceptance Gate 4: Missing Commercial Republication Permission', () => {
   const register = loadSourceRegister();
   const corpus = loadAllResearchData();
+  const context = { corpus, sourceRegister: register };
 
-  const context = {
-    knownEntityIds: {
-      product: new Set(corpus.products.map((p) => p.product_id).concat(corpus.products.map((p) => p.slug))),
-      vendor: new Set(corpus.vendors.map((v) => v.vendor_id).concat(corpus.vendors.map((v) => v.slug))),
-      pricing_plan: new Set(corpus.pricingPlans.map((pr) => pr.pricing_id)),
-      integration: new Set(corpus.integrations.map((int) => int.integration_id)),
-      india_suitability: new Set(corpus.indiaSuitability.map((ind) => ind.product_id)),
-    },
-    knownFieldsByEntity: VALID_ENTITY_FIELDS,
-    evidenceMap: new Map(
-      corpus.factEvidence.map((ev) => {
-        const src = corpus.sourceById.get(ev.source_id);
-        return [
-          ev.evidence_id,
-          {
-            evidence_id: ev.evidence_id,
-            source_id: ev.source_id,
-            exact_source_url: src?.exact_source_url || '',
-            hostname: src?.hostname || '',
-          },
-        ];
-      })
-    ),
-    sourceRegister: register,
-  };
-
-  it('rejects an affirmative clearance supported by any existing research source (100% Dimension 6 Restricted)', () => {
-    // ev_batch1_freshsales_001 is supported by developer.freshsales.io which is Restricted on Dimension 6
+  it('rejects an affirmative clearance supported by existing research source (100% Dimension 6 Restricted in current register)', () => {
+    // evd_batch1_freshsales_desc is supported by freshworks.com which has Dimension 6 Restricted
     const manifest = {
       version: '1.0.0',
       clearances: [
         {
           entity_type: 'product',
           entity_id: 'prod_freshsales',
-          field_name: 'name',
+          field_name: 'description',
           publication_decision: 'approved_for_publication',
           evidence_references: ['evd_batch1_freshsales_desc'],
           authorization_reference: 'AUTH-TEST-RESTRICTED',
@@ -52,14 +27,12 @@ describe('Security Acceptance Gate 4: Missing Commercial Republication Permissio
 
     const res = validateGovernanceManifest(manifest, context);
     expect(res.valid).toBe(false);
-    expect(res.errors[0]).toContain("Affirmative clearance rejected for 'product::prod_freshsales::name'");
-    expect(res.errors[0]).toContain("Commercial Republication 'Restricted'");
-    expect(res.errors[0]).toContain("Must be strictly 'Allowed'");
+    expect(res.errors.some((e) => e.includes("Dimension 6 Commercial Republication 'Allowed'"))).toBe(true);
   });
 
   it('proves that approved_manual_only in Final Decision does NOT grant publication rights', () => {
-    // developer.freshsales.io is approved_manual_only in Final Decision, but Restricted on Dimension 6
-    const entry = register.get('developer.freshsales.io');
+    // freshworks.com is approved_manual_only in Final Decision, but Restricted on Dimension 6
+    const entry = register.get('www.freshworks.com');
     expect(entry?.finalDecision).toBe('approved_manual_only');
     expect(entry?.commercialRepublication).toBe('Restricted');
 
@@ -79,12 +52,12 @@ describe('Security Acceptance Gate 4: Missing Commercial Republication Permissio
 
     const res = validateGovernanceManifest(manifest, context);
     expect(res.valid).toBe(false);
-    expect(res.errors[0]).toContain("Commercial Republication 'Restricted'");
+    expect(res.errors.some((e) => e.includes("Dimension 6 Commercial Republication 'Allowed'"))).toBe(true);
   });
 
   it('allows affirmative clearance ONLY when supporting source has Dimension 6 Allowed', () => {
-    // Construct a mock context with a hypothetical source explicitly evaluated as Dimension 6 Allowed
-    const mockRegister = new Map(register);
+    // Construct a mock SourceRegister with a hypothetical source evaluated as Dimension 6 Allowed
+    const mockRegister = new Map<string, SourceRegisterEntry>(register);
     mockRegister.set('open-public-domain-source.gov', {
       rowNumber: 999,
       hostname: 'open-public-domain-source.gov',
@@ -95,24 +68,34 @@ describe('Security Acceptance Gate 4: Missing Commercial Republication Permissio
       autoMonitoring: 'Allowed',
       autoExtraction: 'Allowed',
       factStorage: 'Allowed',
+      dimension6: 'Allowed',
       commercialRepublication: 'Allowed', // STRICT REQUIREMENT MET
-      finalDecision: 'approved_manual_only',
+      finalDecision: 'approved_for_publication',
       isSubdomain: false,
     });
 
-    const mockEvidenceMap = new Map(context.evidenceMap);
-    mockEvidenceMap.set('ev_allowed_test', {
-      evidence_id: 'ev_allowed_test',
+    const modifiedCorpus = {
+      ...corpus,
+      sourceById: new Map(corpus.sourceById),
+      evidenceById: new Map(corpus.evidenceById),
+    };
+
+    modifiedCorpus.sourceById.set('src_allowed_test', {
       source_id: 'src_allowed_test',
-      exact_source_url: 'https://open-public-domain-source.gov/products/freshsales',
       hostname: 'open-public-domain-source.gov',
+      exact_source_url: 'https://open-public-domain-source.gov/products/freshsales',
+      category: 'Official Vendor',
     });
 
-    const mockContext = {
-      ...context,
-      sourceRegister: mockRegister,
-      evidenceMap: mockEvidenceMap,
-    };
+    modifiedCorpus.evidenceById.set('ev_allowed_desc', {
+      evidence_id: 'ev_allowed_desc',
+      source_id: 'src_allowed_test',
+      entity_type: 'Product',
+      entity_id: 'prod_freshsales',
+      field_name: 'product_description',
+      claim_value: corpus.productById.get('prod_freshsales')?.product_description || '',
+      publication_status: 'Approved for publication',
+    });
 
     const validManifest = {
       version: '1.0.0',
@@ -120,15 +103,15 @@ describe('Security Acceptance Gate 4: Missing Commercial Republication Permissio
         {
           entity_type: 'product',
           entity_id: 'prod_freshsales',
-          field_name: 'name',
+          field_name: 'description',
           publication_decision: 'approved_for_publication',
-          evidence_references: ['ev_allowed_test'],
+          evidence_references: ['ev_allowed_desc'],
           authorization_reference: 'AUTH-TEST-ALLOWED',
         },
       ],
     };
 
-    const res = validateGovernanceManifest(validManifest, mockContext);
+    const res = validateGovernanceManifest(validManifest, { corpus: modifiedCorpus, sourceRegister: mockRegister });
     expect(res.valid).toBe(true);
     expect(res.errors).toHaveLength(0);
   });

@@ -53,8 +53,8 @@
 ## B. Current Project Snapshot
 
 - **Current `main` Branch SHA:** `2ac31ad288a9b2e0ea9bff0a44b4328d5377503e`
-- **Last Verified Update:** 20 November 2026, 21:45 IST (Phase 3B Secure Publication Pipeline, Normalization, Domain Typing, and Security Gates Implementation; 20 of 30 products profiled [66.7%]; 123 pricing plans, 78 integration records, 20 India suitability records, 170 evidence sources, 523 fact evidence records, 8 public technology signals, 30 buyer-pain signals; 235/235 regression tests passed, 60 Vitest tests passed across 18 test files, production build & artifact security scan green)
-- **Current Phase & Milestone:** Phase 3B In Progress (Secure Publication Pipeline, Data Normalization, Domain Typing, and Security Gates)
+- **Last Verified Update:** 21 November 2026, 00:20 IST (PR #22 Phase 3B Security, Normalization, and Architecture Remediation; consolidated single shared `.mjs` core across CLI and Vitest; 32 research files / 954 records in-memory normalizer scope; 77 Vitest tests passed across 19 test files including all 7 security acceptance gates with non-empty positive-path fixtures; production manifest zero-clearance baseline preserved; all 235 regression tests passing; production build and strengthened artifact scanner green)
+- **Current Phase & Milestone:** Phase 3B In Progress (Secure Publication Pipeline, Data Normalization, Domain Typing, and Security Gates Remediation; PR #22 open)
 - **Status Classification Legend:**
   - `Completed and merged` — Fully implemented, peer-reviewed, CI-passed, and merged into `main`.
   - `Implemented, awaiting review` — Fully coded, tested, CI-passed, and submitted via an open Pull Request.
@@ -90,8 +90,9 @@
 - **Latest Verified CI & Deployment Status:**
   - Base commit on `main`: `2ac31ad288a9b2e0ea9bff0a44b4328d5377503e` (PR #20 merge commit, incorporating PR #21 merge commit `3966c4b`).
   - All 235 regression tests passing (Batch 1: 22, Batch 2: 52, Batch 3: 35, Batch 5: 51, Public Signals: 27, Buyer Pain: 48).
-  - Codebase lint clean, strict typecheck clean (`tsc --noEmit`), Vitest suite (60 tests across 18 test files including all 7 security acceptance gates) clean.
-  - Production build (`npm run build`) with prebuild sanitizer and post-build artifact security scanner all green.
+  - Codebase lint clean (`eslint`), strict typecheck clean (`tsc --noEmit`), Vitest suite (77 tests across 19 test files including all 7 security acceptance gates, normalization suite, and source register suite) clean.
+  - Production build (`npm run build`) with thin CLI sanitizer wrapper and strengthened post-build artifact security scanner all green.
+  - Production governance manifest (`src/config/catalogue_governance.json`) remains empty (`"clearances": []`); generated catalogue files in `src/data/catalogue/` contain valid empty collections (`[]`).
 - **Current Product Profile Coverage:** **20 / 30 products (66.7%)**
   - Profiled: **20 products** (`Freshsales` [`cand_crm_003`], `Clay` [`cand_pro_002`], `Instantly` [`cand_out_002`], `Pabbly Connect` [`cand_wrk_004`], `Mixpanel` [`cand_ana_002`], `Zoho CRM` [`cand_crm_001`], `Apollo.io` [`cand_pro_001`], `Smartlead.ai` [`cand_out_001`], `Customer.io` [`cand_mkt_001`], `Make` [`cand_wrk_001`], `HubSpot CRM` [`cand_crm_002`], `Pipedrive` [`cand_crm_005`], `ZoomInfo` [`cand_pro_005`], `Zapier` [`cand_wrk_002`], `n8n` [`cand_wrk_003`], `Workato` [`cand_wrk_005`], `PostHog` [`cand_ana_001`], `Amplitude` [`cand_ana_003`], `Plausible Analytics` [`cand_ana_004`], `June.so` [`cand_ana_005`])
   - Batch 4 Conditionally Cleared for Internal Research: **2 products** (`Lemlist` [`cand_out_003`], `ActiveCampaign` [`cand_mkt_002`])
@@ -313,32 +314,32 @@ In accordance with [`docs/SOURCE_REGISTER.md`](./SOURCE_REGISTER.md) v1.4.3, all
 
 - **Milestone:** Phase 3B: Secure Publication Pipeline, Data Normalization, Domain Typing, and Security Gates
 - **Branch:** `feat/phase-3b-publication-pipeline`
-- **Pull Request:** `feat(catalogue): Phase 3B secure publication pipeline, normalization, and security gates`
-- **Status:** `In progress` (Implementation, verification, and security gates complete; PR submitted against `main`)
+- **Pull Request:** `feat(catalogue): Phase 3B secure publication pipeline, normalization, and security gates` (PR #22)
+- **Status:** `In progress` (Remediation completed; awaiting independent review sign-off; PR #22 remains open and unmerged)
 - **Scope & Objectives:**
-  1. Implement canonical domain types in `src/types/catalogue.ts` strictly separating public DTOs from internal research schemas, omitting internal keys (`candidate_id`, `evidence_excerpt`, etc.).
-  2. Implement build-time data sanitizer pipeline (`scripts/build_catalogue_dataset.mjs` and `src/lib/sanitizer/build_catalogue.ts`) generating deterministic public JSON files in `src/data/catalogue/`.
-  3. Implement publication governance manifest (`src/config/catalogue_governance.json`) with Zod validation in `src/lib/governance/manifest.ts`. Initial manifest contains zero approved entries, serializing valid empty catalogue collections.
-  4. Implement authoritative Source Register resolver (`src/lib/governance/source_register.ts`) parsing 78 Section 6 hostnames and evaluating Dimension 6 Commercial Republication permission.
-  5. Implement in-memory historical batch normalizer (`src/lib/normalization/research_normalizer.ts`) across Batches 1, 2, 3, 5 with 100% referential integrity validation.
-  6. Implement typed public data access functions in `src/lib/data/catalogue.ts`.
+  1. Implement canonical domain types in `src/types/catalogue.ts` strictly separating public DTOs from internal research schemas, omitting internal keys (`candidate_id`, `evidence_excerpt`, etc.) and removing `company_type` from `PublicVendor`.
+  2. Implement build-time data sanitizer pipeline (`src/lib/sanitizer/build_catalogue.mjs` and thin CLI wrapper `scripts/build_catalogue_dataset.mjs`) generating deterministic public JSON files in `src/data/catalogue/`.
+  3. Implement publication governance manifest (`src/config/catalogue_governance.json`) with Zod validation in `src/lib/governance/manifest.mjs`. Enforces explicit field-level mapping (`FIELD_MAPPING`) binding clearances to target entity, entity type, mapped field, supporting claim value, exact source URL hostname, and Dimension 6 `Commercial Republication: Allowed`. Initial manifest contains zero approved entries, serializing valid empty catalogue collections.
+  4. Implement authoritative Source Register resolver (`src/lib/governance/source_register.mjs`) validating exactly 78 sequential rows, 78 unique hostnames, approved subdomain mappings (`docs.apollo.io` -> `www.apollo.io`, `api.smartlead.ai` -> `www.smartlead.ai`), and evaluating Dimension 6 Commercial Republication permission.
+  5. Implement in-memory historical batch normalizer (`src/lib/normalization/research_normalizer.mjs`) across Batches 1, 2, 3, 5 and pilots (32 files, 954 records) with 100% referential integrity validation without writing normalized files to disk. Correctly preserves API status enum, trial status enum (never collapses `Unknown` to `false`), INR/GST billing statuses (`confirmed` vs `unknown`), and exact 71 Verified / 7 Vendor-claimed integration verification distribution. Intentionally excludes 3 internal signal files (`public_technology_signals.json` [8], `buyer_pain_signals.json` [30], `recurrence_clusters.json` [5]).
+  6. Implement typed public data access functions in `src/lib/data/catalogue.ts`: `getPublishedProducts`, `getPublishedProductBySlug`, `getPublishedProductsByCategory`, `getPublishedVendors`, `getPublishedVendorBySlug`, `getPublishedPricingPlans`, `getPublishedIntegrations`, `getPublishedIndiaSuitability`, and `getCatalogueMetadata`.
   7. Implement root application error and loading boundaries in `src/app/error.tsx` and `src/app/loading.tsx`.
   8. Implement all seven mandatory security acceptance gates as automated test suites in `src/lib/__tests__/`:
-     - Gate 1: Explicit allowlist enforcement (`gate1-allowlist.test.ts`).
+     - Gate 1: Explicit allowlist enforcement with non-empty positive-path synthetic fixtures (`gate1-allowlist.test.ts`).
      - Gate 2: Rejection of non-approved publication states (`gate2-publication-state.test.ts`).
      - Gate 3: Missing source reference rejection (`gate3-missing-source.test.ts`).
      - Gate 4: Missing commercial republication permission rejection (`gate4-commercial-permission.test.ts`).
-     - Gate 5: Restricted key leakage prevention (`gate5-leakage-prevention.test.ts`).
-     - Gate 6: Production artifact scanner (`gate6-artifact-scan.test.ts`).
-     - Gate 7: Sentinel string injection assertions (`gate7-sentinel-string.test.ts`).
-  9. Implement post-build production artifact security scanner (`scripts/scan_production_artifacts.mjs`) integrated into `npm run build`.
+     - Gate 5: Restricted key leakage prevention with non-empty authorized synthetic outputs (`gate5-leakage-prevention.test.ts`).
+     - Gate 6: Production artifact scanner testing quoted/unquoted properties, sentinels, and unreadable files (`gate6-artifact-scan.test.ts`).
+     - Gate 7: Sentinel string injection assertions with non-empty authorized synthetic outputs (`gate7-sentinel-string.test.ts`).
+  9. Implement post-build production artifact security scanner (`scripts/scan_production_artifacts.mjs`) integrated into `npm run build` detecting quoted and unquoted property keys, failing closed on unreadable in-scope files.
 - **Verification Baseline:**
   - Base commit `2ac31ad` on `main`.
   - All 235 regression tests passing across Batches 1, 2, 3, 5 and pilots.
-  - All 60 Vitest tests passing across 18 test files.
+  - All 77 Vitest tests passing across 19 test files.
   - TypeScript strict typecheck clean (`tsc --noEmit`).
   - ESLint clean with zero warnings or errors.
-  - Production build (`node scripts/build_catalogue_dataset.mjs && next build && node scripts/scan_production_artifacts.mjs`) clean.
+  - Production build (`npm run build`) clean with zero duplicate execution.
 
 ---
 
@@ -447,12 +448,12 @@ In accordance with [`docs/SOURCE_REGISTER.md`](./SOURCE_REGISTER.md) v1.4.3, all
   - Dataset totals across 34 array files: 20 vendors, 20 products, 123 pricing plans, 78 integrations, 20 India suitability records, 170 evidence sources, 523 fact evidence records, 8 public signals, 30 buyer-pain signals (992 primary records + 5 recurrence clusters = 997 research records).
 - **Phase 3B Publication Pipeline Architecture:**
   - `src/config/catalogue_governance.json`: Publication governance manifest (schema 1.0.0, zero approved entries default-deny baseline).
-  - `src/lib/governance/source_register.ts`: Line-by-line streaming parser for Section 6 of `docs/SOURCE_REGISTER.md` (78 hostnames) and Dimension 6 Commercial Republication permission evaluator.
-  - `src/lib/governance/manifest.ts`: Zod schema validator verifying entity IDs, entity fields, evidence IDs, source hostnames, and affirmative clearances.
-  - `src/lib/normalization/research_normalizer.ts`: In-memory schema normalizer resolving batch-level schema drift across Batches 1, 2, 3, 5 with 100% referential integrity validation without writing normalized files to disk.
-  - `scripts/build_catalogue_dataset.mjs` & `src/lib/sanitizer/build_catalogue.ts`: Deterministic build-time sanitizer serializing public datasets to `src/data/catalogue/`.
-  - `src/lib/data/catalogue.ts`: Typed public catalogue data access functions reading solely from `@/data/catalogue/*.json`.
-  - `scripts/scan_production_artifacts.mjs`: Production artifact security scanner inspecting `.next/` build outputs for forbidden keys and sentinels.
+  - `src/lib/governance/source_register.mjs` & `.d.ts`: Line-by-line streaming parser for Section 6 of `docs/SOURCE_REGISTER.md` (78 hostnames) and Dimension 6 Commercial Republication permission evaluator. Validates sequential row numbers 1..78, 78 unique hostnames, and subdomain mappings (`docs.apollo.io` -> `www.apollo.io`, `api.smartlead.ai` -> `www.smartlead.ai`).
+  - `src/lib/governance/manifest.mjs` & `.d.ts`: Zod schema validator verifying explicit field mappings (`FIELD_MAPPING`), entity IDs, evidence entity types, claim value support, exact source URL hostnames, and Dimension 6 Allowed clearances.
+  - `src/lib/normalization/research_normalizer.mjs` & `.d.ts`: In-memory schema normalizer resolving batch-level schema drift across Batches 1, 2, 3, 5 and pilots (32 files, 954 records) with 100% referential integrity validation without writing normalized files to disk. Correctly preserves API status enum, trial status enum (never collapses `Unknown` to `false`), INR/GST billing statuses (`confirmed` vs `unknown`), and exact 71 Verified / 7 Vendor-claimed integration verification distribution. Intentionally excludes 3 internal signal files (`public_technology_signals.json` [8], `buyer_pain_signals.json` [30], `recurrence_clusters.json` [5]).
+  - `scripts/build_catalogue_dataset.mjs` & `src/lib/sanitizer/build_catalogue.mjs`: Deterministic build-time sanitizer serializing public datasets to `src/data/catalogue/`. Thin CLI wrapper in `scripts/`, consolidated shared ESM core in `src/lib/sanitizer/`.
+  - `src/lib/data/catalogue.ts`: Typed public catalogue data access functions reading solely from `@/data/catalogue/*.json`: `getPublishedProducts`, `getPublishedProductBySlug`, `getPublishedProductsByCategory`, `getPublishedVendors`, `getPublishedVendorBySlug`, `getPublishedPricingPlans`, `getPublishedIntegrations`, `getPublishedIndiaSuitability`, and `getCatalogueMetadata`.
+  - `scripts/scan_production_artifacts.mjs`: Production artifact security scanner inspecting `.next/` build outputs for forbidden quoted/unquoted property keys and sentinels, failing closed on unreadable files.
   - `src/app/error.tsx` & `src/app/loading.tsx`: Accessible root error and loading boundaries.
 - **Validation Infrastructure:**
   - `scripts/validate_batch_1_research.js` + `scripts/test_research_validation.js` (22 tests)
@@ -462,7 +463,7 @@ In accordance with [`docs/SOURCE_REGISTER.md`](./SOURCE_REGISTER.md) v1.4.3, all
   - `scripts/validate_public_signals_pilot.js` + `scripts/test_public_signals_validation.js` (27 tests)
   - `scripts/validate_buyer_pain_pilot.js` + `scripts/test_buyer_pain_validation.js` (48 tests)
   - Total research regression tests: 235 passing tests.
-  - Vitest test suite in `src/lib/__tests__/`: 60 tests across 18 test files (including all 7 security acceptance gates, Source Register resolver, public data accessors, and layout components).
+  - Vitest test suite in `src/lib/__tests__/`: 77 tests across 19 test files (including all 7 security acceptance gates with non-empty positive-path fixtures, normalization suite, Source Register resolver, public data accessors, and layout components).
 - **Deferred Functionality:**  
   Vendor self-service portals, paid subscriptions, user accounts, automated web scraping pipelines, AI-generated unverified recommendations, and public marketplace directories are strictly deferred until after Phase 6 commercial validation.
 
@@ -520,7 +521,8 @@ In accordance with [`docs/SOURCE_REGISTER.md`](./SOURCE_REGISTER.md) v1.4.3, all
 | 18 Nov 2026, 23:35 | Phase 3A: Data Architecture Audit | Technical audit of Next.js 16 app and research data architecture; established build-time static JSON module pattern (Option 1), codified canonical 5-state publication taxonomy, decoupled verification from publication clearance, and defined 7 mandatory Phase 3B security test gates; deliverable `docs/DATA_ARCHITECTURE_AUDIT.md` | `docs/DATA_ARCHITECTURE_AUDIT.md` | All 235 regression tests passed, Vitest (27 tests), lint clean, typecheck green, build green (PR run #149, #44364400357; merge push run #150, #44365850366) | `709ff09` | PR #19 | Merged | Vercel production green | Phase 3B implementation |
 | 20 Nov 2026, 20:30 | Phase 3B Preflight: Field-Level Publication Eligibility Audit | Conducted comprehensive publication eligibility and data-readiness audit across all 992 primary research records; mapped 78 Source Register hostnames; established zero published records initial baseline | `docs/PHASE_3B_PUBLICATION_ELIGIBILITY_PREFLIGHT.md` | All 235 regression tests passed, build clean | `3966c4b` | PR #21 | Merged | Vercel production green | Reconcile post-PR #19 documentation |
 | 20 Nov 2026, 21:00 | Post-PR #19 Merge Reconciliation | Reconciled project status, roadmap, and canonical handover documents with Phase 3A completion | `docs/PROJECT_STATUS.md` | All 235 regression tests passed, build clean | `2ac31ad` | PR #20 | Merged | Vercel production green | Execute Phase 3B publication pipeline |
-| 20 Nov 2026, 21:45 | Phase 3B: Publication Pipeline, Normalization & Security Gates | Implemented build-time sanitizer, governance manifest with zero clearances, Source Register resolver, in-memory normalization across Batches 1, 2, 3, 5, typed accessors, production artifact scanner, and 7 mandatory security acceptance gates | `src/*`, `scripts/*`, `docs/*` | All 235 regression tests passed, 60 Vitest tests passed, artifact scan passed, production build clean | `HEAD` | PR pending | In progress | Vercel preview green | Submit PR against main |
+| 20 Nov 2026, 21:45 | Phase 3B: Publication Pipeline, Normalization & Security Gates | Implemented build-time sanitizer, governance manifest with zero clearances, Source Register resolver, in-memory normalization across Batches 1, 2, 3, 5, typed accessors, production artifact scanner, and 7 mandatory security acceptance gates | `src/*`, `scripts/*`, `docs/*` | All 235 regression tests passed, 60 Vitest tests passed, artifact scan passed, production build clean | `c8d19c2` | PR #22 | Implemented, awaiting review | Vercel preview green | Independent governance review |
+| 21 Nov 2026, 00:20 | PR #22 Remediation: Security, Normalization & Core Consolidation | Remediated PR #22 defects: bound affirmative clearances to exact entity/field/claim/source/Dimension 6 Allowed; removed company_type; omitted unapproved pricing fields; corrected historical normalizers (API/trial enums, INR/GST, 71/7 verification); consolidated shared .mjs core; redesigned Gates 1, 5, 7 with positive-path synthetic fixtures; strengthened scanner | `src/*`, `scripts/*`, `docs/*` | All 235 regression tests passed, 77 Vitest tests passed (19 files), artifact scan passed, full build clean | `HEAD` | PR #22 | Open (Awaiting review) | Vercel preview green | Independent review sign-off |
 
 ---
 

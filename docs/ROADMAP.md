@@ -56,7 +56,7 @@ Dates are planning targets, not delivery guarantees.
 - [x] Phase 3B Preflight: Field-Level Publication Eligibility and Data Readiness Audit (Completed via PR #21, merge commit `3966c4b`; deliverable `docs/PHASE_3B_PUBLICATION_ELIGIBILITY_PREFLIGHT.md`; conducted exhaustive field-level publication readiness audit across all 992 primary research records, mapped 78 Source Register hostnames, and established zero published records initial baseline).
 - [/] Phase 3B: Data Sanitization, Normalization, Security Gates and Domain Typing (In progress — branch `feat/phase-3b-publication-pipeline`):
   - [x] Canonical TypeScript domain interfaces in `src/types/catalogue.ts`.
-  - [x] Build-time sanitization pipeline at `scripts/build_catalogue_dataset.mjs` and `src/lib/sanitizer/build_catalogue.ts`.
+  - [x] Build-time sanitization pipeline at `scripts/build_catalogue_dataset.mjs` and `src/lib/sanitizer/build_catalogue.mjs`.
   - [x] Schema normalization across historical research batches (Batches 1, 2, 3, and 5) into clean static JSON in `src/data/catalogue/`.
   - [x] Explicit field-level publication allowlists with default-deny behavior and governance manifest in `src/config/catalogue_governance.json`.
   - [x] Seven mandatory security acceptance gates (all implemented and passing in `src/lib/__tests__/gate*.test.ts`):

@@ -39,7 +39,6 @@ export interface PublicVendor {
   slug: string;
   website_url?: string;
   hq_country?: string;
-  company_type?: string;
 }
 
 /**
@@ -57,9 +56,11 @@ export interface PublicProduct {
   primary_use_cases?: string[];
   target_customer_segments?: string[];
   deployment_type?: string;
+  api_status?: 'Documented Public API' | 'Private / Partner API only' | 'No API / Undocumented';
   api_available?: boolean;
-  free_plan_available?: boolean;
+  trial_status?: 'Free Trial Available' | 'Credit Card Required Trial' | 'No Trial' | 'Unknown';
   free_trial_available?: boolean;
+  free_plan_available?: boolean;
 }
 
 /**
@@ -68,8 +69,8 @@ export interface PublicProduct {
 export interface PublicPricingPlan {
   product_slug: string;
   plan_name: string;
-  listed_price: number | null;
-  currency: string | null;
+  listed_price?: number | null;
+  currency?: string | null;
   billing_interval?: string;
   billing_basis?: string;
   minimum_seats?: number | null;
@@ -99,8 +100,10 @@ export interface PublicIntegration {
 export interface PublicIndiaSuitability {
   product_slug: string;
   legal_contracting_entity?: string;
-  inr_billing_supported?: boolean;
-  gst_invoice_supported?: boolean;
+  inr_billing_status?: 'confirmed' | 'unknown' | 'not_supported';
+  gst_invoice_status?: 'confirmed' | 'unknown' | 'not_supported';
+  inr_billing_supported?: boolean | null;
+  gst_invoice_supported?: boolean | null;
   support_region?: string;
   support_hours?: string;
   india_data_coverage?: string;

@@ -1,48 +1,20 @@
+/**
+ * Deterministic Build-Time Catalogue Data Pipeline & Field-Level Sanitizer
+ * 
+ * Enforces strict default-deny publication policies:
+ * - Production manifest contains zero approvals -> generates valid, empty catalogue.
+ * - Missing mandatory fields -> excludes product and dependent child records.
+ * - Raw research records, evidence excerpts, candidate_id, and internal keys are strictly excluded.
+ * - In-scope fields require explicit affirmative clearance with valid supporting evidence and Dimension 6 Allowed.
+ */
+
 import fs from 'node:fs';
 import path from 'node:path';
-import {
-  PublicProduct,
-  PublicVendor,
-  PublicPricingPlan,
-  PublicIntegration,
-  PublicIndiaSuitability,
-  PublicCatalogueDataset,
-  PublicCatalogueMetadata,
-  CatalogueGovernanceManifest,
-  GovernanceClearance,
-} from '@/types/catalogue';
-import {
-  loadSourceRegister,
-  SourceRegisterEntry,
-} from '@/lib/governance/source_register';
-import {
-  validateGovernanceManifest,
-  ManifestValidationContext,
-  VALID_ENTITY_FIELDS,
-} from '@/lib/governance/manifest';
-import {
-  loadAllResearchData,
-  NormalizedResearchCorpus,
-} from '@/lib/normalization/research_normalizer';
+import { loadSourceRegister } from '../governance/source_register.mjs';
+import { loadAllResearchData } from '../normalization/research_normalizer.mjs';
+import { validateGovernanceManifest } from '../governance/manifest.mjs';
 
-export interface SanitizerOptions {
-  baseDir?: string;
-  manifestPath?: string;
-  manifestContent?: CatalogueGovernanceManifest;
-  sourceRegisterPath?: string;
-  outputDir?: string;
-  customCorpus?: NormalizedResearchCorpus;
-}
-
-export interface SanitizerResult {
-  success: boolean;
-  errors: string[];
-  dataset: PublicCatalogueDataset;
-  outputFiles: string[];
-}
-
-// RESTRICTED INTERNAL KEYS THAT MUST NEVER LEAK INTO PUBLIC DTOs
-export const RESTRICTED_INTERNAL_KEYS = [
+export const RESTRICTED_INTERNAL_KEYS = Object.freeze([
   'candidate_id',
   'evidence_excerpt',
   'notes',
@@ -60,21 +32,34 @@ export const RESTRICTED_INTERNAL_KEYS = [
   'publication_status',
   'confidence',
   'associated_legal_entities',
-] as const;
+  'company_type',
+  'vendor_status',
+]);
 
 /**
- * Executes the deterministic Phase 3B catalogue build & sanitization pipeline.
+ * Builds the sanitized public catalogue dataset.
+ * 
+ * @param {Object} [options]
+ * @param {string} [options.baseDir]
+ * @param {string} [options.sourceRegisterPath]
+ * @param {Map} [options.customSourceRegister]
+ * @param {string} [options.manifestPath]
+ * @param {Object} [options.manifestContent]
+ * @param {string} [options.outputDir]
+ * @param {Object} [options.customCorpus]
+ * @param {boolean} [options.skipFileWrite]
+ * @returns {{ success: boolean, errors: string[], dataset: Object, outputFiles: string[] }}
  */
-export function buildCatalogueDataset(options: SanitizerOptions = {}): SanitizerResult {
+export function buildCatalogueDataset(options = {}) {
   const root = options.baseDir || process.cwd();
-  const errors: string[] = [];
+  const errors = [];
 
   // 1. Load Source Register
-  let sourceRegister: Map<string, SourceRegisterEntry>;
+  let sourceRegister;
   try {
-    sourceRegister = loadSourceRegister(options.sourceRegisterPath);
+    sourceRegister = options.customSourceRegister || loadSourceRegister(options.sourceRegisterPath);
   } catch (err) {
-    errors.push(`Failed to load Source Register: ${(err as Error).message}`);
+    errors.push(`Failed to load Source Register: ${err.message}`);
     return {
       success: false,
       errors,
@@ -84,11 +69,11 @@ export function buildCatalogueDataset(options: SanitizerOptions = {}): Sanitizer
   }
 
   // 2. Load Research Corpus (in memory)
-  let corpus: NormalizedResearchCorpus;
+  let corpus;
   try {
     corpus = options.customCorpus || loadAllResearchData(root);
   } catch (err) {
-    errors.push(`Failed to load internal research corpus: ${(err as Error).message}`);
+    errors.push(`Failed to load internal research corpus: ${err.message}`);
     return {
       success: false,
       errors,
@@ -97,37 +82,8 @@ export function buildCatalogueDataset(options: SanitizerOptions = {}): Sanitizer
     };
   }
 
-  // 3. Prepare Manifest Validation Context
-  const knownEntityIds = {
-    product: new Set(corpus.products.map((p) => p.product_id).concat(corpus.products.map((p) => p.slug))),
-    vendor: new Set(corpus.vendors.map((v) => v.vendor_id).concat(corpus.vendors.map((v) => v.slug))),
-    pricing_plan: new Set(corpus.pricingPlans.map((pr) => pr.pricing_id)),
-    integration: new Set(corpus.integrations.map((int) => int.integration_id)),
-    india_suitability: new Set(corpus.indiaSuitability.map((ind) => ind.product_id)),
-  };
-
-  const evidenceMap = new Map<string, { evidence_id: string; source_id: string; exact_source_url: string; hostname: string }>();
-  for (const ev of corpus.factEvidence) {
-    const src = corpus.sourceById.get(ev.source_id);
-    if (src) {
-      evidenceMap.set(ev.evidence_id, {
-        evidence_id: ev.evidence_id,
-        source_id: ev.source_id,
-        exact_source_url: src.exact_source_url,
-        hostname: src.hostname,
-      });
-    }
-  }
-
-  const context: ManifestValidationContext = {
-    knownEntityIds,
-    knownFieldsByEntity: VALID_ENTITY_FIELDS,
-    evidenceMap,
-    sourceRegister,
-  };
-
-  // 4. Load & Validate Manifest
-  let rawManifest: unknown;
+  // 3. Load & Validate Manifest
+  let rawManifest;
   if (options.manifestContent) {
     rawManifest = options.manifestContent;
   } else {
@@ -139,12 +95,12 @@ export function buildCatalogueDataset(options: SanitizerOptions = {}): Sanitizer
     try {
       rawManifest = JSON.parse(fs.readFileSync(mPath, 'utf-8'));
     } catch (err) {
-      errors.push(`Malformed JSON in governance manifest: ${(err as Error).message}`);
+      errors.push(`Malformed JSON in governance manifest: ${err.message}`);
       return { success: false, errors, dataset: getEmptyDataset(), outputFiles: [] };
     }
   }
 
-  const manifestValidation = validateGovernanceManifest(rawManifest, context);
+  const manifestValidation = validateGovernanceManifest(rawManifest, { corpus, sourceRegister });
   if (!manifestValidation.valid || !manifestValidation.manifest) {
     return {
       success: false,
@@ -156,28 +112,31 @@ export function buildCatalogueDataset(options: SanitizerOptions = {}): Sanitizer
 
   const manifest = manifestValidation.manifest;
 
-  // 5. Index Affirmative Clearances
-  // Key format: `${entity_type}::${entity_id}::${field_name}`
-  const approvedClearances = new Map<string, GovernanceClearance>();
-
+  // 4. Index Affirmative Clearances
+  // Format: `${entity_type}:${entity_id}:${field_name}`
+  const approvedClearances = new Map();
   for (const clearance of manifest.clearances) {
     if (clearance.publication_decision === 'approved_for_publication') {
-      const key = `${clearance.entity_type}::${clearance.entity_id}::${clearance.field_name}`;
+      const key = `${clearance.entity_type}:${clearance.entity_id}:${clearance.field_name}`;
       approvedClearances.set(key, clearance);
     }
   }
 
-  function isFieldApproved(entityType: string, entityId: string, altId: string, fieldName: string): boolean {
-    const key1 = `${entityType}::${entityId}::${fieldName}`;
-    const key2 = `${entityType}::${altId}::${fieldName}`;
-    return approvedClearances.has(key1) || approvedClearances.has(key2);
+  function isFieldApproved(entityType, entityId, altId, fieldName) {
+    const key1 = `${entityType}:${entityId}:${fieldName}`;
+    if (approvedClearances.has(key1)) return true;
+    if (altId) {
+      const key2 = `${entityType}:${altId}:${fieldName}`;
+      if (approvedClearances.has(key2)) return true;
+    }
+    return false;
   }
 
-  // 6. Filter and Sanitize Products
+  // 5. Filter and Sanitize Products
   // Mandatory fields: name, slug, category, description
-  const sanitizedProducts: PublicProduct[] = [];
-  const publishedProductSlugs = new Set<string>();
-  const publishedVendorIds = new Set<string>();
+  const sanitizedProducts = [];
+  const publishedProductSlugs = new Set();
+  const publishedVendorIds = new Set();
 
   for (const rawProd of corpus.products) {
     const hasName = isFieldApproved('product', rawProd.product_id, rawProd.slug, 'name');
@@ -185,42 +144,50 @@ export function buildCatalogueDataset(options: SanitizerOptions = {}): Sanitizer
     const hasCategory = isFieldApproved('product', rawProd.product_id, rawProd.slug, 'category');
     const hasDescription = isFieldApproved('product', rawProd.product_id, rawProd.slug, 'description');
 
-    // All four mandatory fields MUST have affirmative clearance
     if (!hasName || !hasSlug || !hasCategory || !hasDescription) {
       continue;
     }
 
-    const vendor = corpus.vendorById.get(rawProd.vendor_id);
-    const vendor_slug = vendor ? vendor.slug : undefined;
-
-    const prod: PublicProduct = {
+    const prod = {
       name: rawProd.product_name,
       slug: rawProd.slug,
       category: rawProd.primary_category,
       description: rawProd.product_description,
     };
 
-    if (vendor_slug) prod.vendor_slug = vendor_slug;
+    // vendor_slug: requires explicit clearance AND eligible linked vendor
+    const hasVendorSlugClearance = isFieldApproved('product', rawProd.product_id, rawProd.slug, 'vendor_slug');
+    const vendor = corpus.vendorById.get(rawProd.vendor_id);
+    if (hasVendorSlugClearance && vendor && vendor.slug) {
+      prod.vendor_slug = vendor.slug;
+    }
+
     if (isFieldApproved('product', rawProd.product_id, rawProd.slug, 'product_url') && rawProd.product_url) {
       prod.product_url = rawProd.product_url;
     }
-    if (isFieldApproved('product', rawProd.product_id, rawProd.slug, 'primary_use_cases') && rawProd.primary_use_cases?.length) {
+    if (isFieldApproved('product', rawProd.product_id, rawProd.slug, 'primary_use_cases') && Array.isArray(rawProd.primary_use_cases) && rawProd.primary_use_cases.length) {
       prod.primary_use_cases = [...rawProd.primary_use_cases];
     }
-    if (isFieldApproved('product', rawProd.product_id, rawProd.slug, 'target_customer_segments') && rawProd.target_customer_segments?.length) {
+    if (isFieldApproved('product', rawProd.product_id, rawProd.slug, 'target_customer_segments') && Array.isArray(rawProd.target_customer_segments) && rawProd.target_customer_segments.length) {
       prod.target_customer_segments = [...rawProd.target_customer_segments];
     }
     if (isFieldApproved('product', rawProd.product_id, rawProd.slug, 'deployment_type') && rawProd.deployment_type) {
       prod.deployment_type = rawProd.deployment_type;
     }
+    if (isFieldApproved('product', rawProd.product_id, rawProd.slug, 'api_status') && rawProd.api_status) {
+      prod.api_status = rawProd.api_status;
+    }
     if (isFieldApproved('product', rawProd.product_id, rawProd.slug, 'api_available') && rawProd.api_available !== undefined) {
       prod.api_available = rawProd.api_available;
     }
-    if (isFieldApproved('product', rawProd.product_id, rawProd.slug, 'free_plan_available') && rawProd.free_plan_available !== undefined) {
-      prod.free_plan_available = rawProd.free_plan_available;
+    if (isFieldApproved('product', rawProd.product_id, rawProd.slug, 'trial_status') && rawProd.trial_status) {
+      prod.trial_status = rawProd.trial_status;
     }
     if (isFieldApproved('product', rawProd.product_id, rawProd.slug, 'free_trial_available') && rawProd.free_trial_available !== undefined) {
       prod.free_trial_available = rawProd.free_trial_available;
+    }
+    if (isFieldApproved('product', rawProd.product_id, rawProd.slug, 'free_plan_available') && rawProd.free_plan_available !== undefined) {
+      prod.free_plan_available = rawProd.free_plan_available;
     }
 
     sanitizedProducts.push(prod);
@@ -228,8 +195,9 @@ export function buildCatalogueDataset(options: SanitizerOptions = {}): Sanitizer
     publishedVendorIds.add(rawProd.vendor_id);
   }
 
-  // 7. Filter and Sanitize Vendors (only for vendors of published products)
-  const sanitizedVendors: PublicVendor[] = [];
+  // 6. Filter and Sanitize Vendors (only for published products)
+  // Mandatory fields: name, slug
+  const sanitizedVendors = [];
   for (const rawVen of corpus.vendors) {
     if (!publishedVendorIds.has(rawVen.vendor_id)) {
       continue;
@@ -242,7 +210,7 @@ export function buildCatalogueDataset(options: SanitizerOptions = {}): Sanitizer
       continue;
     }
 
-    const ven: PublicVendor = {
+    const ven = {
       name: rawVen.vendor_name,
       slug: rawVen.slug,
     };
@@ -253,15 +221,15 @@ export function buildCatalogueDataset(options: SanitizerOptions = {}): Sanitizer
     if (isFieldApproved('vendor', rawVen.vendor_id, rawVen.slug, 'hq_country') && rawVen.hq_country) {
       ven.hq_country = rawVen.hq_country;
     }
-    if (isFieldApproved('vendor', rawVen.vendor_id, rawVen.slug, 'company_type') && rawVen.company_type) {
-      ven.company_type = rawVen.company_type;
-    }
+
+    // company_type is deliberately removed and NEVER serialized
 
     sanitizedVendors.push(ven);
   }
 
-  // 8. Filter and Sanitize Pricing Plans
-  const sanitizedPricing: PublicPricingPlan[] = [];
+  // 7. Filter and Sanitize Pricing Plans
+  // Mandatory field: plan_name
+  const sanitizedPricing = [];
   for (const rawPlan of corpus.pricingPlans) {
     const parentProd = corpus.productById.get(rawPlan.product_id);
     if (!parentProd || !publishedProductSlugs.has(parentProd.slug)) {
@@ -273,30 +241,31 @@ export function buildCatalogueDataset(options: SanitizerOptions = {}): Sanitizer
       continue;
     }
 
-    const plan: PublicPricingPlan = {
+    const plan = {
       product_slug: parentProd.slug,
       plan_name: rawPlan.plan_name,
-      listed_price: isFieldApproved('pricing_plan', rawPlan.pricing_id, rawPlan.plan_name, 'listed_price')
-        ? rawPlan.listed_price
-        : null,
-      currency: isFieldApproved('pricing_plan', rawPlan.pricing_id, rawPlan.plan_name, 'currency')
-        ? rawPlan.currency
-        : null,
     };
 
+    // Unapproved pricing fields are omitted completely (no placeholder null)
+    if (isFieldApproved('pricing_plan', rawPlan.pricing_id, rawPlan.plan_name, 'listed_price')) {
+      plan.listed_price = rawPlan.listed_price;
+    }
+    if (isFieldApproved('pricing_plan', rawPlan.pricing_id, rawPlan.plan_name, 'currency')) {
+      plan.currency = rawPlan.currency;
+    }
     if (isFieldApproved('pricing_plan', rawPlan.pricing_id, rawPlan.plan_name, 'billing_interval') && rawPlan.billing_interval) {
       plan.billing_interval = rawPlan.billing_interval;
     }
     if (isFieldApproved('pricing_plan', rawPlan.pricing_id, rawPlan.plan_name, 'billing_basis') && rawPlan.billing_basis) {
       plan.billing_basis = rawPlan.billing_basis;
     }
-    if (isFieldApproved('pricing_plan', rawPlan.pricing_id, rawPlan.plan_name, 'minimum_seats') && rawPlan.minimum_seats !== null) {
+    if (isFieldApproved('pricing_plan', rawPlan.pricing_id, rawPlan.plan_name, 'minimum_seats') && rawPlan.minimum_seats !== null && rawPlan.minimum_seats !== undefined) {
       plan.minimum_seats = rawPlan.minimum_seats;
     }
     if (isFieldApproved('pricing_plan', rawPlan.pricing_id, rawPlan.plan_name, 'usage_limits') && rawPlan.usage_limits) {
       plan.usage_limits = rawPlan.usage_limits;
     }
-    if (isFieldApproved('pricing_plan', rawPlan.pricing_id, rawPlan.plan_name, 'annual_commitment') && rawPlan.annual_commitment !== null) {
+    if (isFieldApproved('pricing_plan', rawPlan.pricing_id, rawPlan.plan_name, 'annual_commitment') && rawPlan.annual_commitment !== null && rawPlan.annual_commitment !== undefined) {
       plan.annual_commitment = rawPlan.annual_commitment;
     }
     if (isFieldApproved('pricing_plan', rawPlan.pricing_id, rawPlan.plan_name, 'tax_treatment') && rawPlan.tax_treatment) {
@@ -309,8 +278,9 @@ export function buildCatalogueDataset(options: SanitizerOptions = {}): Sanitizer
     sanitizedPricing.push(plan);
   }
 
-  // 9. Filter and Sanitize Integrations
-  const sanitizedIntegrations: PublicIntegration[] = [];
+  // 8. Filter and Sanitize Integrations
+  // Mandatory field: target_name
+  const sanitizedIntegrations = [];
   for (const rawInt of corpus.integrations) {
     const parentProd = corpus.productById.get(rawInt.product_id);
     if (!parentProd || !publishedProductSlugs.has(parentProd.slug)) {
@@ -322,7 +292,7 @@ export function buildCatalogueDataset(options: SanitizerOptions = {}): Sanitizer
       continue;
     }
 
-    const intg: PublicIntegration = {
+    const intg = {
       product_slug: parentProd.slug,
       target_name: rawInt.target_name,
     };
@@ -345,12 +315,16 @@ export function buildCatalogueDataset(options: SanitizerOptions = {}): Sanitizer
     if (isFieldApproved('integration', rawInt.integration_id, rawInt.target_name, 'api_documentation_url') && rawInt.api_documentation_url) {
       intg.api_documentation_url = rawInt.api_documentation_url;
     }
+    if (isFieldApproved('integration', rawInt.integration_id, rawInt.target_name, 'verification_status') && rawInt.verification_status) {
+      intg.verification_status = rawInt.verification_status;
+    }
 
     sanitizedIntegrations.push(intg);
   }
 
-  // 10. Filter and Sanitize India Suitability
-  const sanitizedIndia: PublicIndiaSuitability[] = [];
+  // 9. Filter and Sanitize India Suitability
+  // Mandatory field: legal_contracting_entity
+  const sanitizedIndia = [];
   for (const rawIndia of corpus.indiaSuitability) {
     const parentProd = corpus.productById.get(rawIndia.product_id);
     if (!parentProd || !publishedProductSlugs.has(parentProd.slug)) {
@@ -362,13 +336,19 @@ export function buildCatalogueDataset(options: SanitizerOptions = {}): Sanitizer
       continue;
     }
 
-    const ind: PublicIndiaSuitability = {
+    const ind = {
       product_slug: parentProd.slug,
       legal_contracting_entity: rawIndia.legal_contracting_entity,
     };
 
+    if (isFieldApproved('india_suitability', rawIndia.product_id, parentProd.slug, 'inr_billing_status') && rawIndia.inr_billing_status) {
+      ind.inr_billing_status = rawIndia.inr_billing_status;
+    }
     if (isFieldApproved('india_suitability', rawIndia.product_id, parentProd.slug, 'inr_billing_supported') && rawIndia.inr_billing_supported !== undefined) {
       ind.inr_billing_supported = rawIndia.inr_billing_supported;
+    }
+    if (isFieldApproved('india_suitability', rawIndia.product_id, parentProd.slug, 'gst_invoice_status') && rawIndia.gst_invoice_status) {
+      ind.gst_invoice_status = rawIndia.gst_invoice_status;
     }
     if (isFieldApproved('india_suitability', rawIndia.product_id, parentProd.slug, 'gst_invoice_supported') && rawIndia.gst_invoice_supported !== undefined) {
       ind.gst_invoice_supported = rawIndia.gst_invoice_supported;
@@ -392,7 +372,29 @@ export function buildCatalogueDataset(options: SanitizerOptions = {}): Sanitizer
     sanitizedIndia.push(ind);
   }
 
-  const metadata: PublicCatalogueMetadata = {
+  // 10. Restricted Internal Keys and Hostile Properties Defense
+  const allEntities = [
+    ...sanitizedProducts,
+    ...sanitizedVendors,
+    ...sanitizedPricing,
+    ...sanitizedIntegrations,
+    ...sanitizedIndia,
+  ];
+
+  for (const item of allEntities) {
+    for (const key of RESTRICTED_INTERNAL_KEYS) {
+      if (key in item) {
+        delete item[key];
+      }
+    }
+    for (const prop of Object.keys(item)) {
+      if (prop.startsWith('_') || prop.startsWith('$')) {
+        delete item[prop];
+      }
+    }
+  }
+
+  const metadata = {
     generated_at: new Date().toISOString(),
     total_products: sanitizedProducts.length,
     total_vendors: sanitizedVendors.length,
@@ -401,7 +403,7 @@ export function buildCatalogueDataset(options: SanitizerOptions = {}): Sanitizer
     total_india_suitability: sanitizedIndia.length,
   };
 
-  const dataset: PublicCatalogueDataset = {
+  const dataset = {
     metadata,
     products: sanitizedProducts,
     vendors: sanitizedVendors,
@@ -410,32 +412,31 @@ export function buildCatalogueDataset(options: SanitizerOptions = {}): Sanitizer
     india_suitability: sanitizedIndia,
   };
 
-  // 11. Atomic Serialization to Disk
+  // 11. Atomic File Output
   const outDir = options.outputDir || path.resolve(root, 'src/data/catalogue');
-  if (!fs.existsSync(outDir)) {
-    fs.mkdirSync(outDir, { recursive: true });
-  }
+  const outputFiles = [];
 
-  const filesToWrite = [
-    { name: 'products.json', data: sanitizedProducts },
-    { name: 'vendors.json', data: sanitizedVendors },
-    { name: 'pricing_plans.json', data: sanitizedPricing },
-    { name: 'integrations.json', data: sanitizedIntegrations },
-    { name: 'india_suitability.json', data: sanitizedIndia },
-    { name: 'catalogue_metadata.json', data: metadata },
-  ];
+  if (!options.skipFileWrite) {
+    if (!fs.existsSync(outDir)) {
+      fs.mkdirSync(outDir, { recursive: true });
+    }
 
-  const outputFiles: string[] = [];
+    const filesToWrite = [
+      { name: 'products.json', data: sanitizedProducts },
+      { name: 'vendors.json', data: sanitizedVendors },
+      { name: 'pricing_plans.json', data: sanitizedPricing },
+      { name: 'integrations.json', data: sanitizedIntegrations },
+      { name: 'india_suitability.json', data: sanitizedIndia },
+      { name: 'catalogue_metadata.json', data: metadata },
+    ];
 
-  for (const f of filesToWrite) {
-    const filePath = path.join(outDir, f.name);
-    const tempPath = `${filePath}.tmp`;
-    const jsonStr = JSON.stringify(f.data, null, 2) + '\n';
-    
-    // Write to temporary file first, then atomic rename
-    fs.writeFileSync(tempPath, jsonStr, 'utf-8');
-    fs.renameSync(tempPath, filePath);
-    outputFiles.push(filePath);
+    for (const f of filesToWrite) {
+      const targetPath = path.join(outDir, f.name);
+      const tempPath = `${targetPath}.tmp`;
+      fs.writeFileSync(tempPath, JSON.stringify(f.data, null, 2) + '\n', 'utf-8');
+      fs.renameSync(tempPath, targetPath);
+      outputFiles.push(targetPath);
+    }
   }
 
   return {
@@ -446,7 +447,7 @@ export function buildCatalogueDataset(options: SanitizerOptions = {}): Sanitizer
   };
 }
 
-function getEmptyDataset(): PublicCatalogueDataset {
+function getEmptyDataset() {
   return {
     metadata: {
       generated_at: new Date().toISOString(),

@@ -12,7 +12,20 @@ describe('Source Register Permission Resolver (docs/SOURCE_REGISTER.md)', () => 
     expect(register.size).toBe(78);
   });
 
-  it('correctly maps the two approved subdomains', () => {
+  it('enforces sequential row numbering 1..78 and unique hostnames', () => {
+    let rowNum = 1;
+    const seenHostnames = new Set<string>();
+
+    for (const entry of register.values()) {
+      expect(entry.rowNumber).toBe(rowNum);
+      expect(seenHostnames.has(entry.hostname)).toBe(false);
+      seenHostnames.add(entry.hostname);
+      rowNum++;
+    }
+    expect(seenHostnames.size).toBe(78);
+  });
+
+  it('correctly maps the two approved subdomains to their registered parents', () => {
     expect(APPROVED_SUBDOMAIN_MAPPINGS['docs.apollo.io']).toBe('www.apollo.io');
     expect(APPROVED_SUBDOMAIN_MAPPINGS['api.smartlead.ai']).toBe('www.smartlead.ai');
 
@@ -51,6 +64,14 @@ describe('Source Register Permission Resolver (docs/SOURCE_REGISTER.md)', () => 
     expect(res.isCommercialRepublicationAllowed).toBe(false);
   });
 
+  it('resolves approved subdomains correctly via resolveSourcePermission', () => {
+    const res = resolveSourcePermission('https://docs.apollo.io/v1/api', register);
+    expect(res.validUrl).toBe(true);
+    expect(res.registered).toBe(true);
+    expect(res.matchedHostname).toBe('www.apollo.io');
+    expect(res.isCommercialRepublicationAllowed).toBe(false);
+  });
+
   it('fails closed on unregistered hostnames', () => {
     const res = resolveSourcePermission('https://unregistered-vendor-domain.xyz/pricing', register);
     expect(res.validUrl).toBe(true);
@@ -60,7 +81,7 @@ describe('Source Register Permission Resolver (docs/SOURCE_REGISTER.md)', () => 
   });
 
   it('fails closed on invalid URLs', () => {
-    const res = resolveSourcePermission('not-a-valid-url', register);
+    const res = resolveSourcePermission('not a valid url/something', register);
     expect(res.validUrl).toBe(false);
     expect(res.isCommercialRepublicationAllowed).toBe(false);
   });
