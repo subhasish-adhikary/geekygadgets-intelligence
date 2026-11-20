@@ -347,7 +347,7 @@ Every cited source record across `evidence_sources.json` in all six research coh
 *Appendix Table Verification:*
 - Exactly 49 distinct hostnames cited across all 170 source records.
 - 100% of cited hostnames match URL-parsed hostnames from `exact_source_url` with zero discrepancies.
-- Source records sum exactly to 170 (133 official vendor + 7 adoption signals + 30 buyer-pain discussions).
+- Source records sum exactly to 170 (133 official vendor + 7 adoption signals + 22 buyer-pain signals + 8 tech limitations).
 - Subdomains `docs.apollo.io` (1 record) and `api.smartlead.ai` (2 records) are explicitly identified as mapped subdomains under parent profiles `www.apollo.io` and `www.smartlead.ai`.
 
 ---
