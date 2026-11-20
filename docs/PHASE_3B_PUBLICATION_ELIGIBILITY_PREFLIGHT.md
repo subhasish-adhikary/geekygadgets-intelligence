@@ -166,12 +166,19 @@ The table below reconciles row totals, column totals, and the canonical grand to
    - `themes`: 5 recurrence cluster entities grouping 25 buyer-pain signals.
    - `unclustered_observations`: 5 unclustered signal structures.
    - `summary`: metadata dictionary.
-4. **Resolution of the Historical 1,002 Figure:** The 1,002 figure in prior draft reports arose from adding 992 core records + 5 cluster themes + 5 unclustered signal structures = 1,002 without disclosing that 10 records came from `recurrence_clusters.json`. The canonical primary record denominator is formally established as **992 core records**, and **997 total research artifacts** when including the 5 analytical recurrence cluster themes.
+4. **Resolution of the Historical 1,002 Figure:** The 1,002 figure in prior draft reports arose from adding 992 core records across 34 primary array files + 5 distinct recurrence cluster entities + 5 unclustered observation entries referencing existing buyer-pain signal records = 1,002. The canonical primary record denominator is formally established as **992 core records across 34 primary array files**, and **997 distinct records/entities** when including recurrence clusters.
 
 ---
 
 ### 2.3 Reconciliation with Phase 3A Architecture Audit
-The record counts match the figures established in `docs/DATA_ARCHITECTURE_AUDIT.md` with zero deviations:
+The core entity-type counts match the figures established in `docs/DATA_ARCHITECTURE_AUDIT.md`, while the historical aggregate used a different counting unit:
+- **Core Primary Records:** 992 records across 34 primary array files.
+- **Distinct Recurrence Clusters:** 5 distinct recurrence cluster entities in `recurrence_clusters.json`.
+- **Unclustered Observation References:** 5 unclustered observation entries that reference existing buyer-pain signal records.
+- **Total Entities / Records:** 997 distinct records/entities when including recurrence clusters.
+- **Phase 3A Aggregate Derivation:** The Phase 3A aggregate of 1,002 counted the five unclustered reference entries separately (992 core records + 5 cluster entities + 5 unclustered reference entries = 1,002).
+
+The core entity-type counts match with zero deviations:
 - **Vendors:** 20 corporate entities across 4 product profiling batches (Batches 1, 2, 3, and 5).
 - **Products:** 20 software products across 6 canonical B2B GTM categories.
 - **Pricing Plans:** 123 structured tiers (97 publicly listed with numeric prices, 20 custom/quote-based tiers with `listed_price: null`, and 6 tiers in Batch 1 explicitly designated `pricing_status: "Requires verification"`). Not all pricing plans are verified.
@@ -534,7 +541,7 @@ Direct schema inspection of `integrations.json` across all four cohorts reveals 
 | `api_documentation_url` | *(Absent)* | `API_documentation_url` | **Incompatible** | Present in Batches 2, 3, 5; absent in Batch 1. **Rule:** Normalized as `string | null`. For Batch 1, maps strictly to `null`. |
 | `integration_type` | `integration_type` | `integration_type` | **Verified** | Present across all batches (`Native integration`, `Webhook trigger / Action`, `Third-party connector / App`, `Direct API connection`). |
 | `plan_dependency` | `plan_dependency` | `plan_dependency` | **Verified** | Present across all batches. |
-| `verification_status` | `verification_status` | `verification_status` | **Verified** | Present across all batches (`Verified` across 78/78 records). |
+| `verification_status` | `verification_status` | `verification_status` | **Verified** | Present across all batches (78/78 records contain the field), but its value is not `Verified` on all 78: 71 `Verified` and 7 `Vendor-claimed` (Batch 1: 19 Verified; Batch 2: 18 Verified, 5 Vendor-claimed; Batch 3: 13 Verified, 2 Vendor-claimed; Batch 5: 21 Verified). Requires independent metadata authorization before public exposure. |
 | `evidence_reference` | `evidence_reference` | `evidence_reference` | **Internal** | Stripped from public payloads by the sanitizer. |
 
 ---
