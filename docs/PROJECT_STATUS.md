@@ -85,17 +85,17 @@
   - Phase 2 Batch 4 Manual Profiles (2 conditional candidates: Lemlist, ActiveCampaign) — `Planned` (Pending Steering Committee Approval)
 - **Active Branch & PR:**
   - Branch: `feat/phase-3c-software-catalogue-index`
-  - Pull Request: `feat(catalogue): Phase 3C software catalogue index implementation` (pending)
+  - Pull Request: `feat(catalogue): Phase 3C software catalogue index implementation` (PR #23, URL: `https://github.com/subhasish-adhikary/geekygadgets-intelligence/pull/23`)
   - Worktree Path: `C:\Users\subh9\Downloads\geekygadgets\geekygadgets-intelligence-phase-3c`
-  - Status: `In progress` (Implementation of catalogue index, search, filtering, and empty states)
+  - Status: `Awaiting review` (Catalogue index discovery interface, search, category filter tabs, starting price indicators, India suitability badges, and intentional empty state implemented and verified)
 - **Latest Verified CI & Deployment Status:**
   - Base commit on `main`: `0d235b86cd7bb68fca228baf1c5087ad82100623` (PR #22 merge commit).
-  - GitHub Actions CI workflow run #176 (run ID `44912870088`) on `main` passed with `SUCCESS` in 2m6s.
-  - Prior PR #22 branch CI run #175 (run ID `44911826246`) passed with `SUCCESS` in 1m59s on commit `7023590`.
-  - Vercel Deployment ID on PR #22: `9vnh7Fgz8REZi165feSfR1ENxhqn` (`SUCCESS`/`Ready`), preview URL: `https://geekygadgets-intelligenc-git-0261fb-logicalnerds-9435s-projects.vercel.app`.
+  - Branch HEAD commit on PR #23: `3516666`.
+  - GitHub Actions CI workflow run #177 (run ID `44917465587`) on branch `feat/phase-3c-software-catalogue-index` passed with `SUCCESS` in 2m0s.
+  - Vercel Deployment ID on PR #23: `DLnLwoBqNiuK1fs1Cf7dXZFWLkXY` (`SUCCESS`/`Ready`), preview URL: `https://geekygadgets-intelligenc-git-0261fb-logicalnerds-9435s-projects.vercel.app`.
   - All 235 regression tests passing (Batch 1: 22, Batch 2: 52, Batch 3: 35, Batch 5: 51, Public Signals: 27, Buyer Pain: 48).
-  - Codebase lint clean (`eslint`), strict typecheck clean (`tsc --noEmit`), Vitest suite (128 tests across 19 test files including 54 Gate 3 tests covering all 7 security acceptance gates, normalization suite, and source register suite) clean.
-  - Production build (`npm run build`) with thin CLI sanitizer wrapper and strengthened post-build artifact security scanner all green.
+  - Codebase lint clean (`eslint`), strict typecheck clean (`tsc --noEmit`), Vitest suite (158 tests across 22 test files, including 30 new tests covering catalogue index, pricing formatter, and India suitability badges) clean.
+  - Production build (`npm run build`) and post-build artifact security scanner clean with zero restricted key or sentinel leakage.
   - Production governance manifest (`src/config/catalogue_governance.json`) remains empty (`"clearances": []`); generated catalogue files in `src/data/catalogue/` contain valid empty collections (`[]`).
 - **Current Product Profile Coverage:** **20 / 30 products (66.7%)**
   - Profiled: **20 products** (`Freshsales` [`cand_crm_003`], `Clay` [`cand_pro_002`], `Instantly` [`cand_out_002`], `Pabbly Connect` [`cand_wrk_004`], `Mixpanel` [`cand_ana_002`], `Zoho CRM` [`cand_crm_001`], `Apollo.io` [`cand_pro_001`], `Smartlead.ai` [`cand_out_001`], `Customer.io` [`cand_mkt_001`], `Make` [`cand_wrk_001`], `HubSpot CRM` [`cand_crm_002`], `Pipedrive` [`cand_crm_005`], `ZoomInfo` [`cand_pro_005`], `Zapier` [`cand_wrk_002`], `n8n` [`cand_wrk_003`], `Workato` [`cand_wrk_005`], `PostHog` [`cand_ana_001`], `Amplitude` [`cand_ana_003`], `Plausible Analytics` [`cand_ana_004`], `June.so` [`cand_ana_005`])
@@ -318,9 +318,9 @@ In accordance with [`docs/SOURCE_REGISTER.md`](./SOURCE_REGISTER.md) v1.4.3, all
 
 - **Milestone:** Phase 3C: Software Catalogue Index (`/software` search, category filter tabs, starting price indicators, India suitability badges)
 - **Branch:** `feat/phase-3c-software-catalogue-index`
-- **Pull Request:** `feat(catalogue): Phase 3C software catalogue index implementation` (pending)
+- **Pull Request:** `feat(catalogue): Phase 3C software catalogue index implementation` (PR #23, URL: `https://github.com/subhasish-adhikary/geekygadgets-intelligence/pull/23`)
 - **Worktree Path:** `C:\Users\subh9\Downloads\geekygadgets\geekygadgets-intelligence-phase-3c`
-- **Status:** `In progress` (Implementation of catalogue discovery interface, search, filtering, and empty states)
+- **Status:** `Awaiting review` (Catalogue discovery interface, search, category filtering, starting price indicators, India suitability badges, and intentional empty state implemented and verified)
 - **Scope & Objectives:**
   1. Replace existing `ModulePlaceholder` in `src/app/software/page.tsx` with complete, responsive catalogue discovery interface using `PageContainer`, `PageHeading`, `Card`, `Badge`, `Button`, `Input` and theme design tokens.
   2. Implement search across published product name, description, primary use cases, and target customer segments (case-insensitive, combined with category selection).
@@ -332,12 +332,13 @@ In accordance with [`docs/SOURCE_REGISTER.md`](./SOURCE_REGISTER.md) v1.4.3, all
   8. Implement automated unit and component test suites covering search, category filters, combined search/filter, empty catalogue state, no-matching-results state, pricing indicators, India suitability indicators, and zero leakage/fallback to internal research records.
 - **Verification Baseline:**
   - Base commit `0d235b86cd7bb68fca228baf1c5087ad82100623` on `main` (incorporating merged PR #22).
-  - GitHub Actions CI workflow run #176 (run ID `44912870088`) on `main` passed with `SUCCESS` in 2m6s.
+  - GitHub Actions CI workflow run #177 (run ID `44917465587`) on branch `feat/phase-3c-software-catalogue-index` passed with `SUCCESS` in 2m0s.
+  - Vercel Deployment ID `DLnLwoBqNiuK1fs1Cf7dXZFWLkXY` (`SUCCESS`/`Ready`), preview URL: `https://geekygadgets-intelligenc-git-0261fb-logicalnerds-9435s-projects.vercel.app`.
   - All 235 regression tests passing across Batches 1, 2, 3, 5 and pilots.
-  - All 128 Vitest tests passing across 19 test files.
+  - All 158 Vitest tests passing across 22 test files (including 30 new tests).
   - TypeScript strict typecheck clean (`tsc --noEmit`).
   - ESLint clean with zero warnings or errors.
-  - Production build (`npm run build`) clean with post-build artifact scanner passing.
+  - Production build (`npm run build`) clean with post-build artifact scanner passing (0 restricted key or sentinel leakage).
 
 ---
 
@@ -527,6 +528,7 @@ In accordance with [`docs/SOURCE_REGISTER.md`](./SOURCE_REGISTER.md) v1.4.3, all
 | 21 Nov 2026, 18:15 | PR #22: Contradictory Null Evidence Rejection | Strengthened field-specific contradiction detection in `validateFieldSpecificNullClaim` and `containsConcretePriceToken` across all 8 nullable fields (`listed_price`, `currency`, `minimum_seats`, `usage_limits`, `annual_commitment`, `target_product_name`, `trigger_model`, `api_documentation_url`); rejects contradictory prices (CAD, AUD, USD, INR, per user per month, etc.), currency symbols/codes, minimum seats/licences/accounts, usage quotas, mandatory annual commitments, separate products, active triggers (webhooks, polling, etc.), and bare documentation domains/URLs; added 17 adversarial regression tests in Gate 3 (46 tests total, 120 total Vitest tests) | `src/lib/governance/manifest.mjs`, `src/lib/governance/manifest.d.ts`, `src/lib/__tests__/gate3-missing-source.test.ts`, `docs/PROJECT_STATUS.md` | All 235 regression tests passed, 120 Vitest tests passed (19 files), artifact scan passed, production build clean; CI run #174 passed (44905819983), #173 (44905480906); Vercel deployment 43tw53uRBy9AW3xWVnLxC5YACdLc & JAB4L6BsaUWHbNA5F7ChaYUQjJNn (Ready) | `cf8faa3` | PR #22 | Open (Awaiting review) | Vercel preview green (`43tw53uRBy9AW3xWVnLxC5YACdLc`) | Independent review sign-off |
 | 21 Nov 2026, 19:30 | PR #22: Final Null Validation Precision & Documentation Reconciliation | Resolved independent review findings: closed 4 contradiction gaps in `validateFieldSpecificNullClaim` across `usage_limits` (unlimited allowances rejected as documented features), `target_product_name` (ordinary integration language destinations rejected), `trigger_model` (polling, webhooks, scheduled, event-driven/based, manual, real-time across grammatical constructions rejected), and `annual_commitment` (minimum terms / mandatory billing rejected while preserving voluntary billing frequency); added 8 expanded adversarial tests (54 Gate 3 tests, 128 total Vitest tests); reconciled research corpus accounting (1,002 records / 36 files) vs Phase 3B normalized ingestion (954 records / 32 files) and internal-only exclusions (48 records) | `src/lib/governance/manifest.mjs`, `src/lib/normalization/research_normalizer.mjs`, `src/lib/__tests__/gate3-missing-source.test.ts`, `docs/PROJECT_STATUS.md` | All 235 regression tests passed, 128 Vitest tests passed (19 files), artifact scan passed, production build clean | `7023590` | PR #22 | Merged | Vercel preview green | Independent review sign-off |
 | 21 Nov 2026, 19:44 | Phase 3B: Merge & Production Deployment | Merged PR #22 into `main` via merge commit `0d235b8`; delivers secure publication pipeline, field-aware evidence validation, schema normalizer across Batches 1, 2, 3, 5, typed public accessors, production artifact scanner, and 7 mandatory security acceptance gates (54 Gate 3 tests, 128 total Vitest tests); zero-clearance production baseline verified | `src/*`, `scripts/*`, `docs/*` | All 235 regression tests passed, 128 Vitest tests passed, artifact scan passed, production build clean (CI #44912870088 / run 176 passed on main) | `0d235b8` | PR #22 | Merged | Vercel production green | Advance to Phase 3C Software Catalogue Index |
+| 21 Nov 2026, 20:38 | Phase 3C: Software Catalogue Index Implementation | Implemented responsive software catalogue index interface replacing ModulePlaceholder on `/software`; added search across product name, description, capabilities, and segments; added 6 canonical GTM category filter tabs with dynamic product counts; implemented starting price formatter and verified India suitability badges; implemented intentional empty state for zero-clearance production baseline ("No software products are currently approved for publication."); decoupled internal governance types into `src/types/governance.ts` preventing sourcemap key leakage; added 30 unit/component tests (158 total Vitest tests) | `src/app/software/page.tsx`, `src/components/catalogue/*`, `src/lib/catalogue/*`, `src/types/*`, `docs/*` | All 235 regression tests passed, 158 Vitest tests passed (22 files), artifact scan passed, full build clean; CI run #177 passed (44917465587); Vercel deployment DLnLwoBqNiuK1fs1Cf7dXZFWLkXY (Ready) | `3516666` | PR #23 | Open (Awaiting review) | Vercel preview green (`DLnLwoBqNiuK1fs1Cf7dXZFWLkXY`) | Independent review sign-off |
 
 ---
 
