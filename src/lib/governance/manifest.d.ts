@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { SourceRegisterEntry } from './source_register';
 import { NormalizedResearchCorpus } from '../normalization/research_normalizer';
-import { CatalogueGovernanceManifest } from '@/types/catalogue';
+import { CatalogueGovernanceManifest } from '@/types/governance';
 
 export const PublicationDecisionEnum: z.ZodEnum<[
   'approved_for_publication',

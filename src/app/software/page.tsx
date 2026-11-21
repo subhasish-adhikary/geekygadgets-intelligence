@@ -1,12 +1,12 @@
-import type { Metadata } from "next";
-import { PageContainer } from "@/components/layout/page-container";
-import { PageHeading } from "@/components/layout/page-heading";
-import { ModulePlaceholder } from "@/components/layout/module-placeholder";
+import type { Metadata } from 'next';
+import { PageContainer } from '@/components/layout/page-container';
+import { PageHeading } from '@/components/layout/page-heading';
+import { SoftwareCatalogueIndex } from '@/components/catalogue/software-catalogue-index';
 
 export const metadata: Metadata = {
-  title: "Software Intelligence Catalogue",
+  title: 'Software Intelligence Catalogue | GeekyGadgets Intelligence',
   description:
-    "Planned structured product profiles across six core GTM categories: CRM and Revenue Operations, Prospecting and Enrichment, Sales Engagement and Outbound, Marketing Automation and ABM, Workflow Automation, and Analytics and Attribution.",
+    'Structured GTM software intelligence evaluated for Indian B2B SaaS teams. Fact-based profiles, verified pricing, and India-market attributes across six canonical categories.',
 };
 
 export default function SoftwarePage() {
@@ -15,25 +15,12 @@ export default function SoftwarePage() {
       <PageContainer>
         <PageHeading
           eyebrow="Module 01"
-          title="Software Intelligence Database"
-          description="A planned repository of GTM technology evaluated specifically for Indian B2B SaaS companies and growth teams."
+          title="Software Intelligence Catalogue"
+          description="A curated repository of GTM technology evaluated specifically for Indian B2B SaaS companies and growth teams."
         />
 
-        <ModulePlaceholder
-          moduleName="Software Catalogue"
-          statusBadge="Planned for Phase 2"
-          plannedPhase="Phase 2 (Data Foundation)"
-          description="Structured product profiles across six core GTM categories are planned for Phase 2, researched and verified against official vendor sources and pricing pages."
-          plannedFeatures={[
-            "Structured profiles across six categories: CRM and Revenue Operations, Prospecting and Enrichment, Sales Engagement and Outbound, Marketing Automation and ABM, Workflow Automation, and Analytics and Attribution.",
-            "Fact-level evidence sourcing with last-verified dates and confidence tiers.",
-            "Verified India-market attributes: GST invoice availability, INR billing, and IST support coverage.",
-            "Detailed plan breakdowns separating free tiers, entry plans, and mandatory enterprise add-ons.",
-            "Explicit labeling of unknown, unverified, or vendor-claimed facts without fabrication.",
-          ]}
-        />
+        <SoftwareCatalogueIndex />
       </PageContainer>
     </div>
   );
 }
-

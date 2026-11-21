@@ -10,7 +10,7 @@ import {
   getPublishedIndiaSuitability,
 } from '@/lib/data/catalogue';
 import { buildCatalogueDataset, RESTRICTED_INTERNAL_KEYS } from '@/lib/sanitizer/build_catalogue';
-import { CatalogueGovernanceManifest } from '@/types/catalogue';
+import { CatalogueGovernanceManifest } from '@/types/governance';
 import { NormalizedVendor, NormalizedProduct, NormalizedResearchCorpus } from '@/lib/normalization/research_normalizer';
 import { SourceRegisterEntry } from '@/lib/governance/source_register';
 

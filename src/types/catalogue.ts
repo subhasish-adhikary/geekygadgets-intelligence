@@ -3,14 +3,7 @@
  * 
  * Strict separation between public catalogue DTOs and internal research normalization types.
  * Public types represent ONLY sanitized data that has passed explicit field-level publication clearance.
- * 
- * STRICT PROHIBITIONS:
- * - NO candidate_id
- * - NO internal primary keys (vendor_id, product_id, pricing_id, integration_id)
- * - NO internal evidence IDs (evidence_reference, evidence_references, evidence_id, source_id)
- * - NO evidence excerpts or notes
- * - NO source URLs or section anchors (pricing_source, source_section)
- * - NO researcher annotations, reviewer status, or confidence scores without independent authorization
+ * All internal research identifiers, evidence citations, excerpts, and reviewer annotations are excluded.
  */
 
 // Canonical 6 B2B GTM Categories established in Research Data Dictionary
@@ -134,53 +127,4 @@ export interface PublicCatalogueDataset {
   pricing_plans: PublicPricingPlan[];
   integrations: PublicIntegration[];
   india_suitability: PublicIndiaSuitability[];
-}
-
-// ==========================================
-// Publication Governance Manifest Types
-// ==========================================
-
-export type PublicationDecision =
-  | 'approved_for_publication'
-  | 'internal_only'
-  | 'permission_required'
-  | 'restricted'
-  | 'unknown';
-
-export const VALID_PUBLICATION_DECISIONS: readonly PublicationDecision[] = [
-  'approved_for_publication',
-  'internal_only',
-  'permission_required',
-  'restricted',
-  'unknown',
-] as const;
-
-export type GovernanceEntityType =
-  | 'product'
-  | 'vendor'
-  | 'pricing_plan'
-  | 'integration'
-  | 'india_suitability';
-
-export const VALID_GOVERNANCE_ENTITY_TYPES: readonly GovernanceEntityType[] = [
-  'product',
-  'vendor',
-  'pricing_plan',
-  'integration',
-  'india_suitability',
-] as const;
-
-export interface GovernanceClearance {
-  entity_type: GovernanceEntityType;
-  entity_id: string;
-  field_name: string;
-  publication_decision: PublicationDecision;
-  evidence_references: string[];
-  authorization_reference: string;
-  verification_metadata_authorized?: boolean;
-}
-
-export interface CatalogueGovernanceManifest {
-  version: string;
-  clearances: GovernanceClearance[];
 }

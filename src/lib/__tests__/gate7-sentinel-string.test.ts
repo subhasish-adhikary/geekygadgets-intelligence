@@ -9,7 +9,7 @@ import {
   NormalizedProduct,
 } from '@/lib/normalization/research_normalizer';
 import { SourceRegisterEntry } from '@/lib/governance/source_register';
-import { CatalogueGovernanceManifest } from '@/types/catalogue';
+import { CatalogueGovernanceManifest } from '@/types/governance';
 
 describe('Security Acceptance Gate 7: Sentinel String Tests', () => {
   let tempOutputDir: string;
