@@ -90,9 +90,9 @@
   - Status: `Awaiting review` (Catalogue index discovery interface, search, category filter tabs, starting price indicators, India suitability badges, and intentional empty state implemented and verified)
 - **Latest Verified CI & Deployment Status:**
   - Base commit on `main`: `0d235b86cd7bb68fca228baf1c5087ad82100623` (PR #22 merge commit).
-  - Branch HEAD commit on PR #23: `3516666`.
-  - GitHub Actions CI workflow run #177 (run ID `44917465587`) on branch `feat/phase-3c-software-catalogue-index` passed with `SUCCESS` in 2m0s.
-  - Vercel Deployment ID on PR #23: `DLnLwoBqNiuK1fs1Cf7dXZFWLkXY` (`SUCCESS`/`Ready`), preview URL: `https://geekygadgets-intelligenc-git-0261fb-logicalnerds-9435s-projects.vercel.app`.
+  - Branch HEAD commit on PR #23: `2d1e0c5`.
+  - GitHub Actions CI workflow run #178 (run ID `44917781194`) on branch `feat/phase-3c-software-catalogue-index` passed with `SUCCESS` in 1m32s (prior run #177, run ID `44917465587`, passed with `SUCCESS` in 2m0s).
+  - Vercel Deployment ID on PR #23: `FeqibrccftjEyFV7531BDXZLudRj` (`SUCCESS`/`Ready`, prior `DLnLwoBqNiuK1fs1Cf7dXZFWLkXY`), preview URL: `https://geekygadgets-intelligenc-git-0261fb-logicalnerds-9435s-projects.vercel.app`.
   - All 235 regression tests passing (Batch 1: 22, Batch 2: 52, Batch 3: 35, Batch 5: 51, Public Signals: 27, Buyer Pain: 48).
   - Codebase lint clean (`eslint`), strict typecheck clean (`tsc --noEmit`), Vitest suite (158 tests across 22 test files, including 30 new tests covering catalogue index, pricing formatter, and India suitability badges) clean.
   - Production build (`npm run build`) and post-build artifact security scanner clean with zero restricted key or sentinel leakage.
