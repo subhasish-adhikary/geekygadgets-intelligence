@@ -88,6 +88,7 @@ Do not build a WordPress integration, reuse WordPress plugins/themes/CMS, or mak
 - [Phase 2 Batch 5 manual product profiles](docs/PHASE_2_BATCH_5_MANUAL_PRODUCT_PROFILES.md)
 - [Phase 2 Batch 5 evidence audit manifest](docs/BATCH_5_EVIDENCE_AUDIT_MANIFEST.md)
 - [Phase 3A data architecture audit and software catalogue technical discovery](docs/DATA_ARCHITECTURE_AUDIT.md)
+- [Phase 3B preflight publication eligibility and data readiness audit](docs/PHASE_3B_PUBLICATION_ELIGIBILITY_PREFLIGHT.md)
 - [Editorial and evidence standards](docs/EDITORIAL_STANDARDS.md)
 - [Decision log](docs/DECISIONS.md)
 - [Development working agreement](docs/WORKING_AGREEMENT.md)
@@ -169,26 +170,21 @@ For Phase 0 (Task 1 Scaffold), **no environment variables or secrets are require
 
 > **Single Source of Truth:** For complete project execution history, candidate tracking, source governance registers, milestone progress, and the session handover protocol, see the canonical [Project Status Document](docs/PROJECT_STATUS.md).
 
-**Stage:** Phase 0 (Application Foundation), Phase 1 research pilots, Phase 2 product profiling batches (Batches 1, 2, 3, and 5; PR #9, #12, #14, #17), Phase 2 Batch 4 source eligibility review (PR #16), and Phase 3A Data Architecture Audit (PR #19, merge commit `709ff09bc76c32c8db5d0ce548804e8df31b2ab7`) completed and merged into `main`:
+**Stage:** Phase 0 (Application Foundation), Phase 1 research pilots, Phase 2 product profiling batches (Batches 1, 2, 3, and 5; PR #9, #12, #14, #17), Phase 2 Batch 4 source eligibility review (PR #16), Phase 3A Data Architecture Audit (PR #19, commit `709ff09bc76c32c8db5d0ce548804e8df31b2ab7`), and Phase 3B Publication Eligibility Preflight (PR #21, commit `3966c4b`) completed and merged into `main`:
 - **Manual Product Profiles:** 20 of 30 products profiled (66.7% coverage) across Batch 1 (Freshsales, Clay, Instantly, Pabbly Connect, Mixpanel; PR #9), Batch 2 (Zoho CRM, Apollo.io, Smartlead.ai, Customer.io, Make; PR #12), Batch 3 (HubSpot CRM, Pipedrive, ZoomInfo; PR #14), and Batch 5 (Zapier, n8n, Workato, PostHog, Amplitude, Plausible Analytics, June.so; PR #17, commit `cfbb263`).
 - **Research Dataset Totals:** 20 vendors, 20 products, 123 pricing plans, 78 integration records, 20 India suitability records (backed by 160 claim-level evidence links), 170 evidence sources, 523 fact evidence records, 8 public technology signals, and 30 buyer-pain signals. 100% referential integrity with zero broken foreign keys.
 - **Candidate Universe State:** 20 profiled (66.7%), 2 conditionally cleared for private internal research note-taking in Batch 4 (Lemlist [`cand_out_003`], ActiveCampaign [`cand_mkt_002`]; steering committee approval prerequisite), 7 candidates held on administrative factual-storage boundaries (LeadSquared [`cand_crm_004`], Lusha [`cand_pro_003`], Hunter.io [`cand_pro_004`], Saleshandy [`cand_out_004`], Outreach [`cand_out_005`], WebEngage [`cand_mkt_004`], Factors.ai [`cand_mkt_005`]) with strictly zero research records, and 1 candidate legally gated (Brevo [`cand_mkt_003`]). Total: 30 products (100.0%).
-- **Verification Baseline:** 235 repository regression tests and 27 Vitest unit/smoke tests all green.
-- **Phase 3A Architecture Specification:** Technical audit completed in [`docs/DATA_ARCHITECTURE_AUDIT.md`](docs/DATA_ARCHITECTURE_AUDIT.md), establishing build-time static JSON module delivery (Option 1), canonical 5-state publication taxonomy, decoupled verification safeguards, and 7 mandatory security acceptance gates.
+- **Verification Baseline:** 235 repository regression tests, 77 Vitest tests across 19 test files (including all 7 security acceptance gates with non-empty positive-path fixtures, in-memory normalization, Source Register resolution), strict TypeScript, lint, and production artifact scanner all green.
+- **Phase 3B Implementation Status:** Secure publication pipeline, in-memory normalization across 32 research files / 954 records, canonical domain typing, typed public data accessors, and 7 mandatory security gates implemented on branch `feat/phase-3b-publication-pipeline`. Initial public catalogue serialized to `src/data/catalogue/` with zero published products under default-deny governance (`src/config/catalogue_governance.json`).
 
-**Active task:** Handover to Phase 3B: Data Sanitization, Normalization, Security Gates and Domain Typing (planned).
+**Active task:** Phase 3B implementation submitted for independent review; security remediation and final sign-off pending.
 
 **Next permitted action:**
-1. Implement canonical TypeScript domain interfaces in `src/types/catalogue.ts`.
-2. Implement build-time sanitization script at `scripts/build_catalogue_dataset.ts`.
-3. Normalize historical batch schemas (Batches 1, 2, 3, 5) into clean static JSON in `src/data/catalogue/`.
-4. Enforce explicit field-level publication allowlists with default-deny policy.
-5. Implement seven mandatory security acceptance gates as release blockers (sanitizer allowlists, rejection tests for `internal_only`/`restricted`/`permission_required`/`unknown`, missing source reference rejection, missing commercial republication permission rejection, leakage prevention tests, production artifact scans, and sentinel string tests).
-6. Implement typed data access functions in `src/lib/data/catalogue.ts`.
-7. Add root `src/app/error.tsx` and `src/app/loading.tsx`.
-8. Implement reproducible repository dataset count and foreign-key audit utility.
-9. Maintain administrative factual-storage holds on 7 products, 2 conditional candidates in Batch 4, and legal gate on `Brevo`.
-10. Critical publication rule: Do not infer publication eligibility from product existence, source access, factual storage permission, or claim verification. The 523 fact evidence records and 38 signal records remain internal-only unless explicit eligibility decisions change through approved governance.
+1. Code review and verification of Phase 3B PR against `main`.
+2. Maintain zero published products in `src/data/catalogue/` until affirmative governance clearances are executed in `src/config/catalogue_governance.json`.
+3. Proceed to Phase 3C: Software Catalogue Index (`/software` search, category filter tabs, starting price indicators, India suitability badges).
+4. Maintain administrative factual-storage holds on 7 products, 2 conditional candidates in Batch 4, and legal gate on `Brevo`.
+5. Critical publication rule: Do not infer publication eligibility from product existence, source access, factual storage permission, or claim verification. The 523 fact evidence records and 38 signal records remain internal-only unless explicit eligibility decisions change through approved governance.
 
 Unrestricted execution of detailed product profiles, database provisioning, automated extraction pipelines, and public exposure of unapproved internal evidence remain strictly deferred.
 
