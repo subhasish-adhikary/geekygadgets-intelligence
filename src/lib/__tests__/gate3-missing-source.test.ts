@@ -2283,4 +2283,562 @@ describe('Security Acceptance Gate 3: Missing Source Reference Rejection', () =>
       expect(res.errors).toHaveLength(0);
     });
   });
+
+  describe('Expanded contradiction gap tests for usage_limits, target_product_name, trigger_model, and annual_commitment', () => {
+    // 1. usage_limits
+    it('usage_limits: verifies valid null, unrelated rejection, contradictory unlimited allowances, and non-null states', () => {
+      // 1. Valid null-state claim
+      expect(validateFieldSpecificNullClaim('usage_limits', 'Usage limits are undocumented; no usage tiers published.').valid).toBe(true);
+      expect(validateFieldSpecificNullClaim('usage_limits', 'Usage limits are unspecified in vendor pricing tables.').valid).toBe(true);
+      expect(validateFieldSpecificNullClaim('usage_limits', 'No documented usage limits.').valid).toBe(true);
+
+      // 2. Unrelated null-state explanation
+      expect(validateFieldSpecificNullClaim('usage_limits', 'No minimum seats required for this subscription plan.').valid).toBe(false);
+      expect(validateFieldSpecificNullClaim('usage_limits', 'Currency is unspecified.').valid).toBe(false);
+
+      // 3. Contradictory concrete value using different grammatical constructions (unlimited allowances)
+      expect(validateFieldSpecificNullClaim('usage_limits', 'Usage limits are undocumented; unlimited API calls.').valid).toBe(false);
+      expect(validateFieldSpecificNullClaim('usage_limits', 'Usage limits unspecified; unlimited contacts.').valid).toBe(false);
+      expect(validateFieldSpecificNullClaim('usage_limits', 'No documented usage limits; unlimited emails.').valid).toBe(false);
+      expect(validateFieldSpecificNullClaim('usage_limits', 'Usage limits are undocumented; unlimited credits.').valid).toBe(false);
+      expect(validateFieldSpecificNullClaim('usage_limits', 'No documented usage limits; quota is unlimited.').valid).toBe(false);
+      expect(validateFieldSpecificNullClaim('usage_limits', 'Usage limits are undocumented; maximum 100,000 API calls per month.').valid).toBe(false);
+
+      // 4. Legitimate non-null state that must not be confused with unknown state
+      expect(validateFieldSpecificNullClaim('usage_limits', 'Tier includes unlimited API calls and 50,000 contacts.').valid).toBe(false);
+    });
+
+    // 2. target_product_name
+    it('target_product_name: verifies valid null, unrelated rejection, contradictory destinations via ordinary integration language, and non-null states', () => {
+      // 1. Valid null-state claim (preserving standalone and direct-system integrations)
+      expect(validateFieldSpecificNullClaim('target_product_name', 'No separate target product; direct system integration.').valid).toBe(true);
+      expect(validateFieldSpecificNullClaim('target_product_name', 'Direct database integration; no separate target application.').valid).toBe(true);
+      expect(validateFieldSpecificNullClaim('target_product_name', 'Standalone integration; does not connect to an external target product.').valid).toBe(true);
+      expect(validateFieldSpecificNullClaim('target_product_name', 'Direct system integration without separate product.').valid).toBe(true);
+
+      // 2. Unrelated null-state explanation
+      expect(validateFieldSpecificNullClaim('target_product_name', 'Free trial is not available.').valid).toBe(false);
+      expect(validateFieldSpecificNullClaim('target_product_name', 'Pricing is custom quote only.').valid).toBe(false);
+
+      // 3. Contradictory concrete destinations via ordinary integration language
+      expect(validateFieldSpecificNullClaim('target_product_name', 'No separate target product. Integration connects to Salesforce.').valid).toBe(false);
+      expect(validateFieldSpecificNullClaim('target_product_name', 'No separate target product; syncs with HubSpot CRM.').valid).toBe(false);
+      expect(validateFieldSpecificNullClaim('target_product_name', 'Target product name is unspecified, but the integration connects to Microsoft Dynamics.').valid).toBe(false);
+      expect(validateFieldSpecificNullClaim('target_product_name', 'No separate target product; exports to Google Sheets.').valid).toBe(false);
+      expect(validateFieldSpecificNullClaim('target_product_name', 'Target product name is unspecified; integration connects with Stripe.').valid).toBe(false);
+      expect(validateFieldSpecificNullClaim('target_product_name', 'No separate target product; sends data to Snowflake.').valid).toBe(false);
+
+      // 4. Legitimate non-null state that must not be confused with unknown state
+      expect(validateFieldSpecificNullClaim('target_product_name', 'Integration connects to Salesforce CRM for contact synchronization.').valid).toBe(false);
+    });
+
+    // 3. trigger_model
+    it('trigger_model: verifies valid null, unrelated rejection, contradictory active triggers across grammatical constructions, and non-null states', () => {
+      // 1. Valid null-state claim
+      expect(validateFieldSpecificNullClaim('trigger_model', 'Trigger model is undocumented; execution mechanisms not published by vendor.').valid).toBe(true);
+      expect(validateFieldSpecificNullClaim('trigger_model', 'Trigger mechanism unspecified; vendor does not publish automation triggers.').valid).toBe(true);
+      expect(validateFieldSpecificNullClaim('trigger_model', 'No documented trigger model.').valid).toBe(true);
+      expect(validateFieldSpecificNullClaim('trigger_model', 'Trigger model is not applicable; batch export only.').valid).toBe(true);
+
+      // 2. Unrelated null-state explanation
+      expect(validateFieldSpecificNullClaim('trigger_model', 'Pricing is custom quote only.').valid).toBe(false);
+      expect(validateFieldSpecificNullClaim('trigger_model', 'No minimum seats required.').valid).toBe(false);
+
+      // 3. Contradictory active trigger mechanisms across different grammatical constructions
+      expect(validateFieldSpecificNullClaim('trigger_model', 'Trigger model is undocumented; supports polling.').valid).toBe(false);
+      expect(validateFieldSpecificNullClaim('trigger_model', 'Trigger model unknown; the platform supports webhooks.').valid).toBe(false);
+      expect(validateFieldSpecificNullClaim('trigger_model', 'No documented trigger model; scheduled workflows are available.').valid).toBe(false);
+      expect(validateFieldSpecificNullClaim('trigger_model', 'Trigger mechanism unspecified; event-driven execution is supported.').valid).toBe(false);
+      expect(validateFieldSpecificNullClaim('trigger_model', 'Trigger model is undocumented; uses webhooks.').valid).toBe(false);
+      expect(validateFieldSpecificNullClaim('trigger_model', 'No documented trigger model; runs on a schedule.').valid).toBe(false);
+      expect(validateFieldSpecificNullClaim('trigger_model', 'Trigger mechanism unspecified; manual triggers are available.').valid).toBe(false);
+      expect(validateFieldSpecificNullClaim('trigger_model', 'Trigger model unknown; real-time execution is supported.').valid).toBe(false);
+
+      // 4. Legitimate non-null state that must not be confused with unknown state
+      expect(validateFieldSpecificNullClaim('trigger_model', 'Webhook triggers are supported for real-time lead updates.').valid).toBe(false);
+    });
+
+    // 4. annual_commitment
+    it('annual_commitment: verifies valid null distinguishing payment frequency, unrelated rejection, contradictory mandatory commitments, and non-null states', () => {
+      // 1. Valid null-state claim (distinguishing voluntary payment frequency from mandatory contractual commitment)
+      expect(validateFieldSpecificNullClaim('annual_commitment', 'Annual commitment unknown; voluntary annual billing available at discount.').valid).toBe(true);
+      expect(validateFieldSpecificNullClaim('annual_commitment', 'Annual commitment is unspecified; monthly and annual billing offered.').valid).toBe(true);
+      expect(validateFieldSpecificNullClaim('annual_commitment', 'Annual commitment is unspecified; commitment terms not published.').valid).toBe(true);
+      expect(validateFieldSpecificNullClaim('annual_commitment', 'No documented annual commitment; billed monthly or annually.').valid).toBe(true);
+
+      // 2. Unrelated null-state explanation
+      expect(validateFieldSpecificNullClaim('annual_commitment', 'No separate target product.').valid).toBe(false);
+      expect(validateFieldSpecificNullClaim('annual_commitment', 'Currency is unspecified.').valid).toBe(false);
+
+      // 3. Contradictory mandatory commitments and minimum terms across grammatical constructions
+      expect(validateFieldSpecificNullClaim('annual_commitment', 'Annual commitment unknown; minimum term is 12 months.').valid).toBe(false);
+      expect(validateFieldSpecificNullClaim('annual_commitment', 'Annual commitment unspecified; minimum 1 year applies.').valid).toBe(false);
+      expect(validateFieldSpecificNullClaim('annual_commitment', 'Commitment terms unknown; mandatory annual billing applies.').valid).toBe(false);
+      expect(validateFieldSpecificNullClaim('annual_commitment', 'Annual commitment unknown; 12-month minimum term required.').valid).toBe(false);
+      expect(validateFieldSpecificNullClaim('annual_commitment', 'Annual commitment is unspecified, but mandatory annual contract required.').valid).toBe(false);
+      expect(validateFieldSpecificNullClaim('annual_commitment', 'Annual commitment unknown; requires annual billing.').valid).toBe(false);
+
+      // 4. Legitimate non-null state that must not be confused with unknown state
+      expect(validateFieldSpecificNullClaim('annual_commitment', 'Mandatory 12-month contract applies for enterprise tier.').valid).toBe(false);
+    });
+
+    // 5. validateGovernanceManifest integration tests for the four contradiction gaps
+    it('validateGovernanceManifest: rejects contradictory usage_limits (unlimited allowances) and accepts legitimate non-null state', () => {
+      const mockAllowedRegister = new Map(register);
+      mockAllowedRegister.set('adversarial-vendor.com', {
+        rowNumber: 998,
+        hostname: 'adversarial-vendor.com',
+        owner: 'Adversarial Vendor Inc.',
+        category: 'Official Vendor',
+        manualResearch: 'Allowed',
+        publicApi: 'Allowed',
+        autoMonitoring: 'Allowed',
+        autoExtraction: 'Allowed',
+        factStorage: 'Allowed',
+        dimension6: 'Allowed',
+        commercialRepublication: 'Allowed',
+        finalDecision: 'approved_for_publication',
+        isSubdomain: false,
+      });
+
+      const modifiedCorpus = {
+        ...corpus,
+        pricingPlans: corpus.pricingPlans.map((p) => ({ ...p })),
+        pricingById: new Map(corpus.pricingById),
+        sourceById: new Map(corpus.sourceById),
+        evidenceById: new Map(corpus.evidenceById),
+      };
+
+      modifiedCorpus.sourceById.set('src_adv_vendor', {
+        source_id: 'src_adv_vendor',
+        hostname: 'adversarial-vendor.com',
+        exact_source_url: 'https://adversarial-vendor.com/pricing',
+        category: 'Official Vendor',
+      });
+
+      const targetPlan = { ...modifiedCorpus.pricingPlans[0]! };
+      targetPlan.pricing_id = 'plan_adv_limits_gap';
+      targetPlan.usage_limits = null;
+      modifiedCorpus.pricingById.set(targetPlan.pricing_id, targetPlan);
+
+      // Test contradictory unlimited claims on null targetPlan.usage_limits
+      const contradictoryClaims = [
+        'Usage limits are undocumented; unlimited API calls.',
+        'Usage limits unspecified; unlimited contacts.',
+        'No documented usage limits; unlimited emails.',
+      ];
+
+      for (let i = 0; i < contradictoryClaims.length; i++) {
+        const evId = `ev_adv_unlimited_${i}`;
+        modifiedCorpus.evidenceById.set(evId, {
+          evidence_id: evId,
+          source_id: 'src_adv_vendor',
+          entity_type: 'Pricing',
+          entity_id: targetPlan.pricing_id,
+          field_name: 'usage_limits',
+          claim_value: contradictoryClaims[i]!,
+          publication_status: 'Approved for publication',
+        });
+
+        const manifest = {
+          version: '1.0.0',
+          clearances: [
+            {
+              entity_type: 'pricing_plan',
+              entity_id: targetPlan.pricing_id,
+              field_name: 'usage_limits',
+              publication_decision: 'approved_for_publication',
+              evidence_references: [evId],
+              authorization_reference: `AUTH-TEST-UNLIMITED-${i}`,
+            },
+          ],
+        };
+
+        const res = validateGovernanceManifest(manifest, { corpus: modifiedCorpus, sourceRegister: mockAllowedRegister });
+        expect(res.valid).toBe(false);
+        expect(res.errors.some((e) => e.includes("does not confirm null/unspecified state for field 'usage_limits'"))).toBe(true);
+      }
+
+      // Test legitimate non-null state: plan has non-null usage_limits
+      targetPlan.usage_limits = 'Unlimited API calls';
+      modifiedCorpus.evidenceById.set('ev_legit_non_null_limits', {
+        evidence_id: 'ev_legit_non_null_limits',
+        source_id: 'src_adv_vendor',
+        entity_type: 'Pricing',
+        entity_id: targetPlan.pricing_id,
+        field_name: 'usage_limits',
+        claim_value: 'Unlimited API calls',
+        publication_status: 'Approved for publication',
+      });
+
+      const manifestLegitNonNull = {
+        version: '1.0.0',
+        clearances: [
+          {
+            entity_type: 'pricing_plan',
+            entity_id: targetPlan.pricing_id,
+            field_name: 'usage_limits',
+            publication_decision: 'approved_for_publication',
+            evidence_references: ['ev_legit_non_null_limits'],
+            authorization_reference: 'AUTH-TEST-NON-NULL-LIMITS',
+          },
+        ],
+      };
+
+      const resNonNull = validateGovernanceManifest(manifestLegitNonNull, { corpus: modifiedCorpus, sourceRegister: mockAllowedRegister });
+      expect(resNonNull.valid).toBe(true);
+      expect(resNonNull.errors).toHaveLength(0);
+    });
+
+    it('validateGovernanceManifest: rejects contradictory target_product_name (ordinary integration language) and accepts legitimate non-null state', () => {
+      const mockAllowedRegister = new Map(register);
+      mockAllowedRegister.set('adversarial-vendor.com', {
+        rowNumber: 998,
+        hostname: 'adversarial-vendor.com',
+        owner: 'Adversarial Vendor Inc.',
+        category: 'Official Vendor',
+        manualResearch: 'Allowed',
+        publicApi: 'Allowed',
+        autoMonitoring: 'Allowed',
+        autoExtraction: 'Allowed',
+        factStorage: 'Allowed',
+        dimension6: 'Allowed',
+        commercialRepublication: 'Allowed',
+        finalDecision: 'approved_for_publication',
+        isSubdomain: false,
+      });
+
+      const modifiedCorpus = {
+        ...corpus,
+        integrations: corpus.integrations.map((i) => ({ ...i })),
+        integrationById: new Map(corpus.integrationById),
+        sourceById: new Map(corpus.sourceById),
+        evidenceById: new Map(corpus.evidenceById),
+      };
+
+      modifiedCorpus.sourceById.set('src_adv_vendor', {
+        source_id: 'src_adv_vendor',
+        hostname: 'adversarial-vendor.com',
+        exact_source_url: 'https://adversarial-vendor.com/integrations',
+        category: 'Official Vendor',
+      });
+
+      const targetIntg = { ...modifiedCorpus.integrations[0]! };
+      targetIntg.integration_id = 'intg_adv_prod_gap';
+      targetIntg.target_product_name = null;
+      modifiedCorpus.integrationById.set(targetIntg.integration_id, targetIntg);
+
+      // Test contradictory destination claims using ordinary integration language on null target_product_name
+      const contradictoryClaims = [
+        'No separate target product. Integration connects to Salesforce.',
+        'No separate target product; syncs with HubSpot CRM.',
+        'Target product name is unspecified, but the integration connects to Microsoft Dynamics.',
+      ];
+
+      for (let i = 0; i < contradictoryClaims.length; i++) {
+        const evId = `ev_adv_dest_${i}`;
+        modifiedCorpus.evidenceById.set(evId, {
+          evidence_id: evId,
+          source_id: 'src_adv_vendor',
+          entity_type: 'Integration',
+          entity_id: targetIntg.integration_id,
+          field_name: 'target_product_name',
+          claim_value: contradictoryClaims[i]!,
+          publication_status: 'Approved for publication',
+        });
+
+        const manifest = {
+          version: '1.0.0',
+          clearances: [
+            {
+              entity_type: 'integration',
+              entity_id: targetIntg.integration_id,
+              field_name: 'target_product_name',
+              publication_decision: 'approved_for_publication',
+              evidence_references: [evId],
+              authorization_reference: `AUTH-TEST-DEST-${i}`,
+            },
+          ],
+        };
+
+        const res = validateGovernanceManifest(manifest, { corpus: modifiedCorpus, sourceRegister: mockAllowedRegister });
+        expect(res.valid).toBe(false);
+        expect(res.errors.some((e) => e.includes("does not confirm null/unspecified state for field 'target_product_name'"))).toBe(true);
+      }
+
+      // Test legitimate non-null state: integration identifies target product
+      targetIntg.target_product_name = 'Salesforce';
+      modifiedCorpus.evidenceById.set('ev_legit_non_null_prod', {
+        evidence_id: 'ev_legit_non_null_prod',
+        source_id: 'src_adv_vendor',
+        entity_type: 'Integration',
+        entity_id: targetIntg.integration_id,
+        field_name: 'target_product_name',
+        claim_value: 'Salesforce',
+        publication_status: 'Approved for publication',
+      });
+
+      const manifestLegitNonNull = {
+        version: '1.0.0',
+        clearances: [
+          {
+            entity_type: 'integration',
+            entity_id: targetIntg.integration_id,
+            field_name: 'target_product_name',
+            publication_decision: 'approved_for_publication',
+            evidence_references: ['ev_legit_non_null_prod'],
+            authorization_reference: 'AUTH-TEST-NON-NULL-PROD',
+          },
+        ],
+      };
+
+      const resNonNull = validateGovernanceManifest(manifestLegitNonNull, { corpus: modifiedCorpus, sourceRegister: mockAllowedRegister });
+      expect(resNonNull.valid).toBe(true);
+      expect(resNonNull.errors).toHaveLength(0);
+    });
+
+    it('validateGovernanceManifest: rejects contradictory trigger_model (polling, webhooks, scheduled, event-driven) and accepts legitimate non-null state', () => {
+      const mockAllowedRegister = new Map(register);
+      mockAllowedRegister.set('adversarial-vendor.com', {
+        rowNumber: 998,
+        hostname: 'adversarial-vendor.com',
+        owner: 'Adversarial Vendor Inc.',
+        category: 'Official Vendor',
+        manualResearch: 'Allowed',
+        publicApi: 'Allowed',
+        autoMonitoring: 'Allowed',
+        autoExtraction: 'Allowed',
+        factStorage: 'Allowed',
+        dimension6: 'Allowed',
+        commercialRepublication: 'Allowed',
+        finalDecision: 'approved_for_publication',
+        isSubdomain: false,
+      });
+
+      const modifiedCorpus = {
+        ...corpus,
+        integrations: corpus.integrations.map((i) => ({ ...i })),
+        integrationById: new Map(corpus.integrationById),
+        sourceById: new Map(corpus.sourceById),
+        evidenceById: new Map(corpus.evidenceById),
+      };
+
+      modifiedCorpus.sourceById.set('src_adv_vendor', {
+        source_id: 'src_adv_vendor',
+        hostname: 'adversarial-vendor.com',
+        exact_source_url: 'https://adversarial-vendor.com/integrations',
+        category: 'Official Vendor',
+      });
+
+      const targetIntg = { ...modifiedCorpus.integrations[0]! };
+      targetIntg.integration_id = 'intg_adv_trig_gap';
+      targetIntg.trigger_model = null;
+      modifiedCorpus.integrationById.set(targetIntg.integration_id, targetIntg);
+
+      // Test contradictory trigger claims across grammatical constructions on null trigger_model
+      const contradictoryClaims = [
+        'Trigger model is undocumented; supports polling.',
+        'Trigger model unknown; the platform supports webhooks.',
+        'No documented trigger model; scheduled workflows are available.',
+        'Trigger mechanism unspecified; event-driven execution is supported.',
+      ];
+
+      for (let i = 0; i < contradictoryClaims.length; i++) {
+        const evId = `ev_adv_trig_${i}`;
+        modifiedCorpus.evidenceById.set(evId, {
+          evidence_id: evId,
+          source_id: 'src_adv_vendor',
+          entity_type: 'Integration',
+          entity_id: targetIntg.integration_id,
+          field_name: 'trigger_model',
+          claim_value: contradictoryClaims[i]!,
+          publication_status: 'Approved for publication',
+        });
+
+        const manifest = {
+          version: '1.0.0',
+          clearances: [
+            {
+              entity_type: 'integration',
+              entity_id: targetIntg.integration_id,
+              field_name: 'trigger_model',
+              publication_decision: 'approved_for_publication',
+              evidence_references: [evId],
+              authorization_reference: `AUTH-TEST-TRIG-${i}`,
+            },
+          ],
+        };
+
+        const res = validateGovernanceManifest(manifest, { corpus: modifiedCorpus, sourceRegister: mockAllowedRegister });
+        expect(res.valid).toBe(false);
+        expect(res.errors.some((e) => e.includes("does not confirm null/unspecified state for field 'trigger_model'"))).toBe(true);
+      }
+
+      // Test legitimate non-null state: integration identifies trigger model
+      targetIntg.trigger_model = 'Webhook';
+      modifiedCorpus.evidenceById.set('ev_legit_non_null_trig', {
+        evidence_id: 'ev_legit_non_null_trig',
+        source_id: 'src_adv_vendor',
+        entity_type: 'Integration',
+        entity_id: targetIntg.integration_id,
+        field_name: 'trigger_model',
+        claim_value: 'Webhook',
+        publication_status: 'Approved for publication',
+      });
+
+      const manifestLegitNonNull = {
+        version: '1.0.0',
+        clearances: [
+          {
+            entity_type: 'integration',
+            entity_id: targetIntg.integration_id,
+            field_name: 'trigger_model',
+            publication_decision: 'approved_for_publication',
+            evidence_references: ['ev_legit_non_null_trig'],
+            authorization_reference: 'AUTH-TEST-NON-NULL-TRIG',
+          },
+        ],
+      };
+
+      const resNonNull = validateGovernanceManifest(manifestLegitNonNull, { corpus: modifiedCorpus, sourceRegister: mockAllowedRegister });
+      expect(resNonNull.valid).toBe(true);
+      expect(resNonNull.errors).toHaveLength(0);
+    });
+
+    it('validateGovernanceManifest: rejects contradictory annual_commitment (minimum terms / mandatory billing) and accepts legitimate non-null state', () => {
+      const mockAllowedRegister = new Map(register);
+      mockAllowedRegister.set('adversarial-vendor.com', {
+        rowNumber: 998,
+        hostname: 'adversarial-vendor.com',
+        owner: 'Adversarial Vendor Inc.',
+        category: 'Official Vendor',
+        manualResearch: 'Allowed',
+        publicApi: 'Allowed',
+        autoMonitoring: 'Allowed',
+        autoExtraction: 'Allowed',
+        factStorage: 'Allowed',
+        dimension6: 'Allowed',
+        commercialRepublication: 'Allowed',
+        finalDecision: 'approved_for_publication',
+        isSubdomain: false,
+      });
+
+      const modifiedCorpus = {
+        ...corpus,
+        pricingPlans: corpus.pricingPlans.map((p) => ({ ...p })),
+        pricingById: new Map(corpus.pricingById),
+        sourceById: new Map(corpus.sourceById),
+        evidenceById: new Map(corpus.evidenceById),
+      };
+
+      modifiedCorpus.sourceById.set('src_adv_vendor', {
+        source_id: 'src_adv_vendor',
+        hostname: 'adversarial-vendor.com',
+        exact_source_url: 'https://adversarial-vendor.com/pricing',
+        category: 'Official Vendor',
+      });
+
+      const targetPlan = { ...modifiedCorpus.pricingPlans[0]! };
+      targetPlan.pricing_id = 'plan_adv_commit_gap';
+      targetPlan.annual_commitment = null;
+      modifiedCorpus.pricingById.set(targetPlan.pricing_id, targetPlan);
+
+      // Test contradictory commitment claims on null annual_commitment
+      const contradictoryClaims = [
+        'Annual commitment unknown; minimum term is 12 months.',
+        'Annual commitment unspecified; minimum 1 year applies.',
+        'Commitment terms unknown; mandatory annual billing applies.',
+      ];
+
+      for (let i = 0; i < contradictoryClaims.length; i++) {
+        const evId = `ev_adv_commit_${i}`;
+        modifiedCorpus.evidenceById.set(evId, {
+          evidence_id: evId,
+          source_id: 'src_adv_vendor',
+          entity_type: 'Pricing',
+          entity_id: targetPlan.pricing_id,
+          field_name: 'annual_commitment',
+          claim_value: contradictoryClaims[i]!,
+          publication_status: 'Approved for publication',
+        });
+
+        const manifest = {
+          version: '1.0.0',
+          clearances: [
+            {
+              entity_type: 'pricing_plan',
+              entity_id: targetPlan.pricing_id,
+              field_name: 'annual_commitment',
+              publication_decision: 'approved_for_publication',
+              evidence_references: [evId],
+              authorization_reference: `AUTH-TEST-COMMIT-${i}`,
+            },
+          ],
+        };
+
+        const res = validateGovernanceManifest(manifest, { corpus: modifiedCorpus, sourceRegister: mockAllowedRegister });
+        expect(res.valid).toBe(false);
+        expect(res.errors.some((e) => e.includes("does not confirm null/unspecified state for field 'annual_commitment'"))).toBe(true);
+      }
+
+      // Test voluntary payment frequency accepted for null commitment
+      modifiedCorpus.evidenceById.set('ev_legit_payment_freq', {
+        evidence_id: 'ev_legit_payment_freq',
+        source_id: 'src_adv_vendor',
+        entity_type: 'Pricing',
+        entity_id: targetPlan.pricing_id,
+        field_name: 'annual_commitment',
+        claim_value: 'Annual commitment unknown; voluntary annual billing available at discount.',
+        publication_status: 'Approved for publication',
+      });
+
+      const manifestPaymentFreq = {
+        version: '1.0.0',
+        clearances: [
+          {
+            entity_type: 'pricing_plan',
+            entity_id: targetPlan.pricing_id,
+            field_name: 'annual_commitment',
+            publication_decision: 'approved_for_publication',
+            evidence_references: ['ev_legit_payment_freq'],
+            authorization_reference: 'AUTH-TEST-VOLUNTARY-FREQ',
+          },
+        ],
+      };
+
+      const resFreq = validateGovernanceManifest(manifestPaymentFreq, { corpus: modifiedCorpus, sourceRegister: mockAllowedRegister });
+      expect(resFreq.valid).toBe(true);
+      expect(resFreq.errors).toHaveLength(0);
+
+      // Test legitimate non-null state: plan has mandatory contract
+      targetPlan.annual_commitment = '12 months';
+      modifiedCorpus.evidenceById.set('ev_legit_non_null_commit', {
+        evidence_id: 'ev_legit_non_null_commit',
+        source_id: 'src_adv_vendor',
+        entity_type: 'Pricing',
+        entity_id: targetPlan.pricing_id,
+        field_name: 'annual_commitment',
+        claim_value: '12 months',
+        publication_status: 'Approved for publication',
+      });
+
+      const manifestLegitNonNull = {
+        version: '1.0.0',
+        clearances: [
+          {
+            entity_type: 'pricing_plan',
+            entity_id: targetPlan.pricing_id,
+            field_name: 'annual_commitment',
+            publication_decision: 'approved_for_publication',
+            evidence_references: ['ev_legit_non_null_commit'],
+            authorization_reference: 'AUTH-TEST-NON-NULL-COMMIT',
+          },
+        ],
+      };
+
+      const resNonNull = validateGovernanceManifest(manifestLegitNonNull, { corpus: modifiedCorpus, sourceRegister: mockAllowedRegister });
+      expect(resNonNull.valid).toBe(true);
+      expect(resNonNull.errors).toHaveLength(0);
+    });
+  });
 });

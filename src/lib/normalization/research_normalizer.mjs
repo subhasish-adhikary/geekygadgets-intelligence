@@ -4,12 +4,16 @@
  * Loads research datasets across Batches 1, 2, 3, 5 and research pilots in memory.
  * Resolves schema drift, normalizes historical data formats, and validates 100% referential integrity.
  * 
- * Scope: 28 batch arrays (Batches 1, 2, 3, 5) + 4 pilot source/evidence arrays = 32 files, 954 loaded records.
- * Intentionally excludes internal pilot signal entities:
- * - public_technology_signals.json (8 records)
- * - buyer_pain_signals.json (30 records)
- * - recurrence_clusters.json (5 cluster entities)
- * which remain internal-only and are not public catalogue candidates in Phase 3B.
+ * Ingests and normalizes the Phase 3B research candidate dataset in memory.
+ * 
+ * Research Corpus vs Normalized Ingestion Accounting:
+ * - Total research corpus: 1,002 records across 36 files.
+ * - Phase 3B normalized ingestion: 954 records across 32 files (28 batch files across Batches 1, 2, 3, 5 + 4 pilot source/evidence files).
+ * - Internal-only exclusions: 48 records across 4 files:
+ *   - public_technology_signals.json (8 records)
+ *   - buyer_pain_signals.json (30 records)
+ *   - recurrence_clusters.json (10 elements: 5 cluster themes + 5 unclustered references)
+ *   which remain internal-only and are not public catalogue candidates in Phase 3B.
  */
 
 import fs from 'node:fs';

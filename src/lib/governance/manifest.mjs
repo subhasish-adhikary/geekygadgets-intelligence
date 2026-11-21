@@ -476,8 +476,13 @@ export function validateFieldSpecificNullClaim(fieldName, claimValue) {
       if (containsConcreteQuota) {
         return { valid: false, reason: 'Claim documents concrete usage quotas or limits rather than confirming limits are undocumented' };
       }
+      // An explicitly documented unlimited allowance is a known product attribute, not an undocumented state.
+      // Reject claims documenting unlimited allowances for API calls, contacts, emails, credits, etc.
+      const containsUnlimitedAllowance = /\bunlimited\s+(?:api\s+calls?|requests?|contacts?|emails?|credits?|records?|messages?|tasks?|events?|rows?|operations?|gb|tb|mb|units?|storage|bandwidth|users?|seats?|access|usage|allowance|queries|executions?)\b|\b(?:allowance|usage|quota)\s+(?:is\s+)?unlimited\b/i.test(claim);
+      if (containsUnlimitedAllowance) {
+        return { valid: false, reason: 'Claim documents an explicitly documented unlimited allowance rather than confirming limits are undocumented' };
+      }
       // Require explicit statement that usage limits are undocumented or unspecified.
-      // Explicit unlimited allowances are not collapsed into undocumented null without a defined data model rule.
       const isLegitUsageNull = /\b(?:usage\s+limits?\s+(?:are\s+)?(?:undocumented|unspecified|unknown|none|not\s+documented|not\s+applicable|n\/a)|no\s+(?:documented|specified)\s+usage\s+limits?)\b/i.test(claim);
       if (!isLegitUsageNull) {
         return { valid: false, reason: 'Claim does not explicitly confirm that usage limits are undocumented or unspecified' };
@@ -486,12 +491,13 @@ export function validateFieldSpecificNullClaim(fieldName, claimValue) {
     }
 
     case 'annual_commitment': {
-      // Reject claims that state annual commitment is unknown while also documenting a mandatory annual contract, 12-month minimum, or equivalent commitment
-      const containsConcreteCommitment = /\b(?:annual\s+(?:contract|commitment|agreement)\s+(?:is\s+)?(?:required|mandatory)|mandatory\s+annual\s+(?:contract|commitment|agreement)|12[- ]month\s+(?:minimum|commitment|contract)|billed\s+annually\s+only|minimum\s+1[- ]year\s+contract|requires\s+(?:an\s+)?annual\s+(?:contract|commitment))\b/i.test(claim);
+      // Reject claims that state annual commitment is unknown while also documenting a mandatory annual contract, 12-month minimum, or mandatory annual billing.
+      // Note: Payment frequency (e.g. voluntary annual billing at discount) is distinguished from mandatory contractual commitment.
+      const containsConcreteCommitment = /\b(?:mandatory\s+annual\s+(?:contract|commitment|agreement|billing)|annual\s+(?:contract|commitment|agreement|billing)\s+(?:is\s+)?(?:required|mandatory)|requires?\s+(?:an?\s+)?annual\s+(?:contract|commitment|agreement|billing)|billed\s+annually\s+only|mandatory\s+12[- ]month\s+(?:contract|commitment|billing)|minimum\s+(?:term\s+is\s+|term\s+of\s+|contract\s+of\s+|period\s+of\s+|commitment\s+of\s+)?(?:12[- ]months?|1[- ]years?)(?:\s+(?:contract|term|commitment|applies))?|(?:12[- ]months?|1[- ]years?)\s+minimum(?:\s+(?:contract|term|commitment))?)\b/i.test(claim);
       if (containsConcreteCommitment) {
-        return { valid: false, reason: 'Claim documents a mandatory annual contract or minimum commitment term rather than an unspecified commitment state' };
+        return { valid: false, reason: 'Claim documents a mandatory annual contract, mandatory annual billing, or minimum commitment term rather than an unspecified commitment state' };
       }
-      const isLegitCommitmentNull = /\b(?:annual\s+commitment\s+(?:is\s+)?(?:unspecified|unknown|not\s+documented|n\/a|not\s+applicable)|commitment\s+terms?\s+(?:are\s+)?(?:unspecified|unknown)|no\s+(?:documented\s+)?annual\s+commitment)\b/i.test(claim);
+      const isLegitCommitmentNull = /\b(?:annual\s+commitment\s+(?:is\s+)?(?:unspecified|unknown|not\s+documented|undocumented|none|n\/a|not\s+applicable)|commitment\s+terms?\s+(?:are\s+)?(?:unspecified|unknown|undocumented)|no\s+(?:documented\s+)?annual\s+commitment)\b/i.test(claim);
       if (!isLegitCommitmentNull) {
         return { valid: false, reason: 'Claim does not explicitly confirm that annual commitment is unspecified' };
       }
@@ -499,12 +505,16 @@ export function validateFieldSpecificNullClaim(fieldName, claimValue) {
     }
 
     case 'target_product_name': {
-      // Reject claims that state no separate target product exists while identifying a concrete separate target product
+      // Reject claims that state no separate target product exists while identifying a concrete separate target product or destination.
+      // Detects separately identified destinations expressed through ordinary integration language (e.g. connects to Salesforce, syncs with HubSpot CRM).
+      const hasNegatedConnection = /\b(?:does\s+not|doesn't|cannot|no|without)\s+(?:connect|sync|integrate)/i.test(claim);
+      const identifiesDestination = !hasNegatedConnection && /\b(?:(?:integration\s+)?connects?\s+(?:to|with)|syncs?\s+(?:with|to)|integrates?\s+with|exports?\s+to|sends\s+(?:data\s+)?to)\s*(?!(?:no\b|none\b|nothing\b|any\b|an?\s+external|separate\s+target\s+product|separate\s+product|external\s+product))\S+/i.test(claim);
       const containsConcreteSeparateTarget = /\b(?:separate\s+target\s+product\s+(?:is|named|called|identified\s+as)|targets\s+(?:the\s+)?separate\s+product|distinct\s+target\s+product|integrates\s+(?:specifically\s+)?with\s+separate\s+product)\b/i.test(claim);
-      if (containsConcreteSeparateTarget) {
-        return { valid: false, reason: 'Claim identifies a concrete separate target product rather than confirming a standalone or unseparated integration' };
+
+      if (containsConcreteSeparateTarget || identifiesDestination) {
+        return { valid: false, reason: 'Claim identifies a concrete target product or destination rather than confirming a standalone or unseparated integration' };
       }
-      const isLegitTargetProdNull = /\b(?:no\s+separate\s+target\s+product|target\s+product\s+(?:name\s+)?(?:is\s+)?(?:unspecified|not\s+applicable|n\/a|not\s+identified|none)|same\s+as\s+target\s+(?:system|platform|name)|standalone\s+platform\s+integration|direct\s+(?:system\s+)?integration\s+without\s+separate\s+product)\b/i.test(claim);
+      const isLegitTargetProdNull = /\b(?:no\s+separate\s+target\s+(?:product|application|system|platform)|target\s+product\s+(?:name\s+)?(?:is\s+)?(?:unspecified|not\s+applicable|n\/a|not\s+identified|none)|same\s+as\s+target\s+(?:system|platform|name)|standalone\s+(?:platform\s+|database\s+|tool\s+)?integration|direct\s+(?:system\s+|database\s+)?integration(?:\s+without\s+separate\s+(?:product|application|system))?|does\s+not\s+connect\s+to\s+an?\s+external\s+(?:target\s+)?(?:product|application|system))\b/i.test(claim);
       if (!isLegitTargetProdNull) {
         return { valid: false, reason: 'Claim does not explicitly confirm that target product name is unseparated or not applicable' };
       }
@@ -512,12 +522,13 @@ export function validateFieldSpecificNullClaim(fieldName, claimValue) {
     }
 
     case 'trigger_model': {
-      // Reject claims documenting active trigger mechanisms: webhook, scheduled, event-based, polling, manual, real-time
-      const containsConcreteTrigger = /\b(?:webhooks?|scheduled|event[- ]based|polling|real[- ]time|realtime)\s+(?:triggers?|events?|mechanism|execution|sync|are\s+supported|is\s+supported)\b|\bwebhook\s+triggers\s+are\s+supported\b|\bmanual\s+(?:triggers?|execution)\b|\btriggers?\s+(?:are|include|supported\s+as)\s*(?:webhooks?|scheduled|event[- ]based|polling|manual|real[- ]time)/i.test(claim);
+      // Reject claims documenting active trigger mechanisms: webhook, scheduled, event-based/event-driven, polling, manual, real-time
+      // Covers different grammatical constructions (e.g. supports polling, the platform supports webhooks, scheduled workflows are available, event-driven execution is supported, runs on a schedule)
+      const containsConcreteTrigger = /\b(?:webhooks?|scheduled(?:\s+workflows?)?|event[- ](?:based|driven)|polling|real[- ]?time|manual)\s+(?:triggers?|events?|mechanism|execution|sync|workflows?|are\s+supported|is\s+supported|are\s+available|is\s+available)\b|\b(?:supports?|provides?|uses?|runs?\s+(?:on|via|using))\s+(?:a\s+schedule|webhooks?|polling|scheduled(?:\s+workflows?)?|event[- ](?:based|driven)(?:\s+execution)?|manual(?:\s+execution)?|real[- ]?time)\b|\btriggers?\s+(?:are|include|supported\s+as|available\s+as)\s*(?:webhooks?|scheduled|event[- ](?:based|driven)|polling|manual|real[- ]?time)\b/i.test(claim);
       if (containsConcreteTrigger) {
         return { valid: false, reason: 'Claim documents an active trigger mechanism rather than confirming trigger model is undocumented or unknown' };
       }
-      const isLegitTriggerNull = /\b(?:trigger\s+model\s+(?:is\s+)?(?:unknown|unavailable|unspecified|not\s+documented|undocumented|not\s+applicable|n\/a)|no\s+(?:documented\s+)?trigger\s+model)\b/i.test(claim);
+      const isLegitTriggerNull = /\b(?:trigger\s+(?:model|mechanism|method|type)\s+(?:is\s+)?(?:unknown|unavailable|unspecified|not\s+documented|undocumented|not\s+applicable|n\/a)|no\s+(?:documented\s+)?trigger\s+(?:model|mechanism|method|type))\b/i.test(claim);
       if (!isLegitTriggerNull) {
         return { valid: false, reason: 'Claim does not explicitly confirm that trigger model is unknown or unavailable' };
       }
