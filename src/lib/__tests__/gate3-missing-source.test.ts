@@ -1,5 +1,9 @@
 import { describe, it, expect } from 'vitest';
-import { validateGovernanceManifest } from '@/lib/governance/manifest';
+import {
+  validateGovernanceManifest,
+  validateFieldSpecificNullClaim,
+  containsConcretePriceToken,
+} from '@/lib/governance/manifest';
 import { loadSourceRegister, SourceRegisterEntry } from '@/lib/governance/source_register';
 import { loadAllResearchData } from '@/lib/normalization/research_normalizer';
 
@@ -1518,5 +1522,765 @@ describe('Security Acceptance Gate 3: Missing Source Reference Rejection', () =>
     const res = validateGovernanceManifest(manifest, { corpus: modifiedCorpus, sourceRegister: mockAllowedRegister });
     expect(res.valid).toBe(true);
     expect(res.errors).toHaveLength(0);
+  });
+
+  describe('Adversarial contradiction detection in validateFieldSpecificNullClaim() across all 8 nullable fields', () => {
+    // 1. listed_price
+    it('listed_price: accepts legitimate null, rejects unrelated, and rejects contradictory concrete prices', () => {
+      // Direct assertions on containsConcretePriceToken
+      expect(containsConcretePriceToken('$50')).toBe(true);
+      expect(containsConcretePriceToken('₹500')).toBe(true);
+      expect(containsConcretePriceToken('USD 50')).toBe(true);
+      expect(containsConcretePriceToken('CAD 50')).toBe(true);
+      expect(containsConcretePriceToken('50 per user per month')).toBe(true);
+      expect(containsConcretePriceToken('50/month')).toBe(true);
+      expect(containsConcretePriceToken('starting at 50')).toBe(true);
+      expect(containsConcretePriceToken('Pricing is custom quote only with no publicly listed price')).toBe(false);
+
+      // 1. Legitimate null-state accepted
+      expect(validateFieldSpecificNullClaim('listed_price', 'Pricing is custom quote only with no publicly listed price').valid).toBe(true);
+      expect(validateFieldSpecificNullClaim('listed_price', 'Contact sales for enterprise pricing').valid).toBe(true);
+      expect(validateFieldSpecificNullClaim('listed_price', 'Pricing is unlisted and available on request').valid).toBe(true);
+
+      // 2. Unrelated null-state phrase rejected
+      expect(validateFieldSpecificNullClaim('listed_price', 'Currency is unspecified for enterprise contract').valid).toBe(false);
+      expect(validateFieldSpecificNullClaim('listed_price', 'Integration has no separate target product').valid).toBe(false);
+
+      // 3. Contradictory concrete prices rejected (including required cases)
+      expect(validateFieldSpecificNullClaim('listed_price', 'Quote only; plans start at 50 per user per month.').valid).toBe(false);
+      expect(validateFieldSpecificNullClaim('listed_price', 'Quote-based pricing. Entry tier is CAD 50 per month.').valid).toBe(false);
+      expect(validateFieldSpecificNullClaim('listed_price', 'Contact sales for pricing; plans priced at $50 per user per month').valid).toBe(false);
+      expect(validateFieldSpecificNullClaim('listed_price', 'Custom quote required; plans start at 50/month').valid).toBe(false);
+      expect(validateFieldSpecificNullClaim('listed_price', 'Quote only; ₹500 per month').valid).toBe(false);
+      expect(validateFieldSpecificNullClaim('listed_price', 'Custom pricing starting at 50').valid).toBe(false);
+      expect(validateFieldSpecificNullClaim('listed_price', 'Quote-based pricing with entry tier AUD 50 per month').valid).toBe(false);
+      expect(validateFieldSpecificNullClaim('listed_price', 'Contact sales; USD 50 per seat').valid).toBe(false);
+    });
+
+    // 2. currency
+    it('currency: accepts legitimate null, rejects unrelated/quote-only, and rejects contradictory currency symbols/codes', () => {
+      // 1. Legitimate null-state accepted
+      expect(validateFieldSpecificNullClaim('currency', 'Currency is unspecified for this enterprise custom contract').valid).toBe(true);
+      expect(validateFieldSpecificNullClaim('currency', 'No currency specified in pricing documentation').valid).toBe(true);
+      expect(validateFieldSpecificNullClaim('currency', 'Currency is not applicable for custom arrangements').valid).toBe(true);
+
+      // 2. Unrelated null-state phrase rejected (specifically: quote-based alone is not currency null evidence)
+      expect(validateFieldSpecificNullClaim('currency', 'Pricing is quote-based.').valid).toBe(false);
+      expect(validateFieldSpecificNullClaim('currency', 'Pricing is custom quote only').valid).toBe(false);
+      expect(validateFieldSpecificNullClaim('currency', 'No minimum seats required').valid).toBe(false);
+
+      // 3. Contradictory claims documenting currency symbols or codes rejected (even without number)
+      expect(validateFieldSpecificNullClaim('currency', 'Currency unspecified, but price shown in USD').valid).toBe(false);
+      expect(validateFieldSpecificNullClaim('currency', 'Currency is unspecified; billed in EUR').valid).toBe(false);
+      expect(validateFieldSpecificNullClaim('currency', 'Currency is not applicable; payments processed in CAD').valid).toBe(false);
+      expect(validateFieldSpecificNullClaim('currency', 'Currency is unknown; prices in ₹').valid).toBe(false);
+      expect(validateFieldSpecificNullClaim('currency', 'No currency specified; transactions in AUD').valid).toBe(false);
+      expect(validateFieldSpecificNullClaim('currency', 'Currency is unspecified, but invoices show $').valid).toBe(false);
+    });
+
+    // 3. minimum_seats
+    it('minimum_seats: accepts legitimate null, rejects unrelated, and rejects contradictory seat requirements', () => {
+      // 1. Legitimate null-state accepted
+      expect(validateFieldSpecificNullClaim('minimum_seats', 'No minimum seats required for this subscription tier').valid).toBe(true);
+      expect(validateFieldSpecificNullClaim('minimum_seats', 'Single seat allowed for this plan').valid).toBe(true);
+      expect(validateFieldSpecificNullClaim('minimum_seats', 'Minimum seats is none').valid).toBe(true);
+
+      // 2. Unrelated null-state phrase rejected
+      expect(validateFieldSpecificNullClaim('minimum_seats', 'Currency is unspecified').valid).toBe(false);
+      expect(validateFieldSpecificNullClaim('minimum_seats', 'Pricing is custom quote only').valid).toBe(false);
+
+      // 3. Contradictory concrete minimum requirements rejected (including required cases)
+      expect(validateFieldSpecificNullClaim('minimum_seats', 'No minimum seats; at least 5 users are required.').valid).toBe(false);
+      expect(validateFieldSpecificNullClaim('minimum_seats', 'No minimum seats; minimum purchase of 5 licences.').valid).toBe(false);
+      expect(validateFieldSpecificNullClaim('minimum_seats', 'Minimum seats unspecified; requires at least 10 accounts').valid).toBe(false);
+      expect(validateFieldSpecificNullClaim('minimum_seats', 'No seat minimum, but 5 seats minimum required for team features').valid).toBe(false);
+    });
+
+    // 4. usage_limits
+    it('usage_limits: accepts legitimate null, rejects unrelated/unlimited, and rejects contradictory quotas', () => {
+      // 1. Legitimate null-state accepted
+      expect(validateFieldSpecificNullClaim('usage_limits', 'Usage limits are undocumented in public documentation').valid).toBe(true);
+      expect(validateFieldSpecificNullClaim('usage_limits', 'No documented usage limits for this tier').valid).toBe(true);
+      expect(validateFieldSpecificNullClaim('usage_limits', 'Usage limits are unspecified by vendor').valid).toBe(true);
+
+      // 2. Unrelated null-state phrase rejected
+      expect(validateFieldSpecificNullClaim('usage_limits', 'No minimum seats required').valid).toBe(false);
+      expect(validateFieldSpecificNullClaim('usage_limits', 'Currency is unspecified').valid).toBe(false);
+      // Explicit unlimited is a business feature, not undocumented/null
+      expect(validateFieldSpecificNullClaim('usage_limits', 'Unlimited API calls and unlimited contacts without limits').valid).toBe(false);
+
+      // 3. Contradictory concrete quotas rejected (including required case)
+      expect(validateFieldSpecificNullClaim('usage_limits', 'Usage limits are undocumented; maximum 100,000 API calls per month.').valid).toBe(false);
+      expect(validateFieldSpecificNullClaim('usage_limits', 'Usage limits are undocumented; includes 5,000 contacts and 10,000 emails').valid).toBe(false);
+      expect(validateFieldSpecificNullClaim('usage_limits', 'No documented usage limits; capped at 500 credits per month').valid).toBe(false);
+      expect(validateFieldSpecificNullClaim('usage_limits', 'Usage limits are unspecified; allowance of 10,000 records').valid).toBe(false);
+    });
+
+    // 5. annual_commitment
+    it('annual_commitment: accepts legitimate null, rejects unrelated, and rejects contradictory commitments', () => {
+      // 1. Legitimate null-state accepted
+      expect(validateFieldSpecificNullClaim('annual_commitment', 'Annual commitment is unspecified in public terms').valid).toBe(true);
+      expect(validateFieldSpecificNullClaim('annual_commitment', 'Commitment terms are unknown').valid).toBe(true);
+      expect(validateFieldSpecificNullClaim('annual_commitment', 'No documented annual commitment').valid).toBe(true);
+
+      // 2. Unrelated null-state phrase rejected
+      expect(validateFieldSpecificNullClaim('annual_commitment', 'No minimum seats required').valid).toBe(false);
+      expect(validateFieldSpecificNullClaim('annual_commitment', 'Integration has no separate target product').valid).toBe(false);
+
+      // 3. Contradictory concrete commitments rejected
+      expect(validateFieldSpecificNullClaim('annual_commitment', 'Annual commitment is unspecified, but mandatory annual contract required.').valid).toBe(false);
+      expect(validateFieldSpecificNullClaim('annual_commitment', 'Annual commitment is unknown; 12-month minimum commitment required').valid).toBe(false);
+      expect(validateFieldSpecificNullClaim('annual_commitment', 'No documented annual commitment; billed annually only').valid).toBe(false);
+      expect(validateFieldSpecificNullClaim('annual_commitment', 'Annual commitment is unspecified; minimum 1-year contract').valid).toBe(false);
+    });
+
+    // 6. target_product_name
+    it('target_product_name: accepts legitimate null, rejects unrelated, and rejects contradictory separate target products', () => {
+      // 1. Legitimate null-state accepted
+      expect(validateFieldSpecificNullClaim('target_product_name', 'Integration has no separate target product').valid).toBe(true);
+      expect(validateFieldSpecificNullClaim('target_product_name', 'Standalone platform integration; no separate product').valid).toBe(true);
+      expect(validateFieldSpecificNullClaim('target_product_name', 'Direct system integration without separate product').valid).toBe(true);
+
+      // 2. Unrelated null-state phrase rejected
+      expect(validateFieldSpecificNullClaim('target_product_name', 'Pricing is custom quote only').valid).toBe(false);
+      expect(validateFieldSpecificNullClaim('target_product_name', 'Usage limits are undocumented').valid).toBe(false);
+
+      // 3. Contradictory separate target products rejected
+      expect(validateFieldSpecificNullClaim('target_product_name', 'No separate target product; separate target product is HubSpot CRM.').valid).toBe(false);
+      expect(validateFieldSpecificNullClaim('target_product_name', 'Standalone platform integration; distinct target product Salesforce Sales Cloud').valid).toBe(false);
+      expect(validateFieldSpecificNullClaim('target_product_name', 'No separate target product, but targets the separate product Slack').valid).toBe(false);
+    });
+
+    // 7. trigger_model
+    it('trigger_model: accepts legitimate null, rejects unrelated, and rejects contradictory active triggers', () => {
+      // 1. Legitimate null-state accepted
+      expect(validateFieldSpecificNullClaim('trigger_model', 'Trigger model is unknown and undocumented by vendor').valid).toBe(true);
+      expect(validateFieldSpecificNullClaim('trigger_model', 'No documented trigger model').valid).toBe(true);
+
+      // 2. Unrelated null-state phrase rejected
+      expect(validateFieldSpecificNullClaim('trigger_model', 'Currency is unspecified').valid).toBe(false);
+      expect(validateFieldSpecificNullClaim('trigger_model', 'No minimum seats required').valid).toBe(false);
+
+      // 3. Contradictory active trigger mechanisms rejected (including required case)
+      expect(validateFieldSpecificNullClaim('trigger_model', 'Trigger model is undocumented; webhook triggers are supported.').valid).toBe(false);
+      expect(validateFieldSpecificNullClaim('trigger_model', 'Trigger model is unknown; polling triggers are supported').valid).toBe(false);
+      expect(validateFieldSpecificNullClaim('trigger_model', 'Trigger model is undocumented; scheduled triggers are supported').valid).toBe(false);
+      expect(validateFieldSpecificNullClaim('trigger_model', 'Trigger model is unknown; real-time sync mechanism supported').valid).toBe(false);
+      expect(validateFieldSpecificNullClaim('trigger_model', 'No documented trigger model; event-based triggers are supported').valid).toBe(false);
+      expect(validateFieldSpecificNullClaim('trigger_model', 'Trigger model is undocumented; manual execution supported').valid).toBe(false);
+    });
+
+    // 8. api_documentation_url
+    it('api_documentation_url: accepts legitimate null, rejects unrelated, and rejects active URLs and URL-like domains', () => {
+      // 1. Legitimate null-state accepted
+      expect(validateFieldSpecificNullClaim('api_documentation_url', 'Public API documentation URL is unavailable').valid).toBe(true);
+      expect(validateFieldSpecificNullClaim('api_documentation_url', 'No public api documentation url').valid).toBe(true);
+
+      // 2. Unrelated null-state phrase rejected
+      expect(validateFieldSpecificNullClaim('api_documentation_url', 'No minimum seats required').valid).toBe(false);
+      expect(validateFieldSpecificNullClaim('api_documentation_url', 'Pricing is custom quote only').valid).toBe(false);
+
+      // 3. Contradictory active URLs and URL-like domains rejected
+      expect(validateFieldSpecificNullClaim('api_documentation_url', 'Public API documentation URL is unavailable; see https://api.example.com/docs').valid).toBe(false);
+      expect(validateFieldSpecificNullClaim('api_documentation_url', 'No public API documentation URL; refer to http://docs.example.com').valid).toBe(false);
+      expect(validateFieldSpecificNullClaim('api_documentation_url', 'Public API documentation URL is unavailable; visit www.example.com/docs').valid).toBe(false);
+      expect(validateFieldSpecificNullClaim('api_documentation_url', 'API documentation URL is not public; browse docs.example.com').valid).toBe(false);
+      expect(validateFieldSpecificNullClaim('api_documentation_url', 'No public API documentation; check api.example.com').valid).toBe(false);
+      expect(validateFieldSpecificNullClaim('api_documentation_url', 'API documentation URL is unavailable; see developer.example.com').valid).toBe(false);
+    });
+  });
+
+  describe('Adversarial contradiction rejection through validateGovernanceManifest() pipeline', () => {
+    const mockAllowedRegister = new Map(register);
+    mockAllowedRegister.set('adversarial-vendor.com', {
+      rowNumber: 991,
+      hostname: 'adversarial-vendor.com',
+      owner: 'Adversarial Vendor Inc.',
+      category: 'Official Vendor',
+      manualResearch: 'Allowed',
+      publicApi: 'Allowed',
+      autoMonitoring: 'Allowed',
+      autoExtraction: 'Allowed',
+      factStorage: 'Allowed',
+      dimension6: 'Allowed',
+      commercialRepublication: 'Allowed',
+      finalDecision: 'approved_for_publication',
+      isSubdomain: false,
+    });
+
+    function createAdversarialFixture() {
+      const modifiedCorpus = {
+        ...corpus,
+        pricingPlans: corpus.pricingPlans.map((p) => ({ ...p })),
+        pricingById: new Map(corpus.pricingById),
+        integrations: corpus.integrations.map((i) => ({ ...i })),
+        integrationById: new Map(corpus.integrationById),
+        sourceById: new Map(corpus.sourceById),
+        evidenceById: new Map(corpus.evidenceById),
+      };
+
+      modifiedCorpus.sourceById.set('src_adv_vendor', {
+        source_id: 'src_adv_vendor',
+        hostname: 'adversarial-vendor.com',
+        exact_source_url: 'https://adversarial-vendor.com/pricing',
+        category: 'Official Vendor',
+      });
+
+      const targetPlan = { ...modifiedCorpus.pricingPlans[0]! };
+      targetPlan.pricing_id = 'plan_adv_test';
+      targetPlan.listed_price = null;
+      targetPlan.currency = null;
+      targetPlan.minimum_seats = null;
+      targetPlan.usage_limits = null;
+      targetPlan.annual_commitment = null;
+      modifiedCorpus.pricingById.set(targetPlan.pricing_id, targetPlan);
+
+      const targetIntg = { ...modifiedCorpus.integrations[0]! };
+      targetIntg.integration_id = 'intg_adv_test';
+      targetIntg.target_product_name = null;
+      targetIntg.trigger_model = null;
+      targetIntg.api_documentation_url = null;
+      modifiedCorpus.integrationById.set(targetIntg.integration_id, targetIntg);
+
+      return { modifiedCorpus, targetPlan, targetIntg };
+    }
+
+    it('rejects listed_price clearance when claim combines quote explanation with concrete prices (per user per month / CAD)', () => {
+      const { modifiedCorpus, targetPlan } = createAdversarialFixture();
+
+      // Case 1: "Quote only; plans start at 50 per user per month."
+      modifiedCorpus.evidenceById.set('ev_adv_price_per_user', {
+        evidence_id: 'ev_adv_price_per_user',
+        source_id: 'src_adv_vendor',
+        entity_type: 'Pricing',
+        entity_id: targetPlan.pricing_id,
+        field_name: 'listed_price',
+        claim_value: 'Quote only; plans start at 50 per user per month.',
+        publication_status: 'Approved for publication',
+      });
+
+      const manifest1 = {
+        version: '1.0.0',
+        clearances: [
+          {
+            entity_type: 'pricing_plan',
+            entity_id: targetPlan.pricing_id,
+            field_name: 'listed_price',
+            publication_decision: 'approved_for_publication',
+            evidence_references: ['ev_adv_price_per_user'],
+            authorization_reference: 'AUTH-TEST-ADV-PRICE-1',
+          },
+        ],
+      };
+
+      const res1 = validateGovernanceManifest(manifest1, { corpus: modifiedCorpus, sourceRegister: mockAllowedRegister });
+      expect(res1.valid).toBe(false);
+      expect(res1.errors.some((e) => e.includes("does not confirm null/unspecified state for field 'listed_price'"))).toBe(true);
+
+      // Case 2: "Quote-based pricing. Entry tier is CAD 50 per month."
+      modifiedCorpus.evidenceById.set('ev_adv_price_cad', {
+        evidence_id: 'ev_adv_price_cad',
+        source_id: 'src_adv_vendor',
+        entity_type: 'Pricing',
+        entity_id: targetPlan.pricing_id,
+        field_name: 'listed_price',
+        claim_value: 'Quote-based pricing. Entry tier is CAD 50 per month.',
+        publication_status: 'Approved for publication',
+      });
+
+      const manifest2 = {
+        version: '1.0.0',
+        clearances: [
+          {
+            entity_type: 'pricing_plan',
+            entity_id: targetPlan.pricing_id,
+            field_name: 'listed_price',
+            publication_decision: 'approved_for_publication',
+            evidence_references: ['ev_adv_price_cad'],
+            authorization_reference: 'AUTH-TEST-ADV-PRICE-2',
+          },
+        ],
+      };
+
+      const res2 = validateGovernanceManifest(manifest2, { corpus: modifiedCorpus, sourceRegister: mockAllowedRegister });
+      expect(res2.valid).toBe(false);
+      expect(res2.errors.some((e) => e.includes("does not confirm null/unspecified state for field 'listed_price'"))).toBe(true);
+    });
+
+    it('rejects currency clearance when claim relies solely on quote-based pricing or contains contradictory currency codes', () => {
+      const { modifiedCorpus, targetPlan } = createAdversarialFixture();
+
+      // Case 1: "Pricing is quote-based." as sole justification for currency: null
+      modifiedCorpus.evidenceById.set('ev_adv_currency_quote_sole', {
+        evidence_id: 'ev_adv_currency_quote_sole',
+        source_id: 'src_adv_vendor',
+        entity_type: 'Pricing',
+        entity_id: targetPlan.pricing_id,
+        field_name: 'currency',
+        claim_value: 'Pricing is quote-based.',
+        publication_status: 'Approved for publication',
+      });
+
+      const manifest1 = {
+        version: '1.0.0',
+        clearances: [
+          {
+            entity_type: 'pricing_plan',
+            entity_id: targetPlan.pricing_id,
+            field_name: 'currency',
+            publication_decision: 'approved_for_publication',
+            evidence_references: ['ev_adv_currency_quote_sole'],
+            authorization_reference: 'AUTH-TEST-ADV-CURR-1',
+          },
+        ],
+      };
+
+      const res1 = validateGovernanceManifest(manifest1, { corpus: modifiedCorpus, sourceRegister: mockAllowedRegister });
+      expect(res1.valid).toBe(false);
+      expect(res1.errors.some((e) => e.includes("does not confirm null/unspecified state for field 'currency'"))).toBe(true);
+
+      // Case 2: "Currency unspecified, but price shown in USD"
+      modifiedCorpus.evidenceById.set('ev_adv_currency_usd_mixed', {
+        evidence_id: 'ev_adv_currency_usd_mixed',
+        source_id: 'src_adv_vendor',
+        entity_type: 'Pricing',
+        entity_id: targetPlan.pricing_id,
+        field_name: 'currency',
+        claim_value: 'Currency unspecified, but price shown in USD',
+        publication_status: 'Approved for publication',
+      });
+
+      const manifest2 = {
+        version: '1.0.0',
+        clearances: [
+          {
+            entity_type: 'pricing_plan',
+            entity_id: targetPlan.pricing_id,
+            field_name: 'currency',
+            publication_decision: 'approved_for_publication',
+            evidence_references: ['ev_adv_currency_usd_mixed'],
+            authorization_reference: 'AUTH-TEST-ADV-CURR-2',
+          },
+        ],
+      };
+
+      const res2 = validateGovernanceManifest(manifest2, { corpus: modifiedCorpus, sourceRegister: mockAllowedRegister });
+      expect(res2.valid).toBe(false);
+      expect(res2.errors.some((e) => e.includes("does not confirm null/unspecified state for field 'currency'"))).toBe(true);
+    });
+
+    it('rejects minimum_seats clearance when claim contradicts absence of minimum seats (at least 5 users / 5 licences)', () => {
+      const { modifiedCorpus, targetPlan } = createAdversarialFixture();
+
+      // Case 1: "No minimum seats; at least 5 users are required."
+      modifiedCorpus.evidenceById.set('ev_adv_seats_at_least_5', {
+        evidence_id: 'ev_adv_seats_at_least_5',
+        source_id: 'src_adv_vendor',
+        entity_type: 'Pricing',
+        entity_id: targetPlan.pricing_id,
+        field_name: 'minimum_seats',
+        claim_value: 'No minimum seats; at least 5 users are required.',
+        publication_status: 'Approved for publication',
+      });
+
+      const manifest1 = {
+        version: '1.0.0',
+        clearances: [
+          {
+            entity_type: 'pricing_plan',
+            entity_id: targetPlan.pricing_id,
+            field_name: 'minimum_seats',
+            publication_decision: 'approved_for_publication',
+            evidence_references: ['ev_adv_seats_at_least_5'],
+            authorization_reference: 'AUTH-TEST-ADV-SEATS-1',
+          },
+        ],
+      };
+
+      const res1 = validateGovernanceManifest(manifest1, { corpus: modifiedCorpus, sourceRegister: mockAllowedRegister });
+      expect(res1.valid).toBe(false);
+      expect(res1.errors.some((e) => e.includes("does not confirm null/unspecified state for field 'minimum_seats'"))).toBe(true);
+
+      // Case 2: "No minimum seats; minimum purchase of 5 licences."
+      modifiedCorpus.evidenceById.set('ev_adv_seats_min_licences', {
+        evidence_id: 'ev_adv_seats_min_licences',
+        source_id: 'src_adv_vendor',
+        entity_type: 'Pricing',
+        entity_id: targetPlan.pricing_id,
+        field_name: 'minimum_seats',
+        claim_value: 'No minimum seats; minimum purchase of 5 licences.',
+        publication_status: 'Approved for publication',
+      });
+
+      const manifest2 = {
+        version: '1.0.0',
+        clearances: [
+          {
+            entity_type: 'pricing_plan',
+            entity_id: targetPlan.pricing_id,
+            field_name: 'minimum_seats',
+            publication_decision: 'approved_for_publication',
+            evidence_references: ['ev_adv_seats_min_licences'],
+            authorization_reference: 'AUTH-TEST-ADV-SEATS-2',
+          },
+        ],
+      };
+
+      const res2 = validateGovernanceManifest(manifest2, { corpus: modifiedCorpus, sourceRegister: mockAllowedRegister });
+      expect(res2.valid).toBe(false);
+      expect(res2.errors.some((e) => e.includes("does not confirm null/unspecified state for field 'minimum_seats'"))).toBe(true);
+    });
+
+    it('rejects usage_limits clearance when claim documents concrete quotas', () => {
+      const { modifiedCorpus, targetPlan } = createAdversarialFixture();
+
+      // "Usage limits are undocumented; maximum 100,000 API calls per month."
+      modifiedCorpus.evidenceById.set('ev_adv_usage_quota', {
+        evidence_id: 'ev_adv_usage_quota',
+        source_id: 'src_adv_vendor',
+        entity_type: 'Pricing',
+        entity_id: targetPlan.pricing_id,
+        field_name: 'usage_limits',
+        claim_value: 'Usage limits are undocumented; maximum 100,000 API calls per month.',
+        publication_status: 'Approved for publication',
+      });
+
+      const manifest = {
+        version: '1.0.0',
+        clearances: [
+          {
+            entity_type: 'pricing_plan',
+            entity_id: targetPlan.pricing_id,
+            field_name: 'usage_limits',
+            publication_decision: 'approved_for_publication',
+            evidence_references: ['ev_adv_usage_quota'],
+            authorization_reference: 'AUTH-TEST-ADV-USAGE',
+          },
+        ],
+      };
+
+      const res = validateGovernanceManifest(manifest, { corpus: modifiedCorpus, sourceRegister: mockAllowedRegister });
+      expect(res.valid).toBe(false);
+      expect(res.errors.some((e) => e.includes("does not confirm null/unspecified state for field 'usage_limits'"))).toBe(true);
+    });
+
+    it('rejects annual_commitment clearance when claim documents mandatory contract', () => {
+      const { modifiedCorpus, targetPlan } = createAdversarialFixture();
+
+      // "Annual commitment is unspecified, but mandatory annual contract required."
+      modifiedCorpus.evidenceById.set('ev_adv_commit_mandatory', {
+        evidence_id: 'ev_adv_commit_mandatory',
+        source_id: 'src_adv_vendor',
+        entity_type: 'Pricing',
+        entity_id: targetPlan.pricing_id,
+        field_name: 'annual_commitment',
+        claim_value: 'Annual commitment is unspecified, but mandatory annual contract required.',
+        publication_status: 'Approved for publication',
+      });
+
+      const manifest = {
+        version: '1.0.0',
+        clearances: [
+          {
+            entity_type: 'pricing_plan',
+            entity_id: targetPlan.pricing_id,
+            field_name: 'annual_commitment',
+            publication_decision: 'approved_for_publication',
+            evidence_references: ['ev_adv_commit_mandatory'],
+            authorization_reference: 'AUTH-TEST-ADV-COMMIT',
+          },
+        ],
+      };
+
+      const res = validateGovernanceManifest(manifest, { corpus: modifiedCorpus, sourceRegister: mockAllowedRegister });
+      expect(res.valid).toBe(false);
+      expect(res.errors.some((e) => e.includes("does not confirm null/unspecified state for field 'annual_commitment'"))).toBe(true);
+    });
+
+    it('rejects target_product_name clearance when claim identifies a separate target product', () => {
+      const { modifiedCorpus, targetIntg } = createAdversarialFixture();
+
+      // "No separate target product; separate target product is HubSpot CRM."
+      modifiedCorpus.evidenceById.set('ev_adv_target_prod_separate', {
+        evidence_id: 'ev_adv_target_prod_separate',
+        source_id: 'src_adv_vendor',
+        entity_type: 'Integration',
+        entity_id: targetIntg.integration_id,
+        field_name: 'target_product_name',
+        claim_value: 'No separate target product; separate target product is HubSpot CRM.',
+        publication_status: 'Approved for publication',
+      });
+
+      const manifest = {
+        version: '1.0.0',
+        clearances: [
+          {
+            entity_type: 'integration',
+            entity_id: targetIntg.integration_id,
+            field_name: 'target_product_name',
+            publication_decision: 'approved_for_publication',
+            evidence_references: ['ev_adv_target_prod_separate'],
+            authorization_reference: 'AUTH-TEST-ADV-TARGET-PROD',
+          },
+        ],
+      };
+
+      const res = validateGovernanceManifest(manifest, { corpus: modifiedCorpus, sourceRegister: mockAllowedRegister });
+      expect(res.valid).toBe(false);
+      expect(res.errors.some((e) => e.includes("does not confirm null/unspecified state for field 'target_product_name'"))).toBe(true);
+    });
+
+    it('rejects trigger_model clearance when claim documents an active trigger mechanism (webhook)', () => {
+      const { modifiedCorpus, targetIntg } = createAdversarialFixture();
+
+      // "Trigger model is undocumented; webhook triggers are supported."
+      modifiedCorpus.evidenceById.set('ev_adv_trigger_webhook', {
+        evidence_id: 'ev_adv_trigger_webhook',
+        source_id: 'src_adv_vendor',
+        entity_type: 'Integration',
+        entity_id: targetIntg.integration_id,
+        field_name: 'trigger_model',
+        claim_value: 'Trigger model is undocumented; webhook triggers are supported.',
+        publication_status: 'Approved for publication',
+      });
+
+      const manifest = {
+        version: '1.0.0',
+        clearances: [
+          {
+            entity_type: 'integration',
+            entity_id: targetIntg.integration_id,
+            field_name: 'trigger_model',
+            publication_decision: 'approved_for_publication',
+            evidence_references: ['ev_adv_trigger_webhook'],
+            authorization_reference: 'AUTH-TEST-ADV-TRIGGER',
+          },
+        ],
+      };
+
+      const res = validateGovernanceManifest(manifest, { corpus: modifiedCorpus, sourceRegister: mockAllowedRegister });
+      expect(res.valid).toBe(false);
+      expect(res.errors.some((e) => e.includes("does not confirm null/unspecified state for field 'trigger_model'"))).toBe(true);
+    });
+
+    it('rejects api_documentation_url clearance when claim contains bare documentation domain or www URL', () => {
+      const { modifiedCorpus, targetIntg } = createAdversarialFixture();
+
+      // Case 1: bare documentation domain
+      modifiedCorpus.evidenceById.set('ev_adv_doc_bare_domain', {
+        evidence_id: 'ev_adv_doc_bare_domain',
+        source_id: 'src_adv_vendor',
+        entity_type: 'Integration',
+        entity_id: targetIntg.integration_id,
+        field_name: 'API_documentation_url',
+        claim_value: 'Public API documentation URL is unavailable; see docs.example.com for guides',
+        publication_status: 'Approved for publication',
+      });
+
+      const manifest1 = {
+        version: '1.0.0',
+        clearances: [
+          {
+            entity_type: 'integration',
+            entity_id: targetIntg.integration_id,
+            field_name: 'api_documentation_url',
+            publication_decision: 'approved_for_publication',
+            evidence_references: ['ev_adv_doc_bare_domain'],
+            authorization_reference: 'AUTH-TEST-ADV-DOC-1',
+          },
+        ],
+      };
+
+      const res1 = validateGovernanceManifest(manifest1, { corpus: modifiedCorpus, sourceRegister: mockAllowedRegister });
+      expect(res1.valid).toBe(false);
+      expect(res1.errors.some((e) => e.includes("does not confirm null/unspecified state for field 'api_documentation_url'"))).toBe(true);
+
+      // Case 2: www URL
+      modifiedCorpus.evidenceById.set('ev_adv_doc_www_url', {
+        evidence_id: 'ev_adv_doc_www_url',
+        source_id: 'src_adv_vendor',
+        entity_type: 'Integration',
+        entity_id: targetIntg.integration_id,
+        field_name: 'API_documentation_url',
+        claim_value: 'Public API documentation URL unavailable at www.example.com/api',
+        publication_status: 'Approved for publication',
+      });
+
+      const manifest2 = {
+        version: '1.0.0',
+        clearances: [
+          {
+            entity_type: 'integration',
+            entity_id: targetIntg.integration_id,
+            field_name: 'api_documentation_url',
+            publication_decision: 'approved_for_publication',
+            evidence_references: ['ev_adv_doc_www_url'],
+            authorization_reference: 'AUTH-TEST-ADV-DOC-2',
+          },
+        ],
+      };
+
+      const res2 = validateGovernanceManifest(manifest2, { corpus: modifiedCorpus, sourceRegister: mockAllowedRegister });
+      expect(res2.valid).toBe(false);
+      expect(res2.errors.some((e) => e.includes("does not confirm null/unspecified state for field 'api_documentation_url'"))).toBe(true);
+    });
+
+    it('accepts legitimate null clearances for all 8 nullable non-derived fields in governance manifest', () => {
+      const { modifiedCorpus, targetPlan, targetIntg } = createAdversarialFixture();
+
+      modifiedCorpus.evidenceById.set('ev_legit_plan_price', {
+        evidence_id: 'ev_legit_plan_price',
+        source_id: 'src_adv_vendor',
+        entity_type: 'Pricing',
+        entity_id: targetPlan.pricing_id,
+        field_name: 'listed_price',
+        claim_value: 'Pricing is custom quote only with no publicly listed price',
+        publication_status: 'Approved for publication',
+      });
+
+      modifiedCorpus.evidenceById.set('ev_legit_plan_curr', {
+        evidence_id: 'ev_legit_plan_curr',
+        source_id: 'src_adv_vendor',
+        entity_type: 'Pricing',
+        entity_id: targetPlan.pricing_id,
+        field_name: 'currency',
+        claim_value: 'Currency is unspecified for custom contract',
+        publication_status: 'Approved for publication',
+      });
+
+      modifiedCorpus.evidenceById.set('ev_legit_plan_seats', {
+        evidence_id: 'ev_legit_plan_seats',
+        source_id: 'src_adv_vendor',
+        entity_type: 'Pricing',
+        entity_id: targetPlan.pricing_id,
+        field_name: 'minimum_seats',
+        claim_value: 'No minimum seats required for this plan',
+        publication_status: 'Approved for publication',
+      });
+
+      modifiedCorpus.evidenceById.set('ev_legit_plan_limits', {
+        evidence_id: 'ev_legit_plan_limits',
+        source_id: 'src_adv_vendor',
+        entity_type: 'Pricing',
+        entity_id: targetPlan.pricing_id,
+        field_name: 'usage_limits',
+        claim_value: 'Usage limits are undocumented in vendor documentation',
+        publication_status: 'Approved for publication',
+      });
+
+      modifiedCorpus.evidenceById.set('ev_legit_plan_commit', {
+        evidence_id: 'ev_legit_plan_commit',
+        source_id: 'src_adv_vendor',
+        entity_type: 'Pricing',
+        entity_id: targetPlan.pricing_id,
+        field_name: 'annual_commitment',
+        claim_value: 'Annual commitment is unspecified in public terms',
+        publication_status: 'Approved for publication',
+      });
+
+      modifiedCorpus.evidenceById.set('ev_legit_intg_prod', {
+        evidence_id: 'ev_legit_intg_prod',
+        source_id: 'src_adv_vendor',
+        entity_type: 'Integration',
+        entity_id: targetIntg.integration_id,
+        field_name: 'target_product_name',
+        claim_value: 'Integration has no separate target product',
+        publication_status: 'Approved for publication',
+      });
+
+      modifiedCorpus.evidenceById.set('ev_legit_intg_trigger', {
+        evidence_id: 'ev_legit_intg_trigger',
+        source_id: 'src_adv_vendor',
+        entity_type: 'Integration',
+        entity_id: targetIntg.integration_id,
+        field_name: 'trigger_model',
+        claim_value: 'Trigger model is unknown and undocumented by vendor',
+        publication_status: 'Approved for publication',
+      });
+
+      modifiedCorpus.evidenceById.set('ev_legit_intg_doc', {
+        evidence_id: 'ev_legit_intg_doc',
+        source_id: 'src_adv_vendor',
+        entity_type: 'Integration',
+        entity_id: targetIntg.integration_id,
+        field_name: 'API_documentation_url',
+        claim_value: 'Public API documentation URL is unavailable',
+        publication_status: 'Approved for publication',
+      });
+
+      const manifestAllLegit = {
+        version: '1.0.0',
+        clearances: [
+          {
+            entity_type: 'pricing_plan',
+            entity_id: targetPlan.pricing_id,
+            field_name: 'listed_price',
+            publication_decision: 'approved_for_publication',
+            evidence_references: ['ev_legit_plan_price'],
+            authorization_reference: 'AUTH-TEST-ALL-LEGIT-1',
+          },
+          {
+            entity_type: 'pricing_plan',
+            entity_id: targetPlan.pricing_id,
+            field_name: 'currency',
+            publication_decision: 'approved_for_publication',
+            evidence_references: ['ev_legit_plan_curr'],
+            authorization_reference: 'AUTH-TEST-ALL-LEGIT-2',
+          },
+          {
+            entity_type: 'pricing_plan',
+            entity_id: targetPlan.pricing_id,
+            field_name: 'minimum_seats',
+            publication_decision: 'approved_for_publication',
+            evidence_references: ['ev_legit_plan_seats'],
+            authorization_reference: 'AUTH-TEST-ALL-LEGIT-3',
+          },
+          {
+            entity_type: 'pricing_plan',
+            entity_id: targetPlan.pricing_id,
+            field_name: 'usage_limits',
+            publication_decision: 'approved_for_publication',
+            evidence_references: ['ev_legit_plan_limits'],
+            authorization_reference: 'AUTH-TEST-ALL-LEGIT-4',
+          },
+          {
+            entity_type: 'pricing_plan',
+            entity_id: targetPlan.pricing_id,
+            field_name: 'annual_commitment',
+            publication_decision: 'approved_for_publication',
+            evidence_references: ['ev_legit_plan_commit'],
+            authorization_reference: 'AUTH-TEST-ALL-LEGIT-5',
+          },
+          {
+            entity_type: 'integration',
+            entity_id: targetIntg.integration_id,
+            field_name: 'target_product_name',
+            publication_decision: 'approved_for_publication',
+            evidence_references: ['ev_legit_intg_prod'],
+            authorization_reference: 'AUTH-TEST-ALL-LEGIT-6',
+          },
+          {
+            entity_type: 'integration',
+            entity_id: targetIntg.integration_id,
+            field_name: 'trigger_model',
+            publication_decision: 'approved_for_publication',
+            evidence_references: ['ev_legit_intg_trigger'],
+            authorization_reference: 'AUTH-TEST-ALL-LEGIT-7',
+          },
+          {
+            entity_type: 'integration',
+            entity_id: targetIntg.integration_id,
+            field_name: 'api_documentation_url',
+            publication_decision: 'approved_for_publication',
+            evidence_references: ['ev_legit_intg_doc'],
+            authorization_reference: 'AUTH-TEST-ALL-LEGIT-8',
+          },
+        ],
+      };
+
+      const res = validateGovernanceManifest(manifestAllLegit, { corpus: modifiedCorpus, sourceRegister: mockAllowedRegister });
+      expect(res.valid).toBe(true);
+      expect(res.errors).toHaveLength(0);
+    });
   });
 });

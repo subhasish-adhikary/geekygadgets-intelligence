@@ -383,9 +383,37 @@ export function matchesNumericValue(claimVal, targetNum) {
 }
 
 /**
+ * Helper to detect concrete price representations in a claim string.
+ * Detects currency prefixes/symbols, currency codes, slash rates, per-unit intervals,
+ * and pricing introduction patterns (e.g. "plans start at 50", "entry tier is CAD 50").
+ * 
+ * @param {string} claim
+ * @returns {boolean}
+ */
+export function containsConcretePriceToken(claim) {
+  // 1. Currency prefix/symbol before number: e.g. $50, ₹500, €49, £30, A$50, C$50
+  if (/(?:[\$€£₹]|(?:A\$|C\$|NZ\$))\s*\d+/i.test(claim)) return true;
+
+  // 2. Currency code before or after number: e.g. USD 50, CAD 50, AUD 50, 50 USD, 500 INR, 50 CAD
+  if (/\b(?:usd|inr|eur|gbp|cad|aud)\s*\d+|\b\d+(?:\.\d{1,2})?\s*(?:usd|inr|eur|gbp|cad|aud)\b/i.test(claim)) return true;
+
+  // 3. Number with slash rate: e.g. 50/mo, 50/month, 50/yr, 50/year, 50/user, 50/seat, 50/agent
+  if (/\b\d+(?:\.\d{1,2})?\s*\/(?:mo|month|yr|year|user|seat|agent)\b/i.test(claim)) return true;
+
+  // 4. "per user per month", "per month", "per user", "per seat", "per agent":
+  // e.g. "50 per user per month", "50 per month", "50 per seat", "50 per user"
+  if (/\b\d+(?:\.\d{1,2})?\s*per\s+(?:user|seat|agent|month|year|mo|yr)\b/i.test(claim)) return true;
+
+  // 5. "plans start at 50", "starting at 50", "starts at 50", "entry tier is CAD 50", "tier is 50", "costs 50":
+  if (/\b(?:starting\s+at|starts\s+at|start\s+at|plans?\s+start\s+at|entry\s+tier\s+is|tier\s+is|priced\s+at|costs?|fee\s+of|listed\s+at|base\s+plan\s+(?:listed\s+)?at)\s*(?:[a-z]{3}\s*)?(?:[\$€£₹]\s*)?\d+/i.test(claim)) return true;
+
+  return false;
+}
+
+/**
  * Validates that an evidence claim explicitly supports a null value for a specific field.
  * Avoids broad substring acceptance (e.g. 'contact', 'custom', 'none', 'quote') and requires
- * field-specific semantic patterns while rejecting claims that document concrete non-null values.
+ * field-specific semantic patterns while strictly rejecting contradictory concrete information.
  *
  * @param {string} fieldName
  * @param {unknown} claimValue
@@ -400,13 +428,10 @@ export function validateFieldSpecificNullClaim(fieldName, claimValue) {
     return { valid: false, reason: 'Claim value is empty' };
   }
 
-  // Price patterns that document concrete numerical prices
-  const containsConcretePrice = /(?:\$|€|£|₹|\b(?:usd|inr|eur|gbp)\b)\s*\d+|\b\d+(?:\.\d{1,2})?\s*(?:usd|inr|eur|gbp|\/(?:mo|month|yr|year|user|seat))\b|\blisted at\s*\$?\d+/i.test(claim);
-
   switch (fieldName) {
     case 'listed_price': {
       // Must not contain a concrete listed price
-      if (containsConcretePrice) {
+      if (containsConcretePriceToken(claim)) {
         return { valid: false, reason: 'Claim documents a concrete numeric price instead of an unlisted/quote-based state' };
       }
       // Must explicitly confirm quote-based, contact-sales, or unlisted price
@@ -418,11 +443,14 @@ export function validateFieldSpecificNullClaim(fieldName, claimValue) {
     }
 
     case 'currency': {
-      // Must not document an active currency code or symbol
-      if (containsConcretePrice || /\b(?:usd|inr|eur|gbp|cad|aud)\b/i.test(claim)) {
-        return { valid: false, reason: 'Claim documents a specific currency rather than an unspecified currency state' };
+      // Must not document an active currency code or symbol (even without a number)
+      const containsCurrencySymbolOrCode = /(?:[\$€£₹]|(?:A\$|C\$|NZ\$))|\b(?:usd|inr|eur|gbp|cad|aud)\b/i.test(claim);
+      if (containsCurrencySymbolOrCode) {
+        return { valid: false, reason: 'Claim documents an explicit currency symbol or code rather than confirming currency is unspecified' };
       }
-      const isLegitCurrencyNull = /\b(?:currency\s+(?:is\s+)?(?:unspecified|not\s+applicable|n\/a|not\s+set|unknown)|no\s+currency\s+(?:specified|applicable)|unspecified\s+currency|quote[- ]based|custom\s+quote)\b/i.test(claim);
+      // Require an explicit statement that currency itself is unspecified, unavailable, or not applicable.
+      // Do NOT accept "quote-based" or "custom quote" alone as justification for currency: null.
+      const isLegitCurrencyNull = /\b(?:currency\s+(?:is\s+)?(?:unspecified|unavailable|not\s+available|not\s+applicable|n\/a|not\s+set|unknown)|no\s+currency\s+(?:specified|applicable|stated|provided)|unspecified\s+currency)\b/i.test(claim);
       if (!isLegitCurrencyNull) {
         return { valid: false, reason: 'Claim does not explicitly confirm that currency is unspecified or not applicable' };
       }
@@ -430,11 +458,12 @@ export function validateFieldSpecificNullClaim(fieldName, claimValue) {
     }
 
     case 'minimum_seats': {
-      // Must not document an exact minimum seat count
-      if (/\b(?:min(?:imum)?\s*(?:of\s*)?\d+\s*seats?|\d+\s*seats?\s*minimum)\b/i.test(claim)) {
-        return { valid: false, reason: 'Claim documents a concrete minimum seat threshold' };
+      // Detect concrete minimums expressed as seats, users, licences, accounts, or equivalent purchasing units
+      const containsConcreteMinimumSeats = /\b(?:min(?:imum)?\s*(?:purchase\s+of\s*|of\s*)?\d+\s*(?:seats?|users?|licen[cs]es?|accounts?)|at\s+least\s+\d+\s*(?:seats?|users?|licen[cs]es?|accounts?)(?:\s+(?:are\s+)?required)?|\d+\s*(?:seats?|users?|licen[cs]es?|accounts?)\s*(?:min(?:imum)?|(?:are\s+)?required))\b/i.test(claim);
+      if (containsConcreteMinimumSeats) {
+        return { valid: false, reason: 'Claim documents a concrete minimum seat, user, licence, or account requirement' };
       }
-      const isLegitSeatNull = /\b(?:no\s+(?:minimum\s+seats?|seat\s+minimum)|minimum\s+seats?\s+(?:is\s+)?(?:unspecified|none|not\s+applicable|n\/a|unknown))\b/i.test(claim);
+      const isLegitSeatNull = /\b(?:no\s+(?:minimum\s+(?:seats?|users?|licen[cs]es?|accounts?)|(?:seat|user|licen[cs]e|account)\s+minimum)|(?:minimum\s+)?(?:seats?|users?|licen[cs]es?|accounts?)\s+(?:requirement\s+)?(?:is\s+)?(?:unspecified|none|not\s+applicable|n\/a|unknown|not\s+required)|single\s+seat\s+(?:allowed|tier)|1\s+seat\s+minimum)\b/i.test(claim);
       if (!isLegitSeatNull) {
         return { valid: false, reason: 'Claim does not explicitly confirm absence of minimum seat requirement' };
       }
@@ -442,7 +471,14 @@ export function validateFieldSpecificNullClaim(fieldName, claimValue) {
     }
 
     case 'usage_limits': {
-      const isLegitUsageNull = /\b(?:usage\s+limits?\s+(?:are\s+)?(?:undocumented|unspecified|unknown|none|not\s+documented|not\s+applicable|n\/a)|no\s+(?:documented|documented\s+usage)\s+limits?|unlimited\s+usage\s+without\s+(?:documented\s+)?limits?)\b/i.test(claim);
+      // Reject when claim specifies concrete quotas across API calls, contacts, emails, credits, records, messages, etc.
+      const containsConcreteQuota = /\b(?:\d{1,3}(?:,\d{3})+|\d+)\s*(?:api\s+calls?|requests?|contacts?|emails?|credits?|records?|messages?|tasks?|events?|rows?|operations?|gb|tb|mb|units?)\b|\b(?:maximum|max|up\s+to|limit\s+of|quota\s+of|allowance\s+of|capped\s+at)\s*(?:\d{1,3}(?:,\d{3})+|\d+)\b/i.test(claim);
+      if (containsConcreteQuota) {
+        return { valid: false, reason: 'Claim documents concrete usage quotas or limits rather than confirming limits are undocumented' };
+      }
+      // Require explicit statement that usage limits are undocumented or unspecified.
+      // Explicit unlimited allowances are not collapsed into undocumented null without a defined data model rule.
+      const isLegitUsageNull = /\b(?:usage\s+limits?\s+(?:are\s+)?(?:undocumented|unspecified|unknown|none|not\s+documented|not\s+applicable|n\/a)|no\s+(?:documented|specified)\s+usage\s+limits?)\b/i.test(claim);
       if (!isLegitUsageNull) {
         return { valid: false, reason: 'Claim does not explicitly confirm that usage limits are undocumented or unspecified' };
       }
@@ -450,7 +486,12 @@ export function validateFieldSpecificNullClaim(fieldName, claimValue) {
     }
 
     case 'annual_commitment': {
-      const isLegitCommitmentNull = /\b(?:annual\s+commitment\s+(?:is\s+)?(?:unspecified|unknown|not\s+documented|n\/a)|commitment\s+terms?\s+unspecified)\b/i.test(claim);
+      // Reject claims that state annual commitment is unknown while also documenting a mandatory annual contract, 12-month minimum, or equivalent commitment
+      const containsConcreteCommitment = /\b(?:annual\s+(?:contract|commitment|agreement)\s+(?:is\s+)?(?:required|mandatory)|mandatory\s+annual\s+(?:contract|commitment|agreement)|12[- ]month\s+(?:minimum|commitment|contract)|billed\s+annually\s+only|minimum\s+1[- ]year\s+contract|requires\s+(?:an\s+)?annual\s+(?:contract|commitment))\b/i.test(claim);
+      if (containsConcreteCommitment) {
+        return { valid: false, reason: 'Claim documents a mandatory annual contract or minimum commitment term rather than an unspecified commitment state' };
+      }
+      const isLegitCommitmentNull = /\b(?:annual\s+commitment\s+(?:is\s+)?(?:unspecified|unknown|not\s+documented|n\/a|not\s+applicable)|commitment\s+terms?\s+(?:are\s+)?(?:unspecified|unknown)|no\s+(?:documented\s+)?annual\s+commitment)\b/i.test(claim);
       if (!isLegitCommitmentNull) {
         return { valid: false, reason: 'Claim does not explicitly confirm that annual commitment is unspecified' };
       }
@@ -458,6 +499,11 @@ export function validateFieldSpecificNullClaim(fieldName, claimValue) {
     }
 
     case 'target_product_name': {
+      // Reject claims that state no separate target product exists while identifying a concrete separate target product
+      const containsConcreteSeparateTarget = /\b(?:separate\s+target\s+product\s+(?:is|named|called|identified\s+as)|targets\s+(?:the\s+)?separate\s+product|distinct\s+target\s+product|integrates\s+(?:specifically\s+)?with\s+separate\s+product)\b/i.test(claim);
+      if (containsConcreteSeparateTarget) {
+        return { valid: false, reason: 'Claim identifies a concrete separate target product rather than confirming a standalone or unseparated integration' };
+      }
       const isLegitTargetProdNull = /\b(?:no\s+separate\s+target\s+product|target\s+product\s+(?:name\s+)?(?:is\s+)?(?:unspecified|not\s+applicable|n\/a|not\s+identified|none)|same\s+as\s+target\s+(?:system|platform|name)|standalone\s+platform\s+integration|direct\s+(?:system\s+)?integration\s+without\s+separate\s+product)\b/i.test(claim);
       if (!isLegitTargetProdNull) {
         return { valid: false, reason: 'Claim does not explicitly confirm that target product name is unseparated or not applicable' };
@@ -466,6 +512,11 @@ export function validateFieldSpecificNullClaim(fieldName, claimValue) {
     }
 
     case 'trigger_model': {
+      // Reject claims documenting active trigger mechanisms: webhook, scheduled, event-based, polling, manual, real-time
+      const containsConcreteTrigger = /\b(?:webhooks?|scheduled|event[- ]based|polling|real[- ]time|realtime)\s+(?:triggers?|events?|mechanism|execution|sync|are\s+supported|is\s+supported)\b|\bwebhook\s+triggers\s+are\s+supported\b|\bmanual\s+(?:triggers?|execution)\b|\btriggers?\s+(?:are|include|supported\s+as)\s*(?:webhooks?|scheduled|event[- ]based|polling|manual|real[- ]time)/i.test(claim);
+      if (containsConcreteTrigger) {
+        return { valid: false, reason: 'Claim documents an active trigger mechanism rather than confirming trigger model is undocumented or unknown' };
+      }
       const isLegitTriggerNull = /\b(?:trigger\s+model\s+(?:is\s+)?(?:unknown|unavailable|unspecified|not\s+documented|undocumented|not\s+applicable|n\/a)|no\s+(?:documented\s+)?trigger\s+model)\b/i.test(claim);
       if (!isLegitTriggerNull) {
         return { valid: false, reason: 'Claim does not explicitly confirm that trigger model is unknown or unavailable' };
@@ -474,8 +525,10 @@ export function validateFieldSpecificNullClaim(fieldName, claimValue) {
     }
 
     case 'api_documentation_url': {
-      if (/https?:\/\/[^\s]+/i.test(claim)) {
-        return { valid: false, reason: 'Claim contains an active URL rather than confirming documentation URL is unavailable' };
+      // Reject active HTTP/HTTPS URLs, www URLs, and bare documentation domains
+      const containsUrlPattern = /https?:\/\/[^\s]+|\bwww\.[a-z0-9-]+\.[a-z]{2,}(?:\/[^\s]*)?\b|\b(?:docs?|api|developer|developers|dev)\.[a-z0-9-]+\.[a-z]{2,}(?:\/[^\s]*)?\b/i.test(claim);
+      if (containsUrlPattern) {
+        return { valid: false, reason: 'Claim contains an active URL or documentation domain rather than confirming documentation URL is unavailable' };
       }
       const isLegitDocUrlNull = /\b(?:api\s+(?:documentation\s+)?url\s+(?:is\s+)?(?:unavailable|not\s+public|undocumented|unspecified|none|n\/a|not\s+available)|no\s+public\s+api\s+documentation(?:\s+url)?)\b/i.test(claim);
       if (!isLegitDocUrlNull) {

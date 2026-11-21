@@ -27,6 +27,7 @@ export const VALID_ENTITY_FIELDS: Readonly<Record<string, Set<string>>>;
 
 export function normalizeArrayElements(val: unknown): string[] | null;
 export function matchesNumericValue(claimVal: unknown, targetNum: number): boolean;
+export function containsConcretePriceToken(claim: string): boolean;
 export function validateFieldSpecificNullClaim(
   fieldName: string,
   claimValue: unknown
