@@ -689,4 +689,327 @@ describe('Security Acceptance Gate 3: Missing Source Reference Rejection', () =>
     expect(resTrue.valid).toBe(true);
     expect(resTrue.errors).toHaveLength(0);
   });
+
+  it('rejects clearances where target entity value is undefined (missing mapped target value)', () => {
+    const modifiedCorpus = {
+      ...corpus,
+      products: corpus.products.map((p) => ({ ...p })),
+      productById: new Map(corpus.productById),
+      evidenceById: new Map(corpus.evidenceById),
+    };
+
+    const targetProd = { ...modifiedCorpus.products[0]! };
+    delete (targetProd as Record<string, unknown>).primary_category;
+    delete (targetProd as Record<string, unknown>).category;
+    modifiedCorpus.productById.set(targetProd.product_id, targetProd);
+
+    modifiedCorpus.evidenceById.set('ev_test_cat_undef', {
+      evidence_id: 'ev_test_cat_undef',
+      source_id: 'src_batch1_freshsales_pricing',
+      entity_type: 'Product',
+      entity_id: targetProd.product_id,
+      field_name: 'primary_category',
+      claim_value: 'CRM and Revenue Operations',
+      publication_status: 'Approved for publication',
+    });
+
+    const manifest = {
+      version: '1.0.0',
+      clearances: [
+        {
+          entity_type: 'product',
+          entity_id: targetProd.product_id,
+          field_name: 'category',
+          publication_decision: 'approved_for_publication',
+          evidence_references: ['ev_test_cat_undef'],
+          authorization_reference: 'AUTH-TEST-UNDEFINED-TARGET',
+        },
+      ],
+    };
+
+    const res = validateGovernanceManifest(manifest, { corpus: modifiedCorpus, sourceRegister: register });
+    expect(res.valid).toBe(false);
+    expect(res.errors.some((e) => e.includes("missing required value for field 'category'"))).toBe(true);
+
+    // Also test derived field rejection when targetVal is undefined
+    delete (targetProd as Record<string, unknown>).api_available;
+    modifiedCorpus.evidenceById.set('ev_test_api_undef', {
+      evidence_id: 'ev_test_api_undef',
+      source_id: 'src_batch1_freshsales_pricing',
+      entity_type: 'Product',
+      entity_id: targetProd.product_id,
+      field_name: 'API_status',
+      claim_value: 'Documented Public API',
+      publication_status: 'Approved for publication',
+    });
+
+    const manifestDerived = {
+      version: '1.0.0',
+      clearances: [
+        {
+          entity_type: 'product',
+          entity_id: targetProd.product_id,
+          field_name: 'api_available',
+          publication_decision: 'approved_for_publication',
+          evidence_references: ['ev_test_api_undef'],
+          authorization_reference: 'AUTH-TEST-UNDEFINED-DERIVED',
+        },
+      ],
+    };
+
+    const resDerived = validateGovernanceManifest(manifestDerived, { corpus: modifiedCorpus, sourceRegister: register });
+    expect(resDerived.valid).toBe(false);
+    expect(resDerived.errors.some((e) => e.includes("missing required value for derived field 'api_available'"))).toBe(true);
+  });
+
+  it('rejects clearances where target entity value is null on a non-nullable field', () => {
+    const modifiedCorpus = {
+      ...corpus,
+      products: corpus.products.map((p) => ({ ...p })),
+      productById: new Map(corpus.productById),
+      evidenceById: new Map(corpus.evidenceById),
+    };
+
+    const targetProd = { ...modifiedCorpus.products[0]! };
+    (targetProd as Record<string, unknown>).primary_category = null;
+    (targetProd as Record<string, unknown>).category = null;
+    modifiedCorpus.productById.set(targetProd.product_id, targetProd);
+
+    modifiedCorpus.evidenceById.set('ev_test_cat_null', {
+      evidence_id: 'ev_test_cat_null',
+      source_id: 'src_batch1_freshsales_pricing',
+      entity_type: 'Product',
+      entity_id: targetProd.product_id,
+      field_name: 'primary_category',
+      claim_value: 'CRM and Revenue Operations',
+      publication_status: 'Approved for publication',
+    });
+
+    const manifest = {
+      version: '1.0.0',
+      clearances: [
+        {
+          entity_type: 'product',
+          entity_id: targetProd.product_id,
+          field_name: 'category',
+          publication_decision: 'approved_for_publication',
+          evidence_references: ['ev_test_cat_null'],
+          authorization_reference: 'AUTH-TEST-NULL-NON-NULLABLE',
+        },
+      ],
+    };
+
+    const res = validateGovernanceManifest(manifest, { corpus: modifiedCorpus, sourceRegister: register });
+    expect(res.valid).toBe(false);
+    expect(res.errors.some((e) => e.includes("has null value for non-nullable field 'category'"))).toBe(true);
+  });
+
+  it('allows clearance for legitimate null target values when evidence claim confirms null/unspecified state', () => {
+    const mockAllowedRegister = new Map(register);
+    mockAllowedRegister.set('allowed-pricing.com', {
+      rowNumber: 997,
+      hostname: 'allowed-pricing.com',
+      owner: 'Allowed Pricing Inc.',
+      category: 'Official Vendor',
+      manualResearch: 'Allowed',
+      publicApi: 'Allowed',
+      autoMonitoring: 'Allowed',
+      autoExtraction: 'Allowed',
+      factStorage: 'Allowed',
+      dimension6: 'Allowed',
+      commercialRepublication: 'Allowed',
+      finalDecision: 'approved_for_publication',
+      isSubdomain: false,
+    });
+
+    const modifiedCorpus = {
+      ...corpus,
+      pricingPlans: corpus.pricingPlans.map((p) => ({ ...p })),
+      pricingById: new Map(corpus.pricingById),
+      evidenceSources: [...corpus.evidenceSources],
+      sourceById: new Map(corpus.sourceById),
+      factEvidence: [...corpus.factEvidence],
+      evidenceById: new Map(corpus.evidenceById),
+    };
+
+    modifiedCorpus.sourceById.set('src_allowed_pricing', {
+      source_id: 'src_allowed_pricing',
+      hostname: 'allowed-pricing.com',
+      exact_source_url: 'https://allowed-pricing.com/pricing',
+      category: 'Official Vendor',
+    });
+
+    const targetPlan = { ...modifiedCorpus.pricingPlans[0]! };
+    targetPlan.pricing_id = 'plan_test_enterprise';
+    targetPlan.listed_price = null; // legitimate null (custom quote)
+    modifiedCorpus.pricingById.set(targetPlan.pricing_id, targetPlan);
+
+    modifiedCorpus.evidenceById.set('ev_valid_null_price', {
+      evidence_id: 'ev_valid_null_price',
+      source_id: 'src_allowed_pricing',
+      entity_type: 'Pricing',
+      entity_id: targetPlan.pricing_id,
+      field_name: 'listed_price',
+      claim_value: 'Enterprise tier requires contact sales for custom quote pricing',
+      publication_status: 'Approved for publication',
+    });
+
+    const manifest = {
+      version: '1.0.0',
+      clearances: [
+        {
+          entity_type: 'pricing_plan',
+          entity_id: targetPlan.pricing_id,
+          field_name: 'listed_price',
+          publication_decision: 'approved_for_publication',
+          evidence_references: ['ev_valid_null_price'],
+          authorization_reference: 'AUTH-TEST-VALID-NULL',
+        },
+      ],
+    };
+
+    const res = validateGovernanceManifest(manifest, { corpus: modifiedCorpus, sourceRegister: mockAllowedRegister });
+    expect(res.valid).toBe(true);
+    expect(res.errors).toHaveLength(0);
+  });
+
+  it('rejects clearance for legitimate nullable field when evidence claim contradicts null state', () => {
+    const mockAllowedRegister = new Map(register);
+    mockAllowedRegister.set('allowed-pricing-contradict.com', {
+      rowNumber: 996,
+      hostname: 'allowed-pricing-contradict.com',
+      owner: 'Allowed Pricing Contradict Inc.',
+      category: 'Official Vendor',
+      manualResearch: 'Allowed',
+      publicApi: 'Allowed',
+      autoMonitoring: 'Allowed',
+      autoExtraction: 'Allowed',
+      factStorage: 'Allowed',
+      dimension6: 'Allowed',
+      commercialRepublication: 'Allowed',
+      finalDecision: 'approved_for_publication',
+      isSubdomain: false,
+    });
+
+    const modifiedCorpus = {
+      ...corpus,
+      pricingPlans: corpus.pricingPlans.map((p) => ({ ...p })),
+      pricingById: new Map(corpus.pricingById),
+      evidenceSources: [...corpus.evidenceSources],
+      sourceById: new Map(corpus.sourceById),
+      factEvidence: [...corpus.factEvidence],
+      evidenceById: new Map(corpus.evidenceById),
+    };
+
+    modifiedCorpus.sourceById.set('src_allowed_pricing_contradict', {
+      source_id: 'src_allowed_pricing_contradict',
+      hostname: 'allowed-pricing-contradict.com',
+      exact_source_url: 'https://allowed-pricing-contradict.com/pricing',
+      category: 'Official Vendor',
+    });
+
+    const targetPlan = { ...modifiedCorpus.pricingPlans[0]! };
+    targetPlan.pricing_id = 'plan_test_contradict_null';
+    targetPlan.listed_price = null; // target has null
+    modifiedCorpus.pricingById.set(targetPlan.pricing_id, targetPlan);
+
+    // Evidence asserts a scalar non-null price $49/mo, contradicting target null
+    modifiedCorpus.evidenceById.set('ev_contradicting_null_price', {
+      evidence_id: 'ev_contradicting_null_price',
+      source_id: 'src_allowed_pricing_contradict',
+      entity_type: 'Pricing',
+      entity_id: targetPlan.pricing_id,
+      field_name: 'listed_price',
+      claim_value: '$49 per user per month billed annually',
+      publication_status: 'Approved for publication',
+    });
+
+    const manifest = {
+      version: '1.0.0',
+      clearances: [
+        {
+          entity_type: 'pricing_plan',
+          entity_id: targetPlan.pricing_id,
+          field_name: 'listed_price',
+          publication_decision: 'approved_for_publication',
+          evidence_references: ['ev_contradicting_null_price'],
+          authorization_reference: 'AUTH-TEST-CONTRADICT-NULL',
+        },
+      ],
+    };
+
+    const res = validateGovernanceManifest(manifest, { corpus: modifiedCorpus, sourceRegister: mockAllowedRegister });
+    expect(res.valid).toBe(false);
+    expect(res.errors.some((e) => e.includes("does not confirm null/unspecified state for field 'listed_price'"))).toBe(true);
+  });
+
+  it('allows clearance for derived tri-state field when value is legitimately null', () => {
+    const mockAllowedRegister = new Map(register);
+    mockAllowedRegister.set('allowed-product-partner.com', {
+      rowNumber: 995,
+      hostname: 'allowed-product-partner.com',
+      owner: 'Allowed Product Partner Inc.',
+      category: 'Official Vendor',
+      manualResearch: 'Allowed',
+      publicApi: 'Allowed',
+      autoMonitoring: 'Allowed',
+      autoExtraction: 'Allowed',
+      factStorage: 'Allowed',
+      dimension6: 'Allowed',
+      commercialRepublication: 'Allowed',
+      finalDecision: 'approved_for_publication',
+      isSubdomain: false,
+    });
+
+    const modifiedCorpus = {
+      ...corpus,
+      products: corpus.products.map((p) => ({ ...p })),
+      productById: new Map(corpus.productById),
+      evidenceSources: [...corpus.evidenceSources],
+      sourceById: new Map(corpus.sourceById),
+      factEvidence: [...corpus.factEvidence],
+      evidenceById: new Map(corpus.evidenceById),
+    };
+
+    modifiedCorpus.sourceById.set('src_partner_api', {
+      source_id: 'src_partner_api',
+      hostname: 'allowed-product-partner.com',
+      exact_source_url: 'https://allowed-product-partner.com/api',
+      category: 'Official Vendor',
+    });
+
+    const targetProd = { ...modifiedCorpus.products[0]! };
+    targetProd.product_id = 'prod_partner_only';
+    targetProd.api_status = 'Private / Partner API only';
+    targetProd.api_available = null; // derived null
+    modifiedCorpus.productById.set(targetProd.product_id, targetProd);
+
+    modifiedCorpus.evidenceById.set('ev_partner_api_claim', {
+      evidence_id: 'ev_partner_api_claim',
+      source_id: 'src_partner_api',
+      entity_type: 'Product',
+      entity_id: targetProd.product_id,
+      field_name: 'API_status',
+      claim_value: 'Private / Partner API only',
+      publication_status: 'Approved for publication',
+    });
+
+    const manifest = {
+      version: '1.0.0',
+      clearances: [
+        {
+          entity_type: 'product',
+          entity_id: targetProd.product_id,
+          field_name: 'api_available',
+          publication_decision: 'approved_for_publication',
+          evidence_references: ['ev_partner_api_claim'],
+          authorization_reference: 'AUTH-TEST-DERIVED-NULL',
+        },
+      ],
+    };
+
+    const res = validateGovernanceManifest(manifest, { corpus: modifiedCorpus, sourceRegister: mockAllowedRegister });
+    expect(res.valid).toBe(true);
+    expect(res.errors).toHaveLength(0);
+  });
 });

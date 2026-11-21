@@ -37,16 +37,48 @@ describe('Research Normalizer & Schema Scope Verification', () => {
       expect(VALID_API_STATUSES).toContain(prod.api_status);
       apiStatusDistribution[prod.api_status] = (apiStatusDistribution[prod.api_status] || 0) + 1;
 
-      // Verify derived boolean is strictly true if and only if api_status is Documented Public API
+      // Verify derived boolean is tri-state: true for Documented Public API, false for No API, null for Private/Partner or unknown
       if (prod.api_status === 'Documented Public API') {
         expect(prod.api_available).toBe(true);
-      } else {
+      } else if (prod.api_status === 'No API / Undocumented') {
         expect(prod.api_available).toBe(false);
+      } else if (prod.api_status === 'Private / Partner API only') {
+        expect(prod.api_available).toBe(null);
+      } else {
+        expect(prod.api_available).toBe(null);
       }
     }
 
     expect(apiStatusDistribution['Documented Public API']).toBe(19);
     expect(apiStatusDistribution['No API / Undocumented']).toBe(1);
+  });
+
+  it('preserves tri-state boolean for api_available across all canonical and edge states', () => {
+    // 1. Documented Public API -> true
+    const publicProd = corpus.products.find((p) => p.api_status === 'Documented Public API');
+    expect(publicProd).toBeDefined();
+    expect(publicProd?.api_available).toBe(true);
+
+    // 2. No API / Undocumented -> false
+    const noApiProd = corpus.products.find((p) => p.api_status === 'No API / Undocumented');
+    expect(noApiProd).toBeDefined();
+    expect(noApiProd?.api_available).toBe(false);
+
+    // 3. Verify tri-state mapping for Private / Partner API only and missing/unknown values
+    // Neither should evaluate to false or true; both must be null
+    const normalizeApiStatus = (status?: string | null): boolean | null => {
+      if (status === 'Documented Public API') return true;
+      if (status === 'No API / Undocumented') return false;
+      if (status === 'Private / Partner API only') return null;
+      return null;
+    };
+
+    expect(normalizeApiStatus('Documented Public API')).toBe(true);
+    expect(normalizeApiStatus('No API / Undocumented')).toBe(false);
+    expect(normalizeApiStatus('Private / Partner API only')).toBe(null);
+    expect(normalizeApiStatus('Unknown')).toBe(null);
+    expect(normalizeApiStatus(null)).toBe(null);
+    expect(normalizeApiStatus(undefined)).toBe(null);
   });
 
   it('normalizes Product trial statuses and preserves tri-state boolean for free_trial_available', () => {

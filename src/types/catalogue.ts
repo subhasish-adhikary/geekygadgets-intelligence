@@ -57,7 +57,7 @@ export interface PublicProduct {
   target_customer_segments?: string[];
   deployment_type?: string;
   api_status?: 'Documented Public API' | 'Private / Partner API only' | 'No API / Undocumented';
-  api_available?: boolean;
+  api_available?: boolean | null;
   trial_status?: 'Free Trial Available' | 'Credit Card Required Trial' | 'No Trial' | 'Unknown';
   free_trial_available?: boolean | null;
   free_plan_available?: boolean;

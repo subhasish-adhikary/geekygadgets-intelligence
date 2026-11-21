@@ -205,6 +205,17 @@ export function loadAllResearchData(baseDir) {
       throw new Error(`Product ${p.product_id} has unrecognized trial_status '${trial_status}'`);
     }
 
+    let api_available = null;
+    if (api_status === 'Documented Public API') {
+      api_available = true;
+    } else if (api_status === 'No API / Undocumented') {
+      api_available = false;
+    } else if (api_status === 'Private / Partner API only') {
+      api_available = null;
+    } else {
+      api_available = null;
+    }
+
     let free_trial_available = null;
     if (trial_status === 'Free Trial Available' || trial_status === 'Credit Card Required Trial') {
       free_trial_available = true;
@@ -227,7 +238,7 @@ export function loadAllResearchData(baseDir) {
       target_customer_segments: Array.isArray(p.target_customer_segments) ? p.target_customer_segments : [],
       deployment_type: p.deployment_type,
       api_status,
-      api_available: api_status === 'Documented Public API',
+      api_available,
       trial_status,
       free_trial_available,
       free_plan_available: p.free_plan_status === 'Available',
@@ -309,8 +320,8 @@ export function loadAllResearchData(baseDir) {
     const evidence_references = Array.isArray(ind.evidence_references)
       ? ind.evidence_references
       : ind.evidence_reference
-      ? [ind.evidence_reference]
-      : [];
+        ? [ind.evidence_reference]
+        : [];
 
     for (const ref of evidence_references) {
       if (!rawEvidenceById.has(ref)) {
@@ -425,3 +436,4 @@ export function loadAllResearchData(baseDir) {
     sourceByExactUrl,
   };
 }
+

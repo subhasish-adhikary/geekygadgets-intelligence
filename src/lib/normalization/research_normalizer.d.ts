@@ -27,7 +27,7 @@ export interface NormalizedProduct {
   target_customer_segments: string[];
   deployment_type: string;
   api_status: string;
-  api_available: boolean;
+  api_available: boolean | null;
   trial_status: string;
   free_trial_available: boolean | null;
   free_plan_available: boolean;

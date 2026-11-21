@@ -316,7 +316,7 @@ export function buildCatalogueDataset(options = {}) {
       intg.api_documentation_url = rawInt.api_documentation_url;
     }
     const verClearance = approvedClearances.get(`integration:${rawInt.integration_id}:verification_status`) ||
-                         approvedClearances.get(`integration:${rawInt.target_name}:verification_status`);
+      approvedClearances.get(`integration:${rawInt.target_name}:verification_status`);
     if (verClearance && verClearance.verification_metadata_authorized === true && rawInt.verification_status) {
       intg.verification_status = rawInt.verification_status;
     }

@@ -89,7 +89,13 @@ export const FIELD_MAPPING = Object.freeze({
       researchFields: ['API_status'],
       evidenceEntityType: 'Product',
       isSynthetic: false,
-      derivationRule: (val) => val === 'Documented Public API',
+      allowNull: true,
+      derivationRule: (val) => {
+        if (val === 'Documented Public API') return true;
+        if (val === 'No API / Undocumented') return false;
+        if (val === 'Private / Partner API only') return null;
+        return null;
+      },
     }),
     trial_status: Object.freeze({
       researchFields: ['trial_status'],
@@ -100,6 +106,7 @@ export const FIELD_MAPPING = Object.freeze({
       researchFields: ['trial_status'],
       evidenceEntityType: 'Product',
       isSynthetic: false,
+      allowNull: true,
       derivationRule: (val) => {
         if (val === 'Free Trial Available' || val === 'Credit Card Required Trial') return true;
         if (val === 'No Trial') return false;
@@ -159,11 +166,13 @@ export const FIELD_MAPPING = Object.freeze({
       researchFields: ['listed_price'],
       evidenceEntityType: 'Pricing',
       isSynthetic: false,
+      allowNull: true,
     }),
     currency: Object.freeze({
       researchFields: ['currency'],
       evidenceEntityType: 'Pricing',
       isSynthetic: false,
+      allowNull: true,
     }),
     billing_interval: Object.freeze({
       researchFields: ['billing_interval'],
@@ -179,16 +188,19 @@ export const FIELD_MAPPING = Object.freeze({
       researchFields: ['minimum_seats'],
       evidenceEntityType: 'Pricing',
       isSynthetic: false,
+      allowNull: true,
     }),
     usage_limits: Object.freeze({
       researchFields: ['usage_limits', 'documented_limits'],
       evidenceEntityType: 'Pricing',
       isSynthetic: false,
+      allowNull: true,
     }),
     annual_commitment: Object.freeze({
       researchFields: ['annual_commitment'],
       evidenceEntityType: 'Pricing',
       isSynthetic: false,
+      allowNull: true,
     }),
     tax_treatment: Object.freeze({
       researchFields: ['tax_treatment'],
@@ -211,6 +223,7 @@ export const FIELD_MAPPING = Object.freeze({
       researchFields: ['target_product_name'],
       evidenceEntityType: 'Integration',
       isSynthetic: false,
+      allowNull: true,
     }),
     integration_type: Object.freeze({
       researchFields: ['integration_type'],
@@ -226,6 +239,7 @@ export const FIELD_MAPPING = Object.freeze({
       researchFields: ['trigger_model'],
       evidenceEntityType: 'Integration',
       isSynthetic: false,
+      allowNull: true,
     }),
     plan_dependency: Object.freeze({
       researchFields: ['plan_dependency'],
@@ -236,6 +250,7 @@ export const FIELD_MAPPING = Object.freeze({
       researchFields: ['API_documentation_url'],
       evidenceEntityType: 'Integration',
       isSynthetic: false,
+      allowNull: true,
     }),
     verification_status: Object.freeze({
       researchFields: ['verification_status'],
@@ -258,6 +273,7 @@ export const FIELD_MAPPING = Object.freeze({
       researchFields: ['INR_billing_status'],
       evidenceEntityType: 'IndiaSuitability',
       isSynthetic: false,
+      allowNull: true,
       derivationRule: (val) => {
         if (val === 'confirmed') return true;
         if (val === 'unsupported' || val === 'not_supported') return false;
@@ -274,6 +290,7 @@ export const FIELD_MAPPING = Object.freeze({
       researchFields: ['GST_invoice_status'],
       evidenceEntityType: 'IndiaSuitability',
       isSynthetic: false,
+      allowNull: true,
       derivationRule: (val) => {
         if (val === 'confirmed') return true;
         if (val === 'unsupported' || val === 'not_supported') return false;
@@ -578,8 +595,20 @@ export function validateGovernanceManifest(rawJson, context) {
 
       // Deterministic claim-to-value validation (fail closed)
       if (mapping.derivationRule) {
-        const derivedVal = mapping.derivationRule(evidence.claim_value);
         const targetVal = targetEntity[field_name];
+        if (targetVal === undefined) {
+          errors.push(
+            `Clearance #${i + 1} (${entity_type}:${entity_id}.${field_name}): Target entity '${entity_id}' is missing required value for derived field '${field_name}'.`
+          );
+          continue;
+        }
+        if (targetVal === null && !mapping.allowNull) {
+          errors.push(
+            `Clearance #${i + 1} (${entity_type}:${entity_id}.${field_name}): Target entity '${entity_id}' has null value for non-nullable field '${field_name}'.`
+          );
+          continue;
+        }
+        const derivedVal = mapping.derivationRule(evidence.claim_value);
         if (derivedVal !== targetVal) {
           errors.push(
             `Clearance #${i + 1} (${entity_type}:${entity_id}.${field_name}): Evidence '${evId}' claim value ('${evidence.claim_value}') evaluates to '${derivedVal}' under derivation rule, which contradicts target entity value '${targetVal}'.`
@@ -593,57 +622,89 @@ export function validateGovernanceManifest(rawJson, context) {
           ? targetEntity[mapping.researchFields[0]]
           : targetEntity[field_name];
 
-        if (rawEntityValue !== undefined && rawEntityValue !== null) {
-          if (Array.isArray(rawEntityValue)) {
-            const targetElements = normalizeArrayElements(rawEntityValue);
-            const claimElements = normalizeArrayElements(evidence.claim_value);
-            if (!claimElements || targetElements.length !== claimElements.length) {
-              errors.push(
-                `Clearance #${i + 1} (${entity_type}:${entity_id}.${field_name}): Evidence '${evId}' claim value does not match target array elements.`
-              );
-              continue;
+        if (rawEntityValue === undefined) {
+          errors.push(
+            `Clearance #${i + 1} (${entity_type}:${entity_id}.${field_name}): Target entity '${entity_id}' is missing required value for field '${field_name}'.`
+          );
+          continue;
+        }
+
+        if (rawEntityValue === null) {
+          if (!mapping.allowNull) {
+            errors.push(
+              `Clearance #${i + 1} (${entity_type}:${entity_id}.${field_name}): Target entity '${entity_id}' has null value for non-nullable field '${field_name}'.`
+            );
+            continue;
+          }
+          const claimLower = String(evidence.claim_value).toLowerCase().trim();
+          const legitimateNullTokens = [
+            'null',
+            'none',
+            'n/a',
+            'custom',
+            'contact',
+            'quote',
+            'unspecified',
+            'undocumented',
+            'requires verification',
+            'not applicable',
+          ];
+          const confirmsNull = legitimateNullTokens.some((tok) => claimLower.includes(tok));
+          if (!confirmsNull) {
+            errors.push(
+              `Clearance #${i + 1} (${entity_type}:${entity_id}.${field_name}): Evidence '${evId}' claim value ('${evidence.claim_value}') does not confirm null/unspecified state for field '${field_name}'.`
+            );
+            continue;
+          }
+        } else if (Array.isArray(rawEntityValue)) {
+          const targetElements = normalizeArrayElements(rawEntityValue);
+          const claimElements = normalizeArrayElements(evidence.claim_value);
+          if (!claimElements || targetElements.length !== claimElements.length) {
+            errors.push(
+              `Clearance #${i + 1} (${entity_type}:${entity_id}.${field_name}): Evidence '${evId}' claim value does not match target array elements.`
+            );
+            continue;
+          }
+          targetElements.sort();
+          claimElements.sort();
+          let arrayMismatch = false;
+          for (let k = 0; k < targetElements.length; k++) {
+            if (targetElements[k] !== claimElements[k]) {
+              arrayMismatch = true;
+              break;
             }
-            targetElements.sort();
-            claimElements.sort();
-            let arrayMismatch = false;
-            for (let k = 0; k < targetElements.length; k++) {
-              if (targetElements[k] !== claimElements[k]) {
-                arrayMismatch = true;
-                break;
-              }
-            }
-            if (arrayMismatch) {
-              errors.push(
-                `Clearance #${i + 1} (${entity_type}:${entity_id}.${field_name}): Evidence '${evId}' claim value does not match target array elements.`
-              );
-              continue;
-            }
-          } else if (typeof rawEntityValue === 'number') {
-            if (!matchesNumericValue(evidence.claim_value, rawEntityValue)) {
-              errors.push(
-                `Clearance #${i + 1} (${entity_type}:${entity_id}.${field_name}): Evidence '${evId}' claim value ('${evidence.claim_value}') does not support target numeric value '${rawEntityValue}'.`
-              );
-              continue;
-            }
-          } else if (typeof rawEntityValue === 'string') {
-            const normEntity = rawEntityValue.trim().replace(/\/+$/, '').toLowerCase();
-            const normClaim = String(evidence.claim_value).trim().replace(/\/+$/, '').toLowerCase();
-            if (normEntity !== normClaim) {
-              errors.push(
-                `Clearance #${i + 1} (${entity_type}:${entity_id}.${field_name}): Evidence '${evId}' claim value ('${evidence.claim_value}') does not match target entity value '${rawEntityValue}'.`
-              );
-              continue;
-            }
-          } else if (typeof rawEntityValue === 'boolean') {
-            const boolClaim = typeof evidence.claim_value === 'boolean'
-              ? evidence.claim_value
-              : String(evidence.claim_value).toLowerCase() === 'true';
-            if (boolClaim !== rawEntityValue) {
-              errors.push(
-                `Clearance #${i + 1} (${entity_type}:${entity_id}.${field_name}): Evidence '${evId}' claim value ('${evidence.claim_value}') does not match target boolean value '${rawEntityValue}'.`
-              );
-              continue;
-            }
+          }
+          if (arrayMismatch) {
+            errors.push(
+              `Clearance #${i + 1} (${entity_type}:${entity_id}.${field_name}): Evidence '${evId}' claim value does not match target array elements.`
+            );
+            continue;
+          }
+        } else if (typeof rawEntityValue === 'number') {
+          if (!matchesNumericValue(evidence.claim_value, rawEntityValue)) {
+            errors.push(
+              `Clearance #${i + 1} (${entity_type}:${entity_id}.${field_name}): Evidence '${evId}' claim value ('${evidence.claim_value}') does not support target numeric value '${rawEntityValue}'.`
+            );
+            continue;
+          }
+        } else if (typeof rawEntityValue === 'string') {
+          const normEntity = rawEntityValue.trim().replace(/\/+$/, '').toLowerCase();
+          const normClaim = String(evidence.claim_value).trim().replace(/\/+$/, '').toLowerCase();
+          if (normEntity !== normClaim) {
+            errors.push(
+              `Clearance #${i + 1} (${entity_type}:${entity_id}.${field_name}): Evidence '${evId}' claim value ('${evidence.claim_value}') does not match target entity value '${rawEntityValue}'.`
+            );
+            continue;
+          }
+        } else if (typeof rawEntityValue === 'boolean') {
+          const boolClaim = typeof evidence.claim_value === 'boolean'
+            ? evidence.claim_value
+            : String(evidence.claim_value).toLowerCase() === 'true';
+          if (boolClaim !== rawEntityValue) {
+            errors.push(
+              `Clearance #${i + 1} (${entity_type}:${entity_id}.${field_name}): Evidence '${evId}' claim value ('${evidence.claim_value}') does not match target boolean value '${rawEntityValue}'.`
+            );
+            continue;
           }
         }
       }
