@@ -89,8 +89,8 @@
   - Status: `In progress` (Implementation, verification, and security gates complete; PR submitted against `main`)
 - **Latest Verified CI & Deployment Status:**
   - Base commit on `main`: `2ac31ad288a9b2e0ea9bff0a44b4328d5377503e` (PR #20 merge commit, incorporating PR #21 merge commit `3966c4b`).
-  - Prior GitHub Actions CI workflow run #168 (`44883584677`) passed with `SUCCESS`.
-  - Exact Vercel Deployment ID: `EGqb3TH8CCWvyWNx2AK9Hz9odeK1` (`SUCCESS`/`Ready`), preview URL: `https://geekygadgets-intelligenc-git-0261fb-logicalnerds-9435s-projects.vercel.app`.
+  - GitHub Actions CI workflow run #171 (`44891627050`) and prior run #168 (`44883584677`) passed with `SUCCESS`.
+  - Exact Vercel Deployment ID: `5LMioU9EJ46g8tQ5mTncE43MZ2f4` (`SUCCESS`/`Ready`), preview URL: `https://geekygadgets-intelligenc-git-0261fb-logicalnerds-9435s-projects.vercel.app` (and prior deployment `EGqb3TH8CCWvyWNx2AK9Hz9odeK1`).
   - All 235 regression tests passing (Batch 1: 22, Batch 2: 52, Batch 3: 35, Batch 5: 51, Public Signals: 27, Buyer Pain: 48).
   - Codebase lint clean (`eslint`), strict typecheck clean (`tsc --noEmit`), Vitest suite (97 tests across 19 test files including all 7 security acceptance gates, normalization suite, and source register suite) clean.
   - Production build (`npm run build`) with thin CLI sanitizer wrapper and strengthened post-build artifact security scanner all green.
@@ -337,8 +337,8 @@ In accordance with [`docs/SOURCE_REGISTER.md`](./SOURCE_REGISTER.md) v1.4.3, all
   9. Implement post-build production artifact security scanner (`scripts/scan_production_artifacts.mjs`) integrated into `npm run build` detecting quoted and unquoted property keys, failing closed on unreadable in-scope files.
 - **Verification Baseline:**
   - Base commit `2ac31ad` on `main`.
-  - Prior GitHub Actions CI workflow run #168 (`44883584677`) passed with `SUCCESS`.
-  - Exact Vercel Deployment ID: `EGqb3TH8CCWvyWNx2AK9Hz9odeK1` (`SUCCESS`/`Ready`).
+  - GitHub Actions CI workflow run #171 (`44891627050`) and prior run #168 (`44883584677`) passed with `SUCCESS`.
+  - Exact Vercel Deployment ID: `5LMioU9EJ46g8tQ5mTncE43MZ2f4` (`SUCCESS`/`Ready`) and prior `EGqb3TH8CCWvyWNx2AK9Hz9odeK1`.
   - All 235 regression tests passing across Batches 1, 2, 3, 5 and pilots.
   - All 97 Vitest tests passing across 19 test files.
   - TypeScript strict typecheck clean (`tsc --noEmit`).
@@ -527,7 +527,7 @@ In accordance with [`docs/SOURCE_REGISTER.md`](./SOURCE_REGISTER.md) v1.4.3, all
 | 20 Nov 2026, 21:00 | Post-PR #19 Merge Reconciliation | Reconciled project status, roadmap, and canonical handover documents with Phase 3A completion | `docs/PROJECT_STATUS.md` | All 235 regression tests passed, build clean | `2ac31ad` | PR #20 | Merged | Vercel production green | Execute Phase 3B publication pipeline |
 | 20 Nov 2026, 21:45 | Phase 3B: Publication Pipeline, Normalization & Security Gates | Implemented build-time sanitizer, governance manifest with zero clearances, Source Register resolver, in-memory normalization across Batches 1, 2, 3, 5, typed accessors, production artifact scanner, and 7 mandatory security acceptance gates | `src/*`, `scripts/*`, `docs/*` | All 235 regression tests passed, 60 Vitest tests passed, artifact scan passed, production build clean | `c8d19c2` | PR #22 | Implemented, awaiting review | Vercel preview green | Independent governance review |
 | 21 Nov 2026, 00:20 | PR #22 Remediation: Security, Normalization & Core Consolidation | Remediated PR #22 defects: bound affirmative clearances to exact entity/field/claim/source/Dimension 6 Allowed; removed company_type; omitted unapproved pricing fields; corrected historical normalizers (API/trial enums, INR/GST, 71/7 verification); consolidated shared .mjs core; redesigned Gates 1, 5, 7 with positive-path synthetic fixtures; strengthened scanner | `src/*`, `scripts/*`, `docs/*` | All 235 regression tests passed, 77 Vitest tests passed (19 files), artifact scan passed, full build clean | `ca2c0ce` | PR #22 | Open (Awaiting review) | Vercel preview green | Independent review sign-off |
-| 21 Nov 2026, 15:30 | PR #22 Final Edge-Case Closure | Resolved review refinements: fail-closed evidence validation rejecting undefined and non-nullable null target values; legitimate null validation for nullable fields; tri-state API availability across normalizer, public types, and derivation rule; added negative and positive edge-case tests; reconciled documentation | `src/lib/governance/manifest.mjs`, `src/lib/normalization/*`, `src/types/catalogue.ts`, `src/lib/__tests__/*`, `docs/*` | All 235 regression tests passed, 97 Vitest tests passed (19 files), artifact scan passed, full build clean; CI run #168 passed (44883584677); Vercel deployment EGqb3TH8CCWvyWNx2AK9Hz9odeK1 (Ready) | `HEAD` | PR #22 | Open (Awaiting review) | Vercel preview green | Independent review sign-off |
+| 21 Nov 2026, 15:30 | PR #22 Final Edge-Case Closure | Resolved review refinements: fail-closed evidence validation rejecting undefined and non-nullable null target values; legitimate null validation for nullable fields; tri-state API availability across normalizer, public types, and derivation rule; added negative and positive edge-case tests; reconciled documentation | `src/lib/governance/manifest.mjs`, `src/lib/normalization/*`, `src/types/catalogue.ts`, `src/lib/__tests__/*`, `docs/*` | All 235 regression tests passed, 97 Vitest tests passed (19 files), artifact scan passed, full build clean; CI run #171 passed (44891627050) & #168 (44883584677); Vercel deployment 5LMioU9EJ46g8tQ5mTncE43MZ2f4 & EGqb3TH8CCWvyWNx2AK9Hz9odeK1 (Ready) | `f2b1846` | PR #22 | Open (Awaiting review) | Vercel preview green | Independent review sign-off |
 
 ---
 
