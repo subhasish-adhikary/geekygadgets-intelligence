@@ -123,12 +123,37 @@ export function formatStartingPrice(
   }
 
   // Case 2: Numeric paid plans exist
+  // Requirement: Every numeric paid plan being compared must have a known currency, billing interval, and billing basis.
+  // If any required comparison attribute is missing from a numeric paid plan, return "Pricing varies" rather than selecting a misleading starting price.
+  const hasIncompletePlan = numericPaidPlans.some(
+    (p) =>
+      !p.currency ||
+      !p.currency.trim() ||
+      !p.billing_interval ||
+      !p.billing_interval.trim() ||
+      !p.billing_basis ||
+      !p.billing_basis.trim()
+  );
+
+  if (hasIncompletePlan) {
+    return {
+      display: 'Pricing varies',
+      hasFreePlan,
+      isQuoteOnly: false,
+      isIncomparable: true,
+      numericPrice: null,
+      currency: null,
+      interval: null,
+      basis: null,
+    };
+  }
+
   // Check currencies across all numeric paid plans
   const currencies = Array.from(
     new Set(
       numericPaidPlans
-        .map((p) => p.currency?.toUpperCase().trim())
-        .filter((c): c is string => Boolean(c))
+        .map((p) => p.currency!.toUpperCase().trim())
+        .filter(Boolean)
     )
   );
 

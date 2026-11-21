@@ -14,6 +14,51 @@ export interface IndiaSuitabilitySummary {
 }
 
 /**
+ * Resolves verified India attribute status from status enum and boolean flag.
+ *
+ * Rules:
+ * - When both exist:
+ *   - Consistent `confirmed` / `true` -> `confirmed`
+ *   - Consistent `not_supported` / `false` -> `not_supported`
+ *   - Unknown, null, or contradictory combinations (e.g. `confirmed` + `false`, `not_supported` + `true`, `unknown` + `true/false`) -> `unknown`
+ * - When only one is supplied, retains expected behavior:
+ *   - Enum: `confirmed` -> `confirmed`, `not_supported` -> `not_supported`, else `unknown`
+ *   - Boolean: `true` -> `confirmed`, `false` -> `not_supported`
+ * - When neither is supplied, returns `unknown`.
+ */
+export function resolveIndiaAttributeStatus(
+  statusEnum?: 'confirmed' | 'not_supported' | 'unknown' | null,
+  booleanFlag?: boolean | null
+): 'confirmed' | 'not_supported' | 'unknown' {
+  const hasEnum = statusEnum !== undefined && statusEnum !== null;
+  const hasBool = booleanFlag !== undefined && booleanFlag !== null;
+
+  if (hasEnum && hasBool) {
+    if (statusEnum === 'confirmed' && booleanFlag === true) {
+      return 'confirmed';
+    }
+    if (statusEnum === 'not_supported' && booleanFlag === false) {
+      return 'not_supported';
+    }
+    return 'unknown';
+  }
+
+  if (hasEnum) {
+    if (statusEnum === 'confirmed') return 'confirmed';
+    if (statusEnum === 'not_supported') return 'not_supported';
+    return 'unknown';
+  }
+
+  if (hasBool) {
+    if (booleanFlag === true) return 'confirmed';
+    if (booleanFlag === false) return 'not_supported';
+    return 'unknown';
+  }
+
+  return 'unknown';
+}
+
+/**
  * Evaluates verified India suitability indicators for a software product.
  * 
  * Rules:
@@ -26,15 +71,10 @@ export function getIndiaSuitabilityIndicators(
   record?: PublicIndiaSuitability | null
 ): IndiaSuitabilitySummary {
   // INR Billing Evaluation
-  let inrStatus: 'confirmed' | 'not_supported' | 'unknown' = 'unknown';
-  if (record?.inr_billing_status === 'confirmed' || record?.inr_billing_supported === true) {
-    inrStatus = 'confirmed';
-  } else if (
-    record?.inr_billing_status === 'not_supported' ||
-    record?.inr_billing_supported === false
-  ) {
-    inrStatus = 'not_supported';
-  }
+  const inrStatus = resolveIndiaAttributeStatus(
+    record?.inr_billing_status,
+    record?.inr_billing_supported
+  );
 
   const inrBilling: IndiaSuitabilityIndicator = {
     status: inrStatus,
@@ -49,15 +89,10 @@ export function getIndiaSuitabilityIndicators(
   };
 
   // GST Invoices Evaluation
-  let gstStatus: 'confirmed' | 'not_supported' | 'unknown' = 'unknown';
-  if (record?.gst_invoice_status === 'confirmed' || record?.gst_invoice_supported === true) {
-    gstStatus = 'confirmed';
-  } else if (
-    record?.gst_invoice_status === 'not_supported' ||
-    record?.gst_invoice_supported === false
-  ) {
-    gstStatus = 'not_supported';
-  }
+  const gstStatus = resolveIndiaAttributeStatus(
+    record?.gst_invoice_status,
+    record?.gst_invoice_supported
+  );
 
   const gstInvoices: IndiaSuitabilityIndicator = {
     status: gstStatus,

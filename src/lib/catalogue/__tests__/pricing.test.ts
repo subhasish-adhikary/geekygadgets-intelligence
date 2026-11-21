@@ -187,12 +187,13 @@ describe('formatStartingPrice', () => {
         listed_price: 30,
         currency: 'USD',
         billing_interval: 'month',
+        billing_basis: 'user',
       },
     ];
 
     const result = formatStartingPrice(plans, dummyProduct);
     expect(result.hasFreePlan).toBe(true);
-    expect(result.display).toBe('$30 / month');
+    expect(result.display).toBe('$30 / user / month');
   });
 
   it('returns "Free" when all plans are free tier', () => {
@@ -242,5 +243,84 @@ describe('formatStartingPrice', () => {
     expect(result.display).toBe('Pricing not listed');
     expect(result.hasFreePlan).toBe(false);
     expect(result.numericPrice).toBeNull();
+  });
+
+  describe('pricing comparability and missing attributes', () => {
+    it('returns "Pricing varies" when a numeric plan is missing currency', () => {
+      const plans: PublicPricingPlan[] = [
+        {
+          product_slug: 'test-tool',
+          plan_name: 'Starter',
+          listed_price: 29,
+          billing_interval: 'month',
+          billing_basis: 'user',
+        },
+      ];
+
+      const result = formatStartingPrice(plans, dummyProduct);
+      expect(result.display).toBe('Pricing varies');
+      expect(result.isIncomparable).toBe(true);
+      expect(result.numericPrice).toBeNull();
+    });
+
+    it('returns "Pricing varies" when a numeric plan is missing billing_interval', () => {
+      const plans: PublicPricingPlan[] = [
+        {
+          product_slug: 'test-tool',
+          plan_name: 'Starter',
+          listed_price: 29,
+          currency: 'USD',
+          billing_basis: 'user',
+        },
+      ];
+
+      const result = formatStartingPrice(plans, dummyProduct);
+      expect(result.display).toBe('Pricing varies');
+      expect(result.isIncomparable).toBe(true);
+      expect(result.numericPrice).toBeNull();
+    });
+
+    it('returns "Pricing varies" when a numeric plan is missing billing_basis', () => {
+      const plans: PublicPricingPlan[] = [
+        {
+          product_slug: 'test-tool',
+          plan_name: 'Starter',
+          listed_price: 29,
+          currency: 'USD',
+          billing_interval: 'month',
+        },
+      ];
+
+      const result = formatStartingPrice(plans, dummyProduct);
+      expect(result.display).toBe('Pricing varies');
+      expect(result.isIncomparable).toBe(true);
+      expect(result.numericPrice).toBeNull();
+    });
+
+    it('returns "Pricing varies" when one of multiple numeric plans has a missing comparison attribute', () => {
+      const plans: PublicPricingPlan[] = [
+        {
+          product_slug: 'test-tool',
+          plan_name: 'Starter',
+          listed_price: 29,
+          currency: 'USD',
+          billing_interval: 'month',
+          billing_basis: 'user',
+        },
+        {
+          product_slug: 'test-tool',
+          plan_name: 'Pro',
+          listed_price: 59,
+          currency: 'USD',
+          billing_interval: 'month',
+          // billing_basis omitted
+        },
+      ];
+
+      const result = formatStartingPrice(plans, dummyProduct);
+      expect(result.display).toBe('Pricing varies');
+      expect(result.isIncomparable).toBe(true);
+      expect(result.numericPrice).toBeNull();
+    });
   });
 });
