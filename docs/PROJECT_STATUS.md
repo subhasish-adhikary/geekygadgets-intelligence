@@ -79,18 +79,20 @@
   - Phase 3A: Data Architecture Audit & Software Catalogue Technical Discovery — `Completed and merged` (PR #19, commit `709ff09`, deliverable `docs/DATA_ARCHITECTURE_AUDIT.md`)
   - Phase 3B Preflight: Field-Level Publication Eligibility and Data Readiness Audit — `Completed and merged` (PR #21, commit `3966c4b`, deliverable `docs/PHASE_3B_PUBLICATION_ELIGIBILITY_PREFLIGHT.md`)
   - Post-PR #19 Governance Reconciliation — `Completed and merged` (PR #20, commit `2ac31ad`)
-  - Phase 3B: Secure Publication Pipeline, Data Normalization, Security Gates and Domain Typing — `In progress` (Branch `feat/phase-3b-publication-pipeline`)
+  - Phase 3B: Secure Publication Pipeline, Data Normalization, Security Gates and Domain Typing — `Completed and merged` (PR #22, commit `0d235b8`)
+  - Phase 3C: Software Catalogue Index (`/software`) — `In progress` (Branch `feat/phase-3c-software-catalogue-index`)
   - Phase 1 Exit Activities (Evidence Map, Practitioner Feedback, Concierge Validation) — `Planned`
   - Phase 2 Batch 4 Manual Profiles (2 conditional candidates: Lemlist, ActiveCampaign) — `Planned` (Pending Steering Committee Approval)
 - **Active Branch & PR:**
-  - Branch: `feat/phase-3b-publication-pipeline`
-  - Pull Request: `feat(catalogue): Phase 3B secure publication pipeline, normalization, and security gates`
-  - Worktree Path: `C:\Users\subh9\Downloads\geekygadgets\geekygadgets-intelligence-phase-3b`
-  - Status: `In progress` (Implementation, verification, and security gates complete; PR submitted against `main`)
+  - Branch: `feat/phase-3c-software-catalogue-index`
+  - Pull Request: `feat(catalogue): Phase 3C software catalogue index implementation` (pending)
+  - Worktree Path: `C:\Users\subh9\Downloads\geekygadgets\geekygadgets-intelligence-phase-3c`
+  - Status: `In progress` (Implementation of catalogue index, search, filtering, and empty states)
 - **Latest Verified CI & Deployment Status:**
-  - Base commit on `main`: `2ac31ad288a9b2e0ea9bff0a44b4328d5377503e` (PR #20 merge commit, incorporating PR #21 merge commit `3966c4b`).
-  - GitHub Actions CI workflow run #174 (run ID `44905819983`), prior run #173 (run ID `44905480906`), and prior run #172 (run ID `44898612347`) passed with `SUCCESS`. Note: current workflow run number is `174` (run ID `44905819983`), prior was run number `173` (run ID `44905480906`).
-  - Exact Vercel Deployment ID: `43tw53uRBy9AW3xWVnLxC5YACdLc` (`SUCCESS`/`Ready`), preview URL: `https://geekygadgets-intelligenc-git-0261fb-logicalnerds-9435s-projects.vercel.app` (and prior deployments `JAB4L6BsaUWHbNA5F7ChaYUQjJNn`, `HUVwxSnS3heoJUd8FwRN8gZcYbzW`, `Cw2MweCrgrx6g7hNBaADdwgerK3L`, `3vPjyGq9ZUkFUWXq4R7JMEXFP27A`).
+  - Base commit on `main`: `0d235b86cd7bb68fca228baf1c5087ad82100623` (PR #22 merge commit).
+  - GitHub Actions CI workflow run #176 (run ID `44912870088`) on `main` passed with `SUCCESS` in 2m6s.
+  - Prior PR #22 branch CI run #175 (run ID `44911826246`) passed with `SUCCESS` in 1m59s on commit `7023590`.
+  - Vercel Deployment ID on PR #22: `9vnh7Fgz8REZi165feSfR1ENxhqn` (`SUCCESS`/`Ready`), preview URL: `https://geekygadgets-intelligenc-git-0261fb-logicalnerds-9435s-projects.vercel.app`.
   - All 235 regression tests passing (Batch 1: 22, Batch 2: 52, Batch 3: 35, Batch 5: 51, Public Signals: 27, Buyer Pain: 48).
   - Codebase lint clean (`eslint`), strict typecheck clean (`tsc --noEmit`), Vitest suite (128 tests across 19 test files including 54 Gate 3 tests covering all 7 security acceptance gates, normalization suite, and source register suite) clean.
   - Production build (`npm run build`) with thin CLI sanitizer wrapper and strengthened post-build artifact security scanner all green.
@@ -102,9 +104,9 @@
   - Legally Gated Candidates: **1 product** (`Brevo` [`cand_mkt_003`] — Terms of Use Section 5.4/8.2 restrictions)
   - Total Universe: 20 + 2 + 7 + 1 = 30 products (100.0%)
 - **Immediate Next Action:**
-  1. Complete code review and verification of PR for Phase 3B on branch `feat/phase-3b-publication-pipeline`.
+  1. Build `/software` catalogue index interface with search, category filtering, starting price indicators, India suitability badges, and intentional empty state.
   2. Maintain zero published products in `src/data/catalogue/` until affirmative governance clearances are executed in `src/config/catalogue_governance.json`.
-  3. Handover to Phase 3C: Software Catalogue Index (`/software` search, category filter tabs, pricing cards, India suitability badges).
+  3. Prepare for Phase 3D: Product Profile Detail Pages (`/software/[slug]`).
   4. Continue enforcement of administrative factual-storage holds on 7 products, 2 conditional candidates in Batch 4, and legal gate on Brevo.
   5. Enforce critical publication rule: Do not infer publication eligibility from product existence, source access, factual storage permission, or claim verification. The 523 fact evidence records and 38 signal records remain internal-only unless explicit eligibility decisions change through approved governance.
 
@@ -312,38 +314,30 @@ In accordance with [`docs/SOURCE_REGISTER.md`](./SOURCE_REGISTER.md) v1.4.3, all
 
 ---
 
-## F. Current Phase & Active Execution: Phase 3B Secure Publication Pipeline, Data Normalization, and Security Gates
+## F. Current Phase & Active Execution: Phase 3C Software Catalogue Index Implementation
 
-- **Milestone:** Phase 3B: Secure Publication Pipeline, Data Normalization, Domain Typing, and Security Gates
-- **Branch:** `feat/phase-3b-publication-pipeline`
-- **Pull Request:** `feat(catalogue): Phase 3B secure publication pipeline, normalization, and security gates` (PR #22)
-- **Status:** `In progress` (Remediation completed; awaiting independent review sign-off; PR #22 remains open and unmerged)
+- **Milestone:** Phase 3C: Software Catalogue Index (`/software` search, category filter tabs, starting price indicators, India suitability badges)
+- **Branch:** `feat/phase-3c-software-catalogue-index`
+- **Pull Request:** `feat(catalogue): Phase 3C software catalogue index implementation` (pending)
+- **Worktree Path:** `C:\Users\subh9\Downloads\geekygadgets\geekygadgets-intelligence-phase-3c`
+- **Status:** `In progress` (Implementation of catalogue discovery interface, search, filtering, and empty states)
 - **Scope & Objectives:**
-  1. Implement canonical domain types in `src/types/catalogue.ts` strictly separating public DTOs from internal research schemas, omitting internal keys (`candidate_id`, `evidence_excerpt`, etc.) and removing `company_type` from `PublicVendor`.
-  2. Implement build-time data sanitizer pipeline (`src/lib/sanitizer/build_catalogue.mjs` and thin CLI wrapper `scripts/build_catalogue_dataset.mjs`) generating deterministic public JSON files in `src/data/catalogue/`.
-  3. Implement publication governance manifest (`src/config/catalogue_governance.json`) with Zod validation in `src/lib/governance/manifest.mjs`. Enforces explicit field-level mapping (`FIELD_MAPPING`) binding clearances to target entity, entity type, mapped field, supporting claim value, exact source URL hostname, and Dimension 6 `Commercial Republication: Allowed`. Initial manifest contains zero approved entries, serializing valid empty catalogue collections.
-  4. Implement authoritative Source Register resolver (`src/lib/governance/source_register.mjs`) validating exactly 78 sequential rows, 78 unique hostnames, approved subdomain mappings (`docs.apollo.io` -> `www.apollo.io`, `api.smartlead.ai` -> `www.smartlead.ai`), and evaluating Dimension 6 Commercial Republication permission.
-  5. Implement in-memory historical batch normalizer (`src/lib/normalization/research_normalizer.mjs`) across Batches 1, 2, 3, 5 and pilots (32 files, 954 records) with 100% referential integrity validation without writing normalized files to disk. Correctly distinguishes total research corpus (1,002 records / 36 files) from Phase 3B normalized ingestion (954 records / 32 files: 28 batch files + 4 pilot source/evidence files) and internal-only exclusions (48 records across 4 files: `public_technology_signals.json` [8], `buyer_pain_signals.json` [30], `recurrence_clusters.json` [10 elements: 5 themes + 5 unclustered]). Preserves tri-state API availability (`Documented Public API` -> `true`, `No API / Undocumented` -> `false`, `Private / Partner API only` and unknown -> `null`), trial status enum (never collapses `Unknown` to `false`), INR/GST billing statuses (`confirmed` vs `unknown`), and exact 71 Verified / 7 Vendor-claimed integration verification distribution.
-  6. Implement typed public data access functions in `src/lib/data/catalogue.ts`: `getPublishedProducts`, `getPublishedProductBySlug`, `getPublishedProductsByCategory`, `getPublishedVendors`, `getPublishedVendorBySlug`, `getPublishedPricingPlans`, `getPublishedIntegrations`, `getPublishedIndiaSuitability`, and `getCatalogueMetadata`.
-  7. Implement root application error and loading boundaries in `src/app/error.tsx` and `src/app/loading.tsx`.
-  8. Implement all seven mandatory security acceptance gates as automated test suites in `src/lib/__tests__/`:
-     - Gate 1: Explicit allowlist enforcement with non-empty positive-path synthetic fixtures (`gate1-allowlist.test.ts`).
-     - Gate 2: Rejection of non-approved publication states (`gate2-publication-state.test.ts`).
-     - Gate 3: Missing source reference rejection, fail-closed unmapped/undefined and non-nullable null target value rejection, field-specific contradiction detection rejecting contradictory concrete information across all 8 nullable non-derived fields, and legitimate null verification (`gate3-missing-source.test.ts`, 54 tests).
-     - Gate 4: Missing commercial republication permission rejection (`gate4-commercial-permission.test.ts`).
-     - Gate 5: Restricted key leakage prevention with non-empty authorized synthetic outputs (`gate5-leakage-prevention.test.ts`).
-     - Gate 6: Production artifact scanner testing quoted/unquoted properties, sentinels, and unreadable files (`gate6-artifact-scan.test.ts`).
-     - Gate 7: Sentinel string injection assertions with non-empty authorized synthetic outputs (`gate7-sentinel-string.test.ts`).
-  9. Implement post-build production artifact security scanner (`scripts/scan_production_artifacts.mjs`) integrated into `npm run build` detecting quoted and unquoted property keys, failing closed on unreadable in-scope files.
+  1. Replace existing `ModulePlaceholder` in `src/app/software/page.tsx` with complete, responsive catalogue discovery interface using `PageContainer`, `PageHeading`, `Card`, `Badge`, `Button`, `Input` and theme design tokens.
+  2. Implement search across published product name, description, primary use cases, and target customer segments (case-insensitive, combined with category selection).
+  3. Implement six canonical GTM category filters + "All Categories" option with dynamic product counts derived from published records.
+  4. Implement responsive product-card grid displaying only affirmatively cleared public attributes (name, slug, category, description, vendor info, primary use cases, starting price indicator, verified India-market attributes).
+  5. Implement starting price indicator (`getPublishedPricingPlans`): format starting price only when cleared numeric price and currency are available, preserving interval/basis, never combining incomparable currencies/intervals into one price, and presenting neutral label ("Pricing varies" / "Quote-based / Custom") when incomplete or incomparable.
+  6. Implement verified India suitability indicators (`getPublishedIndiaSuitability`): display individual verified attributes for INR billing and GST invoices, distinguishing confirmed, unsupported, and unknown states without fabricating overall suitability scores.
+  7. Enforce critical publication constraint: zero clearances production baseline, reading exclusively from `src/data/catalogue/*.json` through `src/lib/data/catalogue.ts`, showing intentional empty state ("No software products are currently approved for publication.") while ensuring search and filtering function seamlessly.
+  8. Implement automated unit and component test suites covering search, category filters, combined search/filter, empty catalogue state, no-matching-results state, pricing indicators, India suitability indicators, and zero leakage/fallback to internal research records.
 - **Verification Baseline:**
-  - Base commit `2ac31ad` on `main`.
-  - GitHub Actions CI workflow run #174 (run ID `44905819983`), prior run #173 (run ID `44905480906`), and prior run #172 (run ID `44898612347`) passed with `SUCCESS`.
-  - Exact Vercel Deployment ID: `43tw53uRBy9AW3xWVnLxC5YACdLc` (`SUCCESS`/`Ready`) and prior deployments `JAB4L6BsaUWHbNA5F7ChaYUQjJNn`, `HUVwxSnS3heoJUd8FwRN8gZcYbzW`, `Cw2MweCrgrx6g7hNBaADdwgerK3L`.
+  - Base commit `0d235b86cd7bb68fca228baf1c5087ad82100623` on `main` (incorporating merged PR #22).
+  - GitHub Actions CI workflow run #176 (run ID `44912870088`) on `main` passed with `SUCCESS` in 2m6s.
   - All 235 regression tests passing across Batches 1, 2, 3, 5 and pilots.
-  - All 128 Vitest tests passing across 19 test files (including 54 Gate 3 tests).
+  - All 128 Vitest tests passing across 19 test files.
   - TypeScript strict typecheck clean (`tsc --noEmit`).
   - ESLint clean with zero warnings or errors.
-  - Production build (`npm run build`) clean with zero duplicate execution.
+  - Production build (`npm run build`) clean with post-build artifact scanner passing.
 
 ---
 
@@ -391,9 +385,10 @@ In accordance with [`docs/SOURCE_REGISTER.md`](./SOURCE_REGISTER.md) v1.4.3, all
 - **Objective:** Build public browsing, search, filtering, and side-by-side comparison interfaces for the 30 products without leaking internal research evidence or unverified attributes.
 - **Completed Work:**
   - Phase 3A: Data Architecture Audit & Software Catalogue Technical Discovery (`Completed and merged` in PR #19, commit `709ff09bc76c32c8db5d0ce548804e8df31b2ab7`; deliverable [`docs/DATA_ARCHITECTURE_AUDIT.md`](./DATA_ARCHITECTURE_AUDIT.md)).
+  - Phase 3B Preflight: Field-Level Publication Eligibility and Data Readiness Audit (`Completed and merged` in PR #21, commit `3966c4b`; deliverable [`docs/PHASE_3B_PUBLICATION_ELIGIBILITY_PREFLIGHT.md`](./PHASE_3B_PUBLICATION_ELIGIBILITY_PREFLIGHT.md)).
+  - Phase 3B: Secure Publication Pipeline, Data Normalization, Security Gates and Domain Typing (`Completed and merged` in PR #22, commit `0d235b86cd7bb68fca228baf1c5087ad82100623`).
 - **Planned Work (Implementation Sequence):**
-  - Phase 3B: Data Sanitization, Normalization, Security Gates & Domain Typing (`Planned`).
-  - Phase 3C: Software Catalogue Index (`/software`) (`Planned`).
+  - Phase 3C: Software Catalogue Index (`/software`) (`In progress`).
   - Phase 3D: Product Profile Detail Page (`/software/[slug]`) (`Planned`).
   - Phase 3E: Product Comparison Engine (`/compare`) (`Planned`).
   - Phase 3F: Verification, Accessibility and CI Sign-Off (`Planned`).
@@ -530,7 +525,8 @@ In accordance with [`docs/SOURCE_REGISTER.md`](./SOURCE_REGISTER.md) v1.4.3, all
 | 21 Nov 2026, 15:30 | PR #22 Final Edge-Case Closure | Resolved review refinements: fail-closed evidence validation rejecting undefined and non-nullable null target values; legitimate null validation for nullable fields; tri-state API availability across normalizer, public types, and derivation rule; added negative and positive edge-case tests; reconciled documentation | `src/lib/governance/manifest.mjs`, `src/lib/normalization/*`, `src/types/catalogue.ts`, `src/lib/__tests__/*`, `docs/*` | All 235 regression tests passed, 97 Vitest tests passed (19 files), artifact scan passed, full build clean; CI run #171 passed (44891627050) & #168 (44883584677); Vercel deployment 5LMioU9EJ46g8tQ5mTncE43MZ2f4 & EGqb3TH8CCWvyWNx2AK9Hz9odeK1 (Ready) | `f2b1846` | PR #22 | Open (Awaiting review) | Vercel preview green | Independent review sign-off |
 | 21 Nov 2026, 16:45 | PR #22: Field-Specific Null Validation & CI Metadata Reconciliation | Replaced generic null-token matching with field-specific null confirmation rules (`validateFieldSpecificNullClaim`); added 6 negative and positive regression tests in Gate 3 preventing false-positive acceptance of claims containing "contact", "custom", "none", "quote" documenting concrete prices, active URLs for null doc URLs, or mismatched null justifications; reconciled CI workflow run number 171 (run ID `44898295146`), prior run number 170 (run ID `44891897609`), and Vercel deployment ID `Cw2MweCrgrx6g7hNBaADdwgerK3L` across documentation | `src/lib/governance/manifest.mjs`, `src/lib/governance/manifest.d.ts`, `src/lib/__tests__/gate3-missing-source.test.ts`, `docs/PROJECT_STATUS.md` | All 235 regression tests passed, 103 Vitest tests passed (19 files), artifact scan passed, full build clean; CI run #171 passed (44898295146) & #170 (44891897609); Vercel deployment Cw2MweCrgrx6g7hNBaADdwgerK3L (Ready) | `1d07fff` | PR #22 | Open (Awaiting review) | Vercel preview green (`Cw2MweCrgrx6g7hNBaADdwgerK3L`) | Independent review sign-off |
 | 21 Nov 2026, 18:15 | PR #22: Contradictory Null Evidence Rejection | Strengthened field-specific contradiction detection in `validateFieldSpecificNullClaim` and `containsConcretePriceToken` across all 8 nullable fields (`listed_price`, `currency`, `minimum_seats`, `usage_limits`, `annual_commitment`, `target_product_name`, `trigger_model`, `api_documentation_url`); rejects contradictory prices (CAD, AUD, USD, INR, per user per month, etc.), currency symbols/codes, minimum seats/licences/accounts, usage quotas, mandatory annual commitments, separate products, active triggers (webhooks, polling, etc.), and bare documentation domains/URLs; added 17 adversarial regression tests in Gate 3 (46 tests total, 120 total Vitest tests) | `src/lib/governance/manifest.mjs`, `src/lib/governance/manifest.d.ts`, `src/lib/__tests__/gate3-missing-source.test.ts`, `docs/PROJECT_STATUS.md` | All 235 regression tests passed, 120 Vitest tests passed (19 files), artifact scan passed, production build clean; CI run #174 passed (44905819983), #173 (44905480906); Vercel deployment 43tw53uRBy9AW3xWVnLxC5YACdLc & JAB4L6BsaUWHbNA5F7ChaYUQjJNn (Ready) | `cf8faa3` | PR #22 | Open (Awaiting review) | Vercel preview green (`43tw53uRBy9AW3xWVnLxC5YACdLc`) | Independent review sign-off |
-| 21 Nov 2026, 19:30 | PR #22: Final Null Validation Precision & Documentation Reconciliation | Resolved independent review findings: closed 4 contradiction gaps in `validateFieldSpecificNullClaim` across `usage_limits` (unlimited allowances rejected as documented features), `target_product_name` (ordinary integration language destinations rejected), `trigger_model` (polling, webhooks, scheduled, event-driven/based, manual, real-time across grammatical constructions rejected), and `annual_commitment` (minimum terms / mandatory billing rejected while preserving voluntary billing frequency); added 8 expanded adversarial tests (54 Gate 3 tests, 128 total Vitest tests); reconciled research corpus accounting (1,002 records / 36 files) vs Phase 3B normalized ingestion (954 records / 32 files) and internal-only exclusions (48 records) | `src/lib/governance/manifest.mjs`, `src/lib/normalization/research_normalizer.mjs`, `src/lib/__tests__/gate3-missing-source.test.ts`, `docs/PROJECT_STATUS.md` | All 235 regression tests passed, 128 Vitest tests passed (19 files), artifact scan passed, production build clean | `HEAD` | PR #22 | Open (Awaiting review) | Vercel preview green | Independent review sign-off |
+| 21 Nov 2026, 19:30 | PR #22: Final Null Validation Precision & Documentation Reconciliation | Resolved independent review findings: closed 4 contradiction gaps in `validateFieldSpecificNullClaim` across `usage_limits` (unlimited allowances rejected as documented features), `target_product_name` (ordinary integration language destinations rejected), `trigger_model` (polling, webhooks, scheduled, event-driven/based, manual, real-time across grammatical constructions rejected), and `annual_commitment` (minimum terms / mandatory billing rejected while preserving voluntary billing frequency); added 8 expanded adversarial tests (54 Gate 3 tests, 128 total Vitest tests); reconciled research corpus accounting (1,002 records / 36 files) vs Phase 3B normalized ingestion (954 records / 32 files) and internal-only exclusions (48 records) | `src/lib/governance/manifest.mjs`, `src/lib/normalization/research_normalizer.mjs`, `src/lib/__tests__/gate3-missing-source.test.ts`, `docs/PROJECT_STATUS.md` | All 235 regression tests passed, 128 Vitest tests passed (19 files), artifact scan passed, production build clean | `7023590` | PR #22 | Merged | Vercel preview green | Independent review sign-off |
+| 21 Nov 2026, 19:44 | Phase 3B: Merge & Production Deployment | Merged PR #22 into `main` via merge commit `0d235b8`; delivers secure publication pipeline, field-aware evidence validation, schema normalizer across Batches 1, 2, 3, 5, typed public accessors, production artifact scanner, and 7 mandatory security acceptance gates (54 Gate 3 tests, 128 total Vitest tests); zero-clearance production baseline verified | `src/*`, `scripts/*`, `docs/*` | All 235 regression tests passed, 128 Vitest tests passed, artifact scan passed, production build clean (CI #44912870088 / run 176 passed on main) | `0d235b8` | PR #22 | Merged | Vercel production green | Advance to Phase 3C Software Catalogue Index |
 
 ---
 

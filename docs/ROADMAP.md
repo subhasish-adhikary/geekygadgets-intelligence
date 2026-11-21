@@ -54,7 +54,7 @@ Dates are planning targets, not delivery guarantees.
 **Target:** 9–22 December
 - [x] Phase 3A: Data Architecture Audit and Software Catalogue Technical Discovery (Completed via PR #19, merge commit `709ff09bc76c32c8db5d0ce548804e8df31b2ab7`; deliverable `docs/DATA_ARCHITECTURE_AUDIT.md`; evaluated 4 architecture options, selected Option 1 build-time static JSON modules, codified canonical 5-state publication taxonomy, decoupled verification from publication clearance, and defined 7 mandatory Phase 3B security test gates).
 - [x] Phase 3B Preflight: Field-Level Publication Eligibility and Data Readiness Audit (Completed via PR #21, merge commit `3966c4b`; deliverable `docs/PHASE_3B_PUBLICATION_ELIGIBILITY_PREFLIGHT.md`; conducted exhaustive field-level publication readiness audit across all 992 primary research records, mapped 78 Source Register hostnames, and established zero published records initial baseline).
-- [/] Phase 3B: Data Sanitization, Normalization, Security Gates and Domain Typing (In progress — branch `feat/phase-3b-publication-pipeline`):
+- [x] Phase 3B: Data Sanitization, Normalization, Security Gates and Domain Typing (Completed via PR #22, merge commit `0d235b86cd7bb68fca228baf1c5087ad82100623`):
   - [x] Canonical TypeScript domain interfaces in `src/types/catalogue.ts`.
   - [x] Build-time sanitization pipeline at `scripts/build_catalogue_dataset.mjs` and `src/lib/sanitizer/build_catalogue.mjs`.
   - [x] Schema normalization across historical research batches (Batches 1, 2, 3, and 5) into clean static JSON in `src/data/catalogue/`.
@@ -71,7 +71,7 @@ Dates are planning targets, not delivery guarantees.
   - [x] Root `src/app/error.tsx` and `src/app/loading.tsx`.
   - [x] Zero published products initial release baseline (initial manifest has zero clearances; public collections are valid and empty).
   - *Critical Publication Rule:* Do not infer publication eligibility from product existence, source access, factual storage permission, or claim verification. The 523 fact evidence records and 38 signal records remain internal-only unless explicit eligibility decisions change through approved governance.
-- [ ] Phase 3C: Software Catalogue Index (`/software` search, category filter tabs, starting price indicators, India suitability badges).
+- [/] Phase 3C: Software Catalogue Index (`/software` search, category filter tabs, starting price indicators, India suitability badges).
 - [ ] Phase 3D: Product Profile Detail Page (`/software/[slug]` hero header, primary use cases, structured pricing table, verified integrations list, India-market operational evaluation card).
 - [ ] Phase 3E: Product Comparison Engine (`/compare` side-by-side product selector, normalized evaluation matrix, listed-currency pricing comparison, integration overlap, India suitability comparison).
 - [ ] Phase 3F: Verification, Accessibility and CI Sign-Off (WCAG AA accessibility audit, responsive QA, production artifact scans, end-to-end regression validation).

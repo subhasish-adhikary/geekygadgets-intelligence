@@ -1,0 +1,51 @@
+/**
+ * Publication Governance Manifest Types
+ * 
+ * Strict typing for internal publication clearances and governance manifest structure.
+ * Used exclusively by build-time sanitization, manifest validation, and security test gates.
+ */
+
+export type PublicationDecision =
+  | 'approved_for_publication'
+  | 'internal_only'
+  | 'permission_required'
+  | 'restricted'
+  | 'unknown';
+
+export const VALID_PUBLICATION_DECISIONS: readonly PublicationDecision[] = [
+  'approved_for_publication',
+  'internal_only',
+  'permission_required',
+  'restricted',
+  'unknown',
+] as const;
+
+export type GovernanceEntityType =
+  | 'product'
+  | 'vendor'
+  | 'pricing_plan'
+  | 'integration'
+  | 'india_suitability';
+
+export const VALID_GOVERNANCE_ENTITY_TYPES: readonly GovernanceEntityType[] = [
+  'product',
+  'vendor',
+  'pricing_plan',
+  'integration',
+  'india_suitability',
+] as const;
+
+export interface GovernanceClearance {
+  entity_type: GovernanceEntityType;
+  entity_id: string;
+  field_name: string;
+  publication_decision: PublicationDecision;
+  evidence_references: string[];
+  authorization_reference: string;
+  verification_metadata_authorized?: boolean;
+}
+
+export interface CatalogueGovernanceManifest {
+  version: string;
+  clearances: GovernanceClearance[];
+}

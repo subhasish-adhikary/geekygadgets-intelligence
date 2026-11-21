@@ -1,7 +1,5 @@
-import {
-  PublicCatalogueDataset,
-  CatalogueGovernanceManifest,
-} from '@/types/catalogue';
+import { PublicCatalogueDataset } from '@/types/catalogue';
+import { CatalogueGovernanceManifest } from '@/types/governance';
 import { SourceRegisterEntry } from '../governance/source_register';
 import { NormalizedResearchCorpus } from '../normalization/research_normalizer';
 

@@ -1,0 +1,478 @@
+'use client';
+
+import * as React from 'react';
+import Link from 'next/link';
+import {
+  Search,
+  X,
+  AlertCircle,
+  Building2,
+  Tag,
+  ArrowRight,
+  ShieldCheck,
+  CheckCircle2,
+  XCircle,
+  HelpCircle,
+} from 'lucide-react';
+import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import {
+  PublicProduct,
+  PublicVendor,
+  PublicPricingPlan,
+  PublicIndiaSuitability,
+  CANONICAL_GTM_CATEGORIES,
+} from '@/types/catalogue';
+import {
+  getPublishedProducts,
+  getPublishedVendors,
+  getPublishedPricingPlans,
+  getPublishedIndiaSuitability,
+} from '@/lib/data/catalogue';
+import { formatStartingPrice } from '@/lib/catalogue/pricing';
+import { getIndiaSuitabilityIndicators } from '@/lib/catalogue/india-suitability';
+
+export interface SoftwareCatalogueIndexProps {
+  initialProducts?: PublicProduct[];
+  initialVendors?: PublicVendor[];
+  initialPricingPlans?: PublicPricingPlan[];
+  initialIndiaSuitability?: PublicIndiaSuitability[];
+}
+
+export function SoftwareCatalogueIndex({
+  initialProducts,
+  initialVendors,
+  initialPricingPlans,
+  initialIndiaSuitability,
+}: SoftwareCatalogueIndexProps) {
+  // Support either injected synthetic fixtures (in tests) or live published catalogue data (production)
+  const products = React.useMemo(
+    () => initialProducts ?? getPublishedProducts(),
+    [initialProducts]
+  );
+  const vendors = React.useMemo(
+    () => initialVendors ?? getPublishedVendors(),
+    [initialVendors]
+  );
+  const pricingPlans = React.useMemo(
+    () => initialPricingPlans ?? [],
+    [initialPricingPlans]
+  );
+  const indiaSuitability = React.useMemo(
+    () => initialIndiaSuitability ?? [],
+    [initialIndiaSuitability]
+  );
+
+  const [searchQuery, setSearchQuery] = React.useState('');
+  const [selectedCategory, setSelectedCategory] = React.useState<string>('all');
+
+  // Vendor lookup map
+  const vendorMap = React.useMemo(() => {
+    const map = new Map<string, PublicVendor>();
+    for (const v of vendors) {
+      if (v.slug) map.set(v.slug.toLowerCase(), v);
+    }
+    return map;
+  }, [vendors]);
+
+  // Pricing plans lookup helper
+  const getProductPlans = React.useCallback(
+    (productSlug: string): PublicPricingPlan[] => {
+      if (initialPricingPlans) {
+        return pricingPlans.filter(
+          (p) => p.product_slug.toLowerCase() === productSlug.toLowerCase()
+        );
+      }
+      return getPublishedPricingPlans(productSlug);
+    },
+    [initialPricingPlans, pricingPlans]
+  );
+
+  // India suitability lookup helper
+  const getProductIndiaSuitability = React.useCallback(
+    (productSlug: string): PublicIndiaSuitability | null => {
+      if (initialIndiaSuitability) {
+        return (
+          indiaSuitability.find(
+            (i) => i.product_slug.toLowerCase() === productSlug.toLowerCase()
+          ) ?? null
+        );
+      }
+      return getPublishedIndiaSuitability(productSlug);
+    },
+    [initialIndiaSuitability, indiaSuitability]
+  );
+
+  // Category counts derived strictly from published records
+  const categoryCounts = React.useMemo(() => {
+    const counts: Record<string, number> = {
+      all: products.length,
+    };
+    for (const cat of CANONICAL_GTM_CATEGORIES) {
+      counts[cat] = 0;
+    }
+    for (const p of products) {
+      if (p.category && counts[p.category] !== undefined) {
+        counts[p.category] = (counts[p.category] || 0) + 1;
+      }
+    }
+    return counts;
+  }, [products]);
+
+  // Filtered products based on search query and category tab
+  const filteredProducts = React.useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    return products.filter((product) => {
+      const matchesCategory =
+        selectedCategory === 'all' || product.category === selectedCategory;
+      if (!matchesCategory) return false;
+
+      if (!q) return true;
+
+      const nameMatch = product.name.toLowerCase().includes(q);
+      const descMatch = product.description.toLowerCase().includes(q);
+      const useCasesMatch =
+        product.primary_use_cases?.some((uc) => uc.toLowerCase().includes(q)) ?? false;
+      const segmentsMatch =
+        product.target_customer_segments?.some((seg) =>
+          seg.toLowerCase().includes(q)
+        ) ?? false;
+
+      return nameMatch || descMatch || useCasesMatch || segmentsMatch;
+    });
+  }, [products, searchQuery, selectedCategory]);
+
+  return (
+    <div className="space-y-8">
+      {/* Search and Category Filter Section */}
+      <div className="space-y-4">
+        {/* Search Bar */}
+        <div className="relative max-w-2xl">
+          <label htmlFor="catalogue-search" className="sr-only">
+            Search software catalogue
+          </label>
+          <div className="relative">
+            <Search
+              className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground pointer-events-none"
+              aria-hidden="true"
+            />
+            <Input
+              id="catalogue-search"
+              type="text"
+              role="searchbox"
+              placeholder="Search by product name, capability, or use case..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="pl-10 pr-10 h-11 text-sm bg-surface border-border focus-visible:ring-2 focus-visible:ring-primary"
+              aria-label="Search software catalogue"
+            />
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => setSearchQuery('')}
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground p-1 rounded-sm focus:outline-none focus:ring-2 focus:ring-primary"
+                aria-label="Clear search"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            )}
+          </div>
+        </div>
+
+        {/* Category Filter Pills / Tabs */}
+        <div className="space-y-2">
+          <span className="text-xs font-medium uppercase tracking-wider text-muted-foreground block">
+            Filter by Category
+          </span>
+          <div
+            className="flex flex-wrap items-center gap-2"
+            role="tablist"
+            aria-label="Category filters"
+          >
+            <Button
+              key="all"
+              variant={selectedCategory === 'all' ? 'default' : 'outline'}
+              size="sm"
+              onClick={() => setSelectedCategory('all')}
+              className="h-8 text-xs font-medium"
+              role="tab"
+              aria-selected={selectedCategory === 'all'}
+            >
+              All Categories
+              <span
+                className={`ml-1.5 rounded-full px-1.5 py-0.2 text-[10px] ${
+                  selectedCategory === 'all'
+                    ? 'bg-primary-foreground/20 text-primary-foreground'
+                    : 'bg-muted text-muted-foreground'
+                }`}
+              >
+                {categoryCounts.all ?? 0}
+              </span>
+            </Button>
+
+            {CANONICAL_GTM_CATEGORIES.map((cat) => {
+              const isSelected = selectedCategory === cat;
+              const count = categoryCounts[cat] ?? 0;
+              return (
+                <Button
+                  key={cat}
+                  variant={isSelected ? 'default' : 'outline'}
+                  size="sm"
+                  onClick={() => setSelectedCategory(cat)}
+                  className="h-8 text-xs font-medium"
+                  role="tab"
+                  aria-selected={isSelected}
+                >
+                  {cat}
+                  <span
+                    className={`ml-1.5 rounded-full px-1.5 py-0.2 text-[10px] ${
+                      isSelected
+                        ? 'bg-primary-foreground/20 text-primary-foreground'
+                        : 'bg-muted text-muted-foreground'
+                    }`}
+                  >
+                    {count}
+                  </span>
+                </Button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Status indicator / result count */}
+        <div className="flex items-center justify-between text-xs text-muted-foreground pt-1" aria-live="polite">
+          {products.length > 0 ? (
+            <span>
+              Showing <span className="font-medium text-foreground">{filteredProducts.length}</span> of{' '}
+              <span className="font-medium text-foreground">{products.length}</span> approved products
+              {selectedCategory !== 'all' && ` in "${selectedCategory}"`}
+              {searchQuery.trim() && ` matching "${searchQuery.trim()}"`}
+            </span>
+          ) : (
+            <span>0 products approved for publication</span>
+          )}
+
+          {(searchQuery.trim() || selectedCategory !== 'all') && products.length > 0 && (
+            <button
+              type="button"
+              onClick={() => {
+                setSearchQuery('');
+                setSelectedCategory('all');
+              }}
+              className="text-primary hover:underline font-medium focus:outline-none focus:ring-1 focus:ring-primary rounded"
+            >
+              Reset all filters
+            </button>
+          )}
+        </div>
+      </div>
+
+      {/* Main Content Area */}
+      {products.length === 0 ? (
+        /* Mandatory Intentional Empty State for Zero-Clearance Production Baseline */
+        <div className="rounded-xl border border-dashed border-border bg-surface/50 p-8 sm:p-12 text-center">
+          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-muted text-muted-foreground mb-4">
+            <AlertCircle className="h-7 w-7 text-muted-foreground" aria-hidden="true" />
+          </div>
+          <h3 className="text-xl font-semibold text-foreground mb-2">
+            No software products are currently approved for publication.
+          </h3>
+          <p className="text-sm text-muted-foreground max-w-xl mx-auto leading-relaxed mb-6">
+            Products will appear here once they receive affirmative field-level publication clearance
+            under Dimension 6 (Commercial Republication) permissions and rigorous source verification.
+          </p>
+          <div className="inline-flex items-center gap-2 rounded-lg border border-border/80 bg-background/80 px-4 py-2.5 text-xs text-muted-foreground max-w-md mx-auto text-left">
+            <ShieldCheck className="h-4 w-4 text-primary shrink-0" aria-hidden="true" />
+            <span>
+              <strong>Zero-Clearance Governance Baseline:</strong> All research records remain internal-only
+              until explicit field-level publication clearances are verified.
+            </span>
+          </div>
+        </div>
+      ) : filteredProducts.length === 0 ? (
+        /* No Matching Search Results State */
+        <div className="rounded-xl border border-border bg-surface p-8 sm:p-12 text-center">
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-muted text-muted-foreground mb-4">
+            <Search className="h-6 w-6" aria-hidden="true" />
+          </div>
+          <h3 className="text-lg font-semibold text-foreground mb-2">
+            No matching software products found
+          </h3>
+          <p className="text-sm text-muted-foreground max-w-md mx-auto mb-6">
+            We could not find any products matching your search criteria and category filter.
+            Try adjusting your search terms or clearing the selected filters.
+          </p>
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => {
+              setSearchQuery('');
+              setSelectedCategory('all');
+            }}
+          >
+            Reset filters
+          </Button>
+        </div>
+      ) : (
+        /* Responsive Product Grid */
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {filteredProducts.map((product) => {
+            const vendor = product.vendor_slug
+              ? vendorMap.get(product.vendor_slug.toLowerCase())
+              : undefined;
+            const plans = getProductPlans(product.slug);
+            const india = getProductIndiaSuitability(product.slug);
+            const priceInfo = formatStartingPrice(plans, product);
+            const indiaInfo = getIndiaSuitabilityIndicators(india);
+
+            return (
+              <Card
+                key={product.slug}
+                className="flex flex-col justify-between border-border bg-surface hover:border-primary/40 transition-colors shadow-sm"
+              >
+                <CardHeader className="space-y-3 pb-4">
+                  {/* Category and Badges Row */}
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <Badge variant="secondary" className="text-xs font-medium">
+                      {product.category}
+                    </Badge>
+                    {priceInfo.hasFreePlan && (
+                      <Badge
+                        variant="outline"
+                        className="text-[11px] font-medium border-emerald-500/30 text-emerald-700 dark:text-emerald-400 bg-emerald-50/50 dark:bg-emerald-950/20"
+                      >
+                        Free tier available
+                      </Badge>
+                    )}
+                  </div>
+
+                  {/* Product Title and Link */}
+                  <div>
+                    <CardTitle className="text-xl font-bold">
+                      <Link
+                        href={`/software/${product.slug}`}
+                        className="hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"
+                      >
+                        {product.name}
+                      </Link>
+                    </CardTitle>
+                    {vendor && (
+                      <p className="text-xs text-muted-foreground mt-1 flex items-center gap-1.5">
+                        <Building2 className="h-3 w-3 shrink-0" aria-hidden="true" />
+                        <span>
+                          {vendor.name}
+                          {vendor.hq_country && ` · HQ: ${vendor.hq_country}`}
+                        </span>
+                      </p>
+                    )}
+                  </div>
+
+                  {/* Description */}
+                  <CardDescription className="text-sm text-muted-foreground line-clamp-3 leading-relaxed">
+                    {product.description}
+                  </CardDescription>
+                </CardHeader>
+
+                <CardContent className="space-y-4 pb-4">
+                  {/* Primary Use Cases */}
+                  {product.primary_use_cases && product.primary_use_cases.length > 0 && (
+                    <div className="space-y-1.5">
+                      <span className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground block">
+                        Primary Capabilities
+                      </span>
+                      <div className="flex flex-wrap gap-1.5">
+                        {product.primary_use_cases.slice(0, 3).map((useCase, idx) => (
+                          <span
+                            key={idx}
+                            className="inline-flex items-center text-xs bg-muted/70 text-foreground px-2 py-0.5 rounded"
+                          >
+                            <Tag className="h-2.5 w-2.5 mr-1 text-muted-foreground" aria-hidden="true" />
+                            {useCase}
+                          </span>
+                        ))}
+                        {product.primary_use_cases.length > 3 && (
+                          <span className="inline-flex items-center text-xs text-muted-foreground px-1 py-0.5">
+                            +{product.primary_use_cases.length - 3} more
+                          </span>
+                        )}
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Starting Price Indicator */}
+                  <div className="rounded-md border border-border/70 bg-background/60 p-2.5">
+                    <span className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground block">
+                      Starting Price
+                    </span>
+                    <p className="text-sm font-semibold text-foreground mt-0.5">
+                      {priceInfo.display}
+                    </p>
+                  </div>
+
+                  {/* Verified India-Market Indicators */}
+                  <div className="space-y-1.5">
+                    <span className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground block">
+                      India Suitability
+                    </span>
+                    <div className="grid grid-cols-2 gap-2 text-xs">
+                      {/* INR Billing Badge */}
+                      <div
+                        className={`flex items-center gap-1.5 rounded border px-2 py-1 ${
+                          indiaInfo.inrBilling.status === 'confirmed'
+                            ? 'border-emerald-500/30 bg-emerald-50/50 dark:bg-emerald-950/20 text-emerald-800 dark:text-emerald-300'
+                            : indiaInfo.inrBilling.status === 'not_supported'
+                            ? 'border-amber-500/30 bg-amber-50/50 dark:bg-amber-950/20 text-amber-800 dark:text-amber-300'
+                            : 'border-border bg-muted/40 text-muted-foreground'
+                        }`}
+                      >
+                        {indiaInfo.inrBilling.status === 'confirmed' ? (
+                          <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" aria-hidden="true" />
+                        ) : indiaInfo.inrBilling.status === 'not_supported' ? (
+                          <XCircle className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400 shrink-0" aria-hidden="true" />
+                        ) : (
+                          <HelpCircle className="h-3.5 w-3.5 text-muted-foreground shrink-0" aria-hidden="true" />
+                        )}
+                        <span className="truncate">{indiaInfo.inrBilling.label}</span>
+                      </div>
+
+                      {/* GST Invoicing Badge */}
+                      <div
+                        className={`flex items-center gap-1.5 rounded border px-2 py-1 ${
+                          indiaInfo.gstInvoices.status === 'confirmed'
+                            ? 'border-emerald-500/30 bg-emerald-50/50 dark:bg-emerald-950/20 text-emerald-800 dark:text-emerald-300'
+                            : indiaInfo.gstInvoices.status === 'not_supported'
+                            ? 'border-amber-500/30 bg-amber-50/50 dark:bg-amber-950/20 text-amber-800 dark:text-amber-300'
+                            : 'border-border bg-muted/40 text-muted-foreground'
+                        }`}
+                      >
+                        {indiaInfo.gstInvoices.status === 'confirmed' ? (
+                          <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" aria-hidden="true" />
+                        ) : indiaInfo.gstInvoices.status === 'not_supported' ? (
+                          <XCircle className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400 shrink-0" aria-hidden="true" />
+                        ) : (
+                          <HelpCircle className="h-3.5 w-3.5 text-muted-foreground shrink-0" aria-hidden="true" />
+                        )}
+                        <span className="truncate">{indiaInfo.gstInvoices.label}</span>
+                      </div>
+                    </div>
+                  </div>
+                </CardContent>
+
+                <CardFooter className="pt-2 border-t border-border/50">
+                  <Button asChild variant="outline" size="sm" className="w-full text-xs font-medium">
+                    <Link href={`/software/${product.slug}`} className="flex items-center justify-center gap-1.5">
+                      <span>View Profile</span>
+                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </Link>
+                  </Button>
+                </CardFooter>
+              </Card>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
+}
