@@ -90,7 +90,7 @@
 - **Latest Verified CI & Deployment Status:**
   - Base commit on `main`: `2ac31ad288a9b2e0ea9bff0a44b4328d5377503e` (PR #20 merge commit, incorporating PR #21 merge commit `3966c4b`).
   - All 235 regression tests passing (Batch 1: 22, Batch 2: 52, Batch 3: 35, Batch 5: 51, Public Signals: 27, Buyer Pain: 48).
-  - Codebase lint clean (`eslint`), strict typecheck clean (`tsc --noEmit`), Vitest suite (77 tests across 19 test files including all 7 security acceptance gates, normalization suite, and source register suite) clean.
+  - Codebase lint clean (`eslint`), strict typecheck clean (`tsc --noEmit`), Vitest suite (91 tests across 19 test files including all 7 security acceptance gates, normalization suite, and source register suite) clean.
   - Production build (`npm run build`) with thin CLI sanitizer wrapper and strengthened post-build artifact security scanner all green.
   - Production governance manifest (`src/config/catalogue_governance.json`) remains empty (`"clearances": []`); generated catalogue files in `src/data/catalogue/` contain valid empty collections (`[]`).
 - **Current Product Profile Coverage:** **20 / 30 products (66.7%)**

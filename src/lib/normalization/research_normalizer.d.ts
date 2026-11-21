@@ -29,7 +29,7 @@ export interface NormalizedProduct {
   api_status: string;
   api_available: boolean;
   trial_status: string;
-  free_trial_available: boolean;
+  free_trial_available: boolean | null;
   free_plan_available: boolean;
   [key: string]: unknown;
 }
@@ -70,9 +70,9 @@ export interface NormalizedIndiaSuitability {
   product_id: string;
   legal_contracting_entity: string;
   inr_billing_status: string;
-  inr_billing_supported: boolean;
+  inr_billing_supported: boolean | null;
   gst_invoice_status: string;
-  gst_invoice_supported: boolean;
+  gst_invoice_supported: boolean | null;
   support_region: string;
   support_hours: string;
   india_data_coverage: string;

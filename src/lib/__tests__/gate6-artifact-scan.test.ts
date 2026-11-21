@@ -115,12 +115,30 @@ describe('Security Acceptance Gate 6: Production Artifact Scanner Tests', () => 
     }
   });
 
-  it('skips .map sourcemap files and ignored cache directories', () => {
+  it('scans .map sourcemap files in production scope and detects leaked restricted keys', () => {
+    fs.writeFileSync(
+      path.join(tempScanDir, 'bundle.js.map'),
+      '{"version":3,"sources":[],"mappings":"","names":["candidate_id"]}'
+    );
+    const violations: ScanViolation[] = scanDirectoryRecursively(tempScanDir);
+    expect(violations.length).toBeGreaterThan(0);
+    expect(violations.some((v) => v.token === '"candidate_id"')).toBe(true);
+  });
+
+  it('scans .map sourcemap files and detects sentinels', () => {
+    fs.writeFileSync(
+      path.join(tempScanDir, 'chunk.js.map'),
+      '{"version":3,"sources":["SENTINEL_INTERNAL_NOTE_XYZ"]}'
+    );
+    const violations: ScanViolation[] = scanDirectoryRecursively(tempScanDir);
+    expect(violations.length).toBeGreaterThan(0);
+    expect(violations.some((v) => v.token === 'SENTINEL_INTERNAL_NOTE_XYZ')).toBe(true);
+  });
+
+  it('ignores Next.js internal cache directories during scan', () => {
     const cacheDir = path.join(tempScanDir, 'cache');
     fs.mkdirSync(cacheDir, { recursive: true });
     fs.writeFileSync(path.join(cacheDir, 'cache.json'), '{"notes":"internal"}');
-    fs.writeFileSync(path.join(tempScanDir, 'bundle.js.map'), '{"candidate_id":"in_sourcemap"}');
-
     const violations = scanDirectoryRecursively(tempScanDir);
     expect(violations).toHaveLength(0);
   });

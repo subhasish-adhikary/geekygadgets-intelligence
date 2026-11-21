@@ -315,7 +315,9 @@ export function buildCatalogueDataset(options = {}) {
     if (isFieldApproved('integration', rawInt.integration_id, rawInt.target_name, 'api_documentation_url') && rawInt.api_documentation_url) {
       intg.api_documentation_url = rawInt.api_documentation_url;
     }
-    if (isFieldApproved('integration', rawInt.integration_id, rawInt.target_name, 'verification_status') && rawInt.verification_status) {
+    const verClearance = approvedClearances.get(`integration:${rawInt.integration_id}:verification_status`) ||
+                         approvedClearances.get(`integration:${rawInt.target_name}:verification_status`);
+    if (verClearance && verClearance.verification_metadata_authorized === true && rawInt.verification_status) {
       intg.verification_status = rawInt.verification_status;
     }
 

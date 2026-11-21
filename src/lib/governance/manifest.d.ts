@@ -25,6 +25,9 @@ export const CatalogueGovernanceManifestSchema: z.ZodTypeAny;
 export const FIELD_MAPPING: Readonly<Record<string, Record<string, unknown>>>;
 export const VALID_ENTITY_FIELDS: Readonly<Record<string, Set<string>>>;
 
+export function normalizeArrayElements(val: unknown): string[] | null;
+export function matchesNumericValue(claimVal: unknown, targetNum: number): boolean;
+
 export interface ManifestValidationContext {
   knownEntityIds?: Record<string, Set<string>>;
   knownFieldsByEntity?: Record<string, Set<string>>;

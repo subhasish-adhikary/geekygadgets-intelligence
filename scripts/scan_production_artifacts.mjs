@@ -4,7 +4,12 @@
  * Phase 3B Gate 6: Production Artifact Security Scanner
  * 
  * Performs an exhaustive post-build scan over the entire .next/ production build directory,
- * including HTML documents, RSC payloads, JavaScript chunks, JSON manifests, and text outputs.
+ * including HTML documents, RSC payloads, JavaScript chunks, JSON manifests, text outputs,
+ * and sourcemap files (.map) if present.
+ * 
+ * Note: Next.js by default does not emit browser sourcemaps in production unless
+ * productionBrowserSourceMaps: true is configured. If any .map sourcemaps are present in .next,
+ * Gate 6 scans them to guarantee no internal keys or sentinels leak.
  * 
  * Fails CI (exit code 1) if:
  * 1. Any restricted internal research keys (quoted or unquoted property names) leak into production output.
@@ -69,6 +74,7 @@ const SCANNABLE_EXTENSIONS = new Set([
   '.json',
   '.txt',
   '.css',
+  '.map',
 ]);
 
 const IGNORED_DIRS = new Set([
@@ -98,10 +104,8 @@ export function scanDirectoryRecursively(dir, violations = []) {
       }
     } else if (entry.isFile()) {
       const ext = path.extname(entry.name).toLowerCase();
-      // Skip sourcemap files
-      if (entry.name.endsWith('.map')) continue;
 
-      if (SCANNABLE_EXTENSIONS.has(ext) || entry.name.endsWith('.rsc')) {
+      if (SCANNABLE_EXTENSIONS.has(ext) || entry.name.endsWith('.rsc') || entry.name.endsWith('.map')) {
         let content;
         try {
           content = fs.readFileSync(fullPath, 'utf-8');

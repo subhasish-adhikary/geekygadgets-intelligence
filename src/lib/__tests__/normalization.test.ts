@@ -49,17 +49,19 @@ describe('Research Normalizer & Schema Scope Verification', () => {
     expect(apiStatusDistribution['No API / Undocumented']).toBe(1);
   });
 
-  it('normalizes Product trial statuses and preserves "Unknown" as an explicit value', () => {
+  it('normalizes Product trial statuses and preserves tri-state boolean for free_trial_available', () => {
     const trialDistribution: Record<string, number> = {};
 
     for (const prod of corpus.products) {
       expect(VALID_TRIAL_STATUSES).toContain(prod.trial_status);
       trialDistribution[prod.trial_status] = (trialDistribution[prod.trial_status] || 0) + 1;
 
-      if (prod.trial_status === 'Free Trial Available') {
+      if (prod.trial_status === 'Free Trial Available' || prod.trial_status === 'Credit Card Required Trial') {
         expect(prod.free_trial_available).toBe(true);
-      } else {
+      } else if (prod.trial_status === 'No Trial') {
         expect(prod.free_trial_available).toBe(false);
+      } else if (prod.trial_status === 'Unknown') {
+        expect(prod.free_trial_available).toBe(null);
       }
     }
 
@@ -68,7 +70,7 @@ describe('Research Normalizer & Schema Scope Verification', () => {
     expect(trialDistribution['Unknown']).toBe(2);
   });
 
-  it('normalizes India suitability INR and GST billing statuses to confirmed vs unknown', () => {
+  it('normalizes India suitability INR and GST billing statuses to confirmed vs unknown tri-state booleans', () => {
     let inrConfirmed = 0;
     let inrUnknown = 0;
     let gstConfirmed = 0;
@@ -83,8 +85,8 @@ describe('Research Normalizer & Schema Scope Verification', () => {
       if (ind.gst_invoice_status === 'confirmed') gstConfirmed++;
       if (ind.gst_invoice_status === 'unknown') gstUnknown++;
 
-      expect(ind.inr_billing_supported).toBe(ind.inr_billing_status === 'confirmed');
-      expect(ind.gst_invoice_supported).toBe(ind.gst_invoice_status === 'confirmed');
+      expect(ind.inr_billing_supported).toBe(ind.inr_billing_status === 'confirmed' ? true : null);
+      expect(ind.gst_invoice_supported).toBe(ind.gst_invoice_status === 'confirmed' ? true : null);
     }
 
     expect(inrConfirmed).toBe(3);

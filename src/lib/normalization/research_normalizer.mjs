@@ -205,7 +205,14 @@ export function loadAllResearchData(baseDir) {
       throw new Error(`Product ${p.product_id} has unrecognized trial_status '${trial_status}'`);
     }
 
-    const free_trial_available = trial_status === 'Free Trial Available';
+    let free_trial_available = null;
+    if (trial_status === 'Free Trial Available' || trial_status === 'Credit Card Required Trial') {
+      free_trial_available = true;
+    } else if (trial_status === 'No Trial') {
+      free_trial_available = false;
+    } else if (trial_status === 'Unknown') {
+      free_trial_available = null;
+    }
 
     return {
       product_id: p.product_id,
@@ -316,13 +323,31 @@ export function loadAllResearchData(baseDir) {
     const inr_billing_status = ind.INR_billing_status;
     const gst_invoice_status = ind.GST_invoice_status;
 
+    let inr_billing_supported = null;
+    if (inr_billing_status === 'confirmed') {
+      inr_billing_supported = true;
+    } else if (inr_billing_status === 'unsupported' || inr_billing_status === 'not_supported') {
+      inr_billing_supported = false;
+    } else if (inr_billing_status === 'unknown') {
+      inr_billing_supported = null;
+    }
+
+    let gst_invoice_supported = null;
+    if (gst_invoice_status === 'confirmed') {
+      gst_invoice_supported = true;
+    } else if (gst_invoice_status === 'unsupported' || gst_invoice_status === 'not_supported') {
+      gst_invoice_supported = false;
+    } else if (gst_invoice_status === 'unknown') {
+      gst_invoice_supported = null;
+    }
+
     return {
       product_id: ind.product_id,
       legal_contracting_entity: ind.legal_contracting_entity,
       inr_billing_status,
-      inr_billing_supported: inr_billing_status === 'confirmed',
+      inr_billing_supported,
       gst_invoice_status,
-      gst_invoice_supported: gst_invoice_status === 'confirmed',
+      gst_invoice_supported,
       support_region: ind.support_region,
       support_hours: ind.support_hours,
       india_data_coverage: ind.India_data_coverage,
