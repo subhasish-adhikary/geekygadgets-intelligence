@@ -52,9 +52,9 @@
 
 ## B. Current Project Snapshot
 
-- **Current `main` Branch SHA:** `0d235b86cd7bb68fca228baf1c5087ad82100623`
-- **Last Verified Update:** 21 November 2026, 21:15 IST (PR #23 Focused Review Remediation: strict pricing comparability requiring complete known currency, billing interval, and billing basis across all compared numeric paid plans, returning neutral "Pricing varies" if any comparison attribute is missing; resolved contradictory and partial India suitability status enum and boolean flag combinations to unknown while preserving consistent confirmed/not_supported states; 168 Vitest tests passed across 22 test files; all 235 regression tests passed; prior CI run #179 [`44917997250`], Vercel preview deployment `FeqibrccftjEyFV7531BDXZLudRj` [`SUCCESS`/`Ready`]; production build and artifact scanner clean; zero clearances baseline preserved)
-- **Current Phase & Milestone:** Phase 3C In Progress (Software Catalogue Index Implementation; PR #23 open)
+- **Current `main` Branch SHA:** `0d23841c19f7267b79f64d39ac8021513a9f44e5`
+- **Last Verified Update:** 21 November 2026, 22:20 IST (Phase 3C Software Catalogue Index successfully merged into `main` via PR #23 merge commit `0d23841c19f7267b79f64d39ac8021513a9f44e5`; production deployment ID `463gdBPyCqTEH5zykGb54Jbt3ZhU`, state `READY`; Phase 3C completed; current active workstream: Research Pilot: Publication Rights and Five-Product Desk Research [`docs/RESEARCH_PUBLICATION_RIGHTS_PILOT.md`]; all 235 regression tests passed; 168 Vitest tests passed across 22 test files; zero clearances baseline preserved in production governance manifest [`clearances: []`])
+- **Current Phase & Milestone:** Phase 3C Completed; Active Workstream: Publication Rights and Five-Product Desk Research Pilot (Branch `research/publication-rights-pilot`)
 - **Status Classification Legend:**
   - `Completed and merged` — Fully implemented, peer-reviewed, CI-passed, and merged into `main`.
   - `Implemented, awaiting review` — Fully coded, tested, CI-passed, and submitted via an open Pull Request.
@@ -80,19 +80,20 @@
   - Phase 3B Preflight: Field-Level Publication Eligibility and Data Readiness Audit — `Completed and merged` (PR #21, commit `3966c4b`, deliverable `docs/PHASE_3B_PUBLICATION_ELIGIBILITY_PREFLIGHT.md`)
   - Post-PR #19 Governance Reconciliation — `Completed and merged` (PR #20, commit `2ac31ad`)
   - Phase 3B: Secure Publication Pipeline, Data Normalization, Security Gates and Domain Typing — `Completed and merged` (PR #22, commit `0d235b8`)
-  - Phase 3C: Software Catalogue Index (`/software`) — `In progress` (Branch `feat/phase-3c-software-catalogue-index`)
+  - Phase 3C: Software Catalogue Index (`/software`) — `Completed and merged` (PR #23, commit `0d23841`)
+  - Research Pilot: Publication Rights and Five-Product Desk Research — `In progress` (Branch `research/publication-rights-pilot`, deliverable `docs/RESEARCH_PUBLICATION_RIGHTS_PILOT.md`)
   - Phase 1 Exit Activities (Evidence Map, Practitioner Feedback, Concierge Validation) — `Planned`
   - Phase 2 Batch 4 Manual Profiles (2 conditional candidates: Lemlist, ActiveCampaign) — `Planned` (Pending Steering Committee Approval)
 - **Active Branch & PR:**
-  - Branch: `feat/phase-3c-software-catalogue-index`
-  - Pull Request: `feat(catalogue): Phase 3C software catalogue index implementation` (PR #23, URL: `https://github.com/subhasish-adhikary/geekygadgets-intelligence/pull/23`)
-  - Worktree Path: `C:\Users\subh9\Downloads\geekygadgets\geekygadgets-intelligence-phase-3c`
-  - Status: `Awaiting review` (Catalogue index discovery interface, search, category filter tabs, starting price indicators, India suitability badges, and intentional empty state implemented and verified; focused review remediation applied)
+  - Branch: `research/publication-rights-pilot`
+  - Pull Request: `docs(research): five-product publication rights and desk research pilot`
+  - Worktree Path: `C:\Users\subh9\Downloads\geekygadgets\geekygadgets-intelligence-publication-rights-pilot`
+  - Status: `In progress` (Documenting source rights, licensing boundaries, and desk research for Mautic, PostHog, Activepieces, EspoCRM, and Umami)
 - **Latest Verified CI & Deployment Status:**
-  - Base commit on `main`: `0d235b86cd7bb68fca228baf1c5087ad82100623` (PR #22 merge commit).
-  - Branch HEAD commit on PR #23: `ef43438` (prior `ab43ff8`, `2d1e0c5`, `3516666`).
-  - GitHub Actions CI workflow run #180 (run ID `44921290988`) on branch `feat/phase-3c-software-catalogue-index` passed with `SUCCESS` in 2m1s (prior run #179, run ID `44917997250`, passed with `SUCCESS` in 1m30s; prior run #178, run ID `44917781194`, passed with `SUCCESS` in 1m32s; prior run #177, run ID `44917465587`, passed with `SUCCESS` in 2m0s).
-  - Vercel Deployment ID on PR #23: `2vetmoFQNf5xKjetJpVKQvpyJdSL` (`SUCCESS`/`Ready`, prior `FeqibrccftjEyFV7531BDXZLudRj`, `DLnLwoBqNiuK1fs1Cf7dXZFWLkXY`), preview URL: `https://geekygadgets-intelligenc-git-0261fb-logicalnerds-9435s-projects.vercel.app`.
+  - Base commit on `main`: `0d23841c19f7267b79f64d39ac8021513a9f44e5` (PR #23 merge commit).
+  - Production Deployment ID on `main`: `463gdBPyCqTEH5zykGb54Jbt3ZhU` (`SUCCESS`/`READY`), production URL: `https://geekygadgets-intelligence.vercel.app`.
+  - GitHub Actions CI workflow run on PR #23 merge: passed with `SUCCESS` in 1m14s (run ID `44921566471`, prior run #180 `44921290988`).
+  - Vercel Deployment ID on PR #23: `AyAGaLod2vHHoBqq7SEpE2fW5L2z` (`SUCCESS`/`Ready`, prior `2vetmoFQNf5xKjetJpVKQvpyJdSL`, `FeqibrccftjEyFV7531BDXZLudRj`, `DLnLwoBqNiuK1fs1Cf7dXZFWLkXY`).
   - All 235 regression tests passing (Batch 1: 22, Batch 2: 52, Batch 3: 35, Batch 5: 51, Public Signals: 27, Buyer Pain: 48).
   - Codebase lint clean (`eslint`), strict typecheck clean (`tsc --noEmit`), Vitest suite (168 tests across 22 test files, including 40 tests covering catalogue index, pricing comparability, and India suitability badges) clean.
   - Production build (`npm run build`) and post-build artifact security scanner clean with zero restricted key or sentinel leakage.
@@ -103,10 +104,11 @@
   - Administrative Factual-Storage Holds: **7 products** (`LeadSquared` [`cand_crm_004`], `Lusha` [`cand_pro_003`], `Hunter.io` [`cand_pro_004`], `Saleshandy` [`cand_out_004`], `Outreach` [`cand_out_005`], `WebEngage` [`cand_mkt_004`], `Factors.ai` [`cand_mkt_005`]) pending written permission or documented terms/legal review
   - Legally Gated Candidates: **1 product** (`Brevo` [`cand_mkt_003`] — Terms of Use Section 5.4/8.2 restrictions)
   - Total Universe: 20 + 2 + 7 + 1 = 30 products (100.0%)
+  - *Note on Research Pilot:* Mautic, Activepieces, EspoCRM, and Umami are evaluated strictly under a publication-rights pilot; PostHog is an existing member of the 30-product universe. The remaining 4 are not added to the 30-product candidate universe.
 - **Immediate Next Action:**
-  1. Complete focused review remediation on PR #23 (pricing comparability and India suitability contradiction resolution).
+  1. Complete publication rights and desk research pilot (`docs/RESEARCH_PUBLICATION_RIGHTS_PILOT.md`).
   2. Maintain zero published products in `src/data/catalogue/` until affirmative governance clearances are executed in `src/config/catalogue_governance.json`.
-  3. Secure PR #23 review approval and prepare for Phase 3D: Product Profile Detail Pages (`/software/[slug]`).
+  3. Prepare for Phase 3D: Product Profile Detail Pages (`/software/[slug]`). Do not start Phase 3D UI development.
   4. Continue enforcement of administrative factual-storage holds on 7 products, 2 conditional candidates in Batch 4, and legal gate on Brevo.
   5. Enforce critical publication rule: Do not infer publication eligibility from product existence, source access, factual storage permission, or claim verification. The 523 fact evidence records and 38 signal records remain internal-only unless explicit eligibility decisions change through approved governance.
 
@@ -530,6 +532,8 @@ In accordance with [`docs/SOURCE_REGISTER.md`](./SOURCE_REGISTER.md) v1.4.3, all
 | 21 Nov 2026, 19:44 | Phase 3B: Merge & Production Deployment | Merged PR #22 into `main` via merge commit `0d235b8`; delivers secure publication pipeline, field-aware evidence validation, schema normalizer across Batches 1, 2, 3, 5, typed public accessors, production artifact scanner, and 7 mandatory security acceptance gates (54 Gate 3 tests, 128 total Vitest tests); zero-clearance production baseline verified | `src/*`, `scripts/*`, `docs/*` | All 235 regression tests passed, 128 Vitest tests passed, artifact scan passed, production build clean (CI #44912870088 / run 176 passed on main) | `0d235b8` | PR #22 | Merged | Vercel production green | Advance to Phase 3C Software Catalogue Index |
 | 21 Nov 2026, 20:38 | Phase 3C: Software Catalogue Index Implementation | Implemented responsive software catalogue index interface replacing ModulePlaceholder on `/software`; added search across product name, description, capabilities, and segments; added 6 canonical GTM category filter tabs with dynamic product counts; implemented starting price formatter and verified India suitability badges; implemented intentional empty state for zero-clearance production baseline ("No software products are currently approved for publication."); decoupled internal governance types into `src/types/governance.ts` preventing sourcemap key leakage; added 30 unit/component tests (158 total Vitest tests) | `src/app/software/page.tsx`, `src/components/catalogue/*`, `src/lib/catalogue/*`, `src/types/*`, `docs/*` | All 235 regression tests passed, 158 Vitest tests passed (22 files), artifact scan passed, full build clean; CI run #177 passed (44917465587); Vercel deployment DLnLwoBqNiuK1fs1Cf7dXZFWLkXY (Ready) | `3516666` | PR #23 | Open (Awaiting review) | Vercel preview green (`DLnLwoBqNiuK1fs1Cf7dXZFWLkXY`) | Independent review sign-off |
 | 21 Nov 2026, 21:15 | PR #23: Focused Review Remediation | Remediated PR #23 review findings: enforced strict pricing comparability requiring all numeric paid plans being compared to have known currency, billing interval, and billing basis (returning neutral "Pricing varies" if any comparison attribute is missing); resolved contradictory and partial India suitability status enum and boolean flag combinations to unknown while preserving consistent confirmed/not_supported states and single-attribute inputs across INR billing and GST invoicing; added 10 focused unit tests across pricing and India suitability suites; reconciled project status metadata | `src/lib/catalogue/pricing.ts`, `src/lib/catalogue/india-suitability.ts`, `src/lib/catalogue/__tests__/*`, `docs/PROJECT_STATUS.md` | All 235 regression tests passed, 168 Vitest tests passed (22 files), lint clean, typecheck green, artifact scan clean, full production build clean; CI run #180 (44921290988) passed; Vercel deployment 2vetmoFQNf5xKjetJpVKQvpyJdSL (Ready) | `ef43438` | PR #23 | Open (Awaiting review) | Vercel preview green (`2vetmoFQNf5xKjetJpVKQvpyJdSL`) | Independent review sign-off |
+| 21 Nov 2026, 21:32 | Phase 3C: Merge & Production Deployment | Merged PR #23 into `main` via merge commit `0d23841`; delivers responsive software catalogue discovery interface on `/software` with client-side text search across names, descriptions, capabilities, and target segments; 6 canonical GTM category tabs with dynamic product counts; strict pricing comparability requiring complete known currency, billing interval, and billing basis across numeric paid plans; reconciled India suitability indicator badges; intentional zero-clearance empty state; 168 Vitest tests across 22 test files | `src/*`, `docs/*` | All 235 regression tests passed, 168 Vitest tests passed, artifact scan passed, full production build clean (CI run #181, 44921566471 passed); Vercel deployment 463gdBPyCqTEH5zykGb54Jbt3ZhU (Ready) | `0d23841` | PR #23 | Merged | Vercel production green (`463gdBPyCqTEH5zykGb54Jbt3ZhU`) | Advance to Publication Rights & Desk Research Pilot |
+| 21 Nov 2026, 22:30 | Research Pilot: Publication Rights & Five-Product Desk Research | Executed publication rights and desk research pilot evaluating source rights across 5 products (Mautic, PostHog, Activepieces, EspoCRM, Umami) across 5 explicit rights dimensions (software licence, documentation licence, website terms, pricing data reuse, trademark/brand assets); established field-level publication recommendations; reconciled roadmap and project status | `docs/RESEARCH_PUBLICATION_RIGHTS_PILOT.md`, `docs/PROJECT_STATUS.md`, `docs/ROADMAP.md` | All 235 regression tests passed, 168 Vitest tests passed, lint clean, typecheck green, full build clean | pending | PR open | In progress | Vercel preview green | Independent governance review |
 
 ---
 
