@@ -873,6 +873,513 @@ describe('Security Acceptance Gate 3: Missing Source Reference Rejection', () =>
     expect(res.errors).toHaveLength(0);
   });
 
+  it('rejects pricing claims containing "contact" that also document a concrete listed price', () => {
+    const mockAllowedRegister = new Map(register);
+    mockAllowedRegister.set('allowed-pricing.com', {
+      rowNumber: 997,
+      hostname: 'allowed-pricing.com',
+      owner: 'Allowed Pricing Inc.',
+      category: 'Official Vendor',
+      manualResearch: 'Allowed',
+      publicApi: 'Allowed',
+      autoMonitoring: 'Allowed',
+      autoExtraction: 'Allowed',
+      factStorage: 'Allowed',
+      dimension6: 'Allowed',
+      commercialRepublication: 'Allowed',
+      finalDecision: 'approved_for_publication',
+      isSubdomain: false,
+    });
+
+    const modifiedCorpus = {
+      ...corpus,
+      pricingPlans: corpus.pricingPlans.map((p) => ({ ...p })),
+      pricingById: new Map(corpus.pricingById),
+      sourceById: new Map(corpus.sourceById),
+      evidenceById: new Map(corpus.evidenceById),
+    };
+
+    modifiedCorpus.sourceById.set('src_allowed_pricing', {
+      source_id: 'src_allowed_pricing',
+      hostname: 'allowed-pricing.com',
+      exact_source_url: 'https://allowed-pricing.com/pricing',
+      category: 'Official Vendor',
+    });
+
+    const targetPlan = { ...modifiedCorpus.pricingPlans[0]! };
+    targetPlan.pricing_id = 'plan_test_contact_with_price';
+    targetPlan.listed_price = null;
+    modifiedCorpus.pricingById.set(targetPlan.pricing_id, targetPlan);
+
+    // Negative test: Claim contains "contact" but also documents a concrete listed price
+    modifiedCorpus.evidenceById.set('ev_contact_with_price', {
+      evidence_id: 'ev_contact_with_price',
+      source_id: 'src_allowed_pricing',
+      entity_type: 'Pricing',
+      entity_id: targetPlan.pricing_id,
+      field_name: 'listed_price',
+      claim_value: 'Contact sales for bulk discounts, base plan listed at $50/mo',
+      publication_status: 'Approved for publication',
+    });
+
+    const manifest = {
+      version: '1.0.0',
+      clearances: [
+        {
+          entity_type: 'pricing_plan',
+          entity_id: targetPlan.pricing_id,
+          field_name: 'listed_price',
+          publication_decision: 'approved_for_publication',
+          evidence_references: ['ev_contact_with_price'],
+          authorization_reference: 'AUTH-TEST-CONTACT-PRICE',
+        },
+      ],
+    };
+
+    const res = validateGovernanceManifest(manifest, { corpus: modifiedCorpus, sourceRegister: mockAllowedRegister });
+    expect(res.valid).toBe(false);
+    expect(res.errors.some((e) => e.includes("does not confirm null/unspecified state for field 'listed_price'"))).toBe(true);
+  });
+
+  it('rejects pricing claims containing "custom" while documenting an exact price', () => {
+    const mockAllowedRegister = new Map(register);
+    mockAllowedRegister.set('allowed-pricing.com', {
+      rowNumber: 997,
+      hostname: 'allowed-pricing.com',
+      owner: 'Allowed Pricing Inc.',
+      category: 'Official Vendor',
+      manualResearch: 'Allowed',
+      publicApi: 'Allowed',
+      autoMonitoring: 'Allowed',
+      autoExtraction: 'Allowed',
+      factStorage: 'Allowed',
+      dimension6: 'Allowed',
+      commercialRepublication: 'Allowed',
+      finalDecision: 'approved_for_publication',
+      isSubdomain: false,
+    });
+
+    const modifiedCorpus = {
+      ...corpus,
+      pricingPlans: corpus.pricingPlans.map((p) => ({ ...p })),
+      pricingById: new Map(corpus.pricingById),
+      sourceById: new Map(corpus.sourceById),
+      evidenceById: new Map(corpus.evidenceById),
+    };
+
+    modifiedCorpus.sourceById.set('src_allowed_pricing', {
+      source_id: 'src_allowed_pricing',
+      hostname: 'allowed-pricing.com',
+      exact_source_url: 'https://allowed-pricing.com/pricing',
+      category: 'Official Vendor',
+    });
+
+    const targetPlan = { ...modifiedCorpus.pricingPlans[0]! };
+    targetPlan.pricing_id = 'plan_test_custom_with_price';
+    targetPlan.listed_price = null;
+    modifiedCorpus.pricingById.set(targetPlan.pricing_id, targetPlan);
+
+    // Negative test: Claim contains "custom" but documents an exact price
+    modifiedCorpus.evidenceById.set('ev_custom_with_price', {
+      evidence_id: 'ev_custom_with_price',
+      source_id: 'src_allowed_pricing',
+      entity_type: 'Pricing',
+      entity_id: targetPlan.pricing_id,
+      field_name: 'listed_price',
+      claim_value: 'Custom branding included with Pro plan at $79/mo',
+      publication_status: 'Approved for publication',
+    });
+
+    const manifest = {
+      version: '1.0.0',
+      clearances: [
+        {
+          entity_type: 'pricing_plan',
+          entity_id: targetPlan.pricing_id,
+          field_name: 'listed_price',
+          publication_decision: 'approved_for_publication',
+          evidence_references: ['ev_custom_with_price'],
+          authorization_reference: 'AUTH-TEST-CUSTOM-PRICE',
+        },
+      ],
+    };
+
+    const res = validateGovernanceManifest(manifest, { corpus: modifiedCorpus, sourceRegister: mockAllowedRegister });
+    expect(res.valid).toBe(false);
+    expect(res.errors.some((e) => e.includes("does not confirm null/unspecified state for field 'listed_price'"))).toBe(true);
+  });
+
+  it('rejects pricing claims containing "none" in an unrelated context', () => {
+    const mockAllowedRegister = new Map(register);
+    mockAllowedRegister.set('allowed-pricing.com', {
+      rowNumber: 997,
+      hostname: 'allowed-pricing.com',
+      owner: 'Allowed Pricing Inc.',
+      category: 'Official Vendor',
+      manualResearch: 'Allowed',
+      publicApi: 'Allowed',
+      autoMonitoring: 'Allowed',
+      autoExtraction: 'Allowed',
+      factStorage: 'Allowed',
+      dimension6: 'Allowed',
+      commercialRepublication: 'Allowed',
+      finalDecision: 'approved_for_publication',
+      isSubdomain: false,
+    });
+
+    const modifiedCorpus = {
+      ...corpus,
+      pricingPlans: corpus.pricingPlans.map((p) => ({ ...p })),
+      pricingById: new Map(corpus.pricingById),
+      sourceById: new Map(corpus.sourceById),
+      evidenceById: new Map(corpus.evidenceById),
+    };
+
+    modifiedCorpus.sourceById.set('src_allowed_pricing', {
+      source_id: 'src_allowed_pricing',
+      hostname: 'allowed-pricing.com',
+      exact_source_url: 'https://allowed-pricing.com/pricing',
+      category: 'Official Vendor',
+    });
+
+    const targetPlan = { ...modifiedCorpus.pricingPlans[0]! };
+    targetPlan.pricing_id = 'plan_test_none_unrelated';
+    targetPlan.listed_price = null;
+    modifiedCorpus.pricingById.set(targetPlan.pricing_id, targetPlan);
+
+    // Negative test: Claim contains "none" in an unrelated context with numeric price
+    modifiedCorpus.evidenceById.set('ev_none_unrelated', {
+      evidence_id: 'ev_none_unrelated',
+      source_id: 'src_allowed_pricing',
+      entity_type: 'Pricing',
+      entity_id: targetPlan.pricing_id,
+      field_name: 'listed_price',
+      claim_value: 'None of the competitors match this at $29/mo',
+      publication_status: 'Approved for publication',
+    });
+
+    const manifest = {
+      version: '1.0.0',
+      clearances: [
+        {
+          entity_type: 'pricing_plan',
+          entity_id: targetPlan.pricing_id,
+          field_name: 'listed_price',
+          publication_decision: 'approved_for_publication',
+          evidence_references: ['ev_none_unrelated'],
+          authorization_reference: 'AUTH-TEST-NONE-UNRELATED',
+        },
+      ],
+    };
+
+    const res = validateGovernanceManifest(manifest, { corpus: modifiedCorpus, sourceRegister: mockAllowedRegister });
+    expect(res.valid).toBe(false);
+    expect(res.errors.some((e) => e.includes("does not confirm null/unspecified state for field 'listed_price'"))).toBe(true);
+  });
+
+  it('rejects pricing claims mentioning a quote while still documenting a numeric price', () => {
+    const mockAllowedRegister = new Map(register);
+    mockAllowedRegister.set('allowed-pricing.com', {
+      rowNumber: 997,
+      hostname: 'allowed-pricing.com',
+      owner: 'Allowed Pricing Inc.',
+      category: 'Official Vendor',
+      manualResearch: 'Allowed',
+      publicApi: 'Allowed',
+      autoMonitoring: 'Allowed',
+      autoExtraction: 'Allowed',
+      factStorage: 'Allowed',
+      dimension6: 'Allowed',
+      commercialRepublication: 'Allowed',
+      finalDecision: 'approved_for_publication',
+      isSubdomain: false,
+    });
+
+    const modifiedCorpus = {
+      ...corpus,
+      pricingPlans: corpus.pricingPlans.map((p) => ({ ...p })),
+      pricingById: new Map(corpus.pricingById),
+      sourceById: new Map(corpus.sourceById),
+      evidenceById: new Map(corpus.evidenceById),
+    };
+
+    modifiedCorpus.sourceById.set('src_allowed_pricing', {
+      source_id: 'src_allowed_pricing',
+      hostname: 'allowed-pricing.com',
+      exact_source_url: 'https://allowed-pricing.com/pricing',
+      category: 'Official Vendor',
+    });
+
+    const targetPlan = { ...modifiedCorpus.pricingPlans[0]! };
+    targetPlan.pricing_id = 'plan_test_quote_with_price';
+    targetPlan.listed_price = null;
+    modifiedCorpus.pricingById.set(targetPlan.pricing_id, targetPlan);
+
+    // Negative test: Claim mentions a quote while documenting a numeric price
+    modifiedCorpus.evidenceById.set('ev_quote_with_price', {
+      evidence_id: 'ev_quote_with_price',
+      source_id: 'src_allowed_pricing',
+      entity_type: 'Pricing',
+      entity_id: targetPlan.pricing_id,
+      field_name: 'listed_price',
+      claim_value: 'Get a quote or purchase directly online for $99/mo',
+      publication_status: 'Approved for publication',
+    });
+
+    const manifest = {
+      version: '1.0.0',
+      clearances: [
+        {
+          entity_type: 'pricing_plan',
+          entity_id: targetPlan.pricing_id,
+          field_name: 'listed_price',
+          publication_decision: 'approved_for_publication',
+          evidence_references: ['ev_quote_with_price'],
+          authorization_reference: 'AUTH-TEST-QUOTE-PRICE',
+        },
+      ],
+    };
+
+    const res = validateGovernanceManifest(manifest, { corpus: modifiedCorpus, sourceRegister: mockAllowedRegister });
+    expect(res.valid).toBe(false);
+    expect(res.errors.some((e) => e.includes("does not confirm null/unspecified state for field 'listed_price'"))).toBe(true);
+  });
+
+  it('rejects nullable fields with an unrelated null-state explanation', () => {
+    const mockAllowedRegister = new Map(register);
+    mockAllowedRegister.set('allowed-integration.com', {
+      rowNumber: 994,
+      hostname: 'allowed-integration.com',
+      owner: 'Allowed Integration Inc.',
+      category: 'Official Vendor',
+      manualResearch: 'Allowed',
+      publicApi: 'Allowed',
+      autoMonitoring: 'Allowed',
+      autoExtraction: 'Allowed',
+      factStorage: 'Allowed',
+      dimension6: 'Allowed',
+      commercialRepublication: 'Allowed',
+      finalDecision: 'approved_for_publication',
+      isSubdomain: false,
+    });
+
+    const modifiedCorpus = {
+      ...corpus,
+      integrations: corpus.integrations.map((i) => ({ ...i })),
+      integrationById: new Map(corpus.integrationById),
+      sourceById: new Map(corpus.sourceById),
+      evidenceById: new Map(corpus.evidenceById),
+    };
+
+    modifiedCorpus.sourceById.set('src_allowed_intg', {
+      source_id: 'src_allowed_intg',
+      hostname: 'allowed-integration.com',
+      exact_source_url: 'https://allowed-integration.com/docs',
+      category: 'Official Vendor',
+    });
+
+    const targetIntg = { ...modifiedCorpus.integrations[0]! };
+    targetIntg.integration_id = 'intg_test_unrelated_null';
+    targetIntg.target_product_name = null;
+    targetIntg.trigger_model = null;
+    targetIntg.api_documentation_url = null;
+    modifiedCorpus.integrationById.set(targetIntg.integration_id, targetIntg);
+
+    // Negative test 1: target_product_name using a quote-only pricing explanation
+    modifiedCorpus.evidenceById.set('ev_unrelated_target_prod', {
+      evidence_id: 'ev_unrelated_target_prod',
+      source_id: 'src_allowed_intg',
+      entity_type: 'Integration',
+      entity_id: targetIntg.integration_id,
+      field_name: 'target_product_name',
+      claim_value: 'Enterprise tier requires contact sales for custom quote pricing',
+      publication_status: 'Approved for publication',
+    });
+
+    const manifestTargetProd = {
+      version: '1.0.0',
+      clearances: [
+        {
+          entity_type: 'integration',
+          entity_id: targetIntg.integration_id,
+          field_name: 'target_product_name',
+          publication_decision: 'approved_for_publication',
+          evidence_references: ['ev_unrelated_target_prod'],
+          authorization_reference: 'AUTH-TEST-UNRELATED-PROD',
+        },
+      ],
+    };
+
+    const resTargetProd = validateGovernanceManifest(manifestTargetProd, { corpus: modifiedCorpus, sourceRegister: mockAllowedRegister });
+    expect(resTargetProd.valid).toBe(false);
+    expect(resTargetProd.errors.some((e) => e.includes("does not confirm null/unspecified state for field 'target_product_name'"))).toBe(true);
+
+    // Negative test 2: trigger_model using a currency explanation
+    modifiedCorpus.evidenceById.set('ev_unrelated_trigger', {
+      evidence_id: 'ev_unrelated_trigger',
+      source_id: 'src_allowed_intg',
+      entity_type: 'Integration',
+      entity_id: targetIntg.integration_id,
+      field_name: 'trigger_model',
+      claim_value: 'Currency is unspecified for quote-based enterprise plan',
+      publication_status: 'Approved for publication',
+    });
+
+    const manifestTrigger = {
+      version: '1.0.0',
+      clearances: [
+        {
+          entity_type: 'integration',
+          entity_id: targetIntg.integration_id,
+          field_name: 'trigger_model',
+          publication_decision: 'approved_for_publication',
+          evidence_references: ['ev_unrelated_trigger'],
+          authorization_reference: 'AUTH-TEST-UNRELATED-TRIGGER',
+        },
+      ],
+    };
+
+    const resTrigger = validateGovernanceManifest(manifestTrigger, { corpus: modifiedCorpus, sourceRegister: mockAllowedRegister });
+    expect(resTrigger.valid).toBe(false);
+    expect(resTrigger.errors.some((e) => e.includes("does not confirm null/unspecified state for field 'trigger_model'"))).toBe(true);
+
+    // Negative test 3: api_documentation_url contains an active URL
+    modifiedCorpus.evidenceById.set('ev_active_doc_url', {
+      evidence_id: 'ev_active_doc_url',
+      source_id: 'src_allowed_intg',
+      entity_type: 'Integration',
+      entity_id: targetIntg.integration_id,
+      field_name: 'API_documentation_url',
+      claim_value: 'Documentation available at https://api.example.com/docs',
+      publication_status: 'Approved for publication',
+    });
+
+    const manifestDocUrl = {
+      version: '1.0.0',
+      clearances: [
+        {
+          entity_type: 'integration',
+          entity_id: targetIntg.integration_id,
+          field_name: 'api_documentation_url',
+          publication_decision: 'approved_for_publication',
+          evidence_references: ['ev_active_doc_url'],
+          authorization_reference: 'AUTH-TEST-ACTIVE-URL',
+        },
+      ],
+    };
+
+    const resDocUrl = validateGovernanceManifest(manifestDocUrl, { corpus: modifiedCorpus, sourceRegister: mockAllowedRegister });
+    expect(resDocUrl.valid).toBe(false);
+    expect(resDocUrl.errors.some((e) => e.includes("does not confirm null/unspecified state for field 'api_documentation_url'"))).toBe(true);
+  });
+
+  it('accepts legitimate null-state confirmations for nullable integration and pricing fields', () => {
+    const mockAllowedRegister = new Map(register);
+    mockAllowedRegister.set('allowed-integration.com', {
+      rowNumber: 994,
+      hostname: 'allowed-integration.com',
+      owner: 'Allowed Integration Inc.',
+      category: 'Official Vendor',
+      manualResearch: 'Allowed',
+      publicApi: 'Allowed',
+      autoMonitoring: 'Allowed',
+      autoExtraction: 'Allowed',
+      factStorage: 'Allowed',
+      dimension6: 'Allowed',
+      commercialRepublication: 'Allowed',
+      finalDecision: 'approved_for_publication',
+      isSubdomain: false,
+    });
+
+    const modifiedCorpus = {
+      ...corpus,
+      pricingPlans: corpus.pricingPlans.map((p) => ({ ...p })),
+      pricingById: new Map(corpus.pricingById),
+      integrations: corpus.integrations.map((i) => ({ ...i })),
+      integrationById: new Map(corpus.integrationById),
+      sourceById: new Map(corpus.sourceById),
+      evidenceById: new Map(corpus.evidenceById),
+    };
+
+    modifiedCorpus.sourceById.set('src_allowed_intg', {
+      source_id: 'src_allowed_intg',
+      hostname: 'allowed-integration.com',
+      exact_source_url: 'https://allowed-integration.com/docs',
+      category: 'Official Vendor',
+    });
+
+    const targetIntg = { ...modifiedCorpus.integrations[0]! };
+    targetIntg.integration_id = 'intg_test_legit_nulls';
+    targetIntg.target_product_name = null;
+    targetIntg.trigger_model = null;
+    targetIntg.api_documentation_url = null;
+    modifiedCorpus.integrationById.set(targetIntg.integration_id, targetIntg);
+
+    modifiedCorpus.evidenceById.set('ev_legit_target_prod', {
+      evidence_id: 'ev_legit_target_prod',
+      source_id: 'src_allowed_intg',
+      entity_type: 'Integration',
+      entity_id: targetIntg.integration_id,
+      field_name: 'target_product_name',
+      claim_value: 'Integration has no separate target product',
+      publication_status: 'Approved for publication',
+    });
+
+    modifiedCorpus.evidenceById.set('ev_legit_trigger', {
+      evidence_id: 'ev_legit_trigger',
+      source_id: 'src_allowed_intg',
+      entity_type: 'Integration',
+      entity_id: targetIntg.integration_id,
+      field_name: 'trigger_model',
+      claim_value: 'Trigger model is unknown and undocumented by vendor',
+      publication_status: 'Approved for publication',
+    });
+
+    modifiedCorpus.evidenceById.set('ev_legit_doc_url', {
+      evidence_id: 'ev_legit_doc_url',
+      source_id: 'src_allowed_intg',
+      entity_type: 'Integration',
+      entity_id: targetIntg.integration_id,
+      field_name: 'API_documentation_url',
+      claim_value: 'Public API documentation URL is unavailable',
+      publication_status: 'Approved for publication',
+    });
+
+    const manifestIntg = {
+      version: '1.0.0',
+      clearances: [
+        {
+          entity_type: 'integration',
+          entity_id: targetIntg.integration_id,
+          field_name: 'target_product_name',
+          publication_decision: 'approved_for_publication',
+          evidence_references: ['ev_legit_target_prod'],
+          authorization_reference: 'AUTH-TEST-LEGIT-TARGET-PROD',
+        },
+        {
+          entity_type: 'integration',
+          entity_id: targetIntg.integration_id,
+          field_name: 'trigger_model',
+          publication_decision: 'approved_for_publication',
+          evidence_references: ['ev_legit_trigger'],
+          authorization_reference: 'AUTH-TEST-LEGIT-TRIGGER',
+        },
+        {
+          entity_type: 'integration',
+          entity_id: targetIntg.integration_id,
+          field_name: 'api_documentation_url',
+          publication_decision: 'approved_for_publication',
+          evidence_references: ['ev_legit_doc_url'],
+          authorization_reference: 'AUTH-TEST-LEGIT-DOC-URL',
+        },
+      ],
+    };
+
+    const resIntg = validateGovernanceManifest(manifestIntg, { corpus: modifiedCorpus, sourceRegister: mockAllowedRegister });
+    expect(resIntg.valid).toBe(true);
+    expect(resIntg.errors).toHaveLength(0);
+  });
+
   it('rejects clearance for legitimate nullable field when evidence claim contradicts null state', () => {
     const mockAllowedRegister = new Map(register);
     mockAllowedRegister.set('allowed-pricing-contradict.com', {

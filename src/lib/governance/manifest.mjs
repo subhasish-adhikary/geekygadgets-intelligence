@@ -383,6 +383,113 @@ export function matchesNumericValue(claimVal, targetNum) {
 }
 
 /**
+ * Validates that an evidence claim explicitly supports a null value for a specific field.
+ * Avoids broad substring acceptance (e.g. 'contact', 'custom', 'none', 'quote') and requires
+ * field-specific semantic patterns while rejecting claims that document concrete non-null values.
+ *
+ * @param {string} fieldName
+ * @param {unknown} claimValue
+ * @returns {{ valid: boolean; reason?: string }}
+ */
+export function validateFieldSpecificNullClaim(fieldName, claimValue) {
+  if (claimValue === undefined || claimValue === null) {
+    return { valid: false, reason: 'Claim value is missing or null' };
+  }
+  const claim = String(claimValue).trim();
+  if (claim === '') {
+    return { valid: false, reason: 'Claim value is empty' };
+  }
+
+  // Price patterns that document concrete numerical prices
+  const containsConcretePrice = /(?:\$|€|£|₹|\b(?:usd|inr|eur|gbp)\b)\s*\d+|\b\d+(?:\.\d{1,2})?\s*(?:usd|inr|eur|gbp|\/(?:mo|month|yr|year|user|seat))\b|\blisted at\s*\$?\d+/i.test(claim);
+
+  switch (fieldName) {
+    case 'listed_price': {
+      // Must not contain a concrete listed price
+      if (containsConcretePrice) {
+        return { valid: false, reason: 'Claim documents a concrete numeric price instead of an unlisted/quote-based state' };
+      }
+      // Must explicitly confirm quote-based, contact-sales, or unlisted price
+      const isLegitQuoteOnly = /\b(?:custom\s+(?:quote|pricing)|quote[- ]based|quote\s+only|contact\s+sales|contact\s+us\s+for\s+pricing|no\s+publicly\s+listed\s+price|pricing\s+(?:is\s+)?(?:custom|unlisted|not\s+listed|on\s+request)|requires?\s+(?:contacting\s+sales|a\s+custom\s+quote))\b/i.test(claim);
+      if (!isLegitQuoteOnly) {
+        return { valid: false, reason: 'Claim does not explicitly confirm a quote-based, contact-sales, or unlisted pricing state' };
+      }
+      return { valid: true };
+    }
+
+    case 'currency': {
+      // Must not document an active currency code or symbol
+      if (containsConcretePrice || /\b(?:usd|inr|eur|gbp|cad|aud)\b/i.test(claim)) {
+        return { valid: false, reason: 'Claim documents a specific currency rather than an unspecified currency state' };
+      }
+      const isLegitCurrencyNull = /\b(?:currency\s+(?:is\s+)?(?:unspecified|not\s+applicable|n\/a|not\s+set|unknown)|no\s+currency\s+(?:specified|applicable)|unspecified\s+currency|quote[- ]based|custom\s+quote)\b/i.test(claim);
+      if (!isLegitCurrencyNull) {
+        return { valid: false, reason: 'Claim does not explicitly confirm that currency is unspecified or not applicable' };
+      }
+      return { valid: true };
+    }
+
+    case 'minimum_seats': {
+      // Must not document an exact minimum seat count
+      if (/\b(?:min(?:imum)?\s*(?:of\s*)?\d+\s*seats?|\d+\s*seats?\s*minimum)\b/i.test(claim)) {
+        return { valid: false, reason: 'Claim documents a concrete minimum seat threshold' };
+      }
+      const isLegitSeatNull = /\b(?:no\s+(?:minimum\s+seats?|seat\s+minimum)|minimum\s+seats?\s+(?:is\s+)?(?:unspecified|none|not\s+applicable|n\/a|unknown))\b/i.test(claim);
+      if (!isLegitSeatNull) {
+        return { valid: false, reason: 'Claim does not explicitly confirm absence of minimum seat requirement' };
+      }
+      return { valid: true };
+    }
+
+    case 'usage_limits': {
+      const isLegitUsageNull = /\b(?:usage\s+limits?\s+(?:are\s+)?(?:undocumented|unspecified|unknown|none|not\s+documented|not\s+applicable|n\/a)|no\s+(?:documented|documented\s+usage)\s+limits?|unlimited\s+usage\s+without\s+(?:documented\s+)?limits?)\b/i.test(claim);
+      if (!isLegitUsageNull) {
+        return { valid: false, reason: 'Claim does not explicitly confirm that usage limits are undocumented or unspecified' };
+      }
+      return { valid: true };
+    }
+
+    case 'annual_commitment': {
+      const isLegitCommitmentNull = /\b(?:annual\s+commitment\s+(?:is\s+)?(?:unspecified|unknown|not\s+documented|n\/a)|commitment\s+terms?\s+unspecified)\b/i.test(claim);
+      if (!isLegitCommitmentNull) {
+        return { valid: false, reason: 'Claim does not explicitly confirm that annual commitment is unspecified' };
+      }
+      return { valid: true };
+    }
+
+    case 'target_product_name': {
+      const isLegitTargetProdNull = /\b(?:no\s+separate\s+target\s+product|target\s+product\s+(?:name\s+)?(?:is\s+)?(?:unspecified|not\s+applicable|n\/a|not\s+identified|none)|same\s+as\s+target\s+(?:system|platform|name)|standalone\s+platform\s+integration|direct\s+(?:system\s+)?integration\s+without\s+separate\s+product)\b/i.test(claim);
+      if (!isLegitTargetProdNull) {
+        return { valid: false, reason: 'Claim does not explicitly confirm that target product name is unseparated or not applicable' };
+      }
+      return { valid: true };
+    }
+
+    case 'trigger_model': {
+      const isLegitTriggerNull = /\b(?:trigger\s+model\s+(?:is\s+)?(?:unknown|unavailable|unspecified|not\s+documented|undocumented|not\s+applicable|n\/a)|no\s+(?:documented\s+)?trigger\s+model)\b/i.test(claim);
+      if (!isLegitTriggerNull) {
+        return { valid: false, reason: 'Claim does not explicitly confirm that trigger model is unknown or unavailable' };
+      }
+      return { valid: true };
+    }
+
+    case 'api_documentation_url': {
+      if (/https?:\/\/[^\s]+/i.test(claim)) {
+        return { valid: false, reason: 'Claim contains an active URL rather than confirming documentation URL is unavailable' };
+      }
+      const isLegitDocUrlNull = /\b(?:api\s+(?:documentation\s+)?url\s+(?:is\s+)?(?:unavailable|not\s+public|undocumented|unspecified|none|n\/a|not\s+available)|no\s+public\s+api\s+documentation(?:\s+url)?)\b/i.test(claim);
+      if (!isLegitDocUrlNull) {
+        return { valid: false, reason: 'Claim does not explicitly confirm that API documentation URL is unavailable' };
+      }
+      return { valid: true };
+    }
+
+    default:
+      return { valid: false, reason: `No null validation rule defined for nullable field '${fieldName}'` };
+  }
+}
+
+/**
  * Validates a publication governance manifest against schema rules, research evidence,
  * and Source Register Dimension 6 Commercial Republication permissions.
  * 
@@ -619,8 +726,8 @@ export function validateGovernanceManifest(rawJson, context) {
         const rawEntityValue = targetEntity[evidence.field_name] !== undefined
           ? targetEntity[evidence.field_name]
           : targetEntity[mapping.researchFields[0]] !== undefined
-          ? targetEntity[mapping.researchFields[0]]
-          : targetEntity[field_name];
+            ? targetEntity[mapping.researchFields[0]]
+            : targetEntity[field_name];
 
         if (rawEntityValue === undefined) {
           errors.push(
@@ -636,23 +743,10 @@ export function validateGovernanceManifest(rawJson, context) {
             );
             continue;
           }
-          const claimLower = String(evidence.claim_value).toLowerCase().trim();
-          const legitimateNullTokens = [
-            'null',
-            'none',
-            'n/a',
-            'custom',
-            'contact',
-            'quote',
-            'unspecified',
-            'undocumented',
-            'requires verification',
-            'not applicable',
-          ];
-          const confirmsNull = legitimateNullTokens.some((tok) => claimLower.includes(tok));
-          if (!confirmsNull) {
+          const nullCheck = validateFieldSpecificNullClaim(field_name, evidence.claim_value);
+          if (!nullCheck.valid) {
             errors.push(
-              `Clearance #${i + 1} (${entity_type}:${entity_id}.${field_name}): Evidence '${evId}' claim value ('${evidence.claim_value}') does not confirm null/unspecified state for field '${field_name}'.`
+              `Clearance #${i + 1} (${entity_type}:${entity_id}.${field_name}): Evidence '${evId}' claim value ('${evidence.claim_value}') does not confirm null/unspecified state for field '${field_name}' (${nullCheck.reason}).`
             );
             continue;
           }
