@@ -1,11 +1,9 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { PageContainer } from '@/components/layout/page-container';
-import { PageHeading } from '@/components/layout/page-heading';
-import { Button } from '@/components/ui/button';
-import { ArrowLeft } from 'lucide-react';
-import { getPublishedProductBySlug } from '@/lib/data/catalogue';
+import { getPublishedProductBySlug, getPublishedVendorBySlug } from '@/lib/data/catalogue';
+import { ProductProfileHero } from '@/components/catalogue/product-profile/product-profile-hero';
+import { ProductOverviewSection } from '@/components/catalogue/product-profile/product-overview-section';
 
 interface ProductProfilePageProps {
   params: Promise<{
@@ -43,28 +41,17 @@ export default async function ProductProfilePage({
     notFound();
   }
 
+  const vendor = product.vendor_slug
+    ? getPublishedVendorBySlug(product.vendor_slug)
+    : null;
+
   return (
     <div className="py-8 md:py-12">
       <PageContainer>
-        <div className="mb-6">
-          <Button
-            asChild
-            variant="ghost"
-            size="sm"
-            className="gap-1.5 text-muted-foreground hover:text-foreground"
-          >
-            <Link href="/software">
-              <ArrowLeft className="h-4 w-4" />
-              Back to Software Catalogue
-            </Link>
-          </Button>
-        </div>
-
-        <PageHeading
-          eyebrow={product.category}
-          title={product.name}
-          description={product.description}
-        />
+        <article className="space-y-10">
+          <ProductProfileHero product={product} vendor={vendor} />
+          <ProductOverviewSection product={product} />
+        </article>
       </PageContainer>
     </div>
   );

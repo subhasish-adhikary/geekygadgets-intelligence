@@ -150,6 +150,12 @@ describe('Software Product Profile Route Guarding & Metadata (/software/[slug])'
 
     it('renders heading and container without calling notFound() when product is cleared', async () => {
       vi.spyOn(catalogueData, 'getPublishedProductBySlug').mockReturnValue(syntheticClearedProduct);
+      vi.spyOn(catalogueData, 'getPublishedVendorBySlug').mockReturnValue({
+        name: 'Freshworks Inc.',
+        slug: 'freshworks',
+        website_url: 'https://www.freshworks.com',
+        hq_country: 'India',
+      });
 
       const pageJsx = await ProductProfilePage({
         params: Promise.resolve({ slug: 'freshsales-crm-test' }),
@@ -162,6 +168,13 @@ describe('Software Product Profile Route Guarding & Metadata (/software/[slug])'
       expect(screen.getByRole('heading', { level: 1, name: 'Freshsales CRM' })).toBeDefined();
       expect(screen.getByText('CRM and Revenue Operations')).toBeDefined();
       expect(screen.getByText(syntheticClearedProduct.description)).toBeDefined();
+      expect(screen.getByText('Freshworks Inc.')).toBeDefined();
+      expect(screen.getByText('(India)')).toBeDefined();
+      expect(screen.getByRole('heading', { level: 2, name: 'Capabilities & Target Fit' })).toBeDefined();
+      expect(screen.getByText('Lead Management')).toBeDefined();
+      expect(screen.getByText('Deal Tracking')).toBeDefined();
+      expect(screen.getByText('SMB')).toBeDefined();
+      expect(screen.getByText('Mid-Market')).toBeDefined();
       expect(screen.getByRole('link', { name: /Back to Software Catalogue/i })).toBeDefined();
     });
   });
