@@ -82,23 +82,6 @@ describe('ProductProfileHero Component', () => {
     expect(screen.queryByText('Freshworks Inc.')).toBeNull();
   });
 
-  it('renders alternative API status badges accurately', () => {
-    const partnerApiProduct: PublicProduct = {
-      ...baseProduct,
-      api_status: 'Private / Partner API only',
-    };
-    const { rerender } = render(<ProductProfileHero product={partnerApiProduct} />);
-    expect(screen.getByText('Partner API Only')).toBeDefined();
-
-    const noApiProduct: PublicProduct = {
-      ...baseProduct,
-      api_status: 'No API / Undocumented',
-      api_available: false,
-    };
-    rerender(<ProductProfileHero product={noApiProduct} />);
-    expect(screen.getByText('No Public API')).toBeDefined();
-  });
-
   it('renders alternative trial status badges accurately', () => {
     const ccTrialProduct: PublicProduct = {
       ...baseProduct,
@@ -122,6 +105,120 @@ describe('ProductProfileHero Component', () => {
     };
     rerender(<ProductProfileHero product={unknownTrialProduct} />);
     expect(screen.getByText('Trial Status Unknown')).toBeDefined();
+  });
+
+  // ---------------------------------------------------------------------------
+  // API Status Badge Logic — focused correctness tests
+  // ---------------------------------------------------------------------------
+  describe('API Status Badge Rendering', () => {
+    it('shows "Public API Documented" when api_status === "Documented Public API"', () => {
+      const product: PublicProduct = {
+        ...baseProduct,
+        api_status: 'Documented Public API',
+        api_available: true,
+      };
+      render(<ProductProfileHero product={product} />);
+      expect(screen.getByText('Public API Documented')).toBeDefined();
+    });
+
+    it('does NOT show "Public API Documented" when api_available === true but api_status is absent', () => {
+      // api_available === true alone must NOT be treated as confirmed public API.
+      const product: PublicProduct = {
+        ...baseProduct,
+        api_status: undefined,
+        api_available: true,
+      };
+      render(<ProductProfileHero product={product} />);
+      expect(screen.queryByText('Public API Documented')).toBeNull();
+    });
+
+    it('shows "Partner API Only" for api_status === "Private / Partner API only"', () => {
+      const product: PublicProduct = {
+        ...baseProduct,
+        api_status: 'Private / Partner API only',
+        api_available: true,
+      };
+      render(<ProductProfileHero product={product} />);
+      expect(screen.getByText('Partner API Only')).toBeDefined();
+      // Must NOT erroneously show "Public API Documented"
+      expect(screen.queryByText('Public API Documented')).toBeNull();
+    });
+
+    it('shows "No Public API" only when api_status === "No API / Undocumented" AND api_available === false', () => {
+      // Both conditions required: vendor confirms documentation is absent AND no API exists.
+      const product: PublicProduct = {
+        ...baseProduct,
+        api_status: 'No API / Undocumented',
+        api_available: false,
+      };
+      render(<ProductProfileHero product={product} />);
+      expect(screen.getByText('No Public API')).toBeDefined();
+      expect(screen.queryByText('API Documentation Unavailable')).toBeNull();
+    });
+
+    it('shows "API Documentation Unavailable" when api_status === "No API / Undocumented" and api_available is not false', () => {
+      // Documentation is absent but we cannot confirm the API itself does not exist.
+      const productNullAvailable: PublicProduct = {
+        ...baseProduct,
+        api_status: 'No API / Undocumented',
+        api_available: null,
+      };
+      const { rerender } = render(<ProductProfileHero product={productNullAvailable} />);
+      expect(screen.getByText('API Documentation Unavailable')).toBeDefined();
+      expect(screen.queryByText('No Public API')).toBeNull();
+
+      // Same outcome when api_available is simply absent.
+      const productUndefinedAvailable: PublicProduct = {
+        ...baseProduct,
+        api_status: 'No API / Undocumented',
+        api_available: undefined,
+      };
+      rerender(<ProductProfileHero product={productUndefinedAvailable} />);
+      expect(screen.getByText('API Documentation Unavailable')).toBeDefined();
+      expect(screen.queryByText('No Public API')).toBeNull();
+    });
+
+    it('shows no API badge when api_status is absent (unknown state)', () => {
+      // Unknown status must not render any API badge — uncertainty must not be misrepresented.
+      const product: PublicProduct = {
+        ...baseProduct,
+        api_status: undefined,
+        api_available: undefined,
+      };
+      render(<ProductProfileHero product={product} />);
+      expect(screen.queryByText('Public API Documented')).toBeNull();
+      expect(screen.queryByText('Partner API Only')).toBeNull();
+      expect(screen.queryByText('No Public API')).toBeNull();
+      expect(screen.queryByText('API Documentation Unavailable')).toBeNull();
+    });
+
+    it('shows no API badge when api_status is absent even with api_available === true', () => {
+      // api_available === true without api_status must NOT elevate to "Public API Documented".
+      const product: PublicProduct = {
+        ...baseProduct,
+        api_status: undefined,
+        api_available: true,
+      };
+      render(<ProductProfileHero product={product} />);
+      expect(screen.queryByText('Public API Documented')).toBeNull();
+      expect(screen.queryByText('Partner API Only')).toBeNull();
+      expect(screen.queryByText('No Public API')).toBeNull();
+      expect(screen.queryByText('API Documentation Unavailable')).toBeNull();
+    });
+
+    it('does NOT show "No Public API" when api_available === false but api_status is absent', () => {
+      // api_available === false alone must not render "No Public API" —
+      // only the explicit 'No API / Undocumented' status with api_available === false triggers that badge.
+      const product: PublicProduct = {
+        ...baseProduct,
+        api_status: undefined,
+        api_available: false,
+      };
+      render(<ProductProfileHero product={product} />);
+      expect(screen.queryByText('No Public API')).toBeNull();
+      expect(screen.queryByText('API Documentation Unavailable')).toBeNull();
+      expect(screen.queryByText('Public API Documented')).toBeNull();
+    });
   });
 });
 
