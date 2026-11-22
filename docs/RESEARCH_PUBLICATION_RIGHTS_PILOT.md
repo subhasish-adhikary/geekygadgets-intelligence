@@ -203,7 +203,7 @@ To prevent collapsing disparate permissions into a single approval, every source
 | `integrations` | Technical Docs | Suitable for original factual reuse | `internal_only` | Verified native integration capabilities. |
 | `india_suitability` | Analytical | Suitable for original factual reuse | `internal_only` | Self-hosted data residency controllable; billing N/A. |
 | `trademark_logo` | Brand Asset | Unsuitable for unapproved reuse | `restricted` | Logo display requires affirmative license from Open Source Collective. |
-| `verbatim_copy` | Website Text | Unsuitable for unapproved reuse | `restricted` | Prohibited to prevent CC BY-SA 4.0 ShareAlike contamination. |
+| `verbatim_copy` | Website Text | Unsuitable for unapproved reuse | `restricted` | Prohibited by platform policy to avoid attribution, adaptation, and CC BY-SA 4.0 licensing complexity. |
 
 ---
 
@@ -630,7 +630,7 @@ The table below contrasts the legal rights, canonical classifications, pricing r
 | **Nominative Fair Use (Wordmark)** | Explicit policy provision & conditions | Subject to legal review & doctrine | Subject to legal review & doctrine | Prior written consent under terms; subject to legal review | Subject to legal review & doctrine |
 | **Commercial Logo Display** | Requires license / policy grant | Requires affirmative license | Requires affirmative license | Requires prior written consent | Requires affirmative license |
 | **Documentation Syndication** | Permitted with Apache 2.0 notice | Permitted strictly from `/contents/` | Permission required | Prohibited (Keep Internal) | Prohibited (Keep Internal) |
-| **ShareAlike Contamination Risk** | Yes (if website text is copied) | No (avoid website copy) | No (avoid website copy) | No (avoid website copy) | No (avoid website copy) |
+| **ShareAlike Licensing Risk** | Avoided via platform policy (no website text copied/adapted) | No (avoid website copy) | No (avoid website copy) | No (avoid website copy) | No (avoid website copy) |
 | **Layer 3 Potential Factual Reuse** | High (Original analytical prose) | High (Original analytical prose) | High (Original analytical prose) | High (Original analytical prose) | High (Original analytical prose) |
 | **Layer 4 Publication Governance Decision** | **Zero clearances (`internal_only` / `restricted`)** | **Zero clearances (`internal_only` / `restricted`)** | **Zero clearances (`internal_only` / `restricted`)** | **Zero clearances (`internal_only` / `restricted`)** | **Zero clearances (`internal_only` / `restricted`)** |
 | **Approved for Publication Count** | **0 fields (0.0%)** | **0 fields (0.0%)** | **0 fields (0.0%)** | **0 fields (0.0%)** | **0 fields (0.0%)** |

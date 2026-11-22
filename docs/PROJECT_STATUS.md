@@ -53,7 +53,7 @@
 ## B. Current Project Snapshot
 
 - **Current `main` Branch SHA:** `0d23841c19f7267b79f64d39ac8021513a9f44e5`
-- **Last Verified Update:** 22 November 2026, 22:55 IST (PR #24 Final Independent Review Remediation: reconciled six-dimension permission model with seven assessed operational fields in `docs/SOURCE_REGISTER.md` and `docs/RESEARCH_PUBLICATION_RIGHTS_PILOT.md`; clarified Mautic CC BY-SA 4.0 distinctions covering reproduction, adaptation, attribution, ShareAlike scope, and independent factual recording while retaining conservative operational restrictions; added intermediate one-year DPDP Act commencement tranche [Section 6(9) and Section 27(1)(d) effective 13 November 2026] alongside 18-month substantive tranche [13 May 2027] per official Gazette notification; clarified PostHog 1M combined event allowance and ensured anonymous tiers are not presented as an additional independent free quota, recording person-profile charge as unverified without estimation; reconciled PROJECT_STATUS to record PR #24 implemented and awaiting review, current HEAD commit `e29875595dec2d95618151358caba1d6fba8e0ab`, CI run #188 [ID `45044711323`], 4 changed files in PR #24 including `docs/ROADMAP.md`, Phase 3C completed and merged, and Phase 3D not started awaiting explicit approval; 168 Vitest tests passed across 22 test files; all 235 regression tests passed; zero clearances baseline preserved in production governance manifest)
+- **Last Verified Update:** 22 November 2026, 23:15 IST (PR #24 Final Documentation Consistency Fix: reconciled current HEAD commit references across PROJECT_STATUS to `5c1f3d50b0fc79283c9b46414ce6835fcca60136`; verified active Vercel preview deployment ID `9EAZQ7BJDiPaw84uY95rhCiNNn9u` [prior historical preview deployment `9UgosqMU8HFaY1PtwYhpDsLzxYqz`]; clarified Mautic field-level governance table to describe verbatim copy prohibition as a platform policy avoiding CC BY-SA 4.0 attribution, adaptation, and licensing complexity; preserved PR #24 open and awaiting review with successful CI run IDs `45049838961` and `45049831137` [prior reference run #188 ID `45044711323`]; confirmed Phase 3C completed and merged on main, and Phase 3D unstarted; 168 Vitest tests passed across 22 test files; all 235 regression tests passed; zero clearances baseline preserved in production governance manifest)
 - **Current Phase & Milestone:** Phase 3C Completed and Merged; Active Workstream: Publication Rights and Five-Product Desk Research Pilot (Branch `research/publication-rights-pilot`, PR #24 Implemented and Awaiting Review)
 - **Status Classification Legend:**
   - `Completed and merged` — Fully implemented, peer-reviewed, CI-passed, and merged into `main`.
@@ -81,21 +81,21 @@
   - Post-PR #19 Governance Reconciliation — `Completed and merged` (PR #20, commit `2ac31ad`)
   - Phase 3B: Secure Publication Pipeline, Data Normalization, Security Gates and Domain Typing — `Completed and merged` (PR #22, commit `0d235b8`)
   - Phase 3C: Software Catalogue Index (`/software`) — `Completed and merged` (PR #23, commit `0d23841`)
-  - Research Pilot: Publication Rights and Five-Product Desk Research — `Implemented, awaiting review` (PR #24, branch `research/publication-rights-pilot`, commit `e298755`, deliverable `docs/RESEARCH_PUBLICATION_RIGHTS_PILOT.md`, 4 changed files in PR including `docs/ROADMAP.md`, CI run #188 passed)
+  - Research Pilot: Publication Rights and Five-Product Desk Research — `Implemented, awaiting review` (PR #24, branch `research/publication-rights-pilot`, commit `5c1f3d5`, deliverable `docs/RESEARCH_PUBLICATION_RIGHTS_PILOT.md`, 4 changed files in PR including `docs/ROADMAP.md`, CI runs `45049838961` and `45049831137` passed [prior reference run #188 ID `45044711323`])
   - Phase 1 Exit Activities (Evidence Map, Practitioner Feedback, Concierge Validation) — `Planned`
   - Phase 2 Batch 4 Manual Profiles (2 conditional candidates: Lemlist, ActiveCampaign) — `Planned` (Pending Steering Committee Approval)
   - Phase 3D: Product Profile Detail Page (`/software/[slug]`) — `Planned` (Not started; awaiting explicit approval)
 - **Active Branch & PR:**
   - Branch: `research/publication-rights-pilot`
   - Pull Request: [PR #24: docs(research): five-product publication rights and desk research pilot](https://github.com/subhasish-adhikary/geekygadgets-intelligence/pull/24)
-  - Current Expected HEAD: `e29875595dec2d95618151358caba1d6fba8e0ab`
+  - Current Expected HEAD: `5c1f3d50b0fc79283c9b46414ce6835fcca60136`
   - Worktree Path: `C:\Users\subh9\Downloads\geekygadgets\geekygadgets-intelligence-publication-rights-pilot`
   - Status: `Implemented, awaiting review` (PR #24 implemented and awaiting review; exactly 4 changed files in PR against `main`: `docs/PROJECT_STATUS.md`, `docs/RESEARCH_PUBLICATION_RIGHTS_PILOT.md`, `docs/ROADMAP.md`, and `docs/SOURCE_REGISTER.md`)
 - **Latest Verified CI & Deployment Status:**
   - Base commit on `main`: `0d23841c19f7267b79f64d39ac8021513a9f44e5` (PR #23 merge commit).
   - Production Deployment ID on `main`: `463gdBPyCqTEH5zykGb54Jbt3ZhU` (`SUCCESS`/`READY`), production URL: `https://geekygadgets-intelligence.vercel.app`.
-  - GitHub Actions CI workflow run on PR #24: Run #188, ID `45044711323` on branch `research/publication-rights-pilot` passed with `SUCCESS` in 1m47s.
-  - Vercel Preview Deployment on PR #24: Deployment ID `9UgosqMU8HFaY1PtwYhpDsLzxYqz` (`SUCCESS`/`READY`).
+  - GitHub Actions CI workflow runs on PR #24: Run ID `45049838961` (PR) and Run ID `45049831137` (push) on commit `5c1f3d5` passed with `SUCCESS` in 1m50s and 2m01s (prior reference run #188 ID `45044711323` passed in 1m47s).
+  - Vercel Preview Deployment on PR #24: Deployment ID `9EAZQ7BJDiPaw84uY95rhCiNNn9u` (`SUCCESS`/`READY`, verified live; prior historical preview deployment `9UgosqMU8HFaY1PtwYhpDsLzxYqz`).
   - PR #24 diff against `main`: exactly 4 changed files (`docs/PROJECT_STATUS.md`, `docs/RESEARCH_PUBLICATION_RIGHTS_PILOT.md`, `docs/ROADMAP.md`, `docs/SOURCE_REGISTER.md`).
   - Phase 3C is completed and merged; Phase 3D (`/software/[slug]`) is not started and still awaiting explicit approval.
   - All 235 regression tests passing (Batch 1: 22, Batch 2: 52, Batch 3: 35, Batch 5: 51, Public Signals: 27, Buyer Pain: 48).
@@ -326,7 +326,7 @@ In accordance with [`docs/SOURCE_REGISTER.md`](./SOURCE_REGISTER.md) v1.4.3, all
 - **Branch:** `research/publication-rights-pilot`
 - **Pull Request:** [PR #24: docs(research): five-product publication rights and desk research pilot](https://github.com/subhasish-adhikary/geekygadgets-intelligence/pull/24)
 - **Worktree Path:** `C:\Users\subh9\Downloads\geekygadgets\geekygadgets-intelligence-publication-rights-pilot`
-- **Current HEAD Commit:** `e29875595dec2d95618151358caba1d6fba8e0ab`
+- **Current HEAD Commit:** `5c1f3d50b0fc79283c9b46414ce6835fcca60136`
 - **Status:** `Implemented, awaiting review` (Deliverable `docs/RESEARCH_PUBLICATION_RIGHTS_PILOT.md` authored, multi-dimension source assessments reconciled, all verification passed)
 - **Scope & Objectives:**
   1. Author deliverable `docs/RESEARCH_PUBLICATION_RIGHTS_PILOT.md` evaluating five open-source/open-core products (Mautic, PostHog, Activepieces, EspoCRM, Umami).
@@ -340,8 +340,8 @@ In accordance with [`docs/SOURCE_REGISTER.md`](./SOURCE_REGISTER.md) v1.4.3, all
 - **Verification Baseline:**
   - Base commit `0d23841c19f7267b79f64d39ac8021513a9f44e5` on `main`.
   - Exactly 4 changed files in PR #24 against `main`: `docs/PROJECT_STATUS.md`, `docs/RESEARCH_PUBLICATION_RIGHTS_PILOT.md`, `docs/ROADMAP.md`, `docs/SOURCE_REGISTER.md`.
-  - GitHub Actions CI Run #188 (ID `45044711323`) on branch `research/publication-rights-pilot` passed with `SUCCESS` in 1m47s.
-  - Vercel Deployment ID `9UgosqMU8HFaY1PtwYhpDsLzxYqz` (`SUCCESS`/`READY`).
+  - GitHub Actions CI Runs: Run ID `45049838961` (PR) and Run ID `45049831137` (push) on commit `5c1f3d5` passed with `SUCCESS` (prior reference run #188 ID `45044711323` passed in 1m47s).
+  - Vercel Deployment ID: `9EAZQ7BJDiPaw84uY95rhCiNNn9u` (`SUCCESS`/`READY`, verified live; prior historical deployment `9UgosqMU8HFaY1PtwYhpDsLzxYqz`).
   - All 235 regression tests passing across Batches 1, 2, 3, 5 and pilots.
   - All 168 Vitest tests passing across 22 test files.
   - TypeScript strict typecheck clean (`tsc --noEmit`).
