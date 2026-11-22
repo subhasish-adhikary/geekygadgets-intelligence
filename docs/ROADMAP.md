@@ -71,7 +71,7 @@ Dates are planning targets, not delivery guarantees.
   - [x] Root `src/app/error.tsx` and `src/app/loading.tsx`.
   - [x] Zero published products initial release baseline (initial manifest has zero clearances; public collections are valid and empty).
   - *Critical Publication Rule:* Do not infer publication eligibility from product existence, source access, factual storage permission, or claim verification. The 523 fact evidence records and 38 signal records remain internal-only unless explicit eligibility decisions change through approved governance.
-- [/] Phase 3C: Software Catalogue Index (`/software` search, category filter tabs, starting price indicators, India suitability badges).
+- [x] Phase 3C: Software Catalogue Index (`/software` search, category filter tabs, starting price indicators, India suitability badges).
 - [ ] Phase 3D: Product Profile Detail Page (`/software/[slug]` hero header, primary use cases, structured pricing table, verified integrations list, India-market operational evaluation card).
 - [ ] Phase 3E: Product Comparison Engine (`/compare` side-by-side product selector, normalized evaluation matrix, listed-currency pricing comparison, integration overlap, India suitability comparison).
 - [ ] Phase 3F: Verification, Accessibility and CI Sign-Off (WCAG AA accessibility audit, responsive QA, production artifact scans, end-to-end regression validation).

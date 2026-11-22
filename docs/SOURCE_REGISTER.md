@@ -2,9 +2,9 @@
 
 **Document:** `docs/SOURCE_REGISTER.md`  
 **Phase:** Phase 1 & Phase 2: Public-Source-First Research Foundation & Phase 2 Source Permission Assessment  
-**Version:** 1.4.3 (Batch 4 Consistency Closure & Permission Vocabulary Formalization)  
+**Version:** 1.4.5 (Reconciled Six-Dimension Model with Seven Assessed Operational Fields in Section 8)  
 **Date Evaluated:** 14 November 2026  
-**Date Updated:** 15 November 2026  
+**Date Updated:** 22 November 2026  
 **Status:** Active / Phase 2 Preparation Underway (30-Product Universe Assessed; Brevo Retained Gated Pending Terms Verification; Factors Legacy Docs Unknown)  
 **Scope:** Legal, contractual, and technical evaluation of candidate public data source hostnames across official software vendors, technology adoption signals, buyer-pain discussions, and category research platforms.
 
@@ -2093,3 +2093,22 @@ An approved API or syndication feed does not grant permission for general websit
    ```
 5. **Respect Rate Limits:** Max 1 request per second. Stop on HTTP 429 or 403.
 6. **Phase 1.1 Scope Boundary:** **No automated extraction code is implemented in this phase.** All 30 initial profiles will be researched manually.
+
+
+---
+
+## 8. Pilot-Only Preliminary Source Assessments (Independent Pilot Research — Outside 30-Product Universe)
+
+> **Universe Governance Boundary:** The five hostnames evaluated below (`mautic.org`, `docs.mautic.org`, `activepieces.com`, `espocrm.com`, and `umami.is`) are assessed exclusively as an independent, preliminary research pilot (`docs/RESEARCH_PUBLICATION_RIGHTS_PILOT.md`). They are **not** part of the base 78-hostname Source Register (Section 6) and do **not** add products to the approved 30-product candidate universe (`posthog.com` is already registered in Section 6 as Row 62).
+> 
+> **Operational Principle:** Permission is evaluated across the platform's canonical Six-Dimension Permission Model (assessing seven operational fields by distinguishing Human Viewing and Manual Recording within Dimension 1: Manual Research). No permission is inferred from public accessibility, robots.txt permissiveness, or open-source software licensing.
+
+### 8.1 Preliminary Hostname Assessments
+
+| Hostname | Primary Entity / Purpose | Human Viewing | Manual Recording | Public API Access | Automated Monitoring | Automated Extraction | Factual Storage | Commercial Republication | Preliminary Determination | Primary Basis & Governing Constraints |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `mautic.org` | Mautic Project & Marketing Portal | Allowed | Allowed | Not applicable | Restricted | Restricted | Allowed | Restricted | `approved_manual_only` | Public website. CC BY-SA 4.0 footer notice; website text copying/adaptation prohibited by platform policy to avoid attribution, adaptation, and CC BY-SA licensing complexity. Mautic trademarks held by Open Source Collective (nominative fair use of wordmark permitted under policy conditions; logo display requires affirmative license). |
+| `docs.mautic.org` | Mautic User & Developer Documentation | Allowed | Allowed | Not applicable | Restricted | Restricted | Allowed | Permission required | `approved_manual_only` | Public documentation portal. Underlying repository licensed under Apache 2.0; documentation prose syndication requires Apache 2.0 notices. Automated extraction restricted; use official Git repository. |
+| `activepieces.com` | Activepieces Marketing & Cloud SaaS | Allowed | Allowed | Not applicable | Restricted | Unknown | Allowed | Restricted | `approved_manual_only` | Public website. Activepieces Terms of Service and Subscription Agreement governs software; Section 5.2 permits benchmark testing and comparative analysis. Website scraping permission is not established (`Unknown`). Commercial republication of website marketing text is `Restricted`. |
+| `espocrm.com` | EspoCRM Marketing, Pricing & Extensions | Allowed | Allowed | Not applicable | Conditional | Prohibited | Allowed | Restricted | `approved_manual_only` | Public website. Official Terms of Service (`https://www.espocrm.com/tos/`) explicitly allows crawling compliant with `robots.txt`, but strictly prohibits scraping. Original content, layout, features, and IP reserved. Trademarks and trade dress require prior written consent. |
+| `umami.is` | Umami Marketing & Cloud Platform | Allowed | Allowed | Not applicable | Restricted | Restricted | Allowed | Restricted | `approved_manual_only` | Public website. Terms of Service (`https://umami.is/terms`) permit commercial use of software/services and downloading content for lawful business purposes in connection with services. Commercial aggregation or republication of website content and automated access outside permitted interfaces are restricted. |
