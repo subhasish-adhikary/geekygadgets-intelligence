@@ -39,6 +39,7 @@ describe('ProductPricingMatrix Component', () => {
     expect(screen.getByText('Annual commitment required')).toBeDefined();
     expect(screen.getByText('Minimum 1 seat')).toBeDefined();
     expect(screen.getByText('1,000 marketing contacts')).toBeDefined();
+    expect(screen.getByText('Tax treatment:')).toBeDefined();
     expect(screen.getByText('Exclusive of applicable taxes')).toBeDefined();
   });
 
@@ -142,5 +143,60 @@ describe('ProductPricingMatrix Component', () => {
     expect(screen.getByText('/ user / month')).toBeDefined();
     expect(screen.getByText('₹1,999')).toBeDefined();
     expect(screen.getByText('/ account / month')).toBeDefined();
+  });
+
+  it('preserves source amount and indicates currency is not documented when currency is missing', () => {
+    const missingCurrencyPlan: PublicPricingPlan[] = [
+      {
+        product_slug: 'tool-no-curr',
+        plan_name: 'Plan Without Currency',
+        listed_price: 49,
+        currency: null,
+        billing_interval: 'month',
+        billing_basis: 'user',
+        pricing_status: 'Publicly listed',
+      },
+    ];
+
+    render(<ProductPricingMatrix plans={missingCurrencyPlan} />);
+
+    // Preserves numerical amount
+    expect(screen.getByText('49')).toBeDefined();
+    // Indicates currency is not documented
+    expect(screen.getByText('(currency not documented)')).toBeDefined();
+    // Preserves interval and basis suffix
+    expect(screen.getByText('/ user / month')).toBeDefined();
+  });
+
+  it('preserves billing interval and billing basis independently', () => {
+    const intervalOnlyPlan: PublicPricingPlan[] = [
+      {
+        product_slug: 'tool-interval',
+        plan_name: 'Annual Flat Plan',
+        listed_price: 120,
+        currency: 'USD',
+        billing_interval: 'year',
+        // billing_basis omitted
+      },
+    ];
+
+    const { rerender } = render(<ProductPricingMatrix plans={intervalOnlyPlan} />);
+    expect(screen.getByText('$120')).toBeDefined();
+    expect(screen.getByText('/ year')).toBeDefined();
+
+    const basisOnlyPlan: PublicPricingPlan[] = [
+      {
+        product_slug: 'tool-basis',
+        plan_name: 'Per Seat License',
+        listed_price: 50,
+        currency: 'USD',
+        billing_basis: 'seat',
+        // billing_interval omitted
+      },
+    ];
+
+    rerender(<ProductPricingMatrix plans={basisOnlyPlan} />);
+    expect(screen.getByText('$50')).toBeDefined();
+    expect(screen.getByText('/ seat')).toBeDefined();
   });
 });

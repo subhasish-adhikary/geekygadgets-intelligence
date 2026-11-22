@@ -39,8 +39,9 @@ export function ProductPricingMatrix({ plans }: ProductPricingMatrixProps) {
           const isNumeric = typeof plan.listed_price === 'number' && plan.listed_price !== null;
           const isFree = isNumeric && plan.listed_price === 0;
           const isPaid = isNumeric && (plan.listed_price as number) > 0;
+          const hasCurrency = typeof plan.currency === 'string' && plan.currency.trim().length > 0;
 
-          // Billing suffix: e.g. "user / month"
+          // Billing suffix: preserve interval and basis independently
           const suffixParts: string[] = [];
           if (plan.billing_basis?.trim()) {
             suffixParts.push(plan.billing_basis.trim());
@@ -73,10 +74,21 @@ export function ProductPricingMatrix({ plans }: ProductPricingMatrixProps) {
                     <span className="text-2xl font-bold text-foreground">Free</span>
                   ) : isPaid ? (
                     <div className="flex flex-wrap items-baseline gap-1">
-                      <span className="text-2xl font-bold text-foreground">
-                        {formatCurrency(plan.currency)}
-                        {plan.listed_price!.toLocaleString('en-US')}
-                      </span>
+                      {hasCurrency ? (
+                        <span className="text-2xl font-bold text-foreground">
+                          {formatCurrency(plan.currency)}
+                          {plan.listed_price!.toLocaleString('en-US')}
+                        </span>
+                      ) : (
+                        <span className="flex flex-wrap items-baseline gap-1">
+                          <span className="text-2xl font-bold text-foreground">
+                            {plan.listed_price!.toLocaleString('en-US')}
+                          </span>
+                          <span className="text-xs font-normal text-muted-foreground">
+                            (currency not documented)
+                          </span>
+                        </span>
+                      )}
                       {billingSuffix && (
                         <span className="text-xs text-muted-foreground">
                           / {billingSuffix}
@@ -131,7 +143,8 @@ export function ProductPricingMatrix({ plans }: ProductPricingMatrixProps) {
                 {/* Tax Treatment */}
                 {plan.tax_treatment?.trim() && (
                   <div className="text-[11px] text-muted-foreground">
-                    {plan.tax_treatment}
+                    <span className="font-medium text-foreground">Tax treatment: </span>
+                    <span>{plan.tax_treatment}</span>
                   </div>
                 )}
               </CardContent>

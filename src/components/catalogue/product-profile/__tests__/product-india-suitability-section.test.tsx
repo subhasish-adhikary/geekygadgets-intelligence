@@ -15,7 +15,7 @@ describe('ProductIndiaSuitabilitySection Component', () => {
     ).toBeDefined();
   });
 
-  it('renders confirmed operational attributes with verified badges', () => {
+  it('renders confirmed operational attributes with verified badges and factual descriptions', () => {
     const suitability: PublicIndiaSuitability = {
       product_slug: 'freshsales',
       inr_billing_status: 'confirmed',
@@ -34,14 +34,20 @@ describe('ProductIndiaSuitabilitySection Component', () => {
 
     expect(screen.getByText('Supported')).toBeDefined();
     expect(screen.getByText('Available')).toBeDefined();
+    expect(screen.getByText('INR billing is documented as supported.')).toBeDefined();
+    expect(screen.getByText('GST invoice availability is documented as available.')).toBeDefined();
     expect(screen.getByText('Freshworks Technologies India Pvt. Ltd.')).toBeDefined();
     expect(screen.getByText('India / APAC (24x5 IST)')).toBeDefined();
     expect(screen.getByText('Verified pan-India B2B coverage')).toBeDefined();
     expect(screen.getByText('AWS Mumbai (ap-south-1)')).toBeDefined();
     expect(screen.getByText('Direct Indian Legal Entity')).toBeDefined();
+
+    // Verify absence of unverified operational assertions
+    expect(screen.queryByText(/native inr pricing and invoicing/i)).toBeNull();
+    expect(screen.queryByText(/gstin recognition/i)).toBeNull();
   });
 
-  it('renders not_supported status accurately without treating it as confirmed or unknown', () => {
+  it('renders not_supported status accurately without inferring foreign-currency processing or tax restrictions', () => {
     const suitability: PublicIndiaSuitability = {
       product_slug: 'foreign-tool',
       inr_billing_status: 'not_supported',
@@ -54,9 +60,15 @@ describe('ProductIndiaSuitabilitySection Component', () => {
 
     expect(screen.getByText('Not supported')).toBeDefined();
     expect(screen.getByText('Not available')).toBeDefined();
+    expect(screen.getByText('INR billing is documented as not supported.')).toBeDefined();
+    expect(screen.getByText('GST invoices are documented as not available.')).toBeDefined();
+
+    // Must NOT infer foreign-currency processing or subscription invoice bans
+    expect(screen.queryByText(/foreign currency/i)).toBeNull();
+    expect(screen.queryByText(/subscriptions/i)).toBeNull();
   });
 
-  it('resolves contradictory enum and boolean data to Unknown', () => {
+  it('resolves contradictory enum and boolean data to Unknown with neutral descriptions', () => {
     const suitability: PublicIndiaSuitability = {
       product_slug: 'contradictory-tool',
       inr_billing_status: 'confirmed',
@@ -70,6 +82,8 @@ describe('ProductIndiaSuitabilitySection Component', () => {
     // Both should display Unknown
     const unknownBadges = screen.getAllByText('Unknown');
     expect(unknownBadges.length).toBe(2);
+    expect(screen.getByText('INR billing support is not documented or unverified.')).toBeDefined();
+    expect(screen.getByText('GST invoice availability is not documented or unverified.')).toBeDefined();
   });
 
   it('renders "Not documented" for missing string fields without fabricating facts like "Global only"', () => {

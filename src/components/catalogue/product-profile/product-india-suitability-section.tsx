@@ -127,10 +127,10 @@ export function ProductIndiaSuitabilitySection({
           </CardHeader>
           <CardContent className="p-4 pt-1 text-xs text-muted-foreground">
             {inrStatus === 'confirmed'
-              ? 'Native INR pricing and invoicing available for Indian accounts.'
+              ? 'INR billing is documented as supported.'
               : inrStatus === 'not_supported'
-              ? 'Billing processed in foreign currency without native INR support.'
-              : 'INR billing capability is unverified or not documented.'}
+              ? 'INR billing is documented as not supported.'
+              : 'INR billing support is not documented or unverified.'}
           </CardContent>
         </Card>
 
@@ -152,10 +152,10 @@ export function ProductIndiaSuitabilitySection({
           </CardHeader>
           <CardContent className="p-4 pt-1 text-xs text-muted-foreground">
             {gstStatus === 'confirmed'
-              ? 'GST-compliant tax invoices provided with buyer GSTIN recognition.'
+              ? 'GST invoice availability is documented as available.'
               : gstStatus === 'not_supported'
-              ? 'GST tax invoices are not issued for subscriptions.'
-              : 'GST invoice availability is unverified or not documented.'}
+              ? 'GST invoices are documented as not available.'
+              : 'GST invoice availability is not documented or unverified.'}
           </CardContent>
         </Card>
 
