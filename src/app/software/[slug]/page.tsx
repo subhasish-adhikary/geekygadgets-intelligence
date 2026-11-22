@@ -1,9 +1,16 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { PageContainer } from '@/components/layout/page-container';
-import { getPublishedProductBySlug, getPublishedVendorBySlug } from '@/lib/data/catalogue';
+import {
+  getPublishedProductBySlug,
+  getPublishedVendorBySlug,
+  getPublishedPricingPlans,
+  getPublishedIndiaSuitability,
+} from '@/lib/data/catalogue';
 import { ProductProfileHero } from '@/components/catalogue/product-profile/product-profile-hero';
 import { ProductOverviewSection } from '@/components/catalogue/product-profile/product-overview-section';
+import { ProductPricingMatrix } from '@/components/catalogue/product-profile/product-pricing-matrix';
+import { ProductIndiaSuitabilitySection } from '@/components/catalogue/product-profile/product-india-suitability-section';
 
 interface ProductProfilePageProps {
   params: Promise<{
@@ -45,12 +52,17 @@ export default async function ProductProfilePage({
     ? getPublishedVendorBySlug(product.vendor_slug)
     : null;
 
+  const pricingPlans = getPublishedPricingPlans(product.slug);
+  const indiaSuitability = getPublishedIndiaSuitability(product.slug);
+
   return (
     <div className="py-8 md:py-12">
       <PageContainer>
         <article className="space-y-10">
           <ProductProfileHero product={product} vendor={vendor} />
           <ProductOverviewSection product={product} />
+          <ProductPricingMatrix plans={pricingPlans} />
+          <ProductIndiaSuitabilitySection suitability={indiaSuitability} />
         </article>
       </PageContainer>
     </div>

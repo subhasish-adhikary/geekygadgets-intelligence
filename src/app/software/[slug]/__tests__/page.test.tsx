@@ -156,6 +156,25 @@ describe('Software Product Profile Route Guarding & Metadata (/software/[slug])'
         website_url: 'https://www.freshworks.com',
         hq_country: 'India',
       });
+      vi.spyOn(catalogueData, 'getPublishedPricingPlans').mockReturnValue([
+        {
+          product_slug: 'freshsales-crm-test',
+          plan_name: 'Growth',
+          listed_price: 15,
+          currency: 'USD',
+          billing_interval: 'month',
+          billing_basis: 'user',
+          pricing_status: 'Publicly listed',
+        },
+      ]);
+      vi.spyOn(catalogueData, 'getPublishedIndiaSuitability').mockReturnValue({
+        product_slug: 'freshsales-crm-test',
+        inr_billing_status: 'confirmed',
+        inr_billing_supported: true,
+        gst_invoice_status: 'confirmed',
+        gst_invoice_supported: true,
+        legal_contracting_entity: 'Freshworks Technologies India Pvt. Ltd.',
+      });
 
       const pageJsx = await ProductProfilePage({
         params: Promise.resolve({ slug: 'freshsales-crm-test' }),
@@ -175,6 +194,11 @@ describe('Software Product Profile Route Guarding & Metadata (/software/[slug])'
       expect(screen.getByText('Deal Tracking')).toBeDefined();
       expect(screen.getByText('SMB')).toBeDefined();
       expect(screen.getByText('Mid-Market')).toBeDefined();
+      expect(screen.getByRole('heading', { level: 2, name: 'Pricing Plans' })).toBeDefined();
+      expect(screen.getByText('Growth')).toBeDefined();
+      expect(screen.getByText('$15')).toBeDefined();
+      expect(screen.getByRole('heading', { level: 2, name: 'India Market Suitability' })).toBeDefined();
+      expect(screen.getByText('Freshworks Technologies India Pvt. Ltd.')).toBeDefined();
       expect(screen.getByRole('link', { name: /Back to Software Catalogue/i })).toBeDefined();
     });
   });
