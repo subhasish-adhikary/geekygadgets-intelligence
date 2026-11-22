@@ -1,0 +1,199 @@
+import * as React from 'react';
+import Link from 'next/link';
+import {
+  ArrowLeft,
+  Building2,
+  ExternalLink,
+  Layers,
+  Code2,
+  CheckCircle2,
+  CreditCard,
+  Ban,
+  HelpCircle,
+} from 'lucide-react';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import type { PublicProduct, PublicVendor } from '@/types/catalogue';
+
+export interface ProductProfileHeroProps {
+  product: PublicProduct;
+  vendor?: PublicVendor | null;
+}
+
+export function ProductProfileHero({ product, vendor }: ProductProfileHeroProps) {
+  // Determine API status presentation
+  const renderApiBadge = () => {
+    if (product.api_status === 'Private / Partner API only') {
+      return (
+        <Badge variant="outline" className="gap-1 font-normal text-muted-foreground">
+          <Code2 className="h-3 w-3" />
+          <span>Partner API Only</span>
+        </Badge>
+      );
+    }
+    if (product.api_status === 'No API / Undocumented' || product.api_available === false) {
+      return (
+        <Badge variant="outline" className="gap-1 font-normal text-muted-foreground">
+          <Ban className="h-3 w-3" />
+          <span>No Public API</span>
+        </Badge>
+      );
+    }
+    if (product.api_status === 'Documented Public API' || product.api_available === true) {
+      return (
+        <Badge
+          variant="secondary"
+          className="gap-1 font-normal border-emerald-500/20 bg-emerald-500/10 text-emerald-800 dark:text-emerald-300"
+        >
+          <Code2 className="h-3 w-3" />
+          <span>Public API Documented</span>
+        </Badge>
+      );
+    }
+    return null;
+  };
+
+  // Determine Free Trial status presentation
+  const renderTrialBadge = () => {
+    if (product.trial_status === 'Credit Card Required Trial') {
+      return (
+        <Badge
+          variant="outline"
+          className="gap-1 font-normal border-amber-500/30 text-amber-800 dark:text-amber-300"
+        >
+          <CreditCard className="h-3 w-3" />
+          <span>Trial (Credit Card Required)</span>
+        </Badge>
+      );
+    }
+    if (product.trial_status === 'No Trial' || product.free_trial_available === false) {
+      return (
+        <Badge variant="outline" className="gap-1 font-normal text-muted-foreground">
+          <span>No Free Trial</span>
+        </Badge>
+      );
+    }
+    if (product.trial_status === 'Free Trial Available' || product.free_trial_available === true) {
+      return (
+        <Badge variant="secondary" className="gap-1 font-normal">
+          <span>Free Trial Available</span>
+        </Badge>
+      );
+    }
+    if (product.trial_status === 'Unknown') {
+      return (
+        <Badge variant="outline" className="gap-1 font-normal text-muted-foreground">
+          <HelpCircle className="h-3 w-3" />
+          <span>Trial Status Unknown</span>
+        </Badge>
+      );
+    }
+    return null;
+  };
+
+  return (
+    <header className="space-y-6">
+      {/* Back to Catalogue Link */}
+      <div>
+        <Button
+          asChild
+          variant="ghost"
+          size="sm"
+          className="gap-1.5 text-muted-foreground hover:text-foreground -ml-2.5"
+        >
+          <Link href="/software">
+            <ArrowLeft className="h-4 w-4" />
+            Back to Software Catalogue
+          </Link>
+        </Button>
+      </div>
+
+      {/* Main Hero Card */}
+      <div className="rounded-lg border border-border bg-card p-6 shadow-sm sm:p-8 space-y-6">
+        {/* Top Meta Row: Category & Vendor */}
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center gap-2 text-xs">
+            <Badge variant="outline" className="font-medium text-foreground">
+              {product.category}
+            </Badge>
+
+            {vendor && (
+              <span className="flex items-center gap-1.5 text-muted-foreground">
+                <Building2 className="h-3.5 w-3.5" />
+                {vendor.website_url ? (
+                  <a
+                    href={vendor.website_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-medium text-foreground hover:underline inline-flex items-center gap-1"
+                  >
+                    {vendor.name}
+                    <ExternalLink className="h-3 w-3 text-muted-foreground" />
+                  </a>
+                ) : (
+                  <span className="font-medium text-foreground">{vendor.name}</span>
+                )}
+                {vendor.hq_country && (
+                  <span className="text-muted-foreground">({vendor.hq_country})</span>
+                )}
+              </span>
+            )}
+          </div>
+
+          {/* External Product Website Link */}
+          {product.product_url && (
+            <Button asChild variant="outline" size="sm" className="gap-1.5">
+              <a
+                href={product.product_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Visit official website for ${product.name}`}
+              >
+                <span>Visit Official Website</span>
+                <ExternalLink className="h-3.5 w-3.5" />
+              </a>
+            </Button>
+          )}
+        </div>
+
+        {/* Product Title */}
+        <div className="space-y-2">
+          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-foreground">
+            {product.name}
+          </h1>
+          <p className="text-base text-muted-foreground leading-relaxed max-w-3xl">
+            {product.description}
+          </p>
+        </div>
+
+        {/* Operational Attributes & Status Badges */}
+        <div className="pt-2 border-t border-border/60 flex flex-wrap items-center gap-2 text-xs">
+          {/* Deployment Type */}
+          {product.deployment_type && (
+            <Badge variant="secondary" className="gap-1 font-normal">
+              <Layers className="h-3 w-3 text-muted-foreground" />
+              <span>{product.deployment_type}</span>
+            </Badge>
+          )}
+
+          {/* API Status */}
+          {renderApiBadge()}
+
+          {/* Free Plan Availability */}
+          {product.free_plan_available === true && (
+            <Badge
+              variant="secondary"
+              className="gap-1 font-normal border-emerald-500/20 bg-emerald-500/10 text-emerald-800 dark:text-emerald-300"
+            >
+              <CheckCircle2 className="h-3 w-3" />
+              <span>Free Plan Available</span>
+            </Badge>
+          )}
+
+          {/* Trial Status */}
+          {renderTrialBadge()}
+        </div>
+      </div>
+    </header>
+  );
+}
