@@ -1,0 +1,168 @@
+import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { render, screen } from '@testing-library/react';
+import { notFound } from 'next/navigation';
+import ProductProfilePage, { generateMetadata } from '../page';
+import * as catalogueData from '@/lib/data/catalogue';
+import type { PublicProduct } from '@/types/catalogue';
+
+vi.mock('next/navigation', async () => {
+  const actual = await vi.importActual<typeof import('next/navigation')>('next/navigation');
+  return {
+    ...actual,
+    notFound: vi.fn(() => {
+      const error = new Error('NEXT_HTTP_ERROR_FALLBACK;404');
+      (error as unknown as { digest: string }).digest = 'NEXT_HTTP_ERROR_FALLBACK;404';
+      throw error;
+    }),
+  };
+});
+
+describe('Software Product Profile Route Guarding & Metadata (/software/[slug])', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
+
+  const UNPUBLISHED_TEST_IDENTIFIERS = [
+    // 1. Random nonexistent slugs
+    { label: 'random nonexistent slug 1', slug: 'nonexistent-software-tool' },
+    { label: 'random nonexistent slug 2', slug: 'random-tool-404' },
+    { label: 'random nonexistent slug 3', slug: 'fake-gtm-product-xyz' },
+
+    // 2. Candidate IDs from the 30-product candidate universe
+    { label: 'candidate ID: CRM (HubSpot)', slug: 'cand_crm_001' },
+    { label: 'candidate ID: CRM (Freshsales)', slug: 'cand_crm_003' },
+    { label: 'candidate ID: Prospecting (Clay)', slug: 'cand_pro_002' },
+    { label: 'candidate ID: Sales Engagement (Instantly)', slug: 'cand_out_002' },
+    { label: 'candidate ID: Marketing Automation (Brevo)', slug: 'cand_mkt_003' },
+    { label: 'candidate ID: Workflow Automation (Pabbly)', slug: 'cand_wrk_004' },
+    { label: 'candidate ID: Analytics (PostHog)', slug: 'cand_ana_001' },
+    { label: 'candidate ID: Analytics (Mixpanel)', slug: 'cand_ana_002' },
+
+    // 3. Known candidate slugs (approved universe, currently zero clearance)
+    { label: 'known slug: freshsales', slug: 'freshsales' },
+    { label: 'known slug: clay', slug: 'clay' },
+    { label: 'known slug: instantly', slug: 'instantly' },
+    { label: 'known slug: pabbly-connect', slug: 'pabbly-connect' },
+    { label: 'known slug: mixpanel', slug: 'mixpanel' },
+    { label: 'known slug: posthog', slug: 'posthog' },
+    { label: 'known slug: hubspot', slug: 'hubspot' },
+    { label: 'known slug: zoho-crm', slug: 'zoho-crm' },
+    { label: 'known slug: apollo-io', slug: 'apollo-io' },
+    { label: 'known slug: brevo', slug: 'brevo' },
+
+    // 4. Pilot-only products (strictly desk research, outside 30-product universe)
+    { label: 'pilot product: Mautic', slug: 'mautic' },
+    { label: 'pilot product: Activepieces', slug: 'activepieces' },
+    { label: 'pilot product: EspoCRM', slug: 'espocrm' },
+    { label: 'pilot product: Umami', slug: 'umami' },
+
+    // 5. Internal research IDs and repository artifacts
+    { label: 'internal product ID: prod_freshsales', slug: 'prod_freshsales' },
+    { label: 'internal product ID: prod_clay', slug: 'prod_clay' },
+    { label: 'internal product ID: prod_instantly', slug: 'prod_instantly' },
+    { label: 'internal product ID: prod_mixpanel', slug: 'prod_mixpanel' },
+    { label: 'internal product ID: prod_posthog', slug: 'prod_posthog' },
+    { label: 'internal vendor ID: ven_freshworks', slug: 'ven_freshworks' },
+    { label: 'internal vendor ID: ven_posthog', slug: 'ven_posthog' },
+    { label: 'internal source ID: src_posthog_pricing', slug: 'src_posthog_pricing' },
+    { label: 'internal source ID: src_mautic_org', slug: 'src_mautic_org' },
+
+    // 6. Malformed, injection, or edge-case strings
+    { label: 'script tag injection', slug: '<script>alert(1)</script>' },
+    { label: 'directory traversal attempt', slug: '../../software' },
+    { label: 'prototype pollution key', slug: '__proto__' },
+    { label: 'whitespace string', slug: '   ' },
+    { label: 'literal string null', slug: 'null' },
+    { label: 'literal string undefined', slug: 'undefined' },
+  ];
+
+  describe('Route-Level 404 Enforcement (Default Zero-Clearance Baseline)', () => {
+    UNPUBLISHED_TEST_IDENTIFIERS.forEach(({ label, slug }) => {
+      it(`invokes notFound() for ${label} ("${slug}")`, async () => {
+        const pagePromise = ProductProfilePage({
+          params: Promise.resolve({ slug }),
+        });
+
+        // Calling notFound() in Next.js throws an error with NEXT_HTTP_ERROR_FALLBACK;404
+        await expect(pagePromise).rejects.toThrow('NEXT_HTTP_ERROR_FALLBACK;404');
+        expect(notFound).toHaveBeenCalled();
+      });
+    });
+  });
+
+  describe('Metadata Isolation & Zero-Leakage (Default Zero-Clearance Baseline)', () => {
+    UNPUBLISHED_TEST_IDENTIFIERS.forEach(({ label, slug }) => {
+      it(`returns generic non-reflective metadata for ${label} ("${slug}")`, async () => {
+        const metadata = await generateMetadata({
+          params: Promise.resolve({ slug }),
+        });
+
+        // 1. Generic, constant fallback values
+        expect(metadata.title).toBe('Product Not Found | GeekyGadgets Intelligence');
+        expect(metadata.description).toBe(
+          'The requested software product profile is not available or has not been published.'
+        );
+
+        // 2. Strict non-reflection: slug must never appear in title or description
+        if (slug.trim().length > 0) {
+          expect(metadata.title).not.toContain(slug);
+          expect(metadata.description).not.toContain(slug);
+        }
+
+        // 3. No leakage of candidate IDs or internal research prefixes
+        expect(metadata.title).not.toContain('cand_');
+        expect(metadata.title).not.toContain('prod_');
+        expect(metadata.title).not.toContain('ven_');
+        expect(metadata.description).not.toContain('cand_');
+      });
+    });
+  });
+
+  describe('Authorized Published Product Behavior (Isolated Cleared Harness)', () => {
+    const syntheticClearedProduct: PublicProduct = {
+      name: 'Freshsales CRM',
+      slug: 'freshsales-crm-test',
+      category: 'CRM and Revenue Operations',
+      description: 'AI-powered CRM platform evaluated for Indian B2B sales teams.',
+      vendor_slug: 'freshworks',
+      product_url: 'https://www.freshworks.com/crm/sales/',
+      primary_use_cases: ['Lead Management', 'Deal Tracking'],
+      target_customer_segments: ['SMB', 'Mid-Market'],
+      deployment_type: 'Cloud / SaaS',
+      api_status: 'Documented Public API',
+      api_available: true,
+      trial_status: 'Free Trial Available',
+      free_trial_available: true,
+      free_plan_available: true,
+    };
+
+    it('generates product-specific metadata when product has affirmative Layer 4 clearance', async () => {
+      vi.spyOn(catalogueData, 'getPublishedProductBySlug').mockReturnValue(syntheticClearedProduct);
+
+      const metadata = await generateMetadata({
+        params: Promise.resolve({ slug: 'freshsales-crm-test' }),
+      });
+
+      expect(metadata.title).toBe('Freshsales CRM | GeekyGadgets Intelligence');
+      expect(metadata.description).toBe(syntheticClearedProduct.description);
+      expect(notFound).not.toHaveBeenCalled();
+    });
+
+    it('renders heading and container without calling notFound() when product is cleared', async () => {
+      vi.spyOn(catalogueData, 'getPublishedProductBySlug').mockReturnValue(syntheticClearedProduct);
+
+      const pageJsx = await ProductProfilePage({
+        params: Promise.resolve({ slug: 'freshsales-crm-test' }),
+      });
+
+      expect(notFound).not.toHaveBeenCalled();
+
+      render(pageJsx);
+
+      expect(screen.getByRole('heading', { level: 1, name: 'Freshsales CRM' })).toBeDefined();
+      expect(screen.getByText('CRM and Revenue Operations')).toBeDefined();
+      expect(screen.getByText(syntheticClearedProduct.description)).toBeDefined();
+      expect(screen.getByRole('link', { name: /Back to Software Catalogue/i })).toBeDefined();
+    });
+  });
+});
