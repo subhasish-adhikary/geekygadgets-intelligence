@@ -2,7 +2,7 @@
 
 **Document:** `docs/SOURCE_REGISTER.md`  
 **Phase:** Phase 1 & Phase 2: Public-Source-First Research Foundation & Phase 2 Source Permission Assessment  
-**Version:** 1.4.4 (Publication Rights Pilot Preliminary Hostname Assessments Added in Section 8)  
+**Version:** 1.4.5 (Reconciled Six-Dimension Model with Seven Assessed Operational Fields in Section 8)  
 **Date Evaluated:** 14 November 2026  
 **Date Updated:** 22 November 2026  
 **Status:** Active / Phase 2 Preparation Underway (30-Product Universe Assessed; Brevo Retained Gated Pending Terms Verification; Factors Legacy Docs Unknown)  
@@ -2101,7 +2101,7 @@ An approved API or syndication feed does not grant permission for general websit
 
 > **Universe Governance Boundary:** The five hostnames evaluated below (`mautic.org`, `docs.mautic.org`, `activepieces.com`, `espocrm.com`, and `umami.is`) are assessed exclusively as an independent, preliminary research pilot (`docs/RESEARCH_PUBLICATION_RIGHTS_PILOT.md`). They are **not** part of the base 78-hostname Source Register (Section 6) and do **not** add products to the approved 30-product candidate universe (`posthog.com` is already registered in Section 6 as Row 62).
 > 
-> **Operational Principle:** Permission is evaluated across the platform's multi-dimension model. No permission is inferred from public accessibility, robots.txt permissiveness, or open-source software licensing.
+> **Operational Principle:** Permission is evaluated across the platform's canonical Six-Dimension Permission Model (assessing seven operational fields by distinguishing Human Viewing and Manual Recording within Dimension 1: Manual Research). No permission is inferred from public accessibility, robots.txt permissiveness, or open-source software licensing.
 
 ### 8.1 Preliminary Hostname Assessments
 

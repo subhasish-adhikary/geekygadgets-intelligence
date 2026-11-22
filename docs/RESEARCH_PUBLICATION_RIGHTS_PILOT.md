@@ -23,7 +23,7 @@ The purpose of this research pilot is to establish source-grounded legal and gov
 1. The legal distinction between open-source software code execution rights and public content/brand rights.
 2. The enforceability of website terms, contractual covenants, and potential database rights against factual pricing data.
 3. The exact boundaries between potential factual reuse (Layer 3 editorial synthesis) and actual publication authorization (Layer 4 governance manifest clearance).
-4. The preliminary multi-dimension source permission assessments for pilot hostnames outside the base Source Register.
+4. The preliminary source permission assessments for pilot hostnames outside the base Source Register under the canonical six-dimension model.
 5. The verified technical, pricing, and operational profiles for five open-source and open-core GTM products.
 
 ### 1.2 The Five Independent Rights Dimensions
@@ -65,7 +65,7 @@ In strict adherence to `docs/PHASE_3B_PUBLICATION_ELIGIBILITY_PREFLIGHT.md` (Sec
 └────────────────────────────────────────────────────────────────────────┘
 ```
 
-- **Layer 1: Source Permission (Hostname Level):** Evaluates whether the originating website allows viewing, automated recording, and commercial republication (Dimension 6).
+- **Layer 1: Source Permission (Hostname Level):** Evaluates whether the originating website allows viewing, manual recording, and commercial republication (Dimension 6).
 - **Layer 2: Factual Provenance (Record Level):** Confirms that raw facts are verified against primary documentation.
 - **Layer 3: Editorial Synthesis (Content Level):** Determines whether an attribute can be expressed in original, non-infringing analytical language without copying protected expression. *This is an internal content-creation control; it does not confer legal authorization or override source terms.*
 - **Layer 4: Explicit Publication Authorization (Governance Level):** An affirmative clearance in `src/config/catalogue_governance.json` approving an exact field for public display.
@@ -88,21 +88,22 @@ This pilot reassesses pricing republication under a strict legal standard:
    - *Assessment:* While simple HTML pricing tables may not satisfy the "substantial investment" threshold in obtaining/verifying data, EU database rights remain a **potential legal risk** that must be evaluated rather than casually dismissed.
 3. **Platform Source Register Alignment:** Factual pricing data derived from commercial hostnames where commercial republication has not been affirmatively permitted must remain **`internal_only`** until affirmative commercial clearance or formal legal review is executed.
 
-### 1.5 Source Register Reconciliation & Seven Operational Dimensions
+### 1.5 Source Register Reconciliation & Six-Dimension Permission Model
 
 The research document distinguishes existing base Source Register decisions from pilot-only preliminary assessments:
 
 - **Base Source Register (Section 6):** Contains exactly **78 registered hostnames** tied to the approved 30-product candidate universe. Of the five pilot products, **only `posthog.com`** is registered in the base register (Category A, Row 62, Dimension 6: `Restricted`).
 - **Pilot Hostnames Outside Base Register:** `mautic.org`, `docs.mautic.org`, `activepieces.com`, `espocrm.com`, and `umami.is` are **not** registered in the base 78-hostname Section 6 register. They are evaluated as **independent preliminary pilot assessments** (documented in Section 8 of `docs/SOURCE_REGISTER.md` without expanding the approved 30-product universe).
 
-To prevent collapsing disparate permissions into a single approval, every source is evaluated across seven distinct operational dimensions:
-1. **Human Viewing:** Visual inspection of public pages using a standard browser.
-2. **Manual Recording:** Factual note-taking and manual recording of attributes.
-3. **Public API Access:** Programmatic query access via documented official API endpoints.
-4. **Automated Monitoring:** Lightweight HTTP polling for change detection.
-5. **Automated Extraction:** Automated DOM parsing or bulk web scraping.
-6. **Factual Storage:** Internal storage of factual data points in the repository.
-7. **Commercial Republication:** Public display of synthesized research findings.
+To prevent collapsing disparate permissions into a single approval, every source is evaluated under the repository's canonical **Six-Dimension Permission Model** across **seven separately assessed operational fields** (with Dimension 1, Manual Research, distinguishing two distinct operational subactivities):
+- **Dimension 1: Manual Research**
+  - *Field 1: Human Viewing:* Visual inspection and reading of publicly accessible pages without automated tooling.
+  - *Field 2: Manual Recording:* Factual note-taking, manual transcription, and capturing information.
+- **Dimension 2 (Field 3): Public API Access:** Programmatic query access via documented, official vendor API endpoints.
+- **Dimension 3 (Field 4): Automated Monitoring:** Lightweight HTTP HEAD/GET polling of specific URLs for change detection.
+- **Dimension 4 (Field 5): Automated Extraction:** Automated DOM parsing and bulk data scraping of web pages.
+- **Dimension 5 (Field 6): Factual Storage:** Storing factual data points (prices, features, dates) in the research repository.
+- **Dimension 6 (Field 7): Commercial Republication:** Publishing synthesized comparisons and research reports derived from factual findings.
 
 > **Operational Principle:** Permission is never inferred from public accessibility, robots.txt permissiveness, or open-source software licensing.
 
@@ -146,10 +147,13 @@ To prevent collapsing disparate permissions into a single approval, every source
 2. **Documentation Content Licence:** **Apache License 2.0** (`github.com/mautic/user-documentation` and `docs.mautic.org`).
    - *Scope:* Documentation prose and guides are licensed under Apache 2.0. Content reuse is permitted provided that copyright notices, the Apache 2.0 license text, and required attribution notices are preserved.
 3. **Website & Marketing Content Rights:** **Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)** (`mautic.org`).
-   - *Scope:* The official `mautic.org` website places its text and written content under CC BY-SA 4.0. Commercial reproduction is allowed, but strictly conditioned on:
-     - Prominent attribution acknowledging Mautic contributors.
-     - Distribution of any derivative work or compilation under an identical ShareAlike license.
-   - *Downstream Risk:* Copying text directly would impose ShareAlike licensing obligations on consuming platform layers.
+   - *Scope:* The official `mautic.org` website places its written text and public web content under CC BY-SA 4.0. Legal and operational analysis requires distinguishing the exact rights and conditions under this license:
+     - **Reproduction of Licensed Material:** Verbatim copying and distribution of unmodified website text is legally permitted under CC BY-SA 4.0, conditioned on satisfying the license's attribution requirements. Unmodified reproduction does not trigger the ShareAlike clause.
+     - **Adaptation of Licensed Material:** Remixing, transforming, translating, or creating derivative works from the licensed prose constitutes an "Adaptation" (Adapted Material).
+     - **Attribution Requirements:** Under Section 3(a), any public sharing of licensed material or adaptations requires providing reasonable attribution: identification of creators/contributors, a copyright notice, a license notice, a disclaimer notice, and a URI or hyperlink to the licensed material and license text.
+     - **ShareAlike Requirements for Adaptations:** Under Section 3(b), if Adapted Material is produced and shared publicly, it must be licensed under CC BY-SA 4.0 or a compatible license. While mere compilation in an independent collective work does not subject separate works to ShareAlike, modifying and redistributing the prose itself triggers ShareAlike licensing obligations for that adaptation.
+     - **Independent Recording of Factual Information:** Factual attributes, technical specifications, supported protocols, and capability lists described on the website are non-protectable facts under copyright law. Extracting, storing, and expressing these facts in original, independent analytical prose does not constitute reproduction or adaptation of CC BY-SA 4.0 protected expression, and does not trigger attribution or ShareAlike obligations.
+     - **Conservative Operational Restriction:** To avoid legal ambiguity and eliminate disputes over whether synthesized text constitutes an adaptation, platform policy enforces a strict operational restriction prohibiting any copying or paraphrasing of `mautic.org` website prose. All product descriptions must be authored independently from raw factual specifications.
 4. **Pricing & Commercial Information Reuse:** **Factual Open Source / Independent Commercial Terms**.
    - *Scope:* The core software code is $0 (free download under GPLv3). Third-party managed hosting partner pricing is governed by the respective terms of each commercial host. Public display of commercial partner pricing is restricted under Dimension 6 and contractual limits.
 5. **Trademark, Logo & Brand Asset Permissions:** **Open Source Collective Trademark Policy**.
@@ -159,9 +163,12 @@ To prevent collapsing disparate permissions into a single approval, every source
      - **Licensed Logo & Promotional Use:** Displaying official Mautic logos, graphic badges, or brand marks for commercial or promotional purposes requires an affirmative license (either qualifying under specific community rules or granted via formal trademark application).
 
 #### F. Attribution & ShareAlike Obligations
-- If documentation prose from `docs.mautic.org` is utilized: Must include an explicit Apache 2.0 attribution notice and link to `http://www.apache.org/licenses/LICENSE-2.0`.
-- If website text from `mautic.org` is incorporated: Must attribute "Source: Mautic Project (CC BY-SA 4.0)" and ensure ShareAlike compliance.
-- *Recommended Platform Practice:* Avoid verbatim copying of website paragraphs. Synthesize all product capabilities into original, independent editorial language to avoid triggering ShareAlike licensing contamination on the platform.
+- **Documentation Prose (`docs.mautic.org`):** Governed by Apache 2.0. Any direct utilization of documentation prose requires retaining copyright notices, the Apache 2.0 license text, and explicit disclaimer notices.
+- **Website Content (`mautic.org`):** Governed by CC BY-SA 4.0.
+  - Verbatim reproduction of website text requires prominent Section 3(a) attribution ("Source: Mautic Project, licensed under CC BY-SA 4.0").
+  - Creating and sharing adaptations of website text requires licensing the derivative work under CC BY-SA 4.0 per Section 3(b).
+- **Independent Factual Synthesis:** Fact extraction and independent prose authoring do not trigger CC BY-SA 4.0 obligations, as facts and functional features are not copyrightable.
+- **Mandatory Platform Restriction:** To maintain strict separation and eliminate any potential copyright entanglement, researchers must not reproduce or adapt website text from `mautic.org`. All product capabilities and architecture summaries must be recorded as structured factual data points and authored in original, independent analytical prose.
 
 #### G. Pricing Observations
 - **Community Edition:** $0 (Free, open-source download under GPLv3).
@@ -254,23 +261,28 @@ Verified against official PostHog pricing documentation on **21 November 2026** 
 
 PostHog structures Product Analytics event billing into two distinct categories based on whether events create or maintain persistent Person Profiles:
 
-1. **Free Tier Allowance (Combined Usage):**
+1. **Combined Free Monthly Event Allowance:**
    - The first **1,000,000 monthly events are free ($0.00)** across anonymous and identified events **combined**.
+   - This 1M monthly free tier is a single combined allowance shared between both event types. Events count toward this single quota regardless of whether they are anonymous or identified.
 
 2. **Anonymous Events (Base Event Rate):**
    - *Definition:* Events that do not contain persistent user profile identifiers or merge user identities (e.g., anonymous marketing website traffic, pre-login activity, unauthenticated app telemetry).
-   - *Official Rate Tiers:*
-     - First 1M events/month: **Free ($0.00)**
-     - 1M – 2M events/month: **$0.0000500 per event** ($50 per 1M)
+   - *Volume-Based Rate Tiers:*
+     - First 1M events/month: **Covered under the combined 1M free allowance ($0.00)**. *(Important: This is not an additional or independent free allowance; anonymous events draw from the single shared 1M combined event pool).*
+     - 1M – 2M events/month (first 1M paid events): **$0.0000500 per event** ($50 per 1M)
      - 2M – 15M events/month: **$0.0000343 per event**
      - 15M – 50M events/month: **$0.0000295 per event**
      - 50M – 100M events/month: **$0.0000218 per event**
      - 100M – 250M events/month: **$0.0000150 per event**
      - 250M+ events/month: **$0.0000090 per event**
 
-3. **Identified Events (Person Profiles Overhead):**
+3. **Identified Events (Base Event Rate + Person Profiles Processing):**
    - *Definition:* Events associated with specific logged-in users via `identify()` calls or events setting custom person properties. Incurs additional computational and storage overhead for maintaining persistent person profiles, identity resolution, and cross-device property merging.
-   - *Pricing Status:* Official documentation (`what-you-pay-for-per-event`) states that identified events incur the base event fee plus an additional person-profile fee. In the absence of a fixed universal public rate schedule across contract tiers, the exact numerical person-profile add-on fee is recorded as **unverified in public marketing documentation** and kept internal.
+   - *Pricing Structure & Unverified Add-on Charge:*
+     - Identified events consume the same single combined 1M free allowance as anonymous events.
+     - Beyond the combined free allowance, identified events incur the base event rate (matching the volume tiers above) plus an additional charge for maintaining Person Profiles.
+     - Official documentation confirms the existence of this person-profile charge, but does not publish a universal fixed dollar rate across public marketing pages.
+     - Per repository governance standards, **do not estimate, model, or invent this charge**. It is recorded as **unverified in public marketing documentation**. All pricing data remains strictly `internal_only`.
 
 4. **Other Usage Products (Snapshot Date: 21–22 November 2026):**
    - *Session Replays:* First 5,000 recordings/month free; then tiered rates.
@@ -543,10 +555,24 @@ PostHog structures Product Analytics event billing into two distinct categories 
 - **European Regulatory Qualification:**
   - *Vendor-Asserted Architecture vs. Statutory Compliance:* Stating that Umami is universally compliant or inherently exempt from consent obligations is an unverified vendor marketing assertion, not an established legal determination.
   - *Regulatory Scrutiny on Cookieless Tracking:* Under European regulatory guidance (e.g., EDPB, CNIL) and court decisions (e.g., CJEU *Breyer*), unique identifiers generated via server-side IP hashing, user-agent fingerprints, or rotating cryptographic salts can still be legally classified as **pseudonymous personal data**. If an identifier allows distinguishing a specific terminal equipment or user across sessions, Article 5(3) of the ePrivacy Directive (transposed into EU Member State laws) or GDPR principles may still require user consent or legitimate interest balancing.
-- **India DPDP Act (2023) Commencement Chronology:**
-  - *Commencement Notification (13 November 2025):* The Ministry of Electronics and Information Technology (MeitY) issued a phased commencement notification on **13 November 2025**.
-  - *Current Status (as of 22 November 2026):* Core substantive provisions—including Section 3 (Application of Act), Section 4 (Grounds for Processing), Section 5 (Notice), Section 6 (Consent), Section 7 (Certain Legitimate Uses), and Sections 8–17 (Data Fiduciary obligations and Data Principal rights)—are scheduled to commence **18 months after notification, on 13 May 2027**.
-  - *Distinction:* As of the 22 November 2026 research date, administrative provisions and rulemaking powers have commenced, but substantive consent requirements and penalty provisions are future-effective obligations taking effect on 13 May 2027.
+- **India DPDP Act (2023) Phased Commencement Chronology:**
+  - *Controlling Source:* Official Gazette notification issued by the Ministry of Electronics and Information Technology (MeitY) on **13 November 2025** appointing dates for phased enforcement.
+  - *Tranche 1 (Immediate / 13 November 2025):* Administrative provisions, definitions, and rule-making powers (including establishment of the Data Protection Board of India) commenced immediately upon Gazette publication.
+  - *Tranche 2 (Intermediate One-Year Tranche — Effective 13 November 2026):*
+    - **Section 6(9):** Statutory provisions governing the registration, technical, operational, and financial qualifications of Consent Managers.
+    - **Section 27(1)(d):** Statutory powers of the Data Protection Board to direct Data Fiduciaries or Data Processors to adopt measures or take action (or call for information / conduct inquiries).
+    - These specific provisions took effect exactly one year following the notification, on **13 November 2026**.
+  - *Tranche 3 (18-Month Tranche — Effective 13 May 2027):*
+    - Core substantive compliance obligations, processing grounds, and data principal rights:
+      - Section 3 (Application of Act)
+      - Section 4 (Grounds for Processing)
+      - Section 5 (Notice)
+      - Section 6 (Consent, other than subsection (9))
+      - Section 7 (Certain Legitimate Uses)
+      - Sections 8–17 (General obligations of Data Fiduciaries, Additional obligations of Significant Data Fiduciaries, and Rights and duties of Data Principals)
+      - Associated penalties under the Schedule.
+    - These substantive provisions commence **18 months post-notification, on 13 May 2027**.
+  - *Distinction:* As of the 22 November 2026 research date, administrative provisions and the intermediate one-year tranche (Section 6(9) and Section 27(1)(d)) are in force, but the core substantive obligations (Sections 3–17 and Section 7) remain future-effective obligations taking effect on 13 May 2027. Do not generalize the commencement status across all provisions.
 
 #### G. Pricing Observations
 - **Community Edition:** $0 (Free, self-hosted under MIT License).
@@ -626,7 +652,11 @@ The table below contrasts the legal rights, canonical classifications, pricing r
 5. **Trademark Boundaries: Explicit Policy vs. Statutory Fair Use:**
    Only Mautic includes an explicit contractual nominative fair use clause with documented conditions. For other vendors, nominative use of wordmarks relies on statutory fair-use defense under jurisdiction-specific trademark law (e.g. Lanham Act § 43(a), EU Trademark Regulation Art. 14) and remains subject to legal review.
 6. **India DPDP Act (2023) Phased Implementation:**
-   Following the 13 November 2025 notification, core substantive data processing obligations (Sections 3–17 and Section 7) commence on 13 May 2027 (18 months post-notification). As of 22 November 2026, substantive consent and penalty provisions have not yet commenced.
+   Under the controlling MeitY Gazette notification of 13 November 2025:
+   - Immediate provisions (administrative and rulemaking) commenced on 13 November 2025.
+   - Intermediate one-year provisions—Section 6(9) (Consent Managers) and Section 27(1)(d) (Data Protection Board directions)—commenced on 13 November 2026.
+   - Core substantive data processing obligations (Sections 3–17 and Section 7) commence on 13 May 2027 (18 months post-notification).
+   As of 22 November 2026, substantive consent and fiduciary duty requirements are not yet enforceable, while administrative and intermediate tranches have commenced.
 7. **Strict Governance Separation:**
    Potential factual reuse (Layer 3 editorial synthesis) must never be conflated with publication authorization (Layer 4 governance manifest clearance). Exactly zero fields in this pilot are cleared for public display.
 
@@ -641,6 +671,6 @@ The table below contrasts the legal rights, canonical classifications, pricing r
 4. **Activepieces Documentation Licensing Ambiguity:**
    Does the root MIT license in the Activepieces GitHub repository legally cover markdown documentation prose within the repository, or does the absence of a distinct documentation license reserve literary copyright to Activepieces, Inc.?
 5. **Regulatory Status of Server-Side Cookieless Telemetry:**
-   Under evolving European data protection enforcement (e.g., CNIL guidance on cookieless analytics), does Umami's server-side hashing of IP addresses and user agents constitute processing of personal data requiring user consent under GDPR / ePrivacy Directive, and what will be the compliance posture when India's DPDPA substantive obligations take effect on 13 May 2027?
+   Under evolving European data protection enforcement (e.g., CNIL guidance on cookieless analytics), does Umami's server-side hashing of IP addresses and user agents constitute processing of personal data requiring user consent under GDPR / ePrivacy Directive, and what will be the compliance posture when India's DPDPA substantive obligations take effect on 13 May 2027 (following the intermediate commencement of Section 6(9) and Section 27(1)(d) on 13 November 2026)?
 6. **Verification Standards for Indian Enterprise Billing:**
    In the absence of dedicated Indian legal subsidiaries, under what conditions can a SaaS vendor be verified as supporting GST invoicing (e.g., through third-party Merchant of Record entities like Stripe, Paddle, or FastSpring), and how should unconfirmed payment routing be represented in public suitability cards?

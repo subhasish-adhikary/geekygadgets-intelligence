@@ -53,8 +53,8 @@
 ## B. Current Project Snapshot
 
 - **Current `main` Branch SHA:** `0d23841c19f7267b79f64d39ac8021513a9f44e5`
-- **Last Verified Update:** 22 November 2026, 22:00 IST (PR #24 Final Source & Legal Accuracy Remediation: added Section 8 pilot-only preliminary source assessments in docs/SOURCE_REGISTER.md distinguishing 7 operational dimensions; corrected EspoCRM Terms of Service URL to https://www.espocrm.com/tos/ and separated Extension License Agreement software context; corrected Activepieces Section 5.2 comparative testing provisions; corrected PostHog anonymous-event rate tiers against official billing documentation with first 1M free combined and unverified identified person-profile rates; qualified EU sui generis database rights under substantial investment thresholds; qualified Umami software/cloud commercial use vs website aggregation; updated India DPDP Act phased commencement timeline to 13 May 2027; clarified nominative fair use limits; 168 Vitest tests passed across 22 test files; all 235 regression tests passed; zero clearances baseline preserved in production governance manifest)
-- **Current Phase & Milestone:** Phase 3C Completed; Active Workstream: Publication Rights and Five-Product Desk Research Pilot (Branch `research/publication-rights-pilot`, PR #24 open)
+- **Last Verified Update:** 22 November 2026, 22:55 IST (PR #24 Final Independent Review Remediation: reconciled six-dimension permission model with seven assessed operational fields in `docs/SOURCE_REGISTER.md` and `docs/RESEARCH_PUBLICATION_RIGHTS_PILOT.md`; clarified Mautic CC BY-SA 4.0 distinctions covering reproduction, adaptation, attribution, ShareAlike scope, and independent factual recording while retaining conservative operational restrictions; added intermediate one-year DPDP Act commencement tranche [Section 6(9) and Section 27(1)(d) effective 13 November 2026] alongside 18-month substantive tranche [13 May 2027] per official Gazette notification; clarified PostHog 1M combined event allowance and ensured anonymous tiers are not presented as an additional independent free quota, recording person-profile charge as unverified without estimation; reconciled PROJECT_STATUS to record PR #24 implemented and awaiting review, current HEAD commit `e29875595dec2d95618151358caba1d6fba8e0ab`, CI run #188 [ID `45044711323`], 4 changed files in PR #24 including `docs/ROADMAP.md`, Phase 3C completed and merged, and Phase 3D not started awaiting explicit approval; 168 Vitest tests passed across 22 test files; all 235 regression tests passed; zero clearances baseline preserved in production governance manifest)
+- **Current Phase & Milestone:** Phase 3C Completed and Merged; Active Workstream: Publication Rights and Five-Product Desk Research Pilot (Branch `research/publication-rights-pilot`, PR #24 Implemented and Awaiting Review)
 - **Status Classification Legend:**
   - `Completed and merged` — Fully implemented, peer-reviewed, CI-passed, and merged into `main`.
   - `Implemented, awaiting review` — Fully coded, tested, CI-passed, and submitted via an open Pull Request.
@@ -81,19 +81,23 @@
   - Post-PR #19 Governance Reconciliation — `Completed and merged` (PR #20, commit `2ac31ad`)
   - Phase 3B: Secure Publication Pipeline, Data Normalization, Security Gates and Domain Typing — `Completed and merged` (PR #22, commit `0d235b8`)
   - Phase 3C: Software Catalogue Index (`/software`) — `Completed and merged` (PR #23, commit `0d23841`)
-  - Research Pilot: Publication Rights and Five-Product Desk Research — `In progress` (Branch `research/publication-rights-pilot`, deliverable `docs/RESEARCH_PUBLICATION_RIGHTS_PILOT.md`)
+  - Research Pilot: Publication Rights and Five-Product Desk Research — `Implemented, awaiting review` (PR #24, branch `research/publication-rights-pilot`, commit `e298755`, deliverable `docs/RESEARCH_PUBLICATION_RIGHTS_PILOT.md`, 4 changed files in PR including `docs/ROADMAP.md`, CI run #188 passed)
   - Phase 1 Exit Activities (Evidence Map, Practitioner Feedback, Concierge Validation) — `Planned`
   - Phase 2 Batch 4 Manual Profiles (2 conditional candidates: Lemlist, ActiveCampaign) — `Planned` (Pending Steering Committee Approval)
+  - Phase 3D: Product Profile Detail Page (`/software/[slug]`) — `Planned` (Not started; awaiting explicit approval)
 - **Active Branch & PR:**
   - Branch: `research/publication-rights-pilot`
-  - Pull Request: `docs(research): five-product publication rights and desk research pilot`
+  - Pull Request: [PR #24: docs(research): five-product publication rights and desk research pilot](https://github.com/subhasish-adhikary/geekygadgets-intelligence/pull/24)
+  - Current Expected HEAD: `e29875595dec2d95618151358caba1d6fba8e0ab`
   - Worktree Path: `C:\Users\subh9\Downloads\geekygadgets\geekygadgets-intelligence-publication-rights-pilot`
-  - Status: `In progress` (Documenting source rights, licensing boundaries, and desk research for Mautic, PostHog, Activepieces, EspoCRM, and Umami)
+  - Status: `Implemented, awaiting review` (PR #24 implemented and awaiting review; exactly 4 changed files in PR against `main`: `docs/PROJECT_STATUS.md`, `docs/RESEARCH_PUBLICATION_RIGHTS_PILOT.md`, `docs/ROADMAP.md`, and `docs/SOURCE_REGISTER.md`)
 - **Latest Verified CI & Deployment Status:**
   - Base commit on `main`: `0d23841c19f7267b79f64d39ac8021513a9f44e5` (PR #23 merge commit).
   - Production Deployment ID on `main`: `463gdBPyCqTEH5zykGb54Jbt3ZhU` (`SUCCESS`/`READY`), production URL: `https://geekygadgets-intelligence.vercel.app`.
-  - GitHub Actions CI workflow run on PR #23 merge: passed with `SUCCESS` in 1m14s (run ID `44921566471`, prior run #180 `44921290988`).
-  - Vercel Deployment ID on PR #23: `AyAGaLod2vHHoBqq7SEpE2fW5L2z` (`SUCCESS`/`Ready`, prior `2vetmoFQNf5xKjetJpVKQvpyJdSL`, `FeqibrccftjEyFV7531BDXZLudRj`, `DLnLwoBqNiuK1fs1Cf7dXZFWLkXY`).
+  - GitHub Actions CI workflow run on PR #24: Run #188, ID `45044711323` on branch `research/publication-rights-pilot` passed with `SUCCESS` in 1m47s.
+  - Vercel Preview Deployment on PR #24: Deployment ID `9UgosqMU8HFaY1PtwYhpDsLzxYqz` (`SUCCESS`/`READY`).
+  - PR #24 diff against `main`: exactly 4 changed files (`docs/PROJECT_STATUS.md`, `docs/RESEARCH_PUBLICATION_RIGHTS_PILOT.md`, `docs/ROADMAP.md`, `docs/SOURCE_REGISTER.md`).
+  - Phase 3C is completed and merged; Phase 3D (`/software/[slug]`) is not started and still awaiting explicit approval.
   - All 235 regression tests passing (Batch 1: 22, Batch 2: 52, Batch 3: 35, Batch 5: 51, Public Signals: 27, Buyer Pain: 48).
   - Codebase lint clean (`eslint`), strict typecheck clean (`tsc --noEmit`), Vitest suite (168 tests across 22 test files, including 40 tests covering catalogue index, pricing comparability, and India suitability badges) clean.
   - Production build (`npm run build`) and post-build artifact security scanner clean with zero restricted key or sentinel leakage.
@@ -106,9 +110,9 @@
   - Total Universe: 20 + 2 + 7 + 1 = 30 products (100.0%)
   - *Note on Research Pilot:* Mautic, Activepieces, EspoCRM, and Umami are evaluated strictly under a publication-rights pilot; PostHog is an existing member of the 30-product universe. The remaining 4 are not added to the 30-product candidate universe.
 - **Immediate Next Action:**
-  1. Complete publication rights and desk research pilot (`docs/RESEARCH_PUBLICATION_RIGHTS_PILOT.md`).
-  2. Maintain zero published products in `src/data/catalogue/` until affirmative governance clearances are executed in `src/config/catalogue_governance.json`.
-  3. Prepare for Phase 3D: Product Profile Detail Pages (`/software/[slug]`). Do not start Phase 3D UI development.
+  1. Await review on PR #24 (`https://github.com/subhasish-adhikary/geekygadgets-intelligence/pull/24`); do not merge.
+  2. Maintain zero published products in `src/data/catalogue/` and zero clearances in `src/config/catalogue_governance.json`.
+  3. Prepare for Phase 3D: Product Profile Detail Pages (`/software/[slug]`). Phase 3D is not started and still awaiting explicit approval. Do not modify application code.
   4. Continue enforcement of administrative factual-storage holds on 7 products, 2 conditional candidates in Batch 4, and legal gate on Brevo.
   5. Enforce critical publication rule: Do not infer publication eligibility from product existence, source access, factual storage permission, or claim verification. The 523 fact evidence records and 38 signal records remain internal-only unless explicit eligibility decisions change through approved governance.
 
@@ -316,28 +320,30 @@ In accordance with [`docs/SOURCE_REGISTER.md`](./SOURCE_REGISTER.md) v1.4.3, all
 
 ---
 
-## F. Current Phase & Active Execution: Phase 3C Software Catalogue Index Implementation
+## F. Current Phase & Active Execution: Publication Rights and Five-Product Desk Research Pilot (PR #24)
 
-- **Milestone:** Phase 3C: Software Catalogue Index (`/software` search, category filter tabs, starting price indicators, India suitability badges)
-- **Branch:** `feat/phase-3c-software-catalogue-index`
-- **Pull Request:** `feat(catalogue): Phase 3C software catalogue index implementation` (PR #23, URL: `https://github.com/subhasish-adhikary/geekygadgets-intelligence/pull/23`)
-- **Worktree Path:** `C:\Users\subh9\Downloads\geekygadgets\geekygadgets-intelligence-phase-3c`
-- **Status:** `Awaiting review` (Catalogue discovery interface, search, category filtering, starting price indicators, India suitability badges, and intentional empty state implemented and verified)
+- **Milestone:** Research Pilot: Publication Rights and Five-Product Desk Research
+- **Branch:** `research/publication-rights-pilot`
+- **Pull Request:** [PR #24: docs(research): five-product publication rights and desk research pilot](https://github.com/subhasish-adhikary/geekygadgets-intelligence/pull/24)
+- **Worktree Path:** `C:\Users\subh9\Downloads\geekygadgets\geekygadgets-intelligence-publication-rights-pilot`
+- **Current HEAD Commit:** `e29875595dec2d95618151358caba1d6fba8e0ab`
+- **Status:** `Implemented, awaiting review` (Deliverable `docs/RESEARCH_PUBLICATION_RIGHTS_PILOT.md` authored, multi-dimension source assessments reconciled, all verification passed)
 - **Scope & Objectives:**
-  1. Replace existing `ModulePlaceholder` in `src/app/software/page.tsx` with complete, responsive catalogue discovery interface using `PageContainer`, `PageHeading`, `Card`, `Badge`, `Button`, `Input` and theme design tokens.
-  2. Implement search across published product name, description, primary use cases, and target customer segments (case-insensitive, combined with category selection).
-  3. Implement six canonical GTM category filters + "All Categories" option with dynamic product counts derived from published records.
-  4. Implement responsive product-card grid displaying only affirmatively cleared public attributes (name, slug, category, description, vendor info, primary use cases, starting price indicator, verified India-market attributes).
-  5. Implement starting price indicator (`getPublishedPricingPlans`): format starting price only when cleared numeric price and currency are available, preserving interval/basis, never combining incomparable currencies/intervals into one price, and presenting neutral label ("Pricing varies" / "Quote-based / Custom") when incomplete or incomparable.
-  6. Implement verified India suitability indicators (`getPublishedIndiaSuitability`): display individual verified attributes for INR billing and GST invoices, distinguishing confirmed, unsupported, and unknown states without fabricating overall suitability scores.
-  7. Enforce critical publication constraint: zero clearances production baseline, reading exclusively from `src/data/catalogue/*.json` through `src/lib/data/catalogue.ts`, showing intentional empty state ("No software products are currently approved for publication.") while ensuring search and filtering function seamlessly.
-  8. Implement automated unit and component test suites covering search, category filters, combined search/filter, empty catalogue state, no-matching-results state, pricing indicators, India suitability indicators, and zero leakage/fallback to internal research records.
+  1. Author deliverable `docs/RESEARCH_PUBLICATION_RIGHTS_PILOT.md` evaluating five open-source/open-core products (Mautic, PostHog, Activepieces, EspoCRM, Umami).
+  2. Reconcile source permission framework: maintain canonical Six-Dimension Permission Model evaluating seven distinct operational fields (distinguishing Human Viewing and Manual Recording within Dimension 1).
+  3. Reconcile Section 8 preliminary pilot source assessments in `docs/SOURCE_REGISTER.md` without altering the base 78-hostname Section 6 register.
+  4. Preserve approved 30-product candidate universe boundary: PostHog is `cand_ana_001`; Mautic, Activepieces, EspoCRM, and Umami are strictly pilot-only desk research and must never be added to the 30-product universe.
+  5. Document official PostHog event pricing from primary sources: 1M combined monthly events free across anonymous and identified events; 7 volume-based anonymous rate tiers; unverified person-profile charge without estimation.
+  6. Document accurate legal interpretations: EspoCRM website Terms (`espocrm.com/tos`) separate from Extension License Agreement; Activepieces Terms (`activepieces.com/terms`) Section 5.2 benchmarking permissions; Mautic CC BY-SA 4.0 distinctions (reproduction, adaptation, attribution, ShareAlike scope, and independent factual recording); qualified EU sui generis database rights; Umami cloud/software use vs aggregation restrictions; India DPDP Act phased commencement tranches (13 Nov 2025 immediate administrative, 13 Nov 2026 intermediate Section 6(9) & 27(1)(d), 13 May 2027 substantive obligations).
+  7. Maintain strict four-layer preflight governance: exactly zero fields approved for publication; public catalogue collections remain empty (`[]`).
+  8. Enforce non-negotiable boundaries: Phase 3C is completed and merged (commit `0d23841c19f7267b79f64d39ac8021513a9f44e5`); Phase 3D (`/software/[slug]`) is not started and awaiting explicit approval; PR #24 remains open and unmerged.
 - **Verification Baseline:**
-  - Base commit `0d235b86cd7bb68fca228baf1c5087ad82100623` on `main` (incorporating merged PR #22).
-  - GitHub Actions CI workflow run #177 (run ID `44917465587`) on branch `feat/phase-3c-software-catalogue-index` passed with `SUCCESS` in 2m0s.
-  - Vercel Deployment ID `DLnLwoBqNiuK1fs1Cf7dXZFWLkXY` (`SUCCESS`/`Ready`), preview URL: `https://geekygadgets-intelligenc-git-0261fb-logicalnerds-9435s-projects.vercel.app`.
+  - Base commit `0d23841c19f7267b79f64d39ac8021513a9f44e5` on `main`.
+  - Exactly 4 changed files in PR #24 against `main`: `docs/PROJECT_STATUS.md`, `docs/RESEARCH_PUBLICATION_RIGHTS_PILOT.md`, `docs/ROADMAP.md`, `docs/SOURCE_REGISTER.md`.
+  - GitHub Actions CI Run #188 (ID `45044711323`) on branch `research/publication-rights-pilot` passed with `SUCCESS` in 1m47s.
+  - Vercel Deployment ID `9UgosqMU8HFaY1PtwYhpDsLzxYqz` (`SUCCESS`/`READY`).
   - All 235 regression tests passing across Batches 1, 2, 3, 5 and pilots.
-  - All 158 Vitest tests passing across 22 test files (including 30 new tests).
+  - All 168 Vitest tests passing across 22 test files.
   - TypeScript strict typecheck clean (`tsc --noEmit`).
   - ESLint clean with zero warnings or errors.
   - Production build (`npm run build`) clean with post-build artifact scanner passing (0 restricted key or sentinel leakage).
@@ -390,9 +396,9 @@ In accordance with [`docs/SOURCE_REGISTER.md`](./SOURCE_REGISTER.md) v1.4.3, all
   - Phase 3A: Data Architecture Audit & Software Catalogue Technical Discovery (`Completed and merged` in PR #19, commit `709ff09bc76c32c8db5d0ce548804e8df31b2ab7`; deliverable [`docs/DATA_ARCHITECTURE_AUDIT.md`](./DATA_ARCHITECTURE_AUDIT.md)).
   - Phase 3B Preflight: Field-Level Publication Eligibility and Data Readiness Audit (`Completed and merged` in PR #21, commit `3966c4b`; deliverable [`docs/PHASE_3B_PUBLICATION_ELIGIBILITY_PREFLIGHT.md`](./PHASE_3B_PUBLICATION_ELIGIBILITY_PREFLIGHT.md)).
   - Phase 3B: Secure Publication Pipeline, Data Normalization, Security Gates and Domain Typing (`Completed and merged` in PR #22, commit `0d235b86cd7bb68fca228baf1c5087ad82100623`).
+  - Phase 3C: Software Catalogue Index (`/software`) (`Completed and merged` in PR #23, commit `0d23841c19f7267b79f64d39ac8021513a9f44e5`).
 - **Planned Work (Implementation Sequence):**
-  - Phase 3C: Software Catalogue Index (`/software`) (`In progress`).
-  - Phase 3D: Product Profile Detail Page (`/software/[slug]`) (`Planned`).
+  - Phase 3D: Product Profile Detail Page (`/software/[slug]`) (`Planned`; not started, awaiting explicit approval).
   - Phase 3E: Product Comparison Engine (`/compare`) (`Planned`).
   - Phase 3F: Verification, Accessibility and CI Sign-Off (`Planned`).
 - **Exit Criteria:** A user can discover, inspect, and compare the initial products without leaking internal research records or unverified attributes.
