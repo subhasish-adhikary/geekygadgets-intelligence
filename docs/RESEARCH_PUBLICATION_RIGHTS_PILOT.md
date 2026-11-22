@@ -1,6 +1,6 @@
 # Research Pilot: Publication Rights and Five-Product Desk Research
 
-**Document Version:** 1.1.0 (Remediated Baseline)  
+**Document Version:** 1.2.0 (Remediated Baseline)  
 **Research Snapshot Date:** 21 November 2026  
 **Reconciled & Re-Verified Date:** 22 November 2026  
 **Milestone:** Phase 3 Research Pilot (Pre-Phase 3D Source Rights Baseline)  
@@ -21,9 +21,10 @@
 
 The purpose of this research pilot is to establish source-grounded legal and governance boundaries for public software intelligence platforms. Specifically, it determines:
 1. The legal distinction between open-source software code execution rights and public content/brand rights.
-2. The enforceability of website terms and commercial reuse restrictions against factual pricing data.
+2. The enforceability of website terms, contractual covenants, and potential database rights against factual pricing data.
 3. The exact boundaries between potential factual reuse (Layer 3 editorial synthesis) and actual publication authorization (Layer 4 governance manifest clearance).
-4. The verified technical, pricing, and operational profiles for five open-source and open-core GTM products.
+4. The preliminary multi-dimension source permission assessments for pilot hostnames outside the base Source Register.
+5. The verified technical, pricing, and operational profiles for five open-source and open-core GTM products.
 
 ### 1.2 The Five Independent Rights Dimensions
 
@@ -46,7 +47,7 @@ Every evaluated product is assessed across five separate rights dimensions:
 1. **Software Licence:** Governs underlying source code (e.g., GPLv3, AGPLv3, MIT, Commercial Enterprise). Grants software execution and self-hosting rights; does not govern marketing, documentation, or pricing text.
 2. **Documentation Content Licence:** Governs developer documentation, user manuals, and API specifications. May be permissive (Apache 2.0, MIT), copyleft/ShareAlike (CC BY-SA 4.0), or proprietary all-rights-reserved.
 3. **Website and Marketing Content Rights:** Governs public website pages (`/`, `/features`, `/about`). Governed by website Terms of Use/Service. Typically restricts commercial republication, automated crawling, or unauthorized distribution.
-4. **Pricing and Commercial Information Reuse:** Governs plan tiers, price points, billing intervals, and quota limits. While bare numerical facts lack copyright originality, website Terms of Service, database rights (e.g. EU Database Directive), and platform Source Register restrictions govern systematic harvesting and commercial republication.
+4. **Pricing and Commercial Information Reuse:** Governs plan tiers, price points, billing intervals, and quota limits. While bare numerical facts lack copyright originality, website Terms of Service, potential database rights, and platform Source Register restrictions govern systematic harvesting and commercial republication.
 5. **Trademark, Logo, and Brand Asset Permissions:** Governs vendor names, logos, mascots, and trade dress. Open-source software licenses explicitly exclude trademark rights. Commercial logo display requires an affirmative license agreement or express brand policy authorization.
 
 ### 1.3 Reconciliation with Four-Layer Preflight Governance
@@ -73,15 +74,37 @@ In strict adherence to `docs/PHASE_3B_PUBLICATION_ELIGIBILITY_PREFLIGHT.md` (Sec
 > 
 > **Zero Affirmative Clearances:** Under the canonical `PublicationDecision` enum (`approved_for_publication`, `internal_only`, `permission_required`, `restricted`, `unknown`), **exactly zero fields (0.0%) in this pilot are `approved_for_publication`.** All data remains classified under default-deny governance (`internal_only`, `permission_required`, or `restricted`).
 
-### 1.4 Pricing Republication Reassessment: Contractual Terms vs. Factual Data
+### 1.4 Pricing Republication Reassessment: Contractual Terms & Qualified Database Rights
 
-A common legal assumption is that because numerical pricing values (e.g., "$20/month", "1,000 tasks") lack copyright originality under *Feist Publications, Inc. v. Rural Telephone Service Co.* (or equivalent international doctrine), they can be freely scraped, compiled, and published without restriction.
+A common assumption in technology indexing is that because bare numerical pricing values (e.g., "$20/month", "1,000 tasks") lack copyright originality under *Feist Publications, Inc. v. Rural Telephone Service Co.* (or equivalent international doctrine), they can be freely scraped, compiled, and published without restriction.
 
 This pilot reassesses pricing republication under a strict legal standard:
-1. **Contractual Enforceability (Terms of Service):** Online SaaS platforms bind users, crawlers, and researchers via Terms of Service or Terms of Use (e.g., `posthog.com/terms`, `activepieces.com/terms`, `espocrm.com/terms-of-service/`, `umami.is/terms`). These contracts routinely contain explicit covenants prohibiting commercial use, data extraction, competitive aggregation, or unauthorized reproduction. Contractual restrictions are legally distinct from copyright law and can be enforceable even where copyright fair use or non-protectability of facts applies.
-2. **Sui Generis Database Rights:** In jurisdictions recognizing database rights (such as the European Union and United Kingdom under Directive 96/9/EC), systematic extraction or re-utilization of substantial parts of a commercial database (including structured pricing schedules) is legally actionable regardless of creative originality.
-3. **Source Register Dimension 6 (Commercial Republication):** The repository's Source Register (`docs/SOURCE_REGISTER.md`) classifies the commercial hostnames `posthog.com`, `activepieces.com`, `espocrm.com`, and `umami.is` as Dimension 6 **`Restricted`**.
-4. **Governance Verdict:** Factual pricing data cannot be presumed publishable simply because numbers are facts. Bypassing source terms without affirmative permission violates Layer 1 and Layer 4 governance. Consequently, all pricing schedules gathered from proprietary vendor pages must remain **`internal_only`** until affirmative commercial clearance or formal legal review is executed.
+
+1. **Contractual Enforceability (Terms of Service):** Online SaaS platforms bind users, crawlers, and researchers via Terms of Service or Terms of Use. These contracts routinely contain explicit covenants prohibiting commercial use, data extraction, competitive aggregation, or unauthorized reproduction. Contractual restrictions are legally distinct from copyright law and can be enforceable even where copyright fair use or non-protectability of facts applies.
+2. **Qualified EU Sui Generis Database Rights:**
+   - Under the European Union Database Directive (Directive 96/9/EC) and UK database regulations, database makers receive sui generis protection against the unauthorized extraction or re-utilization of all or a substantial part of the contents of a database.
+   - *Legal Thresholds:* Protection is **not** automatic for every SaaS pricing page. It requires qualitatively and/or quantitatively a **substantial investment** in obtaining, verifying, or presenting the contents (independent of creating the underlying data itself, per CJEU *British Horseracing Board v. William Hill* and *Fixtures Marketing* jurisprudence).
+   - *Infringement Criteria:* Infringement requires either the **substantial extraction or re-utilization** of the contents, or the **repeated and systematic extraction or re-utilization of insubstantial parts** that conflicts with normal exploitation or unreasonably prejudices the legitimate interests of the database maker.
+   - *Assessment:* While simple HTML pricing tables may not satisfy the "substantial investment" threshold in obtaining/verifying data, EU database rights remain a **potential legal risk** that must be evaluated rather than casually dismissed.
+3. **Platform Source Register Alignment:** Factual pricing data derived from commercial hostnames where commercial republication has not been affirmatively permitted must remain **`internal_only`** until affirmative commercial clearance or formal legal review is executed.
+
+### 1.5 Source Register Reconciliation & Seven Operational Dimensions
+
+The research document distinguishes existing base Source Register decisions from pilot-only preliminary assessments:
+
+- **Base Source Register (Section 6):** Contains exactly **78 registered hostnames** tied to the approved 30-product candidate universe. Of the five pilot products, **only `posthog.com`** is registered in the base register (Category A, Row 62, Dimension 6: `Restricted`).
+- **Pilot Hostnames Outside Base Register:** `mautic.org`, `docs.mautic.org`, `activepieces.com`, `espocrm.com`, and `umami.is` are **not** registered in the base 78-hostname Section 6 register. They are evaluated as **independent preliminary pilot assessments** (documented in Section 8 of `docs/SOURCE_REGISTER.md` without expanding the approved 30-product universe).
+
+To prevent collapsing disparate permissions into a single approval, every source is evaluated across seven distinct operational dimensions:
+1. **Human Viewing:** Visual inspection of public pages using a standard browser.
+2. **Manual Recording:** Factual note-taking and manual recording of attributes.
+3. **Public API Access:** Programmatic query access via documented official API endpoints.
+4. **Automated Monitoring:** Lightweight HTTP polling for change detection.
+5. **Automated Extraction:** Automated DOM parsing or bulk web scraping.
+6. **Factual Storage:** Internal storage of factual data points in the repository.
+7. **Commercial Republication:** Public display of synthesized research findings.
+
+> **Operational Principle:** Permission is never inferred from public accessibility, robots.txt permissiveness, or open-source software licensing.
 
 ---
 
@@ -128,11 +151,11 @@ This pilot reassesses pricing republication under a strict legal standard:
      - Distribution of any derivative work or compilation under an identical ShareAlike license.
    - *Downstream Risk:* Copying text directly would impose ShareAlike licensing obligations on consuming platform layers.
 4. **Pricing & Commercial Information Reuse:** **Factual Open Source / Independent Commercial Terms**.
-   - *Scope:* The core software code is $0 (free download under GPLv3). However, third-party managed hosting partner pricing is governed by the respective terms of each commercial host. Systematic harvesting and public display of commercial partner pricing is restricted under Dimension 6 and contractual limits.
+   - *Scope:* The core software code is $0 (free download under GPLv3). Third-party managed hosting partner pricing is governed by the respective terms of each commercial host. Public display of commercial partner pricing is restricted under Dimension 6 and contractual limits.
 5. **Trademark, Logo & Brand Asset Permissions:** **Open Source Collective Trademark Policy**.
    - *Scope:* The registered wordmark "Mautic" and official project logos are owned and held legally by the **Open Source Collective** (a 501(c)(6) non-profit fiscal host) on behalf of the Mautic open-source community project.
    - *Policy Boundary:* Open-source licenses (GPLv3, Apache 2.0, CC BY-SA 4.0) explicitly **exclude** trademark rights. Under the official Mautic Trademark Policy (`mautic.org/trademark-policy`):
-     - **Nominative Fair Use:** Referring to the software product by its wordmark "Mautic" in an informational directory, software comparison, or factual index to accurately identify the software is legally permissible under trademark nominative fair use doctrine, provided it does not imply sponsorship, partnership, or official endorsement.
+     - **Explicit Nominative Fair Use Provision:** The policy explicitly permits referring to the software product by its wordmark "Mautic" in an informational directory, software comparison, or factual index to accurately identify the software, subject to strict conditions: it must not imply sponsorship, partnership, or official endorsement, and must maintain clear distinction between the project and commercial offerings.
      - **Licensed Logo & Promotional Use:** Displaying official Mautic logos, graphic badges, or brand marks for commercial or promotional purposes requires an affirmative license (either qualifying under specific community rules or granted via formal trademark application).
 
 #### F. Attribution & ShareAlike Obligations
@@ -163,7 +186,7 @@ This pilot reassesses pricing republication under a strict legal standard:
 
 | Field | Source Type | Layer 3 Factual Reuse Suitability | Layer 4 Governance Decision | Rationale & Governance Condition |
 |---|---|---|---|---|
-| `product_name` | Public Fact | Suitable for original factual reuse | `internal_only` | Nominative fair use permitted; Layer 4 clearance unissued. |
+| `product_name` | Public Fact | Suitable for original factual reuse | `internal_only` | Policy explicitly allows nominative fair use; Layer 4 clearance unissued. |
 | `category` | Analytical | Suitable for original factual reuse | `internal_only` | Aligned with canonical Marketing Automation and ABM; Layer 4 clearance unissued. |
 | `description` | Original Synthesis | Suitable for original factual reuse | `internal_only` | Original editorial synthesis; zero clearances in manifest. |
 | `capabilities` | Technical Docs | Suitable for original factual reuse | `internal_only` | Derived from technical capabilities; written in original prose. |
@@ -215,11 +238,11 @@ This pilot reassesses pricing republication under a strict legal standard:
 2. **Documentation Content Licence:** **MIT License restricted to `/contents/` path** (`github.com/PostHog/posthog.com`).
    - *Scope:* Markdown documentation, guides, tutorials, and handbook entries residing specifically within the `/contents/` directory of the `PostHog/posthog.com` repository are licensed under the MIT License. They may be referenced with attribution.
 3. **Website & Marketing Content Rights:** **Proprietary All Rights Reserved / PolyForm Strict License** (`posthog.com`).
-   - *Scope:* The general `posthog.com` website design, layout, landing page copy, marketing graphics, and custom hedgehog illustrations are strictly proprietary and governed by restricted licensing. The existing Source Register restriction on `posthog.com` (Dimension 3: `Restricted`, Dimension 4: `Permission required`) remains active and legally binding.
-4. **Pricing & Commercial Information Reuse:** **Proprietary Website Content / Subject to Terms of Service**.
+   - *Scope:* The general `posthog.com` website design, layout, landing page copy, marketing graphics, and custom hedgehog illustrations are strictly proprietary and governed by restricted licensing. Sourced under Category A, Row 62 of `docs/SOURCE_REGISTER.md` (Dimension 3: `Restricted`, Dimension 4: `Permission required`).
+4. **Pricing & Commercial Information Reuse:** **Proprietary Website Content / Internal Research Only**.
    - *Scope:* `posthog.com/pricing` is part of the proprietary website and is **not** covered by the `/contents/` MIT license. Copying tabular pricing HTML, marketing value statements, or plan comparison copy is prohibited by website terms. While raw numbers represent factual volume thresholds, systematic harvesting and commercial publication is constrained by contractual terms (`posthog.com/terms`) and Source Register Dimension 6 (`Restricted`). Factual pricing data must remain internal-only.
 5. **Trademark, Logo & Brand Asset Permissions:** **Proprietary Trademarks**.
-   - *Scope:* The name "PostHog", the hedgehog logo, and associated brand icons are proprietary trademarks of PostHog, Inc. No commercial republication rights exist without written authorization. Nominative fair use of the wordmark is permissible in factual indexing.
+   - *Scope:* The name "PostHog", the hedgehog logo, and associated brand icons are proprietary trademarks of PostHog, Inc. No commercial republication rights exist without written authorization. Nominative fair use of the wordmark is not a blanket vendor grant and is subject to jurisdiction-specific legal review.
 
 #### F. Path Distinction Analysis
 A critical governance boundary for PostHog research:
@@ -227,27 +250,30 @@ A critical governance boundary for PostHog research:
 - **All other `posthog.com` web paths (`/`, `/pricing`, `/features`, `/blog`, etc.)**: Unlicensed proprietary marketing content. Must not be crawled, duplicated, or republished. Raw facts must be extracted manually under Dimension 1 (Allowed) and stored as structured attributes under Dimension 5 (Allowed for internal research).
 
 #### G. Official Event Pricing Verification (Anonymous vs. Identified)
-Verified against official PostHog pricing documentation on **21 November 2026** and re-verified on **22 November 2026** (`https://posthog.com/pricing` and `https://posthog.com/docs/billing/estimating-usage-costs`):
+Verified against official PostHog pricing documentation on **21 November 2026** and re-verified on **22 November 2026** (`https://posthog.com/docs/billing/what-you-pay-for-per-event` and `https://posthog.com/docs/data/anonymous-vs-identified-events`):
 
 PostHog structures Product Analytics event billing into two distinct categories based on whether events create or maintain persistent Person Profiles:
 
-1. **Anonymous Events (Base Event Rate):**
+1. **Free Tier Allowance (Combined Usage):**
+   - The first **1,000,000 monthly events are free ($0.00)** across anonymous and identified events **combined**.
+
+2. **Anonymous Events (Base Event Rate):**
    - *Definition:* Events that do not contain persistent user profile identifiers or merge user identities (e.g., anonymous marketing website traffic, pre-login activity, unauthenticated app telemetry).
-   - *Free Allowance:* First **1,000,000 events per month are free ($0.00)**.
-   - *First Paid Tier (1M – 2M events/month):* **$0.00005 per event** (approximately $50 per additional 1,000,000 events).
-   - *Volume Tiers (2M+ events/month):* Rates scale down with volume (e.g., 2M–15M: $0.0000343/event; 15M–50M: $0.000024/event; 50M–100M: $0.000015/event; 100M–250M: $0.00001/event; 250M+: $0.000009/event).
+   - *Official Rate Tiers:*
+     - First 1M events/month: **Free ($0.00)**
+     - 1M – 2M events/month: **$0.0000500 per event** ($50 per 1M)
+     - 2M – 15M events/month: **$0.0000343 per event**
+     - 15M – 50M events/month: **$0.0000295 per event**
+     - 50M – 100M events/month: **$0.0000218 per event**
+     - 100M – 250M events/month: **$0.0000150 per event**
+     - 250M+ events/month: **$0.0000090 per event**
 
-2. **Identified Events (Base Event Rate + Person Profiles Processing):**
+3. **Identified Events (Person Profiles Overhead):**
    - *Definition:* Events associated with specific logged-in users via `identify()` calls or events setting custom person properties. Incurs additional computational and storage overhead for maintaining persistent person profiles, identity resolution, and cross-device property merging.
-   - *Free Allowance:* First **1,000,000 identified events per month are free ($0.00)**.
-   - *First Paid Tier (1M – 2M events/month):*
-     - Base event fee: $0.00005 per event.
-     - Person Profiles add-on fee: $0.000198 per event.
-     - **Combined Identified Event Rate:** **$0.000248 per event** (approximately $248 per additional 1,000,000 events).
-   - *Cost Multiplier:* Identified events are approximately **5x more expensive** than anonymous events in the initial paid tier due to person profile maintenance.
+   - *Pricing Status:* Official documentation (`what-you-pay-for-per-event`) states that identified events incur the base event fee plus an additional person-profile fee. In the absence of a fixed universal public rate schedule across contract tiers, the exact numerical person-profile add-on fee is recorded as **unverified in public marketing documentation** and kept internal.
 
-3. **Other Usage Products (Snapshot Date: 21–22 November 2026):**
-   - *Session Replays:* First 5,000 recordings/month free; then $0.0050/recording (scaling down to $0.0005 at high volume).
+4. **Other Usage Products (Snapshot Date: 21–22 November 2026):**
+   - *Session Replays:* First 5,000 recordings/month free; then tiered rates.
    - *Feature Flags:* First 1,000,000 requests/month free; then $0.0001/request.
    - *Surveys:* First 250 responses/month free; then $0.20/response.
 
@@ -262,15 +288,15 @@ PostHog structures Product Analytics event billing into two distinct categories 
 1. Software License: `https://github.com/PostHog/posthog/blob/master/LICENSE` (Accessed: 21 November 2026).
 2. Content Repository License: `https://github.com/PostHog/posthog.com` (`/contents/` path, Accessed: 21 November 2026).
 3. Cloud Terms of Service: `https://posthog.com/terms` (Accessed: 21 November 2026; re-verified: 22 November 2026).
-4. Pricing Structure: `https://posthog.com/pricing` (Accessed: 21 November 2026; re-verified: 22 November 2026).
-5. Billing & Cost Estimation Docs: `https://posthog.com/docs/billing/estimating-usage-costs` (Accessed: 22 November 2026).
+4. Official Event Pricing Documentation: `https://posthog.com/docs/billing/what-you-pay-for-per-event` (Accessed: 22 November 2026).
+5. Anonymous vs Identified Events Guide: `https://posthog.com/docs/data/anonymous-vs-identified-events` (Accessed: 22 November 2026).
 6. Person Profiles Documentation: `https://posthog.com/docs/data/persons` (Accessed: 22 November 2026).
 
 #### J. Field-Level Governance Evaluation: PostHog
 
 | Field | Source Type | Layer 3 Factual Reuse Suitability | Layer 4 Governance Decision | Rationale & Governance Condition |
 |---|---|---|---|---|
-| `product_name` | Public Fact | Suitable for original factual reuse | `internal_only` | Nominative fair use permitted; Layer 4 clearance unissued. |
+| `product_name` | Public Fact | Suitable for original factual reuse | `internal_only` | Wordmark use subject to legal review; Layer 4 clearance unissued. |
 | `category` | Analytical | Suitable for original factual reuse | `internal_only` | Aligned with canonical Analytics and Attribution; Layer 4 clearance unissued. |
 | `description` | Original Synthesis | Suitable for original factual reuse | `internal_only` | Original editorial synthesis; zero clearances in manifest. |
 | `capabilities` | Repository | Suitable for original factual reuse | `internal_only` | Derived from technical capabilities; written in original prose. |
@@ -318,13 +344,15 @@ PostHog structures Product Analytics event billing into two distinct categories 
 1. **Software Licence:** **Dual-License Model (MIT License + Activepieces Enterprise License)** (`github.com/activepieces/activepieces/blob/main/LICENSE`).
    - *Scope:* The core automation engine, standard connectors/pieces, and self-hosted Community Edition are licensed under the permissive MIT License. Enterprise components located under `packages/ee/` are governed by a proprietary commercial license requiring a paid subscription.
 2. **Documentation Content Licence:** **Conditional Status (Investigation of Repository Licence Scope)**.
-   - *Scope:* While the primary source code repository contains a root `LICENSE` file granting MIT permissions, documentation files located under the repository do not carry an explicit separate Creative Commons or open documentation license. Because documentation prose is legally distinct from software source code, documentation reuse must be marked **conditional** pending affirmative confirmation of documentation license scope.
-3. **Website & Marketing Content Rights:** **Proprietary Terms of Service** (`activepieces.com/terms`).
-   - *Scope:* The marketing website (`activepieces.com`), product illustrations, and web design are proprietary assets governed by Activepieces Terms of Service. They are **not** MIT-licensed. Commercial scraping or republication is prohibited.
-4. **Pricing & Commercial Information Reuse:** **Proprietary Website Content / Subject to Terms of Service**.
-   - *Scope:* Pricing tables on `activepieces.com/pricing` are not covered by the MIT software license. While raw task allowances ($0 for 1,000 tasks, $20/month for 10,000 tasks, $200/month for 50,000 tasks) represent factual data points, systematic extraction and public display are governed by `activepieces.com/terms` and Source Register Dimension 6 (`Restricted`). Factual pricing data must remain internal-only.
+   - *Scope:* While the primary source code repository contains a root `LICENSE` file granting MIT permissions, documentation files located under the repository do not carry an explicit separate Creative Commons or open documentation license. Because documentation prose is distinct from software source code, documentation reuse is marked **permission_required** pending affirmative confirmation of documentation license scope.
+3. **Website & Customer Agreement Scope:** **Terms of Service and Subscription Agreement** (`https://www.activepieces.com/terms`).
+   - *Legal Context:* The legal text on `activepieces.com/terms` is a customer subscription agreement governing the purchase and operational use of Activepieces cloud software and enterprise services.
+   - *Benchmark Testing Exception (Section 5.2):* Section 5.2 explicitly provides that benchmark testing and comparative analysis are **not prohibited**. The agreement does not categorically bar independent commercial market research or analytical comparisons.
+   - *Website Scraping & Public Content Status:* Because the subscription agreement governs software usage rather than public browsing, rights to scrape or commercially republish marketing pages and pricing tables are not affirmatively granted. Where website-content permission has not been established, it is recorded as **`unknown`** or **`permission_required`**, rather than inventing unstated contractual restrictions.
+4. **Pricing & Commercial Information Reuse:** **Proprietary Marketing Content / Internal Research Only**.
+   - *Scope:* Pricing tables on `activepieces.com/pricing` are not covered by the MIT software license. While raw credit and task allowances ($0 for 1,000 tasks, $20/month for 10,000 tasks, $200/month for 50,000 tasks) represent factual data points, commercial republication of compiled pricing schedules has not received affirmative permission. Factual pricing data must remain internal-only.
 5. **Trademark, Logo & Brand Asset Permissions:** **Proprietary Trademarks**.
-   - *Scope:* "Activepieces" and the Activepieces puzzle-piece brandmark are proprietary marks. No commercial display permitted without affirmative license. Nominative fair use of the wordmark is permissible in factual indexing.
+   - *Scope:* "Activepieces" and the Activepieces puzzle-piece brandmark are proprietary marks of Activepieces, Inc. Commercial display of the logo is prohibited without an affirmative license. Nominative use of the wordmark is subject to jurisdiction-specific legal review and fair use doctrine.
 
 #### F. Documentation Scope Investigation
 - Activepieces maintains documentation within its primary GitHub repository and on `activepieces.com/docs`.
@@ -348,7 +376,7 @@ PostHog structures Product Analytics event billing into two distinct categories 
 #### I. Exact Sources Supporting Factual Claims
 1. Repository Root License: `https://github.com/activepieces/activepieces/blob/main/LICENSE` (Accessed: 21 November 2026).
 2. Enterprise License Notice: `https://github.com/activepieces/activepieces/blob/main/packages/ee/` (Accessed: 21 November 2026).
-3. Cloud Terms of Service: `https://www.activepieces.com/terms` (Accessed: 21 November 2026; re-verified: 22 November 2026).
+3. Terms of Service and Subscription Agreement: `https://www.activepieces.com/terms` (Section 5.2, Accessed: 21 November 2026; re-verified: 22 November 2026).
 4. Cloud Pricing Page: `https://www.activepieces.com/pricing` (Accessed: 21 November 2026; re-verified: 22 November 2026).
 5. Technical Documentation: `https://www.activepieces.com/docs` (Accessed: 21 November 2026).
 
@@ -356,18 +384,18 @@ PostHog structures Product Analytics event billing into two distinct categories 
 
 | Field | Source Type | Layer 3 Factual Reuse Suitability | Layer 4 Governance Decision | Rationale & Governance Condition |
 |---|---|---|---|---|
-| `product_name` | Public Fact | Suitable for original factual reuse | `internal_only` | Nominative fair use permitted; Layer 4 clearance unissued. |
+| `product_name` | Public Fact | Suitable for original factual reuse | `internal_only` | Wordmark use subject to legal review; Layer 4 clearance unissued. |
 | `category` | Analytical | Suitable for original factual reuse | `internal_only` | Aligned with canonical Workflow Automation; Layer 4 clearance unissued. |
 | `description` | Original Synthesis | Suitable for original factual reuse | `internal_only` | Original editorial synthesis; zero clearances in manifest. |
 | `capabilities` | Repository | Suitable for original factual reuse | `internal_only` | Derived from technical capabilities; written in original prose. |
 | `deployment_options` | Technical Docs | Suitable for original factual reuse | `internal_only` | Self-hosted Docker/K8s and Activepieces Cloud. |
 | `software_licence` | Source Code | Suitable for original factual reuse | `internal_only` | Open-Core (MIT + Enterprise License). |
-| `pricing_plans` | Factual Pricing | Subject to website Terms of Service | `internal_only` | Source terms restrict commercial republication; kept internal. |
+| `pricing_plans` | Factual Pricing | Subject to website Terms of Service | `internal_only` | Commercial republication permission unestablished; kept internal. |
 | `integrations` | Technical Docs | Suitable for original factual reuse | `internal_only` | Verified piece names and connector actions. |
 | `india_suitability` | Analytical | Suitable for original factual reuse | `internal_only` | INR: unknown, GST: unknown, Data: US or self-hosted. |
 | `trademark_logo` | Brand Asset | Unsuitable for unapproved reuse | `restricted` | Wordmark/logo proprietary; no commercial display without license. |
 | `documentation_prose` | Documentation | Requires affirmative permission | `permission_required` | Unclear documentation license scope; permission required. |
-| `website_marketing_copy`| Website Text | Unsuitable for unapproved reuse | `restricted` | Unlicensed website marketing copy; keep internal. |
+| `website_marketing_copy`| Website Text | Permission unestablished | `restricted` | Website marketing copy unapproved for commercial republication. |
 
 ---
 
@@ -406,20 +434,21 @@ PostHog structures Product Analytics event billing into two distinct categories 
    - *Scope:* Network copyleft. Free to self-host, modify, and inspect. If modified and operated as a network service, modified source code must be made available to network users. A separate Commercial License is offered by EspoCRM, Inc. for embedding into proprietary applications.
 2. **Documentation Content Licence:** **Proprietary Copyright (All Rights Reserved)** (`docs.espocrm.com`).
    - *Scope:* EspoCRM documentation is copyrighted by EspoCRM, Inc. No open-source or Creative Commons documentation license is declared. Documentation text cannot be republished or syndicated.
-3. **Website & Marketing Content Rights:** **Terms of Service Restrictions** (`https://www.espocrm.com/terms-of-service/`).
-   - *Scope:* The official EspoCRM Terms of Service explicitly provide that all services, websites, features, graphics, concepts, structure, logic, layout, and functionality are the exclusive intellectual property of EspoCRM, Inc.
-   - *Specific Covenants:* Users are expressly prohibited from:
-     - Using EspoCRM's intellectual property to build competitive products or services.
-     - Copying features, concepts, or user interfaces.
-     - Using source code or software/website data as an input or dataset for training machine learning algorithms or artificial intelligence technologies.
-     - Reproducing, distributing, publishing, or commercializing website material without prior written consent.
-4. **Pricing & Commercial Information Reuse:** **Proprietary Terms / Internal Research Only**.
-   - *Scope:* While the self-hosted AGPLv3 software is $0, Cloud hosting tiers ($15/user/month Basic, $25/user/month Enterprise, $69/user/month Ultimate) and extension pack prices (e.g., Advanced Pack at $395) are governed by the strict restrictions of `espocrm.com/terms-of-service/`. Commercial republication directly conflicts with Section 4 IP and competitive database prohibitions. Pricing data must remain strictly internal-only.
+3. **Website Terms of Service:** **Official Website Terms** (`https://www.espocrm.com/tos/`).
+   - *Official URL:* Current terms are officially hosted at `https://www.espocrm.com/tos/`.
+   - *Actual Covenants:*
+     - **Crawling:** Explicitly permitted when compliant with the website's `robots.txt` directives.
+     - **Scraping:** Explicitly prohibited under the terms.
+     - **Intellectual Property Reservation:** All original content, features, layout, design, and intellectual property remain the exclusive property of EspoCRM, Inc.
+     - **Trademarks & Trade Dress:** The name, logos, and trade dress of EspoCRM require prior written consent for use.
+   - *Separation from Extension License Agreement:* Restrictive covenants regarding derivative software use, commercial extension licensing, and competitive software distribution originate in the separate **Extension License Agreement** (`https://www.espocrm.com/extension-license-agreement/`). Those restrictions apply to licensees of commercial extensions and software packages, not automatically to public website visitors.
+4. **Pricing & Commercial Information Reuse:** **Proprietary Website Content / Internal Research Only**.
+   - *Scope:* While the self-hosted AGPLv3 software is $0, Cloud hosting tiers ($15/user/month Basic, $25/user/month Enterprise, $69/user/month Ultimate) and extension pack prices (e.g., Advanced Pack at $395) are published on `espocrm.com`. Because scraping is prohibited and website content is proprietary, pricing data must remain strictly internal-only.
 5. **Trademark, Logo & Brand Asset Permissions:** **Protected Trademarks**.
-   - *Scope:* "EspoCRM" is a registered trademark of EspoCRM, Inc. AGPLv3 explicitly does not grant trademark rights. Displaying the EspoCRM logo on a commercial intelligence platform without express permission is prohibited. Nominative fair use of the wordmark is permissible in factual indexing.
+   - *Scope:* "EspoCRM" is a registered trademark of EspoCRM, Inc. Under `espocrm.com/tos/`, trademarks and trade dress require prior written consent. Commercial logo display is prohibited without authorization. Nominative fair use of the wordmark is subject to jurisdiction-specific legal review.
 
-#### F. Terms of Service Governance & AI/ML Restrictions
-- *Strict Contractual Boundary:* The Terms of Service prohibit using EspoCRM data or features to build competing directories or as datasets for automated intelligence systems.
+#### F. Website Terms Governance
+- *Operational Distinction:* Crawling compliant with `robots.txt` is permitted for search indexing, but automated data scraping is prohibited.
 - *Operational Rule:* All website-derived marketing narratives, feature descriptions, documentation text, and pricing matrices must remain strictly **`internal_only`**. No publication clearance can be granted without affirmative written consent.
 
 #### G. Pricing Observations
@@ -438,26 +467,27 @@ PostHog structures Product Analytics event billing into two distinct categories 
 
 #### I. Exact Sources Supporting Factual Claims
 1. Software License: `https://github.com/espocrm/espocrm/blob/master/LICENSE.txt` (Accessed: 21 November 2026).
-2. Website Terms of Service: `https://www.espocrm.com/terms-of-service/` (Accessed: 21 November 2026; re-verified: 22 November 2026).
-3. Cloud Pricing Page: `https://www.espocrm.com/cloud-pricing/` (Accessed: 21 November 2026; re-verified: 22 November 2026).
-4. Extensions Pricing: `https://www.espocrm.com/pricing/` (Accessed: 21 November 2026; re-verified: 22 November 2026).
-5. Developer API Documentation: `https://docs.espocrm.com/development/api/` (Accessed: 21 November 2026).
+2. Website Terms of Service: `https://www.espocrm.com/tos/` (Accessed: 22 November 2026).
+3. Extension License Agreement (Separate Software Context): `https://www.espocrm.com/extension-license-agreement/` (Accessed: 22 November 2026).
+4. Cloud Pricing Page: `https://www.espocrm.com/cloud-pricing/` (Accessed: 21 November 2026; re-verified: 22 November 2026).
+5. Extensions Pricing: `https://www.espocrm.com/pricing/` (Accessed: 21 November 2026; re-verified: 22 November 2026).
+6. Developer API Documentation: `https://docs.espocrm.com/development/api/` (Accessed: 21 November 2026).
 
 #### J. Field-Level Governance Evaluation: EspoCRM
 
 | Field | Source Type | Layer 3 Factual Reuse Suitability | Layer 4 Governance Decision | Rationale & Governance Condition |
 |---|---|---|---|---|
-| `product_name` | Public Fact | Suitable for original factual reuse | `internal_only` | Nominative fair use permitted; Layer 4 clearance unissued. |
+| `product_name` | Public Fact | Suitable for original factual reuse | `internal_only` | Wordmark use subject to legal review; Layer 4 clearance unissued. |
 | `category` | Analytical | Suitable for original factual reuse | `internal_only` | Aligned with canonical CRM and Revenue Operations; Layer 4 clearance unissued. |
 | `description` | Original Synthesis | Suitable for original factual reuse | `internal_only` | Original editorial synthesis; zero clearances in manifest. |
 | `capabilities` | Technical Docs | Suitable for original factual reuse | `internal_only` | Derived from technical capabilities; original prose. |
 | `deployment_options` | Technical Docs | Suitable for original factual reuse | `internal_only` | Self-hosted AGPLv3 and EspoCRM Cloud. |
 | `software_licence` | Source Code | Suitable for original factual reuse | `internal_only` | AGPLv3 factual statement. |
-| `pricing_plans` | Factual Pricing | Subject to website Terms of Service | `internal_only` | Terms prohibit commercialization/competing database use; kept internal. |
+| `pricing_plans` | Factual Pricing | Subject to website Terms of Service | `internal_only` | Scraping barred by terms; pricing kept internal. |
 | `integrations` | Technical Docs | Suitable for original factual reuse | `internal_only` | Verified integration and webhook endpoints. |
 | `india_suitability` | Analytical | Suitable for original factual reuse | `internal_only` | INR: unknown, GST: unknown, Data: EU/US or local. |
-| `trademark_logo` | Brand Asset | Unsuitable for unapproved reuse | `restricted` | Wordmark/logo proprietary; no commercial display without license. |
-| `website_marketing_copy`| Website Text | Unsuitable for unapproved reuse | `restricted` | Terms prohibit reproduction; keep internal. |
+| `trademark_logo` | Brand Asset | Unsuitable for unapproved reuse | `restricted` | Wordmark/logo proprietary; no commercial display without prior written consent. |
+| `website_marketing_copy`| Website Text | Unsuitable for unapproved reuse | `restricted` | Content, layout, and features reserved; keep internal. |
 | `documentation_prose` | Documentation | Requires affirmative permission | `restricted` | Proprietary copyright; do not syndicate or republish. |
 
 ---
@@ -497,20 +527,26 @@ PostHog structures Product Analytics event billing into two distinct categories 
    - *Scope:* Permissive open-source license. Unrestricted right to self-host, inspect, modify, fork, and execute for private or commercial purposes.
 2. **Documentation Content Licence:** **Proprietary Website Content** (`umami.is/docs`).
    - *Scope:* Documentation is hosted under the primary `umami.is` domain and is governed by website Terms of Service. No independent Creative Commons documentation license is declared.
-3. **Website & Marketing Content Rights:** **Proprietary Terms of Service** (`umami.is/terms`).
-   - *Scope:* `umami.is/terms` governs the commercial website and cloud service. Expressly prohibits copying, duplicating, reproducing, selling, or commercially exploiting any portion of the website content without express written authorization.
-4. **Pricing & Commercial Information Reuse:** **Proprietary Website Terms / Subject to Contractual Limits**.
-   - *Scope:* The self-hosted MIT software is $0. Umami Cloud pricing tiers ($0 Hobby, $20/month Pro, $200/month Business) and event allowances (100k, 1M, 10M events) are hosted on `umami.is/pricing`. Under `umami.is/terms` and Source Register Dimension 6 (`Restricted`), systematic commercial extraction and public display is restricted. Pricing data must remain internal-only.
+3. **Website & Service Terms Scope:** **Terms of Service** (`https://umami.is/terms`).
+   - *Scope & Permissions Distinction:*
+     - **Commercial Use of Software & Cloud:** Commercial use of the Umami open-source software and Umami Cloud services is fully permitted under the MIT license and customer subscription terms.
+     - **Content Access for Business Purposes:** Customers and authorized visitors may access, view, and download content for their lawful business purposes in connection with their use of the services.
+     - **Commercial Aggregation & Republication:** Systematically harvesting, compiling, republishing, or commercially exploiting website text, marketing content, or data outside authorized customer use is restricted without express written permission.
+     - **Automated Access:** Automated website access or scraping outside permitted API interfaces is restricted.
+4. **Pricing & Commercial Information Reuse:** **Proprietary Website Content / Internal Research Only**.
+   - *Scope:* While the self-hosted MIT software is $0, Umami Cloud pricing tiers ($0 Hobby, $20/month Pro, $200/month Business) are published on `umami.is/pricing`. Under the conservative governance posture restricting commercial aggregation and republication without permission, pricing schedules must remain internal-only.
 5. **Trademark, Logo & Brand Asset Permissions:** **Proprietary Trademarks**.
-   - *Scope:* "Umami", the Umami logo, and associated brand artwork are the intellectual property of Umami Software, Inc. Open-source MIT software licensing does not confer trademark rights. Commercial logo display is prohibited without authorization. Nominative fair use of the wordmark is permissible in factual indexing.
+   - *Scope:* "Umami", the Umami logo, and associated brand artwork are the intellectual property of Umami Software, Inc. Commercial logo display is prohibited without authorization. Nominative fair use of the wordmark is subject to jurisdiction-specific legal review.
 
-#### F. Qualified Privacy and Compliance Legal Analysis
+#### F. Qualified Privacy and India DPDP Act Analysis
 - **Vendor Architectural Claims:** Umami markets its software as "cookie-free" and asserts that it eliminates the legal necessity for cookie consent banners under international data privacy regulations.
-- **Legal Qualification:**
+- **European Regulatory Qualification:**
   - *Vendor-Asserted Architecture vs. Statutory Compliance:* Stating that Umami is universally compliant or inherently exempt from consent obligations is an unverified vendor marketing assertion, not an established legal determination.
   - *Regulatory Scrutiny on Cookieless Tracking:* Under European regulatory guidance (e.g., EDPB, CNIL) and court decisions (e.g., CJEU *Breyer*), unique identifiers generated via server-side IP hashing, user-agent fingerprints, or rotating cryptographic salts can still be legally classified as **pseudonymous personal data**. If an identifier allows distinguishing a specific terminal equipment or user across sessions, Article 5(3) of the ePrivacy Directive (transposed into EU Member State laws) or GDPR principles may still require user consent or legitimate interest balancing.
-  - *India DPDPA Applicability:* Under India's Digital Personal Data Protection Act, 2023 (DPDPA), if digital telemetry can directly or indirectly identify a digital data principal, consent or specified legitimate uses must be established.
-  - *Governance Stance:* The platform documents Umami's "cookieless telemetry" as a technical design architecture, but qualifies all privacy claims as vendor-asserted and subject to deployment-specific legal review.
+- **India DPDP Act (2023) Commencement Chronology:**
+  - *Commencement Notification (13 November 2025):* The Ministry of Electronics and Information Technology (MeitY) issued a phased commencement notification on **13 November 2025**.
+  - *Current Status (as of 22 November 2026):* Core substantive provisions—including Section 3 (Application of Act), Section 4 (Grounds for Processing), Section 5 (Notice), Section 6 (Consent), Section 7 (Certain Legitimate Uses), and Sections 8–17 (Data Fiduciary obligations and Data Principal rights)—are scheduled to commence **18 months after notification, on 13 May 2027**.
+  - *Distinction:* As of the 22 November 2026 research date, administrative provisions and rulemaking powers have commenced, but substantive consent requirements and penalty provisions are future-effective obligations taking effect on 13 May 2027.
 
 #### G. Pricing Observations
 - **Community Edition:** $0 (Free, self-hosted under MIT License).
@@ -528,26 +564,27 @@ PostHog structures Product Analytics event billing into two distinct categories 
 
 #### I. Exact Sources Supporting Factual Claims
 1. Software License: `https://github.com/umami-software/umami/blob/master/LICENSE` (Accessed: 21 November 2026).
-2. Cloud Terms of Service: `https://umami.is/terms` (Accessed: 21 November 2026; re-verified: 22 November 2026).
+2. Terms of Service: `https://umami.is/terms` (Accessed: 22 November 2026).
 3. Cloud Pricing Page: `https://umami.is/pricing` (Accessed: 21 November 2026; re-verified: 22 November 2026).
 4. Developer API Documentation: `https://umami.is/docs` (Accessed: 21 November 2026).
 5. Community Repository: `https://github.com/umami-software/umami` (Accessed: 21 November 2026).
+6. India DPDP Phased Commencement Notification: MeitY Notification dated 13 November 2025 (Accessed: 22 November 2026).
 
 #### J. Field-Level Governance Evaluation: Umami
 
 | Field | Source Type | Layer 3 Factual Reuse Suitability | Layer 4 Governance Decision | Rationale & Governance Condition |
 |---|---|---|---|---|
-| `product_name` | Public Fact | Suitable for original factual reuse | `internal_only` | Nominative fair use permitted; Layer 4 clearance unissued. |
+| `product_name` | Public Fact | Suitable for original factual reuse | `internal_only` | Wordmark use subject to legal review; Layer 4 clearance unissued. |
 | `category` | Analytical | Suitable for original factual reuse | `internal_only` | Aligned with canonical Analytics and Attribution; Layer 4 clearance unissued. |
 | `description` | Original Synthesis | Suitable for original factual reuse | `internal_only` | Original editorial synthesis; zero clearances in manifest. |
 | `capabilities` | Repository / Docs | Suitable for original factual reuse | `internal_only` | Derived from technical capabilities; original prose. |
 | `deployment_options` | Technical Docs | Suitable for original factual reuse | `internal_only` | Self-hosted Node/Postgres and Umami Cloud. |
 | `software_licence` | Source Code | Suitable for original factual reuse | `internal_only` | MIT License factual statement. |
-| `pricing_plans` | Factual Pricing | Subject to website Terms of Service | `internal_only` | Terms restrict commercial reproduction; kept internal. |
+| `pricing_plans` | Factual Pricing | Subject to website Terms of Service | `internal_only` | Commercial aggregation restricted; kept internal. |
 | `integrations` | Technical Docs | Suitable for original factual reuse | `internal_only` | Verified tracking script, REST API, and endpoints. |
 | `india_suitability` | Factual Audit | Suitable for original factual reuse | `internal_only` | INR: unknown, GST: unknown, Data: US/EU or local. |
 | `trademark_logo` | Brand Asset | Unsuitable for unapproved reuse | `restricted` | Wordmark/logo proprietary; no commercial display without license. |
-| `website_marketing_copy`| Website Text | Unsuitable for unapproved reuse | `restricted` | Terms prohibit commercial reproduction; keep internal. |
+| `website_marketing_copy`| Website Text | Unsuitable for unapproved reuse | `restricted` | Commercial aggregation restricted; keep internal. |
 | `documentation_prose` | Documentation | Requires affirmative permission | `restricted` | Proprietary copyright; do not syndicate or copy. |
 
 ---
@@ -561,11 +598,11 @@ The table below contrasts the legal rights, canonical classifications, pricing r
 | **Canonical Category** | **Marketing Automation and ABM** | **Analytics and Attribution** | **Workflow Automation** | **CRM and Revenue Operations** | **Analytics and Attribution** |
 | **Software Licence** | GPLv3 (Copyleft) | Open-Core (MIT + Enterprise) | Open-Core (MIT + Enterprise) | AGPLv3 (Network Copyleft) | MIT License (Permissive) |
 | **Documentation Content Licence** | Apache 2.0 (Open) | MIT (Limited to `/contents/` path) | Conditional (Root MIT vs docs scope) | Proprietary (All Rights Reserved) | Proprietary (Website Terms) |
-| **Website Terms Status** | CC BY-SA 4.0 (Attribution / ShareAlike) | Restricted (Proprietary / PolyForm) | Restricted (Terms of Service) | Restricted (Terms of Service) | Restricted (Terms of Service) |
-| **Commercial Pricing Reuse Assessment** | Subject to commercial partner terms | Subject to `posthog.com/terms` | Subject to `activepieces.com/terms` | Subject to `espocrm.com/terms-of-service/` | Subject to `umami.is/terms` |
+| **Website Terms Status** | CC BY-SA 4.0 (Attribution / ShareAlike) | Restricted (Proprietary / PolyForm) | Subscription Agreement (Sec. 5.2 benchmarks allowed) | Crawling allowed per robots.txt; scraping prohibited | Commercial software/cloud allowed; aggregation restricted |
+| **Commercial Pricing Reuse Assessment** | Subject to commercial partner terms | Subject to `posthog.com/terms` | Subject to `activepieces.com/terms` | Subject to `espocrm.com/tos/` | Subject to `umami.is/terms` |
 | **Trademark Custodian / Ownership** | Open Source Collective | PostHog, Inc. | Activepieces, Inc. | EspoCRM, Inc. | Umami Software, Inc. |
-| **Nominative Fair Use (Wordmark)** | Permitted in factual indexing | Permitted in factual indexing | Permitted in factual indexing | Permitted in factual indexing | Permitted in factual indexing |
-| **Commercial Logo Display** | Requires license / policy grant | Requires affirmative license | Requires affirmative license | Requires affirmative license | Requires affirmative license |
+| **Nominative Fair Use (Wordmark)** | Explicit policy provision & conditions | Subject to legal review & doctrine | Subject to legal review & doctrine | Prior written consent under terms; subject to legal review | Subject to legal review & doctrine |
+| **Commercial Logo Display** | Requires license / policy grant | Requires affirmative license | Requires affirmative license | Requires prior written consent | Requires affirmative license |
 | **Documentation Syndication** | Permitted with Apache 2.0 notice | Permitted strictly from `/contents/` | Permission required | Prohibited (Keep Internal) | Prohibited (Keep Internal) |
 | **ShareAlike Contamination Risk** | Yes (if website text is copied) | No (avoid website copy) | No (avoid website copy) | No (avoid website copy) | No (avoid website copy) |
 | **Layer 3 Potential Factual Reuse** | High (Original analytical prose) | High (Original analytical prose) | High (Original analytical prose) | High (Original analytical prose) | High (Original analytical prose) |
@@ -581,25 +618,29 @@ The table below contrasts the legal rights, canonical classifications, pricing r
 1. **Software Licenses Do Not Extend to Web Assets or Trademarks:**
    In all five products, open-source software licenses (GPLv3, AGPLv3, MIT) grant developers the right to execute and modify code, but convey zero permission to crawl, copy, or syndicate marketing copy, product positioning text, or visual brand assets from vendor websites.
 2. **Pricing Information Cannot Bypass Contractual Restrictions:**
-   The assumption that factual numbers automatically override website Terms of Service is legally unsound. Online terms, database protections, and platform source governance restrict commercial harvesting and public display. Pricing schedules from proprietary pages must remain internal-only.
-3. **ShareAlike Contamination Requires Original Prose:**
-   While Mautic's website is licensed under CC BY-SA 4.0, directly copying text imposes a requirement to release downstream compilations under an identical ShareAlike license. To preserve the platform's editorial autonomy, the platform must synthesize all capabilities into original editorial prose.
-4. **Trademark Boundaries: Wordmark vs. Logo:**
-   Nominative fair use permits using textual product names (e.g., "Mautic", "PostHog") to identify software in factual directories. However, logos, brand badges, and graphic assets are protected trademarks and must not be published without an affirmative license.
-5. **Strict Governance Separation:**
-   Potential factual reuse (Layer 3 editorial synthesis) must never be conflated with publication authorization (Layer 4 governance manifest clearance). No field in this pilot is cleared for public display.
+   The assumption that factual numbers automatically override website Terms of Service or potential database rights is legally unsound. Online terms, potential sui generis database rights (where substantial investment criteria are satisfied), and platform source governance restrict commercial harvesting and public display. Pricing schedules from proprietary pages must remain internal-only.
+3. **Qualified Database Rights Analysis:**
+   EU sui generis database rights are a potential risk to evaluate rather than an automatic barrier for every vendor page. Protection requires substantial investment in obtaining or verifying data, which simple HTML pricing tables often do not satisfy.
+4. **Distinguishing Software Usage Contracts from Public Browsing:**
+   Customer subscription agreements (e.g. Activepieces Section 5.2, which allows benchmark testing) govern software usage. Public web-content rights must be assessed separately based on website terms, rather than inventing unstated contractual restrictions.
+5. **Trademark Boundaries: Explicit Policy vs. Statutory Fair Use:**
+   Only Mautic includes an explicit contractual nominative fair use clause with documented conditions. For other vendors, nominative use of wordmarks relies on statutory fair-use defense under jurisdiction-specific trademark law (e.g. Lanham Act § 43(a), EU Trademark Regulation Art. 14) and remains subject to legal review.
+6. **India DPDP Act (2023) Phased Implementation:**
+   Following the 13 November 2025 notification, core substantive data processing obligations (Sections 3–17 and Section 7) commence on 13 May 2027 (18 months post-notification). As of 22 November 2026, substantive consent and penalty provisions have not yet commenced.
+7. **Strict Governance Separation:**
+   Potential factual reuse (Layer 3 editorial synthesis) must never be conflated with publication authorization (Layer 4 governance manifest clearance). Exactly zero fields in this pilot are cleared for public display.
 
 ### 4.2 Unresolved Legal & Governance Questions
 
 1. **Contractual Enforceability vs. Factual Compilation:**
-   To what extent do browsewrap Terms of Service legally restrict a third-party directory from publishing independently compiled, uncopyrightable pricing facts, and how does this vary between US (contractual primacy) and EU (database right / fair competition) jurisdictions?
+   To what extent do browsewrap or clickwrap Terms of Service legally restrict a third-party directory from publishing independently compiled, uncopyrightable pricing facts, and how does this vary between US (contractual primacy) and EU (database right / fair competition) jurisdictions?
 2. **Sui Generis Database Rights in Cross-Border SaaS Aggregation:**
-   Does the systematic aggregation of SaaS plan tiers, limits, and pricing points from EU-based vendors (such as EspoCRM or European hosting partners) trigger sui generis database rights infringement under Directive 96/9/EC?
+   Under what specific circumstances does a SaaS vendor's published pricing and feature schedule satisfy the "substantial investment in obtaining or verification" threshold under Directive 96/9/EC to trigger sui generis database protection?
 3. **Scope of Nominative Fair Use in Commercial Software Catalogues:**
-   Where is the exact line between permissible nominative fair use of vendor wordmarks in software index cards versus trademark infringement or false designation of origin under Lanham Act § 43(a) or international equivalents, particularly if monetized features or lead generation are introduced?
+   Where is the exact legal boundary between permissible nominative fair use of vendor wordmarks in software index cards versus trademark infringement or false designation of origin under Lanham Act § 43(a) or international equivalents, particularly if monetized features or lead generation are introduced?
 4. **Activepieces Documentation Licensing Ambiguity:**
    Does the root MIT license in the Activepieces GitHub repository legally cover markdown documentation prose within the repository, or does the absence of a distinct documentation license reserve literary copyright to Activepieces, Inc.?
 5. **Regulatory Status of Server-Side Cookieless Telemetry:**
-   Under evolving European data protection enforcement (e.g., CNIL guidance on cookieless analytics), does Umami's server-side hashing of IP addresses and user agents constitute processing of personal data requiring user consent under GDPR / ePrivacy Directive, and what are the compliance requirements under India's DPDPA 2023?
+   Under evolving European data protection enforcement (e.g., CNIL guidance on cookieless analytics), does Umami's server-side hashing of IP addresses and user agents constitute processing of personal data requiring user consent under GDPR / ePrivacy Directive, and what will be the compliance posture when India's DPDPA substantive obligations take effect on 13 May 2027?
 6. **Verification Standards for Indian Enterprise Billing:**
    In the absence of dedicated Indian legal subsidiaries, under what conditions can a SaaS vendor be verified as supporting GST invoicing (e.g., through third-party Merchant of Record entities like Stripe, Paddle, or FastSpring), and how should unconfirmed payment routing be represented in public suitability cards?
