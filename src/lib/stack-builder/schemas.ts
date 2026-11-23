@@ -1,13 +1,17 @@
 import { z } from 'zod';
-import { CANONICAL_GTM_CATEGORIES } from '@/types/catalogue';
 
 // =============================================================================
 // Canonical Catalogue Category Schema
 // =============================================================================
 
-export const GtmCategorySchema = z.enum(
-  CANONICAL_GTM_CATEGORIES as unknown as [string, ...string[]]
-);
+export const GtmCategorySchema = z.enum([
+  'CRM and Revenue Operations',
+  'Prospecting and Enrichment',
+  'Sales Engagement and Outbound',
+  'Marketing Automation and ABM',
+  'Workflow Automation',
+  'Analytics and Attribution',
+] as const);
 
 // =============================================================================
 // 1. Business Context Schemas
