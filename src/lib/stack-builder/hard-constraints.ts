@@ -20,14 +20,20 @@ export const CandidateEvaluationDataSchema = z.object({
   monthly_cost: z.number().finite('Monthly cost must be a finite number').min(0, 'Monthly cost cannot be negative').nullish(),
   currency: z.string().min(1, 'Currency cannot be empty string').nullish(),
   billing_interval: z.string().nullish(),
+  billing_basis: z.string().nullish(),
+  minimum_seats: z.number().int().min(1).nullish(),
   annual_commitment_required: z.boolean().nullish(),
+  has_multiple_plans: z.boolean().nullish(),
+  pricing_ambiguity: z.string().nullish(),
   supported_capabilities: z.array(z.string()).default([]),
   supported_integrations: z
     .array(
       z.object({
         target_tool_name: z.string().min(1),
-        mechanism: z.enum(['native', 'public_api', 'webhook', 'third_party_connector', 'custom']),
+        mechanism: z.enum(['native', 'public_api', 'webhook', 'third_party_connector', 'custom', 'unknown']),
         status: z.enum(['supported', 'unsupported', 'unknown']),
+        plan_dependency: z.string().nullish(),
+        verification_status: z.string().nullish(),
       })
     )
     .default([]),
@@ -88,7 +94,7 @@ export function evaluateCandidateHardConstraints(
   const results: HardConstraintResult[] = [];
 
   // ===========================================================================
-  // 1. Budget Ceiling Constraint (HC_BUDGET_CEILING) - Currency-Safe & Interval-Safe
+  // 1. Budget Ceiling Constraint (HC_BUDGET_CEILING) - Currency, Interval & Basis-Safe
   // ===========================================================================
   let budgetOutcome: HardConstraintOutcome;
   let budgetRationale: string;
@@ -97,8 +103,14 @@ export function evaluateCandidateHardConstraints(
   const budgetCurrency = budget.currency.trim().toUpperCase();
   const rawInterval = candidate.billing_interval?.trim().toLowerCase();
   const isMonthlyInterval = rawInterval === 'monthly' || rawInterval === 'month';
+  const rawBasis = candidate.billing_basis?.trim().toLowerCase();
 
-  if (!candidateCurrency) {
+  if (candidate.has_multiple_plans || candidate.pricing_ambiguity) {
+    budgetOutcome = 'requires_verification';
+    budgetRationale =
+      candidate.pricing_ambiguity ??
+      `Multiple pricing plans published for ${candidate.product_name}; plan tier relevance is ambiguous without specific tier requirements. Requires commercial verification.`;
+  } else if (!candidateCurrency) {
     budgetOutcome = 'requires_verification';
     budgetRationale = `Currency is missing or unverified for ${candidate.product_name}; cannot confirm budget compliance without verified currency.`;
   } else if (candidateCurrency !== budgetCurrency) {
@@ -113,8 +125,29 @@ export function evaluateCandidateHardConstraints(
   } else if (!isMonthlyInterval) {
     budgetOutcome = 'requires_verification';
     budgetRationale = `Candidate billing interval is ${candidate.billing_interval}; non-monthly billing intervals cannot be treated as monthly amounts without an approved deterministic normalization schedule. Requires commercial verification.`;
+  } else if (rawBasis === 'unknown' || rawBasis === 'other') {
+    budgetOutcome = 'requires_verification';
+    budgetRationale = `Billing basis is unknown or unverified for ${candidate.product_name}; cannot calculate total recurring spend without verified billing basis.`;
+  } else if (rawBasis === 'seat' || rawBasis === 'user') {
+    // Per-seat pricing: do NOT compare per-seat unit price directly against company budget
+    if (candidate.minimum_seats === null || candidate.minimum_seats === undefined) {
+      budgetOutcome = 'requires_verification';
+      budgetRationale = `${candidate.product_name} uses per-seat pricing (${candidate.monthly_cost} ${candidate.currency}/seat) with missing minimum-seat information; cannot calculate total recurring spend without seat parameters.`;
+    } else {
+      const teamSize = params.business_context.gtm_team_size;
+      const effectiveSeats = Math.max(teamSize, candidate.minimum_seats);
+      const totalMonthlyCost = candidate.monthly_cost * effectiveSeats;
+      const maxAllowed = budget.max_recurring_budget * getBudgetMultiplier(budget.budget_flexibility);
+      if (totalMonthlyCost > maxAllowed) {
+        budgetOutcome = 'fail';
+        budgetRationale = `Total monthly recurring cost (${totalMonthlyCost} ${candidate.currency} for ${effectiveSeats} seats @ ${candidate.monthly_cost}/seat) exceeds maximum allowed budget ceiling (${maxAllowed} ${budget.currency}).`;
+      } else {
+        budgetOutcome = 'pass';
+        budgetRationale = `Total monthly recurring cost (${totalMonthlyCost} ${candidate.currency} for ${effectiveSeats} seats @ ${candidate.monthly_cost}/seat) is within acceptable budget limits (${maxAllowed} ${budget.currency}).`;
+      }
+    }
   } else {
-    // Both currency and monthly billing interval are confirmed
+    // Both currency and monthly billing interval are confirmed for flat or account fee
     const maxAllowed = budget.max_recurring_budget * getBudgetMultiplier(budget.budget_flexibility);
     if (candidate.monthly_cost > maxAllowed) {
       budgetOutcome = 'fail';
@@ -202,6 +235,10 @@ export function evaluateCandidateHardConstraints(
 
       if (!candidateInt || candidateInt.status === 'unknown') {
         unverifiedInts.push(spec.target_tool_name);
+      } else if (candidateInt.mechanism === 'unknown') {
+        unverifiedInts.push(`${spec.target_tool_name} (unknown integration mechanism)`);
+      } else if (candidateInt.plan_dependency) {
+        unverifiedInts.push(`${spec.target_tool_name} (requires ${candidateInt.plan_dependency})`);
       } else if (
         candidateInt.status === 'unsupported' ||
         !spec.acceptable_mechanisms.includes(candidateInt.mechanism)

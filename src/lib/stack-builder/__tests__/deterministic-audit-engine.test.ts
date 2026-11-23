@@ -2092,4 +2092,852 @@ describe('Phase 4.2 Deterministic Audit Engine', () => {
       });
     });
   });
+
+  // ===========================================================================
+  // DEDICATED REGRESSION SUITE FOR PHASE 4.2.3 ENGINEERING COMPLETION
+  // ===========================================================================
+  describe('Phase 4.2.3 Engineering-Level Correction and Completion Suite', () => {
+    // -------------------------------------------------------------------------
+    // A. Integration evidence and scoring (8 required scenarios)
+    // -------------------------------------------------------------------------
+    describe('A. Integration evidence and scoring (8 required scenarios)', () => {
+      it('1. All required integrations verified produces score 100 and sufficient evidence', () => {
+        const prod: PublicProduct = {
+          slug: 'synth-integrated-tool',
+          name: 'Integrated Tool',
+          category: 'CRM and Revenue Operations',
+          description: 'Fully integrated',
+          primary_use_cases: ['pipeline management'],
+        };
+        const ints: PublicIntegration[] = [
+          { product_slug: 'synth-integrated-tool', target_name: 'Tool A', integration_type: 'native', verification_status: 'verified' },
+          { product_slug: 'synth-integrated-tool', target_name: 'Tool B', integration_type: 'public_api', verification_status: 'verified' },
+        ];
+
+        const spyProd = vi.spyOn(catalogue, 'getPublishedProducts').mockReturnValue([prod]);
+        const spyInts = vi.spyOn(catalogue, 'getPublishedIntegrations').mockReturnValue(ints);
+        const spyPlans = vi.spyOn(catalogue, 'getPublishedPricingPlans').mockReturnValue([]);
+
+        const input: StackAuditInput = {
+          business_context: BASE_BUSINESS_CONTEXT,
+          existing_stack: [],
+          requirements: [
+            { id: 'req-1', capability: 'sync A', priority: 'mandatory', source: 'user_defined', required_integration: { target_tool_name: 'Tool A', acceptable_mechanisms: ['native'] } },
+            { id: 'req-2', capability: 'sync B', priority: 'mandatory', source: 'user_defined', required_integration: { target_tool_name: 'Tool B', acceptable_mechanisms: ['public_api'] } },
+          ],
+          budget: BASE_BUDGET,
+        };
+
+        const audit = runDeterministicAudit(input, { candidateSlugs: ['synth-integrated-tool'] });
+        spyProd.mockRestore();
+        spyInts.mockRestore();
+        spyPlans.mockRestore();
+
+        const score = audit.candidate_evaluations[0]?.suitability_score;
+        expect(score?.integration_fit_score).toBe(100);
+        const dim = score?.evidence_completeness.find((d) => d.dimension === 'integration_compatibility');
+        expect(dim?.status).toBe('sufficient');
+        expect(dim?.verified_signals).toBe(2);
+        expect(dim?.total_signals).toBe(2);
+      });
+
+      it('2. Some required integrations verified produces partial score and partial evidence', () => {
+        const prod: PublicProduct = {
+          slug: 'synth-semi-integrated',
+          name: 'Semi Integrated Tool',
+          category: 'CRM and Revenue Operations',
+          description: 'Partially integrated',
+          primary_use_cases: [],
+        };
+        const ints: PublicIntegration[] = [
+          { product_slug: 'synth-semi-integrated', target_name: 'Tool A', integration_type: 'native', verification_status: 'verified' },
+        ];
+
+        const spyProd = vi.spyOn(catalogue, 'getPublishedProducts').mockReturnValue([prod]);
+        const spyInts = vi.spyOn(catalogue, 'getPublishedIntegrations').mockReturnValue(ints);
+        const spyPlans = vi.spyOn(catalogue, 'getPublishedPricingPlans').mockReturnValue([]);
+
+        const input: StackAuditInput = {
+          business_context: BASE_BUSINESS_CONTEXT,
+          existing_stack: [],
+          requirements: [
+            { id: 'req-1', capability: 'sync A', priority: 'mandatory', source: 'user_defined', required_integration: { target_tool_name: 'Tool A', acceptable_mechanisms: ['native'] } },
+            { id: 'req-2', capability: 'sync B', priority: 'mandatory', source: 'user_defined', required_integration: { target_tool_name: 'Tool B', acceptable_mechanisms: ['native'] } },
+          ],
+          budget: BASE_BUDGET,
+        };
+
+        const audit = runDeterministicAudit(input, { candidateSlugs: ['synth-semi-integrated'] });
+        spyProd.mockRestore();
+        spyInts.mockRestore();
+        spyPlans.mockRestore();
+
+        const score = audit.candidate_evaluations[0]?.suitability_score;
+        expect(score?.integration_fit_score).toBe(50);
+        const dim = score?.evidence_completeness.find((d) => d.dimension === 'integration_compatibility');
+        expect(dim?.status).toBe('partial');
+        expect(dim?.verified_signals).toBe(1);
+        expect(dim?.total_signals).toBe(2);
+      });
+
+      it('3. No required integrations verified produces score 0 and insufficient evidence', () => {
+        const prod: PublicProduct = {
+          slug: 'synth-no-int',
+          name: 'No Integration Tool',
+          category: 'CRM and Revenue Operations',
+          description: 'No integrations',
+          primary_use_cases: [],
+        };
+
+        const spyProd = vi.spyOn(catalogue, 'getPublishedProducts').mockReturnValue([prod]);
+        const spyInts = vi.spyOn(catalogue, 'getPublishedIntegrations').mockReturnValue([]);
+        const spyPlans = vi.spyOn(catalogue, 'getPublishedPricingPlans').mockReturnValue([]);
+
+        const input: StackAuditInput = {
+          business_context: BASE_BUSINESS_CONTEXT,
+          existing_stack: [],
+          requirements: [
+            { id: 'req-1', capability: 'sync A', priority: 'mandatory', source: 'user_defined', required_integration: { target_tool_name: 'Tool A', acceptable_mechanisms: ['native'] } },
+          ],
+          budget: BASE_BUDGET,
+        };
+
+        const audit = runDeterministicAudit(input, { candidateSlugs: ['synth-no-int'] });
+        spyProd.mockRestore();
+        spyInts.mockRestore();
+        spyPlans.mockRestore();
+
+        const score = audit.candidate_evaluations[0]?.suitability_score;
+        expect(score?.integration_fit_score).toBeNull();
+        const dim = score?.evidence_completeness.find((d) => d.dimension === 'integration_compatibility');
+        expect(dim?.status).toBe('insufficient');
+        expect(dim?.verified_signals).toBe(0);
+      });
+
+      it('4. Published integration records exist but none match required tools', () => {
+        const prod: PublicProduct = {
+          slug: 'synth-mismatch-int',
+          name: 'Mismatch Integration Tool',
+          category: 'CRM and Revenue Operations',
+          description: 'Different integrations',
+          primary_use_cases: [],
+        };
+        const ints: PublicIntegration[] = [
+          { product_slug: 'synth-mismatch-int', target_name: 'Unrelated Tool Y', integration_type: 'native', verification_status: 'verified' },
+          { product_slug: 'synth-mismatch-int', target_name: 'Unrelated Tool Z', integration_type: 'native', verification_status: 'verified' },
+        ];
+
+        const spyProd = vi.spyOn(catalogue, 'getPublishedProducts').mockReturnValue([prod]);
+        const spyInts = vi.spyOn(catalogue, 'getPublishedIntegrations').mockReturnValue(ints);
+        const spyPlans = vi.spyOn(catalogue, 'getPublishedPricingPlans').mockReturnValue([]);
+
+        const input: StackAuditInput = {
+          business_context: BASE_BUSINESS_CONTEXT,
+          existing_stack: [],
+          requirements: [
+            { id: 'req-1', capability: 'sync A', priority: 'mandatory', source: 'user_defined', required_integration: { target_tool_name: 'Tool A', acceptable_mechanisms: ['native'] } },
+          ],
+          budget: BASE_BUDGET,
+        };
+
+        const audit = runDeterministicAudit(input, { candidateSlugs: ['synth-mismatch-int'] });
+        spyProd.mockRestore();
+        spyInts.mockRestore();
+        spyPlans.mockRestore();
+
+        const score = audit.candidate_evaluations[0]?.suitability_score;
+        expect(score?.integration_fit_score).toBeNull();
+        const dim = score?.evidence_completeness.find((d) => d.dimension === 'integration_compatibility');
+        expect(dim?.status).toBe('insufficient');
+        expect(dim?.verified_signals).toBe(0);
+        expect(audit.evidence_limitations.some((l) => l.includes('Unmatched integration requirements for Mismatch Integration Tool'))).toBe(true);
+      });
+
+      it('5. Unknown integration mechanism remains unknown and never defaults to native', () => {
+        const prod: PublicProduct = {
+          slug: 'synth-unknown-mech',
+          name: 'Unknown Mech Tool',
+          category: 'CRM and Revenue Operations',
+          description: 'Unknown mechanism',
+          primary_use_cases: [],
+        };
+        const ints: PublicIntegration[] = [
+          { product_slug: 'synth-unknown-mech', target_name: 'Tool A', integration_type: 'legacy_custom_sync_v1', verification_status: 'verified' },
+        ];
+
+        const spyProd = vi.spyOn(catalogue, 'getPublishedProducts').mockReturnValue([prod]);
+        const spyInts = vi.spyOn(catalogue, 'getPublishedIntegrations').mockReturnValue(ints);
+        const spyPlans = vi.spyOn(catalogue, 'getPublishedPricingPlans').mockReturnValue([]);
+
+        const input: StackAuditInput = {
+          business_context: BASE_BUSINESS_CONTEXT,
+          existing_stack: [],
+          requirements: [
+            { id: 'req-1', capability: 'sync A', priority: 'mandatory', source: 'user_defined', required_integration: { target_tool_name: 'Tool A', acceptable_mechanisms: ['native'] } },
+          ],
+          budget: BASE_BUDGET,
+        };
+
+        const audit = runDeterministicAudit(input, { candidateSlugs: ['synth-unknown-mech'] });
+        spyProd.mockRestore();
+        spyInts.mockRestore();
+        spyPlans.mockRestore();
+
+        const intConstraint = audit.candidate_evaluations[0]?.hard_constraints.results.find((r) => r.constraint_id === 'HC_MANDATORY_INTEGRATIONS');
+        expect(intConstraint?.outcome).toBe('requires_verification');
+        expect(intConstraint?.rationale).toContain('unknown integration mechanism');
+      });
+
+      it('6. User-reported integration claim without catalogue backing does not count as verified', () => {
+        const prod: PublicProduct = {
+          slug: 'synth-user-claimed',
+          name: 'User Claimed Tool',
+          category: 'CRM and Revenue Operations',
+          description: 'No published integrations',
+          primary_use_cases: [],
+        };
+
+        const spyProd = vi.spyOn(catalogue, 'getPublishedProducts').mockReturnValue([prod]);
+        const spyInts = vi.spyOn(catalogue, 'getPublishedIntegrations').mockReturnValue([]);
+        const spyPlans = vi.spyOn(catalogue, 'getPublishedPricingPlans').mockReturnValue([]);
+
+        const input: StackAuditInput = {
+          business_context: BASE_BUSINESS_CONTEXT,
+          existing_stack: [
+            {
+              id: 'inv-1',
+              source: 'user_reported',
+              product_name: 'User Claimed Tool',
+              user_reported_capabilities: [],
+              user_reported_integrations: ['Tool A'],
+              status: 'essential',
+            },
+          ],
+          requirements: [
+            { id: 'req-1', capability: 'sync A', priority: 'mandatory', source: 'user_defined', required_integration: { target_tool_name: 'Tool A', acceptable_mechanisms: ['native'] } },
+          ],
+          budget: BASE_BUDGET,
+        };
+
+        const audit = runDeterministicAudit(input, { candidateSlugs: ['synth-user-claimed'] });
+        spyProd.mockRestore();
+        spyInts.mockRestore();
+        spyPlans.mockRestore();
+
+        const score = audit.candidate_evaluations[0]?.suitability_score;
+        expect(score?.integration_fit_score).toBeNull();
+        const dim = score?.evidence_completeness.find((d) => d.dimension === 'integration_compatibility');
+        expect(dim?.status).toBe('insufficient');
+        expect(dim?.verified_signals).toBe(0);
+      });
+
+      it('7. Integration requiring a plan not established as available produces requires_verification', () => {
+        const summary = evaluateCandidateHardConstraints({
+          candidate: {
+            product_slug: 'synth-tiered-int',
+            product_name: 'Tiered Tool',
+            monthly_cost: 100,
+            currency: 'USD',
+            billing_interval: 'monthly',
+            billing_basis: 'flat',
+            annual_commitment_required: false,
+            supported_integrations: [
+              {
+                target_tool_name: 'Salesforce',
+                mechanism: 'native',
+                status: 'supported',
+                plan_dependency: 'Enterprise tier required',
+              },
+            ],
+          },
+          business_context: BASE_BUSINESS_CONTEXT,
+          budget: BASE_BUDGET,
+          requirements: [
+            {
+              id: 'req-int',
+              capability: 'SFDC sync',
+              priority: 'mandatory',
+              source: 'user_defined',
+              required_integration: {
+                target_tool_name: 'Salesforce',
+                acceptable_mechanisms: ['native'],
+              },
+            },
+          ],
+        });
+
+        const intRes = summary.results.find((r) => r.constraint_id === 'HC_MANDATORY_INTEGRATIONS');
+        expect(intRes?.outcome).toBe('requires_verification');
+        expect(intRes?.rationale).toContain('requires Enterprise tier required');
+      });
+
+      it('8. Multiple requirements evaluate independently with distinct evidence states', () => {
+        const prod: PublicProduct = {
+          slug: 'synth-multi-int',
+          name: 'Multi Int Tool',
+          category: 'CRM and Revenue Operations',
+          description: 'Multi integration',
+          primary_use_cases: [],
+        };
+        const ints: PublicIntegration[] = [
+          { product_slug: 'synth-multi-int', target_name: 'Tool A', integration_type: 'native', verification_status: 'verified' },
+          { product_slug: 'synth-multi-int', target_name: 'Tool B', integration_type: 'custom_sync', verification_status: 'verified' },
+        ];
+
+        const spyProd = vi.spyOn(catalogue, 'getPublishedProducts').mockReturnValue([prod]);
+        const spyInts = vi.spyOn(catalogue, 'getPublishedIntegrations').mockReturnValue(ints);
+        const spyPlans = vi.spyOn(catalogue, 'getPublishedPricingPlans').mockReturnValue([]);
+
+        const input: StackAuditInput = {
+          business_context: BASE_BUSINESS_CONTEXT,
+          existing_stack: [],
+          requirements: [
+            { id: 'r1', capability: 'A', priority: 'mandatory', source: 'user_defined', required_integration: { target_tool_name: 'Tool A', acceptable_mechanisms: ['native'] } },
+            { id: 'r2', capability: 'B', priority: 'important', source: 'user_defined', required_integration: { target_tool_name: 'Tool B', acceptable_mechanisms: ['native'] } },
+            { id: 'r3', capability: 'C', priority: 'optional', source: 'user_defined', required_integration: { target_tool_name: 'Tool C', acceptable_mechanisms: ['native'] } },
+          ],
+          budget: BASE_BUDGET,
+        };
+
+        const audit = runDeterministicAudit(input, { candidateSlugs: ['synth-multi-int'] });
+        spyProd.mockRestore();
+        spyInts.mockRestore();
+        spyPlans.mockRestore();
+
+        const score = audit.candidate_evaluations[0]?.suitability_score;
+        expect(score?.integration_fit_score).toBeGreaterThan(0);
+        expect(score?.integration_fit_score).toBeLessThan(100);
+        const dim = score?.evidence_completeness.find((d) => d.dimension === 'integration_compatibility');
+        expect(dim?.status).toBe('partial');
+        expect(dim?.verified_signals).toBe(1);
+        expect(dim?.total_signals).toBe(3);
+      });
+    });
+
+    // -------------------------------------------------------------------------
+    // B. Company-stage suitability (5 required scenarios)
+    // -------------------------------------------------------------------------
+    describe('B. Company-stage suitability (5 required scenarios)', () => {
+      it('1. Verified match produces score 100 and sufficient evidence', () => {
+        const prod: PublicProduct = {
+          slug: 'synth-seed-fit',
+          name: 'Seed Tool',
+          category: 'CRM and Revenue Operations',
+          description: 'Early stage tool',
+          target_customer_segments: ['Early-stage Startup', 'Seed'],
+        };
+        const spyProd = vi.spyOn(catalogue, 'getPublishedProducts').mockReturnValue([prod]);
+        const spyPlans = vi.spyOn(catalogue, 'getPublishedPricingPlans').mockReturnValue([]);
+        const spyInts = vi.spyOn(catalogue, 'getPublishedIntegrations').mockReturnValue([]);
+
+        const audit = runDeterministicAudit(
+          {
+            business_context: { ...BASE_BUSINESS_CONTEXT, company_stage: 'seed' },
+            existing_stack: [],
+            requirements: [],
+            budget: BASE_BUDGET,
+          },
+          { candidateSlugs: ['synth-seed-fit'] }
+        );
+        spyProd.mockRestore();
+        spyPlans.mockRestore();
+        spyInts.mockRestore();
+
+        const score = audit.candidate_evaluations[0]?.suitability_score;
+        expect(score?.stage_fit_score).toBe(100);
+        const dim = score?.evidence_completeness.find((d) => d.dimension === 'company_stage_fit');
+        expect(dim?.status).toBe('sufficient');
+        expect(dim?.verified_signals).toBe(1);
+      });
+
+      it('2. Verified mismatch produces score 0 (NOT arbitrary 70) and sufficient evidence of mismatch', () => {
+        const prod: PublicProduct = {
+          slug: 'synth-enterprise-only',
+          name: 'Enterprise Only Tool',
+          category: 'CRM and Revenue Operations',
+          description: 'Large enterprise tool',
+          target_customer_segments: ['Enterprise'],
+        };
+        const spyProd = vi.spyOn(catalogue, 'getPublishedProducts').mockReturnValue([prod]);
+        const spyPlans = vi.spyOn(catalogue, 'getPublishedPricingPlans').mockReturnValue([]);
+        const spyInts = vi.spyOn(catalogue, 'getPublishedIntegrations').mockReturnValue([]);
+
+        const audit = runDeterministicAudit(
+          {
+            business_context: { ...BASE_BUSINESS_CONTEXT, company_stage: 'pre_seed' },
+            existing_stack: [],
+            requirements: [],
+            budget: BASE_BUDGET,
+          },
+          { candidateSlugs: ['synth-enterprise-only'] }
+        );
+        spyProd.mockRestore();
+        spyPlans.mockRestore();
+        spyInts.mockRestore();
+
+        const score = audit.candidate_evaluations[0]?.suitability_score;
+        expect(score?.stage_fit_score).toBe(0); // MUST NOT be 70!
+        const dim = score?.evidence_completeness.find((d) => d.dimension === 'company_stage_fit');
+        expect(dim?.status).toBe('sufficient');
+        expect(dim?.verified_signals).toBe(1);
+      });
+
+      it('3. Partial evidence produces score 50 and partial evidence status', () => {
+        const prod: PublicProduct = {
+          slug: 'synth-broad-tool',
+          name: 'Broad Tool',
+          category: 'CRM and Revenue Operations',
+          description: 'Generic tool',
+          target_customer_segments: ['Agency', 'All Sizes'],
+        };
+        const spyProd = vi.spyOn(catalogue, 'getPublishedProducts').mockReturnValue([prod]);
+        const spyPlans = vi.spyOn(catalogue, 'getPublishedPricingPlans').mockReturnValue([]);
+        const spyInts = vi.spyOn(catalogue, 'getPublishedIntegrations').mockReturnValue([]);
+
+        const audit = runDeterministicAudit(
+          {
+            business_context: { ...BASE_BUSINESS_CONTEXT, company_stage: 'growth' },
+            existing_stack: [],
+            requirements: [],
+            budget: BASE_BUDGET,
+          },
+          { candidateSlugs: ['synth-broad-tool'] }
+        );
+        spyProd.mockRestore();
+        spyPlans.mockRestore();
+        spyInts.mockRestore();
+
+        const score = audit.candidate_evaluations[0]?.suitability_score;
+        expect(score?.stage_fit_score).toBe(50);
+        const dim = score?.evidence_completeness.find((d) => d.dimension === 'company_stage_fit');
+        expect(dim?.status).toBe('partial');
+        expect(dim?.verified_signals).toBe(1);
+      });
+
+      it('4. Missing evidence produces null score, insufficient status and zero verified signals', () => {
+        const prod: PublicProduct = {
+          slug: 'synth-no-segments',
+          name: 'No Segments Tool',
+          category: 'CRM and Revenue Operations',
+          description: 'No segments listed',
+          target_customer_segments: [],
+        };
+        const spyProd = vi.spyOn(catalogue, 'getPublishedProducts').mockReturnValue([prod]);
+        const spyPlans = vi.spyOn(catalogue, 'getPublishedPricingPlans').mockReturnValue([]);
+        const spyInts = vi.spyOn(catalogue, 'getPublishedIntegrations').mockReturnValue([]);
+
+        const audit = runDeterministicAudit(
+          {
+            business_context: BASE_BUSINESS_CONTEXT,
+            existing_stack: [],
+            requirements: [],
+            budget: BASE_BUDGET,
+          },
+          { candidateSlugs: ['synth-no-segments'] }
+        );
+        spyProd.mockRestore();
+        spyPlans.mockRestore();
+        spyInts.mockRestore();
+
+        const score = audit.candidate_evaluations[0]?.suitability_score;
+        expect(score?.stage_fit_score).toBeNull();
+        const dim = score?.evidence_completeness.find((d) => d.dimension === 'company_stage_fit');
+        expect(dim?.status).toBe('insufficient');
+        expect(dim?.verified_signals).toBe(0);
+      });
+
+      it('5. Unverified user assertions cannot establish verified stage fit', () => {
+        const prod: PublicProduct = {
+          slug: 'synth-user-claimed-stage',
+          name: 'User Claimed Stage Tool',
+          category: 'CRM and Revenue Operations',
+          description: 'No published segments',
+          target_customer_segments: undefined,
+        };
+        const spyProd = vi.spyOn(catalogue, 'getPublishedProducts').mockReturnValue([prod]);
+        const spyPlans = vi.spyOn(catalogue, 'getPublishedPricingPlans').mockReturnValue([]);
+        const spyInts = vi.spyOn(catalogue, 'getPublishedIntegrations').mockReturnValue([]);
+
+        const audit = runDeterministicAudit(
+          {
+            business_context: { ...BASE_BUSINESS_CONTEXT, company_stage: 'series_a' },
+            existing_stack: [
+              {
+                id: 'inv-usr',
+                source: 'user_reported',
+                product_name: 'User Claimed Stage Tool',
+                user_reported_capabilities: ['Built for series A growth teams'],
+                user_reported_integrations: [],
+                status: 'essential',
+              },
+            ],
+            requirements: [],
+            budget: BASE_BUDGET,
+          },
+          { candidateSlugs: ['synth-user-claimed-stage'] }
+        );
+        spyProd.mockRestore();
+        spyPlans.mockRestore();
+        spyInts.mockRestore();
+
+        const score = audit.candidate_evaluations[0]?.suitability_score;
+        expect(score?.stage_fit_score).toBeNull();
+        const dim = score?.evidence_completeness.find((d) => d.dimension === 'company_stage_fit');
+        expect(dim?.status).toBe('insufficient');
+        expect(dim?.verified_signals).toBe(0);
+      });
+    });
+
+    // -------------------------------------------------------------------------
+    // C. Pricing and budget constraints (10 required scenarios)
+    // -------------------------------------------------------------------------
+    describe('C. Pricing and budget constraints (10 required scenarios)', () => {
+      it('1. Monthly total pricing evaluates directly against monthly recurring budget', () => {
+        const summaryPass = evaluateCandidateHardConstraints({
+          candidate: {
+            product_slug: 'synth-flat',
+            product_name: 'Flat Tool',
+            monthly_cost: 300,
+            currency: 'USD',
+            billing_interval: 'monthly',
+            billing_basis: 'flat',
+            annual_commitment_required: false,
+          },
+          business_context: BASE_BUSINESS_CONTEXT,
+          budget: { ...BASE_BUDGET, max_recurring_budget: 500, currency: 'USD' },
+          requirements: [],
+        });
+        expect(summaryPass.results.find((r) => r.constraint_id === 'HC_BUDGET_CEILING')?.outcome).toBe('pass');
+
+        const summaryFail = evaluateCandidateHardConstraints({
+          candidate: {
+            product_slug: 'synth-flat-exp',
+            product_name: 'Flat Exp Tool',
+            monthly_cost: 600,
+            currency: 'USD',
+            billing_interval: 'monthly',
+            billing_basis: 'flat',
+            annual_commitment_required: false,
+          },
+          business_context: BASE_BUSINESS_CONTEXT,
+          budget: { ...BASE_BUDGET, max_recurring_budget: 500, currency: 'USD' },
+          requirements: [],
+        });
+        expect(summaryFail.results.find((r) => r.constraint_id === 'HC_BUDGET_CEILING')?.outcome).toBe('fail');
+      });
+
+      it('2. Monthly per-seat pricing calculates total recurring spend and never compares unit price directly to budget', () => {
+        // Unit price is 50 USD, budget is 400 USD. Direct comparison would falsely pass (50 < 400).
+        // But team size is 10 seats -> total spend is 50 * 10 = 500 USD, which must fail budget of 400 USD!
+        const summary = evaluateCandidateHardConstraints({
+          candidate: {
+            product_slug: 'synth-seat-tool',
+            product_name: 'Seat Tool',
+            monthly_cost: 50,
+            currency: 'USD',
+            billing_interval: 'monthly',
+            billing_basis: 'seat',
+            minimum_seats: 5,
+            annual_commitment_required: false,
+          },
+          business_context: { ...BASE_BUSINESS_CONTEXT, gtm_team_size: 10 },
+          budget: { ...BASE_BUDGET, max_recurring_budget: 400, currency: 'USD' },
+          requirements: [],
+        });
+        const res = summary.results.find((r) => r.constraint_id === 'HC_BUDGET_CEILING');
+        expect(res?.outcome).toBe('fail');
+        expect(res?.rationale).toContain('500 USD for 10 seats');
+      });
+
+      it('3. Annual pricing produces requires_verification', () => {
+        const summary = evaluateCandidateHardConstraints({
+          candidate: {
+            product_slug: 'synth-annual',
+            product_name: 'Annual Tool',
+            monthly_cost: 300,
+            currency: 'USD',
+            billing_interval: 'annual',
+            annual_commitment_required: false,
+          },
+          business_context: BASE_BUSINESS_CONTEXT,
+          budget: BASE_BUDGET,
+          requirements: [],
+        });
+        expect(summary.results.find((r) => r.constraint_id === 'HC_BUDGET_CEILING')?.outcome).toBe('requires_verification');
+      });
+
+      it('4. Unknown billing interval produces requires_verification', () => {
+        const summary = evaluateCandidateHardConstraints({
+          candidate: {
+            product_slug: 'synth-unknown-interval',
+            product_name: 'Unknown Interval Tool',
+            monthly_cost: 300,
+            currency: 'USD',
+            billing_interval: null,
+            annual_commitment_required: false,
+          },
+          business_context: BASE_BUSINESS_CONTEXT,
+          budget: BASE_BUDGET,
+          requirements: [],
+        });
+        expect(summary.results.find((r) => r.constraint_id === 'HC_BUDGET_CEILING')?.outcome).toBe('requires_verification');
+      });
+
+      it('5. Unknown billing basis produces requires_verification', () => {
+        const summary = evaluateCandidateHardConstraints({
+          candidate: {
+            product_slug: 'synth-unknown-basis',
+            product_name: 'Unknown Basis Tool',
+            monthly_cost: 300,
+            currency: 'USD',
+            billing_interval: 'monthly',
+            billing_basis: 'unknown',
+            annual_commitment_required: false,
+          },
+          business_context: BASE_BUSINESS_CONTEXT,
+          budget: BASE_BUDGET,
+          requirements: [],
+        });
+        expect(summary.results.find((r) => r.constraint_id === 'HC_BUDGET_CEILING')?.outcome).toBe('requires_verification');
+      });
+
+      it('6. Multiple priced plans preserves ambiguity and does not select an arbitrary plan', () => {
+        const prod: PublicProduct = {
+          slug: 'synth-multi-plan',
+          name: 'Multi Plan Tool',
+          category: 'CRM and Revenue Operations',
+          description: 'Multiple plans available',
+        };
+        const plans: PublicPricingPlan[] = [
+          { product_slug: 'synth-multi-plan', plan_name: 'Starter Plan', listed_price: 50, currency: 'USD', billing_interval: 'monthly' },
+          { product_slug: 'synth-multi-plan', plan_name: 'Enterprise Plan', listed_price: 500, currency: 'USD', billing_interval: 'monthly' },
+        ];
+
+        const spyProd = vi.spyOn(catalogue, 'getPublishedProducts').mockReturnValue([prod]);
+        const spyPlans = vi.spyOn(catalogue, 'getPublishedPricingPlans').mockReturnValue(plans);
+        const spyInts = vi.spyOn(catalogue, 'getPublishedIntegrations').mockReturnValue([]);
+
+        const audit = runDeterministicAudit(
+          {
+            business_context: BASE_BUSINESS_CONTEXT,
+            existing_stack: [],
+            requirements: [],
+            budget: { ...BASE_BUDGET, max_recurring_budget: 100 },
+          },
+          { candidateSlugs: ['synth-multi-plan'] }
+        );
+        spyProd.mockRestore();
+        spyPlans.mockRestore();
+        spyInts.mockRestore();
+
+        const evalItem = audit.candidate_evaluations[0];
+        const budgetRes = evalItem?.hard_constraints.results.find((r) => r.constraint_id === 'HC_BUDGET_CEILING');
+        expect(budgetRes?.outcome).toBe('requires_verification');
+        expect(budgetRes?.rationale).toContain('Multiple pricing plans published');
+        expect(audit.evidence_limitations.some((l) => l.includes('plan tier relevance is ambiguous'))).toBe(true);
+      });
+
+      it('7. Multiple plans with different currencies preserves ambiguity and notes cross-currency FX requirement', () => {
+        const prod: PublicProduct = {
+          slug: 'synth-multi-fx',
+          name: 'Multi FX Tool',
+          category: 'CRM and Revenue Operations',
+          description: 'Multi currency plans',
+        };
+        const plans: PublicPricingPlan[] = [
+          { product_slug: 'synth-multi-fx', plan_name: 'US Plan', listed_price: 100, currency: 'USD', billing_interval: 'monthly' },
+          { product_slug: 'synth-multi-fx', plan_name: 'EU Plan', listed_price: 90, currency: 'EUR', billing_interval: 'monthly' },
+        ];
+
+        const spyProd = vi.spyOn(catalogue, 'getPublishedProducts').mockReturnValue([prod]);
+        const spyPlans = vi.spyOn(catalogue, 'getPublishedPricingPlans').mockReturnValue(plans);
+        const spyInts = vi.spyOn(catalogue, 'getPublishedIntegrations').mockReturnValue([]);
+
+        const audit = runDeterministicAudit(
+          {
+            business_context: BASE_BUSINESS_CONTEXT,
+            existing_stack: [],
+            requirements: [],
+            budget: BASE_BUDGET,
+          },
+          { candidateSlugs: ['synth-multi-fx'] }
+        );
+        spyProd.mockRestore();
+        spyPlans.mockRestore();
+        spyInts.mockRestore();
+
+        expect(audit.evidence_limitations.some((l) => l.includes('cross-currency normalization requires explicit FX verification'))).toBe(true);
+      });
+
+      it('8. Missing minimum-seat information on per-seat plan produces requires_verification', () => {
+        const summary = evaluateCandidateHardConstraints({
+          candidate: {
+            product_slug: 'synth-no-min-seats',
+            product_name: 'No Min Seats Tool',
+            monthly_cost: 30,
+            currency: 'USD',
+            billing_interval: 'monthly',
+            billing_basis: 'seat',
+            minimum_seats: null, // Missing!
+            annual_commitment_required: false,
+          },
+          business_context: BASE_BUSINESS_CONTEXT,
+          budget: BASE_BUDGET,
+          requirements: [],
+        });
+        const res = summary.results.find((r) => r.constraint_id === 'HC_BUDGET_CEILING');
+        expect(res?.outcome).toBe('requires_verification');
+        expect(res?.rationale).toContain('missing minimum-seat information');
+      });
+
+      it('9. Annual commitment produces fail when user requires monthly billing', () => {
+        const summary = evaluateCandidateHardConstraints({
+          candidate: {
+            product_slug: 'synth-lockin',
+            product_name: 'Lockin Tool',
+            monthly_cost: 100,
+            currency: 'USD',
+            billing_interval: 'monthly',
+            annual_commitment_required: true,
+          },
+          business_context: BASE_BUSINESS_CONTEXT,
+          budget: { ...BASE_BUDGET, max_acceptable_commitment: 'monthly', billing_preference: 'monthly' },
+          requirements: [],
+        });
+        const res = summary.results.find((r) => r.constraint_id === 'HC_COMMITMENT_TOLERANCE');
+        expect(res?.outcome).toBe('fail');
+      });
+
+      it('10. Missing or unlisted pricing evidence produces requires_verification with explicit limitation', () => {
+        const prod: PublicProduct = {
+          slug: 'synth-unpriced',
+          name: 'Unpriced Tool',
+          category: 'CRM and Revenue Operations',
+          description: 'No pricing available',
+        };
+        const spyProd = vi.spyOn(catalogue, 'getPublishedProducts').mockReturnValue([prod]);
+        const spyPlans = vi.spyOn(catalogue, 'getPublishedPricingPlans').mockReturnValue([]);
+        const spyInts = vi.spyOn(catalogue, 'getPublishedIntegrations').mockReturnValue([]);
+
+        const audit = runDeterministicAudit(
+          {
+            business_context: BASE_BUSINESS_CONTEXT,
+            existing_stack: [],
+            requirements: [],
+            budget: BASE_BUDGET,
+          },
+          { candidateSlugs: ['synth-unpriced'] }
+        );
+        spyProd.mockRestore();
+        spyPlans.mockRestore();
+        spyInts.mockRestore();
+
+        const budgetRes = audit.candidate_evaluations[0]?.hard_constraints.results.find((r) => r.constraint_id === 'HC_BUDGET_CEILING');
+        expect(budgetRes?.outcome).toBe('requires_verification');
+        expect(audit.evidence_limitations.some((l) => l.includes('Published pricing plans unavailable for Unpriced Tool'))).toBe(true);
+      });
+    });
+
+    // -------------------------------------------------------------------------
+    // D. Source-data integrity and duplicate conflicts
+    // -------------------------------------------------------------------------
+    describe('D. Source-data integrity and duplicate conflicts', () => {
+      it('records explicit limitation when duplicate inventory items contain conflicting fields', () => {
+        const rawItems: StackInventoryItem[] = [
+          {
+            id: 'dup-1',
+            source: 'published_catalogue',
+            product_slug: 'synth-tool-conflict',
+            product_name: 'Conflict Tool',
+            recurring_cost: 100,
+            currency: 'USD',
+            user_reported_capabilities: [],
+            user_reported_integrations: [],
+            status: 'essential',
+          },
+          {
+            id: 'dup-2',
+            source: 'published_catalogue',
+            product_slug: 'synth-tool-conflict',
+            product_name: 'Conflict Tool',
+            recurring_cost: 250, // Conflicting cost!
+            currency: 'USD',
+            user_reported_capabilities: [],
+            user_reported_integrations: [],
+            status: 'essential',
+          },
+        ];
+
+        const prod: PublicProduct = {
+          slug: 'synth-tool-conflict',
+          name: 'Conflict Tool',
+          category: 'CRM and Revenue Operations',
+          description: 'Test tool',
+        };
+        const spyProd = vi.spyOn(catalogue, 'getPublishedProducts').mockReturnValue([prod]);
+        const spyPlans = vi.spyOn(catalogue, 'getPublishedPricingPlans').mockReturnValue([]);
+        const spyInts = vi.spyOn(catalogue, 'getPublishedIntegrations').mockReturnValue([]);
+
+        const audit = runDeterministicAudit({
+          business_context: BASE_BUSINESS_CONTEXT,
+          existing_stack: rawItems,
+          requirements: [],
+          budget: BASE_BUDGET,
+        });
+        spyProd.mockRestore();
+        spyPlans.mockRestore();
+        spyInts.mockRestore();
+
+        expect(audit.evidence_limitations.some((l) => l.includes('Inventory conflict for item dup-1 and duplicate dup-2: conflicting recurring_cost (100 vs 250)'))).toBe(true);
+      });
+    });
+
+    // -------------------------------------------------------------------------
+    // E. Cross-module consistency and scoring invariants
+    // -------------------------------------------------------------------------
+    describe('E. Cross-module consistency and scoring invariants', () => {
+      it('rejects dimension evaluation marked sufficient when verified signals count is 0', () => {
+        expect(() => {
+          DimensionEvaluationSchema.parse({
+            score: 80,
+            evidence_status: 'sufficient',
+            total_signals: 2,
+            verified_signals: 0, // Invariant: 0 verified signals cannot be sufficient!
+          });
+        }).toThrow('evidence_status cannot be sufficient when verified_signals is 0');
+      });
+
+      it('transparently reports scoring denominator weight excluding unverified dimensions', () => {
+        const score = calculateCandidateSuitabilityScore({
+          candidate_product_slug: 'synth-partial-scoring',
+          has_hard_constraint_failure: false,
+          functional_fit: { score: 90, evidence_status: 'sufficient', total_signals: 2, verified_signals: 2 }, // weight 0.30
+          integration_compatibility: { score: null, evidence_status: 'insufficient', total_signals: 1, verified_signals: 0 }, // weight 0.25 (excluded)
+          budget_fit: { score: 100, evidence_status: 'sufficient', total_signals: 1, verified_signals: 1 }, // weight 0.20
+          company_stage_fit: { score: null, evidence_status: 'insufficient', total_signals: 1, verified_signals: 0 }, // weight 0.15 (excluded)
+          india_market_suitability: { score: 50, evidence_status: 'partial', total_signals: 2, verified_signals: 1 }, // weight 0.10
+        });
+
+        // Active weights sum: 0.30 + 0.20 + 0.10 = 0.60
+        expect(score.scoring_denominator_weight).toBe(0.6);
+        expect(score.scored_dimensions_count).toBe(3);
+        expect(score.total_dimensions_count).toBe(5);
+        expect(score.status).toBe('evaluated');
+      });
+
+      it('forces ineligible status when hard constraint fails regardless of high scores', () => {
+        const score = calculateCandidateSuitabilityScore({
+          candidate_product_slug: 'synth-hard-fail',
+          has_hard_constraint_failure: true,
+          functional_fit: { score: 100, evidence_status: 'sufficient', total_signals: 1, verified_signals: 1 },
+          integration_compatibility: { score: 100, evidence_status: 'sufficient', total_signals: 1, verified_signals: 1 },
+          budget_fit: { score: 100, evidence_status: 'sufficient', total_signals: 1, verified_signals: 1 },
+          company_stage_fit: { score: 100, evidence_status: 'sufficient', total_signals: 1, verified_signals: 1 },
+          india_market_suitability: { score: 100, evidence_status: 'sufficient', total_signals: 1, verified_signals: 1 },
+        });
+
+        expect(score.status).toBe('ineligible');
+      });
+    });
+  });
 });

@@ -28,6 +28,19 @@ export const DimensionEvaluationSchema = z
       message: 'verified_signals cannot exceed total_signals',
       path: ['verified_signals'],
     }
+  )
+  .refine(
+    (data) => {
+      // Invariant: If verified_signals === 0, evidence_status cannot be 'sufficient'
+      if (data.verified_signals === 0 && data.evidence_status === 'sufficient') {
+        return false;
+      }
+      return true;
+    },
+    {
+      message: 'evidence_status cannot be sufficient when verified_signals is 0',
+      path: ['evidence_status'],
+    }
   );
 
 export type DimensionEvaluation = z.infer<typeof DimensionEvaluationSchema>;
@@ -74,6 +87,7 @@ export interface DetailedScoringResult extends SuitabilityScoreResult {
     company_stage_fit: number;
     india_market_suitability: number;
   };
+  scoring_denominator_weight: number;
   scored_dimensions_count: number;
   total_dimensions_count: number;
 }
@@ -137,7 +151,8 @@ export function calculateCandidateSuitabilityScore(
     });
 
     const isEvidenceVerified =
-      dim.eval.evidence_status === 'sufficient' || dim.eval.evidence_status === 'partial';
+      (dim.eval.evidence_status === 'sufficient' || dim.eval.evidence_status === 'partial') &&
+      dim.eval.verified_signals > 0;
 
     if (isEvidenceVerified) {
       verifiedEvidenceDimensionsCount++;
@@ -156,7 +171,8 @@ export function calculateCandidateSuitabilityScore(
   if (scoredDimensionsCount > 0 && sumActiveWeight > 0) {
     for (const dim of dimensions) {
       const isEvidenceVerified =
-        dim.eval.evidence_status === 'sufficient' || dim.eval.evidence_status === 'partial';
+        (dim.eval.evidence_status === 'sufficient' || dim.eval.evidence_status === 'partial') &&
+        dim.eval.verified_signals > 0;
 
       if (isEvidenceVerified && dim.eval.score !== null) {
         const normalizedWeight = dim.baseWeight / sumActiveWeight;
@@ -207,6 +223,7 @@ export function calculateCandidateSuitabilityScore(
     evidence_completeness: evidenceCompletenessList,
     status,
     actual_normalized_weights: actualNormalizedWeights,
+    scoring_denominator_weight: roundTwoDecimals(sumActiveWeight),
     scored_dimensions_count: scoredDimensionsCount,
     total_dimensions_count: dimensions.length,
   };

@@ -43,7 +43,7 @@ export const ENGINE_VERSION = '0.2.0-deterministic-phase4.2';
 export interface AuditEngineOptions {
   auditId?: string;
   candidateSlugs?: string[];
-  candidatePool?: Array<{ product_slug: string; [key: string]: unknown }>;
+  candidatePool?: Array<{ product_slug: string;[key: string]: unknown }>;
   candidateScoringPool?: CandidateScoringInputRaw[];
   verifiedEvidenceBySlug?: Map<string, VerifiedProductEvidence>;
   overlapOptions?: OverlapDetectionOptions;
@@ -106,6 +106,18 @@ export function runDeterministicAudit(
   // 3. Inventory normalization & duplicate resolution
   const normResult = normalizeStackInventory(input.existing_stack);
   const normalized_inventory = normResult.items;
+  const evidence_limitations: string[] = [];
+
+  // Record inventory duplicate conflicts with explicit limitations
+  for (const dup of normResult.duplicates) {
+    if (dup.conflicts && dup.conflicts.length > 0) {
+      for (const c of dup.conflicts) {
+        evidence_limitations.push(
+          `Inventory conflict for item ${dup.primary_id} and duplicate ${c.conflicting_item_id}: conflicting ${c.field} (${String(c.primary_value)} vs ${String(c.conflicting_value)}). Preserved primary value with limitation recorded.`
+        );
+      }
+    }
+  }
 
   let published_catalogue_tools = 0;
   let user_reported_tools = 0;
@@ -151,7 +163,6 @@ export function runDeterministicAudit(
   // 7. Hard-constraint evaluation & suitability scoring for candidates
   const candidate_evaluations: CandidateAuditResult[] = [];
   const scoredCandidates: DetailedScoringResult[] = [];
-  const evidence_limitations: string[] = [];
 
   // Enforce Layer 4 publication governance inside the engine boundary:
   // With zero Layer 4 clearances and empty published catalogue datasets, the engine must produce zero catalogue candidates.
@@ -173,31 +184,57 @@ export function runDeterministicAudit(
     }
 
     for (const pubProduct of targetProducts) {
-      // Requirement 1: Resolve commercial data from published pricing plans ONLY
+      // Requirement C: Resolve commercial data from published pricing plans ONLY
+      // Never select an arbitrary plan or alphabetical first priced plan.
+      // If multiple plans exist, preserve ambiguity.
       const pubPlans = getPublishedPricingPlans(pubProduct.slug);
       let monthly_cost: number | null = null;
       let currency: string | null = null;
       let billing_interval: string | null = null;
+      let billing_basis: string | null = null;
+      let minimum_seats: number | null = null;
       let annual_commitment_required: boolean | null = null;
+      let has_multiple_plans = false;
+      let pricing_ambiguity: string | null = null;
 
-      if (pubPlans.length > 0) {
-        const sortedPlans = [...pubPlans].sort((a, b) => a.plan_name.localeCompare(b.plan_name));
-        const paidPlan =
-          sortedPlans.find((p) => p.listed_price !== null && p.listed_price !== undefined) ??
-          sortedPlans[0];
-        if (paidPlan) {
-          monthly_cost = paidPlan.listed_price ?? null;
-          currency = paidPlan.currency ?? null;
-          billing_interval = paidPlan.billing_interval ?? null;
-          annual_commitment_required = paidPlan.annual_commitment ?? null;
-        }
-      } else {
+      if (pubPlans.length === 0) {
         evidence_limitations.push(
           `Published pricing plans unavailable for ${pubProduct.name} (${pubProduct.slug}); commercial verification required.`
         );
+      } else if (pubPlans.length === 1) {
+        const plan = pubPlans[0]!;
+        currency = plan.currency ?? null;
+        billing_interval = plan.billing_interval ?? null;
+        billing_basis = plan.billing_basis ?? null;
+        minimum_seats = plan.minimum_seats ?? null;
+        annual_commitment_required = plan.annual_commitment ?? null;
+        monthly_cost = plan.listed_price ?? null;
+
+        if (plan.listed_price === null || plan.listed_price === undefined) {
+          evidence_limitations.push(
+            `Listed price is unlisted or custom quote for ${pubProduct.name} (${plan.plan_name}); commercial verification required.`
+          );
+        }
+      } else {
+        // Multiple published plans exist: preserve ambiguity rather than selecting an arbitrary plan!
+        has_multiple_plans = true;
+        const planNames = pubPlans.map((p) => p.plan_name).join(', ');
+        pricing_ambiguity = `Multiple pricing plans published for ${pubProduct.name} (${planNames}); plan tier relevance is ambiguous without specific tier requirements. Requires commercial verification.`;
+        evidence_limitations.push(pricing_ambiguity);
+
+        // Check if currencies differ across published plans
+        const distinctCurrencies = Array.from(
+          new Set(pubPlans.map((p) => p.currency?.trim().toUpperCase()).filter(Boolean))
+        );
+        if (distinctCurrencies.length > 1) {
+          evidence_limitations.push(
+            `Multiple currencies published across plans for ${pubProduct.name} (${distinctCurrencies.join(', ')}); cross-currency normalization requires explicit FX verification.`
+          );
+        }
       }
 
-      // Requirement 1: Resolve integrations from published integrations ONLY
+      // Requirement A: Resolve integrations from published integrations ONLY
+      // Never convert unrecognized integration types into 'native'. Unknown mechanism remains 'unknown'.
       const pubIntegrations = getPublishedIntegrations(pubProduct.slug);
       const validMechanisms = ['native', 'public_api', 'webhook', 'third_party_connector', 'custom'] as const;
       const isMechanism = (v: string | undefined): v is typeof validMechanisms[number] =>
@@ -205,15 +242,17 @@ export function runDeterministicAudit(
 
       const supported_integrations = pubIntegrations.map((pi) => {
         const rawType = pi.integration_type?.toLowerCase().trim();
-        const mechanism = isMechanism(rawType) ? rawType : 'native';
+        const mechanism = isMechanism(rawType) ? rawType : ('unknown' as const);
         return {
           target_tool_name: pi.target_product_name ?? pi.target_name,
           mechanism,
           status: pi.verification_status === 'verified' ? ('supported' as const) : ('unknown' as const),
+          plan_dependency: pi.plan_dependency ?? null,
+          verification_status: pi.verification_status ?? 'unknown',
         };
       });
 
-      // Requirement 1: Resolve capabilities from published primary use cases ONLY
+      // Requirement: Resolve capabilities from published primary use cases ONLY
       const supported_capabilities = pubProduct.primary_use_cases ?? [];
       if (supported_capabilities.length === 0) {
         evidence_limitations.push(
@@ -229,7 +268,11 @@ export function runDeterministicAudit(
         monthly_cost,
         currency,
         billing_interval,
+        billing_basis,
+        minimum_seats,
         annual_commitment_required,
+        has_multiple_plans,
+        pricing_ambiguity,
         supported_capabilities,
         supported_integrations,
       };
@@ -242,7 +285,7 @@ export function runDeterministicAudit(
         requirements: input.requirements,
       });
 
-      // Requirement 2: Construct suitability dimensions strictly from trusted published facts
+      // Requirement: Construct suitability dimensions strictly from trusted published facts
       // Caller-supplied scores or dimensions are NEVER trusted!
 
       // 1. Functional fit
@@ -260,26 +303,83 @@ export function runDeterministicAudit(
           if (matched) functional_verified_signals++;
         }
         functional_fit_score = Math.round((functional_verified_signals / total_functional_signals) * 100);
-        functional_fit_status = functional_verified_signals > 0 ? 'sufficient' : 'insufficient';
+        functional_fit_status =
+          functional_verified_signals === total_functional_signals
+            ? 'sufficient'
+            : functional_verified_signals > 0
+            ? 'partial'
+            : 'insufficient';
       }
 
-      // 2. Integration fit
+      // 2. Integration fit (Requirement A: independent evaluation, distinguish exact/partial/unmatched/unknown)
       const reqsWithIntegration = input.requirements.filter((r) => r.required_integration);
       let integration_score: number | null = null;
       let integration_status: 'sufficient' | 'partial' | 'insufficient' = 'insufficient';
       let integration_verified_signals = 0;
-      const total_integration_signals = reqsWithIntegration.length > 0 ? reqsWithIntegration.length : 1;
+      const total_integration_signals = reqsWithIntegration.length;
 
-      if (reqsWithIntegration.length > 0 && supported_integrations.length > 0) {
+      if (total_integration_signals === 0) {
+        integration_score = null;
+        integration_status = 'insufficient';
+        integration_verified_signals = 0;
+      } else {
+        let verifiedMatchesCount = 0;
+        let partialMatchesCount = 0;
+        const unmatchedReqs: string[] = [];
+
         for (const req of reqsWithIntegration) {
-          const targetName = req.required_integration!.target_tool_name.toLowerCase();
-          const matched = supported_integrations.some(
-            (si) => si.target_tool_name.toLowerCase().includes(targetName) && si.status === 'supported'
+          const spec = req.required_integration!;
+          const targetNameLower = spec.target_tool_name.toLowerCase().trim();
+
+          const matchedIntegrations = supported_integrations.filter(
+            (si) =>
+              si.status === 'supported' &&
+              si.verification_status === 'verified' &&
+              (si.target_tool_name.toLowerCase().includes(targetNameLower) ||
+                targetNameLower.includes(si.target_tool_name.toLowerCase()))
           );
-          if (matched) integration_verified_signals++;
+
+          if (matchedIntegrations.length === 0) {
+            unmatchedReqs.push(spec.target_tool_name);
+            continue;
+          }
+
+          const exactMechanismMatch = matchedIntegrations.find(
+            (mi) =>
+              mi.mechanism !== 'unknown' &&
+              (spec.acceptable_mechanisms as readonly string[]).includes(mi.mechanism) &&
+              !mi.plan_dependency
+          );
+
+          if (exactMechanismMatch) {
+            verifiedMatchesCount++;
+          } else {
+            partialMatchesCount++;
+          }
         }
-        integration_score = Math.round((integration_verified_signals / reqsWithIntegration.length) * 100);
-        integration_status = 'sufficient';
+
+        integration_verified_signals = verifiedMatchesCount;
+
+        if (verifiedMatchesCount === total_integration_signals) {
+          integration_score = 100;
+          integration_status = 'sufficient';
+        } else if (verifiedMatchesCount > 0 || partialMatchesCount > 0) {
+          integration_score = Math.round(
+            ((verifiedMatchesCount * 1.0 + partialMatchesCount * 0.5) / total_integration_signals) * 100
+          );
+          integration_status = verifiedMatchesCount > 0 ? 'partial' : 'insufficient';
+        } else {
+          // Zero verified matches must never produce sufficient evidence!
+          integration_score = 0;
+          integration_status = 'insufficient';
+          integration_verified_signals = 0;
+        }
+
+        if (unmatchedReqs.length > 0) {
+          evidence_limitations.push(
+            `Unmatched integration requirements for ${pubProduct.name} (${pubProduct.slug}): ${unmatchedReqs.join(', ')}.`
+          );
+        }
       }
 
       // 3. Budget fit
@@ -300,19 +400,52 @@ export function runDeterministicAudit(
         budget_verified_signals = 1;
       }
 
-      // 4. Company stage fit
+      // 4. Company stage fit (Requirement B: positive fit on match, 0 on mismatch, null on missing; no arbitrary 70)
       let stage_score: number | null = null;
       let stage_status: 'sufficient' | 'partial' | 'insufficient' = 'insufficient';
       let stage_verified_signals = 0;
 
-      if (pubProduct.target_customer_segments && pubProduct.target_customer_segments.length > 0) {
-        const stageToken = input.business_context.company_stage.toLowerCase();
-        const matches = pubProduct.target_customer_segments.some((seg) =>
-          seg.toLowerCase().includes(stageToken)
+      if (!pubProduct.target_customer_segments || pubProduct.target_customer_segments.length === 0) {
+        stage_score = null;
+        stage_status = 'insufficient';
+        stage_verified_signals = 0;
+        evidence_limitations.push(
+          `Target customer segments not documented in catalogue for ${pubProduct.name} (${pubProduct.slug}); company-stage fit requires verification.`
         );
-        stage_score = matches ? 100 : 70;
-        stage_status = 'sufficient';
-        stage_verified_signals = 1;
+      } else {
+        const stageMapping: Record<string, string[]> = {
+          pre_seed: ['early-stage startup', 'startup', 'pre-seed', 'seed', 'smb', 'small business'],
+          seed: ['early-stage startup', 'startup', 'seed', 'pre-seed', 'smb', 'small business'],
+          series_a: ['startup', 'early-stage startup', 'growth / scaleup', 'scaleup', 'growth', 'series-a', 'mid-market'],
+          growth: ['growth / scaleup', 'scaleup', 'growth', 'mid-market', 'series-b', 'series-c'],
+          established: ['mid-market', 'enterprise', 'large enterprise'],
+        };
+
+        const companyStage = input.business_context.company_stage.toLowerCase();
+        const targetSegments = pubProduct.target_customer_segments.map((s) => s.toLowerCase().trim());
+        const acceptableTokens = stageMapping[companyStage] ?? [companyStage];
+
+        const exactMatch = targetSegments.some((seg) =>
+          acceptableTokens.some((tok) => seg.includes(tok) || tok.includes(seg))
+        );
+
+        if (exactMatch) {
+          stage_score = 100;
+          stage_status = 'sufficient';
+          stage_verified_signals = 1;
+        } else {
+          const isGeneralOrAgency = targetSegments.some((seg) => seg.includes('agency') || seg.includes('all'));
+          if (isGeneralOrAgency) {
+            stage_score = 50;
+            stage_status = 'partial';
+            stage_verified_signals = 1;
+          } else {
+            // Verified mismatch: must be represented as mismatch (0), never arbitrary fallback like 70!
+            stage_score = 0;
+            stage_status = 'sufficient';
+            stage_verified_signals = 1;
+          }
+        }
       }
 
       // 5. India market suitability
@@ -321,14 +454,28 @@ export function runDeterministicAudit(
       let india_status: 'sufficient' | 'partial' | 'insufficient' = 'insufficient';
       let india_verified_signals = 0;
 
-      if (pubIndia && (pubIndia.inr_billing_status || pubIndia.gst_invoice_status)) {
-        const inrConfirmed = pubIndia.inr_billing_status === 'confirmed';
-        const gstConfirmed = pubIndia.gst_invoice_status === 'confirmed';
-        india_verified_signals =
-          (pubIndia.inr_billing_status && pubIndia.inr_billing_status !== 'unknown' ? 1 : 0) +
-          (pubIndia.gst_invoice_status && pubIndia.gst_invoice_status !== 'unknown' ? 1 : 0);
-        india_score = (inrConfirmed ? 50 : 0) + (gstConfirmed ? 50 : 0);
-        india_status = india_verified_signals > 0 ? 'sufficient' : 'insufficient';
+      if (pubIndia) {
+        const inrStatus = pubIndia.inr_billing_status;
+        const gstStatus = pubIndia.gst_invoice_status;
+        const inrConfirmed = inrStatus === 'confirmed';
+        const gstConfirmed = gstStatus === 'confirmed';
+
+        const inrDocumented = inrStatus === 'confirmed' || inrStatus === 'not_supported';
+        const gstDocumented = gstStatus === 'confirmed' || gstStatus === 'not_supported';
+
+        india_verified_signals = (inrDocumented ? 1 : 0) + (gstDocumented ? 1 : 0);
+
+        if (india_verified_signals === 2) {
+          india_score = (inrConfirmed ? 50 : 0) + (gstConfirmed ? 50 : 0);
+          india_status = 'sufficient';
+        } else if (india_verified_signals === 1) {
+          india_score = inrConfirmed ? 50 : gstConfirmed ? 50 : 0;
+          india_status = 'partial';
+        } else {
+          india_score = null;
+          india_status = 'insufficient';
+          india_verified_signals = 0;
+        }
       }
 
       // Calculate candidate suitability score from published data
@@ -344,7 +491,7 @@ export function runDeterministicAudit(
         integration_compatibility: {
           score: integration_score,
           evidence_status: integration_status,
-          total_signals: total_integration_signals,
+          total_signals: total_integration_signals > 0 ? total_integration_signals : 1,
           verified_signals: integration_verified_signals,
         },
         budget_fit: {
