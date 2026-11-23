@@ -19,7 +19,7 @@ export const CandidateEvaluationDataSchema = z.object({
   category: z.string().nullish(),
   monthly_cost: z.number().finite('Monthly cost must be a finite number').min(0, 'Monthly cost cannot be negative').nullish(),
   currency: z.string().min(1, 'Currency cannot be empty string').nullish(),
-  billing_interval: z.enum(['month', 'quarter', 'year', 'other']).nullish(),
+  billing_interval: z.string().nullish(),
   annual_commitment_required: z.boolean().nullish(),
   supported_capabilities: z.array(z.string()).default([]),
   supported_integrations: z
@@ -88,13 +88,15 @@ export function evaluateCandidateHardConstraints(
   const results: HardConstraintResult[] = [];
 
   // ===========================================================================
-  // 1. Budget Ceiling Constraint (HC_BUDGET_CEILING) - Currency-Safe
+  // 1. Budget Ceiling Constraint (HC_BUDGET_CEILING) - Currency-Safe & Interval-Safe
   // ===========================================================================
   let budgetOutcome: HardConstraintOutcome;
   let budgetRationale: string;
 
   const candidateCurrency = candidate.currency?.trim().toUpperCase();
   const budgetCurrency = budget.currency.trim().toUpperCase();
+  const rawInterval = candidate.billing_interval?.trim().toLowerCase();
+  const isMonthlyInterval = rawInterval === 'monthly' || rawInterval === 'month';
 
   if (!candidateCurrency) {
     budgetOutcome = 'requires_verification';
@@ -105,7 +107,14 @@ export function evaluateCandidateHardConstraints(
   } else if (candidate.monthly_cost === null || candidate.monthly_cost === undefined) {
     budgetOutcome = 'requires_verification';
     budgetRationale = `Pricing for ${candidate.product_name} is unlisted or custom quote; commercial verification required before confirming budget ceiling compliance.`;
+  } else if (!rawInterval) {
+    budgetOutcome = 'requires_verification';
+    budgetRationale = `Billing interval is missing or unverified for ${candidate.product_name}; cannot confirm monthly budget ceiling compliance without verified billing interval.`;
+  } else if (!isMonthlyInterval) {
+    budgetOutcome = 'requires_verification';
+    budgetRationale = `Candidate billing interval is ${candidate.billing_interval}; non-monthly billing intervals cannot be treated as monthly amounts without an approved deterministic normalization schedule. Requires commercial verification.`;
   } else {
+    // Both currency and monthly billing interval are confirmed
     const maxAllowed = budget.max_recurring_budget * getBudgetMultiplier(budget.budget_flexibility);
     if (candidate.monthly_cost > maxAllowed) {
       budgetOutcome = 'fail';

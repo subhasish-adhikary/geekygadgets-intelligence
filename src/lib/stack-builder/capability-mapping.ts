@@ -80,9 +80,9 @@ export function evaluateRequirementCoverage(
   const coveringInventoryIds: string[] = [];
   const evidenceNotes: string[] = [];
 
-  let hasVerifiedMatch = false;
+  let hasSufficientVerifiedMatch = false;
+  let hasPartialVerifiedMatch = false;
   let hasUserReportedMatch = false;
-  let hasPartialMatch = false;
   let hasExplicitAbsence = false;
 
   for (const item of inventory) {
@@ -95,10 +95,34 @@ export function evaluateRequirementCoverage(
         );
 
         if (verifiedMatches.length > 0) {
-          hasVerifiedMatch = true;
+          coveringInventoryIds.push(item.id);
+          if (verifiedEvidence.evidence_status === 'sufficient') {
+            hasSufficientVerifiedMatch = true;
+            evidenceNotes.push(
+              `Verified in catalogue (sufficient evidence) for ${item.product_name} (${item.product_slug}): ${verifiedMatches.join(', ')}`
+            );
+          } else if (verifiedEvidence.evidence_status === 'partial') {
+            // Requirement 3: evidence_status: partial must NOT automatically establish fully covered status
+            hasPartialVerifiedMatch = true;
+            evidenceNotes.push(
+              `Verified in catalogue (partial evidence only) for ${item.product_name} (${item.product_slug}): ${verifiedMatches.join(', ')}`
+            );
+          }
+          continue;
+        }
+
+        // Check if verified evidence has a partial keyword match in verified capabilities
+        const reqWords = reqToken.split(' ').filter((w) => w.length > 3);
+        const partialVerifiedMatch = verifiedEvidence.verified_capabilities.some((cap) => {
+          const capNorm = normalizeCapabilityToken(cap);
+          return reqWords.some((word) => capNorm.includes(word));
+        });
+
+        if (partialVerifiedMatch) {
+          hasPartialVerifiedMatch = true;
           coveringInventoryIds.push(item.id);
           evidenceNotes.push(
-            `Verified in catalogue for ${item.product_name} (${item.product_slug}): ${verifiedMatches.join(', ')}`
+            `Verified in catalogue (partial capability match) for ${item.product_name} (${item.product_slug})`
           );
           continue;
         }
@@ -118,27 +142,24 @@ export function evaluateRequirementCoverage(
 
     // 2. Check user-reported capabilities
     // Governance rule: User-reported assertions are unverified claims and must remain explicitly unverified.
+    // Requirement 3: A partial keyword match based only on user-reported capabilities must NOT produce partially_covered.
     const userMatches = item.user_reported_capabilities_normalized.filter((cap) =>
       isCapabilityMatch(reqToken, cap)
     );
 
-    if (userMatches.length > 0) {
-      hasUserReportedMatch = true;
-      coveringInventoryIds.push(item.id);
-      evidenceNotes.push(
-        `Claimed by user for ${item.product_name} (unverified user claim): ${userMatches.join(', ')}`
-      );
-      continue;
-    }
-
-    // 3. Check for partial keyword overlap
     const reqWords = reqToken.split(' ').filter((w) => w.length > 3);
     const partialUserMatch = item.user_reported_capabilities_normalized.some((cap) =>
       reqWords.some((word) => cap.includes(word))
     );
 
-    if (partialUserMatch) {
-      hasPartialMatch = true;
+    if (userMatches.length > 0 || partialUserMatch) {
+      hasUserReportedMatch = true;
+      coveringInventoryIds.push(item.id);
+      const matchedTokens = userMatches.length > 0 ? userMatches.join(', ') : 'partial keyword claim';
+      evidenceNotes.push(
+        `Claimed by user for ${item.product_name} (unverified user claim): ${matchedTokens}`
+      );
+      continue;
     }
   }
 
@@ -149,18 +170,18 @@ export function evaluateRequirementCoverage(
   let status: CapabilityCoverageStatus;
   let notes: string;
 
-  if (hasVerifiedMatch) {
+  if (hasSufficientVerifiedMatch) {
     status = 'covered';
     notes = evidenceNotes.join('; ');
-  } else if (hasPartialMatch) {
+  } else if (hasPartialVerifiedMatch) {
     status = 'partially_covered';
-    notes = evidenceNotes.length > 0 ? evidenceNotes.join('; ') : 'Partial capability match detected in stack.';
+    notes = evidenceNotes.join('; ');
   } else if (hasExplicitAbsence) {
     // Only permitted when reliable evidence explicitly establishes absence
     status = 'not_covered';
     notes = evidenceNotes.join('; ');
   } else if (hasUserReportedMatch) {
-    // User claims without verified catalogue backing produce unverified
+    // User claims (exact or partial keyword) without verified catalogue backing remain unverified
     status = 'unverified';
     notes = evidenceNotes.join('; ');
   } else {
