@@ -1,30 +1,70 @@
+import { z } from 'zod';
 import type {
   SuitabilityScoreResult,
   EvidenceCompletenessItem,
-  EvidenceStatus,
   SuitabilityWeights,
 } from '@/types/stack-builder';
 import { DEFAULT_SUITABILITY_WEIGHTS } from '@/types/stack-builder';
 
 export const SCORING_CONFIG_VERSION = 'v1.0.0-phase4.2';
 
-export interface DimensionEvaluation {
-  score: number | null; // 0 to 100, or null if evidence is unknown/missing
-  evidence_status: EvidenceStatus;
-  total_signals: number;
-  verified_signals: number;
-  notes?: string;
-}
+// Runtime validation schema for dimension evaluations
+export const DimensionEvaluationSchema = z
+  .object({
+    score: z
+      .number()
+      .finite('Score must be a finite number')
+      .min(0, 'Score cannot be negative')
+      .max(100, 'Score cannot exceed 100')
+      .nullable(),
+    evidence_status: z.enum(['sufficient', 'partial', 'insufficient']),
+    total_signals: z.number().int().min(0, 'total_signals must be a non-negative integer'),
+    verified_signals: z.number().int().min(0, 'verified_signals must be a non-negative integer'),
+    notes: z.string().nullish(),
+  })
+  .refine(
+    (data) => data.verified_signals <= data.total_signals,
+    {
+      message: 'verified_signals cannot exceed total_signals',
+      path: ['verified_signals'],
+    }
+  );
 
-export interface CandidateScoringInput {
-  candidate_product_slug: string;
-  has_hard_constraint_failure?: boolean;
-  functional_fit: DimensionEvaluation;
-  integration_compatibility: DimensionEvaluation;
-  budget_fit: DimensionEvaluation;
-  company_stage_fit: DimensionEvaluation;
-  india_market_suitability: DimensionEvaluation;
-}
+export type DimensionEvaluation = z.infer<typeof DimensionEvaluationSchema>;
+
+export const CandidateScoringInputSchema = z.object({
+  candidate_product_slug: z.string().min(1, 'Candidate product slug is required'),
+  has_hard_constraint_failure: z.boolean().default(false),
+  functional_fit: DimensionEvaluationSchema,
+  integration_compatibility: DimensionEvaluationSchema,
+  budget_fit: DimensionEvaluationSchema,
+  company_stage_fit: DimensionEvaluationSchema,
+  india_market_suitability: DimensionEvaluationSchema,
+});
+
+export type CandidateScoringInputRaw = z.input<typeof CandidateScoringInputSchema>;
+export type CandidateScoringInput = z.infer<typeof CandidateScoringInputSchema>;
+
+export const SuitabilityWeightsValidationSchema = z
+  .object({
+    functional_fit: z.number().finite().min(0, 'Weight must be non-negative'),
+    integration_compatibility: z.number().finite().min(0, 'Weight must be non-negative'),
+    budget_fit: z.number().finite().min(0, 'Weight must be non-negative'),
+    company_stage_fit: z.number().finite().min(0, 'Weight must be non-negative'),
+    india_market_suitability: z.number().finite().min(0, 'Weight must be non-negative'),
+  })
+  .refine(
+    (w) =>
+      w.functional_fit +
+        w.integration_compatibility +
+        w.budget_fit +
+        w.company_stage_fit +
+        w.india_market_suitability >
+      0,
+    {
+      message: 'Total sum of weights must be greater than zero',
+    }
+  );
 
 export interface DetailedScoringResult extends SuitabilityScoreResult {
   actual_normalized_weights: {
@@ -47,12 +87,20 @@ function roundTwoDecimals(val: number): number {
 
 /**
  * Evaluates transparent weighted suitability score for a candidate product.
- * Handles missing evidence explicitly without penalizing or falsifying scores.
+ * 
+ * Strict boundary rules:
+ * 1. Runtime validation ensures no NaN, Infinity, negative weights, or invalid counts.
+ * 2. Dimensions with insufficient evidence DO NOT contribute to the scored numerator or denominator.
+ * 3. Evidence completeness reflects verified signals, not presence of a raw numeric score.
+ * 4. Hard constraint failure forces status to 'ineligible' regardless of numeric score.
  */
 export function calculateCandidateSuitabilityScore(
-  input: CandidateScoringInput,
-  weights: SuitabilityWeights = DEFAULT_SUITABILITY_WEIGHTS
+  rawInput: CandidateScoringInputRaw,
+  rawWeights: SuitabilityWeights = DEFAULT_SUITABILITY_WEIGHTS
 ): DetailedScoringResult {
+  const input = CandidateScoringInputSchema.parse(rawInput);
+  const weights = SuitabilityWeightsValidationSchema.parse(rawWeights);
+
   const dimensions = [
     { key: 'functional_fit', eval: input.functional_fit, baseWeight: weights.functional_fit },
     { key: 'integration_compatibility', eval: input.integration_compatibility, baseWeight: weights.integration_compatibility },
@@ -65,6 +113,7 @@ export function calculateCandidateSuitabilityScore(
   let sumActiveWeight = 0;
   let weightedSum = 0;
   let scoredDimensionsCount = 0;
+  let verifiedEvidenceDimensionsCount = 0;
 
   const actualNormalizedWeights = {
     functional_fit: 0,
@@ -87,18 +136,29 @@ export function calculateCandidateSuitabilityScore(
       status: dim.eval.evidence_status,
     });
 
-    if (dim.eval.score !== null && !isNaN(dim.eval.score)) {
+    const isEvidenceVerified =
+      dim.eval.evidence_status === 'sufficient' || dim.eval.evidence_status === 'partial';
+
+    if (isEvidenceVerified) {
+      verifiedEvidenceDimensionsCount++;
+    }
+
+    // Invariant: Insufficient or unverified evidence MUST NOT contribute as verified suitability evidence!
+    if (isEvidenceVerified && dim.eval.score !== null) {
       sumActiveWeight += dim.baseWeight;
       scoredDimensionsCount++;
     }
   }
 
-  // Second pass: re-normalize weights over active dimensions only
+  // Second pass: re-normalize weights over active verified dimensions only
   let weighted_total: number | null = null;
 
   if (scoredDimensionsCount > 0 && sumActiveWeight > 0) {
     for (const dim of dimensions) {
-      if (dim.eval.score !== null && !isNaN(dim.eval.score)) {
+      const isEvidenceVerified =
+        dim.eval.evidence_status === 'sufficient' || dim.eval.evidence_status === 'partial';
+
+      if (isEvidenceVerified && dim.eval.score !== null) {
         const normalizedWeight = dim.baseWeight / sumActiveWeight;
         actualNormalizedWeights[dim.key] = roundTwoDecimals(normalizedWeight);
         weightedSum += dim.eval.score * normalizedWeight;
@@ -107,8 +167,8 @@ export function calculateCandidateSuitabilityScore(
     weighted_total = roundTwoDecimals(weightedSum);
   }
 
-  // Calculate overall evidence completeness ratio
-  const overallCompletenessRatio = scoredDimensionsCount / dimensions.length;
+  // Evidence completeness ratio reflects verified dimensions, not merely presence of a number
+  const overallCompletenessRatio = verifiedEvidenceDimensionsCount / dimensions.length;
 
   // Resolve status:
   // 1. If candidate failed hard constraints -> 'ineligible' (score cannot override hard constraint failure)
@@ -127,11 +187,22 @@ export function calculateCandidateSuitabilityScore(
   return {
     candidate_product_slug: input.candidate_product_slug,
     scoring_config_version: SCORING_CONFIG_VERSION,
-    functional_fit_score: input.functional_fit.score,
-    integration_fit_score: input.integration_compatibility.score,
-    budget_fit_score: input.budget_fit.score,
-    stage_fit_score: input.company_stage_fit.score,
-    india_fit_score: input.india_market_suitability.score,
+    functional_fit_score:
+      input.functional_fit.evidence_status !== 'insufficient' ? input.functional_fit.score : null,
+    integration_fit_score:
+      input.integration_compatibility.evidence_status !== 'insufficient'
+        ? input.integration_compatibility.score
+        : null,
+    budget_fit_score:
+      input.budget_fit.evidence_status !== 'insufficient' ? input.budget_fit.score : null,
+    stage_fit_score:
+      input.company_stage_fit.evidence_status !== 'insufficient'
+        ? input.company_stage_fit.score
+        : null,
+    india_fit_score:
+      input.india_market_suitability.evidence_status !== 'insufficient'
+        ? input.india_market_suitability.score
+        : null,
     weighted_total,
     evidence_completeness: evidenceCompletenessList,
     status,

@@ -1,4 +1,5 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
+import * as catalogue from '@/lib/data/catalogue';
 import {
   runDeterministicAudit,
   ENGINE_VERSION,
@@ -11,14 +12,21 @@ import {
 import {
   evaluateStackCapabilityCoverage,
   evaluateRequirementCoverage,
+  VerifiedProductEvidenceSchema,
 } from '../capability-mapping';
 import { detectFunctionalOverlap } from '../functional-overlap';
-import { evaluateCandidateHardConstraints } from '../hard-constraints';
+import {
+  evaluateCandidateHardConstraints,
+  CandidateEvaluationDataSchema,
+} from '../hard-constraints';
 import {
   calculateCandidateSuitabilityScore,
   compareSuitabilityResults,
   SCORING_CONFIG_VERSION,
+  DimensionEvaluationSchema,
+  SuitabilityWeightsValidationSchema,
 } from '../suitability-scoring';
+import type { PublicProduct } from '@/types/catalogue';
 import type {
   StackInventoryItem,
   GtmRequirement,
@@ -28,7 +36,6 @@ import type {
 } from '@/types/stack-builder';
 import {
   SCENARIO_03_EXISTING_CRM_ROLE_COVERED,
-  SCENARIO_08_DUPLICATE_OUTBOUND_TOOLS,
   SCENARIO_13_COMPLEMENTARY_SAME_ROLE_TOOLS,
   SCENARIO_20_EMPTY_CATALOGUE_BASELINE,
 } from './fixtures/synthetic-audit-scenarios';
@@ -170,6 +177,9 @@ describe('Phase 4.2 Deterministic Audit Engine', () => {
           {
             product_slug: 'synth-crm-core',
             verified_capabilities: ['pipeline deal management'],
+            explicitly_absent_capabilities: ['visitor deanonymization and intent signals'],
+            evidence_status: 'sufficient' as const,
+            evidence_source_references: ['docs:v1'],
           },
         ],
       ]);
@@ -196,10 +206,17 @@ describe('Phase 4.2 Deterministic Audit Engine', () => {
           priority: 'important',
           source: 'user_defined',
         },
-        // 4. Zero tools match -> not_covered
+        // 4. Verified explicit absence -> not_covered
         {
           id: 'req-absent',
           capability: 'visitor deanonymization and intent signals',
+          priority: 'mandatory',
+          source: 'user_defined',
+        },
+        // 5. Missing evidence in catalogue -> unverified (absence NOT inferred)
+        {
+          id: 'req-missing-evidence',
+          capability: 'automated generative proposal builder',
           priority: 'mandatory',
           source: 'user_defined',
         },
@@ -213,8 +230,9 @@ describe('Phase 4.2 Deterministic Audit Engine', () => {
       expect(res.coverage.find((c) => c.requirement_id === 'req-unverified')?.status).toBe('unverified');
       expect(res.coverage.find((c) => c.requirement_id === 'req-partial')?.status).toBe('partially_covered');
       expect(res.coverage.find((c) => c.requirement_id === 'req-absent')?.status).toBe('not_covered');
+      expect(res.coverage.find((c) => c.requirement_id === 'req-missing-evidence')?.status).toBe('unverified');
 
-      // Gaps must include partially_covered and not_covered
+      // Gaps must include partially_covered and not_covered (sorted by priority mandatory before important)
       expect(res.gaps.map((g) => g.requirement_id)).toEqual(['req-absent', 'req-partial']);
     });
   });
@@ -223,18 +241,59 @@ describe('Phase 4.2 Deterministic Audit Engine', () => {
   // 4. Direct, partial, complementary and unverified overlap
   // ===========================================================================
   describe('4. Functional overlap classifications', () => {
-    it('detects direct overlap when tools share identical core capabilities', () => {
-      const inventory = normalizeStackInventory(
-        SCENARIO_08_DUPLICATE_OUTBOUND_TOOLS.input.existing_stack
-      ).items;
-      const overlaps = detectFunctionalOverlap(inventory);
+    it('detects direct overlap when verified catalogue evidence confirms shared capabilities', () => {
+      const toolA = {
+        id: 'out-1',
+        source: 'published_catalogue' as const,
+        product_slug: 'synth-outreach-1',
+        product_name: 'Synthetic Outreach Alpha',
+        category: 'Sales Engagement and Outbound' as const,
+        status: 'essential' as const,
+        user_reported_capabilities: [],
+        user_reported_integrations: [],
+      };
+      const toolB = {
+        id: 'out-2',
+        source: 'published_catalogue' as const,
+        product_slug: 'synth-outreach-2',
+        product_name: 'Synthetic Outreach Beta',
+        category: 'Sales Engagement and Outbound' as const,
+        status: 'optional' as const,
+        user_reported_capabilities: [],
+        user_reported_integrations: [],
+      };
+      const inventory = normalizeStackInventory([toolA, toolB]).items;
+      const verifiedEvidenceBySlug = new Map([
+        [
+          'synth-outreach-1',
+          {
+            product_slug: 'synth-outreach-1',
+            verified_capabilities: ['email sequencing', 'automated follow-ups'],
+            explicitly_absent_capabilities: [],
+            evidence_status: 'sufficient' as const,
+            evidence_source_references: [],
+          },
+        ],
+        [
+          'synth-outreach-2',
+          {
+            product_slug: 'synth-outreach-2',
+            verified_capabilities: ['email sequencing', 'automated follow-ups'],
+            explicitly_absent_capabilities: [],
+            evidence_status: 'sufficient' as const,
+            evidence_source_references: [],
+          },
+        ],
+      ]);
+
+      const overlaps = detectFunctionalOverlap(inventory, { verifiedEvidenceBySlug });
       expect(overlaps.length).toBe(1);
       expect(overlaps[0]?.overlap_type).toBe('direct');
-      expect(overlaps[0]?.shared_capabilities).toContain('email sequencing');
+      expect(overlaps[0]?.shared_capabilities).toEqual(['automated follow-ups', 'email sequencing']);
       expect(overlaps[0]?.retention_justification).toBeNull();
     });
 
-    it('classifies complementary tools with explicit retention justification', () => {
+    it('classifies complementary tools with explicit retention justification and empty shared_capabilities', () => {
       const inventory = normalizeStackInventory(
         SCENARIO_13_COMPLEMENTARY_SAME_ROLE_TOOLS.input.existing_stack
       ).items;
@@ -250,6 +309,8 @@ describe('Phase 4.2 Deterministic Audit Engine', () => {
       expect(overlaps.length).toBe(1);
       expect(overlaps[0]?.overlap_type).toBe('complementary');
       expect(overlaps[0]?.retention_justification).toContain('Retain both');
+      // Invariant: Never insert category name into shared_capabilities
+      expect(overlaps[0]?.shared_capabilities).toEqual([]);
     });
 
     it('classifies user-reported overlap with unverified status', () => {
@@ -318,9 +379,10 @@ describe('Phase 4.2 Deterministic Audit Engine', () => {
           product_name: 'Expensive Suite',
           monthly_cost: 2500,
           currency: 'USD',
+          annual_commitment_required: false,
         },
         business_context: BASE_BUSINESS_CONTEXT,
-        budget: { ...BASE_BUDGET, max_recurring_budget: 1000 },
+        budget: { ...BASE_BUDGET, max_recurring_budget: 1000, currency: 'USD' },
         requirements: [],
       });
 
@@ -337,11 +399,13 @@ describe('Phase 4.2 Deterministic Audit Engine', () => {
           product_slug: 'annual-only-tool',
           product_name: 'Annual Only Platform',
           monthly_cost: 500,
+          currency: 'USD',
           annual_commitment_required: true,
         },
         business_context: BASE_BUSINESS_CONTEXT,
         budget: {
           ...BASE_BUDGET,
+          currency: 'USD',
           billing_preference: 'monthly',
           max_acceptable_commitment: 'monthly',
         },
@@ -364,6 +428,7 @@ describe('Phase 4.2 Deterministic Audit Engine', () => {
           product_slug: 'quote-only-tool',
           product_name: 'Quote Only Enterprise Tool',
           monthly_cost: null, // unknown pricing
+          currency: 'USD',
           annual_commitment_required: null, // unknown commitment
         },
         business_context: BASE_BUSINESS_CONTEXT,
@@ -395,26 +460,33 @@ describe('Phase 4.2 Deterministic Audit Engine', () => {
   });
 
   // ===========================================================================
-  // 8. Not-applicable constraints
+  // 8. Approved mandatory constraints policy
   // ===========================================================================
-  describe('8. Not-applicable constraints', () => {
-    it('sets HC_INDIA_REGULATORY_FIT to not_applicable for non-India domestic context', () => {
+  describe('8. Approved mandatory constraints policy', () => {
+    it('does NOT evaluate unapproved India regulatory constraints in mandatory hard constraints', () => {
       const summary = evaluateCandidateHardConstraints({
         candidate: {
           product_slug: 'us-tool',
           product_name: 'US Focused Tool',
           monthly_cost: 100,
+          currency: 'USD',
+          annual_commitment_required: false,
         },
         business_context: {
           ...BASE_BUSINESS_CONTEXT,
-          primary_geography: 'global_us_eu',
+          primary_geography: 'india_domestic',
         },
         budget: BASE_BUDGET,
         requirements: [],
       });
 
+      // HC_INDIA_REGULATORY_FIT must NOT exist as a mandatory hard constraint
       const indiaConstraint = summary.results.find((r) => r.constraint_id === 'HC_INDIA_REGULATORY_FIT');
-      expect(indiaConstraint?.outcome).toBe('not_applicable');
+      expect(indiaConstraint).toBeUndefined();
+
+      // Only approved constraints are evaluated:
+      const constraintIds = summary.results.map((r) => r.constraint_id);
+      expect(constraintIds).toEqual(['HC_BUDGET_CEILING', 'HC_COMMITMENT_TOLERANCE', 'HC_MANDATORY_INTEGRATIONS']);
     });
 
     it('sets HC_MANDATORY_INTEGRATIONS to not_applicable when no mandatory integration is requested', () => {
@@ -423,6 +495,8 @@ describe('Phase 4.2 Deterministic Audit Engine', () => {
           product_slug: 'standard-tool',
           product_name: 'Standard Tool',
           monthly_cost: 100,
+          currency: 'USD',
+          annual_commitment_required: false,
         },
         business_context: BASE_BUSINESS_CONTEXT,
         budget: BASE_BUDGET,
@@ -622,7 +696,7 @@ describe('Phase 4.2 Deterministic Audit Engine', () => {
   });
 
   // ===========================================================================
-  // 15. Empty published catalogue
+  // 15. Empty published catalogue baseline
   // ===========================================================================
   describe('15. Empty published catalogue baseline', () => {
     it('executes cleanly against an empty published catalogue without crashing or fabricating products', () => {
@@ -722,9 +796,10 @@ describe('Phase 4.2 Deterministic Audit Engine', () => {
       };
 
       // Even though product category matches requirement category,
-      // and product name says 'CRM', coverage must be not_covered because evidence is absent!
+      // and product name says 'CRM', coverage must be unverified because evidence is absent!
       const coverage = evaluateRequirementCoverage(req, inventory);
-      expect(coverage.status).toBe('not_covered');
+      expect(coverage.status).toBe('unverified');
+      expect(coverage.notes).toContain('Verified capability evidence is unavailable in catalogue');
     });
   });
 
@@ -767,22 +842,33 @@ describe('Phase 4.2 Deterministic Audit Engine', () => {
       expect(scoringRes.status).toBe('ineligible');
     });
 
-    it('integrates hard constraint failure and scoring within runDeterministicAudit', () => {
+    it('evaluates cleared candidates within runDeterministicAudit and marks hard constraint failures ineligible', () => {
+      // Mock published catalogue having a cleared product
+      const clearedProduct: PublicProduct = {
+        slug: 'cleared-expensive-tool',
+        name: 'Cleared Expensive Tool',
+        category: 'CRM and Revenue Operations',
+        description: 'A cleared test tool',
+      };
+      const spy = vi.spyOn(catalogue, 'getPublishedProducts').mockReturnValue([clearedProduct]);
+
       const input: StackAuditInput = {
         business_context: BASE_BUSINESS_CONTEXT,
         existing_stack: [],
         requirements: [],
-        budget: { ...BASE_BUDGET, max_recurring_budget: 100 },
+        budget: { ...BASE_BUDGET, max_recurring_budget: 100, currency: 'USD' },
       };
 
       const highCostCandidate = {
-        product_slug: 'expensive-high-performer',
-        product_name: 'Expensive High Performer',
+        product_slug: 'cleared-expensive-tool',
+        product_name: 'Cleared Expensive Tool',
         monthly_cost: 500, // Exceeds budget 100
+        currency: 'USD',
+        annual_commitment_required: false,
       };
 
       const candidateScoring = {
-        candidate_product_slug: 'expensive-high-performer',
+        candidate_product_slug: 'cleared-expensive-tool',
         functional_fit: { score: 95, evidence_status: 'sufficient' as const, total_signals: 5, verified_signals: 5 },
         integration_compatibility: { score: 90, evidence_status: 'sufficient' as const, total_signals: 4, verified_signals: 4 },
         budget_fit: { score: 20, evidence_status: 'sufficient' as const, total_signals: 2, verified_signals: 2 },
@@ -795,11 +881,729 @@ describe('Phase 4.2 Deterministic Audit Engine', () => {
         candidateScoringPool: [candidateScoring],
       });
 
+      spy.mockRestore();
+
       expect(audit.candidate_evaluations.length).toBe(1);
       const evalItem = audit.candidate_evaluations[0];
       expect(evalItem).toBeDefined();
       expect(evalItem?.hard_constraints.overall_outcome).toBe('fail');
       expect(evalItem?.suitability_score?.status).toBe('ineligible');
+    });
+  });
+
+  // ===========================================================================
+  // DEDICATED REGRESSION TEST SUITE FOR PHASE 4.2 REVIEW FINDINGS
+  // ===========================================================================
+  describe('Phase 4.2 Review Findings Regression Suite', () => {
+    // -------------------------------------------------------------------------
+    // Finding 1: Publication governance inside the engine
+    // -------------------------------------------------------------------------
+    describe('Finding 1: Enforce publication governance inside engine boundary', () => {
+      it('evaluates ZERO candidates when published catalogue is empty, rejecting caller-injected candidatePool', () => {
+        // Real baseline: catalogue is empty (0 products)
+        expect(catalogue.getPublishedProducts().length).toBe(0);
+
+        const input: StackAuditInput = {
+          business_context: BASE_BUSINESS_CONTEXT,
+          existing_stack: [],
+          requirements: [],
+          budget: BASE_BUDGET,
+        };
+
+        const audit = runDeterministicAudit(input, {
+          candidatePool: [
+            {
+              product_slug: 'unauthorized-bypass-tool',
+              product_name: 'Bypass Tool',
+              monthly_cost: 50,
+              currency: 'USD',
+            },
+          ],
+          candidateScoringPool: [
+            {
+              candidate_product_slug: 'unauthorized-bypass-tool',
+              functional_fit: { score: 95, evidence_status: 'sufficient', total_signals: 5, verified_signals: 5 },
+              integration_compatibility: { score: 95, evidence_status: 'sufficient', total_signals: 5, verified_signals: 5 },
+              budget_fit: { score: 95, evidence_status: 'sufficient', total_signals: 5, verified_signals: 5 },
+              company_stage_fit: { score: 95, evidence_status: 'sufficient', total_signals: 5, verified_signals: 5 },
+              india_market_suitability: { score: 95, evidence_status: 'sufficient', total_signals: 5, verified_signals: 5 },
+            },
+          ],
+        });
+
+        // Must reject caller-injected candidates and produce zero evaluations
+        expect(audit.candidate_evaluations).toEqual([]);
+        expect(audit.ranked_candidates).toEqual([]);
+        expect(audit.evidence_limitations.some((l) => l.includes('0 cleared products'))).toBe(true);
+      });
+
+      it('filters out uncleared candidates from candidatePool when some products are published', () => {
+        const clearedAlpha: PublicProduct = {
+          slug: 'cleared-alpha',
+          name: 'Cleared Alpha',
+          category: 'CRM and Revenue Operations',
+          description: 'Cleared alpha product',
+        };
+        const spy = vi.spyOn(catalogue, 'getPublishedProducts').mockReturnValue([clearedAlpha]);
+
+        const input: StackAuditInput = {
+          business_context: BASE_BUSINESS_CONTEXT,
+          existing_stack: [],
+          requirements: [],
+          budget: BASE_BUDGET,
+        };
+
+        const audit = runDeterministicAudit(input, {
+          candidatePool: [
+            { product_slug: 'cleared-alpha', product_name: 'Cleared Alpha', currency: 'USD', monthly_cost: 50 },
+            { product_slug: 'uncleared-beta', product_name: 'Uncleared Beta', currency: 'USD', monthly_cost: 50 },
+          ],
+        });
+
+        spy.mockRestore();
+
+        expect(audit.candidate_evaluations.length).toBe(1);
+        expect(audit.candidate_evaluations[0]?.candidate_product_slug).toBe('cleared-alpha');
+      });
+
+      it('rejects caller-injected verified evidence for slugs not cleared under Layer 4', () => {
+        // With empty catalogue, caller cannot inject verified evidence for any slug
+        const input: StackAuditInput = {
+          business_context: BASE_BUSINESS_CONTEXT,
+          existing_stack: [
+            {
+              id: 'inv-1',
+              source: 'published_catalogue',
+              product_slug: 'injected-evidence-tool',
+              product_name: 'Injected Tool',
+              status: 'essential',
+              user_reported_capabilities: [],
+              user_reported_integrations: [],
+            },
+          ],
+          requirements: [
+            {
+              id: 'req-1',
+              capability: 'lead enrichment',
+              priority: 'mandatory',
+              source: 'user_defined',
+            },
+          ],
+          budget: BASE_BUDGET,
+        };
+
+        const injectedEvidence = new Map([
+          [
+            'injected-evidence-tool',
+            {
+              product_slug: 'injected-evidence-tool',
+              verified_capabilities: ['lead enrichment'],
+              explicitly_absent_capabilities: [],
+              evidence_status: 'sufficient' as const,
+              evidence_source_references: [],
+            },
+          ],
+        ]);
+
+        const audit = runDeterministicAudit(input, {
+          verifiedEvidenceBySlug: injectedEvidence,
+        });
+
+        // Because 'injected-evidence-tool' is NOT in getPublishedProducts(), the evidence is filtered out
+        // Coverage must be 'unverified', NOT 'covered'
+        const cov = audit.capability_coverage.find((c) => c.requirement_id === 'req-1');
+        expect(cov?.status).toBe('unverified');
+      });
+    });
+
+    // -------------------------------------------------------------------------
+    // Finding 2: Missing capability evidence remains unverified
+    // -------------------------------------------------------------------------
+    describe('Finding 2: Missing capability evidence semantics', () => {
+      it('returns unverified when evidence is missing or unavailable', () => {
+        const item: StackInventoryItem = {
+          id: 'tool-1',
+          source: 'published_catalogue',
+          product_slug: 'synth-crm',
+          product_name: 'Synthetic CRM',
+          status: 'essential',
+          user_reported_capabilities: [],
+          user_reported_integrations: [],
+        };
+        const inventory = normalizeStackInventory([item]).items;
+
+        const req: GtmRequirement = {
+          id: 'req-missing',
+          capability: 'territory management and lead routing',
+          priority: 'mandatory',
+          source: 'user_defined',
+        };
+
+        // No verified evidence map provided
+        const result = evaluateRequirementCoverage(req, inventory);
+        expect(result.status).toBe('unverified');
+        expect(result.notes).toContain('Verified capability evidence is unavailable in catalogue');
+      });
+
+      it('returns not_covered ONLY when reliable evidence explicitly establishes absence', () => {
+        const item: StackInventoryItem = {
+          id: 'tool-1',
+          source: 'published_catalogue',
+          product_slug: 'synth-crm',
+          product_name: 'Synthetic CRM',
+          status: 'essential',
+          user_reported_capabilities: [],
+          user_reported_integrations: [],
+        };
+        const inventory = normalizeStackInventory([item]).items;
+
+        const verifiedEvidence = new Map([
+          [
+            'synth-crm',
+            {
+              product_slug: 'synth-crm',
+              verified_capabilities: ['contact management'],
+              explicitly_absent_capabilities: ['outbound mass telephony dialing'],
+              evidence_status: 'sufficient' as const,
+              evidence_source_references: ['docs:v1'],
+            },
+          ],
+        ]);
+
+        const req: GtmRequirement = {
+          id: 'req-explicit-absence',
+          capability: 'outbound mass telephony dialing',
+          priority: 'mandatory',
+          source: 'user_defined',
+        };
+
+        const result = evaluateRequirementCoverage(req, inventory, {
+          verifiedEvidenceBySlug: verifiedEvidence,
+        });
+        expect(result.status).toBe('not_covered');
+        expect(result.notes).toContain('confirmed not supported');
+      });
+    });
+
+    // -------------------------------------------------------------------------
+    // Finding 3: Correct functional overlap analysis
+    // -------------------------------------------------------------------------
+    describe('Finding 3: Functional overlap evidence and provenance', () => {
+      it('classifies verified direct overlap when both tools have verified catalogue backing', () => {
+        const inv = normalizeStackInventory([
+          {
+            id: 't-1',
+            source: 'published_catalogue',
+            product_slug: 'tool-1',
+            product_name: 'Tool 1',
+            status: 'essential',
+            user_reported_capabilities: [],
+            user_reported_integrations: [],
+          },
+          {
+            id: 't-2',
+            source: 'published_catalogue',
+            product_slug: 'tool-2',
+            product_name: 'Tool 2',
+            status: 'optional',
+            user_reported_capabilities: [],
+            user_reported_integrations: [],
+          },
+        ]).items;
+
+        const evidence = new Map([
+          [
+            'tool-1',
+            {
+              product_slug: 'tool-1',
+              verified_capabilities: ['email sequencing', 'lead scoring'],
+              explicitly_absent_capabilities: [],
+              evidence_status: 'sufficient' as const,
+              evidence_source_references: [],
+            },
+          ],
+          [
+            'tool-2',
+            {
+              product_slug: 'tool-2',
+              verified_capabilities: ['email sequencing', 'lead scoring'],
+              explicitly_absent_capabilities: [],
+              evidence_status: 'sufficient' as const,
+              evidence_source_references: [],
+            },
+          ],
+        ]);
+
+        const overlaps = detectFunctionalOverlap(inv, { verifiedEvidenceBySlug: evidence });
+        expect(overlaps.length).toBe(1);
+        expect(overlaps[0]?.overlap_type).toBe('direct');
+        expect(overlaps[0]?.shared_capabilities).toEqual(['email sequencing', 'lead scoring']);
+      });
+
+      it('classifies verified partial overlap when both tools have verified catalogue backing with Jaccard < 0.6', () => {
+        const inv = normalizeStackInventory([
+          {
+            id: 't-1',
+            source: 'published_catalogue',
+            product_slug: 'tool-1',
+            product_name: 'Tool 1',
+            status: 'essential',
+            user_reported_capabilities: [],
+            user_reported_integrations: [],
+          },
+          {
+            id: 't-2',
+            source: 'published_catalogue',
+            product_slug: 'tool-2',
+            product_name: 'Tool 2',
+            status: 'optional',
+            user_reported_capabilities: [],
+            user_reported_integrations: [],
+          },
+        ]).items;
+
+        const evidence = new Map([
+          [
+            'tool-1',
+            {
+              product_slug: 'tool-1',
+              verified_capabilities: ['shared-cap', 'exclusive-1', 'exclusive-2'],
+              explicitly_absent_capabilities: [],
+              evidence_status: 'sufficient' as const,
+              evidence_source_references: [],
+            },
+          ],
+          [
+            'tool-2',
+            {
+              product_slug: 'tool-2',
+              verified_capabilities: ['shared-cap', 'exclusive-3', 'exclusive-4'],
+              explicitly_absent_capabilities: [],
+              evidence_status: 'sufficient' as const,
+              evidence_source_references: [],
+            },
+          ],
+        ]);
+
+        const overlaps = detectFunctionalOverlap(inv, { verifiedEvidenceBySlug: evidence });
+        expect(overlaps.length).toBe(1);
+        expect(overlaps[0]?.overlap_type).toBe('partial');
+        expect(overlaps[0]?.shared_capabilities).toEqual(['shared-cap']);
+      });
+
+      it('classifies mixed verified and user-reported evidence as unverified', () => {
+        const inv = normalizeStackInventory([
+          {
+            id: 't-1',
+            source: 'published_catalogue',
+            product_slug: 'tool-1',
+            product_name: 'Tool 1',
+            status: 'essential',
+            user_reported_capabilities: [],
+            user_reported_integrations: [],
+          },
+          {
+            id: 't-2',
+            source: 'user_reported',
+            product_name: 'Tool 2',
+            status: 'optional',
+            user_reported_capabilities: ['email sequencing'],
+            user_reported_integrations: [],
+          },
+        ]).items;
+
+        const evidence = new Map([
+          [
+            'tool-1',
+            {
+              product_slug: 'tool-1',
+              verified_capabilities: ['email sequencing'],
+              explicitly_absent_capabilities: [],
+              evidence_status: 'sufficient' as const,
+              evidence_source_references: [],
+            },
+          ],
+        ]);
+
+        const overlaps = detectFunctionalOverlap(inv, { verifiedEvidenceBySlug: evidence });
+        expect(overlaps.length).toBe(1);
+        expect(overlaps[0]?.overlap_type).toBe('unverified');
+      });
+
+      it('leaves shared_capabilities empty for complementary tools without shared capabilities', () => {
+        const inv = normalizeStackInventory([
+          {
+            id: 'comp-1',
+            source: 'user_reported',
+            product_name: 'Telephony Dialer',
+            category: 'Sales Engagement and Outbound',
+            status: 'essential',
+            user_reported_capabilities: ['phone dialing'],
+            user_reported_integrations: [],
+          },
+          {
+            id: 'comp-2',
+            source: 'user_reported',
+            product_name: 'Waterfall Enricher',
+            category: 'Sales Engagement and Outbound',
+            status: 'essential',
+            user_reported_capabilities: ['contact data lookup'],
+            user_reported_integrations: [],
+          },
+        ]).items;
+
+        const overlaps = detectFunctionalOverlap(inv, {
+          complementaryPairs: [
+            { toolA: 'Telephony Dialer', toolB: 'Waterfall Enricher', rationale: 'Adjacent tools' },
+          ],
+        });
+
+        expect(overlaps.length).toBe(1);
+        expect(overlaps[0]?.overlap_type).toBe('complementary');
+        // Must NOT insert category name into shared_capabilities:
+        expect(overlaps[0]?.shared_capabilities).toEqual([]);
+      });
+    });
+
+    // -------------------------------------------------------------------------
+    // Finding 4: Correct suitability scoring and evidence validation
+    // -------------------------------------------------------------------------
+    describe('Finding 4: Suitability scoring and runtime validation', () => {
+      it('excludes dimensions with insufficient evidence from score calculation', () => {
+        const result = calculateCandidateSuitabilityScore({
+          candidate_product_slug: 'synth-cand',
+          functional_fit: { score: 90, evidence_status: 'sufficient', total_signals: 3, verified_signals: 3 },
+          integration_compatibility: { score: 80, evidence_status: 'sufficient', total_signals: 2, verified_signals: 2 },
+          budget_fit: { score: 100, evidence_status: 'insufficient', total_signals: 2, verified_signals: 0 },
+          company_stage_fit: { score: null, evidence_status: 'insufficient', total_signals: 0, verified_signals: 0 },
+          india_market_suitability: { score: 70, evidence_status: 'insufficient', total_signals: 1, verified_signals: 0 },
+        });
+
+        // Even though budget_fit had score 100 and india had score 70, their evidence_status is 'insufficient'
+        // They must NOT contribute to score denominator or numerator!
+        // Active dimensions: functional (0.30) and integration (0.25), total weight = 0.55
+        // Normalized functional = 0.30/0.55 = 0.5454... * 90 = 49.09
+        // Normalized integration = 0.25/0.55 = 0.4545... * 80 = 36.36
+        // Total = 49.09 + 36.36 = 85.45
+        expect(result.scored_dimensions_count).toBe(2);
+        expect(result.weighted_total).toBe(85.45);
+        expect(result.actual_normalized_weights.budget_fit).toBe(0);
+        expect(result.actual_normalized_weights.india_market_suitability).toBe(0);
+        expect(result.budget_fit_score).toBeNull();
+        expect(result.india_fit_score).toBeNull();
+      });
+
+      it('rejects invalid scores, out-of-range scores, and negative weights at runtime', () => {
+        // Out of range score > 100
+        expect(() =>
+          DimensionEvaluationSchema.parse({
+            score: 105,
+            evidence_status: 'sufficient',
+            total_signals: 2,
+            verified_signals: 2,
+          })
+        ).toThrow();
+
+        // Negative score
+        expect(() =>
+          DimensionEvaluationSchema.parse({
+            score: -5,
+            evidence_status: 'sufficient',
+            total_signals: 2,
+            verified_signals: 2,
+          })
+        ).toThrow();
+
+        // Non-finite score (NaN)
+        expect(() =>
+          DimensionEvaluationSchema.parse({
+            score: NaN,
+            evidence_status: 'sufficient',
+            total_signals: 2,
+            verified_signals: 2,
+          })
+        ).toThrow();
+
+        // verified_signals > total_signals
+        expect(() =>
+          DimensionEvaluationSchema.parse({
+            score: 80,
+            evidence_status: 'sufficient',
+            total_signals: 2,
+            verified_signals: 5,
+          })
+        ).toThrow();
+
+        // Negative weight in custom weights
+        expect(() =>
+          SuitabilityWeightsValidationSchema.parse({
+            functional_fit: -0.1,
+            integration_compatibility: 0.25,
+            budget_fit: 0.2,
+            company_stage_fit: 0.15,
+            india_market_suitability: 0.1,
+          })
+        ).toThrow();
+
+        // All zero weights
+        expect(() =>
+          SuitabilityWeightsValidationSchema.parse({
+            functional_fit: 0,
+            integration_compatibility: 0,
+            budget_fit: 0,
+            company_stage_fit: 0,
+            india_market_suitability: 0,
+          })
+        ).toThrow();
+      });
+    });
+
+    // -------------------------------------------------------------------------
+    // Finding 5: Currency-safe budget constraints
+    // -------------------------------------------------------------------------
+    describe('Finding 5: Currency safety in budget constraint evaluation', () => {
+      it('passes or fails cost comparison when candidate and budget currencies match exactly', () => {
+        const passSummary = evaluateCandidateHardConstraints({
+          candidate: {
+            product_slug: 'synth-pass',
+            product_name: 'Pass Tool',
+            monthly_cost: 400,
+            currency: 'USD',
+            annual_commitment_required: false,
+          },
+          business_context: BASE_BUSINESS_CONTEXT,
+          budget: { ...BASE_BUDGET, max_recurring_budget: 500, currency: 'USD' },
+          requirements: [],
+        });
+        const passBudget = passSummary.results.find((r) => r.constraint_id === 'HC_BUDGET_CEILING');
+        expect(passBudget?.outcome).toBe('pass');
+
+        const failSummary = evaluateCandidateHardConstraints({
+          candidate: {
+            product_slug: 'synth-fail',
+            product_name: 'Fail Tool',
+            monthly_cost: 600,
+            currency: 'USD',
+            annual_commitment_required: false,
+          },
+          business_context: BASE_BUSINESS_CONTEXT,
+          budget: { ...BASE_BUDGET, max_recurring_budget: 500, currency: 'USD' },
+          requirements: [],
+        });
+        const failBudget = failSummary.results.find((r) => r.constraint_id === 'HC_BUDGET_CEILING');
+        expect(failBudget?.outcome).toBe('fail');
+      });
+
+      it('returns requires_verification when candidate currency differs from budget currency', () => {
+        const summary = evaluateCandidateHardConstraints({
+          candidate: {
+            product_slug: 'synth-diff-curr',
+            product_name: 'INR Tool',
+            monthly_cost: 5000,
+            currency: 'INR',
+            annual_commitment_required: false,
+          },
+          business_context: BASE_BUSINESS_CONTEXT,
+          budget: { ...BASE_BUDGET, max_recurring_budget: 500, currency: 'USD' },
+          requirements: [],
+        });
+
+        const budgetConstraint = summary.results.find((r) => r.constraint_id === 'HC_BUDGET_CEILING');
+        expect(budgetConstraint?.outcome).toBe('requires_verification');
+        expect(budgetConstraint?.rationale).toContain('differs from budget currency');
+        expect(budgetConstraint?.rationale).toContain('automated currency conversion is not permitted');
+      });
+
+      it('returns requires_verification when candidate currency is missing or null', () => {
+        const summary = evaluateCandidateHardConstraints({
+          candidate: {
+            product_slug: 'synth-no-curr',
+            product_name: 'No Currency Tool',
+            monthly_cost: 500,
+            currency: null,
+            annual_commitment_required: false,
+          },
+          business_context: BASE_BUSINESS_CONTEXT,
+          budget: BASE_BUDGET,
+          requirements: [],
+        });
+
+        const budgetConstraint = summary.results.find((r) => r.constraint_id === 'HC_BUDGET_CEILING');
+        expect(budgetConstraint?.outcome).toBe('requires_verification');
+        expect(budgetConstraint?.rationale).toContain('Currency is missing or unverified');
+      });
+    });
+
+    // -------------------------------------------------------------------------
+    // Finding 6: Missing annual commitment handling
+    // -------------------------------------------------------------------------
+    describe('Finding 6: Annual commitment handling', () => {
+      it('returns requires_verification for both null and undefined commitment values', () => {
+        const nullSummary = evaluateCandidateHardConstraints({
+          candidate: {
+            product_slug: 'synth-null-commit',
+            product_name: 'Null Commit Tool',
+            monthly_cost: 100,
+            currency: 'USD',
+            annual_commitment_required: null,
+          },
+          business_context: BASE_BUSINESS_CONTEXT,
+          budget: BASE_BUDGET,
+          requirements: [],
+        });
+        const nullCommit = nullSummary.results.find((r) => r.constraint_id === 'HC_COMMITMENT_TOLERANCE');
+        expect(nullCommit?.outcome).toBe('requires_verification');
+
+        const undefSummary = evaluateCandidateHardConstraints({
+          candidate: {
+            product_slug: 'synth-undef-commit',
+            product_name: 'Undefined Commit Tool',
+            monthly_cost: 100,
+            currency: 'USD',
+            annual_commitment_required: undefined,
+          },
+          business_context: BASE_BUSINESS_CONTEXT,
+          budget: BASE_BUDGET,
+          requirements: [],
+        });
+        const undefCommit = undefSummary.results.find((r) => r.constraint_id === 'HC_COMMITMENT_TOLERANCE');
+        expect(undefCommit?.outcome).toBe('requires_verification');
+      });
+
+      it('returns pass or fail only when explicit boolean commitment data is present', () => {
+        const falseSummary = evaluateCandidateHardConstraints({
+          candidate: {
+            product_slug: 'synth-no-lockin',
+            product_name: 'No Lockin Tool',
+            monthly_cost: 100,
+            currency: 'USD',
+            annual_commitment_required: false,
+          },
+          business_context: BASE_BUSINESS_CONTEXT,
+          budget: { ...BASE_BUDGET, max_acceptable_commitment: 'monthly' },
+          requirements: [],
+        });
+        expect(falseSummary.results.find((r) => r.constraint_id === 'HC_COMMITMENT_TOLERANCE')?.outcome).toBe('pass');
+
+        const trueSummary = evaluateCandidateHardConstraints({
+          candidate: {
+            product_slug: 'synth-lockin',
+            product_name: 'Lockin Tool',
+            monthly_cost: 100,
+            currency: 'USD',
+            annual_commitment_required: true,
+          },
+          business_context: BASE_BUSINESS_CONTEXT,
+          budget: { ...BASE_BUDGET, max_acceptable_commitment: 'monthly' },
+          requirements: [],
+        });
+        expect(trueSummary.results.find((r) => r.constraint_id === 'HC_COMMITMENT_TOLERANCE')?.outcome).toBe('fail');
+      });
+    });
+
+    // -------------------------------------------------------------------------
+    // Finding 7: Input validation & duplicate conflict preservation
+    // -------------------------------------------------------------------------
+    describe('Finding 7: Runtime input validation and duplicate conflict tracking', () => {
+      it('preserves conflicting cost, plan, and seat counts when merging duplicates', () => {
+        const rawItems: StackInventoryItem[] = [
+          {
+            id: 'item-base',
+            source: 'published_catalogue',
+            product_slug: 'synth-crm',
+            product_name: 'Synthetic CRM',
+            category: 'CRM and Revenue Operations',
+            current_plan: 'Starter',
+            seat_count: 5,
+            recurring_cost: 150,
+            currency: 'USD',
+            status: 'essential',
+            user_reported_capabilities: [],
+            user_reported_integrations: [],
+          },
+          {
+            id: 'item-conflicting-dup',
+            source: 'published_catalogue',
+            product_slug: 'synth-crm',
+            product_name: 'Synthetic CRM',
+            category: 'CRM and Revenue Operations',
+            current_plan: 'Enterprise', // Conflicting plan
+            seat_count: 20, // Conflicting seats
+            recurring_cost: 600, // Conflicting cost
+            currency: 'USD',
+            status: 'essential',
+            user_reported_capabilities: [],
+            user_reported_integrations: [],
+          },
+        ];
+
+        const result = normalizeStackInventory(rawItems);
+        expect(result.duplicates.length).toBe(1);
+        const dupRecord = result.duplicates[0];
+        expect(dupRecord?.conflicts).toBeDefined();
+        expect(dupRecord?.conflicts?.length).toBe(3);
+
+        const mergedItem = result.items[0];
+        expect(mergedItem?.conflicts?.some((c) => c.field === 'recurring_cost')).toBe(true);
+        expect(mergedItem?.conflicts?.some((c) => c.field === 'current_plan')).toBe(true);
+        expect(mergedItem?.conflicts?.some((c) => c.field === 'seat_count')).toBe(true);
+        // Both original raw inputs preserved in merged_records
+        expect(mergedItem?.merged_records?.length).toBe(2);
+        expect(mergedItem?.merged_records?.[0]?.id).toBe('item-base');
+        expect(mergedItem?.merged_records?.[1]?.id).toBe('item-conflicting-dup');
+      });
+
+      it('validates candidate evaluation schemas and rejects malformed records', () => {
+        expect(() =>
+          CandidateEvaluationDataSchema.parse({
+            product_slug: '', // Empty slug invalid
+            product_name: 'Test',
+          })
+        ).toThrow();
+
+        expect(() =>
+          CandidateEvaluationDataSchema.parse({
+            product_slug: 'valid-slug',
+            product_name: 'Test',
+            monthly_cost: -50, // Negative cost invalid
+          })
+        ).toThrow();
+
+        expect(() =>
+          VerifiedProductEvidenceSchema.parse({
+            product_slug: 'valid-slug',
+            evidence_status: 'invalid-status',
+          })
+        ).toThrow();
+      });
+    });
+
+    // -------------------------------------------------------------------------
+    // Finding 8: Hard-constraint policy verification
+    // -------------------------------------------------------------------------
+    describe('Finding 8: Regulatory hard-constraint policy', () => {
+      it('verifies that no domestic India regulatory hard constraint is evaluated', () => {
+        const summary = evaluateCandidateHardConstraints({
+          candidate: {
+            product_slug: 'global-tool',
+            product_name: 'Global Tool',
+            monthly_cost: 100,
+            currency: 'USD',
+            annual_commitment_required: false,
+          },
+          business_context: {
+            ...BASE_BUSINESS_CONTEXT,
+            primary_geography: 'india_domestic',
+          },
+          budget: BASE_BUDGET,
+          requirements: [],
+        });
+
+        const constraintNames = summary.results.map((r) => r.constraint_name);
+        expect(constraintNames).not.toContain('India Regulatory Compliance');
+        expect(constraintNames).not.toContain('INR Billing / GST Compliance');
+        expect(summary.results.every((r) => r.constraint_id !== 'HC_INDIA_REGULATORY_FIT')).toBe(true);
+      });
     });
   });
 });

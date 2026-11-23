@@ -3,8 +3,14 @@ import type {
   FunctionalOverlapType,
 } from '@/types/stack-builder';
 import type { NormalizedInventoryItem } from './inventory-normalization';
+import type { VerifiedProductEvidence } from './capability-mapping';
+import { normalizeCapabilityToken, normalizeStringIdentifier } from './inventory-normalization';
 
 export interface OverlapDetectionOptions {
+  /**
+   * Trusted catalogue verified capability evidence by product slug
+   */
+  verifiedEvidenceBySlug?: Map<string, VerifiedProductEvidence>;
   /**
    * Known pairs of tools or capabilities that are intentionally complementary
    * (e.g., waterfall enrichment + contact search, or CRM + dedicated telephony).
@@ -12,17 +18,56 @@ export interface OverlapDetectionOptions {
   complementaryPairs?: Array<{ toolA: string; toolB: string; rationale: string }>;
 }
 
+interface ToolCapabilityWithProvenance {
+  token: string;
+  source: 'verified' | 'user_reported';
+}
+
+/**
+ * Extracts all capability tokens for an inventory item with explicit provenance.
+ */
+function getToolCapabilities(
+  item: NormalizedInventoryItem,
+  options?: OverlapDetectionOptions
+): ToolCapabilityWithProvenance[] {
+  const capabilities: ToolCapabilityWithProvenance[] = [];
+  const seenTokens = new Set<string>();
+
+  // 1. Extract verified capabilities if published catalogue item
+  if (item.source === 'published_catalogue' && item.product_slug) {
+    const verified = options?.verifiedEvidenceBySlug?.get(item.product_slug.toLowerCase());
+    if (verified && verified.evidence_status !== 'insufficient') {
+      for (const cap of verified.verified_capabilities) {
+        const token = normalizeCapabilityToken(cap);
+        if (token && !seenTokens.has(token)) {
+          seenTokens.add(token);
+          capabilities.push({ token, source: 'verified' });
+        }
+      }
+    }
+  }
+
+  // 2. Extract user-reported capabilities
+  for (const cap of item.user_reported_capabilities_normalized) {
+    if (!seenTokens.has(cap)) {
+      seenTokens.add(cap);
+      capabilities.push({ token: cap, source: 'user_reported' });
+    }
+  }
+
+  return capabilities;
+}
+
 /**
  * Detects and classifies functional overlap between inventory tools.
  * 
- * Rules:
- * 1. Category membership alone NEVER constitutes functional overlap.
+ * Strict boundary rules:
+ * 1. Category membership alone NEVER constitutes functional overlap and is never inserted as a shared capability.
  * 2. Overlap requires explicit shared capabilities.
- * 3. Classifications:
- *    - direct: Genuine functional duplication (redundant software spend).
- *    - partial: Shared capabilities alongside distinct non-overlapping capabilities.
- *    - complementary: Distinct, synergistic specializations within related workflows.
- *    - unverified: Overlap suggested by claims, but capability evidence is unverified.
+ * 3. User-reported capabilities must NEVER produce verified 'direct' or 'partial' overlap classifications.
+ * 4. Direct/partial classifications require verified catalogue evidence in both tools.
+ * 5. If evidence relies on user assertions or unverified sources, classify as 'unverified'.
+ * 6. Complementary tools without shared capabilities have empty shared_capabilities [].
  */
 export function detectFunctionalOverlap(
   inventory: readonly NormalizedInventoryItem[],
@@ -42,21 +87,39 @@ export function detectFunctionalOverlap(
       const toolB = sortedInventory[j];
       if (!toolA || !toolB) continue;
 
-      // Extract capability sets
-      const capsA = toolA.user_reported_capabilities_normalized;
-      const capsB = toolB.user_reported_capabilities_normalized;
+      const capsWithProvA = getToolCapabilities(toolA, options);
+      const capsWithProvB = getToolCapabilities(toolB, options);
 
-      // Find shared capabilities
-      const setB = new Set(capsB);
-      const sharedCaps = capsA.filter((cap) => setB.has(cap)).sort();
+      const mapA = new Map(capsWithProvA.map((c) => [c.token, c.source]));
+      const mapB = new Map(capsWithProvB.map((c) => [c.token, c.source]));
+
+      // Identify shared capabilities with provenance
+      const sharedCaps: string[] = [];
+      let allSharedAreVerified = true;
+
+      for (const [token, sourceA] of mapA.entries()) {
+        const sourceB = mapB.get(token);
+        if (sourceB) {
+          sharedCaps.push(token);
+          if (sourceA !== 'verified' || sourceB !== 'verified') {
+            allSharedAreVerified = false;
+          }
+        }
+      }
+      sharedCaps.sort();
 
       // Check for explicit complementary configuration or patterns
       const isConfiguredComplementary = options?.complementaryPairs?.some(
-        (pair) =>
-          (toolA.product_name_normalized.includes(pair.toolA.toLowerCase()) &&
-            toolB.product_name_normalized.includes(pair.toolB.toLowerCase())) ||
-          (toolA.product_name_normalized.includes(pair.toolB.toLowerCase()) &&
-            toolB.product_name_normalized.includes(pair.toolA.toLowerCase()))
+        (pair) => {
+          const normA = normalizeStringIdentifier(pair.toolA);
+          const normB = normalizeStringIdentifier(pair.toolB);
+          return (
+            (toolA.product_name_normalized.includes(normA) &&
+              toolB.product_name_normalized.includes(normB)) ||
+            (toolA.product_name_normalized.includes(normB) &&
+              toolB.product_name_normalized.includes(normA))
+          );
+        }
       );
 
       // Invariant: Zero shared capabilities means NO functional overlap,
@@ -65,51 +128,50 @@ export function detectFunctionalOverlap(
         continue;
       }
 
-      const effectiveSharedCaps =
-        sharedCaps.length > 0
-          ? sharedCaps
-          : toolA.category
-          ? [toolA.category]
-          : ['Workflow specialization'];
-
-      // Determine overlap type
+      // Determine overlap type & assessment
       let overlap_type: FunctionalOverlapType;
       let assessment: string;
       let retention_justification: string | null = null;
 
-      const totalDistinctCaps = new Set([...capsA, ...capsB]).size;
-      const jaccardRatio =
-        totalDistinctCaps > 0 ? sharedCaps.length / totalDistinctCaps : 0;
-
-      // Check if evidence is unverified (both are user_reported without catalogue references)
-      const isUnverified =
-        toolA.source === 'user_reported' && toolB.source === 'user_reported';
+      // Invariant: For complementary tools without shared capabilities,
+      // shared_capabilities MUST be empty. Never insert category name!
+      const finalSharedCaps = [...sharedCaps];
 
       if (isConfiguredComplementary) {
         overlap_type = 'complementary';
-        assessment = `Complementary specializations: ${toolA.product_name} and ${toolB.product_name} share workflow touchpoints in ${effectiveSharedCaps.join(', ')} but fulfill distinct operational functions.`;
-        retention_justification = `Retain both: tools provide synergistic functionality with distinct workflow roles.`;
-      } else if (jaccardRatio >= 0.6) {
-        // High overlap ratio (>= 60% shared capabilities) -> Direct functional duplication
-        overlap_type = 'direct';
-        assessment = `Direct functional duplication: ${toolA.product_name} and ${toolB.product_name} provide substantially duplicate capabilities (${effectiveSharedCaps.join(', ')}).`;
-        retention_justification = null; // No justification for retaining redundant duplicate
-      } else if (isUnverified) {
+        if (finalSharedCaps.length > 0) {
+          assessment = `Complementary specializations: ${toolA.product_name} and ${toolB.product_name} share workflow touchpoints in ${finalSharedCaps.join(', ')} but fulfill distinct operational functions.`;
+        } else {
+          assessment = `Complementary specializations: ${toolA.product_name} and ${toolB.product_name} fulfill distinct operational functions across adjacent GTM workflow roles without overlapping capabilities.`;
+        }
+        retention_justification = `Retain both: distinct specializations justify co-existence without redundant software spend.`;
+      } else if (!allSharedAreVerified) {
+        // Governance rule: If any shared capability relies on user-reported or unverified assertions,
+        // it MUST NOT produce verified 'direct' or 'partial' overlap classifications.
         overlap_type = 'unverified';
-        assessment = `Unverified capability overlap: user reports shared capabilities (${effectiveSharedCaps.join(', ')}) between ${toolA.product_name} and ${toolB.product_name}, but verified catalogue evidence is unavailable.`;
+        assessment = `Unverified capability overlap: tools share capabilities (${finalSharedCaps.join(', ')}), but evidence relies on user assertions or unverified catalogue records.`;
         retention_justification = 'Requires operational verification of actual usage and workflows before consolidation.';
       } else {
-        // Partial overlap with distinct secondary features
-        overlap_type = 'partial';
-        assessment = `Partial capability overlap: ${toolA.product_name} and ${toolB.product_name} share capabilities in ${effectiveSharedCaps.join(', ')}, but maintain distinct specialized features.`;
-        retention_justification = `Retain or consolidate depending on whether secondary non-overlapping capabilities are required.`;
+        // ONLY verified catalogue capabilities reach this point:
+        const totalDistinctCaps = new Set([...mapA.keys(), ...mapB.keys()]).size;
+        const jaccardRatio = totalDistinctCaps > 0 ? finalSharedCaps.length / totalDistinctCaps : 0;
+
+        if (jaccardRatio >= 0.6) {
+          overlap_type = 'direct';
+          assessment = `Direct functional duplication: verified catalogue evidence confirms ${toolA.product_name} and ${toolB.product_name} provide substantially duplicate capabilities (${finalSharedCaps.join(', ')}).`;
+          retention_justification = null; // No justification for retaining redundant duplicate
+        } else {
+          overlap_type = 'partial';
+          assessment = `Partial capability overlap: verified catalogue evidence confirms ${toolA.product_name} and ${toolB.product_name} share capabilities in ${finalSharedCaps.join(', ')}, while maintaining distinct specialized features.`;
+          retention_justification = `Retain or consolidate depending on whether secondary non-overlapping capabilities are required.`;
+        }
       }
 
       overlaps.push({
         id: `overlap-${toolA.id}-${toolB.id}`,
         inventory_ids: [toolA.id, toolB.id],
         overlap_type,
-        shared_capabilities: effectiveSharedCaps,
+        shared_capabilities: finalSharedCaps,
         assessment,
         retention_justification,
       });

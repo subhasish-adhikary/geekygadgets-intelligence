@@ -19,14 +19,14 @@ import {
 } from './functional-overlap';
 import {
   evaluateCandidateHardConstraints,
-  CandidateEvaluationData,
+  CandidateEvaluationInput,
   HardConstraintSummary,
 } from './hard-constraints';
 import {
   calculateCandidateSuitabilityScore,
   compareSuitabilityResults,
   DetailedScoringResult,
-  CandidateScoringInput,
+  CandidateScoringInputRaw,
   SCORING_CONFIG_VERSION,
 } from './suitability-scoring';
 import { getPublishedProducts, getCatalogueMetadata } from '@/lib/data/catalogue';
@@ -36,8 +36,8 @@ export const ENGINE_VERSION = '0.2.0-deterministic-phase4.2';
 export interface AuditEngineOptions {
   auditId?: string;
   verifiedEvidenceBySlug?: Map<string, VerifiedProductEvidence>;
-  candidatePool?: CandidateEvaluationData[];
-  candidateScoringPool?: CandidateScoringInput[];
+  candidatePool?: CandidateEvaluationInput[];
+  candidateScoringPool?: CandidateScoringInputRaw[];
   overlapOptions?: OverlapDetectionOptions;
 }
 
@@ -89,6 +89,7 @@ export function runDeterministicAudit(
   // 2. Metadata discovery from public catalogue layer
   const catalogueMeta = getCatalogueMetadata();
   const publishedProducts = getPublishedProducts();
+  const publishedSlugSet = new Set(publishedProducts.map((p) => p.slug.toLowerCase()));
   const catalogue_version = catalogueMeta.generated_at ?? '2026-11-23';
   const audit_id = options?.auditId ?? 'audit-deterministic-run';
 
@@ -106,17 +107,31 @@ export function runDeterministicAudit(
     }
   }
 
+  // Enforce publication governance boundary on evidence:
+  // Caller-supplied evidence is only accepted for Layer 4 cleared products
+  const trustedEvidenceBySlug = new Map<string, VerifiedProductEvidence>();
+  if (options?.verifiedEvidenceBySlug) {
+    for (const [slug, evidence] of options.verifiedEvidenceBySlug.entries()) {
+      if (publishedSlugSet.has(slug.toLowerCase())) {
+        trustedEvidenceBySlug.set(slug.toLowerCase(), evidence);
+      }
+    }
+  }
+
   // 4. Capability mapping & gap analysis
   const coverageResult = evaluateStackCapabilityCoverage(
     input.requirements,
     normalized_inventory,
-    { verifiedEvidenceBySlug: options?.verifiedEvidenceBySlug }
+    { verifiedEvidenceBySlug: trustedEvidenceBySlug }
   );
 
   // 5. Functional overlap detection
   const overlaps = detectFunctionalOverlap(
     normalized_inventory,
-    options?.overlapOptions
+    {
+      ...options?.overlapOptions,
+      verifiedEvidenceBySlug: trustedEvidenceBySlug,
+    }
   );
 
   // 6. Hard-constraint evaluation & suitability scoring for candidates
@@ -124,55 +139,59 @@ export function runDeterministicAudit(
   const scoredCandidates: DetailedScoringResult[] = [];
   const evidence_limitations: string[] = [];
 
-  // If published catalogue is empty, record limitation without failing
-  if (publishedProducts.length === 0 && (!options?.candidatePool || options.candidatePool.length === 0)) {
+  // Enforce Layer 4 publication governance inside the engine boundary:
+  // With zero Layer 4 clearances and empty published catalogue datasets, the engine must produce zero catalogue candidates.
+  // Injecting arbitrary candidate records or evidence maps from a caller must not change that result.
+  if (publishedProducts.length === 0) {
     evidence_limitations.push(
-      'Public software catalogue currently contains 0 cleared products; evaluating existing stack inventory only.'
+      'Public software catalogue currently contains 0 cleared products; candidate evaluation produces zero recommendations under Layer 4 publication governance.'
     );
-  }
-
-  // Evaluate candidate pool if provided
-  const candidatesToEvaluate = options?.candidatePool ?? [];
-
-  for (const cand of candidatesToEvaluate) {
-    const hardConstraintSummary = evaluateCandidateHardConstraints({
-      candidate: cand,
-      business_context: input.business_context,
-      budget: input.budget,
-      requirements: input.requirements,
-    });
-
-    // Check if scoring data is provided for this candidate
-    const scoringInput = options?.candidateScoringPool?.find(
-      (s) => s.candidate_product_slug.toLowerCase() === cand.product_slug.toLowerCase()
+  } else {
+    // Only candidates cleared under Layer 4 publication governance are eligible
+    const candidatesToEvaluate = (options?.candidatePool ?? []).filter((cand) =>
+      publishedSlugSet.has(cand.product_slug.toLowerCase())
     );
 
-    let suitabilityResult: DetailedScoringResult | undefined;
-
-    if (scoringInput) {
-      // Invariant: If hard constraints failed, scoring must mark candidate as 'ineligible'
-      suitabilityResult = calculateCandidateSuitabilityScore({
-        ...scoringInput,
-        has_hard_constraint_failure: hardConstraintSummary.has_failure,
+    for (const cand of candidatesToEvaluate) {
+      const hardConstraintSummary = evaluateCandidateHardConstraints({
+        candidate: cand,
+        business_context: input.business_context,
+        budget: input.budget,
+        requirements: input.requirements,
       });
-      scoredCandidates.push(suitabilityResult);
+
+      // Check if scoring data is provided for this candidate
+      const scoringInput = options?.candidateScoringPool?.find(
+        (s) => s.candidate_product_slug.toLowerCase() === cand.product_slug.toLowerCase()
+      );
+
+      let suitabilityResult: DetailedScoringResult | undefined;
+
+      if (scoringInput) {
+        // Invariant: If hard constraints failed, scoring must mark candidate as 'ineligible'
+        suitabilityResult = calculateCandidateSuitabilityScore({
+          ...scoringInput,
+          has_hard_constraint_failure: hardConstraintSummary.has_failure,
+        });
+        scoredCandidates.push(suitabilityResult);
+      }
+
+      candidate_evaluations.push({
+        candidate_product_slug: cand.product_slug,
+        product_name: cand.product_name,
+        hard_constraints: hardConstraintSummary,
+        suitability_score: suitabilityResult,
+      });
     }
 
-    candidate_evaluations.push({
-      candidate_product_slug: cand.product_slug,
-      product_name: cand.product_name,
-      hard_constraints: hardConstraintSummary,
-      suitability_score: suitabilityResult,
-    });
+    // Sort candidate evaluations deterministically by slug
+    candidate_evaluations.sort((a, b) =>
+      a.candidate_product_slug.localeCompare(b.candidate_product_slug)
+    );
+
+    // Rank scored candidates using stable tie-breaking
+    scoredCandidates.sort(compareSuitabilityResults);
   }
-
-  // Sort candidate evaluations deterministically by slug
-  candidate_evaluations.sort((a, b) =>
-    a.candidate_product_slug.localeCompare(b.candidate_product_slug)
-  );
-
-  // Rank scored candidates using stable tie-breaking
-  scoredCandidates.sort(compareSuitabilityResults);
 
   return {
     audit_id,

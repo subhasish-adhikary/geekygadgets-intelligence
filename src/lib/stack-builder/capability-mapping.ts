@@ -1,3 +1,4 @@
+import { z } from 'zod';
 import type {
   GtmRequirement,
   CapabilityCoverageItem,
@@ -7,11 +8,15 @@ import type {
 import type { NormalizedInventoryItem } from './inventory-normalization';
 import { normalizeCapabilityToken } from './inventory-normalization';
 
-export interface VerifiedProductEvidence {
-  product_slug: string;
-  verified_capabilities: string[];
-  evidence_source_references?: string[];
-}
+export const VerifiedProductEvidenceSchema = z.object({
+  product_slug: z.string().min(1, 'product_slug is required in verified evidence'),
+  verified_capabilities: z.array(z.string()).default([]),
+  explicitly_absent_capabilities: z.array(z.string()).default([]),
+  evidence_status: z.enum(['sufficient', 'partial', 'insufficient']).default('sufficient'),
+  evidence_source_references: z.array(z.string()).default([]),
+});
+
+export type VerifiedProductEvidence = z.infer<typeof VerifiedProductEvidenceSchema>;
 
 export interface CapabilityMappingOptions {
   verifiedEvidenceBySlug?: Map<string, VerifiedProductEvidence>;
@@ -51,17 +56,20 @@ function isCapabilityMatch(reqToken: string, candidateToken: string): boolean {
   if (!reqToken || !candidateToken) return false;
   if (reqToken === candidateToken) return true;
 
-  // Split into significant terms
   const reqWords = reqToken.split(' ').filter((w) => w.length > 2);
   if (reqWords.length === 0) return false;
 
-  // All significant words in the requirement must appear in the candidate token
   return reqWords.every((word) => candidateToken.includes(word));
 }
 
 /**
  * Evaluates a single GtmRequirement against the normalized inventory and available verified evidence.
- * Governance invariant: Product names, categories, or user assumptions NEVER imply capability coverage.
+ * 
+ * Strict boundary rules:
+ * 1. Missing or unavailable evidence must produce 'unverified'.
+ * 2. 'not_covered' is permitted ONLY when reliable evidence explicitly establishes absence.
+ * 3. User-reported claims produce 'unverified', never verified 'covered'.
+ * 4. Product names or categories NEVER infer capability presence or absence.
  */
 export function evaluateRequirementCoverage(
   requirement: GtmRequirement,
@@ -75,12 +83,13 @@ export function evaluateRequirementCoverage(
   let hasVerifiedMatch = false;
   let hasUserReportedMatch = false;
   let hasPartialMatch = false;
+  let hasExplicitAbsence = false;
 
   for (const item of inventory) {
     // 1. Check verified catalogue evidence if item references a published catalogue product
     if (item.source === 'published_catalogue' && item.product_slug) {
       const verifiedEvidence = options?.verifiedEvidenceBySlug?.get(item.product_slug.toLowerCase());
-      if (verifiedEvidence && verifiedEvidence.verified_capabilities.length > 0) {
+      if (verifiedEvidence && verifiedEvidence.evidence_status !== 'insufficient') {
         const verifiedMatches = verifiedEvidence.verified_capabilities.filter((cap) =>
           isCapabilityMatch(reqToken, normalizeCapabilityToken(cap))
         );
@@ -92,6 +101,17 @@ export function evaluateRequirementCoverage(
             `Verified in catalogue for ${item.product_name} (${item.product_slug}): ${verifiedMatches.join(', ')}`
           );
           continue;
+        }
+
+        // Check if verified evidence explicitly confirms absence
+        const absentMatches = verifiedEvidence.explicitly_absent_capabilities.filter((cap) =>
+          isCapabilityMatch(reqToken, normalizeCapabilityToken(cap))
+        );
+        if (absentMatches.length > 0) {
+          hasExplicitAbsence = true;
+          evidenceNotes.push(
+            `Catalogue verified explicit absence for ${item.product_name} (${item.product_slug}): ${absentMatches.join(', ')} confirmed not supported`
+          );
         }
       }
     }
@@ -111,7 +131,7 @@ export function evaluateRequirementCoverage(
       continue;
     }
 
-    // 3. Check for partial keyword overlap (at least 1 word matching, but not all)
+    // 3. Check for partial keyword overlap
     const reqWords = reqToken.split(' ').filter((w) => w.length > 3);
     const partialUserMatch = item.user_reported_capabilities_normalized.some((cap) =>
       reqWords.some((word) => cap.includes(word))
@@ -125,21 +145,30 @@ export function evaluateRequirementCoverage(
   // Deduplicate and deterministically sort covering IDs
   const uniqueCoveringIds = Array.from(new Set(coveringInventoryIds)).sort();
 
-  // Determine coverage status
+  // Determine coverage status according to strict evidence boundaries:
   let status: CapabilityCoverageStatus;
+  let notes: string;
+
   if (hasVerifiedMatch) {
     status = 'covered';
-  } else if (hasUserReportedMatch) {
-    // User claims without verified evidence constitute an unverified coverage state
-    status = 'unverified';
+    notes = evidenceNotes.join('; ');
   } else if (hasPartialMatch) {
     status = 'partially_covered';
-  } else {
-    // Confirmed absence: zero tools in inventory claim or verify this capability
+    notes = evidenceNotes.length > 0 ? evidenceNotes.join('; ') : 'Partial capability match detected in stack.';
+  } else if (hasExplicitAbsence) {
+    // Only permitted when reliable evidence explicitly establishes absence
     status = 'not_covered';
+    notes = evidenceNotes.join('; ');
+  } else if (hasUserReportedMatch) {
+    // User claims without verified catalogue backing produce unverified
+    status = 'unverified';
+    notes = evidenceNotes.join('; ');
+  } else {
+    // Invariant: Missing or unavailable verified evidence must produce 'unverified',
+    // NEVER 'not_covered'. Absence is not inferred from missing records.
+    status = 'unverified';
+    notes = 'Verified capability evidence is unavailable in catalogue; absence is not confirmed.';
   }
-
-  const notes = evidenceNotes.length > 0 ? evidenceNotes.join('; ') : 'No tool in inventory provides this capability.';
 
   return {
     requirement_id: requirement.id,

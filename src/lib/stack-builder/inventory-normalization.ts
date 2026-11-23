@@ -6,6 +6,13 @@ import type {
 } from '@/types/stack-builder';
 import { StackInventoryItemSchema } from './schemas';
 
+export interface InventoryConflictRecord {
+  field: 'recurring_cost' | 'currency' | 'current_plan' | 'seat_count' | 'billing_interval' | 'billing_basis';
+  primary_value: unknown;
+  conflicting_value: unknown;
+  conflicting_item_id: string;
+}
+
 export interface NormalizedInventoryItem {
   id: string;
   source: StackItemSource;
@@ -27,6 +34,8 @@ export interface NormalizedInventoryItem {
   status: StackItemStatus;
   raw_input: StackInventoryItem;
   merged_duplicate_ids?: string[];
+  conflicts?: InventoryConflictRecord[];
+  merged_records?: StackInventoryItem[];
 }
 
 export interface InventoryDuplicateRecord {
@@ -34,6 +43,7 @@ export interface InventoryDuplicateRecord {
   duplicate_ids: string[];
   match_reason: 'same_product_slug' | 'same_normalized_name_and_category' | 'identical_id';
   provenance_preserved: boolean;
+  conflicts?: InventoryConflictRecord[];
 }
 
 export interface NormalizedInventoryResult {
@@ -159,6 +169,8 @@ export function normalizeStackInventory(rawItems: readonly StackInventoryItem[])
     if (!baseItem) continue;
     const base = { ...baseItem };
     const duplicateIds: string[] = [];
+    const itemConflicts: InventoryConflictRecord[] = [];
+    const mergedRecords: StackInventoryItem[] = [{ ...base.raw_input }];
     let matchReason: InventoryDuplicateRecord['match_reason'] | null = null;
 
     for (let j = i + 1; j < normalizedList.length; j++) {
@@ -199,7 +211,45 @@ export function normalizeStackInventory(rawItems: readonly StackInventoryItem[])
       if (isDuplicate && reason) {
         consumedIndices.add(j);
         duplicateIds.push(candidate.id);
+        mergedRecords.push({ ...candidate.raw_input });
         matchReason = reason;
+
+        // Check for conflicting commercial / operational fields
+        if (base.recurring_cost !== null && candidate.recurring_cost !== null && base.recurring_cost !== candidate.recurring_cost) {
+          itemConflicts.push({ field: 'recurring_cost', primary_value: base.recurring_cost, conflicting_value: candidate.recurring_cost, conflicting_item_id: candidate.id });
+        } else if (base.recurring_cost === null && candidate.recurring_cost !== null) {
+          base.recurring_cost = candidate.recurring_cost;
+        }
+
+        if (base.currency !== null && candidate.currency !== null && base.currency !== candidate.currency) {
+          itemConflicts.push({ field: 'currency', primary_value: base.currency, conflicting_value: candidate.currency, conflicting_item_id: candidate.id });
+        } else if (base.currency === null && candidate.currency !== null) {
+          base.currency = candidate.currency;
+        }
+
+        if (base.current_plan !== null && candidate.current_plan !== null && base.current_plan !== candidate.current_plan) {
+          itemConflicts.push({ field: 'current_plan', primary_value: base.current_plan, conflicting_value: candidate.current_plan, conflicting_item_id: candidate.id });
+        } else if (base.current_plan === null && candidate.current_plan !== null) {
+          base.current_plan = candidate.current_plan;
+        }
+
+        if (base.seat_count !== null && candidate.seat_count !== null && base.seat_count !== candidate.seat_count) {
+          itemConflicts.push({ field: 'seat_count', primary_value: base.seat_count, conflicting_value: candidate.seat_count, conflicting_item_id: candidate.id });
+        } else if (base.seat_count === null && candidate.seat_count !== null) {
+          base.seat_count = candidate.seat_count;
+        }
+
+        if (base.billing_interval !== null && candidate.billing_interval !== null && base.billing_interval !== candidate.billing_interval) {
+          itemConflicts.push({ field: 'billing_interval', primary_value: base.billing_interval, conflicting_value: candidate.billing_interval, conflicting_item_id: candidate.id });
+        } else if (base.billing_interval === null && candidate.billing_interval !== null) {
+          base.billing_interval = candidate.billing_interval;
+        }
+
+        if (base.billing_basis !== null && candidate.billing_basis !== null && base.billing_basis !== candidate.billing_basis) {
+          itemConflicts.push({ field: 'billing_basis', primary_value: base.billing_basis, conflicting_value: candidate.billing_basis, conflicting_item_id: candidate.id });
+        } else if (base.billing_basis === null && candidate.billing_basis !== null) {
+          base.billing_basis = candidate.billing_basis;
+        }
 
         // Merge logic preserving provenance:
         // 1. Status: promote to higher priority status
@@ -235,11 +285,16 @@ export function normalizeStackInventory(rawItems: readonly StackInventoryItem[])
 
     if (duplicateIds.length > 0 && matchReason) {
       base.merged_duplicate_ids = duplicateIds;
+      base.merged_records = mergedRecords;
+      if (itemConflicts.length > 0) {
+        base.conflicts = itemConflicts;
+      }
       duplicates.push({
         primary_id: base.id,
         duplicate_ids: duplicateIds,
         match_reason: matchReason,
         provenance_preserved: true,
+        ...(itemConflicts.length > 0 ? { conflicts: itemConflicts } : {}),
       });
     }
 
