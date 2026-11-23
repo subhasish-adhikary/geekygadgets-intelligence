@@ -48,9 +48,13 @@ export type BillingBasis = 'user' | 'seat' | 'account' | 'usage' | 'flat' | 'oth
  * An item in the user's existing GTM technology stack inventory.
  * 
  * Crucial governance distinction:
- * - If source is 'published_catalogue', product_slug must reference an approved public product.
+ * - If source is 'published_catalogue', product_slug is a structural reference identifier only.
+ *   The presence of a non-empty string reference does NOT verify catalogue existence or
+ *   Layer 4 publication clearance (which is evaluated separately against publication governance).
  * - If source is 'user_reported', it represents user-reported claims only and must never
- *   masquerade as verified catalogue data or mutate catalogue records.
+ *   masquerade as verified catalogue data, constitute verified evidence, or mutate catalogue records.
+ * - Fields `user_reported_capabilities` and `user_reported_integrations` represent unverified
+ *   user assertions and must remain explicitly segregated from verified catalogue facts.
  */
 export interface StackInventoryItem {
   id: string;

@@ -50,6 +50,16 @@ export const StackItemStatusSchema = z.enum(['essential', 'optional', 'under_eva
 export const BillingIntervalSchema = z.enum(['month', 'quarter', 'year', 'other']);
 export const BillingBasisSchema = z.enum(['user', 'seat', 'account', 'usage', 'flat', 'other']);
 
+/**
+ * Schema validating the syntactic structure of an inventory item.
+ * 
+ * Governance boundary notice:
+ * - When source is 'published_catalogue', requiring a non-empty product_slug validates
+ *   structural reference presence only. It does NOT assert or prove product existence
+ *   in the catalogue, nor does it imply Layer 4 publication clearance.
+ * - `user_reported_capabilities` and `user_reported_integrations` represent user assertions
+ *   and do not constitute verified catalogue evidence.
+ */
 export const StackInventoryItemSchema = z
   .object({
     id: z.string().min(1, 'Item ID is required'),

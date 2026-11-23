@@ -92,12 +92,12 @@ describe('Stack Builder Domain Schemas', () => {
       expect(result.success).toBe(true);
     });
 
-    it('validates a published_catalogue tool with valid product_slug', () => {
+    it('validates a published_catalogue tool with valid product_slug reference', () => {
       const catalogueTool = {
-        id: 'tool-hubspot',
+        id: 'tool-synth-crm',
         source: 'published_catalogue',
-        product_slug: 'hubspot-crm',
-        product_name: 'HubSpot CRM',
+        product_slug: 'synth-crm-core',
+        product_name: 'Synthetic CRM Core',
         category: 'CRM and Revenue Operations',
         status: 'essential',
         recurring_cost: 150,
@@ -105,7 +105,7 @@ describe('Stack Builder Domain Schemas', () => {
         billing_interval: 'month',
         billing_basis: 'seat',
         user_reported_capabilities: ['Pipeline tracking'],
-        user_reported_integrations: ['Slack'],
+        user_reported_integrations: ['Synthetic Chat'],
       };
       const result = StackInventoryItemSchema.safeParse(catalogueTool);
       expect(result.success).toBe(true);
@@ -177,7 +177,7 @@ describe('Stack Builder Domain Schemas', () => {
         priority: 'mandatory',
         source: 'user_defined',
         required_integration: {
-          target_tool_name: 'Salesforce',
+          target_tool_name: 'Synthetic Target CRM',
           acceptable_mechanisms: ['native', 'webhook'],
         },
       };
@@ -192,7 +192,7 @@ describe('Stack Builder Domain Schemas', () => {
         priority: 'mandatory',
         source: 'user_defined',
         required_integration: {
-          target_tool_name: 'Salesforce',
+          target_tool_name: 'Synthetic Target CRM',
           acceptable_mechanisms: [],
         },
       };
@@ -339,8 +339,7 @@ describe('Stack Builder Domain Schemas', () => {
         const parsed = StackAuditInputSchema.safeParse(scenario.input);
         expect(
           parsed.success,
-          `Scenario ${scenario.id} (${scenario.title}) failed validation: ${
-            !parsed.success ? JSON.stringify(parsed.error.issues) : ''
+          `Scenario ${scenario.id} (${scenario.title}) failed validation: ${!parsed.success ? JSON.stringify(parsed.error.issues) : ''
           }`
         ).toBe(true);
       }
@@ -356,7 +355,82 @@ describe('Stack Builder Domain Schemas', () => {
       expect(tool).toBeDefined();
       expect(tool?.source).toBe('user_reported');
       expect(tool?.product_slug).toBeNull();
-      expect(tool?.product_name).toBe('Custom Python Prospect Scraper v2');
+      expect(tool?.product_name).toBe('Synthetic Python Prospect Scraper v2');
+    });
+  });
+
+  describe('Data Provenance & Catalogue Boundary Contracts', () => {
+    it('preserves user-reported capabilities and integrations as unverified assertions', () => {
+      const rawUserCapabilities = [
+        'Unverified AI prospecting feature',
+        'Proprietary pipeline analytics',
+      ];
+      const rawUserIntegrations = [
+        'Custom Webhook to Legacy DB',
+      ];
+
+      const item = {
+        id: 'inv-prov-1',
+        source: 'user_reported' as const,
+        product_slug: null,
+        product_name: 'Custom Team Utility',
+        category: 'Workflow Automation' as const,
+        status: 'essential' as const,
+        user_reported_capabilities: rawUserCapabilities,
+        user_reported_integrations: rawUserIntegrations,
+      };
+
+      const parsed = StackInventoryItemSchema.safeParse(item);
+      expect(parsed.success).toBe(true);
+      if (parsed.success) {
+        // Assert capabilities remain isolated in user_reported_* fields
+        expect(parsed.data.user_reported_capabilities).toEqual(rawUserCapabilities);
+        expect(parsed.data.user_reported_integrations).toEqual(rawUserIntegrations);
+        // Assert user claims do not introduce or mutate catalogue clearance properties
+        expect('verified_capabilities' in parsed.data).toBe(false);
+        expect('publication_status' in parsed.data).toBe(false);
+      }
+    });
+
+    it('treats product_slug as a structural reference without asserting catalogue existence or clearance', () => {
+      // Even if a slug references a completely synthetic or nonexistent product,
+      // structural schema validation passes because Zod does not perform runtime catalogue lookup or Layer 4 verification.
+      const unverifiedSlugItem = {
+        id: 'inv-slug-ref-1',
+        source: 'published_catalogue' as const,
+        product_slug: 'synth-nonexistent-alpha-tool',
+        product_name: 'Synthetic Unverified Tool',
+        status: 'under_evaluation' as const,
+        user_reported_capabilities: ['Claimed feature'],
+        user_reported_integrations: [],
+      };
+
+      const parsed = StackInventoryItemSchema.safeParse(unverifiedSlugItem);
+      expect(parsed.success).toBe(true);
+      if (parsed.success) {
+        expect(parsed.data.product_slug).toBe('synth-nonexistent-alpha-tool');
+        // Schema only guarantees non-empty string reference, not Layer 4 clearance
+        expect(typeof parsed.data.product_slug).toBe('string');
+      }
+    });
+
+    it('segregates user_reported inventory from catalogue data without mutating catalogue contracts', () => {
+      const unlistedItem = {
+        id: 'inv-unlisted-internal',
+        source: 'user_reported' as const,
+        product_slug: null,
+        product_name: 'Proprietary In-House Dispatcher',
+        status: 'optional' as const,
+        user_reported_capabilities: ['Internal task queue'],
+        user_reported_integrations: ['Internal RabbitMQ'],
+      };
+
+      const parsed = StackInventoryItemSchema.safeParse(unlistedItem);
+      expect(parsed.success).toBe(true);
+      if (parsed.success) {
+        expect(parsed.data.source).toBe('user_reported');
+        expect(parsed.data.product_slug).toBeNull();
+      }
     });
   });
 });
