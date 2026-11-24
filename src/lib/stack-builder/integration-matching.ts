@@ -147,6 +147,11 @@ const PLAN_FILLER_WORDS = new Set([
   'and',
   'or',
   'with',
+  'monthly',
+  'annual',
+  'annually',
+  'yearly',
+  'billed',
 ]);
 
 const PLAN_SYNONYMS: Record<string, string> = {
@@ -170,6 +175,83 @@ export function normalizePlanTokens(raw: string): string[] {
     .map((token) => PLAN_SYNONYMS[token] ?? token);
 }
 
+// Explicit multi-word phrases that indicate ambiguity or custom commercial negotiations
+const AMBIGUOUS_PLAN_PHRASES: readonly string[] = [
+  'contact sales',
+  'talk to sales',
+  'call sales',
+  'reach out to sales',
+  'contact vendor',
+  'contact us',
+  'custom quote',
+  'custom pricing',
+  'custom plan',
+  'negotiated pricing',
+  'negotiated agreement',
+  'negotiated contract',
+  'pricing on request',
+  'quote required',
+  'quote on request',
+  'call for pricing',
+  'add on required',
+  'addon required',
+  'add on',
+  'addon',
+  'add-on',
+] as const;
+
+// Tokens that individually indicate non-standard / custom agreement
+// Note: 'sales' is NOT an ambiguous token on its own (prevents collision with Salesforce, Sales Rep, Point of Sale)
+const AMBIGUOUS_PLAN_TOKENS = new Set([
+  'custom',
+  'quote',
+  'negotiated',
+  'addon',
+  'addons',
+  'unspecified',
+]);
+
+/**
+ * Checks whether a plan dependency string is ambiguous or denotes custom/negotiated pricing.
+ * Uses exact phrase matching and whole-token checking to strictly avoid false positives on
+ * product names (e.g. "Salesforce", "Sales Rep Plan", "Point of Sale").
+ */
+export function isAmbiguousPlanDependency(raw: string): boolean {
+  if (!raw || raw.trim().length === 0) return false;
+  const lower = raw.toLowerCase().trim();
+  const normalizedText = lower.replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ');
+
+  // 1. Check multi-word ambiguous phrases (word-bounded)
+  for (const phrase of AMBIGUOUS_PLAN_PHRASES) {
+    const cleanPhrase = phrase.replace(/[^a-z0-9\s]/g, ' ').trim();
+    const regex = new RegExp(`(^|\\s)${cleanPhrase}(\\s|$)`);
+    if (regex.test(normalizedText)) {
+      return true;
+    }
+  }
+
+  // 2. Token-level indicators (whole tokens only; 'sales' is NOT an ambiguous token on its own)
+  const tokens = normalizedText.split(' ').filter(Boolean);
+  for (const token of tokens) {
+    if (AMBIGUOUS_PLAN_TOKENS.has(token)) {
+      return true;
+    }
+  }
+
+  return false;
+}
+
+/**
+ * Splits alternative tier specifications in a plan dependency string.
+ * (e.g. "Available on Pro or Enterprise", "Basic, Professional, Organization", "Pro / Enterprise")
+ */
+function splitPlanAlternatives(raw: string): string[] {
+  return raw
+    .split(/\s+(?:or|and)\s+|\s*[/,]\s*/i)
+    .map((s) => s.trim())
+    .filter((s) => s.length > 0);
+}
+
 export interface PlanDependencyCheckResult {
   isSatisfied: boolean;
   isAmbiguous: boolean;
@@ -180,11 +262,15 @@ export interface PlanDependencyCheckResult {
  * Deterministically checks if a candidate plan satisfies an integration's plan dependency.
  * 
  * Safety invariants:
- * 1. If dependency is empty or null -> satisfied.
- * 2. If dependency is present but candidate plan is missing/unestablished -> unsatisfied.
+ * 1. If dependency is empty, null, or explicit non-restriction ("none", "n/a", "-") -> satisfied.
+ * 2. If dependency denotes "all plans" or "all tiers" -> satisfied.
  * 3. Ambiguous dependencies requiring custom quotes or add-ons return unsatisfied and ambiguous.
- * 4. Whole-token comparison prevents false positives (e.g. "Pro" does not match "Protection").
- * 5. Word-order variations (e.g. "Enterprise Plan" vs "Plan Enterprise") are normalized identically.
+ * 4. Filler-only dependency (e.g. "Plan", "Tier") without tier identity is flagged as ambiguous.
+ * 5. If dependency is present but candidate plan is missing/unestablished -> unsatisfied.
+ * 6. Full tier identity match required: do not treat one shared token as proof of satisfaction.
+ * 7. Word-order independence and approved synonyms (e.g. Professional -> Pro) are preserved.
+ * 8. Additional or conflicting tier qualifiers (e.g. Enterprise vs Enterprise Lite) are treated
+ *    as unconfirmed/ambiguous rather than automatically satisfied.
  */
 export function isPlanDependencySatisfied(
   planDependency: string | null | undefined,
@@ -199,19 +285,41 @@ export function isPlanDependencySatisfied(
   }
 
   const trimmedDep = planDependency.trim();
-  const depTokens = normalizePlanTokens(trimmedDep);
+  const lowerDep = trimmedDep.toLowerCase();
+
+  // Explicit non-restrictive keywords
+  if (['none', 'n/a', 'na', '-', 'nil'].includes(lowerDep)) {
+    return {
+      isSatisfied: true,
+      isAmbiguous: false,
+      rationale: 'No plan dependency required.',
+    };
+  }
 
   // Check for ambiguous dependencies requiring custom commercial agreements
-  const ambiguousKeywords = ['custom', 'quote', 'contact', 'sales', 'addon', 'add-on', 'dedicated', 'negotiated'];
-  const hasAmbiguousKeyword = ambiguousKeywords.some((kw) =>
-    trimmedDep.toLowerCase().includes(kw)
-  );
-
-  if (hasAmbiguousKeyword || depTokens.length === 0) {
+  if (isAmbiguousPlanDependency(trimmedDep)) {
     return {
       isSatisfied: false,
       isAmbiguous: true,
       rationale: `Plan dependency "${trimmedDep}" is ambiguous or requires custom commercial arrangement.`,
+    };
+  }
+
+  // Check for "all plans" or "all tiers" (unrestricted)
+  if (lowerDep.startsWith('all plans') || lowerDep.startsWith('all tiers')) {
+    return {
+      isSatisfied: true,
+      isAmbiguous: false,
+      rationale: `Plan dependency "${trimmedDep}" is available on all plans.`,
+    };
+  }
+
+  const depTokens = normalizePlanTokens(trimmedDep);
+  if (depTokens.length === 0) {
+    return {
+      isSatisfied: false,
+      isAmbiguous: true,
+      rationale: `Plan dependency "${trimmedDep}" lacks specific tier identity or requires verification.`,
     };
   }
 
@@ -232,18 +340,52 @@ export function isPlanDependencySatisfied(
     };
   }
 
-  // Exact whole-token intersection: if any canonical plan token matches between candidate and dependency
-  const depSet = new Set(depTokens);
-  const matchedToken = candTokens.find((t) => depSet.has(t));
-
-  if (matchedToken) {
-    return {
-      isSatisfied: true,
-      isAmbiguous: false,
-      rationale: `Plan dependency "${trimmedDep}" satisfied by candidate plan "${candidatePlan.plan_name}".`,
-    };
+  // Parse alternative options from dependency (e.g. "Available on Pro or Enterprise", "Basic, Professional, Organization")
+  const branches = splitPlanAlternatives(trimmedDep);
+  const validAlternatives: string[][] = [];
+  for (const b of branches) {
+    const bTokens = normalizePlanTokens(b);
+    if (bTokens.length > 0) {
+      validAlternatives.push(bTokens);
+    }
   }
 
+  // If alternatives parsing yielded no valid tokens, fallback to the full depTokens
+  if (validAlternatives.length === 0) {
+    validAlternatives.push(depTokens);
+  }
+
+  // 1. Check for complete tier identity match against any valid alternative
+  for (const alt of validAlternatives) {
+    if (
+      candTokens.length === alt.length &&
+      candTokens.every((t) => alt.includes(t))
+    ) {
+      return {
+        isSatisfied: true,
+        isAmbiguous: false,
+        rationale: `Plan dependency "${trimmedDep}" satisfied by candidate plan "${candidatePlan.plan_name}".`,
+      };
+    }
+  }
+
+  // 2. Check for conflicting or additional tier qualifiers
+  // If candidate shares tokens with any alternative but does not match the complete tier identity
+  for (const alt of validAlternatives) {
+    const sharedTokens = candTokens.filter((t) => alt.includes(t));
+    if (sharedTokens.length > 0) {
+      const diffTokens = candTokens
+        .filter((t) => !alt.includes(t))
+        .concat(alt.filter((t) => !candTokens.includes(t)));
+      return {
+        isSatisfied: false,
+        isAmbiguous: true,
+        rationale: `Plan dependency "${trimmedDep}" does not match candidate plan "${candidatePlan.plan_name}" (conflicting tier qualifiers: ${diffTokens.join(', ')}); requires verification.`,
+      };
+    }
+  }
+
+  // 3. No shared tokens at all: candidate plan is simply an incompatible/different tier
   return {
     isSatisfied: false,
     isAmbiguous: false,
@@ -268,6 +410,37 @@ export const OUTCOME_PRECEDENCE: Record<IntegrationMatchOutcome, number> = {
   unknown_mechanism: 5,
   no_matching_evidence: 6,
 };
+
+/**
+ * Deterministic mechanism precedence ranking:
+ * native (1) > public_api (2) > webhook (3) > third_party_connector (4) > custom (5) > unknown (6)
+ */
+export const MECHANISM_PRECEDENCE: Record<IntegrationMechanism | 'unknown', number> = {
+  native: 1,
+  public_api: 2,
+  webhook: 3,
+  third_party_connector: 4,
+  custom: 5,
+  unknown: 6,
+};
+
+/**
+ * Builds a deterministic canonical tie-breaking string incorporating all 9 fields of a PublicIntegration record.
+ */
+export function buildCanonicalTieBreakKey(record: PublicIntegration | null): string {
+  if (!record) return '';
+  return [
+    record.product_slug ?? '',
+    record.target_name ?? '',
+    record.target_product_name ?? '',
+    record.integration_type ?? '',
+    record.plan_dependency ?? '',
+    record.data_flow_direction ?? '',
+    record.trigger_model ?? '',
+    record.api_documentation_url ?? '',
+    record.verification_status ?? '',
+  ].join('|');
+}
 
 /**
  * Evaluates a single integration requirement against all available published integration records.
@@ -410,22 +583,65 @@ export function evaluateSingleIntegrationRequirement(
     };
   });
 
-  // 3. Resolve best defensible outcome by deterministic precedence
+  // 3. Resolve best defensible outcome by deterministic precedence and canonical tie-breaking
   recordEvaluations.sort((a, b) => {
+    // 1. Outcome precedence
     const rankDiff = OUTCOME_PRECEDENCE[a.outcome] - OUTCOME_PRECEDENCE[b.outcome];
     if (rankDiff !== 0) return rankDiff;
 
-    // Tie-break: prefer record without plan dependency (fewer restrictions)
-    if (a.plan_dependency && !b.plan_dependency) return 1;
-    if (!a.plan_dependency && b.plan_dependency) return -1;
+    // 2. Fewer commercial restrictions (no plan dependency first)
+    const aHasPlan = Boolean(a.plan_dependency && a.plan_dependency.trim().length > 0);
+    const bHasPlan = Boolean(b.plan_dependency && b.plan_dependency.trim().length > 0);
+    if (!aHasPlan && bHasPlan) return -1;
+    if (aHasPlan && !bHasPlan) return 1;
 
-    // Deterministic tie-break by target name / id
-    const nameA = a.matched_record?.target_name ?? '';
-    const nameB = b.matched_record?.target_name ?? '';
-    return nameA.localeCompare(nameB);
+    // 3. Mechanism rank: native (1) > public_api (2) > webhook (3) > third_party_connector (4) > custom (5) > unknown (6)
+    const mechDiff =
+      (MECHANISM_PRECEDENCE[a.resolved_mechanism] ?? 99) -
+      (MECHANISM_PRECEDENCE[b.resolved_mechanism] ?? 99);
+    if (mechDiff !== 0) return mechDiff;
+
+    // 4. Complete canonical tie-break key (all 9 fields)
+    const keyA = buildCanonicalTieBreakKey(a.matched_record);
+    const keyB = buildCanonicalTieBreakKey(b.matched_record);
+    return keyA.localeCompare(keyB);
   });
 
-  return recordEvaluations[0]!;
+  const best = recordEvaluations[0]!;
+
+  // If winning outcome is plan_dependent and multiple records have conflicting unconfirmed dependencies:
+  if (best.outcome === 'plan_dependent') {
+    const planDeps = Array.from(
+      new Set(
+        recordEvaluations
+          .filter((e) => e.outcome === 'plan_dependent' && e.plan_dependency)
+          .map((e) => e.plan_dependency!)
+      )
+    ).sort();
+
+    if (planDeps.length > 1) {
+      return {
+        ...best,
+        rationale: `Verified integration for ${targetName} has conflicting plan dependencies (${planDeps.join(', ')}); plan availability requires verification.`,
+      };
+    }
+  }
+
+  return best;
+}
+
+/**
+ * Deterministically rounds a score with 4 decimal places of precision.
+ * Guarantees that any positive score (val > 0) never collapses to 0 due to precision truncation,
+ * keeping it strictly valid under DimensionEvaluationSchema.
+ */
+export function roundScorePrecision(val: number): number {
+  if (val <= 0) return 0;
+  const rounded = Math.round((val + Number.EPSILON) * 10000) / 10000;
+  if (rounded === 0 && val > 0) {
+    return Math.round((val + Number.EPSILON) * 1000000) / 1000000;
+  }
+  return rounded;
 }
 
 /**
@@ -527,9 +743,9 @@ export function evaluateAllIntegrationRequirements(
     overall_score = 100;
     evidence_status = 'sufficient';
   } else if (verified_signals > 0) {
-    overall_score = Math.round(
-      ((exact_verified_count * 1.0 + partial_verified_count * 0.5) / total_requirements) * 100
-    );
+    const rawScore =
+      ((exact_verified_count * 1.0 + partial_verified_count * 0.5) / total_requirements) * 100;
+    overall_score = roundScorePrecision(rawScore);
     evidence_status = 'partial';
   } else {
     // Zero verified matches: score is 0, status is insufficient, verified signals is 0

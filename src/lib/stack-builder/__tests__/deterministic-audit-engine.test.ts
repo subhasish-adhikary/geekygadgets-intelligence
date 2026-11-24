@@ -25,6 +25,10 @@ import {
   isIntegrationToolNameMatch,
   isRecordTargetMatch,
   isPlanDependencySatisfied,
+  isAmbiguousPlanDependency,
+  buildCanonicalTieBreakKey,
+  roundScorePrecision,
+  MECHANISM_PRECEDENCE,
   OUTCOME_PRECEDENCE,
   evaluateSingleIntegrationRequirement,
   evaluateAllIntegrationRequirements,
@@ -3900,6 +3904,398 @@ describe('Phase 4.2 Deterministic Audit Engine', () => {
           const resCustom = isPlanDependencySatisfied('Requires custom enterprise quote', { product_slug: 'c', plan_name: 'Enterprise' });
           expect(resCustom.isSatisfied).toBe(false);
           expect(resCustom.isAmbiguous).toBe(true);
+        });
+      });
+
+      // DEDICATED REGRESSION SUITE FOR PHASE 4.2.6 DETERMINISM AND EVIDENCE CORRECTIONS
+      describe('Phase 4.2.6 Final Determinism and Evidence Corrections', () => {
+        // 1. Conservative Plan Dependency Matching
+        describe('1. Conservative Plan Dependency Matching', () => {
+          it('satisfies identical and synonym tier identities (word-order independent)', () => {
+            // Enterprise matches Enterprise
+            expect(isPlanDependencySatisfied('Enterprise', { product_slug: 'c', plan_name: 'Enterprise' }).isSatisfied).toBe(true);
+            // Enterprise Plan matches Plan Enterprise
+            expect(isPlanDependencySatisfied('Enterprise Plan', { product_slug: 'c', plan_name: 'Plan Enterprise' }).isSatisfied).toBe(true);
+            // Professional synonym matches Pro
+            expect(isPlanDependencySatisfied('Professional Plan', { product_slug: 'c', plan_name: 'Pro' }).isSatisfied).toBe(true);
+            expect(isPlanDependencySatisfied('Pro Tier', { product_slug: 'c', plan_name: 'Professional' }).isSatisfied).toBe(true);
+          });
+
+          it('rejects additional or conflicting tier qualifiers (Enterprise vs Enterprise Lite) as ambiguous', () => {
+            const resLite = isPlanDependencySatisfied('Enterprise', { product_slug: 'c', plan_name: 'Enterprise Lite' });
+            expect(resLite.isSatisfied).toBe(false);
+            expect(resLite.isAmbiguous).toBe(true);
+            expect(resLite.rationale).toContain('conflicting tier qualifiers');
+
+            const resDiff = isPlanDependencySatisfied('Enterprise Standard', { product_slug: 'c', plan_name: 'Enterprise Plus' });
+            expect(resDiff.isSatisfied).toBe(false);
+            expect(resDiff.isAmbiguous).toBe(true);
+            expect(resDiff.rationale).toContain('conflicting tier qualifiers');
+          });
+
+          it('preserves whole-token collision protection (Pro does not match Protection)', () => {
+            const resProt = isPlanDependencySatisfied('Pro Plan', { product_slug: 'c', plan_name: 'Protection Plan' });
+            expect(resProt.isSatisfied).toBe(false);
+            expect(resProt.isAmbiguous).toBe(false);
+            expect(resProt.rationale).toContain('not supported on candidate plan');
+          });
+
+          it('handles empty and filler-only dependencies explicitly', () => {
+            // Empty / null -> satisfied
+            expect(isPlanDependencySatisfied(null, { product_slug: 'c', plan_name: 'Starter' }).isSatisfied).toBe(true);
+            expect(isPlanDependencySatisfied('', { product_slug: 'c', plan_name: 'Starter' }).isSatisfied).toBe(true);
+            expect(isPlanDependencySatisfied('   ', { product_slug: 'c', plan_name: 'Starter' }).isSatisfied).toBe(true);
+            expect(isPlanDependencySatisfied('None', { product_slug: 'c', plan_name: 'Starter' }).isSatisfied).toBe(true);
+            expect(isPlanDependencySatisfied('N/A', { product_slug: 'c', plan_name: 'Starter' }).isSatisfied).toBe(true);
+
+            // Filler-only -> ambiguous
+            const resFiller1 = isPlanDependencySatisfied('Plan', { product_slug: 'c', plan_name: 'Enterprise' });
+            expect(resFiller1.isSatisfied).toBe(false);
+            expect(resFiller1.isAmbiguous).toBe(true);
+            expect(resFiller1.rationale).toContain('lacks specific tier identity');
+
+            const resFiller2 = isPlanDependencySatisfied('Tier required', { product_slug: 'c', plan_name: 'Enterprise' });
+            expect(resFiller2.isSatisfied).toBe(false);
+            expect(resFiller2.isAmbiguous).toBe(true);
+          });
+
+          it('supports alternative options separated by or, /, or commas', () => {
+            const dep = 'Available on Pro or Enterprise';
+            expect(isPlanDependencySatisfied(dep, { product_slug: 'c', plan_name: 'Enterprise' }).isSatisfied).toBe(true);
+            expect(isPlanDependencySatisfied(dep, { product_slug: 'c', plan_name: 'Pro' }).isSatisfied).toBe(true);
+            expect(isPlanDependencySatisfied(dep, { product_slug: 'c', plan_name: 'Enterprise Lite' }).isAmbiguous).toBe(true);
+            expect(isPlanDependencySatisfied(dep, { product_slug: 'c', plan_name: 'Starter' }).isSatisfied).toBe(false);
+          });
+        });
+
+        // 2. Semantic Ambiguity Keyword Detection
+        describe('2. Semantic Ambiguity Keyword Detection', () => {
+          it('does NOT flag company/product names containing substring sales as ambiguous', () => {
+            expect(isAmbiguousPlanDependency('Salesforce Enterprise')).toBe(false);
+            expect(isAmbiguousPlanDependency('Salesforce Enterprise Edition')).toBe(false);
+            expect(isAmbiguousPlanDependency('Point of Sale')).toBe(false);
+            expect(isAmbiguousPlanDependency('Sales Rep Plan')).toBe(false);
+            expect(isAmbiguousPlanDependency('Sales Hub Professional')).toBe(false);
+          });
+
+          it('correctly flags explicit commercial negotiation phrases and tokens as ambiguous', () => {
+            expect(isAmbiguousPlanDependency('Contact Sales')).toBe(true);
+            expect(isAmbiguousPlanDependency('Please contact sales for tier details')).toBe(true);
+            expect(isAmbiguousPlanDependency('Custom Quote')).toBe(true);
+            expect(isAmbiguousPlanDependency('Requires custom pricing agreement')).toBe(true);
+            expect(isAmbiguousPlanDependency('Add-on required')).toBe(true);
+            expect(isAmbiguousPlanDependency('Data pipelines addon needed')).toBe(true);
+            expect(isAmbiguousPlanDependency('Negotiated enterprise agreement')).toBe(true);
+            expect(isAmbiguousPlanDependency('Negotiated pricing required')).toBe(true);
+            expect(isAmbiguousPlanDependency('Call for pricing')).toBe(true);
+          });
+        });
+
+        // 3. Complete Deterministic Tie-Breaking
+        describe('3. Complete Deterministic Tie-Breaking', () => {
+          it('evaluates identically across all 24 permutations of matching records', () => {
+            const req: GtmRequirement = {
+              id: 'req_sync',
+              capability: 'Data Sync',
+              priority: 'mandatory',
+              source: 'user_defined',
+              required_integration: {
+                target_tool_name: 'Integration Target',
+                acceptable_mechanisms: ['native', 'public_api', 'webhook'],
+              },
+            };
+
+            const r1: PublicIntegration = {
+              product_slug: 'cand_a',
+              target_name: 'Integration Target',
+              target_product_name: 'Integration Target Edition Beta',
+              integration_type: 'public_api',
+              plan_dependency: 'Enterprise',
+              data_flow_direction: 'bidirectional',
+              trigger_model: 'real_time',
+              api_documentation_url: 'https://api.example.com/beta',
+              verification_status: 'verified',
+            };
+
+            const r2: PublicIntegration = {
+              product_slug: 'cand_a',
+              target_name: 'Integration Target',
+              target_product_name: 'Integration Target Edition Alpha',
+              integration_type: 'public_api',
+              plan_dependency: 'Enterprise',
+              data_flow_direction: 'bidirectional',
+              trigger_model: 'real_time',
+              api_documentation_url: 'https://api.example.com/alpha',
+              verification_status: 'verified',
+            };
+
+            const r3: PublicIntegration = {
+              product_slug: 'cand_a',
+              target_name: 'Integration Target',
+              target_product_name: 'Integration Target Edition Gamma',
+              integration_type: 'webhook',
+              plan_dependency: 'Enterprise',
+              data_flow_direction: 'outbound_only',
+              trigger_model: 'event_driven',
+              api_documentation_url: 'https://api.example.com/gamma',
+              verification_status: 'verified',
+            };
+
+            const r4: PublicIntegration = {
+              product_slug: 'cand_a',
+              target_name: 'Integration Target',
+              target_product_name: 'Integration Target Edition Delta',
+              integration_type: 'public_api',
+              plan_dependency: undefined, // No plan restriction!
+              data_flow_direction: 'inbound_only',
+              trigger_model: 'polled',
+              api_documentation_url: 'https://api.example.com/delta',
+              verification_status: 'verified',
+            };
+
+            // Helper to generate all permutations of an array
+            function getPermutations<T>(arr: T[]): T[][] {
+              if (arr.length <= 1) return [arr];
+              const result: T[][] = [];
+              for (let i = 0; i < arr.length; i++) {
+                const current = arr[i]!;
+                const remaining = [...arr.slice(0, i), ...arr.slice(i + 1)];
+                const subPerms = getPermutations(remaining);
+                for (const sub of subPerms) {
+                  result.push([current, ...sub]);
+                }
+              }
+              return result;
+            }
+
+            const allPermutations = getPermutations([r1, r2, r3, r4]);
+            expect(allPermutations.length).toBe(24);
+
+            // r4 has no plan restriction so with no candidate plan it achieves verified_partial_match,
+            // while r1, r2, r3 get plan_dependent. r4 must win in ALL 24 permutations.
+            for (const perm of allPermutations) {
+              const res = evaluateSingleIntegrationRequirement(req, perm, null);
+              expect(res.outcome).toBe('verified_partial_match');
+              expect(res.matched_record).toBe(r4);
+              expect(res.plan_dependency).toBeNull();
+            }
+
+            // Next: test when plan is satisfied for all records (all become verified_partial_match)
+            // r4 wins because it has no commercial plan dependency.
+            for (const perm of allPermutations) {
+              const res = evaluateSingleIntegrationRequirement(req, perm, { product_slug: 'cand_a', plan_name: 'Enterprise' });
+              expect(res.outcome).toBe('verified_partial_match');
+              expect(res.matched_record).toBe(r4);
+            }
+
+            // Next: test permutations among records having identical plan restrictions [r1, r2, r3]
+            // r2 beats r1 (Alpha < Beta in canonical key) and r2 beats r3 (public_api > webhook mechanism)
+            const restrictedPermutations = getPermutations([r1, r2, r3]);
+            expect(restrictedPermutations.length).toBe(6);
+            for (const perm of restrictedPermutations) {
+              const res = evaluateSingleIntegrationRequirement(req, perm, { product_slug: 'cand_a', plan_name: 'Enterprise' });
+              expect(res.outcome).toBe('verified_partial_match');
+              expect(res.matched_record).toBe(r2);
+              expect(res.matched_record?.target_product_name).toBe('Integration Target Edition Alpha');
+            }
+          });
+
+          it('formats combined deterministic rationale when multiple records have conflicting unconfirmed dependencies', () => {
+            const req: GtmRequirement = {
+              id: 'req_multi_dep',
+              capability: 'Billing Sync',
+              priority: 'mandatory',
+              source: 'user_defined',
+              required_integration: {
+                target_tool_name: 'Billing Tool',
+                acceptable_mechanisms: ['native'],
+              },
+            };
+
+            const rDep1: PublicIntegration = {
+              product_slug: 'cand',
+              target_name: 'Billing Tool',
+              integration_type: 'native',
+              plan_dependency: 'Enterprise',
+              verification_status: 'verified',
+            };
+            const rDep2: PublicIntegration = {
+              product_slug: 'cand',
+              target_name: 'Billing Tool',
+              integration_type: 'native',
+              plan_dependency: 'Growth',
+              verification_status: 'verified',
+            };
+
+            const res1 = evaluateSingleIntegrationRequirement(req, [rDep1, rDep2], null);
+            const res2 = evaluateSingleIntegrationRequirement(req, [rDep2, rDep1], null);
+
+            expect(res1.outcome).toBe('plan_dependent');
+            expect(res2.outcome).toBe('plan_dependent');
+            expect(res1.rationale).toBe(res2.rationale);
+            expect(res1.rationale).toContain('Enterprise, Growth');
+            expect(res1.rationale).toContain('conflicting plan dependencies');
+          });
+
+          it('exports and validates MECHANISM_PRECEDENCE and buildCanonicalTieBreakKey', () => {
+            expect(MECHANISM_PRECEDENCE.native).toBeLessThan(MECHANISM_PRECEDENCE.public_api);
+            expect(MECHANISM_PRECEDENCE.public_api).toBeLessThan(MECHANISM_PRECEDENCE.webhook);
+            expect(MECHANISM_PRECEDENCE.webhook).toBeLessThan(MECHANISM_PRECEDENCE.third_party_connector);
+            expect(MECHANISM_PRECEDENCE.third_party_connector).toBeLessThan(MECHANISM_PRECEDENCE.custom);
+            expect(MECHANISM_PRECEDENCE.custom).toBeLessThan(MECHANISM_PRECEDENCE.unknown);
+
+            const sample: PublicIntegration = {
+              product_slug: 'cand-slug',
+              target_name: 'HubSpot',
+              target_product_name: 'HubSpot CRM',
+              integration_type: 'native',
+              plan_dependency: 'Enterprise',
+              data_flow_direction: 'bidirectional',
+              trigger_model: 'real_time',
+              api_documentation_url: 'https://api.hubspot.com',
+              verification_status: 'verified',
+            };
+            const key = buildCanonicalTieBreakKey(sample);
+            expect(key).toBe(
+              'cand-slug|HubSpot|HubSpot CRM|native|Enterprise|bidirectional|real_time|https://api.hubspot.com|verified'
+            );
+            expect(buildCanonicalTieBreakKey(null)).toBe('');
+          });
+        });
+
+        // 4. Partial-Score Rounding Precision and Schema Consistency
+        describe('4. Partial-Score Rounding Precision and Schema Consistency', () => {
+          it('validates roundScorePrecision utility directly', () => {
+            expect(roundScorePrecision(0)).toBe(0);
+            expect(roundScorePrecision(-1)).toBe(0);
+            expect(roundScorePrecision(50)).toBe(50);
+            expect(roundScorePrecision(0.248756)).toBe(0.2488);
+            expect(roundScorePrecision(0.990099)).toBe(0.9901);
+          });
+
+          it('preserves small positive scores (>0) without collapsing to 0 (e.g. 1 partial match out of 201 requirements)', () => {
+            const reqs201: GtmRequirement[] = Array.from({ length: 201 }, (_, i) => ({
+              id: `req_${i}`,
+              capability: `Capability ${i}`,
+              priority: 'mandatory',
+              source: 'user_defined',
+              required_integration: {
+                target_tool_name: `Tool ${i}`,
+                acceptable_mechanisms: ['public_api'],
+              },
+            }));
+
+            // Only Tool 0 has an integration record (public_api -> verified_partial_match)
+            const pub201: PublicIntegration[] = [
+              {
+                product_slug: 'cand',
+                target_name: 'Tool 0',
+                integration_type: 'public_api',
+                verification_status: 'verified',
+              },
+            ];
+
+            const summary201 = evaluateAllIntegrationRequirements(reqs201, pub201);
+            expect(summary201.total_requirements).toBe(201);
+            expect(summary201.exact_verified_count).toBe(0);
+            expect(summary201.partial_verified_count).toBe(1);
+            expect(summary201.verified_signals).toBe(1);
+            expect(summary201.evidence_status).toBe('partial');
+
+            // (0.5 / 201) * 100 ≈ 0.2488; must remain > 0 and not collapse to 0
+            expect(summary201.overall_score).toBeGreaterThan(0);
+            expect(summary201.overall_score).toBe(0.2488);
+
+            // Must validate under DimensionEvaluationSchema without throwing
+            expect(() => {
+              DimensionEvaluationSchema.parse({
+                score: summary201.overall_score,
+                evidence_status: summary201.evidence_status,
+                total_signals: summary201.total_signals,
+                verified_signals: summary201.verified_signals,
+              });
+            }).not.toThrow();
+          });
+
+          it('preserves score precision for 1 exact match out of 101 requirements', () => {
+            const reqs101: GtmRequirement[] = Array.from({ length: 101 }, (_, i) => ({
+              id: `req_${i}`,
+              capability: `Capability ${i}`,
+              priority: 'mandatory',
+              source: 'user_defined',
+              required_integration: {
+                target_tool_name: `Tool ${i}`,
+                acceptable_mechanisms: ['native'],
+              },
+            }));
+
+            const pub101: PublicIntegration[] = [
+              {
+                product_slug: 'cand',
+                target_name: 'Tool 0',
+                integration_type: 'native',
+                verification_status: 'verified',
+              },
+            ];
+
+            const summary101 = evaluateAllIntegrationRequirements(reqs101, pub101);
+            expect(summary101.exact_verified_count).toBe(1);
+            expect(summary101.partial_verified_count).toBe(0);
+            expect(summary101.verified_signals).toBe(1);
+            expect(summary101.evidence_status).toBe('partial');
+            // (1.0 / 101) * 100 ≈ 0.9901
+            expect(summary101.overall_score).toBeGreaterThan(0);
+            expect(summary101.overall_score).toBe(0.9901);
+
+            expect(() => {
+              DimensionEvaluationSchema.parse({
+                score: summary101.overall_score,
+                evidence_status: summary101.evidence_status,
+                total_signals: summary101.total_signals,
+                verified_signals: summary101.verified_signals,
+              });
+            }).not.toThrow();
+          });
+
+          it('maintains strict invariants for 0 verified signals and all exact matches', () => {
+            const reqs2: GtmRequirement[] = [
+              { id: 'r1', capability: 'C1', priority: 'mandatory', source: 'user_defined', required_integration: { target_tool_name: 'T1', acceptable_mechanisms: ['native'] } },
+              { id: 'r2', capability: 'C2', priority: 'mandatory', source: 'user_defined', required_integration: { target_tool_name: 'T2', acceptable_mechanisms: ['native'] } },
+            ];
+
+            // 0 verified signals:
+            const summary0 = evaluateAllIntegrationRequirements(reqs2, []);
+            expect(summary0.verified_signals).toBe(0);
+            expect(summary0.overall_score).toBe(0);
+            expect(summary0.evidence_status).toBe('insufficient');
+            expect(() => {
+              DimensionEvaluationSchema.parse({
+                score: summary0.overall_score,
+                evidence_status: summary0.evidence_status,
+                total_signals: summary0.total_signals,
+                verified_signals: summary0.verified_signals,
+              });
+            }).not.toThrow();
+
+            // All exact matches:
+            const pubAll: PublicIntegration[] = [
+              { product_slug: 'c', target_name: 'T1', integration_type: 'native', verification_status: 'verified' },
+              { product_slug: 'c', target_name: 'T2', integration_type: 'native', verification_status: 'verified' },
+            ];
+            const summaryAll = evaluateAllIntegrationRequirements(reqs2, pubAll);
+            expect(summaryAll.exact_verified_count).toBe(2);
+            expect(summaryAll.verified_signals).toBe(2);
+            expect(summaryAll.overall_score).toBe(100);
+            expect(summaryAll.evidence_status).toBe('sufficient');
+            expect(() => {
+              DimensionEvaluationSchema.parse({
+                score: summaryAll.overall_score,
+                evidence_status: summaryAll.evidence_status,
+                total_signals: summaryAll.total_signals,
+                verified_signals: summaryAll.verified_signals,
+              });
+            }).not.toThrow();
+          });
         });
       });
     });
