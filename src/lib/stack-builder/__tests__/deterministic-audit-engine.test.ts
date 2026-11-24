@@ -3,6 +3,7 @@ import * as catalogue from '@/lib/data/catalogue';
 import {
   runDeterministicAudit,
   ENGINE_VERSION,
+  classifyCustomerSegment,
 } from '../deterministic-audit-engine';
 import {
   normalizeStackInventory,
@@ -18,7 +19,13 @@ import { detectFunctionalOverlap } from '../functional-overlap';
 import {
   evaluateCandidateHardConstraints,
   CandidateEvaluationDataSchema,
+  PricingPlanSummarySchema,
 } from '../hard-constraints';
+import {
+  isIntegrationToolNameMatch,
+  evaluateSingleIntegrationRequirement,
+  evaluateAllIntegrationRequirements,
+} from '../integration-matching';
 import {
   calculateCandidateSuitabilityScore,
   compareSuitabilityResults,
@@ -383,6 +390,7 @@ describe('Phase 4.2 Deterministic Audit Engine', () => {
           monthly_cost: 2500,
           currency: 'USD',
           billing_interval: 'monthly',
+          billing_basis: 'flat',
           annual_commitment_required: false,
         },
         business_context: BASE_BUSINESS_CONTEXT,
@@ -843,6 +851,7 @@ describe('Phase 4.2 Deterministic Audit Engine', () => {
           listed_price: 500, // Exceeds budget 100
           currency: 'USD',
           billing_interval: 'monthly',
+          billing_basis: 'flat',
           annual_commitment: false,
         },
       ]);
@@ -1223,9 +1232,9 @@ describe('Phase 4.2 Deterministic Audit Engine', () => {
           candidate_product_slug: 'synth-cand',
           functional_fit: { score: 90, evidence_status: 'sufficient', total_signals: 3, verified_signals: 3 },
           integration_compatibility: { score: 80, evidence_status: 'sufficient', total_signals: 2, verified_signals: 2 },
-          budget_fit: { score: 100, evidence_status: 'insufficient', total_signals: 2, verified_signals: 0 },
-          company_stage_fit: { score: null, evidence_status: 'insufficient', total_signals: 0, verified_signals: 0 },
-          india_market_suitability: { score: 70, evidence_status: 'insufficient', total_signals: 1, verified_signals: 0 },
+          budget_fit: { score: null, evidence_status: 'insufficient', total_signals: 2, verified_signals: 0 },
+          company_stage_fit: { score: null, evidence_status: 'insufficient', total_signals: 1, verified_signals: 0 },
+          india_market_suitability: { score: null, evidence_status: 'insufficient', total_signals: 1, verified_signals: 0 },
         });
 
         expect(result.scored_dimensions_count).toBe(2);
@@ -1294,6 +1303,7 @@ describe('Phase 4.2 Deterministic Audit Engine', () => {
             monthly_cost: 400,
             currency: 'USD',
             billing_interval: 'monthly',
+            billing_basis: 'flat',
             annual_commitment_required: false,
           },
           business_context: BASE_BUSINESS_CONTEXT,
@@ -1310,6 +1320,7 @@ describe('Phase 4.2 Deterministic Audit Engine', () => {
             monthly_cost: 600,
             currency: 'USD',
             billing_interval: 'monthly',
+            billing_basis: 'flat',
             annual_commitment_required: false,
           },
           business_context: BASE_BUSINESS_CONTEXT,
@@ -1550,6 +1561,7 @@ describe('Phase 4.2 Deterministic Audit Engine', () => {
           listed_price: 300,
           currency: 'USD',
           billing_interval: 'monthly',
+          billing_basis: 'flat',
           annual_commitment: true,
         };
         const realIntegration: PublicIntegration = {
@@ -1992,6 +2004,7 @@ describe('Phase 4.2 Deterministic Audit Engine', () => {
         product_name: 'Candidate Tool',
         monthly_cost: 300,
         currency: 'USD',
+        billing_basis: 'flat',
         annual_commitment_required: false,
       };
 
@@ -2628,7 +2641,7 @@ describe('Phase 4.2 Deterministic Audit Engine', () => {
 
       it('2. Monthly per-seat pricing calculates total recurring spend and never compares unit price directly to budget', () => {
         // Unit price is 50 USD, budget is 400 USD. Direct comparison would falsely pass (50 < 400).
-        // But team size is 10 seats -> total spend is 50 * 10 = 500 USD, which must fail budget of 400 USD!
+        // But confirmed seats is 10 seats -> total spend is 50 * 10 = 500 USD, which must fail budget of 400 USD!
         const summary = evaluateCandidateHardConstraints({
           candidate: {
             product_slug: 'synth-seat-tool',
@@ -2638,6 +2651,7 @@ describe('Phase 4.2 Deterministic Audit Engine', () => {
             billing_interval: 'monthly',
             billing_basis: 'seat',
             minimum_seats: 5,
+            licensed_seats_confirmed: 10,
             annual_commitment_required: false,
           },
           business_context: { ...BASE_BUSINESS_CONTEXT, gtm_team_size: 10 },
@@ -2646,7 +2660,7 @@ describe('Phase 4.2 Deterministic Audit Engine', () => {
         });
         const res = summary.results.find((r) => r.constraint_id === 'HC_BUDGET_CEILING');
         expect(res?.outcome).toBe('fail');
-        expect(res?.rationale).toContain('500 USD for 10 seats');
+        expect(res?.rationale).toContain('500 USD for 10 confirmed seats');
       });
 
       it('3. Annual pricing produces requires_verification', () => {
@@ -2769,7 +2783,7 @@ describe('Phase 4.2 Deterministic Audit Engine', () => {
         expect(audit.evidence_limitations.some((l) => l.includes('cross-currency normalization requires explicit FX verification'))).toBe(true);
       });
 
-      it('8. Missing minimum-seat information on per-seat plan produces requires_verification', () => {
+      it('8. Missing confirmed seat quantity on per-seat plan produces requires_verification', () => {
         const summary = evaluateCandidateHardConstraints({
           candidate: {
             product_slug: 'synth-no-min-seats',
@@ -2787,7 +2801,7 @@ describe('Phase 4.2 Deterministic Audit Engine', () => {
         });
         const res = summary.results.find((r) => r.constraint_id === 'HC_BUDGET_CEILING');
         expect(res?.outcome).toBe('requires_verification');
-        expect(res?.rationale).toContain('missing minimum-seat information');
+        expect(res?.rationale).toContain('license seat quantity is not confirmed');
       });
 
       it('9. Annual commitment produces fail when user requires monthly billing', () => {
@@ -2937,6 +2951,567 @@ describe('Phase 4.2 Deterministic Audit Engine', () => {
         });
 
         expect(score.status).toBe('ineligible');
+      });
+    });
+
+    describe('Phase 4.2.4 Final Correction Pass: Rigorous Deterministic Engine Invariants', () => {
+      describe('1. Budget constraint correctness & billing basis classification', () => {
+        it('flat: passes when confirmed total <= max budget, fails when > max budget', () => {
+          const passSummary = evaluateCandidateHardConstraints({
+            candidate: {
+              product_slug: 'synth-flat-pass',
+              product_name: 'Flat Pass Tool',
+              monthly_cost: 250,
+              currency: 'USD',
+              billing_interval: 'monthly',
+              billing_basis: 'flat',
+              annual_commitment_required: false,
+            },
+            business_context: BASE_BUSINESS_CONTEXT,
+            budget: { ...BASE_BUDGET, max_recurring_budget: 300, currency: 'USD' },
+            requirements: [],
+          });
+          expect(passSummary.results.find((r) => r.constraint_id === 'HC_BUDGET_CEILING')?.outcome).toBe('pass');
+
+          const failSummary = evaluateCandidateHardConstraints({
+            candidate: {
+              product_slug: 'synth-flat-fail',
+              product_name: 'Flat Fail Tool',
+              monthly_cost: 350,
+              currency: 'USD',
+              billing_interval: 'monthly',
+              billing_basis: 'flat',
+              annual_commitment_required: false,
+            },
+            business_context: BASE_BUSINESS_CONTEXT,
+            budget: { ...BASE_BUDGET, max_recurring_budget: 300, currency: 'USD' },
+            requirements: [],
+          });
+          expect(failSummary.results.find((r) => r.constraint_id === 'HC_BUDGET_CEILING')?.outcome).toBe('fail');
+        });
+
+        it('seat/user: requires defensible licensed_seats_confirmed and never assumes GTM team size equals seats', () => {
+          // Without licensed_seats_confirmed: requires_verification even if gtm_team_size is provided
+          const unconfirmedSummary = evaluateCandidateHardConstraints({
+            candidate: {
+              product_slug: 'synth-seat-unconfirmed',
+              product_name: 'Seat Unconfirmed Tool',
+              monthly_cost: 40,
+              currency: 'USD',
+              billing_interval: 'monthly',
+              billing_basis: 'seat',
+              minimum_seats: 1,
+              annual_commitment_required: false,
+            },
+            business_context: { ...BASE_BUSINESS_CONTEXT, gtm_team_size: 5 },
+            budget: { ...BASE_BUDGET, max_recurring_budget: 500, currency: 'USD' },
+            requirements: [],
+          });
+          const unconfRes = unconfirmedSummary.results.find((r) => r.constraint_id === 'HC_BUDGET_CEILING');
+          expect(unconfRes?.outcome).toBe('requires_verification');
+          expect(unconfRes?.rationale).toContain('cannot assume GTM team size equals licensed seats');
+
+          // With confirmed seats: 5 seats * $40 = $200 <= $500 -> pass
+          const confirmedPass = evaluateCandidateHardConstraints({
+            candidate: {
+              product_slug: 'synth-seat-conf-pass',
+              product_name: 'Seat Confirmed Pass Tool',
+              monthly_cost: 40,
+              currency: 'USD',
+              billing_interval: 'monthly',
+              billing_basis: 'seat',
+              minimum_seats: 1,
+              licensed_seats_confirmed: 5,
+              annual_commitment_required: false,
+            },
+            business_context: { ...BASE_BUSINESS_CONTEXT, gtm_team_size: 5 },
+            budget: { ...BASE_BUDGET, max_recurring_budget: 500, currency: 'USD' },
+            requirements: [],
+          });
+          expect(confirmedPass.results.find((r) => r.constraint_id === 'HC_BUDGET_CEILING')?.outcome).toBe('pass');
+
+          // With confirmed seats: 15 seats * $40 = $600 > $500 -> fail
+          const confirmedFail = evaluateCandidateHardConstraints({
+            candidate: {
+              product_slug: 'synth-seat-conf-fail',
+              product_name: 'Seat Confirmed Fail Tool',
+              monthly_cost: 40,
+              currency: 'USD',
+              billing_interval: 'monthly',
+              billing_basis: 'seat',
+              minimum_seats: 1,
+              licensed_seats_confirmed: 15,
+              annual_commitment_required: false,
+            },
+            business_context: { ...BASE_BUSINESS_CONTEXT, gtm_team_size: 5 },
+            budget: { ...BASE_BUDGET, max_recurring_budget: 500, currency: 'USD' },
+            requirements: [],
+          });
+          expect(confirmedFail.results.find((r) => r.constraint_id === 'HC_BUDGET_CEILING')?.outcome).toBe('fail');
+        });
+
+        it('account: requires confirmation that amount is total account-level charge', () => {
+          // Without is_account_total_confirmed: requires_verification
+          const unconfSummary = evaluateCandidateHardConstraints({
+            candidate: {
+              product_slug: 'synth-acct-unconf',
+              product_name: 'Account Unconfirmed Tool',
+              monthly_cost: 200,
+              currency: 'USD',
+              billing_interval: 'monthly',
+              billing_basis: 'account',
+              annual_commitment_required: false,
+            },
+            business_context: BASE_BUSINESS_CONTEXT,
+            budget: { ...BASE_BUDGET, max_recurring_budget: 500, currency: 'USD' },
+            requirements: [],
+          });
+          const unconfRes = unconfSummary.results.find((r) => r.constraint_id === 'HC_BUDGET_CEILING');
+          expect(unconfRes?.outcome).toBe('requires_verification');
+          expect(unconfRes?.rationale).toContain('lacks confirmation that listed amount is the complete total recurring charge');
+
+          // With is_account_total_confirmed: true -> passes if <= budget, fails if > budget
+          const confPass = evaluateCandidateHardConstraints({
+            candidate: {
+              product_slug: 'synth-acct-conf-pass',
+              product_name: 'Account Confirmed Pass Tool',
+              monthly_cost: 200,
+              currency: 'USD',
+              billing_interval: 'monthly',
+              billing_basis: 'account',
+              is_account_total_confirmed: true,
+              annual_commitment_required: false,
+            },
+            business_context: BASE_BUSINESS_CONTEXT,
+            budget: { ...BASE_BUDGET, max_recurring_budget: 500, currency: 'USD' },
+            requirements: [],
+          });
+          expect(confPass.results.find((r) => r.constraint_id === 'HC_BUDGET_CEILING')?.outcome).toBe('pass');
+
+          const confFail = evaluateCandidateHardConstraints({
+            candidate: {
+              product_slug: 'synth-acct-conf-fail',
+              product_name: 'Account Confirmed Fail Tool',
+              monthly_cost: 600,
+              currency: 'USD',
+              billing_interval: 'monthly',
+              billing_basis: 'account',
+              is_account_total_confirmed: true,
+              annual_commitment_required: false,
+            },
+            business_context: BASE_BUSINESS_CONTEXT,
+            budget: { ...BASE_BUDGET, max_recurring_budget: 500, currency: 'USD' },
+            requirements: [],
+          });
+          expect(confFail.results.find((r) => r.constraint_id === 'HC_BUDGET_CEILING')?.outcome).toBe('fail');
+        });
+
+        it('usage: always produces requires_verification', () => {
+          const usageSummary = evaluateCandidateHardConstraints({
+            candidate: {
+              product_slug: 'synth-usage-tool',
+              product_name: 'Usage Tool',
+              monthly_cost: 50,
+              currency: 'USD',
+              billing_interval: 'monthly',
+              billing_basis: 'usage',
+              annual_commitment_required: false,
+            },
+            business_context: BASE_BUSINESS_CONTEXT,
+            budget: { ...BASE_BUDGET, max_recurring_budget: 500, currency: 'USD' },
+            requirements: [],
+          });
+          const res = usageSummary.results.find((r) => r.constraint_id === 'HC_BUDGET_CEILING');
+          expect(res?.outcome).toBe('requires_verification');
+          expect(res?.rationale).toContain('usage-based pricing');
+        });
+
+        it('missing, empty, other, or unrecognized billing basis produces requires_verification', () => {
+          for (const basis of [null, '', 'other', 'unknown', 'tier_credits']) {
+            const summary = evaluateCandidateHardConstraints({
+              candidate: {
+                product_slug: 'synth-bad-basis',
+                product_name: 'Bad Basis Tool',
+                monthly_cost: 100,
+                currency: 'USD',
+                billing_interval: 'monthly',
+                billing_basis: basis,
+                annual_commitment_required: false,
+              },
+              business_context: BASE_BUSINESS_CONTEXT,
+              budget: { ...BASE_BUDGET, max_recurring_budget: 500, currency: 'USD' },
+              requirements: [],
+            });
+            const res = summary.results.find((r) => r.constraint_id === 'HC_BUDGET_CEILING');
+            expect(res?.outcome).toBe('requires_verification');
+            expect(res?.rationale).toContain('Billing basis is missing, empty, or unrecognized');
+          }
+        });
+
+        it('rejects negative, NaN, and Infinity prices in candidate evaluation data', () => {
+          expect(() => {
+            CandidateEvaluationDataSchema.parse({
+              product_slug: 'synth-neg-price',
+              product_name: 'Negative Price Tool',
+              monthly_cost: -50,
+            });
+          }).toThrow();
+
+          expect(() => {
+            CandidateEvaluationDataSchema.parse({
+              product_slug: 'synth-nan-price',
+              product_name: 'NaN Price Tool',
+              monthly_cost: NaN,
+            });
+          }).toThrow();
+
+          expect(() => {
+            CandidateEvaluationDataSchema.parse({
+              product_slug: 'synth-inf-price',
+              product_name: 'Infinity Price Tool',
+              monthly_cost: Infinity,
+            });
+          }).toThrow();
+
+          expect(() => {
+            PricingPlanSummarySchema.parse({
+              plan_name: 'Negative Plan',
+              listed_price: -10,
+            });
+          }).toThrow();
+        });
+      });
+
+      describe('2. Shared integration matching utility', () => {
+        it('matches names with word-order variations and normalized token equality', () => {
+          expect(isIntegrationToolNameMatch('HubSpot CRM', 'CRM HubSpot')).toBe(true);
+          expect(isIntegrationToolNameMatch('Salesforce', 'salesforce')).toBe(true);
+          expect(isIntegrationToolNameMatch('Slack Platform', 'Slack')).toBe(true);
+          expect(isIntegrationToolNameMatch('Slack', 'Slack Platform')).toBe(true);
+        });
+
+        it('strictly prevents subword substring collisions and generic word collisions', () => {
+          expect(isIntegrationToolNameMatch('Hub', 'HubSpot')).toBe(false);
+          expect(isIntegrationToolNameMatch('SuperHub', 'HubSpot')).toBe(false);
+          expect(isIntegrationToolNameMatch('CRM', 'HubSpot CRM')).toBe(false);
+          expect(isIntegrationToolNameMatch('Tool', 'Analytics Tool')).toBe(false);
+        });
+
+        it('evaluates all matching records so an earlier unverified record never hides a later verified record', () => {
+          const req: GtmRequirement = {
+            id: 'req-int-1',
+            capability: 'Sync data to CRM',
+            priority: 'mandatory',
+            source: 'user_defined',
+            required_integration: {
+              target_tool_name: 'Mock CRM',
+              acceptable_mechanisms: ['native'],
+            },
+          };
+
+          const publishedRecords: PublicIntegration[] = [
+            {
+              product_slug: 'candidate-tool',
+              target_name: 'Mock CRM',
+              integration_type: 'custom',
+              verification_status: 'unverified', // Earlier record is unverified
+            },
+            {
+              product_slug: 'candidate-tool',
+              target_name: 'Mock CRM',
+              integration_type: 'native',
+              verification_status: 'verified', // Later record is verified!
+            },
+          ];
+
+          const res = evaluateSingleIntegrationRequirement(req, publishedRecords);
+          expect(res.outcome).toBe('exact_verified_match');
+          expect(res.is_verified).toBe(true);
+          expect(res.resolved_mechanism).toBe('native');
+        });
+      });
+
+      describe('3. Integration evidence correctness across 6 outcomes', () => {
+        const createReq = (target: string, mechs: Array<'native' | 'public_api' | 'webhook'> = ['native']): GtmRequirement => ({
+          id: `req-${target}`,
+          capability: `Integrate with ${target}`,
+          priority: 'mandatory',
+          source: 'user_defined',
+          required_integration: {
+            target_tool_name: target,
+            acceptable_mechanisms: mechs,
+          },
+        });
+
+        it('outcome 1: exact verified match earns full credit and passes hard constraint', () => {
+          const req = createReq('Sales CRM', ['native']);
+          const pub: PublicIntegration[] = [
+            {
+              product_slug: 'cand',
+              target_name: 'Sales CRM',
+              integration_type: 'native',
+              verification_status: 'verified',
+            },
+          ];
+          const summary = evaluateAllIntegrationRequirements([req], pub);
+          expect(summary.exact_verified_count).toBe(1);
+          expect(summary.overall_score).toBe(100);
+          expect(summary.evidence_status).toBe('sufficient');
+          expect(summary.has_hard_failure).toBe(false);
+          expect(summary.has_unverified).toBe(false);
+        });
+
+        it('outcome 2: verified incompatible mechanism earns 0 credit and causes hard failure', () => {
+          const req = createReq('Data Warehouse', ['native']);
+          const pub: PublicIntegration[] = [
+            {
+              product_slug: 'cand',
+              target_name: 'Data Warehouse',
+              integration_type: 'third_party_connector', // Incompatible with ['native']!
+              verification_status: 'verified',
+            },
+          ];
+          const summary = evaluateAllIntegrationRequirements([req], pub);
+          expect(summary.incompatible_count).toBe(1);
+          expect(summary.overall_score).toBe(0); // Incompatible NEVER earns positive partial credit!
+          expect(summary.evidence_status).toBe('insufficient');
+          expect(summary.has_hard_failure).toBe(true);
+        });
+
+        it('outcome 3: plan-dependent integration requires verification unless plan is established', () => {
+          const req = createReq('Marketing Suite', ['native']);
+          const pub: PublicIntegration[] = [
+            {
+              product_slug: 'cand',
+              target_name: 'Marketing Suite',
+              integration_type: 'native',
+              verification_status: 'verified',
+              plan_dependency: 'Enterprise Plan',
+            },
+          ];
+
+          // Without established plan: plan_dependent -> unverified
+          const summaryWithoutPlan = evaluateAllIntegrationRequirements([req], pub);
+          expect(summaryWithoutPlan.plan_dependent_count).toBe(1);
+          expect(summaryWithoutPlan.overall_score).toBe(0);
+          expect(summaryWithoutPlan.has_unverified).toBe(true);
+
+          // With confirmed matching plan: exact_verified_match
+          const summaryWithPlan = evaluateAllIntegrationRequirements([req], pub, {
+            product_slug: 'cand',
+            plan_name: 'Enterprise Plan',
+          });
+          expect(summaryWithPlan.exact_verified_count).toBe(1);
+          expect(summaryWithPlan.overall_score).toBe(100);
+          expect(summaryWithPlan.evidence_status).toBe('sufficient');
+        });
+
+        it('outcome 4: unknown integration mechanism produces unknown_mechanism and requires verification', () => {
+          const req = createReq('Billing System', ['native']);
+          const pub: PublicIntegration[] = [
+            {
+              product_slug: 'cand',
+              target_name: 'Billing System',
+              integration_type: 'zapier_or_other_unrecognized',
+              verification_status: 'verified',
+            },
+          ];
+          const summary = evaluateAllIntegrationRequirements([req], pub);
+          expect(summary.unknown_mechanism_count).toBe(1);
+          expect(summary.overall_score).toBe(0);
+          expect(summary.has_unverified).toBe(true);
+        });
+
+        it('outcome 5: no matching published evidence produces no_matching_evidence and requires verification', () => {
+          const req = createReq('Unlisted Tool', ['native']);
+          const summary = evaluateAllIntegrationRequirements([req], []);
+          expect(summary.no_matching_evidence_count).toBe(1);
+          expect(summary.overall_score).toBe(0);
+          expect(summary.has_unverified).toBe(true);
+          expect(summary.unmatched_targets).toContain('Unlisted Tool');
+        });
+      });
+
+      describe('4. Complete pricing-plan evidence preservation', () => {
+        it('preserves all pricing plan fields and flags quote-based pricing as requiring verification', () => {
+          const prod: PublicProduct = {
+            slug: 'synth-quote-tool',
+            name: 'Quote Tool',
+            category: 'CRM and Revenue Operations',
+            description: 'Quote based tool',
+          };
+          const plans: PublicPricingPlan[] = [
+            {
+              product_slug: 'synth-quote-tool',
+              plan_name: 'Custom Enterprise',
+              listed_price: 100, // Has a listed number, but pricing_status is custom_quote!
+              currency: 'USD',
+              billing_interval: 'monthly',
+              billing_basis: 'flat',
+              pricing_status: 'custom_quote',
+              minimum_seats: 1,
+              usage_limits: 'Unlimited',
+              annual_commitment: false,
+              tax_treatment: 'exclusive',
+            },
+          ];
+
+          const spyProd = vi.spyOn(catalogue, 'getPublishedProducts').mockReturnValue([prod]);
+          const spyPlans = vi.spyOn(catalogue, 'getPublishedPricingPlans').mockReturnValue(plans);
+          const spyInts = vi.spyOn(catalogue, 'getPublishedIntegrations').mockReturnValue([]);
+
+          const audit = runDeterministicAudit(
+            {
+              business_context: BASE_BUSINESS_CONTEXT,
+              existing_stack: [],
+              requirements: [],
+              budget: { ...BASE_BUDGET, max_recurring_budget: 500, currency: 'USD' },
+            },
+            { candidateSlugs: ['synth-quote-tool'] }
+          );
+
+          spyProd.mockRestore();
+          spyPlans.mockRestore();
+          spyInts.mockRestore();
+
+          const candEval = audit.candidate_evaluations[0];
+          const budgetRes = candEval?.hard_constraints.results.find((r) => r.constraint_id === 'HC_BUDGET_CEILING');
+          expect(budgetRes?.outcome).toBe('requires_verification');
+          expect(budgetRes?.rationale).toContain('custom or unlisted pricing requires commercial verification');
+        });
+      });
+
+      describe('5. Evidence-state validation in DimensionEvaluationSchema', () => {
+        it('throws when insufficient evidence claims positive score', () => {
+          expect(() => {
+            DimensionEvaluationSchema.parse({
+              score: 75,
+              evidence_status: 'insufficient',
+              total_signals: 2,
+              verified_signals: 0,
+            });
+          }).toThrow('score cannot be positive when evidence_status is insufficient');
+        });
+
+        it('throws when insufficient evidence claims verified_signals > 0', () => {
+          expect(() => {
+            DimensionEvaluationSchema.parse({
+              score: null,
+              evidence_status: 'insufficient',
+              total_signals: 2,
+              verified_signals: 1,
+            });
+          }).toThrow('evidence_status cannot be insufficient when verified_signals is greater than 0');
+        });
+
+        it('throws when partial evidence claims 0 verified signals', () => {
+          expect(() => {
+            DimensionEvaluationSchema.parse({
+              score: 50,
+              evidence_status: 'partial',
+              total_signals: 2,
+              verified_signals: 0,
+            });
+          }).toThrow('evidence_status cannot be partial when verified_signals is 0');
+        });
+
+        it('throws when sufficient evidence has null score', () => {
+          expect(() => {
+            DimensionEvaluationSchema.parse({
+              score: null,
+              evidence_status: 'sufficient',
+              total_signals: 2,
+              verified_signals: 2,
+            });
+          }).toThrow('evidence_status cannot be sufficient when verified_signals is 0 or score is null');
+        });
+
+        it('throws when verified_signals exceeds total_signals', () => {
+          expect(() => {
+            DimensionEvaluationSchema.parse({
+              score: 100,
+              evidence_status: 'sufficient',
+              total_signals: 2,
+              verified_signals: 3,
+            });
+          }).toThrow('verified_signals cannot exceed total_signals');
+        });
+      });
+
+      describe('6. Company-stage matching & classifyCustomerSegment', () => {
+        it('classifies canonical customer segments correctly', () => {
+          expect(classifyCustomerSegment('SMB')).toBe('small_business');
+          expect(classifyCustomerSegment('Small business')).toBe('small_business');
+          expect(classifyCustomerSegment('Early Stage Startup')).toBe('startup');
+          expect(classifyCustomerSegment('Growth / scaleup')).toBe('growth_scaleup');
+          expect(classifyCustomerSegment('Series A')).toBe('growth_scaleup');
+          expect(classifyCustomerSegment('Mid Market')).toBe('mid_market');
+          expect(classifyCustomerSegment('Enterprise')).toBe('enterprise');
+          expect(classifyCustomerSegment('Agency')).toBe('agency');
+        });
+
+        it('strictly classifies All industries, All verticals, and non-stage phrases as unrecognized', () => {
+          expect(classifyCustomerSegment('All industries')).toBe('unrecognized');
+          expect(classifyCustomerSegment('All verticals')).toBe('unrecognized');
+          expect(classifyCustomerSegment('Healthcare industry')).toBe('unrecognized');
+          expect(classifyCustomerSegment('')).toBe('unrecognized');
+          expect(classifyCustomerSegment('Random segment')).toBe('unrecognized');
+        });
+
+        it('scores exact match 100, agency 50, mismatch 0, and unrecognized null in audit engine', () => {
+          const createProduct = (slug: string, segments: string[]): PublicProduct => ({
+            slug,
+            name: `Tool ${slug}`,
+            category: 'CRM and Revenue Operations',
+            description: `Tool for ${slug}`,
+            target_customer_segments: segments,
+          });
+
+          const prodMatch = createProduct('prod-match', ['Startup']);
+          const prodAgency = createProduct('prod-agency', ['Agency']);
+          const prodMismatch = createProduct('prod-mismatch', ['Enterprise']);
+          const prodUnrec = createProduct('prod-unrec', ['All industries']);
+
+          const spyProd = vi.spyOn(catalogue, 'getPublishedProducts').mockReturnValue([
+            prodMatch,
+            prodAgency,
+            prodMismatch,
+            prodUnrec,
+          ]);
+          const spyPlans = vi.spyOn(catalogue, 'getPublishedPricingPlans').mockReturnValue([]);
+          const spyInts = vi.spyOn(catalogue, 'getPublishedIntegrations').mockReturnValue([]);
+
+          const audit = runDeterministicAudit(
+            {
+              business_context: { ...BASE_BUSINESS_CONTEXT, company_stage: 'seed' }, // matches 'startup'
+              existing_stack: [],
+              requirements: [],
+              budget: BASE_BUDGET,
+            },
+            { candidateSlugs: ['prod-match', 'prod-agency', 'prod-mismatch', 'prod-unrec'] }
+          );
+
+          spyProd.mockRestore();
+          spyPlans.mockRestore();
+          spyInts.mockRestore();
+
+          const evMatch = audit.candidate_evaluations.find((e) => e.candidate_product_slug === 'prod-match');
+          const evAgency = audit.candidate_evaluations.find((e) => e.candidate_product_slug === 'prod-agency');
+          const evMismatch = audit.candidate_evaluations.find((e) => e.candidate_product_slug === 'prod-mismatch');
+          const evUnrec = audit.candidate_evaluations.find((e) => e.candidate_product_slug === 'prod-unrec');
+
+          expect(evMatch?.suitability_score?.stage_fit_score).toBe(100);
+          expect(evAgency?.suitability_score?.stage_fit_score).toBe(50);
+          expect(evMismatch?.suitability_score?.stage_fit_score).toBe(0);
+          expect(evUnrec?.suitability_score?.stage_fit_score).toBeNull();
+
+          // Unrecognized segment does not establish recognized stage -> evidence limitation logged
+          expect(
+            audit.evidence_limitations.some((l) =>
+              l.includes('Target customer segments do not establish recognized company-stage applicability')
+            )
+          ).toBe(true);
+        });
       });
     });
   });

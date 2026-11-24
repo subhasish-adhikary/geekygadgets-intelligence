@@ -11,18 +11,45 @@ import {
   BudgetConstraintsSchema,
   GtmRequirementSchema,
 } from './schemas';
+import type { PublicIntegration } from '@/types/catalogue';
+import { evaluateAllIntegrationRequirements } from './integration-matching';
 
-// Runtime validation schema for candidate evaluation input
+export const PricingPlanSummarySchema = z.object({
+  plan_name: z.string(),
+  listed_price: z.number().finite('Price must be a finite number').min(0, 'Price cannot be negative').nullish(),
+  currency: z.string().min(1).nullish(),
+  billing_interval: z.string().nullish(),
+  billing_basis: z.string().nullish(),
+  minimum_seats: z.number().int().min(1).nullish(),
+  usage_limits: z.string().nullish(),
+  annual_commitment: z.boolean().nullish(),
+  tax_treatment: z.string().nullish(),
+  pricing_status: z.string().nullish(),
+});
+
+export type PricingPlanSummary = z.infer<typeof PricingPlanSummarySchema>;
+
+// Runtime validation schema for candidate evaluation input preserving complete pricing evidence
 export const CandidateEvaluationDataSchema = z.object({
   product_slug: z.string().min(1, 'Candidate product slug is required'),
   product_name: z.string().min(1, 'Candidate product name is required'),
   category: z.string().nullish(),
+  // Complete pricing plan evidence preserved
+  plan_name: z.string().nullish(),
+  listed_price: z.number().finite('Price must be a finite number').min(0, 'Price cannot be negative').nullish(),
   monthly_cost: z.number().finite('Monthly cost must be a finite number').min(0, 'Monthly cost cannot be negative').nullish(),
   currency: z.string().min(1, 'Currency cannot be empty string').nullish(),
   billing_interval: z.string().nullish(),
   billing_basis: z.string().nullish(),
   minimum_seats: z.number().int().min(1).nullish(),
+  usage_limits: z.string().nullish(),
+  annual_commitment: z.boolean().nullish(),
   annual_commitment_required: z.boolean().nullish(),
+  tax_treatment: z.string().nullish(),
+  pricing_status: z.string().nullish(),
+  pricing_plans: z.array(PricingPlanSummarySchema).default([]),
+  licensed_seats_confirmed: z.number().int().min(1).nullish(),
+  is_account_total_confirmed: z.boolean().nullish(),
   has_multiple_plans: z.boolean().nullish(),
   pricing_ambiguity: z.string().nullish(),
   supported_capabilities: z.array(z.string()).default([]),
@@ -104,6 +131,7 @@ export function evaluateCandidateHardConstraints(
   const rawInterval = candidate.billing_interval?.trim().toLowerCase();
   const isMonthlyInterval = rawInterval === 'monthly' || rawInterval === 'month';
   const rawBasis = candidate.billing_basis?.trim().toLowerCase();
+  const effectivePrice = candidate.listed_price ?? candidate.monthly_cost;
 
   if (candidate.has_multiple_plans || candidate.pricing_ambiguity) {
     budgetOutcome = 'requires_verification';
@@ -116,45 +144,78 @@ export function evaluateCandidateHardConstraints(
   } else if (candidateCurrency !== budgetCurrency) {
     budgetOutcome = 'requires_verification';
     budgetRationale = `Candidate pricing currency (${candidate.currency}) differs from budget currency (${budget.currency}); automated currency conversion is not permitted. Requires explicit FX verification.`;
-  } else if (candidate.monthly_cost === null || candidate.monthly_cost === undefined) {
+  } else if (effectivePrice === null || effectivePrice === undefined) {
     budgetOutcome = 'requires_verification';
     budgetRationale = `Pricing for ${candidate.product_name} is unlisted or custom quote; commercial verification required before confirming budget ceiling compliance.`;
+  } else if (
+    candidate.pricing_status &&
+    ['custom_quote', 'contact_sales', 'unlisted', 'quote_based', 'call_for_pricing'].includes(
+      candidate.pricing_status.toLowerCase().trim()
+    )
+  ) {
+    budgetOutcome = 'requires_verification';
+    budgetRationale = `Pricing status for ${candidate.product_name} is "${candidate.pricing_status}"; custom or unlisted pricing requires commercial verification.`;
   } else if (!rawInterval) {
     budgetOutcome = 'requires_verification';
     budgetRationale = `Billing interval is missing or unverified for ${candidate.product_name}; cannot confirm monthly budget ceiling compliance without verified billing interval.`;
   } else if (!isMonthlyInterval) {
     budgetOutcome = 'requires_verification';
     budgetRationale = `Candidate billing interval is ${candidate.billing_interval}; non-monthly billing intervals cannot be treated as monthly amounts without an approved deterministic normalization schedule. Requires commercial verification.`;
-  } else if (rawBasis === 'unknown' || rawBasis === 'other') {
+  } else if (
+    !rawBasis ||
+    rawBasis === '' ||
+    rawBasis === 'unknown' ||
+    rawBasis === 'other' ||
+    !['flat', 'seat', 'user', 'account', 'usage'].includes(rawBasis)
+  ) {
+    // Missing, empty, 'other', or unrecognized billing basis: return requires_verification (no permissive fallback)
     budgetOutcome = 'requires_verification';
-    budgetRationale = `Billing basis is unknown or unverified for ${candidate.product_name}; cannot calculate total recurring spend without verified billing basis.`;
+    budgetRationale = `Billing basis is missing, empty, or unrecognized ("${candidate.billing_basis ?? 'unspecified'}") for ${candidate.product_name}; cannot confirm budget compliance without verified billing basis.`;
+  } else if (rawBasis === 'usage') {
+    // Usage: require verified usage quantities and supported calculation
+    budgetOutcome = 'requires_verification';
+    budgetRationale = `${candidate.product_name} uses usage-based pricing; verified usage quantities and calculation models require commercial verification before confirming budget ceiling compliance.`;
   } else if (rawBasis === 'seat' || rawBasis === 'user') {
-    // Per-seat pricing: do NOT compare per-seat unit price directly against company budget
-    if (candidate.minimum_seats === null || candidate.minimum_seats === undefined) {
+    // Seat / user: require a defensible licence quantity. Do not assume GTM team size equals licensed seats.
+    if (candidate.licensed_seats_confirmed === null || candidate.licensed_seats_confirmed === undefined) {
       budgetOutcome = 'requires_verification';
-      budgetRationale = `${candidate.product_name} uses per-seat pricing (${candidate.monthly_cost} ${candidate.currency}/seat) with missing minimum-seat information; cannot calculate total recurring spend without seat parameters.`;
+      budgetRationale = `${candidate.product_name} uses per-seat pricing (${effectivePrice} ${candidate.currency}/seat); license seat quantity is not confirmed (cannot assume GTM team size equals licensed seats). Requires commercial verification.`;
     } else {
-      const teamSize = params.business_context.gtm_team_size;
-      const effectiveSeats = Math.max(teamSize, candidate.minimum_seats);
-      const totalMonthlyCost = candidate.monthly_cost * effectiveSeats;
+      const licensedSeats = candidate.licensed_seats_confirmed;
+      const totalMonthlyCost = effectivePrice * licensedSeats;
       const maxAllowed = budget.max_recurring_budget * getBudgetMultiplier(budget.budget_flexibility);
       if (totalMonthlyCost > maxAllowed) {
         budgetOutcome = 'fail';
-        budgetRationale = `Total monthly recurring cost (${totalMonthlyCost} ${candidate.currency} for ${effectiveSeats} seats @ ${candidate.monthly_cost}/seat) exceeds maximum allowed budget ceiling (${maxAllowed} ${budget.currency}).`;
+        budgetRationale = `Total monthly recurring cost (${totalMonthlyCost} ${candidate.currency} for ${licensedSeats} confirmed seats @ ${effectivePrice}/seat) exceeds maximum allowed budget ceiling (${maxAllowed} ${budget.currency}).`;
       } else {
         budgetOutcome = 'pass';
-        budgetRationale = `Total monthly recurring cost (${totalMonthlyCost} ${candidate.currency} for ${effectiveSeats} seats @ ${candidate.monthly_cost}/seat) is within acceptable budget limits (${maxAllowed} ${budget.currency}).`;
+        budgetRationale = `Total monthly recurring cost (${totalMonthlyCost} ${candidate.currency} for ${licensedSeats} confirmed seats @ ${effectivePrice}/seat) is within acceptable budget limits (${maxAllowed} ${budget.currency}).`;
+      }
+    }
+  } else if (rawBasis === 'account') {
+    // Account: require evidence that the amount is the total account-level recurring charge
+    if (!candidate.is_account_total_confirmed) {
+      budgetOutcome = 'requires_verification';
+      budgetRationale = `Account-level pricing for ${candidate.product_name} lacks confirmation that listed amount is the complete total recurring charge without usage or user add-ons. Requires commercial verification.`;
+    } else {
+      const maxAllowed = budget.max_recurring_budget * getBudgetMultiplier(budget.budget_flexibility);
+      if (effectivePrice > maxAllowed) {
+        budgetOutcome = 'fail';
+        budgetRationale = `Total account monthly recurring cost (${effectivePrice} ${candidate.currency}) exceeds maximum allowed budget ceiling (${maxAllowed} ${budget.currency}).`;
+      } else {
+        budgetOutcome = 'pass';
+        budgetRationale = `Total account monthly recurring cost (${effectivePrice} ${candidate.currency}) is within acceptable budget limits (${maxAllowed} ${budget.currency}).`;
       }
     }
   } else {
-    // Both currency and monthly billing interval are confirmed for flat or account fee
+    // Flat: compare only when the source establishes a comparable recurring total
     const maxAllowed = budget.max_recurring_budget * getBudgetMultiplier(budget.budget_flexibility);
-    if (candidate.monthly_cost > maxAllowed) {
+    if (effectivePrice > maxAllowed) {
       budgetOutcome = 'fail';
-      budgetRationale = `Monthly recurring cost (${candidate.monthly_cost} ${candidate.currency}) exceeds maximum allowed budget ceiling (${maxAllowed} ${budget.currency}).`;
+      budgetRationale = `Monthly recurring cost (${effectivePrice} ${candidate.currency}) exceeds maximum allowed budget ceiling (${maxAllowed} ${budget.currency}).`;
     } else {
       budgetOutcome = 'pass';
-      budgetRationale = `Monthly recurring cost (${candidate.monthly_cost} ${candidate.currency}) is within acceptable budget limits (${maxAllowed} ${budget.currency}).`;
+      budgetRationale = `Monthly recurring cost (${effectivePrice} ${candidate.currency}) is within acceptable budget limits (${maxAllowed} ${budget.currency}).`;
     }
   }
 
@@ -177,7 +238,7 @@ export function evaluateCandidateHardConstraints(
     budget.max_acceptable_commitment === 'monthly' ||
     budget.billing_preference === 'monthly';
 
-  const commitmentData = candidate.annual_commitment_required;
+  const commitmentData = candidate.annual_commitment ?? candidate.annual_commitment_required;
 
   if (commitmentData === true) {
     if (userRequiresMonthly) {
@@ -220,41 +281,32 @@ export function evaluateCandidateHardConstraints(
       candidate_product_slug: candidate.product_slug,
     });
   } else {
-    let intOutcome: HardConstraintOutcome = 'pass';
-    let intRationale = '';
-    const failedInts: string[] = [];
-    const unverifiedInts: string[] = [];
+    const pubIntegrations: PublicIntegration[] = candidate.supported_integrations.map((si) => ({
+      product_slug: candidate.product_slug,
+      target_name: si.target_tool_name,
+      target_product_name: si.target_tool_name,
+      integration_type: si.mechanism,
+      verification_status: si.verification_status ?? (si.status === 'supported' ? 'verified' : 'unverified'),
+      plan_dependency: si.plan_dependency ?? undefined,
+    }));
 
-    for (const req of mandatoryIntegrationReqs) {
-      const spec = req.required_integration!;
-      const targetNameLower = spec.target_tool_name.toLowerCase();
+    const matchingSummary = evaluateAllIntegrationRequirements(
+      mandatoryIntegrationReqs,
+      pubIntegrations,
+      candidate.plan_name ? { product_slug: candidate.product_slug, plan_name: candidate.plan_name } : null
+    );
 
-      const candidateInt = candidate.supported_integrations?.find((ci) =>
-        ci.target_tool_name.toLowerCase().includes(targetNameLower)
-      );
+    let intOutcome: HardConstraintOutcome;
+    let intRationale: string;
 
-      if (!candidateInt || candidateInt.status === 'unknown') {
-        unverifiedInts.push(spec.target_tool_name);
-      } else if (candidateInt.mechanism === 'unknown') {
-        unverifiedInts.push(`${spec.target_tool_name} (unknown integration mechanism)`);
-      } else if (candidateInt.plan_dependency) {
-        unverifiedInts.push(`${spec.target_tool_name} (requires ${candidateInt.plan_dependency})`);
-      } else if (
-        candidateInt.status === 'unsupported' ||
-        !spec.acceptable_mechanisms.includes(candidateInt.mechanism)
-      ) {
-        failedInts.push(
-          `${spec.target_tool_name} (unsupported mechanism: ${candidateInt.mechanism})`
-        );
-      }
-    }
-
-    if (failedInts.length > 0) {
+    if (matchingSummary.has_hard_failure) {
       intOutcome = 'fail';
-      intRationale = `Mandatory integration requirement failed: ${failedInts.join(', ')}.`;
-    } else if (unverifiedInts.length > 0) {
+      const incompEv = matchingSummary.evaluations.find((e) => e.outcome === 'verified_incompatible');
+      intRationale = `Mandatory integration requirement failed: ${matchingSummary.incompatible_targets.join(', ')} (unsupported mechanism: ${incompEv?.resolved_mechanism ?? 'incompatible'}).`;
+    } else if (matchingSummary.has_unverified) {
       intOutcome = 'requires_verification';
-      intRationale = `Integration compatibility requires verification for: ${unverifiedInts.join(', ')}.`;
+      const unverifiedItems = matchingSummary.unverified_targets.concat(matchingSummary.unmatched_targets);
+      intRationale = `Integration compatibility requires verification for: ${unverifiedItems.join(', ')}.`;
     } else {
       intOutcome = 'pass';
       intRationale = 'All mandatory integration requirements are supported through acceptable mechanisms.';

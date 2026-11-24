@@ -31,15 +31,54 @@ export const DimensionEvaluationSchema = z
   )
   .refine(
     (data) => {
-      // Invariant: If verified_signals === 0, evidence_status cannot be 'sufficient'
-      if (data.verified_signals === 0 && data.evidence_status === 'sufficient') {
-        return false;
+      // Invariant: Sufficient evidence requires verified evidence and cannot have verified_signals === 0
+      if (data.evidence_status === 'sufficient') {
+        return data.verified_signals > 0 && data.score !== null;
       }
       return true;
     },
     {
-      message: 'evidence_status cannot be sufficient when verified_signals is 0',
+      message: 'evidence_status cannot be sufficient when verified_signals is 0 or score is null',
       path: ['evidence_status'],
+    }
+  )
+  .refine(
+    (data) => {
+      // Invariant: Partial evidence requires some verified evidence (verified_signals > 0)
+      if (data.evidence_status === 'partial') {
+        return data.verified_signals > 0;
+      }
+      return true;
+    },
+    {
+      message: 'evidence_status cannot be partial when verified_signals is 0',
+      path: ['evidence_status'],
+    }
+  )
+  .refine(
+    (data) => {
+      // Invariant: Insufficient evidence must not claim verified signals
+      if (data.evidence_status === 'insufficient') {
+        return data.verified_signals === 0;
+      }
+      return true;
+    },
+    {
+      message: 'evidence_status cannot be insufficient when verified_signals is greater than 0',
+      path: ['evidence_status'],
+    }
+  )
+  .refine(
+    (data) => {
+      // Invariant: A positive score cannot imply verified suitability when evidence is insufficient
+      if (data.evidence_status === 'insufficient') {
+        return data.score === null || data.score === 0;
+      }
+      return true;
+    },
+    {
+      message: 'score cannot be positive when evidence_status is insufficient',
+      path: ['score'],
     }
   );
 
