@@ -259,6 +259,31 @@ export interface PlanDependencyCheckResult {
 }
 
 /**
+ * Computes frequency map for an array of tokens.
+ */
+export function getTokenFrequencyMap(tokens: readonly string[]): Map<string, number> {
+  const map = new Map<string, number>();
+  for (const t of tokens) {
+    map.set(t, (map.get(t) ?? 0) + 1);
+  }
+  return map;
+}
+
+/**
+ * Checks whether two arrays of normalized tokens represent identical multisets
+ * (same elements with identical multiplicity, order-independent).
+ */
+export function areTokenMultisetsEqual(
+  tokensA: readonly string[],
+  tokensB: readonly string[]
+): boolean {
+  if (tokensA.length !== tokensB.length) return false;
+  const sortedA = [...tokensA].sort();
+  const sortedB = [...tokensB].sort();
+  return sortedA.every((t, i) => t === sortedB[i]);
+}
+
+/**
  * Deterministically checks if a candidate plan satisfies an integration's plan dependency.
  * 
  * Safety invariants:
@@ -267,7 +292,7 @@ export interface PlanDependencyCheckResult {
  * 3. Ambiguous dependencies requiring custom quotes or add-ons return unsatisfied and ambiguous.
  * 4. Filler-only dependency (e.g. "Plan", "Tier") without tier identity is flagged as ambiguous.
  * 5. If dependency is present but candidate plan is missing/unestablished -> unsatisfied.
- * 6. Full tier identity match required: do not treat one shared token as proof of satisfaction.
+ * 6. Enforces token multiset equality: repeated tokens cannot substitute for missing tier identity.
  * 7. Word-order independence and approved synonyms (e.g. Professional -> Pro) are preserved.
  * 8. Additional or conflicting tier qualifiers (e.g. Enterprise vs Enterprise Lite) are treated
  *    as unconfirmed/ambiguous rather than automatically satisfied.
@@ -355,12 +380,9 @@ export function isPlanDependencySatisfied(
     validAlternatives.push(depTokens);
   }
 
-  // 1. Check for complete tier identity match against any valid alternative
+  // 1. Check for complete tier multiset identity match against any valid alternative
   for (const alt of validAlternatives) {
-    if (
-      candTokens.length === alt.length &&
-      candTokens.every((t) => alt.includes(t))
-    ) {
+    if (areTokenMultisetsEqual(candTokens, alt)) {
       return {
         isSatisfied: true,
         isAmbiguous: false,
@@ -370,17 +392,25 @@ export function isPlanDependencySatisfied(
   }
 
   // 2. Check for conflicting or additional tier qualifiers
-  // If candidate shares tokens with any alternative but does not match the complete tier identity
+  // If candidate shares tokens with any alternative but does not match the complete tier multiset identity
   for (const alt of validAlternatives) {
     const sharedTokens = candTokens.filter((t) => alt.includes(t));
     if (sharedTokens.length > 0) {
-      const diffTokens = candTokens
-        .filter((t) => !alt.includes(t))
-        .concat(alt.filter((t) => !candTokens.includes(t)));
+      const mapCand = getTokenFrequencyMap(candTokens);
+      const mapAlt = getTokenFrequencyMap(alt);
+      const allTokens = new Set([...mapCand.keys(), ...mapAlt.keys()]);
+      const diffTokens: string[] = [];
+      for (const token of allTokens) {
+        const countCand = mapCand.get(token) ?? 0;
+        const countAlt = mapAlt.get(token) ?? 0;
+        if (countCand !== countAlt) {
+          diffTokens.push(token);
+        }
+      }
       return {
         isSatisfied: false,
         isAmbiguous: true,
-        rationale: `Plan dependency "${trimmedDep}" does not match candidate plan "${candidatePlan.plan_name}" (conflicting tier qualifiers: ${diffTokens.join(', ')}); requires verification.`,
+        rationale: `Plan dependency "${trimmedDep}" does not match candidate plan "${candidatePlan.plan_name}" (conflicting tier qualifiers: ${diffTokens.sort().join(', ')}); requires verification.`,
       };
     }
   }
@@ -425,11 +455,12 @@ export const MECHANISM_PRECEDENCE: Record<IntegrationMechanism | 'unknown', numb
 };
 
 /**
- * Builds a deterministic canonical tie-breaking string incorporating all 9 fields of a PublicIntegration record.
+ * Builds an unambiguous canonical tie-breaking string incorporating all 9 fields of a PublicIntegration record.
+ * Uses JSON array serialization to prevent delimiter collisions between field values.
  */
 export function buildCanonicalTieBreakKey(record: PublicIntegration | null): string {
   if (!record) return '';
-  return [
+  return JSON.stringify([
     record.product_slug ?? '',
     record.target_name ?? '',
     record.target_product_name ?? '',
@@ -439,7 +470,7 @@ export function buildCanonicalTieBreakKey(record: PublicIntegration | null): str
     record.trigger_model ?? '',
     record.api_documentation_url ?? '',
     record.verification_status ?? '',
-  ].join('|');
+  ]);
 }
 
 /**
@@ -631,15 +662,17 @@ export function evaluateSingleIntegrationRequirement(
 }
 
 /**
- * Deterministically rounds a score with 4 decimal places of precision.
- * Guarantees that any positive score (val > 0) never collapses to 0 due to precision truncation,
- * keeping it strictly valid under DimensionEvaluationSchema.
+ * Deterministically rounds a score with 4 decimal places of precision for ordinary scores.
+ * If four-decimal rounding would turn a positive input into zero (e.g. microscopic partial scores
+ * under huge requirement counts), the original positive value is retained rather than applying
+ * an arbitrary minimum or allowing it to collapse to zero.
+ * Preserves zero and negative inputs strictly as 0.
  */
 export function roundScorePrecision(val: number): number {
   if (val <= 0) return 0;
   const rounded = Math.round((val + Number.EPSILON) * 10000) / 10000;
   if (rounded === 0 && val > 0) {
-    return Math.round((val + Number.EPSILON) * 1000000) / 1000000;
+    return val;
   }
   return rounded;
 }

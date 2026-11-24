@@ -26,6 +26,7 @@ import {
   isRecordTargetMatch,
   isPlanDependencySatisfied,
   isAmbiguousPlanDependency,
+  areTokenMultisetsEqual,
   buildCanonicalTieBreakKey,
   roundScorePrecision,
   MECHANISM_PRECEDENCE,
@@ -3966,6 +3967,35 @@ describe('Phase 4.2 Deterministic Audit Engine', () => {
             expect(isPlanDependencySatisfied(dep, { product_slug: 'c', plan_name: 'Enterprise Lite' }).isAmbiguous).toBe(true);
             expect(isPlanDependencySatisfied(dep, { product_slug: 'c', plan_name: 'Starter' }).isSatisfied).toBe(false);
           });
+
+          it('enforces plan-token multiset equality and rejects repeated tokens substituting for missing tier identity', () => {
+            // Multiset helper check
+            expect(areTokenMultisetsEqual(['pro', 'enterprise'], ['enterprise', 'pro'])).toBe(true);
+            expect(areTokenMultisetsEqual(['pro', 'pro'], ['pro', 'enterprise'])).toBe(false);
+            expect(areTokenMultisetsEqual(['pro', 'enterprise'], ['pro', 'pro'])).toBe(false);
+
+            // Dependency "Pro Enterprise" vs candidate "Pro Pro" must NOT match
+            const res1 = isPlanDependencySatisfied('Pro Enterprise', { product_slug: 'c', plan_name: 'Pro Pro' });
+            expect(res1.isSatisfied).toBe(false);
+            expect(res1.isAmbiguous).toBe(true);
+            expect(res1.rationale).toContain('conflicting tier qualifiers');
+
+            // Dependency "Pro Pro" vs candidate "Pro Enterprise" must NOT match
+            const res2 = isPlanDependencySatisfied('Pro Pro', { product_slug: 'c', plan_name: 'Pro Enterprise' });
+            expect(res2.isSatisfied).toBe(false);
+            expect(res2.isAmbiguous).toBe(true);
+            expect(res2.rationale).toContain('conflicting tier qualifiers');
+
+            // Equivalent token multisets in different word orders: must match
+            expect(isPlanDependencySatisfied('Enterprise Pro', { product_slug: 'c', plan_name: 'Pro Enterprise' }).isSatisfied).toBe(true);
+            expect(isPlanDependencySatisfied('Pro Enterprise Pro', { product_slug: 'c', plan_name: 'Enterprise Pro Pro' }).isSatisfied).toBe(true);
+
+            // Existing regressions must continue passing
+            expect(isPlanDependencySatisfied('Enterprise', { product_slug: 'c', plan_name: 'Enterprise Lite' }).isSatisfied).toBe(false);
+            expect(isPlanDependencySatisfied('Enterprise', { product_slug: 'c', plan_name: 'Enterprise Lite' }).isAmbiguous).toBe(true);
+            expect(isPlanDependencySatisfied('Professional Plan', { product_slug: 'c', plan_name: 'Pro' }).isSatisfied).toBe(true);
+            expect(isPlanDependencySatisfied('Pro Tier', { product_slug: 'c', plan_name: 'Professional' }).isSatisfied).toBe(true);
+          });
         });
 
         // 2. Semantic Ambiguity Keyword Detection
@@ -4157,20 +4187,125 @@ describe('Phase 4.2 Deterministic Audit Engine', () => {
             };
             const key = buildCanonicalTieBreakKey(sample);
             expect(key).toBe(
-              'cand-slug|HubSpot|HubSpot CRM|native|Enterprise|bidirectional|real_time|https://api.hubspot.com|verified'
+              JSON.stringify([
+                'cand-slug',
+                'HubSpot',
+                'HubSpot CRM',
+                'native',
+                'Enterprise',
+                'bidirectional',
+                'real_time',
+                'https://api.hubspot.com',
+                'verified',
+              ])
             );
             expect(buildCanonicalTieBreakKey(null)).toBe('');
+          });
+
+          it('proves distinct records containing delimiter characters produce distinct canonical keys and stable winners', () => {
+            const recWithPipes1: PublicIntegration = {
+              product_slug: 'cand|1',
+              target_name: 'Target|A',
+              target_product_name: 'Target Product B',
+              integration_type: 'native',
+              plan_dependency: 'Enterprise|Pro',
+              data_flow_direction: 'bi|directional',
+              trigger_model: 'real|time',
+              api_documentation_url: 'https://api.com/path|1',
+              verification_status: 'verified',
+            };
+
+            const recWithPipes2: PublicIntegration = {
+              product_slug: 'cand',
+              target_name: '1|Target',
+              target_product_name: 'A|Target Product B',
+              integration_type: 'native',
+              plan_dependency: 'Enterprise',
+              data_flow_direction: 'Pro|bi',
+              trigger_model: 'directional|real',
+              api_documentation_url: 'time|https://api.com/path|1',
+              verification_status: 'verified',
+            };
+
+            const key1 = buildCanonicalTieBreakKey(recWithPipes1);
+            const key2 = buildCanonicalTieBreakKey(recWithPipes2);
+            // Delimiter characters must not cause distinct records to collide
+            expect(key1).not.toBe(key2);
+
+            const req: GtmRequirement = {
+              id: 'req_pipe',
+              capability: 'Sync',
+              priority: 'mandatory',
+              source: 'user_defined',
+              required_integration: {
+                target_tool_name: 'Target|A',
+                acceptable_mechanisms: ['native'],
+              },
+            };
+
+            // Permutations evaluate to the exact same stable outcome and winner
+            const res1 = evaluateSingleIntegrationRequirement(req, [recWithPipes1, recWithPipes2], null);
+            const res2 = evaluateSingleIntegrationRequirement(req, [recWithPipes2, recWithPipes1], null);
+
+            expect(res1.outcome).toBe(res2.outcome);
+            expect(res1.matched_record).toBe(res2.matched_record);
+            expect(res1.rationale).toBe(res2.rationale);
           });
         });
 
         // 4. Partial-Score Rounding Precision and Schema Consistency
         describe('4. Partial-Score Rounding Precision and Schema Consistency', () => {
-          it('validates roundScorePrecision utility directly', () => {
-            expect(roundScorePrecision(0)).toBe(0);
-            expect(roundScorePrecision(-1)).toBe(0);
+          it('validates roundScorePrecision preserves every positive score and handles zero/negative inputs', () => {
+            // Ordinary four-decimal rounding
             expect(roundScorePrecision(50)).toBe(50);
+            expect(roundScorePrecision(75.12345)).toBe(75.1235);
             expect(roundScorePrecision(0.248756)).toBe(0.2488);
             expect(roundScorePrecision(0.990099)).toBe(0.9901);
+
+            // Positive score below 0.0000005
+            const scoreBelow5e7 = 0.0000003;
+            expect(roundScorePrecision(scoreBelow5e7)).toBe(0.0000003);
+            expect(roundScorePrecision(scoreBelow5e7)).toBeGreaterThan(0);
+
+            // Positive score below six-decimal rounding threshold (e.g. 1e-8)
+            const microScore = 1e-8;
+            expect(roundScorePrecision(microScore)).toBe(1e-8);
+            expect(roundScorePrecision(microScore)).toBeGreaterThan(0);
+
+            // Zero and negative inputs strictly preserved as 0
+            expect(roundScorePrecision(0)).toBe(0);
+            expect(roundScorePrecision(-0)).toBe(0);
+            expect(roundScorePrecision(-0.00001)).toBe(0);
+            expect(roundScorePrecision(-5)).toBe(0);
+
+            // Zod parsing of the resulting partial evaluation with micro-scores
+            expect(() => {
+              DimensionEvaluationSchema.parse({
+                score: roundScorePrecision(scoreBelow5e7),
+                evidence_status: 'partial',
+                total_signals: 1000000,
+                verified_signals: 1,
+              });
+            }).not.toThrow();
+
+            expect(() => {
+              DimensionEvaluationSchema.parse({
+                score: roundScorePrecision(microScore),
+                evidence_status: 'partial',
+                total_signals: 100000000,
+                verified_signals: 1,
+              });
+            }).not.toThrow();
+
+            // Insufficient evidence with zero score parses cleanly
+            expect(() => {
+              DimensionEvaluationSchema.parse({
+                score: roundScorePrecision(0),
+                evidence_status: 'insufficient',
+                total_signals: 100,
+                verified_signals: 0,
+              });
+            }).not.toThrow();
           });
 
           it('preserves small positive scores (>0) without collapsing to 0 (e.g. 1 partial match out of 201 requirements)', () => {
