@@ -23,6 +23,9 @@ import {
 } from '../hard-constraints';
 import {
   isIntegrationToolNameMatch,
+  isRecordTargetMatch,
+  isPlanDependencySatisfied,
+  OUTCOME_PRECEDENCE,
   evaluateSingleIntegrationRequirement,
   evaluateAllIntegrationRequirements,
 } from '../integration-matching';
@@ -2124,7 +2127,7 @@ describe('Phase 4.2 Deterministic Audit Engine', () => {
         };
         const ints: PublicIntegration[] = [
           { product_slug: 'synth-integrated-tool', target_name: 'Tool A', integration_type: 'native', verification_status: 'verified' },
-          { product_slug: 'synth-integrated-tool', target_name: 'Tool B', integration_type: 'public_api', verification_status: 'verified' },
+          { product_slug: 'synth-integrated-tool', target_name: 'Tool B', integration_type: 'native', verification_status: 'verified' },
         ];
 
         const spyProd = vi.spyOn(catalogue, 'getPublishedProducts').mockReturnValue([prod]);
@@ -2136,7 +2139,7 @@ describe('Phase 4.2 Deterministic Audit Engine', () => {
           existing_stack: [],
           requirements: [
             { id: 'req-1', capability: 'sync A', priority: 'mandatory', source: 'user_defined', required_integration: { target_tool_name: 'Tool A', acceptable_mechanisms: ['native'] } },
-            { id: 'req-2', capability: 'sync B', priority: 'mandatory', source: 'user_defined', required_integration: { target_tool_name: 'Tool B', acceptable_mechanisms: ['public_api'] } },
+            { id: 'req-2', capability: 'sync B', priority: 'mandatory', source: 'user_defined', required_integration: { target_tool_name: 'Tool B', acceptable_mechanisms: ['native'] } },
           ],
           budget: BASE_BUDGET,
         };
@@ -3511,6 +3514,392 @@ describe('Phase 4.2 Deterministic Audit Engine', () => {
               l.includes('Target customer segments do not establish recognized company-stage applicability')
             )
           ).toBe(true);
+        });
+      });
+    });
+
+    describe('Phase 4.2.5 Final Integration Evaluator Corrections Suite', () => {
+      const createReq = (target: string, mechs: Array<'native' | 'public_api' | 'webhook' | 'third_party_connector' | 'custom'> = ['native']): GtmRequirement => ({
+        id: `req-${target.toLowerCase().replace(/[^a-z0-9]/g, '-')}`,
+        capability: `Integration with ${target}`,
+        priority: 'mandatory',
+        source: 'user_defined',
+        required_integration: {
+          target_tool_name: target,
+          acceptable_mechanisms: mechs,
+        },
+      });
+
+      it('verifies explicit outcome precedence hierarchy', () => {
+        expect(OUTCOME_PRECEDENCE.exact_verified_match).toBeLessThan(OUTCOME_PRECEDENCE.verified_partial_match);
+        expect(OUTCOME_PRECEDENCE.verified_partial_match).toBeLessThan(OUTCOME_PRECEDENCE.plan_dependent);
+        expect(OUTCOME_PRECEDENCE.plan_dependent).toBeLessThan(OUTCOME_PRECEDENCE.verified_incompatible);
+        expect(OUTCOME_PRECEDENCE.verified_incompatible).toBeLessThan(OUTCOME_PRECEDENCE.unknown_mechanism);
+        expect(OUTCOME_PRECEDENCE.unknown_mechanism).toBeLessThan(OUTCOME_PRECEDENCE.no_matching_evidence);
+      });
+
+      // 1. Native exact match
+      it('1. Native exact match: verified native integration produces exact_verified_match', () => {
+        const req = createReq('Salesforce CRM', ['native', 'public_api']);
+        const pub: PublicIntegration[] = [
+          { product_slug: 'cand', target_name: 'Salesforce CRM', integration_type: 'native', verification_status: 'verified' },
+        ];
+        const res = evaluateSingleIntegrationRequirement(req, pub);
+        expect(res.outcome).toBe('exact_verified_match');
+        expect(res.resolved_mechanism).toBe('native');
+        expect(res.is_verified).toBe(true);
+      });
+
+      // 2. Acceptable non-native partial match
+      it('2. Acceptable non-native partial match: verified public_api produces verified_partial_match', () => {
+        const req = createReq('HubSpot CRM', ['native', 'public_api']);
+        const pub: PublicIntegration[] = [
+          { product_slug: 'cand', target_name: 'HubSpot CRM', integration_type: 'public_api', verification_status: 'verified' },
+        ];
+        const res = evaluateSingleIntegrationRequirement(req, pub);
+        expect(res.outcome).toBe('verified_partial_match');
+        expect(res.resolved_mechanism).toBe('public_api');
+        expect(res.is_verified).toBe(true);
+      });
+
+      // 3. Incompatible mechanism
+      it('3. Incompatible mechanism: mechanism not in acceptable produces verified_incompatible', () => {
+        const req = createReq('Snowflake', ['native']);
+        const pub: PublicIntegration[] = [
+          { product_slug: 'cand', target_name: 'Snowflake', integration_type: 'webhook', verification_status: 'verified' },
+        ];
+        const res = evaluateSingleIntegrationRequirement(req, pub);
+        expect(res.outcome).toBe('verified_incompatible');
+        expect(res.resolved_mechanism).toBe('webhook');
+        expect(res.is_verified).toBe(true);
+      });
+
+      // 4. Unknown mechanism
+      it('4. Unknown mechanism: unclassified mechanism or unverified record produces unknown_mechanism', () => {
+        const req = createReq('Billing Engine', ['native', 'public_api']);
+        const pubUnrec: PublicIntegration[] = [
+          { product_slug: 'cand', target_name: 'Billing Engine', integration_type: 'zapier_custom_bridge', verification_status: 'verified' },
+        ];
+        const resUnrec = evaluateSingleIntegrationRequirement(req, pubUnrec);
+        expect(resUnrec.outcome).toBe('unknown_mechanism');
+        expect(resUnrec.resolved_mechanism).toBe('unknown');
+
+        const pubUnconf: PublicIntegration[] = [
+          { product_slug: 'cand', target_name: 'Billing Engine', integration_type: 'native', verification_status: 'unverified' },
+        ];
+        const resUnconf = evaluateSingleIntegrationRequirement(req, pubUnconf);
+        expect(resUnconf.outcome).toBe('unknown_mechanism');
+        expect(resUnconf.is_verified).toBe(false);
+      });
+
+      // 5. Plan dependency satisfied
+      it('5. Plan dependency satisfied: resolves to exact_verified_match or verified_partial_match when plan is confirmed', () => {
+        const reqNative = createReq('Marketo', ['native']);
+        const pubNative: PublicIntegration[] = [
+          { product_slug: 'cand', target_name: 'Marketo', integration_type: 'native', verification_status: 'verified', plan_dependency: 'Enterprise Tier' },
+        ];
+        const resNative = evaluateSingleIntegrationRequirement(reqNative, pubNative, { product_slug: 'cand', plan_name: 'Enterprise Plan' });
+        expect(resNative.outcome).toBe('exact_verified_match');
+        expect(resNative.plan_dependency).toBe('Enterprise Tier');
+
+        const reqApi = createReq('Marketo', ['public_api']);
+        const pubApi: PublicIntegration[] = [
+          { product_slug: 'cand', target_name: 'Marketo', integration_type: 'public_api', verification_status: 'verified', plan_dependency: 'Pro Plan' },
+        ];
+        const resApi = evaluateSingleIntegrationRequirement(reqApi, pubApi, { product_slug: 'cand', plan_name: 'Professional' });
+        expect(resApi.outcome).toBe('verified_partial_match');
+      });
+
+      // 6. Plan dependency unconfirmed
+      it('6. Plan dependency unconfirmed: acceptable mechanism with unconfirmed plan produces plan_dependent', () => {
+        const req = createReq('Marketo', ['native']);
+        const pub: PublicIntegration[] = [
+          { product_slug: 'cand', target_name: 'Marketo', integration_type: 'native', verification_status: 'verified', plan_dependency: 'Enterprise Plan' },
+        ];
+        // Without plan:
+        const resNoPlan = evaluateSingleIntegrationRequirement(req, pub, null);
+        expect(resNoPlan.outcome).toBe('plan_dependent');
+
+        // With wrong tier plan:
+        const resWrongTier = evaluateSingleIntegrationRequirement(req, pub, { product_slug: 'cand', plan_name: 'Starter Plan' });
+        expect(resWrongTier.outcome).toBe('plan_dependent');
+      });
+
+      // 7. Exact verified record after an earlier plan-dependent record
+      it('7. Exact verified record after an earlier plan-dependent record is not hidden', () => {
+        const req = createReq('Sales CRM', ['native']);
+        const pub: PublicIntegration[] = [
+          { product_slug: 'cand', target_name: 'Sales CRM', integration_type: 'native', verification_status: 'verified', plan_dependency: 'Enterprise' },
+          { product_slug: 'cand', target_name: 'Sales CRM', integration_type: 'native', verification_status: 'verified' }, // No plan restriction!
+        ];
+        const res = evaluateSingleIntegrationRequirement(req, pub, null);
+        expect(res.outcome).toBe('exact_verified_match');
+        expect(res.plan_dependency).toBeNull();
+      });
+
+      // 8. Exact verified record after an earlier incompatible record
+      it('8. Exact verified record after an earlier incompatible record is not hidden', () => {
+        const req = createReq('Customer Data', ['native']);
+        const pub: PublicIntegration[] = [
+          { product_slug: 'cand', target_name: 'Customer Data', integration_type: 'custom', verification_status: 'verified' }, // Incompatible
+          { product_slug: 'cand', target_name: 'Customer Data', integration_type: 'native', verification_status: 'verified' }, // Exact match
+        ];
+        const res = evaluateSingleIntegrationRequirement(req, pub);
+        expect(res.outcome).toBe('exact_verified_match');
+        expect(res.resolved_mechanism).toBe('native');
+      });
+
+      // 9. Unverified record before a verified record
+      it('9. Unverified record before a verified record does not override verified match', () => {
+        const req = createReq('Pipeline CRM', ['native']);
+        const pub: PublicIntegration[] = [
+          { product_slug: 'cand', target_name: 'Pipeline CRM', integration_type: 'native', verification_status: 'unverified' },
+          { product_slug: 'cand', target_name: 'Pipeline CRM', integration_type: 'native', verification_status: 'verified' },
+        ];
+        const res = evaluateSingleIntegrationRequirement(req, pub);
+        expect(res.outcome).toBe('exact_verified_match');
+        expect(res.is_verified).toBe(true);
+      });
+
+      // 10. Both target name fields evaluated independently
+      describe('10. Both target name fields evaluated independently', () => {
+        it('matches when target_product_name mismatches but target_name matches', () => {
+          const record: PublicIntegration = {
+            product_slug: 'cand',
+            target_name: 'HubSpot CRM',
+            target_product_name: 'Legacy Marketing Suite',
+            integration_type: 'native',
+            verification_status: 'verified',
+          };
+          expect(isRecordTargetMatch('HubSpot CRM', record)).toBe(true);
+        });
+
+        it('matches when target_product_name matches but target_name mismatches', () => {
+          const record: PublicIntegration = {
+            product_slug: 'cand',
+            target_name: 'legacy_connector_01',
+            target_product_name: 'HubSpot CRM',
+            integration_type: 'native',
+            verification_status: 'verified',
+          };
+          expect(isRecordTargetMatch('HubSpot CRM', record)).toBe(true);
+        });
+
+        it('matches when both fields match', () => {
+          const record: PublicIntegration = {
+            product_slug: 'cand',
+            target_name: 'HubSpot CRM',
+            target_product_name: 'CRM HubSpot',
+            integration_type: 'native',
+            verification_status: 'verified',
+          };
+          expect(isRecordTargetMatch('HubSpot CRM', record)).toBe(true);
+        });
+
+        it('does not match when neither field matches', () => {
+          const record: PublicIntegration = {
+            product_slug: 'cand',
+            target_name: 'Slack',
+            target_product_name: 'Messaging App',
+            integration_type: 'native',
+            verification_status: 'verified',
+          };
+          expect(isRecordTargetMatch('HubSpot CRM', record)).toBe(false);
+        });
+      });
+
+      // 11. Partial-only evidence produces a schema-valid partial result
+      it('11. Partial-only evidence produces a schema-valid partial result with positive score and verified signals', () => {
+        const req = createReq('Webhooks Hub', ['webhook']);
+        const pub: PublicIntegration[] = [
+          { product_slug: 'cand', target_name: 'Webhooks Hub', integration_type: 'webhook', verification_status: 'verified' },
+        ];
+        const summary = evaluateAllIntegrationRequirements([req], pub);
+        expect(summary.exact_verified_count).toBe(0);
+        expect(summary.partial_verified_count).toBe(1);
+        expect(summary.verified_signals).toBe(1);
+        expect(summary.total_signals).toBe(1);
+        expect(summary.overall_score).toBe(50);
+        expect(summary.evidence_status).toBe('partial');
+
+        // Must parse cleanly under DimensionEvaluationSchema without throwing:
+        expect(() => {
+          DimensionEvaluationSchema.parse({
+            score: summary.overall_score,
+            evidence_status: summary.evidence_status,
+            total_signals: summary.total_signals,
+            verified_signals: summary.verified_signals,
+          });
+        }).not.toThrow();
+      });
+
+      // 12. Partial and exact matches produce consistent score and verified-signal counts
+      it('12. Partial and exact matches produce consistent score and verified-signal counts', () => {
+        const reqExact = createReq('Tool Native', ['native']);
+        const reqPartial = createReq('Tool API', ['public_api']);
+        const pub: PublicIntegration[] = [
+          { product_slug: 'cand', target_name: 'Tool Native', integration_type: 'native', verification_status: 'verified' },
+          { product_slug: 'cand', target_name: 'Tool API', integration_type: 'public_api', verification_status: 'verified' },
+        ];
+        const summary = evaluateAllIntegrationRequirements([reqExact, reqPartial], pub);
+        expect(summary.exact_verified_count).toBe(1);
+        expect(summary.partial_verified_count).toBe(1);
+        expect(summary.verified_signals).toBe(2);
+        expect(summary.total_signals).toBe(2);
+        // (1 * 1.0 + 1 * 0.5) / 2 = 75%
+        expect(summary.overall_score).toBe(75);
+        expect(summary.evidence_status).toBe('partial');
+        expect(summary.has_hard_failure).toBe(false);
+        expect(summary.has_unverified).toBe(false);
+
+        expect(() => {
+          DimensionEvaluationSchema.parse({
+            score: summary.overall_score,
+            evidence_status: summary.evidence_status,
+            total_signals: summary.total_signals,
+            verified_signals: summary.verified_signals,
+          });
+        }).not.toThrow();
+      });
+
+      // 13. Incompatible mechanisms receive zero positive credit
+      it('13. Incompatible mechanisms receive zero positive credit and cause hard failure', () => {
+        const req = createReq('Database', ['native']);
+        const pub: PublicIntegration[] = [
+          { product_slug: 'cand', target_name: 'Database', integration_type: 'custom', verification_status: 'verified' },
+        ];
+        const summary = evaluateAllIntegrationRequirements([req], pub);
+        expect(summary.incompatible_count).toBe(1);
+        expect(summary.exact_verified_count).toBe(0);
+        expect(summary.partial_verified_count).toBe(0);
+        expect(summary.verified_signals).toBe(0);
+        expect(summary.overall_score).toBe(0); // Zero credit!
+        expect(summary.evidence_status).toBe('insufficient');
+        expect(summary.has_hard_failure).toBe(true);
+      });
+
+      // 14. Record ordering does not change the final result
+      it('14. Record ordering does not change the final evaluation result', () => {
+        const req = createReq('Unified CRM', ['native', 'public_api']);
+        const recordIncomp: PublicIntegration = {
+          product_slug: 'cand',
+          target_name: 'Unified CRM',
+          integration_type: 'webhook',
+          verification_status: 'verified',
+        };
+        const recordPlanDep: PublicIntegration = {
+          product_slug: 'cand',
+          target_name: 'Unified CRM',
+          integration_type: 'native',
+          verification_status: 'verified',
+          plan_dependency: 'Enterprise Plan',
+        };
+        const recordExact: PublicIntegration = {
+          product_slug: 'cand',
+          target_name: 'Unified CRM',
+          integration_type: 'native',
+          verification_status: 'verified',
+        };
+
+        // Permutation 1: Incompatible, Plan-dependent, Exact
+        const res1 = evaluateSingleIntegrationRequirement(req, [recordIncomp, recordPlanDep, recordExact], null);
+        // Permutation 2: Plan-dependent, Exact, Incompatible
+        const res2 = evaluateSingleIntegrationRequirement(req, [recordPlanDep, recordExact, recordIncomp], null);
+        // Permutation 3: Exact, Incompatible, Plan-dependent
+        const res3 = evaluateSingleIntegrationRequirement(req, [recordExact, recordIncomp, recordPlanDep], null);
+
+        expect(res1.outcome).toBe('exact_verified_match');
+        expect(res2.outcome).toBe('exact_verified_match');
+        expect(res3.outcome).toBe('exact_verified_match');
+        expect(res1.matched_record).toBe(recordExact);
+        expect(res2.matched_record).toBe(recordExact);
+        expect(res3.matched_record).toBe(recordExact);
+      });
+
+      // 15. Hard constraints and suitability scoring agree on the same integration evidence
+      it('15. Hard constraints and suitability scoring agree on the same integration evidence', () => {
+        const prodPass: PublicProduct = {
+          slug: 'synth-agree-pass',
+          name: 'Agree Pass Tool',
+          category: 'CRM and Revenue Operations',
+          description: 'Pass integration',
+          primary_use_cases: [],
+        };
+        const prodFail: PublicProduct = {
+          slug: 'synth-agree-fail',
+          name: 'Agree Fail Tool',
+          category: 'CRM and Revenue Operations',
+          description: 'Fail integration',
+          primary_use_cases: [],
+        };
+
+        const intsPass: PublicIntegration[] = [
+          { product_slug: 'synth-agree-pass', target_name: 'Salesforce', integration_type: 'native', verification_status: 'verified' },
+        ];
+        const intsFail: PublicIntegration[] = [
+          { product_slug: 'synth-agree-fail', target_name: 'Salesforce', integration_type: 'custom', verification_status: 'verified' },
+        ];
+
+        const spyProd = vi.spyOn(catalogue, 'getPublishedProducts').mockReturnValue([prodPass, prodFail]);
+        const spyInts = vi.spyOn(catalogue, 'getPublishedIntegrations').mockImplementation((slug) => {
+          if (slug === 'synth-agree-pass') return intsPass;
+          if (slug === 'synth-agree-fail') return intsFail;
+          return [];
+        });
+        const spyPlans = vi.spyOn(catalogue, 'getPublishedPricingPlans').mockReturnValue([]);
+
+        const input: StackAuditInput = {
+          business_context: BASE_BUSINESS_CONTEXT,
+          existing_stack: [],
+          requirements: [
+            { id: 'r1', capability: 'CRM sync', priority: 'mandatory', source: 'user_defined', required_integration: { target_tool_name: 'Salesforce', acceptable_mechanisms: ['native'] } },
+          ],
+          budget: BASE_BUDGET,
+        };
+
+        const audit = runDeterministicAudit(input, { candidateSlugs: ['synth-agree-pass', 'synth-agree-fail'] });
+        spyProd.mockRestore();
+        spyInts.mockRestore();
+        spyPlans.mockRestore();
+
+        const evalPass = audit.candidate_evaluations.find((e) => e.candidate_product_slug === 'synth-agree-pass');
+        const evalFail = audit.candidate_evaluations.find((e) => e.candidate_product_slug === 'synth-agree-fail');
+
+        // Agree on pass:
+        expect(evalPass?.hard_constraints.results.find((r) => r.constraint_id === 'HC_MANDATORY_INTEGRATIONS')?.outcome).toBe('pass');
+        expect(evalPass?.suitability_score?.integration_fit_score).toBe(100);
+
+        // Agree on fail:
+        expect(evalFail?.hard_constraints.results.find((r) => r.constraint_id === 'HC_MANDATORY_INTEGRATIONS')?.outcome).toBe('fail');
+        expect(evalFail?.hard_constraints.overall_outcome).toBe('fail');
+        expect(evalFail?.suitability_score?.integration_fit_score).toBeNull(); // Insufficient evidence dimension sets score to null
+        expect(evalFail?.suitability_score?.status).toBe('ineligible'); // Hard constraint failure overrides score!
+      });
+
+      // Plan dependency matching safety checks (Section 5)
+      describe('Plan dependency matching safety checks', () => {
+        it('positive: matches standard synonyms and word-order variations', () => {
+          expect(isPlanDependencySatisfied('Enterprise', { product_slug: 'c', plan_name: 'Enterprise Plan' }).isSatisfied).toBe(true);
+          expect(isPlanDependencySatisfied('Enterprise tier required', { product_slug: 'c', plan_name: 'Enterprise Edition' }).isSatisfied).toBe(true);
+          expect(isPlanDependencySatisfied('Professional', { product_slug: 'c', plan_name: 'Pro Plan' }).isSatisfied).toBe(true);
+          expect(isPlanDependencySatisfied('Available on Pro or Enterprise', { product_slug: 'c', plan_name: 'Enterprise' }).isSatisfied).toBe(true);
+        });
+
+        it('negative: avoids false positive from short plan names embedded in unrelated words', () => {
+          // "Pro" must not match "Protection Plan"
+          expect(isPlanDependencySatisfied('Protection Plan required', { product_slug: 'c', plan_name: 'Pro' }).isSatisfied).toBe(false);
+          // "Starter" cannot satisfy "Enterprise tier"
+          expect(isPlanDependencySatisfied('Enterprise Plan', { product_slug: 'c', plan_name: 'Starter' }).isSatisfied).toBe(false);
+        });
+
+        it('ambiguous: flags custom quotes and add-on requirements as ambiguous', () => {
+          const resAddon = isPlanDependencySatisfied('Add-on package required', { product_slug: 'c', plan_name: 'Enterprise' });
+          expect(resAddon.isSatisfied).toBe(false);
+          expect(resAddon.isAmbiguous).toBe(true);
+
+          const resCustom = isPlanDependencySatisfied('Requires custom enterprise quote', { product_slug: 'c', plan_name: 'Enterprise' });
+          expect(resCustom.isSatisfied).toBe(false);
+          expect(resCustom.isAmbiguous).toBe(true);
         });
       });
     });

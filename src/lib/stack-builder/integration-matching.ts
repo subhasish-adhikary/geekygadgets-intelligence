@@ -114,14 +114,173 @@ export function isIntegrationToolNameMatch(nameA: string, nameB: string): boolea
 }
 
 /**
+ * Evaluates whether a published integration record matches the target tool name.
+ * Evaluates both `target_product_name` and `target_name` independently when present.
+ * A record matches if either field matches.
+ */
+export function isRecordTargetMatch(targetName: string, record: PublicIntegration): boolean {
+  if (!targetName || !record) return false;
+  const matchProductName = record.target_product_name
+    ? isIntegrationToolNameMatch(targetName, record.target_product_name)
+    : false;
+  const matchTargetName = record.target_name
+    ? isIntegrationToolNameMatch(targetName, record.target_name)
+    : false;
+  return matchProductName || matchTargetName;
+}
+
+// Common plan filler words stripped during plan token normalization
+const PLAN_FILLER_WORDS = new Set([
+  'tier',
+  'plan',
+  'plans',
+  'required',
+  'requires',
+  'requirement',
+  'level',
+  'edition',
+  'package',
+  'subscription',
+  'available',
+  'on',
+  'only',
+  'and',
+  'or',
+  'with',
+]);
+
+const PLAN_SYNONYMS: Record<string, string> = {
+  professional: 'pro',
+  scaleup: 'scale',
+  teams: 'team',
+};
+
+/**
+ * Normalizes plan tier strings for deterministic, collision-safe comparison.
+ * Strips generic filler tokens ("tier", "plan", "required") and resolves canonical synonyms.
+ */
+export function normalizePlanTokens(raw: string): string[] {
+  if (!raw) return [];
+  return raw
+    .toLowerCase()
+    .replace(/[^a-z0-9\s]/g, ' ')
+    .trim()
+    .split(/\s+/)
+    .filter((token) => token.length > 0 && !PLAN_FILLER_WORDS.has(token))
+    .map((token) => PLAN_SYNONYMS[token] ?? token);
+}
+
+export interface PlanDependencyCheckResult {
+  isSatisfied: boolean;
+  isAmbiguous: boolean;
+  rationale: string;
+}
+
+/**
+ * Deterministically checks if a candidate plan satisfies an integration's plan dependency.
+ * 
+ * Safety invariants:
+ * 1. If dependency is empty or null -> satisfied.
+ * 2. If dependency is present but candidate plan is missing/unestablished -> unsatisfied.
+ * 3. Ambiguous dependencies requiring custom quotes or add-ons return unsatisfied and ambiguous.
+ * 4. Whole-token comparison prevents false positives (e.g. "Pro" does not match "Protection").
+ * 5. Word-order variations (e.g. "Enterprise Plan" vs "Plan Enterprise") are normalized identically.
+ */
+export function isPlanDependencySatisfied(
+  planDependency: string | null | undefined,
+  candidatePlan?: PublicPricingPlan | null
+): PlanDependencyCheckResult {
+  if (!planDependency || planDependency.trim().length === 0) {
+    return {
+      isSatisfied: true,
+      isAmbiguous: false,
+      rationale: 'No plan dependency required.',
+    };
+  }
+
+  const trimmedDep = planDependency.trim();
+  const depTokens = normalizePlanTokens(trimmedDep);
+
+  // Check for ambiguous dependencies requiring custom commercial agreements
+  const ambiguousKeywords = ['custom', 'quote', 'contact', 'sales', 'addon', 'add-on', 'dedicated', 'negotiated'];
+  const hasAmbiguousKeyword = ambiguousKeywords.some((kw) =>
+    trimmedDep.toLowerCase().includes(kw)
+  );
+
+  if (hasAmbiguousKeyword || depTokens.length === 0) {
+    return {
+      isSatisfied: false,
+      isAmbiguous: true,
+      rationale: `Plan dependency "${trimmedDep}" is ambiguous or requires custom commercial arrangement.`,
+    };
+  }
+
+  if (!candidatePlan || !candidatePlan.plan_name || candidatePlan.plan_name.trim().length === 0) {
+    return {
+      isSatisfied: false,
+      isAmbiguous: false,
+      rationale: `requires ${trimmedDep}; candidate plan tier is not established.`,
+    };
+  }
+
+  const candTokens = normalizePlanTokens(candidatePlan.plan_name);
+  if (candTokens.length === 0) {
+    return {
+      isSatisfied: false,
+      isAmbiguous: false,
+      rationale: `requires ${trimmedDep}; candidate plan "${candidatePlan.plan_name}" cannot be matched to dependency.`,
+    };
+  }
+
+  // Exact whole-token intersection: if any canonical plan token matches between candidate and dependency
+  const depSet = new Set(depTokens);
+  const matchedToken = candTokens.find((t) => depSet.has(t));
+
+  if (matchedToken) {
+    return {
+      isSatisfied: true,
+      isAmbiguous: false,
+      rationale: `Plan dependency "${trimmedDep}" satisfied by candidate plan "${candidatePlan.plan_name}".`,
+    };
+  }
+
+  return {
+    isSatisfied: false,
+    isAmbiguous: false,
+    rationale: `requires ${trimmedDep}; not supported on candidate plan "${candidatePlan.plan_name}".`,
+  };
+}
+
+/**
+ * Deterministic outcome precedence ranking:
+ * 1. exact_verified_match: verified native integration with satisfied plan dependency
+ * 2. verified_partial_match: verified acceptable non-native mechanism with satisfied plan dependency
+ * 3. plan_dependent: acceptable mechanism whose required plan has not been established
+ * 4. verified_incompatible: verified mechanism incompatible with acceptable mechanisms
+ * 5. unknown_mechanism: unverified matching record or unrecognized mechanism
+ * 6. no_matching_evidence: no matching published record
+ */
+export const OUTCOME_PRECEDENCE: Record<IntegrationMatchOutcome, number> = {
+  exact_verified_match: 1,
+  verified_partial_match: 2,
+  plan_dependent: 3,
+  verified_incompatible: 4,
+  unknown_mechanism: 5,
+  no_matching_evidence: 6,
+};
+
+/**
  * Evaluates a single integration requirement against all available published integration records.
  * 
  * Strict invariants:
  * 1. Evaluates all relevant matching records (does not stop at the first .find()).
- * 2. An earlier unverified record never hides a later verified record.
- * 3. Incompatible mechanisms are preserved and never earn positive suitability credit.
- * 4. Plan dependencies are verified against candidate plan or flagged for verification.
- * 5. Unknown mechanisms are preserved as 'unknown' and never defaulted to 'native'.
+ * 2. Checks both target_product_name and target_name independently when present.
+ * 3. Resolves best defensible outcome by deterministic precedence (exact > partial > plan_dep > incompatible > unknown > absent).
+ * 4. A later exact verified match is never hidden by an earlier plan-dependent record.
+ * 5. A later verified acceptable match is never hidden by an earlier incompatible record.
+ * 6. An unverified or unknown record never overrides a valid verified match.
+ * 7. Evaluates plan dependencies with collision-safe token normalization.
+ * 8. Outcome is 100% independent of record ordering in publishedIntegrations.
  */
 export function evaluateSingleIntegrationRequirement(
   req: GtmRequirement,
@@ -132,11 +291,10 @@ export function evaluateSingleIntegrationRequirement(
   const targetName = spec?.target_tool_name ?? req.capability;
   const acceptable = spec?.acceptable_mechanisms ?? ['native', 'public_api'];
 
-  // 1. Find all matching records across both target_product_name and target_name
-  const matchingRecords = publishedIntegrations.filter((pi) => {
-    const candidateTargetName = pi.target_product_name ?? pi.target_name;
-    return isIntegrationToolNameMatch(targetName, candidateTargetName);
-  });
+  // 1. Find all matching records evaluating both target_product_name and target_name independently
+  const matchingRecords = publishedIntegrations.filter((pi) =>
+    isRecordTargetMatch(targetName, pi)
+  );
 
   if (matchingRecords.length === 0) {
     return {
@@ -152,119 +310,122 @@ export function evaluateSingleIntegrationRequirement(
     };
   }
 
-  // 2. Separate verified records from unverified records
-  const verifiedRecords = matchingRecords.filter((r) => r.verification_status === 'verified');
+  // 2. Evaluate every matching record independently into a candidate result
+  const recordEvaluations: SingleIntegrationEvaluationResult[] = matchingRecords.map((record) => {
+    const rawType = record.integration_type?.toLowerCase().trim();
+    const isMech = isIntegrationMechanism(rawType);
+    const resolvedMech = isMech ? rawType : 'unknown';
 
-  // If no verified records exist, matching records are unverified user/claim assertions
-  if (verifiedRecords.length === 0) {
-    const sampleRecord = matchingRecords[0]!;
-    const rawType = sampleRecord.integration_type?.toLowerCase().trim();
-    const mechanism = isIntegrationMechanism(rawType) ? rawType : 'unknown';
-    return {
-      requirement_id: req.id,
-      target_tool_name: targetName,
-      acceptable_mechanisms: acceptable,
-      outcome: 'unknown_mechanism',
-      matched_record: sampleRecord,
-      resolved_mechanism: mechanism,
-      is_verified: false,
-      plan_dependency: sampleRecord.plan_dependency ?? null,
-      rationale: `Published integration record for ${targetName} is unverified in catalogue; requires operational verification.`,
-    };
-  }
+    // If record is not verified in catalogue:
+    if (record.verification_status !== 'verified') {
+      return {
+        requirement_id: req.id,
+        target_tool_name: targetName,
+        acceptable_mechanisms: acceptable,
+        outcome: 'unknown_mechanism',
+        matched_record: record,
+        resolved_mechanism: resolvedMech,
+        is_verified: false,
+        plan_dependency: record.plan_dependency ?? null,
+        rationale: `Published integration record for ${targetName} is unverified in catalogue; requires operational verification.`,
+      };
+    }
 
-  // 3. Among verified records, evaluate mechanism compatibility and plan dependencies
-  // Check for an exact verified match with acceptable mechanism and satisfied plan dependency
-  for (const vr of verifiedRecords) {
-    const rawType = vr.integration_type?.toLowerCase().trim();
-    const mechanism = isIntegrationMechanism(rawType) ? rawType : 'unknown';
+    // Record is verified, but mechanism is unknown / unrecognized:
+    if (resolvedMech === 'unknown') {
+      return {
+        requirement_id: req.id,
+        target_tool_name: targetName,
+        acceptable_mechanisms: acceptable,
+        outcome: 'unknown_mechanism',
+        matched_record: record,
+        resolved_mechanism: 'unknown',
+        is_verified: true,
+        plan_dependency: record.plan_dependency ?? null,
+        rationale: `Verified integration record exists for ${targetName}, but mechanism (${record.integration_type ?? 'unspecified'}) is unrecognized; requires verification.`,
+      };
+    }
 
-    if (mechanism !== 'unknown' && acceptable.includes(mechanism)) {
-      // Check plan dependency
-      if (vr.plan_dependency && vr.plan_dependency.trim().length > 0) {
-        // If a specific plan is established and matches the dependency
-        const planNameNorm = candidatePlan?.plan_name?.toLowerCase().trim();
-        const depNorm = vr.plan_dependency.toLowerCase().trim();
-        const isPlanEstablished = planNameNorm && depNorm.includes(planNameNorm);
+    // Mechanism is recognized. Check if acceptable:
+    if (!acceptable.includes(resolvedMech)) {
+      return {
+        requirement_id: req.id,
+        target_tool_name: targetName,
+        acceptable_mechanisms: acceptable,
+        outcome: 'verified_incompatible',
+        matched_record: record,
+        resolved_mechanism: resolvedMech,
+        is_verified: true,
+        plan_dependency: record.plan_dependency ?? null,
+        rationale: `Verified integration for ${targetName} uses mechanism "${resolvedMech}", which is incompatible with acceptable mechanisms (${acceptable.join(', ')}).`,
+      };
+    }
 
-        if (isPlanEstablished) {
-          return {
-            requirement_id: req.id,
-            target_tool_name: targetName,
-            acceptable_mechanisms: acceptable,
-            outcome: 'exact_verified_match',
-            matched_record: vr,
-            resolved_mechanism: mechanism,
-            is_verified: true,
-            plan_dependency: vr.plan_dependency,
-            rationale: `Verified ${mechanism} integration for ${targetName} supported on confirmed plan ${candidatePlan?.plan_name}.`,
-          };
-        }
+    // Mechanism is acceptable. Check plan dependency:
+    const planCheck = isPlanDependencySatisfied(record.plan_dependency, candidatePlan);
+    if (!planCheck.isSatisfied) {
+      return {
+        requirement_id: req.id,
+        target_tool_name: targetName,
+        acceptable_mechanisms: acceptable,
+        outcome: 'plan_dependent',
+        matched_record: record,
+        resolved_mechanism: resolvedMech,
+        is_verified: true,
+        plan_dependency: record.plan_dependency ?? null,
+        rationale: `Verified ${resolvedMech} integration for ${targetName} requires ${record.plan_dependency}; plan availability requires verification.`,
+      };
+    }
 
-        // Plan dependency exists but plan availability is unconfirmed
-        return {
-          requirement_id: req.id,
-          target_tool_name: targetName,
-          acceptable_mechanisms: acceptable,
-          outcome: 'plan_dependent',
-          matched_record: vr,
-          resolved_mechanism: mechanism,
-          is_verified: true,
-          plan_dependency: vr.plan_dependency,
-          rationale: `Verified ${mechanism} integration for ${targetName} requires ${vr.plan_dependency}; plan availability requires verification.`,
-        };
-      }
-
-      // No plan dependency, exact verified match!
+    // Plan dependency is satisfied (or none).
+    // Native -> exact_verified_match; Acceptable non-native -> verified_partial_match:
+    if (resolvedMech === 'native') {
       return {
         requirement_id: req.id,
         target_tool_name: targetName,
         acceptable_mechanisms: acceptable,
         outcome: 'exact_verified_match',
-        matched_record: vr,
-        resolved_mechanism: mechanism,
+        matched_record: record,
+        resolved_mechanism: 'native',
         is_verified: true,
-        plan_dependency: null,
-        rationale: `Verified ${mechanism} integration for ${targetName} supported through acceptable mechanism.`,
+        plan_dependency: record.plan_dependency ?? null,
+        rationale: record.plan_dependency
+          ? `Verified native integration for ${targetName} supported on confirmed plan ${candidatePlan?.plan_name}.`
+          : `Verified native integration for ${targetName} supported through acceptable mechanism.`,
       };
     }
-  }
 
-  // Check if any verified record has an unknown mechanism
-  const unknownMechRecord = verifiedRecords.find((vr) => {
-    const rawType = vr.integration_type?.toLowerCase().trim();
-    return !isIntegrationMechanism(rawType);
-  });
-  if (unknownMechRecord) {
     return {
       requirement_id: req.id,
       target_tool_name: targetName,
       acceptable_mechanisms: acceptable,
-      outcome: 'unknown_mechanism',
-      matched_record: unknownMechRecord,
-      resolved_mechanism: 'unknown',
+      outcome: 'verified_partial_match',
+      matched_record: record,
+      resolved_mechanism: resolvedMech,
       is_verified: true,
-      plan_dependency: unknownMechRecord.plan_dependency ?? null,
-      rationale: `Verified integration record exists for ${targetName}, but mechanism (${unknownMechRecord.integration_type ?? 'unspecified'}) is unrecognized; requires verification.`,
+      plan_dependency: record.plan_dependency ?? null,
+      rationale: record.plan_dependency
+        ? `Verified ${resolvedMech} integration for ${targetName} supported on confirmed plan ${candidatePlan?.plan_name} through acceptable non-native mechanism.`
+        : `Verified ${resolvedMech} integration for ${targetName} supported through acceptable non-native mechanism.`,
     };
-  }
+  });
 
-  // All verified records exist but their mechanisms are incompatible with acceptable_mechanisms
-  const incompatibleRecord = verifiedRecords[0]!;
-  const rawType = incompatibleRecord.integration_type?.toLowerCase().trim();
-  const mechanism = isIntegrationMechanism(rawType) ? rawType : 'unknown';
+  // 3. Resolve best defensible outcome by deterministic precedence
+  recordEvaluations.sort((a, b) => {
+    const rankDiff = OUTCOME_PRECEDENCE[a.outcome] - OUTCOME_PRECEDENCE[b.outcome];
+    if (rankDiff !== 0) return rankDiff;
 
-  return {
-    requirement_id: req.id,
-    target_tool_name: targetName,
-    acceptable_mechanisms: acceptable,
-    outcome: 'verified_incompatible',
-    matched_record: incompatibleRecord,
-    resolved_mechanism: mechanism,
-    is_verified: true,
-    plan_dependency: incompatibleRecord.plan_dependency ?? null,
-    rationale: `Verified integration for ${targetName} uses mechanism "${mechanism}", which is incompatible with acceptable mechanisms (${acceptable.join(', ')}).`,
-  };
+    // Tie-break: prefer record without plan dependency (fewer restrictions)
+    if (a.plan_dependency && !b.plan_dependency) return 1;
+    if (!a.plan_dependency && b.plan_dependency) return -1;
+
+    // Deterministic tie-break by target name / id
+    const nameA = a.matched_record?.target_name ?? '';
+    const nameB = b.matched_record?.target_name ?? '';
+    return nameA.localeCompare(nameB);
+  });
+
+  return recordEvaluations[0]!;
 }
 
 /**
@@ -349,12 +510,14 @@ export function evaluateAllIntegrationRequirements(
     }
   }
 
-  // Scoring invariants:
-  // 1. Incompatible integrations NEVER earn positive suitability credit (score contribution = 0).
-  // 2. Plan-dependent and unknown mechanisms earn ZERO verified credit.
-  // 3. Score reflects ONLY exact verified matches and qualified partial matches.
-  // 4. Zero verified matches strictly produces score 0 (or null) and insufficient status.
-  const verified_signals = exact_verified_count;
+  // Scoring and evidence invariants:
+  // 1. Both exact and partial verified matches constitute verified evidence.
+  // 2. Incompatible, plan-dependent, unknown, and absent evidence earn ZERO score credit and ZERO verified signals.
+  // 3. verified_signals = exact_verified_count + partial_verified_count.
+  // 4. If exact_verified_count === total_requirements, evidence is sufficient and score is 100.
+  // 5. If verified_signals > 0 but exact_verified_count < total_requirements, evidence is partial and score reflects weighted verified credit.
+  // 6. If verified_signals === 0, evidence is insufficient and score is 0.
+  const verified_signals = exact_verified_count + partial_verified_count;
   const total_signals = total_requirements;
 
   let overall_score: number | null = null;
@@ -363,11 +526,11 @@ export function evaluateAllIntegrationRequirements(
   if (exact_verified_count === total_requirements) {
     overall_score = 100;
     evidence_status = 'sufficient';
-  } else if (exact_verified_count > 0 || partial_verified_count > 0) {
+  } else if (verified_signals > 0) {
     overall_score = Math.round(
       ((exact_verified_count * 1.0 + partial_verified_count * 0.5) / total_requirements) * 100
     );
-    evidence_status = exact_verified_count > 0 ? 'partial' : 'insufficient';
+    evidence_status = 'partial';
   } else {
     // Zero verified matches: score is 0, status is insufficient, verified signals is 0
     overall_score = 0;

@@ -57,6 +57,19 @@ export const DimensionEvaluationSchema = z
   )
   .refine(
     (data) => {
+      // Invariant: Partial evidence requires a positive non-null score
+      if (data.evidence_status === 'partial') {
+        return data.score !== null && data.score > 0;
+      }
+      return true;
+    },
+    {
+      message: 'score must be non-null and greater than 0 when evidence_status is partial',
+      path: ['score'],
+    }
+  )
+  .refine(
+    (data) => {
       // Invariant: Insufficient evidence must not claim verified signals
       if (data.evidence_status === 'insufficient') {
         return data.verified_signals === 0;
