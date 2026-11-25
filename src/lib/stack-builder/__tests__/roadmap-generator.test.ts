@@ -1,0 +1,1181 @@
+import { describe, it, expect, vi, afterEach } from 'vitest';
+import * as catalogue from '@/lib/data/catalogue';
+import type {
+  PublicIndiaSuitability,
+  PublicIntegration,
+  PublicPricingPlan,
+  PublicProduct,
+} from '@/types/catalogue';
+import type {
+  BudgetConstraints,
+  BusinessContext,
+  StackAuditInput,
+} from '@/types/stack-builder';
+import { runDeterministicAudit } from '../deterministic-audit-engine';
+import { resolveStackActions } from '../action-resolution';
+import {
+  evaluateIntegrationCompatibility,
+  type ExtendedIntegrationRequirement,
+} from '../integration-compatibility';
+import {
+  generateOptimizationRoadmap,
+  ROADMAP_GENERATOR_VERSION,
+  StackOptimizationRoadmapResultSchema,
+} from '../roadmap-generator';
+import { OptimizationRoadmapSchema } from '../schemas';
+import { ALL_SYNTHETIC_AUDIT_SCENARIOS } from './fixtures/synthetic-audit-scenarios';
+
+const BASE_CONTEXT: BusinessContext = {
+  business_model: 'b2b_saas',
+  industry: 'B2B Software',
+  company_stage: 'seed',
+  employee_range: '11_50',
+  gtm_team_size: 5,
+  primary_geography: 'hybrid_india_global',
+  gtm_motion: 'outbound',
+};
+
+const BASE_BUDGET: BudgetConstraints = {
+  max_recurring_budget: 1000,
+  currency: 'USD',
+  tax_inclusive: true,
+  billing_preference: 'monthly',
+  max_acceptable_commitment: 'annual',
+  budget_flexibility: 'strict',
+};
+
+function setupCatalogueMocks(params: {
+  products: PublicProduct[];
+  plans?: PublicPricingPlan[];
+  integrations?: PublicIntegration[];
+  india?: PublicIndiaSuitability[];
+}) {
+  vi.spyOn(catalogue, 'getPublishedProducts').mockReturnValue(params.products);
+  vi.spyOn(catalogue, 'getPublishedPricingPlans').mockImplementation((slug) =>
+    (params.plans ?? []).filter((p) => p.product_slug.toLowerCase() === slug.toLowerCase())
+  );
+  vi.spyOn(catalogue, 'getPublishedIntegrations').mockImplementation((slug) =>
+    (params.integrations ?? []).filter((i) => i.product_slug.toLowerCase() === slug.toLowerCase())
+  );
+  vi.spyOn(catalogue, 'getPublishedIndiaSuitability').mockImplementation((slug) => {
+    const explicit = params.india?.find((r) => r.product_slug.toLowerCase() === slug.toLowerCase());
+    if (explicit) return explicit;
+    const exists = params.products.some((p) => p.slug.toLowerCase() === slug.toLowerCase());
+    return exists
+      ? {
+          product_slug: slug,
+          inr_billing_status: 'confirmed',
+          gst_invoice_status: 'confirmed',
+        }
+      : null;
+  });
+}
+
+describe('Phase 4.4 Optimization Roadmap Generator', () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it('produces exactly one node per action, distinguishes problem urgency vs horizon readiness, and syncs action_item.priority', () => {
+    setupCatalogueMocks({
+      products: [
+        {
+          slug: 'synth-crm-keep',
+          name: 'Synthetic CRM Keep',
+          category: 'CRM and Revenue Operations',
+          description: 'Retained CRM',
+          primary_use_cases: ['Pipeline management'],
+          target_customer_segments: ['Seed'],
+        },
+        {
+          slug: 'synth-incompatible-analytics',
+          name: 'Synthetic Incompatible Analytics',
+          category: 'Analytics and Attribution',
+          description: 'Integration incompatible analytics tool',
+          primary_use_cases: ['Funnel analytics'],
+          target_customer_segments: ['Seed'],
+        },
+        {
+          slug: 'synth-lean-analytics',
+          name: 'Synthetic Lean Analytics',
+          category: 'Analytics and Attribution',
+          description: 'Compliant replacement analytics',
+          primary_use_cases: ['Funnel analytics'],
+          target_customer_segments: ['Seed'],
+        },
+        {
+          slug: 'synth-unmapped-tool',
+          name: 'Synthetic Unmapped Tool',
+          category: 'Workflow Automation',
+          description: 'Workflow tool',
+          primary_use_cases: ['Webhook routing'],
+          target_customer_segments: ['Seed'],
+        },
+        {
+          slug: 'synth-enrichment-gap',
+          name: 'Synthetic Enrichment Gap',
+          category: 'Prospecting and Enrichment',
+          description: 'Enrichment platform',
+          primary_use_cases: ['Account enrichment'],
+          target_customer_segments: ['Seed'],
+        },
+      ],
+      plans: [
+        { product_slug: 'synth-crm-keep', plan_name: 'Starter', listed_price: 100, currency: 'USD', billing_interval: 'Monthly', billing_basis: 'Flat', annual_commitment: false },
+        { product_slug: 'synth-incompatible-analytics', plan_name: 'Standard', listed_price: 200, currency: 'USD', billing_interval: 'Monthly', billing_basis: 'Flat', annual_commitment: false },
+        { product_slug: 'synth-lean-analytics', plan_name: 'Growth', listed_price: 150, currency: 'USD', billing_interval: 'Monthly', billing_basis: 'Flat', annual_commitment: false },
+        { product_slug: 'synth-unmapped-tool', plan_name: 'Pro', listed_price: 80, currency: 'USD', billing_interval: 'Monthly', billing_basis: 'Flat', annual_commitment: false },
+        { product_slug: 'synth-enrichment-gap', plan_name: 'Core', listed_price: 200, currency: 'USD', billing_interval: 'Monthly', billing_basis: 'Flat', annual_commitment: false },
+      ],
+      integrations: [
+        { product_slug: 'synth-incompatible-analytics', target_name: 'Synthetic Warehouse Target', integration_type: 'custom', verification_status: 'verified' },
+        { product_slug: 'synth-lean-analytics', target_name: 'Synthetic Warehouse Target', integration_type: 'native', verification_status: 'verified' },
+        { product_slug: 'synth-enrichment-gap', target_name: 'Synthetic Warehouse Target', integration_type: 'native', verification_status: 'verified' },
+      ],
+    });
+
+    const input: StackAuditInput = {
+      business_context: BASE_CONTEXT,
+      existing_stack: [
+        {
+          id: 'inv-crm',
+          source: 'published_catalogue',
+          product_slug: 'synth-crm-keep',
+          product_name: 'Synthetic CRM Keep',
+          category: 'CRM and Revenue Operations',
+          current_plan: 'Starter',
+          recurring_cost: 100,
+          currency: 'USD',
+          billing_interval: 'month',
+          billing_basis: 'flat',
+          user_reported_capabilities: [],
+          user_reported_integrations: [],
+          status: 'essential',
+        },
+        {
+          id: 'inv-overbudget',
+          source: 'published_catalogue',
+          product_slug: 'synth-incompatible-analytics',
+          product_name: 'Synthetic Incompatible Analytics',
+          category: 'Analytics and Attribution',
+          current_plan: 'Standard',
+          recurring_cost: 200,
+          currency: 'USD',
+          billing_interval: 'month',
+          billing_basis: 'flat',
+          user_reported_capabilities: [],
+          user_reported_integrations: [],
+          status: 'essential',
+        },
+        {
+          id: 'inv-unused',
+          source: 'published_catalogue',
+          product_slug: 'synth-unmapped-tool',
+          product_name: 'Synthetic Unmapped Tool',
+          category: 'Workflow Automation',
+          current_plan: 'Pro',
+          recurring_cost: 80,
+          currency: 'USD',
+          billing_interval: 'month',
+          billing_basis: 'flat',
+          user_reported_capabilities: [],
+          user_reported_integrations: [],
+          status: 'optional',
+        },
+      ],
+      requirements: [
+        { id: 'req-crm', capability: 'Pipeline management', category: 'CRM and Revenue Operations', priority: 'mandatory', source: 'user_defined' },
+        {
+          id: 'req-ana',
+          capability: 'Funnel analytics',
+          category: 'Analytics and Attribution',
+          priority: 'mandatory',
+          source: 'user_defined',
+          required_integration: {
+            target_tool_name: 'Synthetic Warehouse Target',
+            acceptable_mechanisms: ['native'],
+          },
+        },
+        { id: 'req-enr', capability: 'Account enrichment', category: 'Prospecting and Enrichment', priority: 'mandatory', source: 'user_defined' },
+      ],
+      budget: BASE_BUDGET,
+    };
+
+    const audit = runDeterministicAudit(input);
+    const emptyIntReport = evaluateIntegrationCompatibility({
+      source_tool_name: 'Empty',
+      source_product_slug: null,
+      requirements: [],
+      published_integrations: [],
+    });
+    const scopedIntMap = new Map([
+      ['inv-crm', emptyIntReport],
+      ['inv-unused', emptyIntReport],
+      [
+        'inv-overbudget',
+        evaluateIntegrationCompatibility({
+          source_tool_name: 'Synthetic Incompatible Analytics',
+          source_product_slug: 'synth-incompatible-analytics',
+          requirements: [input.requirements[1]!],
+          published_integrations: [
+            {
+              product_slug: 'synth-incompatible-analytics',
+              target_name: 'Synthetic Warehouse Target',
+              integration_type: 'custom',
+              verification_status: 'verified',
+            },
+          ],
+        }),
+      ],
+    ]);
+
+    const resolution = resolveStackActions({
+      business_context: audit.business_context,
+      normalized_inventory: audit.normalized_inventory,
+      requirements: input.requirements,
+      capability_coverage: audit.capability_coverage,
+      overlaps: audit.overlaps,
+      candidate_evaluations: audit.candidate_evaluations,
+      ranked_candidates: audit.ranked_candidates,
+      budget: input.budget,
+      integration_compatibility_by_inventory_id: scopedIntMap,
+    });
+
+    const result = generateOptimizationRoadmap({
+      audit,
+      action_resolution: resolution,
+      requirements: input.requirements,
+      budget: input.budget,
+      integration_compatibility_by_inventory_id: scopedIntMap,
+    });
+
+    expect(ROADMAP_GENERATOR_VERSION).toContain('phase4.4');
+    expect(() => StackOptimizationRoadmapResultSchema.parse(result)).not.toThrow();
+    expect(() => OptimizationRoadmapSchema.parse(result.roadmap)).not.toThrow();
+    expect(result.ordered_actions.length).toBe(resolution.decisions.length);
+
+    const byId = new Map(result.ordered_actions.map((n) => [n.id, n]));
+    // Keep -> immediate
+    expect(byId.get('act-keep-inv-crm')?.horizon).toBe('immediate');
+    // Unmapped spend investigation -> near_term exception preserved
+    expect(byId.get('act-investigate-inv-unused')?.horizon).toBe('near_term');
+    // Unblocked gap addition -> near_term
+    expect(byId.get('act-add-synth-enrichment-gap')?.horizon).toBe('near_term');
+    // Migration/replacement -> long_term even though underlying failure is mandatory (urgency != readiness)
+    const replaceNode = byId.get('act-replace-inv-overbudget')!;
+    expect(replaceNode.horizon).toBe('long_term');
+    expect(replaceNode.action_item.priority).toBe('long_term');
+
+    // Sync check for legacy projection
+    for (const node of result.ordered_actions) {
+      expect(node.action_item.priority).toBe(node.horizon);
+    }
+    expect(result.cost_summary.current_recurring_spend.amount).toBe(380); // 100 + 200 + 80
+    expect(result.cost_summary.proposed_recurring_spend.amount).toBe(530); // 100 + 150 + 80 + 200
+    expect(result.cost_summary.potential_recurring_difference.amount).toBe(150);
+  });
+
+  it('orders survivor configuration before consolidation and propagates investigation blockers and horizon monotonicity', () => {
+    setupCatalogueMocks({
+      products: [
+        {
+          slug: 'synth-seq-surv',
+          name: 'Synthetic Sequencer Survivor',
+          category: 'Sales Engagement and Outbound',
+          description: 'Surviving sequencer',
+          primary_use_cases: ['Email sequencing', 'Webhook alerts'],
+          target_customer_segments: ['Seed'],
+        },
+        {
+          slug: 'synth-seq-red',
+          name: 'Synthetic Sequencer Redundant',
+          category: 'Sales Engagement and Outbound',
+          description: 'Redundant sequencer',
+          primary_use_cases: ['Email sequencing'],
+          target_customer_segments: ['Seed'],
+        },
+        {
+          slug: 'synth-crm-dependent',
+          name: 'Synthetic CRM Dependent',
+          category: 'CRM and Revenue Operations',
+          description: 'CRM relying on unverified dialer',
+          primary_use_cases: ['Lead management'],
+          target_customer_segments: ['Seed'],
+        },
+      ],
+      plans: [
+        { product_slug: 'synth-seq-surv', plan_name: 'Starter', listed_price: 80, currency: 'USD', billing_interval: 'Monthly', billing_basis: 'Flat', annual_commitment: false },
+        { product_slug: 'synth-seq-surv', plan_name: 'Pro', listed_price: 150, currency: 'USD', billing_interval: 'Monthly', billing_basis: 'Flat', annual_commitment: false },
+        { product_slug: 'synth-seq-red', plan_name: 'Standard', listed_price: 90, currency: 'USD', billing_interval: 'Monthly', billing_basis: 'Flat', annual_commitment: false },
+        { product_slug: 'synth-crm-dependent', plan_name: 'Base', listed_price: 100, currency: 'USD', billing_interval: 'Monthly', billing_basis: 'Flat', annual_commitment: false },
+      ],
+      integrations: [
+        {
+          product_slug: 'synth-seq-surv',
+          target_name: 'Synthetic Alert Bus',
+          integration_type: 'native',
+          plan_dependency: 'Pro',
+          verification_status: 'verified',
+        },
+        {
+          product_slug: 'synth-crm-dependent',
+          target_name: 'Synthetic Unverified Dialer',
+          integration_type: 'native',
+          verification_status: 'verified',
+        },
+      ],
+    });
+
+    const reqs: ExtendedIntegrationRequirement[] = [
+      {
+        id: 'req-seq',
+        capability: 'Email sequencing',
+        category: 'Sales Engagement and Outbound',
+        priority: 'mandatory',
+        source: 'user_defined',
+      },
+      {
+        id: 'req-hook',
+        capability: 'Webhook alerts',
+        category: 'Sales Engagement and Outbound',
+        priority: 'mandatory',
+        source: 'user_defined',
+        required_integration: {
+          target_tool_name: 'Synthetic Alert Bus',
+          acceptable_mechanisms: ['native'],
+        },
+      },
+      {
+        id: 'req-crm-lead',
+        capability: 'Lead management',
+        category: 'CRM and Revenue Operations',
+        priority: 'important',
+        source: 'user_defined',
+        required_integration: {
+          target_tool_name: 'Synthetic Unverified Dialer',
+          acceptable_mechanisms: ['native'],
+        },
+      },
+      {
+        id: 'req-dialer',
+        capability: 'Legacy call logging',
+        category: 'CRM and Revenue Operations',
+        priority: 'important',
+        source: 'user_defined',
+      },
+    ];
+
+    const input: StackAuditInput = {
+      business_context: BASE_CONTEXT,
+      existing_stack: [
+        {
+          id: 'inv-surv',
+          source: 'published_catalogue',
+          product_slug: 'synth-seq-surv',
+          product_name: 'Synthetic Sequencer Survivor',
+          category: 'Sales Engagement and Outbound',
+          current_plan: 'Starter',
+          recurring_cost: 80,
+          currency: 'USD',
+          billing_interval: 'month',
+          billing_basis: 'flat',
+          user_reported_capabilities: [],
+          user_reported_integrations: [],
+          status: 'essential',
+        },
+        {
+          id: 'inv-red',
+          source: 'published_catalogue',
+          product_slug: 'synth-seq-red',
+          product_name: 'Synthetic Sequencer Redundant',
+          category: 'Sales Engagement and Outbound',
+          current_plan: 'Standard',
+          recurring_cost: 90,
+          currency: 'USD',
+          billing_interval: 'month',
+          billing_basis: 'flat',
+          user_reported_capabilities: [],
+          user_reported_integrations: [],
+          status: 'optional',
+        },
+        {
+          id: 'inv-crm-dep',
+          source: 'published_catalogue',
+          product_slug: 'synth-crm-dependent',
+          product_name: 'Synthetic CRM Dependent',
+          category: 'CRM and Revenue Operations',
+          current_plan: 'Base',
+          recurring_cost: 100,
+          currency: 'USD',
+          billing_interval: 'month',
+          billing_basis: 'flat',
+          user_reported_capabilities: [],
+          user_reported_integrations: [],
+          status: 'essential',
+        },
+        {
+          id: 'inv-user-dialer',
+          source: 'user_reported',
+          product_slug: null,
+          product_name: 'Synthetic Unverified Dialer',
+          category: 'CRM and Revenue Operations',
+          recurring_cost: 40,
+          currency: 'USD',
+          billing_interval: 'month',
+          billing_basis: 'flat',
+          user_reported_capabilities: ['Legacy call logging'],
+          user_reported_integrations: [],
+          status: 'optional',
+        },
+      ],
+      requirements: reqs,
+      budget: BASE_BUDGET,
+    };
+
+    const audit = runDeterministicAudit(input);
+    const scopedIntMap = new Map([
+      [
+        'inv-surv',
+        evaluateIntegrationCompatibility({
+          source_tool_name: 'Synthetic Sequencer Survivor',
+          source_product_slug: 'synth-seq-surv',
+          requirements: [reqs[1]!], // req-hook: plan_dependency 'Pro'
+          published_integrations: [
+            {
+              product_slug: 'synth-seq-surv',
+              target_name: 'Synthetic Alert Bus',
+              integration_type: 'native',
+              plan_dependency: 'Pro',
+              verification_status: 'verified',
+            },
+          ],
+          candidate_plan: {
+            product_slug: 'synth-seq-surv',
+            plan_name: 'Starter',
+          },
+        }),
+      ],
+      [
+        'inv-red',
+        evaluateIntegrationCompatibility({
+          source_tool_name: 'Synthetic Sequencer Redundant',
+          source_product_slug: 'synth-seq-red',
+          requirements: [],
+          published_integrations: [],
+        }),
+      ],
+      [
+        'inv-crm-dep',
+        evaluateIntegrationCompatibility({
+          source_tool_name: 'Synthetic CRM Dependent',
+          source_product_slug: 'synth-crm-dependent',
+          requirements: [reqs[2]!], // req-crm-lead: targets Synthetic Unverified Dialer
+          published_integrations: [
+            {
+              product_slug: 'synth-crm-dependent',
+              target_name: 'Synthetic Unverified Dialer',
+              integration_type: 'native',
+              verification_status: 'verified',
+            },
+          ],
+        }),
+      ],
+    ]);
+
+    const resolution = resolveStackActions({
+      business_context: audit.business_context,
+      normalized_inventory: audit.normalized_inventory,
+      requirements: reqs,
+      capability_coverage: audit.capability_coverage,
+      overlaps: audit.overlaps,
+      candidate_evaluations: audit.candidate_evaluations,
+      ranked_candidates: audit.ranked_candidates,
+      budget: input.budget,
+      integration_compatibility_by_inventory_id: scopedIntMap,
+    });
+
+    const result = generateOptimizationRoadmap({
+      audit,
+      action_resolution: resolution,
+      requirements: reqs,
+      budget: input.budget,
+      integration_compatibility_by_inventory_id: scopedIntMap,
+    });
+
+    const byId = new Map(result.ordered_actions.map((n) => [n.id, n]));
+    const cfgSurv = byId.get('act-configure-inv-surv')!;
+    const consolRed = byId.get('act-consolidate-inv-red')!;
+    expect(consolRed.prerequisites).toContain(cfgSurv.id);
+    expect(cfgSurv.dependents).toContain(consolRed.id);
+    expect(cfgSurv.sequence).toBeLessThan(consolRed.sequence);
+
+    // Dependent CRM keep/integration is blocked by unverified user-reported dialer investigation
+    const invDialer = byId.get('act-investigate-inv-user-dialer')!;
+    const crmKeep = byId.get('act-keep-inv-crm-dep')!;
+    expect(invDialer.horizon).toBe('immediate');
+    expect(crmKeep.prerequisites).toContain(invDialer.id);
+    expect(crmKeep.verification_blockers.is_blocked).toBe(true);
+    expect(crmKeep.verification_blockers.blocking_investigation_ids).toContain(invDialer.id);
+    expect(crmKeep.horizon).toBe('near_term'); // Escalated out of immediate because investigation blocks it
+    expect(invDialer.sequence).toBeLessThan(crmKeep.sequence);
+
+    // Unverified dialer also recorded as explicit UnresolvedQuestion
+    expect(result.unresolved_questions.some((q) => q.subject === 'Synthetic Unverified Dialer')).toBe(true);
+  });
+
+  it('orders replacement savings before a budget-headroom-dependent addition', () => {
+    setupCatalogueMocks({
+      products: [
+        {
+          slug: 'synth-bloated-crm',
+          name: 'Synthetic Bloated CRM',
+          category: 'CRM and Revenue Operations',
+          description: 'Over budget CRM',
+          primary_use_cases: ['Pipeline management'],
+          target_customer_segments: ['Seed'],
+        },
+        {
+          slug: 'synth-lean-crm',
+          name: 'Synthetic Lean CRM',
+          category: 'CRM and Revenue Operations',
+          description: 'Affordable CRM',
+          primary_use_cases: ['Pipeline management'],
+          target_customer_segments: ['Seed'],
+        },
+        {
+          slug: 'synth-add-bi',
+          name: 'Synthetic Add BI',
+          category: 'Analytics and Attribution',
+          description: 'BI platform',
+          primary_use_cases: ['Revenue attribution'],
+          target_customer_segments: ['Seed'],
+        },
+      ],
+      plans: [
+        { product_slug: 'synth-bloated-crm', plan_name: 'Ent', listed_price: 900, currency: 'USD', billing_interval: 'Monthly', billing_basis: 'Flat', annual_commitment: false },
+        { product_slug: 'synth-lean-crm', plan_name: 'Growth', listed_price: 200, currency: 'USD', billing_interval: 'Monthly', billing_basis: 'Flat', annual_commitment: false },
+        { product_slug: 'synth-add-bi', plan_name: 'Base', listed_price: 300, currency: 'USD', billing_interval: 'Monthly', billing_basis: 'Flat', annual_commitment: false },
+      ],
+    });
+
+    const tightBudget: BudgetConstraints = {
+      ...BASE_BUDGET,
+      max_recurring_budget: 600,
+    };
+
+    const input: StackAuditInput = {
+      business_context: BASE_CONTEXT,
+      existing_stack: [
+        {
+          id: 'inv-bloated',
+          source: 'published_catalogue',
+          product_slug: 'synth-bloated-crm',
+          product_name: 'Synthetic Bloated CRM',
+          category: 'CRM and Revenue Operations',
+          current_plan: 'Ent',
+          recurring_cost: 900,
+          currency: 'USD',
+          billing_interval: 'month',
+          billing_basis: 'flat',
+          user_reported_capabilities: [],
+          user_reported_integrations: [],
+          status: 'essential',
+        },
+      ],
+      requirements: [
+        { id: 'req-crm', capability: 'Pipeline management', category: 'CRM and Revenue Operations', priority: 'mandatory', source: 'user_defined' },
+        { id: 'req-bi', capability: 'Revenue attribution', category: 'Analytics and Attribution', priority: 'important', source: 'user_defined' },
+      ],
+      budget: tightBudget,
+    };
+
+    const audit = runDeterministicAudit(input);
+    const resolution = resolveStackActions({
+      business_context: audit.business_context,
+      normalized_inventory: audit.normalized_inventory,
+      requirements: input.requirements,
+      capability_coverage: audit.capability_coverage,
+      overlaps: audit.overlaps,
+      candidate_evaluations: audit.candidate_evaluations,
+      ranked_candidates: audit.ranked_candidates,
+      budget: tightBudget,
+    });
+
+    const result = generateOptimizationRoadmap({
+      audit,
+      action_resolution: resolution,
+      requirements: input.requirements,
+      budget: tightBudget,
+    });
+
+    const byId = new Map(result.ordered_actions.map((n) => [n.id, n]));
+    const repNode = byId.get('act-replace-inv-bloated')!;
+    const addNode = byId.get('act-add-synth-add-bi')!;
+    // Without replacement savings (900 + 300 = 1200 > 600), addition cannot fit budget; after replacement (200 + 300 = 500 <= 600), it fits
+    expect(addNode.prerequisites).toContain(repNode.id);
+    expect(repNode.horizon).toBe('long_term');
+    expect(addNode.horizon).toBe('long_term'); // Monotonicity preserves dependency horizon
+    expect(repNode.sequence).toBeLessThan(addNode.sequence);
+  });
+
+  it('detects circular dependencies, deduplicates conflicting actions, and warns on missing integration targets without fabricating edges', () => {
+    setupCatalogueMocks({ products: [], plans: [], integrations: [] });
+
+    const input: StackAuditInput = {
+      business_context: BASE_CONTEXT,
+      existing_stack: [
+        {
+          id: 'inv-alpha',
+          source: 'user_reported',
+          product_slug: null,
+          product_name: 'Synthetic Tool Alpha',
+          category: 'CRM and Revenue Operations',
+          recurring_cost: 50,
+          currency: 'USD',
+          billing_interval: 'month',
+          billing_basis: 'flat',
+          user_reported_capabilities: ['CRM sync'],
+          user_reported_integrations: [],
+          status: 'essential',
+        },
+        {
+          id: 'inv-beta',
+          source: 'user_reported',
+          product_slug: null,
+          product_name: 'Synthetic Tool Beta',
+          category: 'Sales Engagement and Outbound',
+          recurring_cost: 50,
+          currency: 'USD',
+          billing_interval: 'month',
+          billing_basis: 'flat',
+          user_reported_capabilities: ['Outbound cadences'],
+          user_reported_integrations: [],
+          status: 'essential',
+        },
+      ],
+      requirements: [
+        {
+          id: 'req-crm',
+          capability: 'CRM sync',
+          category: 'CRM and Revenue Operations',
+          priority: 'mandatory',
+          source: 'user_defined',
+          required_integration: {
+            target_tool_name: 'Synthetic Tool Beta',
+            acceptable_mechanisms: ['native'],
+          },
+        },
+        {
+          id: 'req-out',
+          capability: 'Outbound cadences',
+          category: 'Sales Engagement and Outbound',
+          priority: 'mandatory',
+          source: 'user_defined',
+          required_integration: {
+            target_tool_name: 'Synthetic Tool Alpha',
+            acceptable_mechanisms: ['native'],
+          },
+        },
+      ],
+      budget: BASE_BUDGET,
+    };
+
+    const audit = runDeterministicAudit(input);
+    const resolution = resolveStackActions({
+      business_context: audit.business_context,
+      normalized_inventory: audit.normalized_inventory,
+      requirements: input.requirements,
+      capability_coverage: audit.capability_coverage,
+      overlaps: audit.overlaps,
+      candidate_evaluations: audit.candidate_evaluations,
+      ranked_candidates: audit.ranked_candidates,
+      budget: input.budget,
+    });
+
+    // Inject a duplicate action ID to also verify deduplication & conflict warning handling
+    const result = generateOptimizationRoadmap({
+      audit,
+      action_resolution: {
+        ...resolution,
+        decisions: [...resolution.decisions, resolution.decisions[0]!],
+      },
+      requirements: input.requirements,
+      budget: input.budget,
+    });
+
+    expect(result.ordered_actions.length).toBe(2);
+    expect(result.dependency_warnings.some((w) => w.includes('Circular dependency'))).toBe(true);
+    expect(result.dependency_warnings.some((w) => w.includes('Duplicate resolved action ID'))).toBe(true);
+    expect(result.ordered_actions.every((n) => n.verification_blockers.is_blocked)).toBe(true);
+    expect(result.ordered_actions.some((n) => n.dependency_uncertainty.length > 0)).toBe(true);
+
+    // Missing integration target warning without fabricated edge
+    const singleMissingInput: StackAuditInput = {
+      business_context: BASE_CONTEXT,
+      existing_stack: [
+        {
+          id: 'inv-alpha',
+          source: 'user_reported',
+          product_slug: null,
+          product_name: 'Synthetic Tool Alpha',
+          category: 'CRM and Revenue Operations',
+          recurring_cost: 50,
+          currency: 'USD',
+          billing_interval: 'month',
+          billing_basis: 'flat',
+          user_reported_capabilities: ['CRM sync'],
+          user_reported_integrations: [],
+          status: 'essential',
+        },
+      ],
+      requirements: [
+        {
+          id: 'req-ext',
+          capability: 'CRM sync',
+          category: 'CRM and Revenue Operations',
+          priority: 'mandatory',
+          source: 'user_defined',
+          required_integration: {
+            target_tool_name: 'Unprovisioned External Warehouse',
+            acceptable_mechanisms: ['native'],
+          },
+        },
+      ],
+      budget: BASE_BUDGET,
+    };
+    const missAudit = runDeterministicAudit(singleMissingInput);
+    const missRes = resolveStackActions({
+      business_context: missAudit.business_context,
+      normalized_inventory: missAudit.normalized_inventory,
+      requirements: singleMissingInput.requirements,
+      capability_coverage: missAudit.capability_coverage,
+      overlaps: missAudit.overlaps,
+      candidate_evaluations: missAudit.candidate_evaluations,
+      ranked_candidates: missAudit.ranked_candidates,
+      budget: singleMissingInput.budget,
+    });
+    const missRoadmap = generateOptimizationRoadmap({
+      audit: missAudit,
+      action_resolution: missRes,
+      requirements: singleMissingInput.requirements,
+      budget: singleMissingInput.budget,
+    });
+    expect(missRoadmap.ordered_actions[0]?.prerequisites).toEqual([]);
+    expect(
+      missRoadmap.dependency_warnings.some((w) => w.includes('Unprovisioned External Warehouse'))
+    ).toBe(true);
+  });
+
+  it('includes strictly evidence-backed alternatives when eligible and returns empty alternatives when none exist', () => {
+    setupCatalogueMocks({
+      products: [
+        {
+          slug: 'synth-primary-global',
+          name: 'Synthetic Primary Global',
+          category: 'Analytics and Attribution',
+          description: 'Primary analytics (USD/unknown INR)',
+          primary_use_cases: ['Attribution modeling'],
+          target_customer_segments: ['Seed'],
+        },
+        {
+          slug: 'synth-alt-india',
+          name: 'Synthetic Alt India',
+          category: 'Analytics and Attribution',
+          description: 'Alternative with confirmed India billing and lower USD price',
+          primary_use_cases: ['Attribution modeling'],
+          target_customer_segments: ['Enterprise'], // Lower stage suitability score -> runner-up
+        },
+        {
+          slug: 'synth-ineligible-fail',
+          name: 'Synthetic Ineligible Fail',
+          category: 'Analytics and Attribution',
+          description: 'Over budget tool',
+          primary_use_cases: ['Attribution modeling'],
+          target_customer_segments: ['Seed'],
+        },
+      ],
+      plans: [
+        {
+          product_slug: 'synth-primary-global',
+          plan_name: 'Standard',
+          listed_price: 400,
+          currency: 'USD',
+          billing_interval: 'Monthly',
+          billing_basis: 'Flat',
+          usage_limits: '10,000 events',
+          annual_commitment: false,
+        },
+        {
+          product_slug: 'synth-primary-global',
+          plan_name: 'Scale',
+          listed_price: 700,
+          currency: 'USD',
+          billing_interval: 'Monthly',
+          billing_basis: 'Flat',
+          usage_limits: '100,000 events',
+          annual_commitment: false,
+        },
+        {
+          product_slug: 'synth-alt-india',
+          plan_name: 'Growth',
+          listed_price: 250,
+          currency: 'USD',
+          billing_interval: 'Monthly',
+          billing_basis: 'Flat',
+          annual_commitment: false,
+        },
+        {
+          product_slug: 'synth-ineligible-fail',
+          plan_name: 'Enterprise',
+          listed_price: 5000,
+          currency: 'USD',
+          billing_interval: 'Monthly',
+          billing_basis: 'Flat',
+          annual_commitment: false,
+        },
+      ],
+      india: [
+        {
+          product_slug: 'synth-primary-global',
+          inr_billing_status: 'not_supported',
+          gst_invoice_status: 'not_supported',
+        },
+        {
+          product_slug: 'synth-alt-india',
+          inr_billing_status: 'confirmed',
+          gst_invoice_status: 'confirmed',
+        },
+        {
+          product_slug: 'synth-ineligible-fail',
+          inr_billing_status: 'confirmed',
+          gst_invoice_status: 'confirmed',
+        },
+      ],
+    });
+
+    const multiInput: StackAuditInput = {
+      business_context: BASE_CONTEXT,
+      existing_stack: [],
+      requirements: [
+        { id: 'req-attr', capability: 'Attribution modeling', category: 'Analytics and Attribution', priority: 'mandatory', source: 'user_defined' },
+      ],
+      budget: BASE_BUDGET,
+    };
+
+    const audit = runDeterministicAudit(multiInput);
+    const resolution = resolveStackActions({
+      business_context: audit.business_context,
+      normalized_inventory: audit.normalized_inventory,
+      requirements: multiInput.requirements,
+      capability_coverage: audit.capability_coverage,
+      overlaps: audit.overlaps,
+      candidate_evaluations: audit.candidate_evaluations,
+      ranked_candidates: audit.ranked_candidates,
+      budget: multiInput.budget,
+    });
+
+    const result = generateOptimizationRoadmap({
+      audit,
+      action_resolution: resolution,
+      requirements: multiInput.requirements,
+      budget: multiInput.budget,
+    });
+
+    expect(result.alternatives.some((a) => a.alternative_kind === 'candidate_product' && a.proposed_action.recommended_product_slug === 'synth-alt-india')).toBe(true);
+    expect(result.alternatives.some((a) => a.alternative_kind === 'plan_tier' && a.proposed_action.recommended_plan_name === 'Scale')).toBe(true);
+    // Hard-constraint-failing candidate must NEVER be elevated as an eligible alternative
+    expect(result.alternatives.some((a) => a.proposed_action.recommended_product_slug === 'synth-ineligible-fail')).toBe(false);
+
+    vi.restoreAllMocks();
+
+    // Now test restraint when ONLY ONE eligible candidate & plan exists
+    setupCatalogueMocks({
+      products: [
+        {
+          slug: 'synth-only-option',
+          name: 'Synthetic Only Option',
+          category: 'Analytics and Attribution',
+          description: 'Sole eligible tool',
+          primary_use_cases: ['Attribution modeling'],
+          target_customer_segments: ['Seed'],
+        },
+      ],
+      plans: [
+        { product_slug: 'synth-only-option', plan_name: 'Core', listed_price: 200, currency: 'USD', billing_interval: 'Monthly', billing_basis: 'Flat', annual_commitment: false },
+      ],
+    });
+    const soleAudit = runDeterministicAudit(multiInput);
+    const soleRes = resolveStackActions({
+      business_context: soleAudit.business_context,
+      normalized_inventory: soleAudit.normalized_inventory,
+      requirements: multiInput.requirements,
+      capability_coverage: soleAudit.capability_coverage,
+      overlaps: soleAudit.overlaps,
+      candidate_evaluations: soleAudit.candidate_evaluations,
+      ranked_candidates: soleAudit.ranked_candidates,
+      budget: multiInput.budget,
+    });
+    const soleRoadmap = generateOptimizationRoadmap({
+      audit: soleAudit,
+      action_resolution: soleRes,
+      requirements: multiInput.requirements,
+      budget: multiInput.budget,
+    });
+    expect(soleRoadmap.alternatives).toEqual([]);
+    expect(soleRoadmap.alternative_actions).toEqual([]);
+  });
+
+  it('produces identical results regardless of input ordering (permutation invariance)', () => {
+    setupCatalogueMocks({
+      products: [
+        {
+          slug: 'synth-crm-a',
+          name: 'Synthetic CRM A',
+          category: 'CRM and Revenue Operations',
+          description: 'CRM A',
+          primary_use_cases: ['Pipeline management'],
+          target_customer_segments: ['Seed'],
+        },
+        {
+          slug: 'synth-bi-b',
+          name: 'Synthetic BI B',
+          category: 'Analytics and Attribution',
+          description: 'BI B',
+          primary_use_cases: ['Funnel tracking'],
+          target_customer_segments: ['Seed'],
+        },
+      ],
+      plans: [
+        { product_slug: 'synth-crm-a', plan_name: 'Base', listed_price: 150, currency: 'USD', billing_interval: 'Monthly', billing_basis: 'Flat', annual_commitment: false },
+        { product_slug: 'synth-bi-b', plan_name: 'Pro', listed_price: 200, currency: 'USD', billing_interval: 'Monthly', billing_basis: 'Flat', annual_commitment: false },
+      ],
+    });
+
+    const stack = [
+      {
+        id: 'inv-1',
+        source: 'published_catalogue' as const,
+        product_slug: 'synth-crm-a',
+        product_name: 'Synthetic CRM A',
+        category: 'CRM and Revenue Operations' as const,
+        current_plan: 'Base',
+        recurring_cost: 150,
+        currency: 'USD',
+        billing_interval: 'month' as const,
+        billing_basis: 'flat' as const,
+        user_reported_capabilities: [],
+        user_reported_integrations: [],
+        status: 'essential' as const,
+      },
+      {
+        id: 'inv-2',
+        source: 'user_reported' as const,
+        product_slug: null,
+        product_name: 'Synthetic Custom Scraper',
+        category: 'Prospecting and Enrichment' as const,
+        recurring_cost: 50,
+        currency: 'USD',
+        billing_interval: 'month' as const,
+        billing_basis: 'flat' as const,
+        user_reported_capabilities: ['Domain enrichment'],
+        user_reported_integrations: [],
+        status: 'optional' as const,
+      },
+    ];
+
+    const reqs = [
+      { id: 'req-1', capability: 'Pipeline management', category: 'CRM and Revenue Operations' as const, priority: 'mandatory' as const, source: 'user_defined' as const },
+      { id: 'req-2', capability: 'Funnel tracking', category: 'Analytics and Attribution' as const, priority: 'important' as const, source: 'user_defined' as const },
+      { id: 'req-3', capability: 'Domain enrichment', category: 'Prospecting and Enrichment' as const, priority: 'important' as const, source: 'user_defined' as const },
+    ];
+
+    const auditA = runDeterministicAudit({ business_context: BASE_CONTEXT, existing_stack: stack, requirements: reqs, budget: BASE_BUDGET });
+    const resA = resolveStackActions({
+      business_context: auditA.business_context,
+      normalized_inventory: auditA.normalized_inventory,
+      requirements: reqs,
+      capability_coverage: auditA.capability_coverage,
+      overlaps: auditA.overlaps,
+      candidate_evaluations: auditA.candidate_evaluations,
+      ranked_candidates: auditA.ranked_candidates,
+      budget: BASE_BUDGET,
+    });
+    const roadA = generateOptimizationRoadmap({
+      audit: auditA,
+      action_resolution: resA,
+      requirements: reqs,
+      budget: BASE_BUDGET,
+    });
+
+    const auditB = runDeterministicAudit({ business_context: BASE_CONTEXT, existing_stack: [...stack].reverse(), requirements: [...reqs].reverse(), budget: BASE_BUDGET });
+    const resB = resolveStackActions({
+      business_context: auditB.business_context,
+      normalized_inventory: auditB.normalized_inventory,
+      requirements: [...reqs].reverse(),
+      capability_coverage: auditB.capability_coverage,
+      overlaps: auditB.overlaps,
+      candidate_evaluations: [...auditB.candidate_evaluations].reverse(),
+      ranked_candidates: [...auditB.ranked_candidates].reverse(),
+      budget: BASE_BUDGET,
+    });
+    const roadB = generateOptimizationRoadmap({
+      audit: auditB,
+      action_resolution: { ...resB, decisions: [...resB.decisions].reverse() },
+      requirements: [...reqs].reverse(),
+      budget: BASE_BUDGET,
+    });
+
+    expect(JSON.stringify(roadA)).toBe(JSON.stringify(roadB));
+  });
+
+  it('validates all 20 synthetic audit scenarios cleanly against empty public catalogue without fabricating products', () => {
+    setupCatalogueMocks({ products: [], plans: [], integrations: [] });
+    expect(ALL_SYNTHETIC_AUDIT_SCENARIOS.length).toBe(20);
+
+    for (const scenario of ALL_SYNTHETIC_AUDIT_SCENARIOS) {
+      const audit = runDeterministicAudit(scenario.input);
+      const resolution = resolveStackActions({
+        business_context: audit.business_context,
+        normalized_inventory: audit.normalized_inventory,
+        requirements: scenario.input.requirements,
+        capability_coverage: audit.capability_coverage,
+        overlaps: audit.overlaps,
+        candidate_evaluations: audit.candidate_evaluations,
+        ranked_candidates: audit.ranked_candidates,
+        budget: scenario.input.budget,
+      });
+
+      const roadmapResult = generateOptimizationRoadmap({
+        audit,
+        action_resolution: resolution,
+        requirements: scenario.input.requirements,
+        budget: scenario.input.budget,
+      });
+
+      expect(() => StackOptimizationRoadmapResultSchema.parse(roadmapResult)).not.toThrow();
+      expect(() => OptimizationRoadmapSchema.parse(roadmapResult.roadmap)).not.toThrow();
+      // Empty catalogue must produce zero fabricated product additions/replacements and zero ungrounded alternatives
+      expect(roadmapResult.alternatives).toEqual([]);
+      for (const node of roadmapResult.ordered_actions) {
+        expect(node.action_item.action).not.toBe('add');
+        expect(node.action_item.action).not.toBe('replace');
+      }
+    }
+  });
+
+  it('surfaces symmetric consolidation_direction alternative when both overlap tools preserve requirements and suppresses contradictory same-inventory actions', () => {
+    setupCatalogueMocks({
+      products: [
+        {
+          slug: 'synth-out-a',
+          name: 'Synthetic Outbound A',
+          category: 'Sales Engagement and Outbound',
+          description: 'Sequencer A',
+          primary_use_cases: ['Email sequencing', 'Inbox warmup'],
+          target_customer_segments: ['Seed'],
+        },
+        {
+          slug: 'synth-out-b',
+          name: 'Synthetic Outbound B',
+          category: 'Sales Engagement and Outbound',
+          description: 'Sequencer B (full parity)',
+          primary_use_cases: ['Email sequencing', 'Inbox warmup'],
+          target_customer_segments: ['Seed'],
+        },
+      ],
+      plans: [
+        { product_slug: 'synth-out-a', plan_name: 'Pro', listed_price: 200, currency: 'USD', billing_interval: 'Monthly', billing_basis: 'Flat', annual_commitment: false },
+        { product_slug: 'synth-out-b', plan_name: 'Growth', listed_price: 120, currency: 'USD', billing_interval: 'Monthly', billing_basis: 'Flat', annual_commitment: false },
+      ],
+    });
+
+    const input: StackAuditInput = {
+      business_context: BASE_CONTEXT,
+      existing_stack: [
+        {
+          id: 'inv-out-a',
+          source: 'published_catalogue',
+          product_slug: 'synth-out-a',
+          product_name: 'Synthetic Outbound A',
+          category: 'Sales Engagement and Outbound',
+          current_plan: 'Pro',
+          recurring_cost: 200,
+          currency: 'USD',
+          billing_interval: 'month',
+          billing_basis: 'flat',
+          user_reported_capabilities: [],
+          user_reported_integrations: [],
+          status: 'essential', // essential wins primary survivor rank over optional B
+        },
+        {
+          id: 'inv-out-b',
+          source: 'published_catalogue',
+          product_slug: 'synth-out-b',
+          product_name: 'Synthetic Outbound B',
+          category: 'Sales Engagement and Outbound',
+          current_plan: 'Growth',
+          recurring_cost: 120,
+          currency: 'USD',
+          billing_interval: 'month',
+          billing_basis: 'flat',
+          user_reported_capabilities: [],
+          user_reported_integrations: [],
+          status: 'optional',
+        },
+      ],
+      requirements: [
+        { id: 'req-seq', capability: 'Email sequencing', category: 'Sales Engagement and Outbound', priority: 'mandatory', source: 'user_defined' },
+        { id: 'req-warm', capability: 'Inbox warmup', category: 'Sales Engagement and Outbound', priority: 'important', source: 'user_defined' },
+      ],
+      budget: BASE_BUDGET,
+    };
+
+    const audit = runDeterministicAudit(input);
+    const resolution = resolveStackActions({
+      business_context: audit.business_context,
+      normalized_inventory: audit.normalized_inventory,
+      requirements: input.requirements,
+      capability_coverage: audit.capability_coverage,
+      overlaps: audit.overlaps,
+      candidate_evaluations: audit.candidate_evaluations,
+      ranked_candidates: audit.ranked_candidates,
+      budget: input.budget,
+    });
+
+    // Inject a synthetic conflicting action for inv-out-a alongside keep to assert deduplication/conflict prevention
+    const conflictingAction = {
+      ...resolution.decisions[0]!.action_item,
+      id: 'act-replace-inv-out-a-conflict',
+      action: 'replace' as const,
+      target_inventory_id: 'inv-out-a',
+      rationale: 'Synthetic contradictory action test guard.',
+    };
+    const result = generateOptimizationRoadmap({
+      audit,
+      action_resolution: {
+        ...resolution,
+        decisions: [
+          ...resolution.decisions,
+          {
+            action_item: conflictingAction,
+            decision_rule_id: 'ACT_REPLACE_WITH_VERIFIED_ALTERNATIVE',
+            affected_requirement_ids: ['req-seq'],
+            evidence_references: ['synthetic:conflict'],
+          },
+        ],
+      },
+      requirements: input.requirements,
+      budget: input.budget,
+    });
+
+    // Contradictory secondary action on inv-out-a must be suppressed and disclosed
+    expect(result.ordered_actions.length).toBe(2);
+    expect(result.dependency_warnings.some((w) => w.includes('Conflicting primary actions'))).toBe(true);
+
+    // Symmetric consolidation reversal alternative should be present (retaining cheaper Outbound B saves 80 USD/mo extra)
+    const dirAlt = result.alternatives.find((a) => a.alternative_kind === 'consolidation_direction');
+    expect(dirAlt).toBeDefined();
+    expect(dirAlt?.proposed_action.recommended_product_slug).toBe('synth-out-b');
+    expect(dirAlt?.trade_offs.some((t) => t.includes('80 USD/mo'))).toBe(true);
+  });
+});

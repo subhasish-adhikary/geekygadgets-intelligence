@@ -154,7 +154,7 @@ function mapRequirementPriorityToHorizon(priority: RequirementPriority): Roadmap
   }
 }
 
-function getBudgetMultiplier(flexibility: BudgetConstraints['budget_flexibility']): number {
+export function getBudgetMultiplier(flexibility: BudgetConstraints['budget_flexibility']): number {
   switch (flexibility) {
     case 'strict':
       return 1.0;
@@ -167,7 +167,7 @@ function getBudgetMultiplier(flexibility: BudgetConstraints['budget_flexibility'
   }
 }
 
-function capabilityMatchesProduct(reqCapability: string, productCapabilities: readonly string[]): boolean {
+export function capabilityMatchesProduct(reqCapability: string, productCapabilities: readonly string[]): boolean {
   const reqNorm = normalizeCapabilityToken(reqCapability);
   if (!reqNorm || productCapabilities.length === 0) return false;
   const reqWords = reqNorm.split(' ').filter((w) => w.length > 2);
@@ -182,7 +182,7 @@ function capabilityMatchesProduct(reqCapability: string, productCapabilities: re
   });
 }
 
-function isWithinSingleBudgetCeiling(
+export function isWithinSingleBudgetCeiling(
   pricing: EvaluatedPricingItem,
   budget: BudgetConstraints,
   fxRates: readonly ExplicitFxRate[] = [],
@@ -326,12 +326,33 @@ function selectOverlapSurvivor(
 // 3. Shared Lowest-Cost Eligible Plan Selector & Alternative Finder
 // =============================================================================
 
-interface EvaluatedPlanCandidate {
+export interface EvaluatedPlanCandidate {
   plan: PublicPricingPlan;
   pricing: EvaluatedPricingItem;
   integrationReport: IntegrationCompatibilityReport;
   comparableMonthlyAmount: number | null;
   incomparableReason: string | null;
+}
+
+export type RejectedPlanCategory =
+  | 'excluded_current_plan'
+  | 'integration_incompatible_or_unverified'
+  | 'annual_commitment_disallowed'
+  | 'over_budget_ceiling'
+  | 'cumulative_budget_exceeded';
+
+export interface RejectedPlanEvaluation {
+  plan: PublicPricingPlan;
+  rejection_category: RejectedPlanCategory;
+  reason: string;
+}
+
+export interface EvaluatedAllPlansResult {
+  comparablePassing: EvaluatedPlanCandidate[];
+  incomparableOrUnverified: EvaluatedPlanCandidate[];
+  rejectedPlans: RejectedPlanEvaluation[];
+  integrationEligibleCount: number;
+  hardRejectedCount: number;
 }
 
 export interface PlanSelectionResult {
@@ -346,7 +367,7 @@ export interface PlanSelectionResult {
   limitations: string[];
 }
 
-function selectLowestCostEligiblePlan(params: {
+export function evaluateAllPlansForProduct(params: {
   product: PublicProduct;
   plans: readonly PublicPricingPlan[];
   targetReqs: readonly ExtendedIntegrationRequirement[];
@@ -358,7 +379,7 @@ function selectLowestCostEligiblePlan(params: {
   excludePlanName?: string | null;
   baseMonthlyRetainedSpend?: number | null;
   baseSpendComparable?: boolean;
-}): PlanSelectionResult {
+}): EvaluatedAllPlansResult {
   const {
     product,
     plans,
@@ -382,6 +403,7 @@ function selectLowestCostEligiblePlan(params: {
 
   const comparablePassing: EvaluatedPlanCandidate[] = [];
   const incomparableOrUnverified: EvaluatedPlanCandidate[] = [];
+  const rejectedPlans: RejectedPlanEvaluation[] = [];
   let integrationEligibleCount = 0;
   let hardRejectedCount = 0;
 
@@ -390,6 +412,11 @@ function selectLowestCostEligiblePlan(params: {
 
   for (const planOption of sortedPlans) {
     if (excludePlanName && planOption.plan_name.toLowerCase() === excludePlanName.toLowerCase()) {
+      rejectedPlans.push({
+        plan: planOption,
+        rejection_category: 'excluded_current_plan',
+        reason: `Plan "${planOption.plan_name}" is the existing current plan.`,
+      });
       continue;
     }
 
@@ -408,6 +435,11 @@ function selectLowestCostEligiblePlan(params: {
       planIntReport.hard_constraint_outcome === 'fail' ||
       planIntReport.hard_constraint_outcome === 'requires_verification'
     ) {
+      rejectedPlans.push({
+        plan: planOption,
+        rejection_category: 'integration_incompatible_or_unverified',
+        reason: planIntReport.hard_constraint_rationale,
+      });
       continue;
     }
 
@@ -432,6 +464,11 @@ function selectLowestCostEligiblePlan(params: {
 
     if (planOption.annual_commitment === true && userMonthlyOnly) {
       hardRejectedCount++;
+      rejectedPlans.push({
+        plan: planOption,
+        rejection_category: 'annual_commitment_disallowed',
+        reason: `Plan "${planOption.plan_name}" requires annual commitment, conflicting with monthly-only commitment preference.`,
+      });
       continue;
     }
 
@@ -451,6 +488,11 @@ function selectLowestCostEligiblePlan(params: {
 
     if (singleBudgetCheck.outcome === 'fail') {
       hardRejectedCount++;
+      rejectedPlans.push({
+        plan: planOption,
+        rejection_category: 'over_budget_ceiling',
+        reason: singleBudgetCheck.reason,
+      });
       continue;
     }
 
@@ -517,6 +559,11 @@ function selectLowestCostEligiblePlan(params: {
       baseMonthlyRetainedSpend + comparableMonthlyAmount > maxAllowed
     ) {
       hardRejectedCount++;
+      rejectedPlans.push({
+        plan: planOption,
+        rejection_category: 'cumulative_budget_exceeded',
+        reason: `Retained spend (${Math.round(baseMonthlyRetainedSpend * 100) / 100} ${budgetCurrency}) plus plan "${planOption.plan_name}" (${Math.round(comparableMonthlyAmount * 100) / 100} ${budgetCurrency}) exceeds cumulative ceiling (${maxAllowed} ${budgetCurrency}).`,
+      });
       continue;
     }
 
@@ -529,15 +576,48 @@ function selectLowestCostEligiblePlan(params: {
     });
   }
 
+  // Sort passing plans strictly by lowest comparable recurring cost first; tie-break by plan_name
+  comparablePassing.sort((a, b) => {
+    const diff = (a.comparableMonthlyAmount ?? 0) - (b.comparableMonthlyAmount ?? 0);
+    if (diff !== 0) return diff;
+    return a.plan.plan_name.localeCompare(b.plan.plan_name);
+  });
+
+  return {
+    comparablePassing,
+    incomparableOrUnverified,
+    rejectedPlans,
+    integrationEligibleCount,
+    hardRejectedCount,
+  };
+}
+
+export function selectLowestCostEligiblePlan(params: {
+  product: PublicProduct;
+  plans: readonly PublicPricingPlan[];
+  targetReqs: readonly ExtendedIntegrationRequirement[];
+  publishedInts: ReturnType<typeof getPublishedIntegrations>;
+  budget: BudgetConstraints;
+  fxRates: readonly ExplicitFxRate[];
+  qtyCtx: PricingQuantityContext | null;
+  allowAnnualAmortization: boolean;
+  excludePlanName?: string | null;
+  baseMonthlyRetainedSpend?: number | null;
+  baseSpendComparable?: boolean;
+}): PlanSelectionResult {
+  const { product, plans, budget } = params;
+  const budgetCurrency = normalizeCurrencyCode(budget.currency) ?? 'USD';
+  const sortedPlans = [...plans].sort((a, b) => a.plan_name.localeCompare(b.plan_name));
+
+  const {
+    comparablePassing,
+    incomparableOrUnverified,
+    integrationEligibleCount,
+    hardRejectedCount,
+  } = evaluateAllPlansForProduct(params);
+
   // Case A: At least one plan has genuinely comparable verified pricing passing all constraints
   if (comparablePassing.length > 0) {
-    // Select lowest comparable recurring cost first; tie-break deterministically by plan_name ascending
-    comparablePassing.sort((a, b) => {
-      const diff = (a.comparableMonthlyAmount ?? 0) - (b.comparableMonthlyAmount ?? 0);
-      if (diff !== 0) return diff;
-      return a.plan.plan_name.localeCompare(b.plan.plan_name);
-    });
-
     const winner = comparablePassing[0]!;
     const limitations: string[] = [];
 
