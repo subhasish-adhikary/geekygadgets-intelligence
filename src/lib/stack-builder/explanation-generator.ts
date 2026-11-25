@@ -32,6 +32,7 @@ import {
 } from './integration-compatibility';
 import type { NormalizedInventoryItem } from './inventory-normalization';
 import {
+  aggregateRecurringCosts,
   evaluateInventoryItemPricing,
   evaluatePublishedPlanPricing,
   normalizeCurrencyCode,
@@ -81,8 +82,145 @@ export const ActionExplanationSchema = z.object({
 export type ActionExplanation = z.infer<typeof ActionExplanationSchema>;
 
 // =============================================================================
-// 2. Public Interfaces
+// 2. Public Interfaces & Cumulative Baseline Helper
 // =============================================================================
+
+export interface DecisionCumulativeBaseline {
+  comparable: boolean;
+  baseline_monthly_spend: number | null;
+  incomparable_reason: string | null;
+}
+
+/**
+ * Computes the comparable recurring monthly spend baseline of the remaining proposed
+ * stack excluding `target_decision` (i.e., excluding any incumbent cost being replaced
+ * or upgraded by `target_decision`, and excluding consolidated redundant tools while
+ * accounting for all other kept, upgraded, replaced, added, or investigated tools).
+ */
+export function computeCumulativeBaselineExcludingDecision(params: {
+  target_decision: ResolvedActionDecision;
+  all_decisions: readonly ResolvedActionDecision[];
+  item_pricing_by_action_id: ReadonlyMap<string, EvaluatedPricingItem | null>;
+  proposed_pricing_by_action_id: ReadonlyMap<string, EvaluatedPricingItem | null>;
+  budget_currency: string;
+  fx_rates: readonly ExplicitFxRate[];
+  allow_annual_to_monthly_amortization: boolean;
+  also_exclude_inventory_id?: string | null;
+}): DecisionCumulativeBaseline {
+  const {
+    target_decision,
+    all_decisions,
+    item_pricing_by_action_id,
+    proposed_pricing_by_action_id,
+    budget_currency,
+    fx_rates,
+    allow_annual_to_monthly_amortization,
+    also_exclude_inventory_id = null,
+  } = params;
+
+  const targetCurrency = normalizeCurrencyCode(budget_currency) ?? 'USD';
+  const otherItems: EvaluatedPricingItem[] = [];
+  let missingPricingItem = false;
+
+  for (const other of all_decisions) {
+    if (other.action_item.id === target_decision.action_item.id) continue;
+    if (
+      also_exclude_inventory_id &&
+      other.action_item.target_inventory_id === also_exclude_inventory_id
+    ) {
+      continue;
+    }
+
+    const otherAct = other.action_item;
+    if (otherAct.action === 'consolidate') {
+      continue; // Redundant tool removed from proposed stack
+    }
+
+    if (otherAct.action === 'add' || otherAct.action === 'replace') {
+      const prop = proposed_pricing_by_action_id.get(otherAct.id) ?? null;
+      if (prop) {
+        otherItems.push(prop);
+      } else {
+        missingPricingItem = true;
+      }
+      continue;
+    }
+
+    if (other.decision_rule_id === 'ACT_CONFIGURE_PLAN_UPGRADE') {
+      const upgraded =
+        proposed_pricing_by_action_id.get(otherAct.id) ??
+        item_pricing_by_action_id.get(otherAct.id) ??
+        null;
+      if (upgraded) {
+        otherItems.push(upgraded);
+      } else {
+        missingPricingItem = true;
+      }
+      continue;
+    }
+
+    const itemP = item_pricing_by_action_id.get(otherAct.id) ?? null;
+    if (itemP) {
+      otherItems.push(itemP);
+    } else if (otherAct.target_inventory_id) {
+      missingPricingItem = true;
+    }
+  }
+
+  if (missingPricingItem) {
+    return {
+      comparable: false,
+      baseline_monthly_spend: null,
+      incomparable_reason:
+        'One or more remaining stack items lack evaluated pricing data required for cumulative budget comparison.',
+    };
+  }
+
+  if (otherItems.length === 0) {
+    return {
+      comparable: true,
+      baseline_monthly_spend: 0,
+      incomparable_reason: null,
+    };
+  }
+
+  const agg = aggregateRecurringCosts(otherItems, {
+    target_currency: targetCurrency,
+    target_interval: 'month',
+    fx_rates,
+    allow_annual_to_monthly_amortization,
+  });
+
+  if (agg.is_complete && agg.comparable_total !== null) {
+    return {
+      comparable: true,
+      baseline_monthly_spend: agg.comparable_total,
+      incomparable_reason: null,
+    };
+  }
+
+  const reasons: string[] = [...agg.limitations];
+  if (!agg.currency_comparable && reasons.length === 0) {
+    reasons.push(
+      `Mixed currencies (${agg.mixed_currencies.join(', ')}) lack explicit sourced FX conversion to ${targetCurrency}.`
+    );
+  }
+  if (!agg.interval_comparable && reasons.length === 0) {
+    reasons.push(
+      `Non-comparable billing intervals (${agg.mixed_intervals.join(', ')}) against monthly ${targetCurrency} ceiling.`
+    );
+  }
+  if (agg.unpriced_tool_count > 0 && reasons.length === 0) {
+    reasons.push(`${agg.unpriced_tool_count} tool(s) have unpriced or unverified recurring cost.`);
+  }
+
+  return {
+    comparable: false,
+    baseline_monthly_spend: null,
+    incomparable_reason:
+      reasons.join(' ') || `Remaining stack spend cannot be quantified cleanly in ${targetCurrency}.`,
+  };
+}
 
 export interface ActionExplanationContext {
   decision: ResolvedActionDecision;
@@ -100,6 +238,7 @@ export interface ActionExplanationContext {
   excluded_candidate_slugs?: ReadonlySet<string>;
   base_monthly_retained_spend?: number | null;
   base_spend_comparable?: boolean;
+  base_incomparable_reason?: string | null;
 }
 
 export interface BatchExplanationParams {
@@ -448,6 +587,7 @@ function collectRejectedAlternatives(params: {
   excludedCandidateSlugs: ReadonlySet<string>;
   baseMonthlyRetainedSpend: number | null;
   baseSpendComparable: boolean;
+  baseIncomparableReason: string | null;
 }): RejectedAlternative[] {
   const {
     decision,
@@ -462,6 +602,7 @@ function collectRejectedAlternatives(params: {
     excludedCandidateSlugs,
     baseMonthlyRetainedSpend,
     baseSpendComparable,
+    baseIncomparableReason,
   } = params;
 
   const { action_item: act, decision_rule_id: ruleId, affected_requirement_ids: affectedReqIds } = decision;
@@ -489,6 +630,11 @@ function collectRejectedAlternatives(params: {
       rejections.push(entry);
     }
   };
+
+  const applyCumulativeCheck =
+    act.action === 'add' ||
+    act.action === 'replace' ||
+    ruleId === 'ACT_CONFIGURE_PLAN_UPGRADE';
 
   const reqById = new Map(requirements.map((r) => [r.id, r]));
   const affectedReqs = affectedReqIds
@@ -538,8 +684,8 @@ function collectRejectedAlternatives(params: {
           allowAnnualAmortization,
           excludePlanName:
             ruleId === 'ACT_CONFIGURE_PLAN_UPGRADE' ? invItem?.current_plan ?? null : null,
-          baseMonthlyRetainedSpend: act.action === 'add' ? baseMonthlyRetainedSpend : null,
-          baseSpendComparable: act.action === 'add' ? baseSpendComparable : false,
+          baseMonthlyRetainedSpend: applyCumulativeCheck ? baseMonthlyRetainedSpend : null,
+          baseSpendComparable: applyCumulativeCheck ? baseSpendComparable : false,
         });
 
         for (const rej of evalResult.rejectedPlans) {
@@ -573,17 +719,32 @@ function collectRejectedAlternatives(params: {
           });
         }
 
-        // Higher-cost passing tiers rejected in favor of lower comparable cost winner
+        // Higher-cost passing tiers or plans blocked from verified eligibility due to incomparable stack baseline
         if (evalResult.comparablePassing.length > 1 && act.recommended_plan_name) {
           const winner = evalResult.comparablePassing[0]!;
           for (const runnerUpPlan of evalResult.comparablePassing.slice(1)) {
             if (runnerUpPlan.plan.plan_name === act.recommended_plan_name) continue;
+            const baselineSuffix =
+              applyCumulativeCheck && !baseSpendComparable && baseIncomparableReason
+                ? ` Additionally, cumulative stack budget eligibility cannot be verified (${baseIncomparableReason}).`
+                : '';
             addRejection({
               candidate_slug: prod.slug,
               candidate_name: prod.name,
               plan_name: runnerUpPlan.plan.plan_name,
               rejection_reason_code: 'pricing_uncomparable_or_over_budget',
-              reason: `Plan "${runnerUpPlan.plan.plan_name}" (${runnerUpPlan.comparableMonthlyAmount ?? 'unknown'} comparable monthly cost) costs more than selected lowest-cost eligible tier "${winner.plan.plan_name}" (${winner.comparableMonthlyAmount ?? 'unknown'}).`,
+              reason: `Plan "${runnerUpPlan.plan.plan_name}" (${runnerUpPlan.comparableMonthlyAmount ?? 'unknown'} comparable monthly cost) costs more than selected lowest-cost eligible tier "${winner.plan.plan_name}" (${winner.comparableMonthlyAmount ?? 'unknown'}).${baselineSuffix}`,
+            });
+          }
+        } else if (applyCumulativeCheck && !baseSpendComparable && baseIncomparableReason) {
+          for (const otherTier of evalResult.comparablePassing) {
+            if (otherTier.plan.plan_name === act.recommended_plan_name) continue;
+            addRejection({
+              candidate_slug: prod.slug,
+              candidate_name: prod.name,
+              plan_name: otherTier.plan.plan_name,
+              rejection_reason_code: 'pricing_uncomparable_or_over_budget',
+              reason: `Plan "${otherTier.plan.plan_name}" excluded from verified eligible alternatives because cumulative stack budget eligibility cannot be established (${baseIncomparableReason}).`,
             });
           }
         }
@@ -699,8 +860,8 @@ function collectRejectedAlternatives(params: {
         fxRates,
         qtyCtx,
         allowAnnualAmortization,
-        baseMonthlyRetainedSpend: act.action === 'add' ? baseMonthlyRetainedSpend : null,
-        baseSpendComparable: act.action === 'add' ? baseSpendComparable : false,
+        baseMonthlyRetainedSpend: applyCumulativeCheck ? baseMonthlyRetainedSpend : null,
+        baseSpendComparable: applyCumulativeCheck ? baseSpendComparable : false,
       });
 
       if (planEval.comparablePassing.length === 0) {
@@ -730,6 +891,18 @@ function collectRejectedAlternatives(params: {
             reason: firstRej.reason,
           });
         }
+        continue;
+      }
+
+      if (applyCumulativeCheck && !baseSpendComparable && baseIncomparableReason) {
+        const bestPlan = planEval.comparablePassing[0]!;
+        addRejection({
+          candidate_slug: prod.slug,
+          candidate_name: prod.name,
+          plan_name: bestPlan.plan.plan_name,
+          rejection_reason_code: 'pricing_uncomparable_or_over_budget',
+          reason: `Candidate "${prod.name}" (plan "${bestPlan.plan.plan_name}") excluded from verified eligible alternatives because cumulative stack budget eligibility cannot be established (${baseIncomparableReason}).`,
+        });
         continue;
       }
 
@@ -781,6 +954,7 @@ export function buildActionExplanation(ctx: ActionExplanationContext): ActionExp
     excluded_candidate_slugs = new Set<string>(),
     base_monthly_retained_spend = null,
     base_spend_comparable = false,
+    base_incomparable_reason = null,
   } = ctx;
 
   const trustedProducts = getPublishedProducts();
@@ -886,6 +1060,17 @@ export function buildActionExplanation(ctx: ActionExplanationContext): ActionExp
       'Open investigation must be resolved before treating dependent optimization changes as implementation-ready.'
     );
   }
+  if (
+    !base_spend_comparable &&
+    base_incomparable_reason &&
+    (decision.action_item.action === 'add' ||
+      decision.action_item.action === 'replace' ||
+      decision.decision_rule_id === 'ACT_CONFIGURE_PLAN_UPGRADE')
+  ) {
+    rawLimitations.push(
+      `Alternative options for "${decision.action_item.id}" suppressed or unverified against cumulative budget ceiling: ${base_incomparable_reason}`
+    );
+  }
 
   const rejectedAlternatives = collectRejectedAlternatives({
     decision,
@@ -900,6 +1085,7 @@ export function buildActionExplanation(ctx: ActionExplanationContext): ActionExp
     excludedCandidateSlugs: excluded_candidate_slugs,
     baseMonthlyRetainedSpend: base_monthly_retained_spend,
     baseSpendComparable: base_spend_comparable,
+    baseIncomparableReason: base_incomparable_reason,
   });
 
   return ActionExplanationSchema.parse({
@@ -988,12 +1174,17 @@ export function buildAllActionExplanations(
     }
   }
 
-  const explanationByActionId = new Map<string, ActionExplanation>();
+  const itemPricingByActionId = new Map<string, EvaluatedPricingItem | null>();
+  const proposedPricingByActionId = new Map<string, EvaluatedPricingItem | null>();
+  const itemIntByActionId = new Map<string, IntegrationCompatibilityReport | null>();
+  const proposedIntByActionId = new Map<string, IntegrationCompatibilityReport | null>();
+  const invItemByActionId = new Map<string, NormalizedInventoryItem | null>();
 
+  // Pass 1: Precompute item and proposed pricing/integration evaluations for all decisions
   for (const decision of sortedDecisions) {
-    const invItem = decision.action_item.target_inventory_id
-      ? invById.get(decision.action_item.target_inventory_id) ?? null
-      : null;
+    const act = decision.action_item;
+    const invItem = act.target_inventory_id ? invById.get(act.target_inventory_id) ?? null : null;
+    invItemByActionId.set(act.id, invItem);
 
     const itemPricing = invItem
       ? inventory_pricing_by_id?.get(invItem.id) ??
@@ -1003,12 +1194,13 @@ export function buildAllActionExplanations(
           allow_annual_to_monthly_amortization,
         })
       : null;
+    itemPricingByActionId.set(act.id, itemPricing);
 
     let proposedPricing: EvaluatedPricingItem | null = null;
     let proposedIntReport: IntegrationCompatibilityReport | null = null;
 
-    const recSlug = decision.action_item.recommended_product_slug;
-    const recPlanName = decision.action_item.recommended_plan_name;
+    const recSlug = act.recommended_product_slug;
+    const recPlanName = act.recommended_plan_name;
     const recProd = recSlug ? trustedProductsBySlug.get(recSlug.toLowerCase()) ?? null : null;
 
     if (recProd) {
@@ -1019,7 +1211,12 @@ export function buildAllActionExplanations(
         ? plans[0]!
         : null;
 
-      if (matchedPlan && (decision.action_item.action === 'add' || decision.action_item.action === 'replace' || decision.decision_rule_id === 'ACT_CONFIGURE_PLAN_UPGRADE')) {
+      if (
+        matchedPlan &&
+        (act.action === 'add' ||
+          act.action === 'replace' ||
+          decision.decision_rule_id === 'ACT_CONFIGURE_PLAN_UPGRADE')
+      ) {
         const qtyCtx =
           quantity_context_by_slug?.get(recProd.slug) ??
           quantity_context_by_slug?.get(recProd.slug.toLowerCase()) ??
@@ -1039,7 +1236,12 @@ export function buildAllActionExplanations(
           : decision.affected_requirement_ids
               .map((id) => reqById.get(id))
               .filter((r): r is ExtendedIntegrationRequirement => Boolean(r?.required_integration));
-      if (affectedIntReqs.length > 0 && (decision.action_item.action === 'add' || decision.action_item.action === 'replace' || decision.decision_rule_id === 'ACT_CONFIGURE_PLAN_UPGRADE')) {
+      if (
+        affectedIntReqs.length > 0 &&
+        (act.action === 'add' ||
+          act.action === 'replace' ||
+          decision.decision_rule_id === 'ACT_CONFIGURE_PLAN_UPGRADE')
+      ) {
         proposedIntReport = evaluateIntegrationCompatibility({
           source_tool_name: recProd.name,
           source_product_slug: recProd.slug,
@@ -1049,6 +1251,8 @@ export function buildAllActionExplanations(
         });
       }
     }
+    proposedPricingByActionId.set(act.id, proposedPricing);
+    proposedIntByActionId.set(act.id, proposedIntReport);
 
     let itemIntReport: IntegrationCompatibilityReport | null = null;
     if (invItem) {
@@ -1059,8 +1263,10 @@ export function buildAllActionExplanations(
             invItem.product_slug &&
             trustedProductsBySlug.has(invItem.product_slug.toLowerCase())
         );
-        const pubInts = isCleared && invItem.product_slug ? getPublishedIntegrations(invItem.product_slug) : [];
-        const pubPlans = isCleared && invItem.product_slug ? getPublishedPricingPlans(invItem.product_slug) : [];
+        const pubInts =
+          isCleared && invItem.product_slug ? getPublishedIntegrations(invItem.product_slug) : [];
+        const pubPlans =
+          isCleared && invItem.product_slug ? getPublishedPricingPlans(invItem.product_slug) : [];
         const currPlan = invItem.current_plan
           ? pubPlans.find((p) => p.plan_name.toLowerCase() === invItem.current_plan!.toLowerCase()) ??
             (pubPlans.length === 1 ? pubPlans[0]! : null)
@@ -1078,24 +1284,44 @@ export function buildAllActionExplanations(
         });
       }
     }
+    itemIntByActionId.set(act.id, itemIntReport);
+  }
+
+  const explanationByActionId = new Map<string, ActionExplanation>();
+
+  // Pass 2: Build explanations with accurate per-decision cumulative budget baselines
+  for (const decision of sortedDecisions) {
+    const act = decision.action_item;
+    const baseline = computeCumulativeBaselineExcludingDecision({
+      target_decision: decision,
+      all_decisions: sortedDecisions,
+      item_pricing_by_action_id: itemPricingByActionId,
+      proposed_pricing_by_action_id: proposedPricingByActionId,
+      budget_currency: targetCurrency,
+      fx_rates,
+      allow_annual_to_monthly_amortization,
+    });
 
     const explanation = buildActionExplanation({
       decision,
       audit,
       requirements,
       budget,
-      inventory_item: invItem,
-      item_pricing: itemPricing,
-      proposed_pricing: proposedPricing,
-      item_integration_report: itemIntReport,
-      proposed_integration_report: proposedIntReport,
+      inventory_item: invItemByActionId.get(act.id) ?? null,
+      item_pricing: itemPricingByActionId.get(act.id) ?? null,
+      proposed_pricing: proposedPricingByActionId.get(act.id) ?? null,
+      item_integration_report: itemIntByActionId.get(act.id) ?? null,
+      proposed_integration_report: proposedIntByActionId.get(act.id) ?? null,
       fx_rates,
       quantity_context_by_slug,
       allow_annual_to_monthly_amortization,
       excluded_candidate_slugs: retainedSlugs,
+      base_monthly_retained_spend: baseline.baseline_monthly_spend,
+      base_spend_comparable: baseline.comparable,
+      base_incomparable_reason: baseline.incomparable_reason,
     });
 
-    explanationByActionId.set(decision.action_item.id, explanation);
+    explanationByActionId.set(act.id, explanation);
   }
 
   return explanationByActionId;

@@ -679,4 +679,153 @@ describe('Phase 4.4 Deterministic Explanation Generator', () => {
       JSON.stringify(Array.from(explanationsReversed.entries()))
     );
   });
+
+  it('explains cumulative stack budget rejection on replace/plan-upgrade and suppresses incomparable baselines', () => {
+    setupCatalogueMocks({
+      products: [
+        {
+          slug: 'synth-crm-keep',
+          name: 'Synthetic CRM Keep',
+          category: 'CRM and Revenue Operations',
+          description: 'Kept CRM consuming most of budget',
+          primary_use_cases: ['Pipeline management'],
+          target_customer_segments: ['Seed'],
+        },
+        {
+          slug: 'synth-old-bi',
+          name: 'Synthetic Old BI',
+          category: 'Analytics and Attribution',
+          description: 'Legacy BI',
+          primary_use_cases: ['Funnel analytics'],
+          target_customer_segments: ['Seed'],
+        },
+        {
+          slug: 'synth-bi-primary',
+          name: 'Synthetic BI Primary',
+          category: 'Analytics and Attribution',
+          description: 'Low-cost compliant BI',
+          primary_use_cases: ['Funnel analytics', 'Attribution modeling'],
+          target_customer_segments: ['Seed'],
+        },
+        {
+          slug: 'synth-bi-expensive-alt',
+          name: 'Synthetic BI Expensive Alt',
+          category: 'Analytics and Attribution',
+          description: 'Individually affordable BI that exceeds cumulative ceiling',
+          primary_use_cases: ['Funnel analytics'],
+          target_customer_segments: ['Seed'],
+        },
+      ],
+      plans: [
+        { product_slug: 'synth-crm-keep', plan_name: 'Starter', listed_price: 350, currency: 'USD', billing_interval: 'Monthly', billing_basis: 'Flat', annual_commitment: false },
+        { product_slug: 'synth-old-bi', plan_name: 'Starter', listed_price: 200, currency: 'USD', billing_interval: 'Monthly', billing_basis: 'Flat', annual_commitment: false },
+        { product_slug: 'synth-bi-primary', plan_name: 'Starter', listed_price: 120, currency: 'USD', billing_interval: 'Monthly', billing_basis: 'Flat', annual_commitment: false },
+        { product_slug: 'synth-bi-primary', plan_name: 'Enterprise', listed_price: 300, currency: 'USD', billing_interval: 'Monthly', billing_basis: 'Flat', annual_commitment: false },
+        { product_slug: 'synth-bi-expensive-alt', plan_name: 'Pro', listed_price: 250, currency: 'USD', billing_interval: 'Monthly', billing_basis: 'Flat', annual_commitment: false },
+        { product_slug: 'synth-bi-expensive-alt', plan_name: 'Scale', listed_price: 450, currency: 'USD', billing_interval: 'Monthly', billing_basis: 'Flat', annual_commitment: false },
+      ],
+      integrations: [
+        { product_slug: 'synth-old-bi', target_name: 'Synthetic Warehouse', integration_type: 'custom', verification_status: 'verified' },
+        { product_slug: 'synth-bi-primary', target_name: 'Synthetic Warehouse', integration_type: 'native', verification_status: 'verified' },
+        { product_slug: 'synth-bi-expensive-alt', target_name: 'Synthetic Warehouse', integration_type: 'native', verification_status: 'verified' },
+      ],
+    });
+
+    const tightBudget: BudgetConstraints = { ...BASE_BUDGET, max_recurring_budget: 500 };
+    const reqs: ExtendedIntegrationRequirement[] = [
+      { id: 'req-crm', capability: 'Pipeline management', category: 'CRM and Revenue Operations', priority: 'mandatory', source: 'user_defined' },
+      { id: 'req-attr', capability: 'Attribution modeling', category: 'Analytics and Attribution', priority: 'important', source: 'user_defined' },
+      {
+        id: 'req-bi',
+        capability: 'Funnel analytics',
+        category: 'Analytics and Attribution',
+        priority: 'mandatory',
+        source: 'user_defined',
+        required_integration: { target_tool_name: 'Synthetic Warehouse', acceptable_mechanisms: ['native'] },
+      },
+    ];
+    const input: StackAuditInput = {
+      business_context: BASE_CONTEXT,
+      existing_stack: [
+        {
+          id: 'inv-crm',
+          source: 'published_catalogue',
+          product_slug: 'synth-crm-keep',
+          product_name: 'Synthetic CRM Keep',
+          category: 'CRM and Revenue Operations',
+          current_plan: 'Starter',
+          recurring_cost: 350,
+          currency: 'USD',
+          billing_interval: 'month',
+          billing_basis: 'flat',
+          user_reported_capabilities: [],
+          user_reported_integrations: [],
+          status: 'essential',
+        },
+        {
+          id: 'inv-old-bi',
+          source: 'published_catalogue',
+          product_slug: 'synth-old-bi',
+          product_name: 'Synthetic Old BI',
+          category: 'Analytics and Attribution',
+          current_plan: 'Starter',
+          recurring_cost: 200,
+          currency: 'USD',
+          billing_interval: 'month',
+          billing_basis: 'flat',
+          user_reported_capabilities: [],
+          user_reported_integrations: [],
+          status: 'essential',
+        },
+      ],
+      requirements: reqs,
+      budget: tightBudget,
+    };
+
+    const audit = runDeterministicAudit(input);
+    const resolution = resolveStackActions({
+      business_context: audit.business_context,
+      normalized_inventory: audit.normalized_inventory,
+      requirements: reqs,
+      capability_coverage: audit.capability_coverage,
+      overlaps: audit.overlaps,
+      candidate_evaluations: audit.candidate_evaluations,
+      ranked_candidates: audit.ranked_candidates,
+      budget: tightBudget,
+    });
+
+    const explanations = buildAllActionExplanations({
+      audit,
+      action_resolution: resolution,
+      requirements: reqs,
+      budget: tightBudget,
+    });
+
+    const replaceExpl = Array.from(explanations.values()).find(
+      (e) => e.decision_rule_id === 'ACT_REPLACE_WITH_VERIFIED_ALTERNATIVE'
+    )!;
+    expect(replaceExpl).toBeDefined();
+    // Both 300 USD Enterprise tier (350+300=650) and 250 USD alternative (350+250=600) must be rejected for exceeding cumulative ceiling 500
+    expect(
+      replaceExpl.rejected_alternatives.some(
+        (r) =>
+          r.candidate_slug === 'synth-bi-primary' &&
+          r.plan_name === 'Enterprise' &&
+          r.rejection_reason_code === 'pricing_uncomparable_or_over_budget' &&
+          r.reason.includes('350 USD') &&
+          r.reason.includes('300 USD') &&
+          r.reason.includes('exceeds cumulative ceiling (500 USD)')
+      )
+    ).toBe(true);
+    expect(
+      replaceExpl.rejected_alternatives.some(
+        (r) =>
+          r.candidate_slug === 'synth-bi-expensive-alt' &&
+          r.rejection_reason_code === 'pricing_uncomparable_or_over_budget' &&
+          r.reason.includes('350 USD') &&
+          r.reason.includes('250 USD') &&
+          r.reason.includes('exceeds cumulative ceiling (500 USD)')
+      )
+    ).toBe(true);
+  });
 });

@@ -32,6 +32,7 @@ import type { DeterministicAuditOutput } from './deterministic-audit-engine';
 import {
   ActionExplanationSchema,
   buildAllActionExplanations,
+  computeCumulativeBaselineExcludingDecision,
 } from './explanation-generator';
 import {
   evaluateIntegrationCompatibility,
@@ -445,11 +446,13 @@ function resolveDecisionHighestPriorityRank(
 function getComparableMonthlySpendOrNull(
   pricing: EvaluatedPricingItem,
   budgetCurrency: string,
-  allowAmortization: boolean
+  allowAmortization: boolean,
+  fxRates: readonly ExplicitFxRate[] = []
 ): number | null {
   const agg = aggregateRecurringCosts([pricing], {
     target_currency: budgetCurrency,
     target_interval: 'month',
+    fx_rates: fxRates,
     allow_annual_to_monthly_amortization: allowAmortization,
   });
   return agg.is_complete && agg.comparable_total !== null ? agg.comparable_total : null;
@@ -482,9 +485,10 @@ function generateEvidenceBackedAlternatives(params: {
   fxRates: readonly ExplicitFxRate[];
   quantityContextBySlug?: ReadonlyMap<string, PricingQuantityContext>;
   allowAnnualAmortization: boolean;
-  baseMonthlyRetainedSpend: number | null;
-  baseSpendComparable: boolean;
-}): RoadmapAlternativeOption[] {
+}): {
+  alternatives: RoadmapAlternativeOption[];
+  exclusionNotesByActionId: Map<string, string[]>;
+} {
   const {
     orderedDecisions,
     audit,
@@ -498,11 +502,10 @@ function generateEvidenceBackedAlternatives(params: {
     fxRates,
     quantityContextBySlug,
     allowAnnualAmortization,
-    baseMonthlyRetainedSpend,
-    baseSpendComparable,
   } = params;
 
   const budgetCurrency = normalizeCurrencyCode(budget.currency) ?? 'USD';
+  const maxAllowed = budget.max_recurring_budget * getBudgetMultiplier(budget.budget_flexibility);
   const reqById = new Map(requirements.map((r) => [r.id, r]));
   const invById = new Map(audit.normalized_inventory.map((i) => [i.id, i]));
   const evalBySlug = new Map(
@@ -531,6 +534,14 @@ function generateEvidenceBackedAlternatives(params: {
   );
 
   const alternatives: RoadmapAlternativeOption[] = [];
+  const exclusionNotesByActionId = new Map<string, string[]>();
+  const addExclusionNote = (actionId: string, note: string) => {
+    const existing = exclusionNotesByActionId.get(actionId) ?? [];
+    if (!existing.includes(note)) {
+      existing.push(note);
+      exclusionNotesByActionId.set(actionId, existing);
+    }
+  };
   const sortedScoring = [...audit.ranked_candidates].sort(compareSuitabilityResults);
 
   for (const dec of orderedDecisions) {
@@ -552,276 +563,321 @@ function generateEvidenceBackedAlternatives(params: {
         ? act.affected_capabilities
         : affectedReqs.map((r) => r.capability);
 
-    // -----------------------------------------------------------------------
-    // 1. Candidate product runner-ups for 'add' and 'replace'
-    // -----------------------------------------------------------------------
-    if ((act.action === 'add' || act.action === 'replace') && act.recommended_product_slug) {
-      const winnerSlugLower = act.recommended_product_slug.toLowerCase();
-      const winnerProd = trustedProductsBySlug.get(winnerSlugLower) ?? null;
-      const winnerScore = scoreBySlug.get(winnerSlugLower) ?? null;
-      const winnerIndia = winnerProd ? getPublishedIndiaSuitability(winnerProd.slug) : null;
+    const supportsCandidateOrTierAlternatives =
+      act.action === 'add' ||
+      act.action === 'replace' ||
+      dec.decision_rule_id === 'ACT_CONFIGURE_PLAN_UPGRADE';
 
-      for (const candScore of sortedScoring) {
-        const candSlugLower = candScore.candidate_product_slug.toLowerCase();
-        if (candSlugLower === winnerSlugLower) continue;
-        if (act.action === 'replace' && invItem?.product_slug?.toLowerCase() === candSlugLower) continue;
-        if (act.action === 'add' && (retainedSlugs.has(candSlugLower) || addedSlugs.has(candSlugLower))) {
-          continue;
-        }
+    if (supportsCandidateOrTierAlternatives) {
+      const baseline = computeCumulativeBaselineExcludingDecision({
+        target_decision: dec,
+        all_decisions: orderedDecisions,
+        item_pricing_by_action_id: itemPricingByActionId,
+        proposed_pricing_by_action_id: proposedPricingByActionId,
+        budget_currency: budgetCurrency,
+        fx_rates: fxRates,
+        allow_annual_to_monthly_amortization: allowAnnualAmortization,
+      });
 
-        const candProd = trustedProductsBySlug.get(candSlugLower);
-        const candEval = evalBySlug.get(candSlugLower);
-        if (!candProd || !candEval) continue;
-        if (candEval.hard_constraints.has_failure || candScore.status !== 'evaluated') continue;
-
-        const verifiedCaps = candProd.primary_use_cases ?? [];
-        if (
-          verifiedCaps.length === 0 ||
-          (requiredCaps.length > 0 && !requiredCaps.every((c) => capabilityMatchesProduct(c, verifiedCaps)))
-        ) {
-          continue;
-        }
-
-        const candPlans = getPublishedPricingPlans(candProd.slug);
-        if (candPlans.length === 0) continue;
-        if (candPlans.length === 1 && candEval.hard_constraints.overall_outcome !== 'pass') continue;
-
-        const qtyCtx =
-          quantityContextBySlug?.get(candProd.slug) ??
-          quantityContextBySlug?.get(candSlugLower) ??
-          null;
-        const planEval = evaluateAllPlansForProduct({
-          product: candProd,
-          plans: candPlans,
-          targetReqs: targetIntReqs,
-          publishedInts: getPublishedIntegrations(candProd.slug),
-          budget,
-          fxRates,
-          qtyCtx,
-          allowAnnualAmortization,
-          baseMonthlyRetainedSpend: act.action === 'add' ? baseMonthlyRetainedSpend : null,
-          baseSpendComparable: act.action === 'add' ? baseSpendComparable : false,
-        });
-
-        if (planEval.comparablePassing.length === 0) continue;
-        const bestCandPlan: EvaluatedPlanCandidate = planEval.comparablePassing[0]!;
-
-        const delta = calculateCostImpactDelta(
-          act.action === 'replace' && currentItemPricing ? [currentItemPricing] : [],
-          [bestCandPlan.pricing],
-          budgetCurrency,
-          { fx_rates: fxRates, allow_annual_to_monthly_amortization: allowAnnualAmortization }
+      if (!baseline.comparable || baseline.baseline_monthly_spend === null) {
+        addExclusionNote(
+          act.id,
+          `Suppressed candidate and plan-tier alternatives for "${act.id}": cumulative stack budget eligibility cannot be established (${baseline.incomparable_reason}).`
         );
-
-        const candIndia = getPublishedIndiaSuitability(candProd.slug);
-        const tradeOffs: string[] = [];
-        const preferableWhen: string[] = [];
-
-        if (winnerScore?.weighted_total !== null && winnerScore?.weighted_total !== undefined && candScore.weighted_total !== null) {
-          tradeOffs.push(
-            `Lower weighted suitability score (${candScore.weighted_total} vs primary ${winnerScore.weighted_total}).`
-          );
-        }
-
-        const winnerMonthly =
-          selectedProposedPricing &&
-          getComparableMonthlySpendOrNull(
-            selectedProposedPricing,
-            budgetCurrency,
-            allowAnnualAmortization
-          );
-        if (winnerMonthly !== null && bestCandPlan.comparableMonthlyAmount !== null) {
-          const diff = Math.round((bestCandPlan.comparableMonthlyAmount - winnerMonthly) * 100) / 100;
-          if (diff < 0) {
-            tradeOffs.push(
-              `Saves ${Math.abs(diff)} ${budgetCurrency}/mo in recurring software spend versus primary recommendation.`
-            );
-            preferableWhen.push(
-              `Cost sensitivity outweighs the suitability score margin (${Math.abs(diff)} ${budgetCurrency}/mo recurring savings).`
-            );
-          } else if (diff > 0) {
-            tradeOffs.push(
-              `Costs ${diff} ${budgetCurrency}/mo more in recurring software spend than primary recommendation.`
-            );
-          } else {
-            tradeOffs.push(`Matches primary recurring monthly software cost (${bestCandPlan.comparableMonthlyAmount} ${budgetCurrency}/mo).`);
-          }
-        }
-
-        if (
-          candIndia?.inr_billing_status === 'confirmed' &&
-          winnerIndia?.inr_billing_status !== 'confirmed'
-        ) {
-          tradeOffs.push('Confirmed INR domestic billing while primary lacks confirmed INR billing.');
-          preferableWhen.push('Domestic INR payment / local contracting is operationally preferred.');
-        }
-        if (
-          candIndia?.gst_invoice_status === 'confirmed' &&
-          winnerIndia?.gst_invoice_status !== 'confirmed'
-        ) {
-          preferableWhen.push('GST tax invoice confirmation is prioritized for finance workflows.');
-        }
-
-        if (preferableWhen.length === 0) {
-          preferableWhen.push(
-            `Procurement, vendor evaluation, or existing team familiarity favors ${candProd.name} (${bestCandPlan.plan.plan_name}) over ${winnerProd?.name ?? act.recommended_product_slug}.`
-          );
-        }
-
-        const proposedAction = OptimizationActionItemSchema.parse({
-          id: `alt-${act.id}-${candProd.slug}`,
-          action: act.action,
-          priority: assignedHorizon,
-          target_inventory_id: act.target_inventory_id ?? null,
-          recommended_product_slug: candProd.slug,
-          recommended_plan_name: bestCandPlan.plan.plan_name,
-          rationale: `Alternative candidate ${candProd.name} (${bestCandPlan.plan.plan_name}): passes hard constraints with evaluated suitability (${candScore.weighted_total ?? 'n/a'}).`,
-          affected_capabilities: act.affected_capabilities,
-          estimated_cost_impact: delta,
-          risks_and_dependencies: dedupeSorted([
-            ...act.risks_and_dependencies,
-            ...bestCandPlan.pricing.notes,
-          ]),
-        });
-
-        alternatives.push(
-          RoadmapAlternativeOptionSchema.parse({
-            id: `alt-${act.id}-cand-${candProd.slug}`,
-            replaces_or_modifies_action_id: act.id,
-            alternative_kind: 'candidate_product',
-            proposed_action: proposedAction,
-            viability: `Layer 4 cleared product "${candProd.name}" (plan "${bestCandPlan.plan.plan_name}") passed hard constraints and achieved evaluated suitability rank (${candScore.weighted_total ?? 'n/a'}).`,
-            trade_offs: tradeOffs,
-            cost_implication:
-              delta.comparable && delta.monthly_delta !== null
-                ? `Net recurring delta ${delta.monthly_delta > 0 ? `+${delta.monthly_delta}` : delta.monthly_delta} ${delta.currency}/month (non-recurring migration/implementation excluded).`
-                : `Recurring spend delta in ${delta.currency} is uncomparable; original plan currency/interval preserved.`,
-            integration_implication: `Hard constraint outcome=${bestCandPlan.integrationReport.hard_constraint_outcome}; verified_exact=${bestCandPlan.integrationReport.verified_exact_count}, verified_partial=${bestCandPlan.integrationReport.verified_partial_count}.`,
-            evidence: dedupeSorted([
-              `catalogue:published:${candProd.slug}`,
-              `plan:${bestCandPlan.plan.plan_name}`,
-              `scoring:${candScore.scoring_config_version}`,
-              `pricing:${bestCandPlan.pricing.pricing_state}`,
-            ]),
-            preferable_when: preferableWhen,
-          })
-        );
+        continue;
       }
-    }
 
-    // -----------------------------------------------------------------------
-    // 2. Plan tier alternatives for same product when multiple eligible tiers exist with distinct terms
-    // -----------------------------------------------------------------------
-    const planProductSlug =
-      act.recommended_product_slug ??
-      (dec.decision_rule_id === 'ACT_CONFIGURE_PLAN_UPGRADE' ? invItem?.product_slug ?? null : null);
+      const baselineMonthly = baseline.baseline_monthly_spend;
 
-    if (
-      planProductSlug &&
-      (act.action === 'add' || act.action === 'replace' || dec.decision_rule_id === 'ACT_CONFIGURE_PLAN_UPGRADE')
-    ) {
-      const prod = trustedProductsBySlug.get(planProductSlug.toLowerCase());
-      if (prod) {
-        const plans = getPublishedPricingPlans(prod.slug);
-        if (plans.length > 1) {
+      // ---------------------------------------------------------------------
+      // 1. Candidate product runner-ups for 'add' and 'replace'
+      // ---------------------------------------------------------------------
+      if ((act.action === 'add' || act.action === 'replace') && act.recommended_product_slug) {
+        const winnerSlugLower = act.recommended_product_slug.toLowerCase();
+        const winnerProd = trustedProductsBySlug.get(winnerSlugLower) ?? null;
+        const winnerScore = scoreBySlug.get(winnerSlugLower) ?? null;
+        const winnerIndia = winnerProd ? getPublishedIndiaSuitability(winnerProd.slug) : null;
+
+        for (const candScore of sortedScoring) {
+          const candSlugLower = candScore.candidate_product_slug.toLowerCase();
+          if (candSlugLower === winnerSlugLower) continue;
+          if (act.action === 'replace' && invItem?.product_slug?.toLowerCase() === candSlugLower) continue;
+          if (act.action === 'add' && (retainedSlugs.has(candSlugLower) || addedSlugs.has(candSlugLower))) {
+            continue;
+          }
+
+          const candProd = trustedProductsBySlug.get(candSlugLower);
+          const candEval = evalBySlug.get(candSlugLower);
+          if (!candProd || !candEval) continue;
+          if (candEval.hard_constraints.has_failure || candScore.status !== 'evaluated') continue;
+
+          const verifiedCaps = candProd.primary_use_cases ?? [];
+          if (
+            verifiedCaps.length === 0 ||
+            (requiredCaps.length > 0 && !requiredCaps.every((c) => capabilityMatchesProduct(c, verifiedCaps)))
+          ) {
+            continue;
+          }
+
+          const candPlans = getPublishedPricingPlans(candProd.slug);
+          if (candPlans.length === 0) continue;
+          if (candPlans.length === 1 && candEval.hard_constraints.overall_outcome !== 'pass') continue;
+
           const qtyCtx =
-            quantityContextBySlug?.get(prod.slug) ??
-            quantityContextBySlug?.get(prod.slug.toLowerCase()) ??
+            quantityContextBySlug?.get(candProd.slug) ??
+            quantityContextBySlug?.get(candSlugLower) ??
             null;
-          const allPlanEval = evaluateAllPlansForProduct({
-            product: prod,
-            plans,
+          const planEval = evaluateAllPlansForProduct({
+            product: candProd,
+            plans: candPlans,
             targetReqs: targetIntReqs,
-            publishedInts: getPublishedIntegrations(prod.slug),
+            publishedInts: getPublishedIntegrations(candProd.slug),
             budget,
             fxRates,
             qtyCtx,
             allowAnnualAmortization,
-            excludePlanName:
-              dec.decision_rule_id === 'ACT_CONFIGURE_PLAN_UPGRADE'
-                ? invItem?.current_plan ?? null
-                : null,
-            baseMonthlyRetainedSpend: act.action === 'add' ? baseMonthlyRetainedSpend : null,
-            baseSpendComparable: act.action === 'add' ? baseSpendComparable : false,
+            baseMonthlyRetainedSpend: baselineMonthly,
+            baseSpendComparable: true,
           });
 
-          const winnerPlan = allPlanEval.comparablePassing[0] ?? null;
-          if (winnerPlan && allPlanEval.comparablePassing.length > 1) {
-            for (const tierOption of allPlanEval.comparablePassing.slice(1)) {
-              if (!arePlanTermsSubstantivelyDifferent(winnerPlan.plan, tierOption.plan)) {
-                continue;
-              }
-              const delta = calculateCostImpactDelta(
-                (act.action === 'replace' || dec.decision_rule_id === 'ACT_CONFIGURE_PLAN_UPGRADE') &&
-                  currentItemPricing
-                  ? [currentItemPricing]
-                  : [],
-                [tierOption.pricing],
-                budgetCurrency,
-                { fx_rates: fxRates, allow_annual_to_monthly_amortization: allowAnnualAmortization }
+          if (planEval.comparablePassing.length === 0) {
+            const cumRej = planEval.rejectedPlans.find(
+              (r) => r.rejection_category === 'cumulative_budget_exceeded'
+            );
+            if (cumRej) {
+              addExclusionNote(
+                act.id,
+                `Excluded alternative candidate "${candProd.name}" (${cumRej.plan.plan_name}): ${cumRej.reason}`
               );
+            }
+            continue;
+          }
+          const bestCandPlan: EvaluatedPlanCandidate = planEval.comparablePassing[0]!;
 
-              const tradeOffs: string[] = [];
-              const preferableWhen: string[] = [];
-              const priceDiff =
-                Math.round(
-                  ((tierOption.comparableMonthlyAmount ?? 0) -
-                    (winnerPlan.comparableMonthlyAmount ?? 0)) *
-                    100
-                ) / 100;
-              if (priceDiff > 0) {
-                tradeOffs.push(
-                  `Higher recurring cost (+${priceDiff} ${budgetCurrency}/mo) than selected lowest-cost plan "${winnerPlan.plan.plan_name}".`
+          const delta = calculateCostImpactDelta(
+            act.action === 'replace' && currentItemPricing ? [currentItemPricing] : [],
+            [bestCandPlan.pricing],
+            budgetCurrency,
+            { fx_rates: fxRates, allow_annual_to_monthly_amortization: allowAnnualAmortization }
+          );
+
+          const candIndia = getPublishedIndiaSuitability(candProd.slug);
+          const tradeOffs: string[] = [];
+          const preferableWhen: string[] = [];
+
+          if (winnerScore?.weighted_total !== null && winnerScore?.weighted_total !== undefined && candScore.weighted_total !== null) {
+            tradeOffs.push(
+              `Lower weighted suitability score (${candScore.weighted_total} vs primary ${winnerScore.weighted_total}).`
+            );
+          }
+
+          const winnerMonthly =
+            selectedProposedPricing &&
+            getComparableMonthlySpendOrNull(
+              selectedProposedPricing,
+              budgetCurrency,
+              allowAnnualAmortization,
+              fxRates
+            );
+          if (winnerMonthly !== null && bestCandPlan.comparableMonthlyAmount !== null) {
+            const diff = Math.round((bestCandPlan.comparableMonthlyAmount - winnerMonthly) * 100) / 100;
+            if (diff < 0) {
+              tradeOffs.push(
+                `Saves ${Math.abs(diff)} ${budgetCurrency}/mo in recurring software spend versus primary recommendation.`
+              );
+              preferableWhen.push(
+                `Cost sensitivity outweighs the suitability score margin (${Math.abs(diff)} ${budgetCurrency}/mo recurring savings).`
+              );
+            } else if (diff > 0) {
+              tradeOffs.push(
+                `Costs ${diff} ${budgetCurrency}/mo more in recurring software spend than primary recommendation.`
+              );
+            } else {
+              tradeOffs.push(`Matches primary recurring monthly software cost (${bestCandPlan.comparableMonthlyAmount} ${budgetCurrency}/mo).`);
+            }
+          }
+
+          if (
+            candIndia?.inr_billing_status === 'confirmed' &&
+            winnerIndia?.inr_billing_status !== 'confirmed'
+          ) {
+            tradeOffs.push('Confirmed INR domestic billing while primary lacks confirmed INR billing.');
+            preferableWhen.push('Domestic INR payment / local contracting is operationally preferred.');
+          }
+          if (
+            candIndia?.gst_invoice_status === 'confirmed' &&
+            winnerIndia?.gst_invoice_status !== 'confirmed'
+          ) {
+            preferableWhen.push('GST tax invoice confirmation is prioritized for finance workflows.');
+          }
+
+          if (preferableWhen.length === 0) {
+            preferableWhen.push(
+              `Procurement, vendor evaluation, or existing team familiarity favors ${candProd.name} (${bestCandPlan.plan.plan_name}) over ${winnerProd?.name ?? act.recommended_product_slug}.`
+            );
+          }
+
+          const proposedAction = OptimizationActionItemSchema.parse({
+            id: `alt-${act.id}-${candProd.slug}`,
+            action: act.action,
+            priority: assignedHorizon,
+            target_inventory_id: act.target_inventory_id ?? null,
+            recommended_product_slug: candProd.slug,
+            recommended_plan_name: bestCandPlan.plan.plan_name,
+            rationale: `Alternative candidate ${candProd.name} (${bestCandPlan.plan.plan_name}): passes hard constraints and cumulative budget ceiling with evaluated suitability (${candScore.weighted_total ?? 'n/a'}).`,
+            affected_capabilities: act.affected_capabilities,
+            estimated_cost_impact: delta,
+            risks_and_dependencies: dedupeSorted([
+              ...act.risks_and_dependencies,
+              ...bestCandPlan.pricing.notes,
+            ]),
+          });
+
+          alternatives.push(
+            RoadmapAlternativeOptionSchema.parse({
+              id: `alt-${act.id}-cand-${candProd.slug}`,
+              replaces_or_modifies_action_id: act.id,
+              alternative_kind: 'candidate_product',
+              proposed_action: proposedAction,
+              viability: `Layer 4 cleared product "${candProd.name}" (plan "${bestCandPlan.plan.plan_name}") passed hard constraints, cumulative stack budget (${Math.round((baselineMonthly + (bestCandPlan.comparableMonthlyAmount ?? 0)) * 100) / 100} <= ${maxAllowed} ${budgetCurrency}), and achieved evaluated suitability rank (${candScore.weighted_total ?? 'n/a'}).`,
+              trade_offs: tradeOffs,
+              cost_implication:
+                delta.comparable && delta.monthly_delta !== null
+                  ? `Net recurring delta ${delta.monthly_delta > 0 ? `+${delta.monthly_delta}` : delta.monthly_delta} ${delta.currency}/month (non-recurring migration/implementation excluded).`
+                  : `Recurring spend delta in ${delta.currency} is uncomparable; original plan currency/interval preserved.`,
+              integration_implication: `Hard constraint outcome=${bestCandPlan.integrationReport.hard_constraint_outcome}; verified_exact=${bestCandPlan.integrationReport.verified_exact_count}, verified_partial=${bestCandPlan.integrationReport.verified_partial_count}.`,
+              evidence: dedupeSorted([
+                `catalogue:published:${candProd.slug}`,
+                `plan:${bestCandPlan.plan.plan_name}`,
+                `scoring:${candScore.scoring_config_version}`,
+                `pricing:${bestCandPlan.pricing.pricing_state}`,
+              ]),
+              preferable_when: preferableWhen,
+            })
+          );
+        }
+      }
+
+      // ---------------------------------------------------------------------
+      // 2. Plan tier alternatives for same product when multiple eligible tiers exist with distinct terms
+      // ---------------------------------------------------------------------
+      const planProductSlug =
+        act.recommended_product_slug ??
+        (dec.decision_rule_id === 'ACT_CONFIGURE_PLAN_UPGRADE' ? invItem?.product_slug ?? null : null);
+
+      if (planProductSlug) {
+        const prod = trustedProductsBySlug.get(planProductSlug.toLowerCase());
+        if (prod) {
+          const plans = getPublishedPricingPlans(prod.slug);
+          if (plans.length > 1) {
+            const qtyCtx =
+              quantityContextBySlug?.get(prod.slug) ??
+              quantityContextBySlug?.get(prod.slug.toLowerCase()) ??
+              null;
+            const allPlanEval = evaluateAllPlansForProduct({
+              product: prod,
+              plans,
+              targetReqs: targetIntReqs,
+              publishedInts: getPublishedIntegrations(prod.slug),
+              budget,
+              fxRates,
+              qtyCtx,
+              allowAnnualAmortization,
+              excludePlanName:
+                dec.decision_rule_id === 'ACT_CONFIGURE_PLAN_UPGRADE'
+                  ? invItem?.current_plan ?? null
+                  : null,
+              baseMonthlyRetainedSpend: baselineMonthly,
+              baseSpendComparable: true,
+            });
+
+            for (const cumRej of allPlanEval.rejectedPlans) {
+              if (cumRej.rejection_category === 'cumulative_budget_exceeded') {
+                addExclusionNote(
+                  act.id,
+                  `Excluded alternative plan tier "${cumRej.plan.plan_name}" on ${prod.name}: ${cumRej.reason}`
                 );
               }
-              if (winnerPlan.plan.annual_commitment && !tierOption.plan.annual_commitment) {
-                tradeOffs.push('Eliminates annual lock-in commitment.');
-                preferableWhen.push('Contractual monthly cancellation flexibility is required despite higher rate.');
-              }
-              if (tierOption.plan.usage_limits && tierOption.plan.usage_limits !== winnerPlan.plan.usage_limits) {
-                tradeOffs.push(`Different documented usage allowance: "${tierOption.plan.usage_limits}".`);
-                preferableWhen.push(`Higher usage headroom (${tierOption.plan.usage_limits}) is required before next review cycle.`);
-              }
-              if (preferableWhen.length === 0) {
-                preferableWhen.push(
-                  `Billing basis ("${tierOption.pricing.normalized_billing_basis}") or interval ("${tierOption.pricing.normalized_billing_interval}") matches procurement preferences.`
+            }
+
+            const winnerPlan = allPlanEval.comparablePassing[0] ?? null;
+            if (winnerPlan && allPlanEval.comparablePassing.length > 1) {
+              for (const tierOption of allPlanEval.comparablePassing.slice(1)) {
+                if (!arePlanTermsSubstantivelyDifferent(winnerPlan.plan, tierOption.plan)) {
+                  continue;
+                }
+                const delta = calculateCostImpactDelta(
+                  (act.action === 'replace' || dec.decision_rule_id === 'ACT_CONFIGURE_PLAN_UPGRADE') &&
+                    currentItemPricing
+                    ? [currentItemPricing]
+                    : [],
+                  [tierOption.pricing],
+                  budgetCurrency,
+                  { fx_rates: fxRates, allow_annual_to_monthly_amortization: allowAnnualAmortization }
+                );
+
+                const tradeOffs: string[] = [];
+                const preferableWhen: string[] = [];
+                const priceDiff =
+                  Math.round(
+                    ((tierOption.comparableMonthlyAmount ?? 0) -
+                      (winnerPlan.comparableMonthlyAmount ?? 0)) *
+                      100
+                  ) / 100;
+                if (priceDiff > 0) {
+                  tradeOffs.push(
+                    `Higher recurring cost (+${priceDiff} ${budgetCurrency}/mo) than selected lowest-cost plan "${winnerPlan.plan.plan_name}".`
+                  );
+                }
+                if (winnerPlan.plan.annual_commitment && !tierOption.plan.annual_commitment) {
+                  tradeOffs.push('Eliminates annual lock-in commitment.');
+                  preferableWhen.push('Contractual monthly cancellation flexibility is required despite higher rate.');
+                }
+                if (tierOption.plan.usage_limits && tierOption.plan.usage_limits !== winnerPlan.plan.usage_limits) {
+                  tradeOffs.push(`Different documented usage allowance: "${tierOption.plan.usage_limits}".`);
+                  preferableWhen.push(`Higher usage headroom (${tierOption.plan.usage_limits}) is required before next review cycle.`);
+                }
+                if (preferableWhen.length === 0) {
+                  preferableWhen.push(
+                    `Billing basis ("${tierOption.pricing.normalized_billing_basis}") or interval ("${tierOption.pricing.normalized_billing_interval}") matches procurement preferences.`
+                  );
+                }
+
+                const proposedAction = OptimizationActionItemSchema.parse({
+                  id: `alt-${act.id}-plan-${tierOption.plan.plan_name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
+                  action: act.action,
+                  priority: assignedHorizon,
+                  target_inventory_id: act.target_inventory_id ?? null,
+                  recommended_product_slug: prod.slug,
+                  recommended_plan_name: tierOption.plan.plan_name,
+                  rationale: `Alternative eligible plan "${tierOption.plan.plan_name}" on ${prod.name}: satisfies integration, commitment, single, and cumulative stack budget constraints with differing commercial terms.`,
+                  affected_capabilities: act.affected_capabilities,
+                  estimated_cost_impact: delta,
+                  risks_and_dependencies: dedupeSorted(tierOption.pricing.notes),
+                });
+
+                alternatives.push(
+                  RoadmapAlternativeOptionSchema.parse({
+                    id: `alt-${act.id}-tier-${tierOption.plan.plan_name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
+                    replaces_or_modifies_action_id: act.id,
+                    alternative_kind: 'plan_tier',
+                    proposed_action: proposedAction,
+                    viability: `Plan "${tierOption.plan.plan_name}" on ${prod.name} passes integration, commitment, and cumulative budget checks (${Math.round((baselineMonthly + (tierOption.comparableMonthlyAmount ?? 0)) * 100) / 100} <= ${maxAllowed} ${budgetCurrency}).`,
+                    trade_offs: tradeOffs,
+                    cost_implication:
+                      delta.comparable && delta.monthly_delta !== null
+                        ? `Monthly cost impact: ${delta.monthly_delta > 0 ? `+${delta.monthly_delta}` : delta.monthly_delta} ${delta.currency}/month.`
+                        : `Pricing (${tierOption.pricing.pricing_state}) has incomparable currency/interval against ${delta.currency}.`,
+                    integration_implication: `Integration outcome under "${tierOption.plan.plan_name}": ${tierOption.integrationReport.hard_constraint_outcome}.`,
+                    evidence: dedupeSorted([
+                      `catalogue:published:${prod.slug}`,
+                      `plan:${tierOption.plan.plan_name}`,
+                      `pricing:${tierOption.pricing.pricing_state}`,
+                    ]),
+                    preferable_when: preferableWhen,
+                  })
                 );
               }
-
-              const proposedAction = OptimizationActionItemSchema.parse({
-                id: `alt-${act.id}-plan-${tierOption.plan.plan_name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
-                action: act.action,
-                priority: assignedHorizon,
-                target_inventory_id: act.target_inventory_id ?? null,
-                recommended_product_slug: prod.slug,
-                recommended_plan_name: tierOption.plan.plan_name,
-                rationale: `Alternative eligible plan "${tierOption.plan.plan_name}" on ${prod.name}: satisfies integration, commitment, and budget constraints with differing commercial terms.`,
-                affected_capabilities: act.affected_capabilities,
-                estimated_cost_impact: delta,
-                risks_and_dependencies: dedupeSorted(tierOption.pricing.notes),
-              });
-
-              alternatives.push(
-                RoadmapAlternativeOptionSchema.parse({
-                  id: `alt-${act.id}-tier-${tierOption.plan.plan_name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
-                  replaces_or_modifies_action_id: act.id,
-                  alternative_kind: 'plan_tier',
-                  proposed_action: proposedAction,
-                  viability: `Plan "${tierOption.plan.plan_name}" on ${prod.name} passes integration, commitment, and budget checks cleanly.`,
-                  trade_offs: tradeOffs,
-                  cost_implication:
-                    delta.comparable && delta.monthly_delta !== null
-                      ? `Monthly cost impact: ${delta.monthly_delta > 0 ? `+${delta.monthly_delta}` : delta.monthly_delta} ${delta.currency}/month.`
-                      : `Pricing (${tierOption.pricing.pricing_state}) has incomparable currency/interval against ${delta.currency}.`,
-                  integration_implication: `Integration outcome under "${tierOption.plan.plan_name}": ${tierOption.integrationReport.hard_constraint_outcome}.`,
-                  evidence: dedupeSorted([
-                    `catalogue:published:${prod.slug}`,
-                    `plan:${tierOption.plan.plan_name}`,
-                    `pricing:${tierOption.pricing.pricing_state}`,
-                  ]),
-                  preferable_when: preferableWhen,
-                })
-              );
             }
           }
         }
@@ -829,7 +885,7 @@ function generateEvidenceBackedAlternatives(params: {
     }
 
     // -----------------------------------------------------------------------
-    // 3. Consolidation direction reversal (strict capability + constraint verified only)
+    // 3. Consolidation direction reversal (strict capability + cumulative constraint verified only)
     // -----------------------------------------------------------------------
     if (dec.decision_rule_id === 'ACT_CONSOLIDATE_VERIFIED_OVERLAP' && invItem?.product_slug) {
       const survivorRef = dec.evidence_references.find((r) => r.startsWith('survivor:'));
@@ -878,7 +934,42 @@ function generateEvidenceBackedAlternatives(params: {
           inventory_item: invItem,
         });
 
-        if (
+        const pairBaseline = computeCumulativeBaselineExcludingDecision({
+          target_decision: dec,
+          all_decisions: orderedDecisions,
+          item_pricing_by_action_id: itemPricingByActionId,
+          proposed_pricing_by_action_id: proposedPricingByActionId,
+          budget_currency: budgetCurrency,
+          fx_rates: fxRates,
+          allow_annual_to_monthly_amortization: allowAnnualAmortization,
+          also_exclude_inventory_id: survivorItem.id,
+        });
+
+        const redMonthly = redundantPricing
+          ? getComparableMonthlySpendOrNull(
+              redundantPricing,
+              budgetCurrency,
+              allowAnnualAmortization,
+              fxRates
+            )
+          : null;
+
+        if (!pairBaseline.comparable || pairBaseline.baseline_monthly_spend === null) {
+          addExclusionNote(
+            act.id,
+            `Excluded reverse consolidation alternative retaining ${invItem.product_name}: cumulative stack budget eligibility cannot be established (${pairBaseline.incomparable_reason}).`
+          );
+        } else if (redMonthly === null) {
+          addExclusionNote(
+            act.id,
+            `Excluded reverse consolidation alternative retaining ${invItem.product_name}: retained tool recurring cost is incomplete or incomparable against ${budgetCurrency} budget.`
+          );
+        } else if (pairBaseline.baseline_monthly_spend + redMonthly > maxAllowed) {
+          addExclusionNote(
+            act.id,
+            `Excluded reverse consolidation alternative retaining ${invItem.product_name}: remaining stack spend (${Math.round(pairBaseline.baseline_monthly_spend * 100) / 100} ${budgetCurrency}) plus ${invItem.product_name} (${Math.round(redMonthly * 100) / 100} ${budgetCurrency}) exceeds cumulative budget ceiling (${maxAllowed} ${budgetCurrency}).`
+          );
+        } else if (
           redundantPreservesAll &&
           (!redundantBudgetCheck || redundantBudgetCheck.outcome !== 'fail') &&
           !redundantInts.has_contradictions &&
@@ -903,18 +994,12 @@ function generateEvidenceBackedAlternatives(params: {
             ? getComparableMonthlySpendOrNull(
                 survivorPricing,
                 budgetCurrency,
-                allowAnnualAmortization
-              )
-            : null;
-          const redMonthly = redundantPricing
-            ? getComparableMonthlySpendOrNull(
-                redundantPricing,
-                budgetCurrency,
-                allowAnnualAmortization
+                allowAnnualAmortization,
+                fxRates
               )
             : null;
 
-          if (survMonthly !== null && redMonthly !== null && redMonthly < survMonthly) {
+          if (survMonthly !== null && redMonthly < survMonthly) {
             const extraSavings = Math.round((survMonthly - redMonthly) * 100) / 100;
             tradeOffs.push(
               `Keeping ${invItem.product_name} lowers retained spend by an additional ${extraSavings} ${budgetCurrency}/mo.`
@@ -931,7 +1016,7 @@ function generateEvidenceBackedAlternatives(params: {
             target_inventory_id: survivorItem.id,
             recommended_product_slug: invItem.product_slug,
             recommended_plan_name: invItem.current_plan ?? null,
-            rationale: `Reverse consolidation direction: retain cleared ${invItem.product_name} and consolidate ${survivorItem.product_name} into it; preserves required capabilities within budget.`,
+            rationale: `Reverse consolidation direction: retain cleared ${invItem.product_name} and consolidate ${survivorItem.product_name} into it; preserves required capabilities within cumulative budget.`,
             affected_capabilities: act.affected_capabilities,
             estimated_cost_impact: reverseDelta,
             risks_and_dependencies: dedupeSorted([
@@ -945,7 +1030,7 @@ function generateEvidenceBackedAlternatives(params: {
               replaces_or_modifies_action_id: act.id,
               alternative_kind: 'consolidation_direction',
               proposed_action: proposedAction,
-              viability: `Layer 4 cleared ${invItem.product_name} also preserves all mandatory/important capabilities (${survivorReqs.map((r) => r.capability).join(', ') || 'mapped scope'}) within constraints.`,
+              viability: `Layer 4 cleared ${invItem.product_name} also preserves all mandatory/important capabilities (${survivorReqs.map((r) => r.capability).join(', ') || 'mapped scope'}) within cumulative stack budget (${Math.round((pairBaseline.baseline_monthly_spend + redMonthly) * 100) / 100} <= ${maxAllowed} ${budgetCurrency}).`,
               trade_offs: tradeOffs,
               cost_implication:
                 reverseDelta.comparable && reverseDelta.monthly_delta !== null
@@ -965,7 +1050,177 @@ function generateEvidenceBackedAlternatives(params: {
     }
   }
 
-  return alternatives.sort((a, b) => a.id.localeCompare(b.id));
+  return {
+    alternatives: alternatives.sort((a, b) => a.id.localeCompare(b.id)),
+    exclusionNotesByActionId,
+  };
+}
+
+/**
+ * Verifies whether an integration target marked for consolidation has a resolved,
+ * Layer 4 cleared surviving endpoint whose integration compatibility and transition
+ * sequence are established by evidence on the dependent action's effective product/plan.
+ */
+function verifyConsolidatedSurvivingEndpoint(params: {
+  decision: ResolvedActionDecision;
+  invItem: NormalizedInventoryItem | null;
+  req: ExtendedIntegrationRequirement;
+  consolidationDecision: ResolvedActionDecision;
+  decisionByInvId: ReadonlyMap<string, ResolvedActionDecision>;
+  invById: ReadonlyMap<string, NormalizedInventoryItem>;
+  trustedProductsBySlug: ReadonlyMap<string, PublicProduct>;
+}):
+  | { resolved: true; survivorId: string; survivorName: string }
+  | { resolved: false; reason: string } {
+  const {
+    decision,
+    invItem,
+    req,
+    consolidationDecision,
+    decisionByInvId,
+    invById,
+    trustedProductsBySlug,
+  } = params;
+  const act = decision.action_item;
+
+  const survivorRef = consolidationDecision.evidence_references.find((r) =>
+    r.startsWith('survivor:')
+  );
+  const survivorId = survivorRef ? survivorRef.slice('survivor:'.length) : null;
+  const survivorItem = survivorId ? invById.get(survivorId) ?? null : null;
+
+  if (
+    !survivorItem ||
+    survivorItem.source !== 'published_catalogue' ||
+    !survivorItem.product_slug ||
+    (survivorItem.conflicts?.length ?? 0) > 0
+  ) {
+    return {
+      resolved: false,
+      reason: `Consolidation "${consolidationDecision.action_item.id}" does not establish a Layer 4 cleared surviving endpoint without inventory conflicts.`,
+    };
+  }
+
+  const survivorProd = trustedProductsBySlug.get(survivorItem.product_slug.toLowerCase()) ?? null;
+  const survivorDec = decisionByInvId.get(survivorItem.id);
+  if (
+    !survivorProd ||
+    !survivorDec ||
+    survivorDec.action_item.action === 'investigate' ||
+    survivorDec.action_item.action === 'replace'
+  ) {
+    return {
+      resolved: false,
+      reason: `Surviving consolidation endpoint "${survivorItem.product_name}" is under investigation, pending replacement, or lacks Layer 4 clearance.`,
+    };
+  }
+
+  const sourceSlug =
+    act.recommended_product_slug ??
+    (invItem?.source === 'published_catalogue' ? invItem.product_slug : null);
+  const sourceProd = sourceSlug ? trustedProductsBySlug.get(sourceSlug.toLowerCase()) ?? null : null;
+  if (!sourceProd) {
+    return {
+      resolved: false,
+      reason: `Action "${act.id}" lacks a Layer 4 cleared product record to verify integration compatibility with surviving endpoint "${survivorItem.product_name}".`,
+    };
+  }
+
+  const sourcePlans = getPublishedPricingPlans(sourceProd.slug);
+  const effectivePlanName = act.recommended_plan_name ?? invItem?.current_plan ?? null;
+  const sourcePlan = effectivePlanName
+    ? sourcePlans.find((p) => p.plan_name.toLowerCase() === effectivePlanName.toLowerCase()) ??
+      (sourcePlans.length === 1 ? sourcePlans[0]! : null)
+    : sourcePlans.length === 1
+    ? sourcePlans[0]!
+    : null;
+
+  const compatWithSurvivor = evaluateIntegrationCompatibility({
+    source_tool_name: sourceProd.name,
+    source_product_slug: sourceProd.slug,
+    requirements: [
+      {
+        ...req,
+        required_integration: {
+          ...req.required_integration!,
+          target_tool_name: survivorItem.product_name,
+        },
+      },
+    ],
+    published_integrations: getPublishedIntegrations(sourceProd.slug),
+    candidate_plan: sourcePlan,
+  });
+
+  if (
+    compatWithSurvivor.hard_constraint_outcome !== 'pass' ||
+    compatWithSurvivor.has_contradictions ||
+    compatWithSurvivor.has_hard_incompatibility ||
+    compatWithSurvivor.has_unverified_requirements
+  ) {
+    return {
+      resolved: false,
+      reason: `Verified compatible integration between "${sourceProd.name}" and surviving endpoint "${survivorItem.product_name}" is not established (outcome=${compatWithSurvivor.hard_constraint_outcome}).`,
+    };
+  }
+
+  return {
+    resolved: true,
+    survivorId: survivorItem.id,
+    survivorName: survivorItem.product_name,
+  };
+}
+
+/**
+ * Deterministic Tarjan Strongly Connected Components (SCC) discovery so downstream
+ * nodes waiting on a cycle are never misclassified as direct cycle participants.
+ */
+function findStronglyConnectedComponents(
+  nodeIds: readonly string[],
+  adj: ReadonlyMap<string, ReadonlySet<string>>
+): string[][] {
+  let index = 0;
+  const indices = new Map<string, number>();
+  const lowlink = new Map<string, number>();
+  const onStack = new Set<string>();
+  const stack: string[] = [];
+  const sccs: string[][] = [];
+
+  const strongConnect = (v: string) => {
+    indices.set(v, index);
+    lowlink.set(v, index);
+    index++;
+    stack.push(v);
+    onStack.add(v);
+
+    const neighbors = Array.from(adj.get(v) ?? []).sort();
+    for (const w of neighbors) {
+      if (!indices.has(w)) {
+        strongConnect(w);
+        lowlink.set(v, Math.min(lowlink.get(v)!, lowlink.get(w)!));
+      } else if (onStack.has(w)) {
+        lowlink.set(v, Math.min(lowlink.get(v)!, indices.get(w)!));
+      }
+    }
+
+    if (lowlink.get(v) === indices.get(v)) {
+      const scc: string[] = [];
+      let w: string;
+      do {
+        w = stack.pop()!;
+        onStack.delete(w);
+        scc.push(w);
+      } while (w !== v);
+      sccs.push(scc);
+    }
+  };
+
+  for (const id of [...nodeIds].sort()) {
+    if (!indices.has(id)) {
+      strongConnect(id);
+    }
+  }
+
+  return sccs;
 }
 
 // =============================================================================
@@ -1193,6 +1448,8 @@ export function generateOptimizationRoadmap(
   const prereqsMap = new Map<string, Set<string>>();
   const dependentsMap = new Map<string, Set<string>>();
   const uncertaintyByActionId = new Map<string, string[]>();
+  const unresolvedEndpointTransitionIds = new Set<string>();
+  const endpointReasonsByActionId = new Map<string, string[]>();
 
   for (const dec of uniqueDecisions) {
     prereqsMap.set(dec.action_item.id, new Set<string>());
@@ -1291,10 +1548,26 @@ export function generateOptimizationRoadmap(
           ) {
             addDependencyEdge(targetDec.action_item.id, act.id);
           } else if (targetDec.action_item.action === 'consolidate') {
-            addDependencyEdge(targetDec.action_item.id, act.id);
-            const msg = `Action "${act.id}" requires integration target "${targetName}", which is marked for consolidation into "${targetDec.action_item.recommended_product_slug ?? 'survivor'}". Confirm endpoint transition.`;
-            uncertaintyByActionId.get(act.id)!.push(msg);
-            dependencyWarnings.push(msg);
+            const verification = verifyConsolidatedSurvivingEndpoint({
+              decision: dec,
+              invItem,
+              req,
+              consolidationDecision: targetDec,
+              decisionByInvId,
+              invById,
+              trustedProductsBySlug,
+            });
+            if (verification.resolved) {
+              addDependencyEdge(targetDec.action_item.id, act.id);
+            } else {
+              const msg = `Action "${act.id}" depends on integration target "${targetName}", which is marked for consolidation into "${targetDec.action_item.recommended_product_slug ?? 'survivor'}": ${verification.reason} Transition readiness cannot be established without fabricating a dependency edge.`;
+              uncertaintyByActionId.get(act.id)!.push(msg);
+              dependencyWarnings.push(msg);
+              unresolvedEndpointTransitionIds.add(act.id);
+              const bucket = endpointReasonsByActionId.get(act.id) ?? [];
+              bucket.push(msg);
+              endpointReasonsByActionId.set(act.id, bucket);
+            }
           }
         }
         continue;
@@ -1422,15 +1695,7 @@ export function generateOptimizationRoadmap(
     addDependencyEdge(exp.prerequisite_action_id, exp.dependent_action_id);
   }
 
-  // 6. Cycle detection + deterministic topological linearization (Kahn's algorithm)
-  const workingInDegree = new Map<string, number>();
-  const acyclicEdges = new Map<string, Set<string>>();
-  for (const dec of uniqueDecisions) {
-    const id = dec.action_item.id;
-    workingInDegree.set(id, prereqsMap.get(id)!.size);
-    acyclicEdges.set(id, new Set(dependentsMap.get(id)!));
-  }
-
+  // 6. Tarjan SCC cycle detection + deterministic topological linearization (Kahn's algorithm)
   const compareTieNodes = (idA: string, idB: string, horizonMap?: ReadonlyMap<string, number>): number => {
     const dA = decisionById.get(idA)!;
     const dB = decisionById.get(idB)!;
@@ -1446,47 +1711,74 @@ export function generateOptimizationRoadmap(
     return idA.localeCompare(idB);
   };
 
-  // Phase 6a: Initial Kahn pass to detect any cycles & build break-free forward order
-  const initialQueue = uniqueDecisions
-    .map((d) => d.action_item.id)
+  const allNodeIds = uniqueDecisions.map((d) => d.action_item.id);
+  const rawSccs = findStronglyConnectedComponents(allNodeIds, dependentsMap);
+  const cyclicSccs: string[][] = [];
+  const cycleParticipantIds = new Set<string>();
+  const sccByNodeId = new Map<string, string[]>();
+  const posInScc = new Map<string, number>();
+
+  for (const rawScc of rawSccs) {
+    if (rawScc.length > 1) {
+      const sortedScc = [...rawScc].sort((a, b) => compareTieNodes(a, b));
+      cyclicSccs.push(sortedScc);
+      sortedScc.forEach((id, idx) => {
+        cycleParticipantIds.add(id);
+        sccByNodeId.set(id, sortedScc);
+        posInScc.set(id, idx);
+      });
+    }
+  }
+
+  cyclicSccs.sort((a, b) => compareTieNodes(a[0]!, b[0]!));
+  for (const sortedScc of cyclicSccs) {
+    dependencyWarnings.push(
+      `Circular dependency detected across actions [${sortedScc.join(', ')}]; automatic sequencing preserves explicit conflict uncertainty and blocks implementation readiness until reconciled.`
+    );
+    for (const id of sortedScc) {
+      const partners = sortedScc.filter(
+        (other) =>
+          other !== id && (prereqsMap.get(id)!.has(other) || dependentsMap.get(id)!.has(other))
+      );
+      uncertaintyByActionId
+        .get(id)!
+        .push(
+          `Direct participant in circular dependency cycle [${sortedScc.join(', ')}] (edges involving ${partners.join(', ')}); manual dependency resolution required.`
+        );
+    }
+  }
+
+  // Construct working acyclic graph by dropping ONLY backward intra-SCC edges.
+  // All inter-SCC edges (including cycle -> downstream nodes) are preserved intact.
+  const acyclicEdges = new Map<string, Set<string>>();
+  const workingInDegree = new Map<string, number>();
+  for (const id of allNodeIds) {
+    acyclicEdges.set(id, new Set());
+    workingInDegree.set(id, 0);
+  }
+  for (const u of allNodeIds) {
+    const uScc = sccByNodeId.get(u);
+    for (const v of dependentsMap.get(u)!) {
+      if (uScc && sccByNodeId.get(v) === uScc) {
+        if (posInScc.get(u)! < posInScc.get(v)!) {
+          acyclicEdges.get(u)!.add(v);
+          workingInDegree.set(v, workingInDegree.get(v)! + 1);
+        }
+      } else {
+        acyclicEdges.get(u)!.add(v);
+        workingInDegree.set(v, workingInDegree.get(v)! + 1);
+      }
+    }
+  }
+
+  const initialQueue = allNodeIds
     .filter((id) => workingInDegree.get(id) === 0)
     .sort((a, b) => compareTieNodes(a, b));
 
   const forwardOrder: string[] = [];
-  const processed = new Set<string>();
-  const cycleParticipantIds = new Set<string>();
-
-  while (processed.size < uniqueDecisions.length) {
-    if (initialQueue.length === 0) {
-      // Remaining unprocessed nodes contain a cycle (or wait on a cyclic node)
-      const remaining = uniqueDecisions
-        .map((d) => d.action_item.id)
-        .filter((id) => !processed.has(id))
-        .sort((a, b) => compareTieNodes(a, b));
-
-      if (cycleParticipantIds.size === 0) {
-        const cycleNote = `Circular dependency detected across actions [${remaining.join(', ')}]; automatic sequencing preserves explicit conflict uncertainty and blocks implementation readiness until reconciled.`;
-        dependencyWarnings.push(cycleNote);
-      }
-
-      const breakNodeId = remaining[0]!;
-      cycleParticipantIds.add(breakNodeId);
-      uncertaintyByActionId
-        .get(breakNodeId)!
-        .push(`Involved in circular dependency (${Array.from(prereqsMap.get(breakNodeId)!).join(', ')}); manual dependency resolution required.`);
-      // Break remaining incoming prerequisites on working graph for deterministic progress
-      for (const reqId of prereqsMap.get(breakNodeId)!) {
-        acyclicEdges.get(reqId)?.delete(breakNodeId);
-      }
-      workingInDegree.set(breakNodeId, 0);
-      initialQueue.push(breakNodeId);
-      continue;
-    }
-
+  while (initialQueue.length > 0) {
     initialQueue.sort((a, b) => compareTieNodes(a, b));
     const current = initialQueue.shift()!;
-    if (processed.has(current)) continue;
-    processed.add(current);
     forwardOrder.push(current);
 
     for (const dep of acyclicEdges.get(current) ?? []) {
@@ -1498,77 +1790,102 @@ export function generateOptimizationRoadmap(
     }
   }
 
-  // Flag every remaining node that shares a mutual cycle edge too
-  for (const idA of uniqueDecisions.map((d) => d.action_item.id)) {
-    for (const idB of dependentsMap.get(idA)!) {
-      if (!acyclicEdges.get(idA)!.has(idB)) {
-        cycleParticipantIds.add(idA);
-        cycleParticipantIds.add(idB);
-        uncertaintyByActionId
-          .get(idA)!
-          .push(`Circular dependency edge with "${idB}" requires manual resolution.`);
-      }
-    }
-  }
-
-  // 7. Horizon Monotonicity & Verification Blocker Propagation along forward topological order
+  // 7. Horizon Monotonicity & Verification Blocker Propagation along condensed dependency graph
   const horizonRankById = new Map<string, number>();
   const isBlockedById = new Map<string, boolean>();
   const blockingInvIdsByAction = new Map<string, Set<string>>();
-  const unresolvedFactsByAction = new Map<string, string[]>();
+  const unresolvedFactsSetByAction = new Map<string, Set<string>>();
 
   for (const dec of uniqueDecisions) {
     const id = dec.action_item.id;
-    horizonRankById.set(id, getBaseHorizonRank(dec));
     const selfIsInvestigation = dec.action_item.action === 'investigate';
     const inCycle = cycleParticipantIds.has(id);
-    isBlockedById.set(id, selfIsInvestigation || inCycle);
+    const hasUnresolvedEndpoint = unresolvedEndpointTransitionIds.has(id);
+    let initialHorizon = getBaseHorizonRank(dec);
+    if ((inCycle || hasUnresolvedEndpoint) && !selfIsInvestigation) {
+      initialHorizon = Math.max(initialHorizon, HORIZON_RANK.near_term);
+    }
+    horizonRankById.set(id, initialHorizon);
+    isBlockedById.set(id, selfIsInvestigation || inCycle || hasUnresolvedEndpoint);
     blockingInvIdsByAction.set(id, new Set<string>());
+
     const expl = explanationByActionId.get(id)!;
-    unresolvedFactsByAction.set(
-      id,
+    const factSet = new Set<string>(
       selfIsInvestigation
         ? expl.known_limitations.length > 0
-          ? [...expl.known_limitations]
+          ? expl.known_limitations
           : [dec.action_item.rationale]
         : []
     );
-  }
-
-  // Propagate forward through DAG edges (using acyclicEdges + cyclic flags)
-  for (const u of forwardOrder) {
-    const uDec = decisionById.get(u)!;
-    const uHorizon = horizonRankById.get(u)!;
-    const uIsInvestigation = uDec.action_item.action === 'investigate';
-    const uBlocked = isBlockedById.get(u)!;
-    const uBlockers = blockingInvIdsByAction.get(u)!;
-
-    for (const v of dependentsMap.get(u)!) {
-      const vDec = decisionById.get(v)!;
-      const isBackEdge = !acyclicEdges.get(u)!.has(v);
-
-      if (!isBackEdge) {
-        const currentVHorizon = horizonRankById.get(v)!;
-        let nextVHorizon = Math.max(currentVHorizon, uHorizon);
-        if ((uIsInvestigation || uBlocked) && vDec.action_item.action !== 'investigate') {
-          nextVHorizon = Math.max(nextVHorizon, HORIZON_RANK.near_term);
-        }
-        horizonRankById.set(v, nextVHorizon);
-      }
-
-      if (uIsInvestigation || uBlocked) {
-        isBlockedById.set(v, true);
-        if (uIsInvestigation) {
-          blockingInvIdsByAction.get(v)!.add(u);
-        }
-        for (const bid of uBlockers) {
-          blockingInvIdsByAction.get(v)!.add(bid);
-        }
-        unresolvedFactsByAction
-          .get(v)!
-          .push(`Blocked pending resolution of prerequisite "${u}" (${uDec.decision_rule_id}).`);
+    if (inCycle) {
+      factSet.add('Blocked directly due to circular dependency cycle requiring manual resolution.');
+    }
+    if (hasUnresolvedEndpoint) {
+      for (const reason of endpointReasonsByActionId.get(id) ?? []) {
+        factSet.add(reason);
       }
     }
+    unresolvedFactsSetByAction.set(id, factSet);
+  }
+
+  // Fixed-point propagation preserves intra-SCC mutual blockers/horizons and guarantees
+  // transitive propagation into all downstream nodes (without misclassifying them as cyclic).
+  let propagatedChanged = true;
+  while (propagatedChanged) {
+    propagatedChanged = false;
+    for (const u of forwardOrder) {
+      const uDec = decisionById.get(u)!;
+      const uHorizon = horizonRankById.get(u)!;
+      const uIsInvestigation = uDec.action_item.action === 'investigate';
+      const uBlocked = isBlockedById.get(u)!;
+      const uBlockers = blockingInvIdsByAction.get(u)!;
+
+      for (const v of dependentsMap.get(u)!) {
+        const vDec = decisionById.get(v)!;
+        const isBackEdge = !acyclicEdges.get(u)!.has(v);
+
+        if (!isBackEdge || vDec.action_item.action !== 'investigate') {
+          const currentVHorizon = horizonRankById.get(v)!;
+          let nextVHorizon = Math.max(currentVHorizon, uHorizon);
+          if ((uIsInvestigation || uBlocked) && vDec.action_item.action !== 'investigate') {
+            nextVHorizon = Math.max(nextVHorizon, HORIZON_RANK.near_term);
+          }
+          if (nextVHorizon > currentVHorizon) {
+            horizonRankById.set(v, nextVHorizon);
+            propagatedChanged = true;
+          }
+        }
+
+        if (uIsInvestigation || uBlocked) {
+          if (!isBlockedById.get(v)!) {
+            isBlockedById.set(v, true);
+            propagatedChanged = true;
+          }
+          const vBlockers = blockingInvIdsByAction.get(v)!;
+          if (uIsInvestigation && !vBlockers.has(u)) {
+            vBlockers.add(u);
+            propagatedChanged = true;
+          }
+          for (const bid of uBlockers) {
+            if (!vBlockers.has(bid)) {
+              vBlockers.add(bid);
+              propagatedChanged = true;
+            }
+          }
+          const vFacts = unresolvedFactsSetByAction.get(v)!;
+          const blockMsg = `Blocked pending resolution of prerequisite "${u}" (${uDec.decision_rule_id}).`;
+          if (!vFacts.has(blockMsg)) {
+            vFacts.add(blockMsg);
+            propagatedChanged = true;
+          }
+        }
+      }
+    }
+  }
+
+  const unresolvedFactsByAction = new Map<string, string[]>();
+  for (const [id, factSet] of unresolvedFactsSetByAction.entries()) {
+    unresolvedFactsByAction.set(id, Array.from(factSet));
   }
 
   // 8. Final deterministic Kahn topological sort using propagated monotonic horizons
@@ -1606,6 +1923,30 @@ export function generateOptimizationRoadmap(
   }
 
   const horizonByActionId = new Map<string, RoadmapHorizon>();
+  for (const id of finalOrderedIds) {
+    const horizonRank = horizonRankById.get(id)!;
+    horizonByActionId.set(id, RANK_TO_HORIZON[horizonRank] ?? 'immediate');
+  }
+
+  // 9. Generate strictly evidence-backed alternatives with per-decision cumulative budget checks
+  const { alternatives, exclusionNotesByActionId } = generateEvidenceBackedAlternatives({
+    orderedDecisions: finalOrderedIds.map((id) => decisionById.get(id)!),
+    audit,
+    requirements,
+    budget,
+    trustedProductsBySlug,
+    inventoryPricingById,
+    itemPricingByActionId,
+    proposedPricingByActionId,
+    horizonByActionId,
+    fxRates: fx_rates,
+    quantityContextBySlug: quantity_context_by_slug,
+    allowAnnualAmortization: allow_annual_to_monthly_amortization,
+  });
+
+  const alternativeActions = alternatives.map((a) => a.proposed_action);
+
+  // 10. Materialize ordered action nodes and legacy Phase 4.1 OptimizationRoadmap projection
   const orderedActions: RoadmapActionNode[] = [];
   const immediateNodes: RoadmapActionNode[] = [];
   const nearTermNodes: RoadmapActionNode[] = [];
@@ -1614,9 +1955,7 @@ export function generateOptimizationRoadmap(
   for (let idx = 0; idx < finalOrderedIds.length; idx++) {
     const id = finalOrderedIds[idx]!;
     const dec = decisionById.get(id)!;
-    const horizonRank = horizonRankById.get(id)!;
-    const horizon = RANK_TO_HORIZON[horizonRank] ?? 'immediate';
-    horizonByActionId.set(id, horizon);
+    const horizon = horizonByActionId.get(id)!;
 
     const syncedActionItem = OptimizationActionItemSchema.parse({
       ...dec.action_item,
@@ -1637,6 +1976,19 @@ export function generateOptimizationRoadmap(
     const itemPricing = itemPricingByActionId.get(id) ?? null;
     const propPricing = proposedPricingByActionId.get(id) ?? null;
     const activeIntReport = proposedIntByActionId.get(id) ?? itemIntByActionId.get(id) ?? null;
+
+    const baseExplanation = explanationByActionId.get(id)!;
+    const exclusionNotes = exclusionNotesByActionId.get(id) ?? [];
+    const nodeExplanation =
+      exclusionNotes.length > 0
+        ? {
+            ...baseExplanation,
+            known_limitations: dedupeSorted([
+              ...baseExplanation.known_limitations,
+              ...exclusionNotes,
+            ]),
+          }
+        : baseExplanation;
 
     const node = RoadmapActionNodeSchema.parse({
       id,
@@ -1675,7 +2027,7 @@ export function generateOptimizationRoadmap(
       pricing_summary: summarizeNodePricing(dec, itemPricing, propPricing),
       integration_summary: summarizeNodeIntegrations(invItem, activeIntReport, affectedReqs),
       evidence_references: dedupeSorted(dec.evidence_references),
-      explanation: explanationByActionId.get(id)!,
+      explanation: nodeExplanation,
     });
 
     orderedActions.push(node);
@@ -1688,32 +2040,11 @@ export function generateOptimizationRoadmap(
     }
   }
 
-  // 9. Build legacy Phase 4.1 OptimizationRoadmap projection
   const roadmap: OptimizationRoadmap = OptimizationRoadmapSchema.parse({
     immediate: immediateNodes.map((n) => n.action_item),
     near_term: nearTermNodes.map((n) => n.action_item),
     long_term: longTermNodes.map((n) => n.action_item),
   });
-
-  // 10. Generate strictly evidence-backed alternatives
-  const alternatives = generateEvidenceBackedAlternatives({
-    orderedDecisions: finalOrderedIds.map((id) => decisionById.get(id)!),
-    audit,
-    requirements,
-    budget,
-    trustedProductsBySlug,
-    inventoryPricingById,
-    itemPricingByActionId,
-    proposedPricingByActionId,
-    horizonByActionId,
-    fxRates: fx_rates,
-    quantityContextBySlug: quantity_context_by_slug,
-    allowAnnualAmortization: allow_annual_to_monthly_amortization,
-    baseMonthlyRetainedSpend: retainedAgg.comparable_total,
-    baseSpendComparable: retainedAgg.is_complete && retainedAgg.comparable_total !== null,
-  });
-
-  const alternativeActions = alternatives.map((a) => a.proposed_action);
 
   // 11. Extract investigations & UnresolvedQuestion items explicitly
   const investigations = orderedActions.filter((n) => n.action_item.action === 'investigate');
