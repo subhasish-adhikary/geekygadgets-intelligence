@@ -1935,7 +1935,7 @@ describe('Phase 4.4 Optimization Roadmap Generator', () => {
     expect(crmUnresolved.horizon).not.toBe('immediate');
   });
 
-  it('Finding 3: Tarjan SCC isolates true cycle participants and preserves blocked/escalated downstream node ordering', () => {
+  it('Finding 3: Tarjan SCC isolates true cycle participants (A <-> B) and propagates blocking, horizon monotonicity, and edges across multi-level downstream chain (C -> D -> E)', () => {
     setupCatalogueMocks({
       products: [
         {
@@ -1950,29 +1950,68 @@ describe('Phase 4.4 Optimization Roadmap Generator', () => {
           slug: 'synth-cycle-b',
           name: 'Synthetic Cycle B',
           category: 'Workflow Automation',
-          description: 'Tool B synced with Tool A',
+          description: 'Legacy Tool B requiring replacement for native Tool A sync',
+          primary_use_cases: ['Webhook routing'],
+          target_customer_segments: ['Seed'],
+        },
+        {
+          slug: 'synth-cycle-b-verified',
+          name: 'Synthetic Cycle B Verified',
+          category: 'Workflow Automation',
+          description: 'Verified Tool B replacement supporting native Tool A sync',
           primary_use_cases: ['Webhook routing'],
           target_customer_segments: ['Seed'],
         },
         {
           slug: 'synth-aa-downstream',
-          name: 'Synthetic AA Downstream',
+          name: 'Synthetic Downstream Alpha',
           category: 'Analytics and Attribution',
-          description: 'Downstream node waiting on Tool B (alphabetically earliest)',
+          description: 'Downstream node C depending on B (alphabetically earliest)',
           primary_use_cases: ['Funnel analytics'],
+          target_customer_segments: ['Seed'],
+        },
+        {
+          slug: 'synth-bb-downstream',
+          name: 'Synthetic Downstream Beta',
+          category: 'Prospecting and Enrichment',
+          description: 'Downstream node D depending on C',
+          primary_use_cases: ['Account enrichment'],
+          target_customer_segments: ['Seed'],
+        },
+        {
+          slug: 'synth-cc-downstream',
+          name: 'Synthetic Downstream Gamma',
+          category: 'Sales Engagement and Outbound',
+          description: 'Downstream node E depending on D',
+          primary_use_cases: ['Email sequencing'],
           target_customer_segments: ['Seed'],
         },
       ],
       plans: [
         { product_slug: 'synth-cycle-a', plan_name: 'Starter', listed_price: 50, currency: 'USD', billing_interval: 'Monthly', billing_basis: 'Flat', annual_commitment: false },
         { product_slug: 'synth-cycle-a', plan_name: 'Pro', listed_price: 100, currency: 'USD', billing_interval: 'Monthly', billing_basis: 'Flat', annual_commitment: false },
-        { product_slug: 'synth-cycle-b', plan_name: 'Pro', listed_price: 100, currency: 'USD', billing_interval: 'Monthly', billing_basis: 'Flat', annual_commitment: false },
+        { product_slug: 'synth-cycle-b', plan_name: 'Starter', listed_price: 100, currency: 'USD', billing_interval: 'Monthly', billing_basis: 'Flat', annual_commitment: false },
+        { product_slug: 'synth-cycle-b-verified', plan_name: 'Pro', listed_price: 90, currency: 'USD', billing_interval: 'Monthly', billing_basis: 'Flat', annual_commitment: false },
         { product_slug: 'synth-aa-downstream', plan_name: 'Pro', listed_price: 100, currency: 'USD', billing_interval: 'Monthly', billing_basis: 'Flat', annual_commitment: false },
+        { product_slug: 'synth-bb-downstream', plan_name: 'Pro', listed_price: 100, currency: 'USD', billing_interval: 'Monthly', billing_basis: 'Flat', annual_commitment: false },
+        { product_slug: 'synth-cc-downstream', plan_name: 'Pro', listed_price: 100, currency: 'USD', billing_interval: 'Monthly', billing_basis: 'Flat', annual_commitment: false },
       ],
       integrations: [
+        { product_slug: 'synth-cycle-a', target_name: 'Synthetic Cycle A', integration_type: 'native', verification_status: 'verified' },
         { product_slug: 'synth-cycle-a', target_name: 'Synthetic Cycle B', integration_type: 'native', plan_dependency: 'Pro', verification_status: 'verified' },
-        { product_slug: 'synth-cycle-b', target_name: 'Synthetic Cycle A', integration_type: 'native', verification_status: 'verified' },
+        { product_slug: 'synth-cycle-a', target_name: 'Synthetic Downstream Alpha', integration_type: 'native', verification_status: 'verified' },
+        { product_slug: 'synth-cycle-a', target_name: 'Synthetic Downstream Beta', integration_type: 'native', verification_status: 'verified' },
+        { product_slug: 'synth-cycle-b', target_name: 'Synthetic Cycle A', integration_type: 'custom', verification_status: 'verified' },
+        { product_slug: 'synth-cycle-b-verified', target_name: 'Synthetic Cycle A', integration_type: 'native', verification_status: 'verified' },
+        { product_slug: 'synth-cycle-b-verified', target_name: 'Synthetic Cycle B', integration_type: 'native', verification_status: 'verified' },
+        { product_slug: 'synth-aa-downstream', target_name: 'Synthetic Cycle A', integration_type: 'native', verification_status: 'verified' },
         { product_slug: 'synth-aa-downstream', target_name: 'Synthetic Cycle B', integration_type: 'native', verification_status: 'verified' },
+        { product_slug: 'synth-bb-downstream', target_name: 'Synthetic Cycle A', integration_type: 'native', verification_status: 'verified' },
+        { product_slug: 'synth-bb-downstream', target_name: 'Synthetic Cycle B', integration_type: 'native', verification_status: 'verified' },
+        { product_slug: 'synth-bb-downstream', target_name: 'Synthetic Downstream Alpha', integration_type: 'native', verification_status: 'verified' },
+        { product_slug: 'synth-cc-downstream', target_name: 'Synthetic Cycle A', integration_type: 'native', verification_status: 'verified' },
+        { product_slug: 'synth-cc-downstream', target_name: 'Synthetic Cycle B', integration_type: 'native', verification_status: 'verified' },
+        { product_slug: 'synth-cc-downstream', target_name: 'Synthetic Downstream Beta', integration_type: 'native', verification_status: 'verified' },
       ],
     });
 
@@ -1997,9 +2036,25 @@ describe('Phase 4.4 Optimization Roadmap Generator', () => {
         id: 'req-c',
         capability: 'Funnel analytics',
         category: 'Analytics and Attribution',
-        priority: 'mandatory',
+        priority: 'important',
         source: 'user_defined',
         required_integration: { target_tool_name: 'Synthetic Cycle B', acceptable_mechanisms: ['native'] },
+      },
+      {
+        id: 'req-d',
+        capability: 'Account enrichment',
+        category: 'Prospecting and Enrichment',
+        priority: 'important',
+        source: 'user_defined',
+        required_integration: { target_tool_name: 'Synthetic Downstream Alpha', acceptable_mechanisms: ['native'] },
+      },
+      {
+        id: 'req-e',
+        capability: 'Email sequencing',
+        category: 'Sales Engagement and Outbound',
+        priority: 'important',
+        source: 'user_defined',
+        required_integration: { target_tool_name: 'Synthetic Downstream Beta', acceptable_mechanisms: ['native'] },
       },
     ];
 
@@ -2027,7 +2082,7 @@ describe('Phase 4.4 Optimization Roadmap Generator', () => {
           product_slug: 'synth-cycle-b',
           product_name: 'Synthetic Cycle B',
           category: 'Workflow Automation',
-          current_plan: 'Pro',
+          current_plan: 'Starter',
           recurring_cost: 100,
           currency: 'USD',
           billing_interval: 'month',
@@ -2040,8 +2095,38 @@ describe('Phase 4.4 Optimization Roadmap Generator', () => {
           id: 'inv-c',
           source: 'published_catalogue',
           product_slug: 'synth-aa-downstream',
-          product_name: 'Synthetic AA Downstream',
+          product_name: 'Synthetic Downstream Alpha',
           category: 'Analytics and Attribution',
+          current_plan: 'Pro',
+          recurring_cost: 100,
+          currency: 'USD',
+          billing_interval: 'month',
+          billing_basis: 'flat',
+          user_reported_capabilities: [],
+          user_reported_integrations: [],
+          status: 'essential',
+        },
+        {
+          id: 'inv-d',
+          source: 'published_catalogue',
+          product_slug: 'synth-bb-downstream',
+          product_name: 'Synthetic Downstream Beta',
+          category: 'Prospecting and Enrichment',
+          current_plan: 'Pro',
+          recurring_cost: 100,
+          currency: 'USD',
+          billing_interval: 'month',
+          billing_basis: 'flat',
+          user_reported_capabilities: [],
+          user_reported_integrations: [],
+          status: 'essential',
+        },
+        {
+          id: 'inv-e',
+          source: 'published_catalogue',
+          product_slug: 'synth-cc-downstream',
+          product_name: 'Synthetic Downstream Gamma',
+          category: 'Sales Engagement and Outbound',
           current_plan: 'Pro',
           recurring_cost: 100,
           currency: 'USD',
@@ -2068,52 +2153,136 @@ describe('Phase 4.4 Optimization Roadmap Generator', () => {
       budget: BASE_BUDGET,
     });
 
-    // Ensure Cycle B also requires plan upgrade or configure so mutual prerequisites hold:
-    // Give Cycle B a plan-upgrade decision or configure rule so A <-> B forms a genuine mutual dependency edge
-    const boostedDecisions = resolution.decisions.map((d) =>
-      d.action_item.target_inventory_id === 'inv-b'
-        ? {
-            ...d,
-            decision_rule_id: 'ACT_CONFIGURE_PLAN_UPGRADE' as const,
-            action_item: { ...d.action_item, action: 'configure' as const, recommended_product_slug: 'synth-cycle-b', recommended_plan_name: 'Pro' },
-          }
-        : d
-    );
+    const decCId = resolution.decisions.find((d) => d.action_item.target_inventory_id === 'inv-c')!.action_item.id;
+    const decDId = resolution.decisions.find((d) => d.action_item.target_inventory_id === 'inv-d')!.action_item.id;
+    const decEId = resolution.decisions.find((d) => d.action_item.target_inventory_id === 'inv-e')!.action_item.id;
+
+    // Declare C -> D and D -> E downstream prerequisite chain explicitly alongside integration-derived A <-> B and B -> C
+    const explicitDeps = [
+      {
+        prerequisite_action_id: decCId,
+        dependent_action_id: decDId,
+        reason: 'Downstream Beta integration requires Downstream Alpha readiness.',
+      },
+      {
+        prerequisite_action_id: decDId,
+        dependent_action_id: decEId,
+        reason: 'Downstream Gamma integration requires Downstream Beta readiness.',
+      },
+    ];
 
     const road = generateOptimizationRoadmap({
       audit,
-      action_resolution: { ...resolution, decisions: boostedDecisions },
+      action_resolution: resolution,
       requirements: reqs,
       budget: BASE_BUDGET,
+      explicit_dependencies: explicitDeps,
     });
 
     const nodeA = road.ordered_actions.find((n) => n.affected_tools.existing_tool?.inventory_id === 'inv-a')!;
     const nodeB = road.ordered_actions.find((n) => n.affected_tools.existing_tool?.inventory_id === 'inv-b')!;
     const nodeC = road.ordered_actions.find((n) => n.affected_tools.existing_tool?.inventory_id === 'inv-c')!;
+    const nodeD = road.ordered_actions.find((n) => n.affected_tools.existing_tool?.inventory_id === 'inv-d')!;
+    const nodeE = road.ordered_actions.find((n) => n.affected_tools.existing_tool?.inventory_id === 'inv-e')!;
 
+    // Verify action roles: C, D, E are verified 'keep' actions (not self-investigations)
+    expect(nodeA.decision_rule_id).toBe('ACT_CONFIGURE_PLAN_UPGRADE');
+    expect(nodeB.decision_rule_id).toBe('ACT_REPLACE_WITH_VERIFIED_ALTERNATIVE');
+    expect(nodeC.action_item.action).toBe('keep');
+    expect(nodeD.action_item.action).toBe('keep');
+    expect(nodeE.action_item.action).toBe('keep');
+
+    // 1. Cycle classification & 6. No false cycle attribution
     expect(nodeA.dependency_uncertainty.some((u) => u.includes('Direct participant in circular dependency cycle'))).toBe(true);
     expect(nodeB.dependency_uncertainty.some((u) => u.includes('Direct participant in circular dependency cycle'))).toBe(true);
-    // Downstream node C MUST NOT be misclassified as a direct cycle participant
-    expect(nodeC.dependency_uncertainty.some((u) => u.includes('Direct participant in circular dependency cycle'))).toBe(false);
+    expect(nodeA.verification_blockers.unresolved_facts.some((f) => f.includes('Blocked directly due to circular dependency cycle'))).toBe(true);
+    expect(nodeB.verification_blockers.unresolved_facts.some((f) => f.includes('Blocked directly due to circular dependency cycle'))).toBe(true);
+
     const cycleWarning = road.dependency_warnings.find((w) => w.includes('Circular dependency detected'))!;
     expect(cycleWarning).toBeDefined();
-    expect(cycleWarning).not.toContain(nodeC.id);
+    expect(cycleWarning).toContain(nodeA.id);
+    expect(cycleWarning).toContain(nodeB.id);
 
-    // Downstream node C preserves prerequisite B -> C, is blocked, escalated from immediate, and ordered strictly after cycle
-    expect(nodeC.prerequisites).toContain(nodeB.id);
+    for (const downstream of [nodeC, nodeD, nodeE]) {
+      expect(cycleWarning).not.toContain(downstream.id);
+      expect(
+        downstream.dependency_uncertainty.some((u) => u.includes('Direct participant in circular dependency cycle'))
+      ).toBe(false);
+      expect(
+        downstream.verification_blockers.unresolved_facts.some((f) =>
+          f.includes('Blocked directly due to circular dependency cycle')
+        )
+      ).toBe(false);
+    }
+
+    // 2. Multi-level downstream blocking & blocker reference propagation (none immediately executable)
     expect(nodeC.verification_blockers.is_blocked).toBe(true);
-    expect(nodeC.horizon).not.toBe('immediate');
-    expect(nodeC.sequence).toBeGreaterThan(Math.max(nodeA.sequence, nodeB.sequence));
+    expect(nodeD.verification_blockers.is_blocked).toBe(true);
+    expect(nodeE.verification_blockers.is_blocked).toBe(true);
 
-    // Reversed decision ordering produces byte-identical output
+    expect(
+      nodeC.verification_blockers.unresolved_facts.some((f) =>
+        f.includes(`Blocked pending resolution of prerequisite "${nodeB.id}"`)
+      )
+    ).toBe(true);
+    expect(
+      nodeD.verification_blockers.unresolved_facts.some((f) =>
+        f.includes(`Blocked pending resolution of prerequisite "${nodeC.id}"`)
+      )
+    ).toBe(true);
+    expect(
+      nodeE.verification_blockers.unresolved_facts.some((f) =>
+        f.includes(`Blocked pending resolution of prerequisite "${nodeD.id}"`)
+      )
+    ).toBe(true);
+
+    for (const downstream of [nodeC, nodeD, nodeE]) {
+      expect(downstream.horizon).not.toBe('immediate');
+      expect(downstream.action_item.priority).not.toBe('immediate');
+      expect(road.primary_roadmap.immediate.some((n) => n.id === downstream.id)).toBe(false);
+      expect(road.roadmap.immediate.some((a) => a.id === downstream.id)).toBe(false);
+    }
+
+    // 3. Dependency preservation: A <-> B retained in node prerequisites; B -> C, C -> D, D -> E preserved intact
+    expect(nodeA.prerequisites).toContain(nodeB.id);
+    expect(nodeB.prerequisites).toContain(nodeA.id);
+    expect(nodeC.prerequisites).toEqual([nodeB.id]);
+    expect(nodeD.prerequisites).toEqual([nodeC.id]);
+    expect(nodeE.prerequisites).toEqual([nodeD.id]);
+    expect(nodeB.dependents).toContain(nodeC.id);
+    expect(nodeC.dependents).toContain(nodeD.id);
+    expect(nodeD.dependents).toContain(nodeE.id);
+    expect(nodeA.sequence).toBeLessThan(nodeB.sequence);
+    expect(nodeB.sequence).toBeLessThan(nodeC.sequence);
+    expect(nodeC.sequence).toBeLessThan(nodeD.sequence);
+    expect(nodeD.sequence).toBeLessThan(nodeE.sequence);
+
+    // 4. Horizon monotonicity across cycle & all downstream levels (B=long_term => A, C, D, E >= long_term)
+    const horizonOrder = { immediate: 1, near_term: 2, long_term: 3 } as const;
+    expect(horizonOrder[nodeA.horizon]).toBeGreaterThanOrEqual(horizonOrder[nodeB.horizon]);
+    expect(horizonOrder[nodeC.horizon]).toBeGreaterThanOrEqual(horizonOrder[nodeB.horizon]);
+    expect(horizonOrder[nodeD.horizon]).toBeGreaterThanOrEqual(horizonOrder[nodeC.horizon]);
+    expect(horizonOrder[nodeE.horizon]).toBeGreaterThanOrEqual(horizonOrder[nodeD.horizon]);
+    expect(nodeC.horizon).toBe('long_term');
+    expect(nodeD.horizon).toBe('long_term');
+    expect(nodeE.horizon).toBe('long_term');
+
+    // 5. Determinism across reversed decisions, requirements, inventory, and dependency declaration order
     const roadReversed = generateOptimizationRoadmap({
       audit: {
         ...audit,
         normalized_inventory: [...audit.normalized_inventory].reverse(),
+        candidate_evaluations: [...audit.candidate_evaluations].reverse(),
+        ranked_candidates: [...audit.ranked_candidates].reverse(),
       },
-      action_resolution: { ...resolution, decisions: [...boostedDecisions].reverse() },
+      action_resolution: {
+        ...resolution,
+        decisions: [...resolution.decisions].reverse(),
+        actions: [...resolution.actions].reverse(),
+      },
       requirements: [...reqs].reverse(),
       budget: BASE_BUDGET,
+      explicit_dependencies: [...explicitDeps].reverse(),
     });
     expect(JSON.stringify(road)).toBe(JSON.stringify(roadReversed));
   });
