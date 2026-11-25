@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import type { PublicIntegration } from '@/types/catalogue';
 import {
+  checkTriggerModelRequirement,
   evaluateIntegrationCompatibility,
   normalizeDirectionality,
   normalizeTriggerModel,
@@ -384,6 +385,142 @@ describe('Phase 4.3 Integration Compatibility Engine', () => {
       });
 
       expect(JSON.stringify(r1)).toBe(JSON.stringify(r2));
+    });
+  });
+
+  // ===========================================================================
+  // 5. Phase 4.3 Review Correction: Trigger Model Compatibility Matrix
+  // ===========================================================================
+  describe('5. Trigger model compatibility matrix & hard-constraint consistency', () => {
+    it('enforces exact trigger model compatibility matrix without unsafe pass-through', () => {
+      const matrix: Array<{
+        required: 'real_time' | 'event_driven' | 'scheduled' | 'manual' | 'unknown' | null;
+        documented: 'real_time' | 'event_driven' | 'scheduled' | 'manual' | 'unknown';
+        expected: 'pass' | 'incompatible' | 'unknown' | 'not_applicable';
+      }> = [
+        // real_time requirement: accepts real_time and event_driven only
+        { required: 'real_time', documented: 'real_time', expected: 'pass' },
+        { required: 'real_time', documented: 'event_driven', expected: 'pass' },
+        { required: 'real_time', documented: 'scheduled', expected: 'incompatible' },
+        { required: 'real_time', documented: 'manual', expected: 'incompatible' },
+        { required: 'real_time', documented: 'unknown', expected: 'unknown' },
+
+        // event_driven requirement: accepts event_driven and real_time only
+        { required: 'event_driven', documented: 'real_time', expected: 'pass' },
+        { required: 'event_driven', documented: 'event_driven', expected: 'pass' },
+        { required: 'event_driven', documented: 'scheduled', expected: 'incompatible' },
+        { required: 'event_driven', documented: 'manual', expected: 'incompatible' },
+        { required: 'event_driven', documented: 'unknown', expected: 'unknown' },
+
+        // scheduled requirement: strictly scheduled; real_time/event_driven/manual must fail
+        { required: 'scheduled', documented: 'real_time', expected: 'incompatible' },
+        { required: 'scheduled', documented: 'event_driven', expected: 'incompatible' },
+        { required: 'scheduled', documented: 'scheduled', expected: 'pass' },
+        { required: 'scheduled', documented: 'manual', expected: 'incompatible' },
+        { required: 'scheduled', documented: 'unknown', expected: 'unknown' },
+
+        // manual requirement: strictly manual; automated models must fail
+        { required: 'manual', documented: 'real_time', expected: 'incompatible' },
+        { required: 'manual', documented: 'event_driven', expected: 'incompatible' },
+        { required: 'manual', documented: 'scheduled', expected: 'incompatible' },
+        { required: 'manual', documented: 'manual', expected: 'pass' },
+        { required: 'manual', documented: 'unknown', expected: 'unknown' },
+
+        // null or unknown requirement: not applicable
+        { required: null, documented: 'real_time', expected: 'not_applicable' },
+        { required: null, documented: 'event_driven', expected: 'not_applicable' },
+        { required: null, documented: 'scheduled', expected: 'not_applicable' },
+        { required: null, documented: 'manual', expected: 'not_applicable' },
+        { required: null, documented: 'unknown', expected: 'not_applicable' },
+        { required: 'unknown', documented: 'real_time', expected: 'not_applicable' },
+        { required: 'unknown', documented: 'event_driven', expected: 'not_applicable' },
+        { required: 'unknown', documented: 'scheduled', expected: 'not_applicable' },
+        { required: 'unknown', documented: 'manual', expected: 'not_applicable' },
+        { required: 'unknown', documented: 'unknown', expected: 'not_applicable' },
+      ];
+
+      for (const row of matrix) {
+        expect(checkTriggerModelRequirement(row.required, row.documented)).toBe(row.expected);
+      }
+    });
+
+    it('keeps evaluateIntegrationCompatibility status and hard_constraint_outcome consistent for scheduled and manual triggers', () => {
+      const buildReq = (
+        trigger: 'scheduled' | 'manual' | 'real_time' | 'event_driven'
+      ): ExtendedIntegrationRequirement => ({
+        id: `req-${trigger}`,
+        capability: 'Sync',
+        priority: 'mandatory',
+        source: 'user_defined',
+        required_integration: {
+          target_tool_name: 'Synthetic Target X',
+          acceptable_mechanisms: ['native'],
+        },
+        required_trigger_model: trigger,
+      });
+
+      const buildInt = (triggerModel?: string): PublicIntegration[] => [
+        {
+          product_slug: 'cand',
+          target_name: 'Synthetic Target X',
+          integration_type: 'native',
+          trigger_model: triggerModel,
+          verification_status: 'verified',
+        },
+      ];
+
+      // Scheduled requirement with Real-time evidence -> incompatible + hard_constraint fail
+      const schedVsRt = evaluateIntegrationCompatibility({
+        source_tool_name: 'Synthetic Source',
+        source_product_slug: 'cand',
+        requirements: [buildReq('scheduled')],
+        published_integrations: buildInt('Real-time'),
+      });
+      expect(schedVsRt.entries[0]?.compatibility_outcome).toBe('trigger_model_incompatible');
+      expect(schedVsRt.entries[0]?.compatibility_item.status).toBe('incompatible');
+      expect(schedVsRt.hard_constraint_outcome).toBe('fail');
+
+      // Manual requirement with Event-driven evidence -> incompatible + hard_constraint fail
+      const manualVsEv = evaluateIntegrationCompatibility({
+        source_tool_name: 'Synthetic Source',
+        source_product_slug: 'cand',
+        requirements: [buildReq('manual')],
+        published_integrations: buildInt('Event-driven'),
+      });
+      expect(manualVsEv.entries[0]?.compatibility_outcome).toBe('trigger_model_incompatible');
+      expect(manualVsEv.entries[0]?.compatibility_item.status).toBe('incompatible');
+      expect(manualVsEv.hard_constraint_outcome).toBe('fail');
+
+      // Scheduled requirement with missing/unknown trigger model -> unknown + requires_verification
+      const schedVsUnknown = evaluateIntegrationCompatibility({
+        source_tool_name: 'Synthetic Source',
+        source_product_slug: 'cand',
+        requirements: [buildReq('scheduled')],
+        published_integrations: buildInt(undefined),
+      });
+      expect(schedVsUnknown.entries[0]?.compatibility_outcome).toBe('trigger_model_unknown');
+      expect(schedVsUnknown.entries[0]?.compatibility_item.status).toBe('unknown');
+      expect(schedVsUnknown.hard_constraint_outcome).toBe('requires_verification');
+
+      // Scheduled requirement with Scheduled batch evidence -> pass
+      const schedVsSched = evaluateIntegrationCompatibility({
+        source_tool_name: 'Synthetic Source',
+        source_product_slug: 'cand',
+        requirements: [buildReq('scheduled')],
+        published_integrations: buildInt('Scheduled batch'),
+      });
+      expect(schedVsSched.entries[0]?.compatibility_item.status).toBe('supported_native');
+      expect(schedVsSched.hard_constraint_outcome).toBe('pass');
+
+      // Manual requirement with Manual trigger evidence -> pass
+      const manualVsManual = evaluateIntegrationCompatibility({
+        source_tool_name: 'Synthetic Source',
+        source_product_slug: 'cand',
+        requirements: [buildReq('manual')],
+        published_integrations: buildInt('Manual CSV export'),
+      });
+      expect(manualVsManual.entries[0]?.compatibility_item.status).toBe('supported_native');
+      expect(manualVsManual.hard_constraint_outcome).toBe('pass');
     });
   });
 });

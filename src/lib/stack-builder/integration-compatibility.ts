@@ -218,12 +218,10 @@ export function checkTriggerModelRequirement(
     return documented === 'event_driven' || documented === 'real_time' ? 'pass' : 'incompatible';
   }
   if (required === 'scheduled') {
-    return documented === 'scheduled' || documented === 'real_time' || documented === 'event_driven'
-      ? 'pass'
-      : 'incompatible';
+    return documented === 'scheduled' ? 'pass' : 'incompatible';
   }
   if (required === 'manual') {
-    return 'pass';
+    return documented === 'manual' ? 'pass' : 'incompatible';
   }
   return 'unknown';
 }

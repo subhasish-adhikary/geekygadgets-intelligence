@@ -1003,4 +1003,488 @@ describe('Phase 4.3 Action Resolution Engine', () => {
 
     expect(JSON.stringify(resA)).toBe(JSON.stringify(resB));
   });
+
+  // ===========================================================================
+  // Action 8: Phase 4.3 Review Corrections — Lowest-Cost Eligible Plan Selection
+  // ===========================================================================
+  it('8a. evaluates all plans and selects lowest comparable eligible cost rather than first alphabetical plan (candidate add)', () => {
+    setupCatalogueMocks({
+      products: [
+        {
+          slug: 'synth-multi-cand',
+          name: 'Synthetic Multi-Tier Platform',
+          category: 'Analytics and Attribution',
+          description: 'Multi-tier platform',
+          primary_use_cases: ['Marketing attribution'],
+          target_customer_segments: ['Seed'],
+        },
+      ],
+      plans: [
+        {
+          product_slug: 'synth-multi-cand',
+          plan_name: 'Advanced',
+          listed_price: 750, // Alphabetically first, eligible, more expensive
+          currency: 'USD',
+          billing_interval: 'Monthly',
+          billing_basis: 'Flat',
+          annual_commitment: false,
+          pricing_status: 'Publicly listed',
+        },
+        {
+          product_slug: 'synth-multi-cand',
+          plan_name: 'Basic',
+          listed_price: 50, // Lowest price, but ineligible on plan-dependent integration
+          currency: 'USD',
+          billing_interval: 'Monthly',
+          billing_basis: 'Flat',
+          annual_commitment: false,
+          pricing_status: 'Publicly listed',
+        },
+        {
+          product_slug: 'synth-multi-cand',
+          plan_name: 'Standard',
+          listed_price: 220, // Alphabetically last, eligible, lowest eligible price
+          currency: 'USD',
+          billing_interval: 'Monthly',
+          billing_basis: 'Flat',
+          annual_commitment: false,
+          pricing_status: 'Publicly listed',
+        },
+      ],
+      integrations: [
+        {
+          product_slug: 'synth-multi-cand',
+          target_name: 'Synthetic Target CRM',
+          integration_type: 'native',
+          plan_dependency: 'Standard, Advanced',
+          verification_status: 'verified',
+        },
+      ],
+    });
+
+    const input: StackAuditInput = {
+      business_context: BASE_CONTEXT,
+      existing_stack: [],
+      requirements: [
+        {
+          id: 'req-attr',
+          capability: 'Marketing attribution',
+          category: 'Analytics and Attribution',
+          priority: 'mandatory',
+          source: 'user_defined',
+          required_integration: {
+            target_tool_name: 'Synthetic Target CRM',
+            acceptable_mechanisms: ['native'],
+          },
+        },
+      ],
+      budget: BASE_BUDGET,
+    };
+
+    const audit = runDeterministicAudit(input);
+    const resolution = resolveStackActions({
+      business_context: audit.business_context,
+      normalized_inventory: audit.normalized_inventory,
+      requirements: input.requirements,
+      capability_coverage: audit.capability_coverage,
+      overlaps: audit.overlaps,
+      candidate_evaluations: audit.candidate_evaluations,
+      ranked_candidates: audit.ranked_candidates,
+      budget: input.budget,
+    });
+
+    expect(resolution.counts_by_action.add).toBe(1);
+    const addDecision = resolution.decisions.find((d) => d.action_item.action === 'add');
+    expect(addDecision?.decision_rule_id).toBe('ACT_ADD_FOR_SUBSTANTIATED_GAP');
+    expect(addDecision?.action_item.recommended_product_slug).toBe('synth-multi-cand');
+    expect(addDecision?.action_item.recommended_plan_name).toBe('Standard');
+    expect(addDecision?.action_item.estimated_cost_impact?.monthly_delta).toBe(220);
+  });
+
+  it('8b. evaluates all upgrade tiers in Rule 4 and selects lowest comparable eligible upgrade plan (ACT_CONFIGURE_PLAN_UPGRADE)', () => {
+    setupCatalogueMocks({
+      products: [
+        {
+          slug: 'synth-crm-tiers',
+          name: 'Synthetic CRM Tiers',
+          category: 'CRM and Revenue Operations',
+          description: 'Tiered CRM',
+          primary_use_cases: ['Pipeline management', 'Lead sync'],
+          target_customer_segments: ['Seed'],
+        },
+      ],
+      plans: [
+        {
+          product_slug: 'synth-crm-tiers',
+          plan_name: 'Basic',
+          listed_price: 50,
+          currency: 'USD',
+          billing_interval: 'Monthly',
+          billing_basis: 'Flat',
+          annual_commitment: false,
+          pricing_status: 'Publicly listed',
+        },
+        {
+          product_slug: 'synth-crm-tiers',
+          plan_name: 'Advanced',
+          listed_price: 650, // Alphabetically before Standard, eligible, higher cost
+          currency: 'USD',
+          billing_interval: 'Monthly',
+          billing_basis: 'Flat',
+          annual_commitment: false,
+          pricing_status: 'Publicly listed',
+        },
+        {
+          product_slug: 'synth-crm-tiers',
+          plan_name: 'Standard',
+          listed_price: 240, // Alphabetically after Advanced, eligible, lower cost
+          currency: 'USD',
+          billing_interval: 'Monthly',
+          billing_basis: 'Flat',
+          annual_commitment: false,
+          pricing_status: 'Publicly listed',
+        },
+      ],
+      integrations: [
+        {
+          product_slug: 'synth-crm-tiers',
+          target_name: 'Synthetic Mailer',
+          integration_type: 'native',
+          plan_dependency: 'Standard, Advanced',
+          verification_status: 'verified',
+        },
+      ],
+    });
+
+    const input: StackAuditInput = {
+      business_context: BASE_CONTEXT,
+      existing_stack: [
+        {
+          id: 'inv-crm',
+          source: 'published_catalogue',
+          product_slug: 'synth-crm-tiers',
+          product_name: 'Synthetic CRM Tiers',
+          category: 'CRM and Revenue Operations',
+          current_plan: 'Basic',
+          recurring_cost: 50,
+          currency: 'USD',
+          billing_interval: 'month',
+          billing_basis: 'flat',
+          user_reported_capabilities: [],
+          user_reported_integrations: [],
+          status: 'essential',
+        },
+      ],
+      requirements: [
+        {
+          id: 'req-sync',
+          capability: 'Lead sync',
+          category: 'CRM and Revenue Operations',
+          priority: 'mandatory',
+          source: 'user_defined',
+          required_integration: {
+            target_tool_name: 'Synthetic Mailer',
+            acceptable_mechanisms: ['native'],
+          },
+        },
+      ],
+      budget: BASE_BUDGET,
+    };
+
+    const audit = runDeterministicAudit(input);
+    const resolution = resolveStackActions({
+      business_context: audit.business_context,
+      normalized_inventory: audit.normalized_inventory,
+      requirements: input.requirements,
+      capability_coverage: audit.capability_coverage,
+      overlaps: audit.overlaps,
+      candidate_evaluations: audit.candidate_evaluations,
+      ranked_candidates: audit.ranked_candidates,
+      budget: input.budget,
+    });
+
+    expect(resolution.counts_by_action.configure).toBe(1);
+    const cfgDecision = resolution.decisions[0]!;
+    expect(cfgDecision.action_item.action).toBe('configure');
+    expect(cfgDecision.decision_rule_id).toBe('ACT_CONFIGURE_PLAN_UPGRADE');
+    expect(cfgDecision.action_item.recommended_plan_name).toBe('Standard');
+    expect(cfgDecision.action_item.estimated_cost_impact?.monthly_delta).toBe(190); // 240 - 50
+  });
+
+  it('8c. applies conservative fallback to investigate with disclosed limitations when candidate or upgrade plans have incomparable pricing', () => {
+    // Subcase 1: Candidate with mixed-currency uncomparable plans (INR vs EUR on USD budget without FX) + unquantified seat plan
+    setupCatalogueMocks({
+      products: [
+        {
+          slug: 'synth-uncomparable-cand',
+          name: 'Synthetic Uncomparable Tool',
+          category: 'Analytics and Attribution',
+          description: 'Currency-locked tool',
+          primary_use_cases: ['Attribution tracking'],
+          target_customer_segments: ['Seed'],
+        },
+      ],
+      plans: [
+        {
+          product_slug: 'synth-uncomparable-cand',
+          plan_name: 'Alpha INR',
+          listed_price: 5000,
+          currency: 'INR',
+          billing_interval: 'Monthly',
+          billing_basis: 'Flat',
+          annual_commitment: false,
+          pricing_status: 'Publicly listed',
+        },
+        {
+          product_slug: 'synth-uncomparable-cand',
+          plan_name: 'Beta EUR',
+          listed_price: 90,
+          currency: 'EUR',
+          billing_interval: 'Monthly',
+          billing_basis: 'Flat',
+          annual_commitment: false,
+          pricing_status: 'Publicly listed',
+        },
+        {
+          product_slug: 'synth-uncomparable-cand',
+          plan_name: 'Gamma Seat',
+          listed_price: 25,
+          currency: 'USD',
+          billing_interval: 'Monthly',
+          billing_basis: 'Per seat',
+          annual_commitment: false,
+          pricing_status: 'Publicly listed',
+        },
+      ],
+      integrations: [],
+    });
+
+    const candInput: StackAuditInput = {
+      business_context: BASE_CONTEXT,
+      existing_stack: [],
+      requirements: [
+        {
+          id: 'req-attr',
+          capability: 'Attribution tracking',
+          category: 'Analytics and Attribution',
+          priority: 'mandatory',
+          source: 'user_defined',
+        },
+      ],
+      budget: BASE_BUDGET,
+    };
+
+    const candAudit = runDeterministicAudit(candInput);
+    const candResolution = resolveStackActions({
+      business_context: candAudit.business_context,
+      normalized_inventory: candAudit.normalized_inventory,
+      requirements: candInput.requirements,
+      capability_coverage: candAudit.capability_coverage,
+      overlaps: candAudit.overlaps,
+      candidate_evaluations: candAudit.candidate_evaluations,
+      ranked_candidates: candAudit.ranked_candidates,
+      budget: candInput.budget,
+    });
+
+    expect(candResolution.counts_by_action.add).toBe(0);
+    expect(candResolution.counts_by_action.investigate).toBe(1);
+    const candInv = candResolution.decisions[0]!;
+    expect(candInv.action_item.action).toBe('investigate');
+    expect(candInv.action_item.recommended_product_slug).toBeNull();
+    expect(candInv.action_item.recommended_plan_name).toBeNull();
+    expect(candResolution.evidence_limitations.some((l) => l.includes('Conservative fallback'))).toBe(true);
+    expect(candInv.action_item.risks_and_dependencies.some((r) => r.includes('Conservative fallback'))).toBe(true);
+
+    vi.restoreAllMocks();
+
+    // Subcase 2: Same-product Rule 4 upgrade where only Annual/Quote plans unlock required integration
+    setupCatalogueMocks({
+      products: [
+        {
+          slug: 'synth-upgrade-uncomp',
+          name: 'Synthetic Upgrade Uncomp',
+          category: 'CRM and Revenue Operations',
+          description: 'Annual/Quote upgrade tiers',
+          primary_use_cases: ['Lead sync'],
+          target_customer_segments: ['Seed'],
+        },
+      ],
+      plans: [
+        {
+          product_slug: 'synth-upgrade-uncomp',
+          plan_name: 'Starter',
+          listed_price: 50,
+          currency: 'USD',
+          billing_interval: 'Monthly',
+          billing_basis: 'Flat',
+          annual_commitment: false,
+          pricing_status: 'Publicly listed',
+        },
+        {
+          product_slug: 'synth-upgrade-uncomp',
+          plan_name: 'Pro',
+          listed_price: 1800,
+          currency: 'USD',
+          billing_interval: 'Annual',
+          billing_basis: 'Flat',
+          annual_commitment: null,
+          pricing_status: 'Publicly listed',
+        },
+        {
+          product_slug: 'synth-upgrade-uncomp',
+          plan_name: 'Enterprise',
+          listed_price: 45,
+          currency: 'USD',
+          billing_interval: 'Monthly',
+          billing_basis: 'Per seat',
+          annual_commitment: null,
+          pricing_status: 'Publicly listed',
+        },
+      ],
+      integrations: [
+        {
+          product_slug: 'synth-upgrade-uncomp',
+          target_name: 'Synthetic Mailer',
+          integration_type: 'native',
+          plan_dependency: 'Pro, Enterprise',
+          verification_status: 'verified',
+        },
+      ],
+    });
+
+    const upgradeInput: StackAuditInput = {
+      business_context: BASE_CONTEXT,
+      existing_stack: [
+        {
+          id: 'inv-crm',
+          source: 'published_catalogue',
+          product_slug: 'synth-upgrade-uncomp',
+          product_name: 'Synthetic Upgrade Uncomp',
+          category: 'CRM and Revenue Operations',
+          current_plan: 'Starter',
+          recurring_cost: 50,
+          currency: 'USD',
+          billing_interval: 'month',
+          billing_basis: 'flat',
+          user_reported_capabilities: [],
+          user_reported_integrations: [],
+          status: 'essential',
+        },
+      ],
+      requirements: [
+        {
+          id: 'req-sync',
+          capability: 'Lead sync',
+          category: 'CRM and Revenue Operations',
+          priority: 'mandatory',
+          source: 'user_defined',
+          required_integration: {
+            target_tool_name: 'Synthetic Mailer',
+            acceptable_mechanisms: ['native'],
+          },
+        },
+      ],
+      budget: BASE_BUDGET,
+    };
+
+    const upgradeAudit = runDeterministicAudit(upgradeInput);
+    const upgradeResolution = resolveStackActions({
+      business_context: upgradeAudit.business_context,
+      normalized_inventory: upgradeAudit.normalized_inventory,
+      requirements: upgradeInput.requirements,
+      capability_coverage: upgradeAudit.capability_coverage,
+      overlaps: upgradeAudit.overlaps,
+      candidate_evaluations: upgradeAudit.candidate_evaluations,
+      ranked_candidates: upgradeAudit.ranked_candidates,
+      budget: upgradeInput.budget,
+      allow_annual_to_monthly_amortization: false,
+    });
+
+    expect(upgradeResolution.counts_by_action.configure).toBe(0);
+    expect(upgradeResolution.counts_by_action.investigate).toBe(1);
+    const upgradeInv = upgradeResolution.decisions[0]!;
+    expect(upgradeInv.action_item.action).toBe('investigate');
+    expect(upgradeInv.decision_rule_id).toBe('ACT_INVESTIGATE_PRICING_OR_FX_INCOMPLETE');
+    expect(upgradeInv.action_item.recommended_plan_name).toBeNull();
+    expect(upgradeResolution.evidence_limitations.some((l) => l.includes('Conservative fallback'))).toBe(true);
+    expect(upgradeInv.action_item.risks_and_dependencies.some((r) => r.includes('Conservative fallback'))).toBe(true);
+  });
+
+  it('8d. excludes uncomparable annual plans when amortization is off, selects comparable monthly plan cleanly, and discloses the exclusion', () => {
+    setupCatalogueMocks({
+      products: [
+        {
+          slug: 'synth-mixed-intervals',
+          name: 'Synthetic Mixed Interval Tool',
+          category: 'Analytics and Attribution',
+          description: 'Mixed billing intervals',
+          primary_use_cases: ['Attribution modeling'],
+          target_customer_segments: ['Seed'],
+        },
+      ],
+      plans: [
+        {
+          product_slug: 'synth-mixed-intervals',
+          plan_name: 'Alpha Annual',
+          listed_price: 1800, // Excluded when amortization is false (never divided or compared raw against monthly)
+          currency: 'USD',
+          billing_interval: 'Annual',
+          billing_basis: 'Flat',
+          annual_commitment: false,
+          pricing_status: 'Publicly listed',
+        },
+        {
+          product_slug: 'synth-mixed-intervals',
+          plan_name: 'Zeta Monthly',
+          listed_price: 300,
+          currency: 'USD',
+          billing_interval: 'Monthly',
+          billing_basis: 'Flat',
+          annual_commitment: false,
+          pricing_status: 'Publicly listed',
+        },
+      ],
+      integrations: [],
+    });
+
+    const input: StackAuditInput = {
+      business_context: BASE_CONTEXT,
+      existing_stack: [],
+      requirements: [
+        {
+          id: 'req-attr',
+          capability: 'Attribution modeling',
+          category: 'Analytics and Attribution',
+          priority: 'mandatory',
+          source: 'user_defined',
+        },
+      ],
+      budget: BASE_BUDGET,
+    };
+
+    const audit = runDeterministicAudit(input);
+    const resolution = resolveStackActions({
+      business_context: audit.business_context,
+      normalized_inventory: audit.normalized_inventory,
+      requirements: input.requirements,
+      capability_coverage: audit.capability_coverage,
+      overlaps: audit.overlaps,
+      candidate_evaluations: audit.candidate_evaluations,
+      ranked_candidates: audit.ranked_candidates,
+      budget: input.budget,
+      allow_annual_to_monthly_amortization: false,
+    });
+
+    expect(resolution.counts_by_action.add).toBe(1);
+    const addDecision = resolution.decisions[0]!;
+    expect(addDecision.action_item.recommended_product_slug).toBe('synth-mixed-intervals');
+    expect(addDecision.action_item.recommended_plan_name).toBe('Zeta Monthly');
+    expect(addDecision.action_item.estimated_cost_impact?.monthly_delta).toBe(300);
+    expect(
+      resolution.evidence_limitations.some((l) => l.includes('Alpha Annual'))
+    ).toBe(true);
+    expect(
+      addDecision.action_item.risks_and_dependencies.some((r) => r.includes('Alpha Annual'))
+    ).toBe(true);
+  });
 });

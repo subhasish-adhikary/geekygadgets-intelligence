@@ -323,17 +323,281 @@ function selectOverlapSurvivor(
 }
 
 // =============================================================================
-// 3. Candidate Evaluation Helper (Layer 4 Cleared Only)
+// 3. Shared Lowest-Cost Eligible Plan Selector & Alternative Finder
 // =============================================================================
+
+interface EvaluatedPlanCandidate {
+  plan: PublicPricingPlan;
+  pricing: EvaluatedPricingItem;
+  integrationReport: IntegrationCompatibilityReport;
+  comparableMonthlyAmount: number | null;
+  incomparableReason: string | null;
+}
+
+export interface PlanSelectionResult {
+  selectedPlan: PublicPricingPlan | null;
+  pricing: EvaluatedPricingItem | null;
+  integrationReport: IntegrationCompatibilityReport | null;
+  selectionMode:
+    | 'single_comparable'
+    | 'lowest_comparable_cost'
+    | 'conservative_fallback_uncomparable'
+    | 'no_eligible_plan';
+  limitations: string[];
+}
+
+function selectLowestCostEligiblePlan(params: {
+  product: PublicProduct;
+  plans: readonly PublicPricingPlan[];
+  targetReqs: readonly ExtendedIntegrationRequirement[];
+  publishedInts: ReturnType<typeof getPublishedIntegrations>;
+  budget: BudgetConstraints;
+  fxRates: readonly ExplicitFxRate[];
+  qtyCtx: PricingQuantityContext | null;
+  allowAnnualAmortization: boolean;
+  excludePlanName?: string | null;
+  baseMonthlyRetainedSpend?: number | null;
+  baseSpendComparable?: boolean;
+}): PlanSelectionResult {
+  const {
+    product,
+    plans,
+    targetReqs,
+    publishedInts,
+    budget,
+    fxRates,
+    qtyCtx,
+    allowAnnualAmortization,
+    excludePlanName,
+    baseMonthlyRetainedSpend,
+    baseSpendComparable,
+  } = params;
+
+  const budgetCurrency = normalizeCurrencyCode(budget.currency) ?? 'USD';
+  const maxAllowed = budget.max_recurring_budget * getBudgetMultiplier(budget.budget_flexibility);
+  const userMonthlyOnly =
+    budget.max_acceptable_commitment === 'none' ||
+    budget.max_acceptable_commitment === 'monthly' ||
+    budget.billing_preference === 'monthly';
+
+  const comparablePassing: EvaluatedPlanCandidate[] = [];
+  const incomparableOrUnverified: EvaluatedPlanCandidate[] = [];
+  let integrationEligibleCount = 0;
+  let hardRejectedCount = 0;
+
+  // Evaluate ALL plans deterministically rather than stopping at first alphabetical match
+  const sortedPlans = [...plans].sort((a, b) => a.plan_name.localeCompare(b.plan_name));
+
+  for (const planOption of sortedPlans) {
+    if (excludePlanName && planOption.plan_name.toLowerCase() === excludePlanName.toLowerCase()) {
+      continue;
+    }
+
+    // 1. Evaluate integration compatibility under this specific plan tier
+    const planIntReport = evaluateIntegrationCompatibility({
+      source_tool_name: product.name,
+      source_product_slug: product.slug,
+      requirements: targetReqs,
+      published_integrations: publishedInts,
+      candidate_plan: planOption,
+    });
+
+    if (
+      planIntReport.has_contradictions ||
+      planIntReport.has_hard_incompatibility ||
+      planIntReport.hard_constraint_outcome === 'fail' ||
+      planIntReport.hard_constraint_outcome === 'requires_verification'
+    ) {
+      continue;
+    }
+
+    integrationEligibleCount++;
+
+    // 2. Check commitment constraint explicitly (missing null/undefined commitment cannot verify compliance)
+    if (planOption.annual_commitment === null || planOption.annual_commitment === undefined) {
+      const dummyPrice = evaluatePublishedPlanPricing(planOption, product.name, qtyCtx, {
+        target_currency: budgetCurrency,
+        fx_rates: fxRates,
+        allow_annual_to_monthly_amortization: allowAnnualAmortization,
+      });
+      incomparableOrUnverified.push({
+        plan: planOption,
+        pricing: dummyPrice,
+        integrationReport: planIntReport,
+        comparableMonthlyAmount: null,
+        incomparableReason: `Plan "${planOption.plan_name}" has unverified contract commitment terms.`,
+      });
+      continue;
+    }
+
+    if (planOption.annual_commitment === true && userMonthlyOnly) {
+      hardRejectedCount++;
+      continue;
+    }
+
+    // 3. Evaluate pricing via Phase 4.3 Pricing Engine
+    const planPriceEval = evaluatePublishedPlanPricing(planOption, product.name, qtyCtx, {
+      target_currency: budgetCurrency,
+      fx_rates: fxRates,
+      allow_annual_to_monthly_amortization: allowAnnualAmortization,
+    });
+
+    const singleBudgetCheck = isWithinSingleBudgetCeiling(
+      planPriceEval,
+      budget,
+      fxRates,
+      allowAnnualAmortization
+    );
+
+    if (singleBudgetCheck.outcome === 'fail') {
+      hardRejectedCount++;
+      continue;
+    }
+
+    if (
+      singleBudgetCheck.outcome === 'requires_verification' ||
+      (planPriceEval.pricing_state !== 'quantified_comparable' && planPriceEval.pricing_state !== 'free')
+    ) {
+      incomparableOrUnverified.push({
+        plan: planOption,
+        pricing: planPriceEval,
+        integrationReport: planIntReport,
+        comparableMonthlyAmount: null,
+        incomparableReason: singleBudgetCheck.reason,
+      });
+      continue;
+    }
+
+    // Extract comparable recurring monthly figure in budgetCurrency
+    let comparableMonthlyAmount = 0;
+    if (planPriceEval.pricing_state === 'quantified_comparable' && planPriceEval.period_recurring_cost !== null) {
+      if (planPriceEval.normalized_billing_interval === 'month') {
+        comparableMonthlyAmount = planPriceEval.period_recurring_cost;
+      } else if (
+        planPriceEval.normalized_billing_interval === 'year' &&
+        allowAnnualAmortization &&
+        planPriceEval.is_annual_total_amount === true
+      ) {
+        comparableMonthlyAmount = planPriceEval.period_recurring_cost / 12;
+      } else {
+        incomparableOrUnverified.push({
+          plan: planOption,
+          pricing: planPriceEval,
+          integrationReport: planIntReport,
+          comparableMonthlyAmount: null,
+          incomparableReason: `Billing interval "${planPriceEval.normalized_billing_interval}" on "${planOption.plan_name}" is not comparable to monthly budget.`,
+        });
+        continue;
+      }
+
+      if (planPriceEval.original_currency !== budgetCurrency) {
+        if (planPriceEval.fx_conversion) {
+          comparableMonthlyAmount =
+            planPriceEval.normalized_billing_interval === 'month'
+              ? planPriceEval.fx_conversion.converted_recurring_cost
+              : (planPriceEval.period_recurring_cost / 12) * planPriceEval.fx_conversion.rate;
+        } else {
+          incomparableOrUnverified.push({
+            plan: planOption,
+            pricing: planPriceEval,
+            integrationReport: planIntReport,
+            comparableMonthlyAmount: null,
+            incomparableReason: `Currency ${planPriceEval.original_currency ?? 'unknown'} on "${planOption.plan_name}" is incomparable with ${budgetCurrency} without sourced FX rate.`,
+          });
+          continue;
+        }
+      }
+    }
+
+    // 4. Cumulative budget check when retained baseline spend is established
+    if (
+      baseSpendComparable &&
+      baseMonthlyRetainedSpend !== null &&
+      baseMonthlyRetainedSpend !== undefined &&
+      baseMonthlyRetainedSpend + comparableMonthlyAmount > maxAllowed
+    ) {
+      hardRejectedCount++;
+      continue;
+    }
+
+    comparablePassing.push({
+      plan: planOption,
+      pricing: planPriceEval,
+      integrationReport: planIntReport,
+      comparableMonthlyAmount,
+      incomparableReason: null,
+    });
+  }
+
+  // Case A: At least one plan has genuinely comparable verified pricing passing all constraints
+  if (comparablePassing.length > 0) {
+    // Select lowest comparable recurring cost first; tie-break deterministically by plan_name ascending
+    comparablePassing.sort((a, b) => {
+      const diff = (a.comparableMonthlyAmount ?? 0) - (b.comparableMonthlyAmount ?? 0);
+      if (diff !== 0) return diff;
+      return a.plan.plan_name.localeCompare(b.plan.plan_name);
+    });
+
+    const winner = comparablePassing[0]!;
+    const limitations: string[] = [];
+
+    if (incomparableOrUnverified.length > 0) {
+      const skippedNames = incomparableOrUnverified.map((e) => e.plan.plan_name).join(', ');
+      limitations.push(
+        `Selected lowest comparable verified plan "${winner.plan.plan_name}" on ${product.name}; excluded ${incomparableOrUnverified.length} eligible plan(s) (${skippedNames}) whose pricing/commitment was incomparable or unverified.`
+      );
+    }
+
+    return {
+      selectedPlan: winner.plan,
+      pricing: winner.pricing,
+      integrationReport: winner.integrationReport,
+      selectionMode: sortedPlans.length === 1 ? 'single_comparable' : 'lowest_comparable_cost',
+      limitations,
+    };
+  }
+
+  // Case B: Integration-eligible plans exist, but none have comparable budget-verified costs
+  if (incomparableOrUnverified.length > 0) {
+    const names = incomparableOrUnverified.map((e) => e.plan.plan_name).join(', ');
+    const reasons = Array.from(
+      new Set(incomparableOrUnverified.map((e) => e.incomparableReason).filter(Boolean))
+    ).join(' ');
+    return {
+      selectedPlan: null,
+      pricing: null,
+      integrationReport: null,
+      selectionMode: 'conservative_fallback_uncomparable',
+      limitations: [
+        `Conservative fallback for ${product.name}: integration-eligible plan(s) (${names}) lack comparable cost or commitment verification against ${budgetCurrency} budget (${reasons}).`,
+      ],
+    };
+  }
+
+  // Case C: Zero integration-eligible or budget-compatible plans exist
+  const reasonNote =
+    integrationEligibleCount === 0
+      ? `No published plan for ${product.name} satisfies mandatory integration requirements.`
+      : `All ${hardRejectedCount} integration-eligible plan(s) for ${product.name} fail budget or commitment limits.`;
+
+  return {
+    selectedPlan: null,
+    pricing: null,
+    integrationReport: null,
+    selectionMode: 'no_eligible_plan',
+    limitations: [reasonNote],
+  };
+}
 
 interface EvaluatedAlternativeCandidate {
   product: PublicProduct;
   auditResult: CandidateAuditResult;
   scoringResult: DetailedScoringResult;
   plans: PublicPricingPlan[];
-  selectedPlan: PublicPricingPlan | null;
-  pricing: EvaluatedPricingItem | null;
+  selectedPlan: PublicPricingPlan;
+  pricing: EvaluatedPricingItem;
   integrationReport: IntegrationCompatibilityReport;
+  planLimitations: string[];
 }
 
 function findDefensibleAlternativeCandidate(
@@ -348,11 +612,9 @@ function findDefensibleAlternativeCandidate(
   quantityBySlug?: ReadonlyMap<string, PricingQuantityContext>,
   baseMonthlyRetainedSpend?: number | null,
   baseSpendComparable?: boolean,
-  allowAnnualAmortization = false
+  allowAnnualAmortization = false,
+  outLimitations?: string[]
 ): EvaluatedAlternativeCandidate | null {
-  const maxAllowed = budget.max_recurring_budget * getBudgetMultiplier(budget.budget_flexibility);
-  const budgetCurrency = normalizeCurrencyCode(budget.currency) ?? 'USD';
-
   // Ensure candidates strictly follow deterministic suitability ranking
   const sortedScoring = [...rankedCandidates].sort(compareSuitabilityResults);
 
@@ -369,8 +631,8 @@ function findDefensibleAlternativeCandidate(
     const evalRes = candidateEvaluationsBySlug.get(slugLower);
     if (!evalRes) continue;
 
-    // Must pass all hard constraints AND achieve confirmed 'evaluated' suitability status
-    if (evalRes.hard_constraints.overall_outcome !== 'pass') continue;
+    // Hard constraint failures and insufficient-evidence suitability candidates are strictly ineligible
+    if (evalRes.hard_constraints.has_failure) continue;
     if (scoreRes.status !== 'evaluated') continue;
 
     // Verify Layer 4 published capabilities cover all target required capabilities
@@ -382,103 +644,43 @@ function findDefensibleAlternativeCandidate(
     );
     if (!coversAll) continue;
 
-    // Evaluate integration compatibility directly using Layer 4 integrations + Phase 4.2/4.3 compatibility engine
     const pubPlans = getPublishedPricingPlans(pubProduct.slug);
     const pubInts = getPublishedIntegrations(pubProduct.slug);
-    const singlePlan = pubPlans.length === 1 ? pubPlans[0]! : null;
-    const intReport = evaluateIntegrationCompatibility({
-      source_tool_name: pubProduct.name,
-      source_product_slug: pubProduct.slug,
-      requirements: targetReqs,
-      published_integrations: pubInts,
-      candidate_plan: singlePlan,
-    });
 
-    if (intReport.has_contradictions || intReport.has_hard_incompatibility) continue;
-    if (intReport.hard_constraint_outcome === 'fail' || intReport.hard_constraint_outcome === 'requires_verification') {
+    if (pubPlans.length === 0) {
+      outLimitations?.push(
+        `Candidate ${pubProduct.name} (${pubProduct.slug}) has no published pricing plans; pricing verification required.`
+      );
       continue;
     }
 
-    // Evaluate pricing via Phase 4.3 Pricing Engine
-    const qtyCtx = quantityBySlug?.get(pubProduct.slug) ?? quantityBySlug?.get(slugLower) ?? null;
-    let selectedPlan = singlePlan;
-    let evaluatedPricing: EvaluatedPricingItem | null = null;
-
-    if (singlePlan) {
-      evaluatedPricing = evaluatePublishedPlanPricing(
-        singlePlan,
-        pubProduct.name,
-        qtyCtx,
-        {
-          target_currency: budgetCurrency,
-          fx_rates: fxRates,
-          allow_annual_to_monthly_amortization: allowAnnualAmortization,
-        }
-      );
-    } else if (pubPlans.length > 1) {
-      // Find lowest-cost quantified plan that satisfies hard constraints + integrations cleanly
-      const sortedPlans = [...pubPlans].sort((a, b) => a.plan_name.localeCompare(b.plan_name));
-      for (const planOption of sortedPlans) {
-        const planPriceEval = evaluatePublishedPlanPricing(planOption, pubProduct.name, qtyCtx, {
-          target_currency: budgetCurrency,
-          fx_rates: fxRates,
-          allow_annual_to_monthly_amortization: allowAnnualAmortization,
-        });
-        if (planPriceEval.pricing_state !== 'quantified_comparable' && planPriceEval.pricing_state !== 'free') {
-          continue;
-        }
-        const planBudgetCheck = isWithinSingleBudgetCeiling(planPriceEval, budget, fxRates, allowAnnualAmortization);
-        if (planBudgetCheck.outcome !== 'pass') continue;
-
-        const planIntReport = evaluateIntegrationCompatibility({
-          source_tool_name: pubProduct.name,
-          source_product_slug: pubProduct.slug,
-          requirements: targetReqs,
-          published_integrations: pubInts,
-          candidate_plan: planOption,
-        });
-        if (planIntReport.has_contradictions || planIntReport.hard_constraint_outcome === 'fail' || planIntReport.hard_constraint_outcome === 'requires_verification') {
-          continue;
-        }
-
-        selectedPlan = planOption;
-        evaluatedPricing = planPriceEval;
-        break;
-      }
+    // For single-plan products, Phase 4.2 hard constraints must also pass strictly
+    if (pubPlans.length === 1 && evalRes.hard_constraints.overall_outcome !== 'pass') {
+      continue;
     }
 
-    // Cumulative budget guard when baseline spend is comparable
-    if (
-      evaluatedPricing &&
-      baseSpendComparable &&
-      baseMonthlyRetainedSpend !== null &&
-      baseMonthlyRetainedSpend !== undefined
-    ) {
-      const candMonthlyCheck = isWithinSingleBudgetCeiling(
-        evaluatedPricing,
-        budget,
-        fxRates,
-        allowAnnualAmortization
-      );
-      if (candMonthlyCheck.outcome === 'fail') continue;
+    const qtyCtx = quantityBySlug?.get(pubProduct.slug) ?? quantityBySlug?.get(slugLower) ?? null;
 
-      if (evaluatedPricing.pricing_state === 'quantified_comparable' && evaluatedPricing.period_recurring_cost !== null) {
-        let candAmountInBudget = evaluatedPricing.period_recurring_cost;
-        if (evaluatedPricing.normalized_billing_interval === 'year' && allowAnnualAmortization && evaluatedPricing.is_annual_total_amount) {
-          candAmountInBudget = evaluatedPricing.period_recurring_cost / 12;
-        }
-        if (evaluatedPricing.original_currency !== budgetCurrency && evaluatedPricing.fx_conversion) {
-          candAmountInBudget = evaluatedPricing.fx_conversion.converted_recurring_cost;
-        }
-        if (
-          (evaluatedPricing.original_currency === budgetCurrency || evaluatedPricing.fx_conversion !== null) &&
-          (evaluatedPricing.normalized_billing_interval === 'month' || (evaluatedPricing.normalized_billing_interval === 'year' && allowAnnualAmortization))
-        ) {
-          if (baseMonthlyRetainedSpend + candAmountInBudget > maxAllowed) {
-            continue;
-          }
-        }
-      }
+    // Evaluate all plans deterministically and pick lowest comparable eligible cost
+    const planSelection = selectLowestCostEligiblePlan({
+      product: pubProduct,
+      plans: pubPlans,
+      targetReqs,
+      publishedInts: pubInts,
+      budget,
+      fxRates,
+      qtyCtx,
+      allowAnnualAmortization,
+      baseMonthlyRetainedSpend,
+      baseSpendComparable,
+    });
+
+    if (planSelection.limitations.length > 0) {
+      outLimitations?.push(...planSelection.limitations);
+    }
+
+    if (!planSelection.selectedPlan || !planSelection.pricing || !planSelection.integrationReport) {
+      continue;
     }
 
     return {
@@ -486,9 +688,10 @@ function findDefensibleAlternativeCandidate(
       auditResult: evalRes,
       scoringResult: scoreRes,
       plans: pubPlans,
-      selectedPlan,
-      pricing: evaluatedPricing,
-      integrationReport: intReport,
+      selectedPlan: planSelection.selectedPlan,
+      pricing: planSelection.pricing,
+      integrationReport: planSelection.integrationReport,
+      planLimitations: planSelection.limitations,
     };
   }
 
@@ -950,7 +1153,8 @@ export function resolveStackActions(input: ActionResolutionInput): ActionResolut
         new Set([...affectedCapabilities, ...categoryAbsentMandatoryCovs.map((c) => c.capability)])
       ).sort();
 
-      // Find defensible Layer 4 cleared alternative
+      // Find defensible Layer 4 cleared alternative evaluating all eligible plans deterministically
+      const replacePlanLimitations: string[] = [];
       const alternative = findDefensibleAlternativeCandidate(
         requiredForReplacement,
         targetIntReqs,
@@ -963,29 +1167,27 @@ export function resolveStackActions(input: ActionResolutionInput): ActionResolut
         input.quantity_context_by_slug,
         null,
         false,
-        allowAnnualAmortization
+        allowAnnualAmortization,
+        replacePlanLimitations
       );
 
+      if (replacePlanLimitations.length > 0) {
+        limitations.push(...replacePlanLimitations);
+      }
+
       if (alternative) {
-        const delta =
-          alternative.pricing !== null
-            ? calculateCostImpactDelta([itemPricing], [alternative.pricing], budgetCurrency, {
-                fx_rates: fxRates,
-                allow_annual_to_monthly_amortization: allowAnnualAmortization,
-              })
-            : {
-                currency: budgetCurrency,
-                monthly_delta: null,
-                comparable: false,
-                unpriced_items: true,
-              };
+        const delta = calculateCostImpactDelta([itemPricing], [alternative.pricing], budgetCurrency, {
+          fx_rates: fxRates,
+          allow_annual_to_monthly_amortization: allowAnnualAmortization,
+        });
 
         for (const rid of replacementReqIds) addressedRequirementIds.add(rid);
         retainedToolSlugs.add(alternative.product.slug.toLowerCase());
-        if (alternative.pricing) retainedPricingItems.push(alternative.pricing);
+        retainedPricingItems.push(alternative.pricing);
 
         const risks: string[] = [
           `Replacing ${item.product_name} with ${alternative.product.name} incurs one-time migration and implementation effort excluded from v1 recurring cost delta.`,
+          ...alternative.planLimitations,
         ];
         if (!delta.comparable) {
           risks.push('Recurring cost comparison delta could not be fully quantified (incomplete pricing, missing FX rate, or interval mismatch).');
@@ -997,11 +1199,11 @@ export function resolveStackActions(input: ActionResolutionInput): ActionResolut
           priority: 'immediate',
           target_inventory_id: item.id,
           recommended_product_slug: alternative.product.slug,
-          recommended_plan_name: alternative.selectedPlan?.plan_name ?? null,
+          recommended_plan_name: alternative.selectedPlan.plan_name,
           rationale: `Replace ${item.product_name} with verified catalogue alternative ${alternative.product.name}: ${failureReasons.join(' ')} Alternative passes hard constraints and verified suitability evaluation.`,
           affected_capabilities: replacementCapabilities,
           estimated_cost_impact: delta,
-          risks_and_dependencies: risks.sort(),
+          risks_and_dependencies: Array.from(new Set(risks)).sort(),
         });
 
         decisions.push({
@@ -1026,15 +1228,21 @@ export function resolveStackActions(input: ActionResolutionInput): ActionResolut
           target_inventory_id: item.id,
           recommended_product_slug: null,
           recommended_plan_name: null,
-          rationale: `Investigate replacement options for ${item.product_name}: ${failureReasons.join(' ')} No verified Layer 4 catalogue candidate currently satisfies all requirements and budget constraints.`,
-          affected_capabilities: affectedCapabilities,
+          rationale: `Investigate replacement options for ${item.product_name}: ${failureReasons.join(' ')} No verified Layer 4 catalogue candidate currently satisfies all requirements and budget constraints.${replacePlanLimitations.length > 0 ? ` ${replacePlanLimitations.join(' ')}` : ''}`,
+          affected_capabilities: replacementCapabilities,
           estimated_cost_impact: null,
-          risks_and_dependencies: [...failureReasons, 'No cleared catalogue replacement candidate verified.'].sort(),
+          risks_and_dependencies: Array.from(
+            new Set([
+              ...failureReasons,
+              'No cleared catalogue replacement candidate verified.',
+              ...replacePlanLimitations,
+            ])
+          ).sort(),
         });
         decisions.push({
           action_item: actionItem,
           decision_rule_id: 'ACT_INVESTIGATE_NO_VERIFIED_REPLACEMENT',
-          affected_requirement_ids: affectedReqIds,
+          affected_requirement_ids: replacementReqIds,
           evidence_references: [`inventory:${item.id}`, 'catalogue:no_eligible_replacement'],
         });
       }
@@ -1052,12 +1260,10 @@ export function resolveStackActions(input: ActionResolutionInput): ActionResolut
           .filter((e) => e.is_unverified)
           .every((e) => e.compatibility_outcome === 'plan_dependent');
 
-      let upgradeCandidatePlan: PublicPricingPlan | null = null;
-      let upgradePlanPricing: EvaluatedPricingItem | null = null;
+      let upgradeSelection: PlanSelectionResult | null = null;
 
       if (onlyPlanDependent && pubProduct) {
         const allPlans = getPublishedPricingPlans(pubProduct.slug);
-        const sortedPlans = [...allPlans].sort((a, b) => a.plan_name.localeCompare(b.plan_name));
         const mandatoryIntReqs = sortedReqs.filter(
           (r) => Boolean(r.required_integration) && r.priority === 'mandatory'
         );
@@ -1069,46 +1275,37 @@ export function resolveStackActions(input: ActionResolutionInput): ActionResolut
             ? { confirmed_users: item.seat_count ?? null }
             : null);
 
-        for (const candPlan of sortedPlans) {
-          if (candPlan.plan_name.toLowerCase() === item.current_plan?.toLowerCase()) continue;
+        upgradeSelection = selectLowestCostEligiblePlan({
+          product: pubProduct,
+          plans: allPlans,
+          targetReqs: mandatoryIntReqs,
+          publishedInts: getPublishedIntegrations(pubProduct.slug),
+          budget: input.budget,
+          fxRates,
+          qtyCtx,
+          allowAnnualAmortization,
+          excludePlanName: item.current_plan ?? null,
+        });
 
-          // Check plan integration compatibility
-          const planInt = evaluateIntegrationCompatibility({
-            source_tool_name: pubProduct.name,
-            source_product_slug: pubProduct.slug,
-            requirements: mandatoryIntReqs,
-            published_integrations: getPublishedIntegrations(pubProduct.slug),
-            candidate_plan: candPlan,
-          });
-          if (planInt.hard_constraint_outcome !== 'pass') continue;
-
-          // Check plan pricing against hard constraints & budget
-          const candPrice = evaluatePublishedPlanPricing(candPlan, pubProduct.name, qtyCtx, {
-            target_currency: budgetCurrency,
-            fx_rates: fxRates,
-            allow_annual_to_monthly_amortization: allowAnnualAmortization,
-          });
-          const candBudgetCheck = isWithinSingleBudgetCeiling(
-            candPrice,
-            input.budget,
-            fxRates,
-            allowAnnualAmortization
-          );
-          if (candBudgetCheck.outcome === 'pass') {
-            upgradeCandidatePlan = candPlan;
-            upgradePlanPricing = candPrice;
-            break;
-          }
+        if (upgradeSelection.limitations.length > 0) {
+          limitations.push(...upgradeSelection.limitations);
         }
       }
 
-      if (upgradeCandidatePlan && upgradePlanPricing) {
-        const delta = calculateCostImpactDelta([itemPricing], [upgradePlanPricing], budgetCurrency, {
+      if (upgradeSelection?.selectedPlan && upgradeSelection.pricing) {
+        const upgradePlan = upgradeSelection.selectedPlan;
+        const upgradePrice = upgradeSelection.pricing;
+        const delta = calculateCostImpactDelta([itemPricing], [upgradePrice], budgetCurrency, {
           fx_rates: fxRates,
           allow_annual_to_monthly_amortization: allowAnnualAmortization,
         });
         for (const rid of affectedReqIds) addressedRequirementIds.add(rid);
-        retainedPricingItems.push(upgradePlanPricing);
+        retainedPricingItems.push(upgradePrice);
+
+        const upgradeRisks = [
+          'Requires plan tier upgrade on existing subscription rather than full platform migration.',
+          ...upgradeSelection.limitations,
+        ];
 
         const actionItem = OptimizationActionItemSchema.parse({
           id: `act-configure-${item.id}`,
@@ -1116,19 +1313,24 @@ export function resolveStackActions(input: ActionResolutionInput): ActionResolut
           priority: mapRequirementPriorityToHorizon(highestPriority),
           target_inventory_id: item.id,
           recommended_product_slug: item.product_slug,
-          recommended_plan_name: upgradeCandidatePlan.plan_name,
-          rationale: `Configure / upgrade existing ${item.product_name} to "${upgradeCandidatePlan.plan_name}" tier: unlocks verified mandatory integration compatibility while remaining within budget limits.`,
+          recommended_plan_name: upgradePlan.plan_name,
+          rationale: `Configure / upgrade existing ${item.product_name} to "${upgradePlan.plan_name}" tier: unlocks verified mandatory integration compatibility at lowest comparable cost while remaining within budget limits.`,
           affected_capabilities: affectedCapabilities,
           estimated_cost_impact: delta,
-          risks_and_dependencies: ['Requires plan tier upgrade on existing subscription rather than full platform migration.'],
+          risks_and_dependencies: Array.from(new Set(upgradeRisks)).sort(),
         });
         decisions.push({
           action_item: actionItem,
           decision_rule_id: 'ACT_CONFIGURE_PLAN_UPGRADE',
           affected_requirement_ids: affectedReqIds,
-          evidence_references: [`inventory:${item.id}`, `plan_upgrade:${upgradeCandidatePlan.plan_name}`],
+          evidence_references: [`inventory:${item.id}`, `plan_upgrade:${upgradePlan.plan_name}`],
         });
       } else {
+        const extraLimitationNotes = upgradeSelection?.limitations ?? [];
+        const upgradeRuleId: ActionDecisionRuleId =
+          upgradeSelection?.selectionMode === 'conservative_fallback_uncomparable'
+            ? 'ACT_INVESTIGATE_PRICING_OR_FX_INCOMPLETE'
+            : 'ACT_INVESTIGATE_INTEGRATION_UNCERTAIN_OR_CONTRADICTED';
         const actionItem = OptimizationActionItemSchema.parse({
           id: `act-investigate-${item.id}`,
           action: 'investigate',
@@ -1136,14 +1338,14 @@ export function resolveStackActions(input: ActionResolutionInput): ActionResolut
           target_inventory_id: item.id,
           recommended_product_slug: null,
           recommended_plan_name: null,
-          rationale: `Investigate unverified integration compatibility for ${item.product_name}: ${itemIntReport.hard_constraint_rationale}`,
+          rationale: `Investigate unverified integration compatibility for ${item.product_name}: ${itemIntReport.hard_constraint_rationale}${extraLimitationNotes.length > 0 ? ` ${extraLimitationNotes.join(' ')}` : ''}`,
           affected_capabilities: affectedCapabilities,
           estimated_cost_impact: null,
-          risks_and_dependencies: [...itemIntReport.limitations].sort(),
+          risks_and_dependencies: Array.from(new Set([...itemIntReport.limitations, ...extraLimitationNotes])).sort(),
         });
         decisions.push({
           action_item: actionItem,
-          decision_rule_id: 'ACT_INVESTIGATE_INTEGRATION_UNCERTAIN_OR_CONTRADICTED',
+          decision_rule_id: upgradeRuleId,
           affected_requirement_ids: affectedReqIds,
           evidence_references: [`integration_unverified:${item.id}`],
         });
@@ -1289,7 +1491,7 @@ export function resolveStackActions(input: ActionResolutionInput): ActionResolut
       requirements: CapabilityCoverageItem[];
     }
   >();
-  const unresolvedGaps: CapabilityCoverageItem[] = [];
+  const unresolvedGaps: Array<{ gap: CapabilityCoverageItem; planLimitations: string[] }> = [];
   const investigatedReqIdsFromInventory = new Set<string>(
     decisions
       .filter((d) => d.action_item.action === 'investigate')
@@ -1313,7 +1515,7 @@ export function resolveStackActions(input: ActionResolutionInput): ActionResolut
 
     if (existingClaimOrOverlapExists && gap.status === 'unverified') {
       // Unverified claim in existing stack -> NEVER recommend adding duplicate; resolve to Investigate!
-      unresolvedGaps.push(gap);
+      unresolvedGaps.push({ gap, planLimitations: [] });
       continue;
     }
 
@@ -1349,7 +1551,8 @@ export function resolveStackActions(input: ActionResolutionInput): ActionResolut
       continue;
     }
 
-    // Search Layer 4 cleared candidate pool for substantiated capability gap
+    // Search Layer 4 cleared candidate pool for substantiated capability gap evaluating all plans
+    const gapFallbackLimitations: string[] = [];
     const candidate = findDefensibleAlternativeCandidate(
       [gap.capability],
       targetReqs,
@@ -1362,8 +1565,13 @@ export function resolveStackActions(input: ActionResolutionInput): ActionResolut
       input.quantity_context_by_slug,
       runningMonthlySpend,
       runningSpendComparable,
-      allowAnnualAmortization
+      allowAnnualAmortization,
+      gapFallbackLimitations
     );
+
+    if (gapFallbackLimitations.length > 0) {
+      limitations.push(...gapFallbackLimitations);
+    }
 
     if (candidate) {
       const slug = candidate.product.slug;
@@ -1375,7 +1583,7 @@ export function resolveStackActions(input: ActionResolutionInput): ActionResolut
       addressedRequirementIds.add(gap.requirement_id);
 
       // Update running monthly spend when quantified & comparable
-      if (runningSpendComparable && runningMonthlySpend !== null && candidate.pricing) {
+      if (runningSpendComparable && runningMonthlySpend !== null) {
         if (candidate.pricing.pricing_state === 'quantified_comparable' && candidate.pricing.period_recurring_cost !== null) {
           let addAmount = candidate.pricing.period_recurring_cost;
           if (candidate.pricing.original_currency !== budgetCurrency && candidate.pricing.fx_conversion) {
@@ -1390,7 +1598,7 @@ export function resolveStackActions(input: ActionResolutionInput): ActionResolut
       }
     } else {
       // Substantiated gap OR unverified gap with no cleared candidate satisfying constraints -> Investigate!
-      unresolvedGaps.push(gap);
+      unresolvedGaps.push({ gap, planLimitations: gapFallbackLimitations });
     }
   }
 
@@ -1409,18 +1617,10 @@ export function resolveStackActions(input: ActionResolutionInput): ActionResolut
     const gapReqIds = coveredGaps.map((g) => g.requirement_id).sort();
     const gapCaps = coveredGaps.map((g) => g.capability).sort();
 
-    const delta =
-      candidate.pricing !== null
-        ? calculateCostImpactDelta([], [candidate.pricing], budgetCurrency, {
-            fx_rates: fxRates,
-            allow_annual_to_monthly_amortization: allowAnnualAmortization,
-          })
-        : {
-            currency: budgetCurrency,
-            monthly_delta: null,
-            comparable: false,
-            unpriced_items: true,
-          };
+    const delta = calculateCostImpactDelta([], [candidate.pricing], budgetCurrency, {
+      fx_rates: fxRates,
+      allow_annual_to_monthly_amortization: allowAnnualAmortization,
+    });
 
     const actionItem = OptimizationActionItemSchema.parse({
       id: `act-add-${slug}`,
@@ -1428,14 +1628,17 @@ export function resolveStackActions(input: ActionResolutionInput): ActionResolut
       priority: mapRequirementPriorityToHorizon(topPriority),
       target_inventory_id: null,
       recommended_product_slug: slug,
-      recommended_plan_name: candidate.selectedPlan?.plan_name ?? null,
-      rationale: `Add verified catalogue product ${candidate.product.name} to address substantiated capability gap(s): ${gapCaps.join(', ')}. Satisfies hard constraints and achieved evaluated suitability rank.`,
+      recommended_plan_name: candidate.selectedPlan.plan_name,
+      rationale: `Add verified catalogue product ${candidate.product.name} (${candidate.selectedPlan.plan_name}) to address substantiated capability gap(s): ${gapCaps.join(', ')}. Satisfies hard constraints and achieved evaluated suitability rank.`,
       affected_capabilities: gapCaps,
       estimated_cost_impact: delta,
-      risks_and_dependencies: [
-        'Verify implementation timeline and onboarding effort outside v1 recurring spend.',
-        ...(candidate.pricing?.notes ?? []),
-      ].sort(),
+      risks_and_dependencies: Array.from(
+        new Set([
+          'Verify implementation timeline and onboarding effort outside v1 recurring spend.',
+          ...candidate.pricing.notes,
+          ...candidate.planLimitations,
+        ])
+      ).sort(),
     });
 
     decisions.push({
@@ -1451,7 +1654,7 @@ export function resolveStackActions(input: ActionResolutionInput): ActionResolut
 
   // Emit 'investigate' actions for unresolved gaps with insufficient/missing candidate or tool evidence
   // Avoid duplicate investigate decisions when the Phase A inventory decision already investigates this requirement
-  for (const gap of unresolvedGaps) {
+  for (const { gap, planLimitations } of unresolvedGaps) {
     if (investigatedReqIdsFromInventory.has(gap.requirement_id)) {
       continue;
     }
@@ -1469,13 +1672,16 @@ export function resolveStackActions(input: ActionResolutionInput): ActionResolut
       target_inventory_id: gap.covering_inventory_ids[0] ?? null,
       recommended_product_slug: null,
       recommended_plan_name: null,
-      rationale: `Investigate gap for "${gap.capability}": ${reasonText}`,
+      rationale: `Investigate gap for "${gap.capability}": ${reasonText}${planLimitations.length > 0 ? ` ${planLimitations.join(' ')}` : ''}`,
       affected_capabilities: [gap.capability],
       estimated_cost_impact: null,
-      risks_and_dependencies: [
-        reasonText,
-        'Manual verification or additional Layer 4 cleared product evidence required.',
-      ].sort(),
+      risks_and_dependencies: Array.from(
+        new Set([
+          reasonText,
+          'Manual verification or additional Layer 4 cleared product evidence required.',
+          ...planLimitations,
+        ])
+      ).sort(),
     });
 
     decisions.push({
