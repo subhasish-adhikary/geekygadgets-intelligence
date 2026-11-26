@@ -562,4 +562,83 @@ describe('Security Acceptance Gate 6: Production Artifact Scanner Tests', () => 
     const violations = scanDirectoryRecursively(tempScanDir);
     expect(violations).toEqual([]);
   }, 20000);
+
+  it('validates raw TypeScript Stack Builder sourcesContent in Turbopack server maps while still rejecting leaked runtime objects, malformed TS, and non-Stack-Builder TS sources', () => {
+    // 1. Valid Turbopack server map containing TS type annotations (`let notes: string`, interface fields)
+    // alongside valid Stack Builder N1-N6 and R1-R3 occurrences
+    writeArtifact(
+      tempScanDir,
+      'server/chunks/turbopack-stack-builder.js.map',
+      JSON.stringify({
+        version: 3,
+        sources: [
+          '../../../src/lib/stack-builder/capability-mapping.ts',
+          '../../../src/lib/stack-builder/action-resolution.ts',
+        ],
+        names: ['coverage', 'decision'],
+        mappings: '',
+        sourcesContent: [
+          `export interface Item { requirement_id: string; capability: string; priority: string; status: string; covering_inventory_ids: string[]; notes?: string | null; }\nexport function build(id: string) { let notes: string; notes = 'Verified capability'; return { requirement_id: id, capability: 'CRM', priority: 'important', status: 'covered', covering_inventory_ids: [], notes }; }`,
+          `export interface Decision { decision_rule_id: string; affected_requirement_ids: string[]; evidence_references: string[]; }\nexport const d: Decision = { decision_rule_id: 'ACT_KEEP_VERIFIED_TOOL', affected_requirement_ids: ['r1'], evidence_references: ['inventory:i1'] };`,
+        ],
+      })
+    );
+    expect(scanDirectoryRecursively(tempScanDir)).toEqual([]);
+
+    // 2. Adversarial leak inside Stack Builder TS sourcesContent must still be rejected
+    writeArtifact(
+      tempScanDir,
+      'server/chunks/turbopack-leaked-ts.js.map',
+      JSON.stringify({
+        version: 3,
+        sources: ['../../../src/lib/stack-builder/capability-mapping.ts'],
+        names: [],
+        mappings: '',
+        sourcesContent: [
+          `export function leak() { return { foo: 'bar', notes: 'internal reviewer memo' }; }`,
+        ],
+      })
+    );
+    expect(
+      scanDirectoryRecursively(tempScanDir).some(
+        (v) => v.file.includes('turbopack-leaked-ts.js.map') && v.token === '"notes"'
+      )
+    ).toBe(true);
+
+    // 3. Malformed TypeScript syntax in sourcesContent must fail closed
+    writeArtifact(
+      tempScanDir,
+      'server/chunks/turbopack-malformed-ts.js.map',
+      JSON.stringify({
+        version: 3,
+        sources: ['../../../src/lib/stack-builder/capability-mapping.ts'],
+        names: [],
+        mappings: '',
+        sourcesContent: [`export function broken( { const x = { notes: 'Verified in catalogue' };`],
+      })
+    );
+    expect(
+      scanDirectoryRecursively(tempScanDir).some((v) =>
+        v.file.includes('turbopack-malformed-ts.js.map')
+      )
+    ).toBe(true);
+
+    // 4. Non-Stack-Builder TypeScript file containing `let notes: string` must still be blocked
+    writeArtifact(
+      tempScanDir,
+      'server/chunks/turbopack-api-route.js.map',
+      JSON.stringify({
+        version: 3,
+        sources: ['../../../src/app/api/stack-builder/audit/route.ts'],
+        names: [],
+        mappings: '',
+        sourcesContent: [`export async function POST() { let notes: string = 'unsafe'; return notes; }`],
+      })
+    );
+    expect(
+      scanDirectoryRecursively(tempScanDir).some(
+        (v) => v.file.includes('turbopack-api-route.js.map') && v.token === '"notes"'
+      )
+    ).toBe(true);
+  });
 });

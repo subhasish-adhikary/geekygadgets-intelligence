@@ -52,9 +52,9 @@
 
 ## B. Current Project Snapshot
 
-- **Current `main` Branch SHA:** `0d23841c19f7267b79f64d39ac8021513a9f44e5`
-- **Last Verified Update:** 22 November 2026, 23:15 IST (PR #24 Final Documentation Consistency Fix: reconciled current HEAD commit references across PROJECT_STATUS to `5c1f3d50b0fc79283c9b46414ce6835fcca60136`; verified active Vercel preview deployment ID `9EAZQ7BJDiPaw84uY95rhCiNNn9u` [prior historical preview deployment `9UgosqMU8HFaY1PtwYhpDsLzxYqz`]; clarified Mautic field-level governance table to describe verbatim copy prohibition as a platform policy avoiding CC BY-SA 4.0 attribution, adaptation, and licensing complexity; preserved PR #24 open and awaiting review with successful CI run IDs `45049838961` and `45049831137` [prior reference run #188 ID `45044711323`]; confirmed Phase 3C completed and merged on main, and Phase 3D unstarted; 168 Vitest tests passed across 22 test files; all 235 regression tests passed; zero clearances baseline preserved in production governance manifest)
-- **Current Phase & Milestone:** Phase 3C Completed and Merged; Active Workstream: Publication Rights and Five-Product Desk Research Pilot (Branch `research/publication-rights-pilot`, PR #24 Implemented and Awaiting Review)
+- **Current `main` Branch SHA:** `84ba4cf5c796219bf6bae2744fb44d1587486439` (PR #34: Phase 4.5 WP1 Foundation merged)
+- **Last Verified Update:** 26 November 2026, 23:18 IST (Phase 4.5 WP2A implemented on branch `feat/phase-4-5-wp2a-api-route`: server-side `POST /api/stack-builder/audit` Route Handler, client-safe allowlisted DTO projection omitting `notes` and `evidence_references`, 11 route-level tests, Gate 6 Turbopack `sourcesContent` TypeScript-transpilation fix + regression test, Gate 8 update; 551/551 Vitest tests, strict typecheck, ESLint, `next build`, and Gate 6 scan all green; WP2B client UI & acceptance gates remain pending)
+- **Current Phase & Milestone:** Phase 4.5 WP1 Foundation Merged (`84ba4cf`); Phase 4.5 WP2A Stack Builder API Route Integration Implemented (`feat/phase-4-5-wp2a-api-route`, awaiting independent review); Phase 4.5 WP2B Stack Builder Client UI Pending
 - **Status Classification Legend:**
   - `Completed and merged` — Fully implemented, peer-reviewed, CI-passed, and merged into `main`.
   - `Implemented, awaiting review` — Fully coded, tested, CI-passed, and submitted via an open Pull Request.
@@ -81,26 +81,25 @@
   - Post-PR #19 Governance Reconciliation — `Completed and merged` (PR #20, commit `2ac31ad`)
   - Phase 3B: Secure Publication Pipeline, Data Normalization, Security Gates and Domain Typing — `Completed and merged` (PR #22, commit `0d235b8`)
   - Phase 3C: Software Catalogue Index (`/software`) — `Completed and merged` (PR #23, commit `0d23841`)
-  - Research Pilot: Publication Rights and Five-Product Desk Research — `Implemented, awaiting review` (PR #24, branch `research/publication-rights-pilot`, commit `5c1f3d5`, deliverable `docs/RESEARCH_PUBLICATION_RIGHTS_PILOT.md`, 4 changed files in PR including `docs/ROADMAP.md`, CI runs `45049838961` and `45049831137` passed [prior reference run #188 ID `45044711323`])
+  - Research Pilot: Publication Rights and Five-Product Desk Research — `Completed and merged` (PR #24, merge commit `ee78859`)
+  - Phase 3D: Product Profile Detail Page (`/software/[slug]`) — `Completed and merged` (PR #25 `b06c3e6`, PR #26 `07a9a27`, PR #27 `d062ae6`, PR #28 `a589787`; note `/software/[slug]` returns 404 while zero clearances remain active)
+  - Phase 4.1: Stack Builder Domain Contracts & Discovery — `Completed and merged` (PR #29, merge commit `429a2c3`)
+  - Phase 4.2–4.4: Deterministic Audit, Pricing, Integration Compatibility, Action Resolution, Roadmap & Explanation Engines — `Completed and merged` (PR #30 `df6a7a0`, PR #31 `1a5c7e1`, PR #33 `cb3dab5`, PR #32 `c296114`)
+  - Phase 4.5 WP1: Stack Builder Foundation (WP1A Gate 6 & Gate 8 compatibility, WP1B stateless orchestration adapter, WP1C context-derived requirement presets) — `Completed and merged` (PR #34, merge commit `84ba4cf5c796219bf6bae2744fb44d1587486439`, local `main` branch ref at `a589787` requires fast-forward sync if checked out locally)
+  - Phase 4.5 WP2A: Stack Builder API Route Integration (`POST /api/stack-builder/audit`) — `In progress` / Local implementation complete on `feat/phase-4-5-wp2a-api-route`, awaiting review
+  - Phase 4.5 WP2B: Stack Builder Client UI, Preset Integration, Accessibility & Browser Verification — `Planned` (Explicitly deferred until after WP2A review)
   - Phase 1 Exit Activities (Evidence Map, Practitioner Feedback, Concierge Validation) — `Planned`
   - Phase 2 Batch 4 Manual Profiles (2 conditional candidates: Lemlist, ActiveCampaign) — `Planned` (Pending Steering Committee Approval)
-  - Phase 3D: Product Profile Detail Page (`/software/[slug]`) — `Planned` (Not started; awaiting explicit approval)
-- **Active Branch & PR:**
-  - Branch: `research/publication-rights-pilot`
-  - Pull Request: [PR #24: docs(research): five-product publication rights and desk research pilot](https://github.com/subhasish-adhikary/geekygadgets-intelligence/pull/24)
-  - Current Expected HEAD: `5c1f3d50b0fc79283c9b46414ce6835fcca60136`
-  - Worktree Path: `C:\Users\subh9\Downloads\geekygadgets\geekygadgets-intelligence-publication-rights-pilot`
-  - Status: `Implemented, awaiting review` (PR #24 implemented and awaiting review; exactly 4 changed files in PR against `main`: `docs/PROJECT_STATUS.md`, `docs/RESEARCH_PUBLICATION_RIGHTS_PILOT.md`, `docs/ROADMAP.md`, and `docs/SOURCE_REGISTER.md`)
-- **Latest Verified CI & Deployment Status:**
-  - Base commit on `main`: `0d23841c19f7267b79f64d39ac8021513a9f44e5` (PR #23 merge commit).
-  - Production Deployment ID on `main`: `463gdBPyCqTEH5zykGb54Jbt3ZhU` (`SUCCESS`/`READY`), production URL: `https://geekygadgets-intelligence.vercel.app`.
-  - GitHub Actions CI workflow runs on PR #24: Run ID `45049838961` (PR) and Run ID `45049831137` (push) on commit `5c1f3d5` passed with `SUCCESS` in 1m50s and 2m01s (prior reference run #188 ID `45044711323` passed in 1m47s).
-  - Vercel Preview Deployment on PR #24: Deployment ID `9EAZQ7BJDiPaw84uY95rhCiNNn9u` (`SUCCESS`/`READY`, verified live; prior historical preview deployment `9UgosqMU8HFaY1PtwYhpDsLzxYqz`).
-  - PR #24 diff against `main`: exactly 4 changed files (`docs/PROJECT_STATUS.md`, `docs/RESEARCH_PUBLICATION_RIGHTS_PILOT.md`, `docs/ROADMAP.md`, `docs/SOURCE_REGISTER.md`).
-  - Phase 3C is completed and merged; Phase 3D (`/software/[slug]`) is not started and still awaiting explicit approval.
-  - All 235 regression tests passing (Batch 1: 22, Batch 2: 52, Batch 3: 35, Batch 5: 51, Public Signals: 27, Buyer Pain: 48).
-  - Codebase lint clean (`eslint`), strict typecheck clean (`tsc --noEmit`), Vitest suite (168 tests across 22 test files, including 40 tests covering catalogue index, pricing comparability, and India suitability badges) clean.
-  - Production build (`npm run build`) and post-build artifact security scanner clean with zero restricted key or sentinel leakage.
+- **Active Branch & Worktree:**
+  - Branch: `feat/phase-4-5-wp2a-api-route` (branched from verified `origin/main` `84ba4cf5c796219bf6bae2744fb44d1587486439`)
+  - Worktree Path: `C:\Users\subh9\Downloads\geekygadgets\geekygadgets-intelligence-phase-4-5-wp2a`
+  - Status: `In progress` (WP2A implementation, route tests, production bundle verification, Gate 6 Turbopack sourcemap remediation, and doc reconciliation prepared for independent review; not pushed or merged)
+- **Latest Verified Local Validation Status (WP2A Worktree):**
+  - Base commit on `origin/main`: `84ba4cf5c796219bf6bae2744fb44d1587486439` (PR #34 merge commit; Note: unchecked-out local `main` ref still pointed at `a589787640973fc113e6f5791b6967b179b46ac2`).
+  - TypeScript strict typecheck (`npm run typecheck`): passed (exit code `0`).
+  - ESLint (`npm run lint`): passed (exit code `0`).
+  - Vitest suite (`npm run test`): **551 passed** across **37 test files** (including 539 merged WP1 baseline tests + 11 WP2A route tests + 1 new Gate 6 Turbopack TS-sourcemap test).
+  - Production build (`npx next build`) and Gate 6 production artifact scanner (`node scripts/scan_production_artifacts.mjs`): passed with zero violations; actual server chunk `.next/server/chunks/_0hr1ubsi913cl._.js` + `.js.map` verified to bundle all 17 Stack Builder server modules exclusively on the server (`0` leaks in `.next/static/`).
   - Production governance manifest (`src/config/catalogue_governance.json`) remains empty (`"clearances": []`); generated catalogue files in `src/data/catalogue/` contain valid empty collections (`[]`).
 - **Current Product Profile Coverage:** **20 / 30 products (66.7%)**
   - Profiled: **20 products** (`Freshsales` [`cand_crm_003`], `Clay` [`cand_pro_002`], `Instantly` [`cand_out_002`], `Pabbly Connect` [`cand_wrk_004`], `Mixpanel` [`cand_ana_002`], `Zoho CRM` [`cand_crm_001`], `Apollo.io` [`cand_pro_001`], `Smartlead.ai` [`cand_out_001`], `Customer.io` [`cand_mkt_001`], `Make` [`cand_wrk_001`], `HubSpot CRM` [`cand_crm_002`], `Pipedrive` [`cand_crm_005`], `ZoomInfo` [`cand_pro_005`], `Zapier` [`cand_wrk_002`], `n8n` [`cand_wrk_003`], `Workato` [`cand_wrk_005`], `PostHog` [`cand_ana_001`], `Amplitude` [`cand_ana_003`], `Plausible Analytics` [`cand_ana_004`], `June.so` [`cand_ana_005`])
@@ -110,9 +109,9 @@
   - Total Universe: 20 + 2 + 7 + 1 = 30 products (100.0%)
   - *Note on Research Pilot:* Mautic, Activepieces, EspoCRM, and Umami are evaluated strictly under a publication-rights pilot; PostHog is an existing member of the 30-product universe. The remaining 4 are not added to the 30-product candidate universe.
 - **Immediate Next Action:**
-  1. Await review on PR #24 (`https://github.com/subhasish-adhikary/geekygadgets-intelligence/pull/24`); do not merge.
-  2. Maintain zero published products in `src/data/catalogue/` and zero clearances in `src/config/catalogue_governance.json`.
-  3. Prepare for Phase 3D: Product Profile Detail Pages (`/software/[slug]`). Phase 3D is not started and still awaiting explicit approval. Do not modify application code.
+  1. Complete independent review of Phase 4.5 WP2A (`feat/phase-4-5-wp2a-api-route`); do not merge, deploy, or begin WP2B until authorized.
+  2. Maintain zero published products in `src/data/catalogue/` (`[]`) and zero clearances in `src/config/catalogue_governance.json` (`clearances: []`).
+  3. After WP2A review/merge authorization, execute Phase 4.5 WP2B (client Stack Builder UI, `requirement-presets.ts` integration, client-safe `/api/stack-builder/audit` consumption, Playwright/a11y/browser-bundle/RSC leakage gates).
   4. Continue enforcement of administrative factual-storage holds on 7 products, 2 conditional candidates in Batch 4, and legal gate on Brevo.
   5. Enforce critical publication rule: Do not infer publication eligibility from product existence, source access, factual storage permission, or claim verification. The 523 fact evidence records and 38 signal records remain internal-only unless explicit eligibility decisions change through approved governance.
 
@@ -320,33 +319,29 @@ In accordance with [`docs/SOURCE_REGISTER.md`](./SOURCE_REGISTER.md) v1.4.3, all
 
 ---
 
-## F. Current Phase & Active Execution: Publication Rights and Five-Product Desk Research Pilot (PR #24)
+## F. Current Phase & Active Execution: Phase 4.5 WP2A — Stack Builder API Route Integration
 
-- **Milestone:** Research Pilot: Publication Rights and Five-Product Desk Research
-- **Branch:** `research/publication-rights-pilot`
-- **Pull Request:** [PR #24: docs(research): five-product publication rights and desk research pilot](https://github.com/subhasish-adhikary/geekygadgets-intelligence/pull/24)
-- **Worktree Path:** `C:\Users\subh9\Downloads\geekygadgets\geekygadgets-intelligence-publication-rights-pilot`
-- **Current HEAD Commit:** `5c1f3d50b0fc79283c9b46414ce6835fcca60136`
-- **Status:** `Implemented, awaiting review` (Deliverable `docs/RESEARCH_PUBLICATION_RIGHTS_PILOT.md` authored, multi-dimension source assessments reconciled, all verification passed)
-- **Scope & Objectives:**
-  1. Author deliverable `docs/RESEARCH_PUBLICATION_RIGHTS_PILOT.md` evaluating five open-source/open-core products (Mautic, PostHog, Activepieces, EspoCRM, Umami).
-  2. Reconcile source permission framework: maintain canonical Six-Dimension Permission Model evaluating seven distinct operational fields (distinguishing Human Viewing and Manual Recording within Dimension 1).
-  3. Reconcile Section 8 preliminary pilot source assessments in `docs/SOURCE_REGISTER.md` without altering the base 78-hostname Section 6 register.
-  4. Preserve approved 30-product candidate universe boundary: PostHog is `cand_ana_001`; Mautic, Activepieces, EspoCRM, and Umami are strictly pilot-only desk research and must never be added to the 30-product universe.
-  5. Document official PostHog event pricing from primary sources: 1M combined monthly events free across anonymous and identified events; 7 volume-based anonymous rate tiers; unverified person-profile charge without estimation.
-  6. Document accurate legal interpretations: EspoCRM website Terms (`espocrm.com/tos`) separate from Extension License Agreement; Activepieces Terms (`activepieces.com/terms`) Section 5.2 benchmarking permissions; Mautic CC BY-SA 4.0 distinctions (reproduction, adaptation, attribution, ShareAlike scope, and independent factual recording); qualified EU sui generis database rights; Umami cloud/software use vs aggregation restrictions; India DPDP Act phased commencement tranches (13 Nov 2025 immediate administrative, 13 Nov 2026 intermediate Section 6(9) & 27(1)(d), 13 May 2027 substantive obligations).
-  7. Maintain strict four-layer preflight governance: exactly zero fields approved for publication; public catalogue collections remain empty (`[]`).
-  8. Enforce non-negotiable boundaries: Phase 3C is completed and merged (commit `0d23841c19f7267b79f64d39ac8021513a9f44e5`); Phase 3D (`/software/[slug]`) is not started and awaiting explicit approval; PR #24 remains open and unmerged.
-- **Verification Baseline:**
-  - Base commit `0d23841c19f7267b79f64d39ac8021513a9f44e5` on `main`.
-  - Exactly 4 changed files in PR #24 against `main`: `docs/PROJECT_STATUS.md`, `docs/RESEARCH_PUBLICATION_RIGHTS_PILOT.md`, `docs/ROADMAP.md`, `docs/SOURCE_REGISTER.md`.
-  - GitHub Actions CI Runs: Run ID `45049838961` (PR) and Run ID `45049831137` (push) on commit `5c1f3d5` passed with `SUCCESS` (prior reference run #188 ID `45044711323` passed in 1m47s).
-  - Vercel Deployment ID: `9EAZQ7BJDiPaw84uY95rhCiNNn9u` (`SUCCESS`/`READY`, verified live; prior historical deployment `9UgosqMU8HFaY1PtwYhpDsLzxYqz`).
-  - All 235 regression tests passing across Batches 1, 2, 3, 5 and pilots.
-  - All 168 Vitest tests passing across 22 test files.
-  - TypeScript strict typecheck clean (`tsc --noEmit`).
-  - ESLint clean with zero warnings or errors.
-  - Production build (`npm run build`) clean with post-build artifact scanner passing (0 restricted key or sentinel leakage).
+- **Prerequisite Milestone Merged:** PR #34 (`feat(stack-builder): implement Phase 4.5 WP1 foundation`, merge commit `84ba4cf5c796219bf6bae2744fb44d1587486439`, merged 26 Nov 2026) — delivered WP1A Gate 6/Gate 8 compatibility, WP1B stateless orchestration (`src/lib/stack-builder/orchestrator.ts`), and WP1C editable context-derived requirement presets (`src/lib/stack-builder/requirement-presets.ts`).
+- **Active Milestone:** Phase 4.5 WP2A — Stack Builder API Route Integration (`POST /api/stack-builder/audit`)
+- **Branch:** `feat/phase-4-5-wp2a-api-route` (branched from `origin/main` `84ba4cf5c796219bf6bae2744fb44d1587486439`)
+- **Worktree Path:** `C:\Users\subh9\Downloads\geekygadgets\geekygadgets-intelligence-phase-4-5-wp2a`
+- **Status:** `In progress` (Implementation, route tests, production bundle verification, Gate 6 Turbopack sourcemap remediation, and doc reconciliation completed locally for independent review; not pushed or merged)
+- **WP2A Scope & Delivered Architecture:**
+  1. Implemented server-side Route Handler `src/app/api/stack-builder/audit/route.ts` (`export const runtime = 'nodejs'`, `POST` handler with `Cache-Control: no-store`) calling `runStackAuditWorkflow` as the sole orchestration entrypoint.
+  2. Enforced strict request boundary validation (`StackBuilderOrchestrationRequestSchema`): safely rejects malformed/empty/non-object JSON (`400 VALIDATION_ERROR`), rejects unknown top-level and nested keys, and rejects caller-supplied overrides (`candidateSlugs`, `candidatePool`, `candidateScoringPool`, `verifiedEvidenceBySlug`, `inventory_pricing_by_id`, `integration_compatibility_by_inventory_id`); preserves `additional_context` -> internal `notes` mapping strictly on the server boundary.
+  3. Implemented client-safe allowlisted response DTO projection and runtime validation (`src/lib/stack-builder/audit-response.ts`, added to `SERVER_ONLY_STACK_BUILDER_MODULES` in Gate 8): strips server-only `notes` and `evidence_references` across the entire response payload while preserving `execution_metadata`, `audit_result`, `audit_details` (`inventory_summary`, `duplicates`, `candidate_evaluations`, `ranked_candidates`), `action_resolution` (decisions & counts), and `roadmap` (`primary_roadmap`, `ordered_actions` with explanations, `alternatives`, `investigations`, `assumptions`, `cost_summary`, `evidence_limitations`, `unresolved_questions`, `dependency_warnings`).
+  4. Preserved error taxonomy (`VALIDATION_ERROR` -> `400`, `INVARIANT_ERROR` -> `500`, `INTERNAL_ERROR` -> generic `500`) with zero raw internal exception messages, filesystem paths, stack traces, or schema internals exposed over HTTP.
+  5. Verified real Turbopack production chunking (`next build` + `node scripts/scan_production_artifacts.mjs`): `.next/server/app/api/stack-builder/audit/route.js` and `.next/server/chunks/_0hr1ubsi913cl._.js` bundle all 17 Stack Builder server modules on the server with zero client leaks in `.next/static/`.
+  6. Resolved a genuine real-world Turbopack `.js.map` compatibility defect in `scripts/scan_production_artifacts.mjs` (`validateServerSourceMap`) without broad whole-file exemptions: Turbopack embeds raw TypeScript source inside `.js.map` `sourcesContent`; `validateServerSourceMap` now keeps unconditional raw research-signal blocking (`hasResearchCorpusSignals`), continues failing closed on non-Stack-Builder sources, and transpiles `.ts`/`.tsx`/`.mts`/`.cts` Stack Builder `sourcesContent` (failing closed on syntax errors or missing compiler) before per-occurrence JS `notes:`/`evidence_references:` checks.
+- **Known Scanner Limitations & Production Validation Boundaries:**
+  - Gate 6 (`scripts/scan_production_artifacts.mjs`) uses static token/regex & lightweight brace-lexer occurrence checks (`N1`–`N6`, `R1`–`R3`), not full JavaScript/TypeScript runtime dataflow analysis: dynamic computed property construction (`obj['no'+'tes']`) and ES6 shorthand `{ notes }` without `:` rely on explicit DTO allowlisting (`audit-response.ts`), Gate 8 import boundary checks, and route/component tests; `RESEARCH_EVIDENCE_ID_LITERAL_REGEX` blocks quoted `ev_*`/`evd_*` strings; Stack Builder N6 validation uses `fnWindow` around `extractExcludedNonRecurringFees`.
+  - WP2A production validation covers server route bundling, static asset isolation, Next.js App Router compilation, and route handler execution in Vitest; interactive `/stack-builder` UI rendering, `requirement-presets.ts` client wiring, Playwright/a11y checks, and live client/server browser bundle + RSC leakage inspection remain deferred to **WP2B**.
+- **Pending WP2B Acceptance Gates:**
+  1. Client-side business context form & editable requirement preset integration (`src/lib/stack-builder/requirement-presets.ts`) replacing `/stack-builder` `ModulePlaceholder`.
+  2. Client-safe `POST /api/stack-builder/audit` request/response integration with loading, empty (zero-clearance / insufficient evidence), error, and success states.
+  3. Accessible presentation of recommendation explanations, action resolution, cost assumptions, uncertainty/limitations, and phased roadmap.
+  4. Responsive & keyboard WCAG AA accessibility QA across viewports.
+  5. End-to-end client/server integration testing plus live `/stack-builder` `.html`, `.rsc`, and `.next/static/**` leakage verification.
 
 ---
 
@@ -397,15 +392,21 @@ In accordance with [`docs/SOURCE_REGISTER.md`](./SOURCE_REGISTER.md) v1.4.3, all
   - Phase 3B Preflight: Field-Level Publication Eligibility and Data Readiness Audit (`Completed and merged` in PR #21, commit `3966c4b`; deliverable [`docs/PHASE_3B_PUBLICATION_ELIGIBILITY_PREFLIGHT.md`](./PHASE_3B_PUBLICATION_ELIGIBILITY_PREFLIGHT.md)).
   - Phase 3B: Secure Publication Pipeline, Data Normalization, Security Gates and Domain Typing (`Completed and merged` in PR #22, commit `0d235b86cd7bb68fca228baf1c5087ad82100623`).
   - Phase 3C: Software Catalogue Index (`/software`) (`Completed and merged` in PR #23, commit `0d23841c19f7267b79f64d39ac8021513a9f44e5`).
+  - Phase 3D: Product Profile Detail Page (`/software/[slug]`) (`Completed and merged` via PR #25 `b06c3e6`, PR #26 `07a9a27`, PR #27 `d062ae6`, PR #28 `a589787`).
 - **Planned Work (Implementation Sequence):**
-  - Phase 3D: Product Profile Detail Page (`/software/[slug]`) (`Planned`; not started, awaiting explicit approval).
   - Phase 3E: Product Comparison Engine (`/compare`) (`Planned`).
   - Phase 3F: Verification, Accessibility and CI Sign-Off (`Planned`).
 - **Exit Criteria:** A user can discover, inspect, and compare the initial products without leaking internal research records or unverified attributes.
 
 ### Phase 4: GTM Stack Builder
 - **Objective:** Implement deterministic, rules-based recommendation engine for GTM stacks based on user business context and constraints.
-- **Pending Work:** Context input UI, hard constraints filter, weighted suitability scoring, cost calculator, stack role assembly, three stack blueprints, recommendation explanations.
+- **Completed Work:**
+  - Phase 4.1: Domain contracts, Zod schemas, and technical discovery (`Completed and merged` in PR #29, merge commit `429a2c3`).
+  - Phase 4.2–4.4: Deterministic audit engine, pricing engine, integration compatibility evaluator, action resolution engine, optimization roadmap generator, and explanation generator (`Completed and merged` via PR #30 `df6a7a0`, PR #31 `1a5c7e1`, PR #33 `cb3dab5`, PR #32 `c296114`).
+  - Phase 4.5 WP1: Gate 6 production scanner & Gate 8 import-boundary refinement, stateless orchestration adapter (`orchestrator.ts`), and editable context-derived requirement presets (`requirement-presets.ts`) (`Completed and merged` in PR #34, merge commit `84ba4cf5c796219bf6bae2744fb44d1587486439`).
+- **Active & Pending Work:**
+  - Phase 4.5 WP2A: Server-side API Route (`POST /api/stack-builder/audit`), client-safe DTO projection, route tests, and Turbopack sourcemap validation (`In progress` on `feat/phase-4-5-wp2a-api-route`).
+  - Phase 4.5 WP2B: Context input & requirement preset UI on `/stack-builder`, client/server integration, recommendations/roadmap presentation, WCAG AA/responsive QA, and browser/RSC leakage verification (`Planned`).
 - **Exit Criteria:** Repeatable, explainable recommendations for initial validated use cases.
 
 ### Phase 5: Workflow Intelligence
@@ -541,7 +542,11 @@ In accordance with [`docs/SOURCE_REGISTER.md`](./SOURCE_REGISTER.md) v1.4.3, all
 | 21 Nov 2026, 21:32 | Phase 3C: Merge & Production Deployment | Merged PR #23 into `main` via merge commit `0d23841`; delivers responsive software catalogue discovery interface on `/software` with client-side text search across names, descriptions, capabilities, and target segments; 6 canonical GTM category tabs with dynamic product counts; strict pricing comparability requiring complete known currency, billing interval, and billing basis across numeric paid plans; reconciled India suitability indicator badges; intentional zero-clearance empty state; 168 Vitest tests across 22 test files | `src/*`, `docs/*` | All 235 regression tests passed, 168 Vitest tests passed, artifact scan passed, full production build clean (CI run #181, 44921566471 passed); Vercel deployment 463gdBPyCqTEH5zykGb54Jbt3ZhU (Ready) | `0d23841` | PR #23 | Merged | Vercel production green (`463gdBPyCqTEH5zykGb54Jbt3ZhU`) | Advance to Publication Rights & Desk Research Pilot |
 | 21 Nov 2026, 22:30 | Research Pilot: Publication Rights & Five-Product Desk Research | Executed publication rights and desk research pilot evaluating source rights across 5 products (Mautic, PostHog, Activepieces, EspoCRM, Umami) across 5 explicit rights dimensions (software licence, documentation licence, website terms, pricing data reuse, trademark/brand assets); established field-level publication recommendations; reconciled roadmap and project status | `docs/RESEARCH_PUBLICATION_RIGHTS_PILOT.md`, `docs/PROJECT_STATUS.md`, `docs/ROADMAP.md` | All 235 regression tests passed, 168 Vitest tests passed, lint clean, typecheck green, full build clean | `d03418e` | PR #24 | Open (Awaiting review) | Vercel preview green (`FMiAm7hJw3XMB7tn4RsTemqKwa7u`) | Independent governance review |
 | 22 Nov 2026, 10:45 | PR #24: Publication Rights Pilot Governance Remediation | Remediated PR #24 review findings in place: reconciled publication taxonomy with canonical PublicationDecision enum and four-layer preflight governance (0 fields approved for publication); reassessed pricing republication across all 5 products under website terms and database rights; verified PostHog anonymous ($0.00005/event) vs identified ($0.000248/event) event pricing against official documentation; corrected Mautic trademark ownership to Open Source Collective and distinguished nominative fair use from licensed logo use; corrected EspoCRM Terms of Service URL (`terms-of-service/`) and competitive/AI restrictions; removed unsupported India adoption assertions and marked unverified GST/INR billing unknown; qualified Umami cookieless privacy claims as vendor architectural features; aligned all categories with 6 canonical repository categories; removed timestamp-only catalogue_metadata.json change; preserved zero-clearance manifest and empty public catalogue | `docs/RESEARCH_PUBLICATION_RIGHTS_PILOT.md`, `docs/PROJECT_STATUS.md`, `src/data/catalogue/catalogue_metadata.json` | All 235 regression tests passed, 168 Vitest tests passed, lint clean, typecheck green, artifact scan passed, full production build clean | `c73d640` | PR #24 | Open (Awaiting review) | Vercel preview green (`Fpdg6vuQyFD9oA7oSp49gtWoxm8x`) | Independent governance review |
-| 22 Nov 2026, 22:00 | PR #24: Final Source & Legal Accuracy Remediation | Remediated final independent-review findings in place: added Section 8 pilot-only preliminary source assessments in `docs/SOURCE_REGISTER.md` distinguishing 7 operational dimensions across `mautic.org`, `docs.mautic.org`, `activepieces.com`, `espocrm.com`, and `umami.is` without expanding 30-product universe; corrected EspoCRM Terms URL to `https://www.espocrm.com/tos/` with crawling per robots.txt allowed, scraping barred, and IP/trademarks reserved while separating Extension License Agreement software context; corrected Activepieces Section 5.2 comparative benchmark provisions; corrected PostHog official event pricing tiers (1M free combined, 7 anonymous tiers from $0.0000500 to $0.0000090, unverified identified person-profile rates); qualified EU sui generis database rights under substantial investment thresholds; qualified Umami software/cloud commercial use vs website aggregation; updated India DPDP Act phased commencement timeline to 13 May 2027; clarified nominative fair use limits; preserved zero clearances manifest | `docs/SOURCE_REGISTER.md`, `docs/RESEARCH_PUBLICATION_RIGHTS_PILOT.md`, `docs/PROJECT_STATUS.md` | All 235 regression tests passed, 168 Vitest tests passed, lint clean, typecheck green, artifact scan passed, full production build clean | pending | PR #24 | Open (Awaiting review) | Vercel preview green | Independent governance review |
+| 22 Nov 2026 | PR #24 | Merged Publication Rights & Five-Product Desk Research Pilot (`docs/RESEARCH_PUBLICATION_RIGHTS_PILOT.md`, `docs/SOURCE_REGISTER.md`) | `docs/*` | See merged PR #24 | `ee78859` | PR #24 | Merged | — | Phase 3D implementation |
+| 23 Nov 2026 | Phase 3D | Implemented `/software/[slug]` route guarding, hero overview, API status badge correction, pricing matrix, and India suitability card | `src/app/software/[slug]/*`, `src/components/catalogue/product-profile/*` | Merged to `main` across PR #25–#28 | `a589787` | PR #25–#28 | Merged | — | Phase 4 Stack Builder |
+| 23–26 Nov 2026 | Phase 4.1–4.4 | Implemented and integrated Stack Builder contracts, deterministic audit engine, pricing/FX/integration compatibility, action resolution, optimization roadmap, and explanations | `src/lib/stack-builder/*`, `src/types/stack-builder.ts` | Merged to `main` across PR #29–#33 | `c296114` | PR #29–#33 | Merged | — | Phase 4.5 WP1 Foundation |
+| 26 Nov 2026 | Phase 4.5 WP1 | Implemented and merged WP1A Gate 6 & Gate 8 boundary hardening, WP1B stateless orchestration adapter (`orchestrator.ts`), and WP1C editable context-derived requirement presets (`requirement-presets.ts`) | `scripts/scan_production_artifacts.mjs`, `src/lib/stack-builder/orchestrator.ts`, `src/lib/stack-builder/requirement-presets.ts`, tests | 539 Vitest tests, typecheck, lint, `next build`, Gate 6 scan passed on merge baseline | `84ba4cf` | PR #34 | Merged | — | Phase 4.5 WP2A API Route |
+| 26 Nov 2026 | Phase 4.5 WP2A | Implemented `POST /api/stack-builder/audit` Route Handler, client-safe allowlisted DTO projection (`audit-response.ts`), Gate 8 protection, 11 route tests, and narrow TypeScript-transpilation handling for Turbopack `.map` `sourcesContent` in Gate 6 | `src/app/api/stack-builder/audit/*`, `src/lib/stack-builder/audit-response.ts`, `scripts/scan_production_artifacts.mjs`, `src/lib/__tests__/gate6-artifact-scan.test.ts`, `src/lib/__tests__/gate8-import-boundary.test.ts`, `docs/*`, `README.md` | Typecheck, lint, 551/551 Vitest tests (37 files), `npx next build`, Gate 6 scan passed; `.next/server/chunks/_0hr1ubsi913cl._.js` verified | local HEAD + edits | Pending PR | In progress (awaiting review) | Local verified | Independent WP2A review -> WP2B UI |
 
 ---
 

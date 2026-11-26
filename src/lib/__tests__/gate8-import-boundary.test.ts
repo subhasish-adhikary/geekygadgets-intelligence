@@ -21,6 +21,7 @@ const FORBIDDEN_RESEARCH_GOVERNANCE_PREFIXES = [
 
 const SERVER_ONLY_STACK_BUILDER_MODULES = new Set([
   'src/lib/stack-builder/orchestrator.ts',
+  'src/lib/stack-builder/audit-response.ts',
   'src/lib/stack-builder/deterministic-audit-engine.ts',
   'src/lib/stack-builder/action-resolution.ts',
   'src/lib/stack-builder/roadmap-generator.ts',
