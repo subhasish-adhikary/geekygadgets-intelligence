@@ -20,8 +20,53 @@
  */
 
 import fs from 'node:fs';
+import { createRequire } from 'node:module';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+
+const require = createRequire(import.meta.url);
+let cachedTypeScriptCompiler;
+
+function getTypeScriptCompiler() {
+  if (cachedTypeScriptCompiler !== undefined) {
+    return cachedTypeScriptCompiler;
+  }
+  try {
+    cachedTypeScriptCompiler = require('typescript');
+  } catch {
+    cachedTypeScriptCompiler = null;
+  }
+  return cachedTypeScriptCompiler;
+}
+
+function transpileTypeScriptSourceContent(srcContent, srcPath) {
+  const tsCompiler = getTypeScriptCompiler();
+  if (!tsCompiler) {
+    return { ok: false };
+  }
+  try {
+    const result = tsCompiler.transpileModule(srcContent, {
+      reportDiagnostics: true,
+      fileName: srcPath,
+      compilerOptions: {
+        module: tsCompiler.ModuleKind.ESNext,
+        target: tsCompiler.ScriptTarget.ES2022,
+        jsx: tsCompiler.JsxEmit.Preserve,
+      },
+    });
+    const hasSyntaxError = Array.isArray(result.diagnostics)
+      ? result.diagnostics.some(
+          (diag) => diag.category === tsCompiler.DiagnosticCategory.Error
+        )
+      : false;
+    if (hasSyntaxError) {
+      return { ok: false };
+    }
+    return { ok: true, outputText: result.outputText };
+  } catch {
+    return { ok: false };
+  }
+}
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -878,10 +923,34 @@ function validateServerSourceMap(content) {
             reason: hasEvRefs ? '"evidence_references"' : '"notes"',
           };
         }
-        if (hasNotes && !validateAllNotesInServerJs(srcContent)) {
+
+        // Turbopack embeds raw TypeScript source inside .map `sourcesContent`.
+        // Strip only pure TypeScript type syntax cleanly before JS occurrence validation,
+        // failing closed if compilation fails or syntax diagnostics appear.
+        let validationContent = srcContent;
+        if (/\.(?:ts|tsx|mts|cts)$/i.test(srcPath)) {
+          const transpiled = transpileTypeScriptSourceContent(srcContent, srcPath);
+          if (!transpiled.ok) {
+            return {
+              valid: false,
+              reason: hasEvRefs ? '"evidence_references"' : '"notes"',
+            };
+          }
+          validationContent = transpiled.outputText;
+          if (hasResearchCorpusSignals(validationContent)) {
+            return { valid: false, reason: '"evidence_references"' };
+          }
+        }
+
+        const compiledHasNotes = /(?:"notes"|'notes'|\\"notes\\"|\bnotes)\s*:/.test(
+          validationContent
+        );
+        const compiledHasEvRefs = contentHasEvidenceRefs(validationContent);
+
+        if (compiledHasNotes && !validateAllNotesInServerJs(validationContent)) {
           return { valid: false, reason: '"notes"' };
         }
-        if (hasEvRefs && !validateAllEvidenceRefsInServerJs(srcContent)) {
+        if (compiledHasEvRefs && !validateAllEvidenceRefsInServerJs(validationContent)) {
           return { valid: false, reason: '"evidence_references"' };
         }
       }

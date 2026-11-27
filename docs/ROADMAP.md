@@ -72,7 +72,7 @@ Dates are planning targets, not delivery guarantees.
   - [x] Zero published products initial release baseline (initial manifest has zero clearances; public collections are valid and empty).
   - *Critical Publication Rule:* Do not infer publication eligibility from product existence, source access, factual storage permission, or claim verification. The 523 fact evidence records and 38 signal records remain internal-only unless explicit eligibility decisions change through approved governance.
 - [x] Phase 3C: Software Catalogue Index (`/software` search, category filter tabs, starting price indicators, India suitability badges).
-- [ ] Phase 3D: Product Profile Detail Page (`/software/[slug]` hero header, primary use cases, structured pricing table, verified integrations list, India-market operational evaluation card).
+- [x] Phase 3D: Product Profile Detail Page (`/software/[slug]` route guarding, hero overview, structured pricing matrix, verified integrations, India-market operational evaluation card; PR #25–#28).
 - [ ] Phase 3E: Product Comparison Engine (`/compare` side-by-side product selector, normalized evaluation matrix, listed-currency pricing comparison, integration overlap, India suitability comparison).
 - [ ] Phase 3F: Verification, Accessibility and CI Sign-Off (WCAG AA accessibility audit, responsive QA, production artifact scans, end-to-end regression validation).
 
@@ -80,14 +80,13 @@ Dates are planning targets, not delivery guarantees.
 
 ## Phase 4: Stack Builder
 **Target:** 23 December–5 January
-- [ ] Implement business-context input.
-- [ ] Implement hard constraints.
-- [ ] Implement weighted suitability scoring.
-- [ ] Implement cost calculations.
-- [ ] Implement stack role assembly.
-- [ ] Add three initial stack blueprints.
-- [ ] Add explanations and alternatives.
-- [ ] Unit-test recommendation and pricing logic.
+- [x] Phase 4.1: Domain contracts, Zod schemas, and technical discovery (PR #29, merge commit `429a2c3`).
+- [x] Phase 4.2: Deterministic Stack Builder audit engine, hard constraints, capability mapping, functional overlap, inventory normalization, and weighted suitability scoring (PR #30 `df6a7a0`, PR #32 `c296114`).
+- [x] Phase 4.3: Multi-currency/FX pricing engine, integration compatibility evaluator, and action resolution engine (PR #30 `df6a7a0`, PR #33 `cb3dab5`, PR #32 `c296114`).
+- [x] Phase 4.4: Dependency-aware optimization roadmap generator and deterministic explanation generator (PR #31 `1a5c7e1`, PR #32 `c296114`).
+- [x] Phase 4.5 WP1: Production artifact scanner & import-boundary hardening, stateless server orchestration (`orchestrator.ts`), and editable context-derived requirement presets (`requirement-presets.ts`) (PR #34, merge commit `84ba4cf5c796219bf6bae2744fb44d1587486439`).
+- [ ] Phase 4.5 WP2A: Server-side API Route Integration (`POST /api/stack-builder/audit`, client-safe DTO projection, route tests, Turbopack `.map` `sourcesContent` validation) — *Implemented locally on `feat/phase-4-5-wp2a-api-route`; awaiting independent review & merge.*
+- [ ] Phase 4.5 WP2B: Context input & requirement preset UI (`/stack-builder`), client/server integration, recommendations/roadmap presentation, responsive/WCAG AA accessibility QA, and browser/RSC leakage verification (*Pending*).
 
 **Exit:** Repeatable, explainable recommendations for initial validated use cases.
 
