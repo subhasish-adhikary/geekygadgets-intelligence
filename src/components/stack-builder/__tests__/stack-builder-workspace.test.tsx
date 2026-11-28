@@ -68,9 +68,11 @@ describe('Phase 4.5 WP2B Unit 5: StackBuilderWorkspace Client/API Integration', 
 
   it('validates incomplete inputs client-side without invoking the API', () => {
     const fetchSpy = vi.spyOn(globalThis, 'fetch');
-    render(<StackBuilderWorkspace publishedProducts={[]} />);
+    const { container } = render(<StackBuilderWorkspace publishedProducts={[]} />);
 
-    fireEvent.click(screen.getByRole('button', { name: /Run Stack Audit/i }));
+    const submitBtn = container.querySelector('button[type="submit"]') as HTMLButtonElement;
+    expect(submitBtn.textContent).toMatch(/Run Stack Audit/i);
+    fireEvent.click(submitBtn);
     expect(fetchSpy).not.toHaveBeenCalled();
     expect(
       screen.getByText(/Please resolve the highlighted input errors/i)

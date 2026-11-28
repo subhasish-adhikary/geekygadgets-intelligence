@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import * as React from 'react';
 import { generateRequirementPresets } from '@/lib/stack-builder/requirement-presets';
 import type { RequirementDraftItem } from '@/lib/stack-builder/client-contract';
@@ -118,74 +118,74 @@ describe('Phase 4.5 WP2B Unit 3: RequirementsEditor Component', () => {
 
   it('keeps preset integration state synchronized and prevents stale resurrection after unchecking or clearing fields', () => {
     const initial = buildInitialRows();
+    const initialSingleRow = [initial.rows[0]!];
 
     function Harness() {
-      const [rows, setRows] = React.useState(initial.rows);
+      const [rows, setRows] = React.useState(initialSingleRow);
       return (
         <RequirementsEditor
           rows={rows}
           onChange={setRows}
-          skippedRules={initial.skipped}
-          onResetPreset={() => setRows(initial.rows)}
+          skippedRules={[]}
+          onResetPreset={() => setRows(initialSingleRow)}
           existingToolNames={[]}
           errors={{}}
         />
       );
     }
 
-    render(<Harness />);
+    const { container } = render(<Harness />);
+    const card = container.querySelector('[data-requirement-id]') as HTMLElement;
+    const cardQueries = within(card);
 
-    const getIntegrationCheckboxes = () =>
-      screen.getAllByLabelText(/Requires integration with an existing\/target tool/i) as HTMLInputElement[];
+    const integrationCheckbox = cardQueries.getByLabelText(
+      /Requires integration with an existing\/target tool/i
+    ) as HTMLInputElement;
+    const prioritySelect = cardQueries.getByLabelText(/Priority/i) as HTMLSelectElement;
+    const contextTextarea = cardQueries.getByLabelText(
+      /Additional Context/i
+    ) as HTMLTextAreaElement;
+    const capInput = cardQueries.getByLabelText(
+      /Capability Description/i
+    ) as HTMLInputElement;
 
-    // 1. Enable integration on first preset and type Slack
-    fireEvent.click(getIntegrationCheckboxes()[0]!);
-    const targetInput1 = screen.getAllByLabelText(/Target Tool Name/i)[0] as HTMLInputElement;
+    // 1. Enable integration on preset and type Slack
+    fireEvent.click(integrationCheckbox);
+    const targetInput1 = cardQueries.getByLabelText(/Target Tool Name/i) as HTMLInputElement;
     fireEvent.change(targetInput1, { target: { value: 'Slack' } });
     expect(targetInput1.value).toBe('Slack');
 
-    // 2. Uncheck integration toggle, then edit priority, category, additional context, and capability
-    fireEvent.click(getIntegrationCheckboxes()[0]!);
-    expect(screen.queryByLabelText(/Target Tool Name/i)).toBeNull();
+    // 2. Uncheck integration toggle, then edit priority and additional context
+    fireEvent.click(integrationCheckbox);
+    expect(cardQueries.queryByLabelText(/Target Tool Name/i)).toBeNull();
 
-    fireEvent.change(screen.getAllByLabelText(/Priority/i)[0]!, {
-      target: { value: 'mandatory' },
-    });
-    expect(getIntegrationCheckboxes()[0]!.checked).toBe(false);
-    expect(screen.queryByLabelText(/Target Tool Name/i)).toBeNull();
+    fireEvent.change(prioritySelect, { target: { value: 'mandatory' } });
+    expect(integrationCheckbox.checked).toBe(false);
+    expect(cardQueries.queryByLabelText(/Target Tool Name/i)).toBeNull();
 
     // Preserves context_derived provenance across priority edit
-    expect(screen.getAllByText('Context-derived preset').length).toBeGreaterThanOrEqual(1);
+    expect(cardQueries.getByText('Context-derived preset')).toBeDefined();
 
-    fireEvent.change(screen.getAllByLabelText(/Additional Context/i)[0]!, {
-      target: { value: 'Sync account owners' },
-    });
-    expect(getIntegrationCheckboxes()[0]!.checked).toBe(false);
+    fireEvent.change(contextTextarea, { target: { value: 'Sync account owners' } });
+    expect(integrationCheckbox.checked).toBe(false);
 
     // 3. Re-enable integration, type Marketo, then clear target_tool_name and uncheck mechanism; editing priority must not resurrect Marketo
-    fireEvent.click(getIntegrationCheckboxes()[0]!);
-    const targetInput2 = screen.getAllByLabelText(/Target Tool Name/i)[0] as HTMLInputElement;
+    fireEvent.click(integrationCheckbox);
+    const targetInput2 = cardQueries.getByLabelText(/Target Tool Name/i) as HTMLInputElement;
     fireEvent.change(targetInput2, { target: { value: 'Marketo' } });
     fireEvent.change(targetInput2, { target: { value: '' } });
-    fireEvent.click(screen.getByLabelText('Native integration'));
+    const nativeCheckbox = cardQueries.getByLabelText('Native integration') as HTMLInputElement;
+    fireEvent.click(nativeCheckbox);
 
-    fireEvent.change(screen.getAllByLabelText(/Priority/i)[0]!, {
-      target: { value: 'optional' },
-    });
-    const refreshedTarget = screen.getAllByLabelText(/Target Tool Name/i)[0] as HTMLInputElement;
-    expect(refreshedTarget.value).toBe('');
-    expect((screen.getByLabelText('Native integration') as HTMLInputElement).checked).toBe(false);
+    fireEvent.change(prioritySelect, { target: { value: 'optional' } });
+    expect(targetInput2.value).toBe('');
+    expect(nativeCheckbox.checked).toBe(false);
 
     // 4. Clearing capability to empty and changing priority must keep capability empty and provenance user_defined
-    const capInput = screen.getAllByLabelText(/Capability Description/i)[0] as HTMLInputElement;
     fireEvent.change(capInput, { target: { value: '' } });
-    fireEvent.change(screen.getAllByLabelText(/Priority/i)[0]!, {
-      target: { value: 'important' },
-    });
-    expect((screen.getAllByLabelText(/Capability Description/i)[0] as HTMLInputElement).value).toBe(
-      ''
-    );
-    expect(screen.getByText('Customized (user-defined)')).toBeDefined();
+    fireEvent.change(prioritySelect, { target: { value: 'important' } });
+    expect(capInput.value).toBe('');
+    expect(cardQueries.getByText('Customized (user-defined)')).toBeDefined();
   });
 
   it('links ARIA error attributes on requirement capability, target tool, mechanism group, and custom creator fields', () => {
