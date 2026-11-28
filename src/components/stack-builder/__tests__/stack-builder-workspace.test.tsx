@@ -114,6 +114,12 @@ describe('Phase 4.5 WP2B Unit 5: StackBuilderWorkspace Client/API Integration', 
       ).toBeDefined();
     });
 
+    // Successful audit completion moves focus cleanly to results heading
+    const resultsHeading = screen.getByRole('heading', {
+      name: /Audit Results & Optimization Roadmap/i,
+    });
+    expect(document.activeElement).toBe(resultsHeading);
+
     // Verify request never transmitted internal `notes` key
     expect(seenRequestBody).not.toBeNull();
     expect(JSON.stringify(seenRequestBody)).not.toContain('"notes"');

@@ -26,7 +26,7 @@ import {
   type RequirementDraftItem,
   type RequirementTriggerModel,
 } from '@/lib/stack-builder/client-contract';
-import { FormField, NativeSelect, NativeTextarea } from './form-field';
+import { FormField, NativeSelect, NativeTextarea, buildDescribedBy } from './form-field';
 
 export interface RequirementsEditorProps {
   rows: RequirementDraftItem[];
@@ -59,7 +59,11 @@ export function RequirementsEditor({
   const [customTriggerModel, setCustomTriggerModel] = React.useState<
     RequirementTriggerModel | ''
   >('');
-  const [customFormError, setCustomFormError] = React.useState<string | null>(null);
+  const [customErrors, setCustomErrors] = React.useState<{
+    capability?: string;
+    target_tool_name?: string;
+    mechanisms?: string;
+  }>({});
   const [expandedWhyIds, setExpandedWhyIds] = React.useState<Record<string, boolean>>({});
   const customIdCounter = React.useRef(1);
 
@@ -197,19 +201,29 @@ export function RequirementsEditor({
   };
 
   const handleAddCustomRequirement = () => {
+    const nextErrors: {
+      capability?: string;
+      target_tool_name?: string;
+      mechanisms?: string;
+    } = {};
     if (!customCap.trim()) {
-      setCustomFormError('Enter a capability description before adding.');
-      return;
+      nextErrors.capability = 'Enter a capability description before adding.';
     }
     if (customHasIntegration) {
       if (!customTargetTool.trim()) {
-        setCustomFormError('Specify a target integration tool name.');
-        return;
+        nextErrors.target_tool_name = 'Specify a target integration tool name.';
       }
       if (customMechanisms.length === 0) {
-        setCustomFormError('Select at least one acceptable integration mechanism.');
-        return;
+        nextErrors.mechanisms = 'Select at least one acceptable integration mechanism.';
       }
+    }
+    if (
+      nextErrors.capability ||
+      nextErrors.target_tool_name ||
+      nextErrors.mechanisms
+    ) {
+      setCustomErrors(nextErrors);
+      return;
     }
 
     const newReqId = `req-user-${customIdCounter.current++}-${Date.now()}`;
@@ -246,7 +260,7 @@ export function RequirementsEditor({
     setCustomMechanisms(['native']);
     setCustomDirectionality('');
     setCustomTriggerModel('');
-    setCustomFormError(null);
+    setCustomErrors({});
     setShowCustomCreator(false);
   };
 
@@ -401,6 +415,11 @@ export function RequirementsEditor({
               value={req.capability}
               onChange={(e) => handleFieldPatch(row, { capability: e.target.value })}
               aria-invalid={Boolean(capError)}
+              aria-describedby={buildDescribedBy(
+                `req-cap-${req.id}`,
+                false,
+                Boolean(capError)
+              )}
             />
           </FormField>
 
@@ -506,14 +525,29 @@ export function RequirementsEditor({
                         },
                       })
                     }
+                    aria-invalid={Boolean(targetToolError)}
+                    aria-describedby={buildDescribedBy(
+                      `req-int-target-${req.id}`,
+                      false,
+                      Boolean(targetToolError)
+                    )}
                   />
                 </FormField>
 
                 <div className="space-y-1.5">
-                  <span className="block text-xs font-medium text-foreground">
+                  <span
+                    id={`req-int-mechs-label-${req.id}`}
+                    className="block text-xs font-medium text-foreground"
+                  >
                     Acceptable Mechanisms
                   </span>
-                  <div className="flex flex-wrap gap-3">
+                  <div
+                    role="group"
+                    aria-labelledby={`req-int-mechs-label-${req.id}`}
+                    aria-invalid={mechError ? true : undefined}
+                    aria-describedby={mechError ? `req-int-mechs-${req.id}-error` : undefined}
+                    className="flex flex-wrap gap-3"
+                  >
                     {INTEGRATION_MECHANISM_OPTIONS.map((mech) => {
                       const checked =
                         req.required_integration?.acceptable_mechanisms.includes(
@@ -549,7 +583,11 @@ export function RequirementsEditor({
                     })}
                   </div>
                   {mechError && (
-                    <p role="alert" className="text-xs font-medium text-destructive">
+                    <p
+                      id={`req-int-mechs-${req.id}-error`}
+                      role="alert"
+                      className="text-xs font-medium text-destructive"
+                    >
                       {mechError}
                     </p>
                   )}
@@ -630,7 +668,7 @@ export function RequirementsEditor({
           variant="outline"
           size="sm"
           onClick={() => {
-            setCustomFormError(null);
+            setCustomErrors({});
             setShowCustomCreator((prev) => !prev);
           }}
         >
@@ -657,17 +695,12 @@ export function RequirementsEditor({
               </Button>
             </div>
 
-            {customFormError && (
-              <p role="alert" className="text-xs font-medium text-destructive">
-                {customFormError}
-              </p>
-            )}
-
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
               <FormField
                 id="new-req-cap"
                 label="Capability Description"
                 required
+                error={customErrors.capability}
                 className="lg:col-span-2"
               >
                 <Input
@@ -675,6 +708,12 @@ export function RequirementsEditor({
                   placeholder="e.g., Automated outbound sequencing"
                   value={customCap}
                   onChange={(e) => setCustomCap(e.target.value)}
+                  aria-invalid={Boolean(customErrors.capability)}
+                  aria-describedby={buildDescribedBy(
+                    'new-req-cap',
+                    false,
+                    Boolean(customErrors.capability)
+                  )}
                 />
               </FormField>
 
@@ -738,36 +777,72 @@ export function RequirementsEditor({
 
                 {customHasIntegration && (
                   <div className="space-y-3">
-                    <FormField id="new-req-target" label="Target Tool Name" required>
+                    <FormField
+                      id="new-req-target"
+                      label="Target Tool Name"
+                      required
+                      error={customErrors.target_tool_name}
+                    >
                       <Input
                         id="new-req-target"
                         placeholder="e.g., HubSpot CRM"
                         value={customTargetTool}
                         onChange={(e) => setCustomTargetTool(e.target.value)}
+                        aria-invalid={Boolean(customErrors.target_tool_name)}
+                        aria-describedby={buildDescribedBy(
+                          'new-req-target',
+                          false,
+                          Boolean(customErrors.target_tool_name)
+                        )}
                       />
                     </FormField>
 
-                    <div className="flex flex-wrap gap-3">
-                      {INTEGRATION_MECHANISM_OPTIONS.map((mech) => (
-                        <label
-                          key={mech.value}
-                          className="inline-flex items-center gap-1.5 text-xs text-foreground cursor-pointer"
+                    <div className="space-y-1.5">
+                      <span
+                        id="new-req-mechs-label"
+                        className="block text-xs font-medium text-foreground"
+                      >
+                        Acceptable Mechanisms
+                      </span>
+                      <div
+                        role="group"
+                        aria-labelledby="new-req-mechs-label"
+                        aria-invalid={customErrors.mechanisms ? true : undefined}
+                        aria-describedby={
+                          customErrors.mechanisms ? 'new-req-mechs-error' : undefined
+                        }
+                        className="flex flex-wrap gap-3"
+                      >
+                        {INTEGRATION_MECHANISM_OPTIONS.map((mech) => (
+                          <label
+                            key={mech.value}
+                            className="inline-flex items-center gap-1.5 text-xs text-foreground cursor-pointer"
+                          >
+                            <input
+                              type="checkbox"
+                              checked={customMechanisms.includes(mech.value)}
+                              onChange={(e) =>
+                                setCustomMechanisms((prev) =>
+                                  e.target.checked
+                                    ? [...prev, mech.value]
+                                    : prev.filter((m) => m !== mech.value)
+                                )
+                              }
+                              className="h-3.5 w-3.5 rounded border-input text-primary focus:ring-2 focus:ring-ring"
+                            />
+                            {mech.label}
+                          </label>
+                        ))}
+                      </div>
+                      {customErrors.mechanisms && (
+                        <p
+                          id="new-req-mechs-error"
+                          role="alert"
+                          className="text-xs font-medium text-destructive"
                         >
-                          <input
-                            type="checkbox"
-                            checked={customMechanisms.includes(mech.value)}
-                            onChange={(e) =>
-                              setCustomMechanisms((prev) =>
-                                e.target.checked
-                                  ? [...prev, mech.value]
-                                  : prev.filter((m) => m !== mech.value)
-                              )
-                            }
-                            className="h-3.5 w-3.5 rounded border-input text-primary focus:ring-2 focus:ring-ring"
-                          />
-                          {mech.label}
-                        </label>
-                      ))}
+                          {customErrors.mechanisms}
+                        </p>
+                      )}
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">

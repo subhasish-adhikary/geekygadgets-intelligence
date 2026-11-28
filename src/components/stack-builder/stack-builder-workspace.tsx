@@ -110,13 +110,21 @@ export function StackBuilderWorkspace({
 
   const inFlightController = React.useRef<AbortController | null>(null);
   const isSubmittingRef = React.useRef(false);
-  const resultsAnchorRef = React.useRef<HTMLDivElement | null>(null);
+  const resultsHeadingRef = React.useRef<HTMLHeadingElement | null>(null);
+  const shouldFocusResultsRef = React.useRef(false);
 
   React.useEffect(() => {
     return () => {
       inFlightController.current?.abort();
     };
   }, []);
+
+  React.useEffect(() => {
+    if (shouldFocusResultsRef.current && auditResponse && !isSubmitting) {
+      shouldFocusResultsRef.current = false;
+      resultsHeadingRef.current?.focus();
+    }
+  }, [auditResponse, isSubmitting]);
 
   const markModified = React.useCallback(() => {
     setSubmitError(null);
@@ -160,6 +168,7 @@ export function StackBuilderWorkspace({
   const handleResetAll = () => {
     inFlightController.current?.abort();
     isSubmittingRef.current = false;
+    shouldFocusResultsRef.current = false;
     setIsSubmitting(false);
     setDraft(createEmptyStackBuilderDraft());
     setRequirementRows([]);
@@ -250,6 +259,7 @@ export function StackBuilderWorkspace({
         return;
       }
 
+      shouldFocusResultsRef.current = true;
       setAuditResponse(payload);
       setIsResultStale(false);
     } catch (err) {
@@ -415,9 +425,13 @@ export function StackBuilderWorkspace({
       )}
 
       {auditResponse && !isSubmitting && (
-        <div ref={resultsAnchorRef} className="space-y-6">
+        <div className="space-y-6">
           <Separator />
-          <AuditResultsView result={auditResponse} isStale={isResultStale} />
+          <AuditResultsView
+            result={auditResponse}
+            isStale={isResultStale}
+            headingRef={resultsHeadingRef}
+          />
         </div>
       )}
     </div>

@@ -23,6 +23,7 @@ import type { CostBucket } from '@/types/stack-builder';
 export interface AuditResultsViewProps {
   result: ClientSafeAuditSuccessResponse;
   isStale?: boolean;
+  headingRef?: React.RefObject<HTMLHeadingElement | null>;
 }
 
 function formatMoneyAmount(bucket: CostBucket): string {
@@ -266,7 +267,11 @@ function RoadmapActionCard({ node }: { node: ClientSafeRoadmapActionNode }) {
   );
 }
 
-export function AuditResultsView({ result, isStale = false }: AuditResultsViewProps) {
+export function AuditResultsView({
+  result,
+  isStale = false,
+  headingRef,
+}: AuditResultsViewProps) {
   const { execution_metadata, audit_result, audit_details, action_resolution, roadmap } =
     result;
   const cost = roadmap.cost_summary;
@@ -290,8 +295,10 @@ export function AuditResultsView({ result, isStale = false }: AuditResultsViewPr
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2
+            ref={headingRef}
             id="audit-results-heading"
-            className="text-2xl font-bold tracking-tight text-foreground"
+            tabIndex={-1}
+            className="text-2xl font-bold tracking-tight text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
           >
             Audit Results &amp; Optimization Roadmap
           </h2>
@@ -394,7 +401,10 @@ export function AuditResultsView({ result, isStale = false }: AuditResultsViewPr
                 {cost.potential_recurring_difference.comparable &&
                 cost.potential_recurring_difference.amount !== null &&
                 cost.potential_recurring_difference.currency
-                  ? `${cost.potential_recurring_difference.currency} ${cost.potential_recurring_difference.amount}`
+                  ? `${cost.potential_recurring_difference.currency} ${cost.potential_recurring_difference.amount.toLocaleString(
+                      'en-US',
+                      { maximumFractionDigits: 2 }
+                    )}/mo`
                   : 'Not directly comparable'}
               </span>
               <span className="text-xs text-muted-foreground block">

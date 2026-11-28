@@ -187,4 +187,62 @@ describe('Phase 4.5 WP2B Unit 3: RequirementsEditor Component', () => {
     );
     expect(screen.getByText('Customized (user-defined)')).toBeDefined();
   });
+
+  it('links ARIA error attributes on requirement capability, target tool, mechanism group, and custom creator fields', () => {
+    const initial = buildInitialRows();
+    const firstRow = initial.rows[0]!;
+    firstRow.requirement = {
+      ...firstRow.requirement,
+      required_integration: {
+        target_tool_name: '',
+        acceptable_mechanisms: [],
+      },
+    };
+
+    render(
+      <RequirementsEditor
+        rows={[firstRow]}
+        onChange={vi.fn()}
+        skippedRules={[]}
+        onResetPreset={vi.fn()}
+        existingToolNames={[]}
+        errors={{
+          [`requirements.byId.${firstRow.requirement.id}.capability`]:
+            'Capability description is required',
+          [`requirements.byId.${firstRow.requirement.id}.required_integration.target_tool_name`]:
+            'Target tool name is required',
+          [`requirements.byId.${firstRow.requirement.id}.required_integration.acceptable_mechanisms`]:
+            'Select at least one acceptable integration mechanism',
+        }}
+      />
+    );
+
+    const capInput = screen.getByLabelText(/Capability Description/i);
+    expect(capInput.getAttribute('aria-invalid')).toBe('true');
+    expect(document.getElementById(capInput.getAttribute('aria-describedby')!)?.textContent).toBe(
+      'Capability description is required'
+    );
+
+    const targetInput = screen.getByLabelText(/Target Tool Name/i);
+    expect(targetInput.getAttribute('aria-invalid')).toBe('true');
+    expect(document.getElementById(targetInput.getAttribute('aria-describedby')!)?.textContent).toBe(
+      'Target tool name is required'
+    );
+
+    const mechGroup = screen.getByRole('group', { name: /Acceptable Mechanisms/i });
+    expect(mechGroup.getAttribute('aria-invalid')).toBe('true');
+    expect(document.getElementById(mechGroup.getAttribute('aria-describedby')!)?.textContent).toBe(
+      'Select at least one acceptable integration mechanism'
+    );
+
+    // Custom creator links field-specific ARIA errors when submitted incomplete
+    fireEvent.click(screen.getByRole('button', { name: /Add custom requirement/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Add requirement to audit/i }));
+
+    const newCapInput = document.getElementById('new-req-cap') as HTMLInputElement;
+    expect(newCapInput.getAttribute('aria-invalid')).toBe('true');
+    expect(
+      document.getElementById(newCapInput.getAttribute('aria-describedby')!)?.textContent
+    ).toBe('Enter a capability description before adding.');
+  });
 });

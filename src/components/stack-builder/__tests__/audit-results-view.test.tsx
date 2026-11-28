@@ -93,6 +93,18 @@ describe('Phase 4.5 WP2B Unit 4: AuditResultsView Component', () => {
     expect(container.textContent).not.toContain('evidence_references');
   });
 
+  it('formats comparable monthly cost difference consistently with /mo suffix', () => {
+    const formattedComparable = makeZeroClearanceResponse();
+    formattedComparable.roadmap.cost_summary.potential_recurring_difference = {
+      amount: -1250.5,
+      currency: 'USD',
+      comparable: true,
+      explanation: 'Projected monthly reduction.',
+    };
+    render(<AuditResultsView result={formattedComparable} />);
+    expect(screen.getByText('USD -1,250.5/mo')).toBeDefined();
+  });
+
   it('displays stale warning banner when inputs changed after last audit run', () => {
     const result = makeZeroClearanceResponse();
     render(<AuditResultsView result={result} isStale />);

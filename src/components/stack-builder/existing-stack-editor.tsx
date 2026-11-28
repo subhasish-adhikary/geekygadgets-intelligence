@@ -127,10 +127,7 @@ export function ExistingStackEditor({
                         const source = e.target.value as StackInventoryItemDraft['source'];
                         handleUpdate(idx, {
                           source,
-                          product_slug:
-                            source === 'published_catalogue'
-                              ? publishedProducts[0]?.slug ?? ''
-                              : '',
+                          product_slug: '',
                         });
                       }}
                     >
@@ -169,6 +166,12 @@ export function ExistingStackEditor({
                             category: selected?.category ?? item.category,
                           });
                         }}
+                        aria-invalid={Boolean(errors[`existing_stack.${idx}.product_slug`])}
+                        aria-describedby={buildDescribedBy(
+                          `inv-slug-${item.id}`,
+                          false,
+                          Boolean(errors[`existing_stack.${idx}.product_slug`])
+                        )}
                       >
                         <option value="">Select published product...</option>
                         {publishedProducts.map((p) => (
@@ -260,6 +263,11 @@ export function ExistingStackEditor({
                       value={item.seat_count}
                       onChange={(e) => handleUpdate(idx, { seat_count: e.target.value })}
                       aria-invalid={Boolean(errors[`existing_stack.${idx}.seat_count`])}
+                      aria-describedby={buildDescribedBy(
+                        `inv-seats-${item.id}`,
+                        false,
+                        Boolean(errors[`existing_stack.${idx}.seat_count`])
+                      )}
                     />
                   </FormField>
 
@@ -277,15 +285,30 @@ export function ExistingStackEditor({
                       value={item.recurring_cost}
                       onChange={(e) => handleUpdate(idx, { recurring_cost: e.target.value })}
                       aria-invalid={Boolean(errors[`existing_stack.${idx}.recurring_cost`])}
+                      aria-describedby={buildDescribedBy(
+                        `inv-cost-${item.id}`,
+                        false,
+                        Boolean(errors[`existing_stack.${idx}.recurring_cost`])
+                      )}
                     />
                   </FormField>
 
-                  <FormField id={`inv-currency-${item.id}`} label="Cost Currency (Optional)">
+                  <FormField
+                    id={`inv-currency-${item.id}`}
+                    label="Cost Currency (Optional)"
+                    error={errors[`existing_stack.${idx}.currency`]}
+                  >
                     <Input
                       id={`inv-currency-${item.id}`}
                       placeholder="e.g., USD or INR"
                       value={item.currency}
                       onChange={(e) => handleUpdate(idx, { currency: e.target.value })}
+                      aria-invalid={Boolean(errors[`existing_stack.${idx}.currency`])}
+                      aria-describedby={buildDescribedBy(
+                        `inv-currency-${item.id}`,
+                        false,
+                        Boolean(errors[`existing_stack.${idx}.currency`])
+                      )}
                     />
                   </FormField>
 

@@ -128,4 +128,172 @@ describe('Phase 4.5 WP2B Unit 2: Business Context, Budget & Existing Stack Forms
     ).find((o) => o.value === 'published_catalogue');
     expect(enabledCatOption?.disabled).toBe(false);
   });
+
+  it('wires ARIA error relationships for FX/dependency/seat/cost fields, displays quantity_context_by_slug errors inline, uses UTC FX timestamps, and requires explicit published product selection', () => {
+    const sampleProduct: PublicProduct = {
+      name: 'SynthCRM',
+      slug: 'synth-crm',
+      category: 'CRM and Revenue Operations',
+      description: 'Test product',
+    };
+    const onStackChange = vi.fn();
+
+    render(
+      <>
+        <BudgetConstraintsForm
+          budget={createEmptyBudgetDraft()}
+          onBudgetChange={vi.fn()}
+          fxRates={[
+            {
+              id: 'fx-1',
+              from_currency: '',
+              to_currency: 'INR',
+              rate: '0',
+              source: '',
+              as_of_timestamp: 'not-a-date',
+            },
+          ]}
+          onFxRatesChange={vi.fn()}
+          quantityContexts={[
+            {
+              id: 'qc-1',
+              product_slug: 'synth-crm',
+              confirmed_seats: '0',
+              confirmed_users: '0',
+              is_account_total_confirmed: '',
+            },
+          ]}
+          onQuantityContextsChange={vi.fn()}
+          allowAmortization={false}
+          onAllowAmortizationChange={vi.fn()}
+          explicitDependencies={[
+            {
+              id: 'dep-1',
+              prerequisite_action_id: '',
+              dependent_action_id: '',
+              reason: '',
+            },
+          ]}
+          onExplicitDependenciesChange={vi.fn()}
+          publishedProducts={[sampleProduct]}
+          errors={{
+            'fx_rates.0.rate': 'FX rate must be a strictly positive number.',
+            'quantity_context_by_slug.synth-crm': 'Duplicate normalized product slug "synth-crm".',
+            'quantity_context_by_slug.synth-crm.confirmed_seats': 'Confirmed seats must be at least 1.',
+            'explicit_dependencies.0.reason': 'Dependency reason is required',
+          }}
+        />
+        <ExistingStackEditor
+          items={[
+            {
+              id: 'inv-1',
+              source: 'user_reported',
+              product_slug: '',
+              product_name: 'Legacy CRM',
+              category: '',
+              current_plan: '',
+              seat_count: '0',
+              recurring_cost: '-5',
+              currency: '',
+              billing_interval: '',
+              billing_basis: '',
+              primary_usage: '',
+              user_reported_capabilities_text: '',
+              user_reported_integrations_text: '',
+              status: 'essential',
+            },
+          ]}
+          onChange={onStackChange}
+          publishedProducts={[sampleProduct]}
+          errors={{
+            'existing_stack.0.seat_count': 'Seat count must be a whole number of at least 1.',
+            'existing_stack.0.recurring_cost': 'Recurring cost cannot be negative.',
+          }}
+        />
+      </>
+    );
+
+    // Open Advanced financial/FX/quantity/dependency panel
+    fireEvent.click(
+      screen.getByRole('button', {
+        name: /Advanced financial, FX, seat-count, and dependency controls/i,
+      })
+    );
+
+    const rateInput = screen.getByLabelText(/^Rate$/i);
+    expect(rateInput.getAttribute('aria-invalid')).toBe('true');
+    expect(document.getElementById(rateInput.getAttribute('aria-describedby')!)?.textContent).toBe(
+      'FX rate must be a strictly positive number.'
+    );
+
+    const qcSelect = screen.getByLabelText(/Catalogue Product/i);
+    expect(qcSelect.getAttribute('aria-invalid')).toBe('true');
+    expect(document.getElementById(qcSelect.getAttribute('aria-describedby')!)?.textContent).toBe(
+      'Duplicate normalized product slug "synth-crm".'
+    );
+
+    const qcSeatsInput = screen.getByLabelText(/Confirmed Seats/i);
+    expect(qcSeatsInput.getAttribute('aria-invalid')).toBe('true');
+    expect(document.getElementById(qcSeatsInput.getAttribute('aria-describedby')!)?.textContent).toBe(
+      'Confirmed seats must be at least 1.'
+    );
+
+    const depReasonInput = screen.getByLabelText(/^Reason$/i);
+    expect(depReasonInput.getAttribute('aria-invalid')).toBe('true');
+    expect(document.getElementById(depReasonInput.getAttribute('aria-describedby')!)?.textContent).toBe(
+      'Dependency reason is required'
+    );
+
+    const seatsInput = screen.getByLabelText(/Seat Count/i);
+    expect(seatsInput.getAttribute('aria-invalid')).toBe('true');
+    expect(document.getElementById(seatsInput.getAttribute('aria-describedby')!)?.textContent).toBe(
+      'Seat count must be a whole number of at least 1.'
+    );
+
+    const costInput = screen.getByLabelText(/Recurring Cost/i);
+    expect(costInput.getAttribute('aria-invalid')).toBe('true');
+    expect(document.getElementById(costInput.getAttribute('aria-describedby')!)?.textContent).toBe(
+      'Recurring cost cannot be negative.'
+    );
+
+    // Switching provenance to published_catalogue clears product_slug so intentional selection is required
+    fireEvent.change(screen.getByLabelText(/Record Provenance/i), {
+      target: { value: 'published_catalogue' },
+    });
+    expect(onStackChange).toHaveBeenCalledWith([
+      expect.objectContaining({
+        source: 'published_catalogue',
+        product_slug: '',
+      }),
+    ]);
+  });
+
+  it('seeds newly added FX rates with explicit UTC ISO timestamps', () => {
+    const onFxChange = vi.fn();
+    render(
+      <BudgetConstraintsForm
+        budget={createEmptyBudgetDraft()}
+        onBudgetChange={vi.fn()}
+        fxRates={[]}
+        onFxRatesChange={onFxChange}
+        quantityContexts={[]}
+        onQuantityContextsChange={vi.fn()}
+        allowAmortization={false}
+        onAllowAmortizationChange={vi.fn()}
+        explicitDependencies={[]}
+        onExplicitDependenciesChange={vi.fn()}
+        publishedProducts={[]}
+        errors={{}}
+      />
+    );
+
+    fireEvent.click(
+      screen.getByRole('button', {
+        name: /Advanced financial, FX, seat-count, and dependency controls/i,
+      })
+    );
+    fireEvent.click(screen.getByRole('button', { name: /Add FX rate/i }));
+    const created = onFxChange.mock.calls[0]?.[0] as Array<{ as_of_timestamp: string }>;
+    expect(created[0]?.as_of_timestamp).toMatch(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z$/);
+  });
 });

@@ -64,7 +64,7 @@ export function BudgetConstraintsForm({
         to_currency: budget.currency || '',
         rate: '',
         source: '',
-        as_of_timestamp: new Date().toISOString().slice(0, 16),
+        as_of_timestamp: new Date().toISOString(),
       },
     ]);
   };
@@ -345,108 +345,145 @@ export function BudgetConstraintsForm({
                   </Button>
                 </div>
 
-                {fxRates.map((fx, idx) => (
-                  <div
-                    key={fx.id}
-                    className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2 items-end rounded-md border border-border bg-surface p-3"
-                  >
-                    <FormField
-                      id={`fx-from-${fx.id}`}
-                      label="From"
-                      error={errors[`fx_rates.${idx}.from_currency`]}
+                {fxRates.map((fx, idx) => {
+                  const fromErr = errors[`fx_rates.${idx}.from_currency`];
+                  const toErr = errors[`fx_rates.${idx}.to_currency`];
+                  const rateErr = errors[`fx_rates.${idx}.rate`];
+                  const sourceErr = errors[`fx_rates.${idx}.source`];
+                  const tsErr = errors[`fx_rates.${idx}.as_of_timestamp`];
+                  return (
+                    <div
+                      key={fx.id}
+                      className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2 items-end rounded-md border border-border bg-surface p-3"
                     >
-                      <Input
+                      <FormField
                         id={`fx-from-${fx.id}`}
-                        placeholder="USD"
-                        value={fx.from_currency}
-                        onChange={(e) => {
-                          const next = [...fxRates];
-                          next[idx] = { ...fx, from_currency: e.target.value };
-                          onFxRatesChange(next);
-                        }}
-                      />
-                    </FormField>
-                    <FormField
-                      id={`fx-to-${fx.id}`}
-                      label="To"
-                      error={errors[`fx_rates.${idx}.to_currency`]}
-                    >
-                      <Input
+                        label="From"
+                        error={fromErr}
+                      >
+                        <Input
+                          id={`fx-from-${fx.id}`}
+                          placeholder="USD"
+                          value={fx.from_currency}
+                          onChange={(e) => {
+                            const next = [...fxRates];
+                            next[idx] = { ...fx, from_currency: e.target.value };
+                            onFxRatesChange(next);
+                          }}
+                          aria-invalid={Boolean(fromErr)}
+                          aria-describedby={buildDescribedBy(
+                            `fx-from-${fx.id}`,
+                            false,
+                            Boolean(fromErr)
+                          )}
+                        />
+                      </FormField>
+                      <FormField
                         id={`fx-to-${fx.id}`}
-                        placeholder="INR"
-                        value={fx.to_currency}
-                        onChange={(e) => {
-                          const next = [...fxRates];
-                          next[idx] = { ...fx, to_currency: e.target.value };
-                          onFxRatesChange(next);
-                        }}
-                      />
-                    </FormField>
-                    <FormField
-                      id={`fx-rate-${fx.id}`}
-                      label="Rate"
-                      error={errors[`fx_rates.${idx}.rate`]}
-                    >
-                      <Input
+                        label="To"
+                        error={toErr}
+                      >
+                        <Input
+                          id={`fx-to-${fx.id}`}
+                          placeholder="INR"
+                          value={fx.to_currency}
+                          onChange={(e) => {
+                            const next = [...fxRates];
+                            next[idx] = { ...fx, to_currency: e.target.value };
+                            onFxRatesChange(next);
+                          }}
+                          aria-invalid={Boolean(toErr)}
+                          aria-describedby={buildDescribedBy(
+                            `fx-to-${fx.id}`,
+                            false,
+                            Boolean(toErr)
+                          )}
+                        />
+                      </FormField>
+                      <FormField
                         id={`fx-rate-${fx.id}`}
-                        type="number"
-                        step="any"
-                        min={0}
-                        placeholder="84.5"
-                        value={fx.rate}
-                        onChange={(e) => {
-                          const next = [...fxRates];
-                          next[idx] = { ...fx, rate: e.target.value };
-                          onFxRatesChange(next);
-                        }}
-                      />
-                    </FormField>
-                    <FormField
-                      id={`fx-source-${fx.id}`}
-                      label="Source"
-                      error={errors[`fx_rates.${idx}.source`]}
-                    >
-                      <Input
+                        label="Rate"
+                        error={rateErr}
+                      >
+                        <Input
+                          id={`fx-rate-${fx.id}`}
+                          type="number"
+                          step="any"
+                          min={0}
+                          placeholder="84.5"
+                          value={fx.rate}
+                          onChange={(e) => {
+                            const next = [...fxRates];
+                            next[idx] = { ...fx, rate: e.target.value };
+                            onFxRatesChange(next);
+                          }}
+                          aria-invalid={Boolean(rateErr)}
+                          aria-describedby={buildDescribedBy(
+                            `fx-rate-${fx.id}`,
+                            false,
+                            Boolean(rateErr)
+                          )}
+                        />
+                      </FormField>
+                      <FormField
                         id={`fx-source-${fx.id}`}
-                        placeholder="RBI / ECB reference"
-                        value={fx.source}
-                        onChange={(e) => {
-                          const next = [...fxRates];
-                          next[idx] = { ...fx, source: e.target.value };
-                          onFxRatesChange(next);
-                        }}
-                      />
-                    </FormField>
-                    <FormField
-                      id={`fx-ts-${fx.id}`}
-                      label="As-of ISO Date"
-                      error={errors[`fx_rates.${idx}.as_of_timestamp`]}
-                    >
-                      <Input
+                        label="Source"
+                        error={sourceErr}
+                      >
+                        <Input
+                          id={`fx-source-${fx.id}`}
+                          placeholder="RBI / ECB reference"
+                          value={fx.source}
+                          onChange={(e) => {
+                            const next = [...fxRates];
+                            next[idx] = { ...fx, source: e.target.value };
+                            onFxRatesChange(next);
+                          }}
+                          aria-invalid={Boolean(sourceErr)}
+                          aria-describedby={buildDescribedBy(
+                            `fx-source-${fx.id}`,
+                            false,
+                            Boolean(sourceErr)
+                          )}
+                        />
+                      </FormField>
+                      <FormField
                         id={`fx-ts-${fx.id}`}
-                        placeholder="2026-11-28T00:00:00Z"
-                        value={fx.as_of_timestamp}
-                        onChange={(e) => {
-                          const next = [...fxRates];
-                          next[idx] = { ...fx, as_of_timestamp: e.target.value };
-                          onFxRatesChange(next);
-                        }}
-                      />
-                    </FormField>
-                    <Button
-                      type="button"
-                      variant="outline"
-                      size="sm"
-                      onClick={() =>
-                        onFxRatesChange(fxRates.filter((_, i) => i !== idx))
-                      }
-                      aria-label={`Remove FX rate row ${idx + 1}`}
-                    >
-                      <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
-                      Remove
-                    </Button>
-                  </div>
-                ))}
+                        label="As-of ISO Date"
+                        error={tsErr}
+                      >
+                        <Input
+                          id={`fx-ts-${fx.id}`}
+                          placeholder="2026-11-28T00:00:00Z"
+                          value={fx.as_of_timestamp}
+                          onChange={(e) => {
+                            const next = [...fxRates];
+                            next[idx] = { ...fx, as_of_timestamp: e.target.value };
+                            onFxRatesChange(next);
+                          }}
+                          aria-invalid={Boolean(tsErr)}
+                          aria-describedby={buildDescribedBy(
+                            `fx-ts-${fx.id}`,
+                            false,
+                            Boolean(tsErr)
+                          )}
+                        />
+                      </FormField>
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="sm"
+                        onClick={() =>
+                          onFxRatesChange(fxRates.filter((_, i) => i !== idx))
+                        }
+                        aria-label={`Remove FX rate row ${idx + 1}`}
+                      >
+                        <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+                        Remove
+                      </Button>
+                    </div>
+                  );
+                })}
               </div>
 
               {/* Confirmed Seat Quantities (when published products exist) */}
@@ -472,93 +509,151 @@ export function BudgetConstraintsForm({
                     </Button>
                   </div>
 
-                  {quantityContexts.map((qc, idx) => (
-                    <div
-                      key={qc.id}
-                      className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2 items-end rounded-md border border-border bg-surface p-3"
-                    >
-                      <FormField id={`qc-slug-${qc.id}`} label="Catalogue Product">
-                        <NativeSelect
-                          id={`qc-slug-${qc.id}`}
-                          value={qc.product_slug}
-                          onChange={(e) => {
-                            const next = [...quantityContexts];
-                            next[idx] = { ...qc, product_slug: e.target.value };
-                            onQuantityContextsChange(next);
-                          }}
-                        >
-                          {publishedProducts.map((p) => (
-                            <option key={p.slug} value={p.slug}>
-                              {p.name} ({p.slug})
-                            </option>
-                          ))}
-                        </NativeSelect>
-                      </FormField>
-                      <FormField id={`qc-seats-${qc.id}`} label="Confirmed Seats">
-                        <Input
-                          id={`qc-seats-${qc.id}`}
-                          type="number"
-                          min={1}
-                          step={1}
-                          value={qc.confirmed_seats}
-                          onChange={(e) => {
-                            const next = [...quantityContexts];
-                            next[idx] = { ...qc, confirmed_seats: e.target.value };
-                            onQuantityContextsChange(next);
-                          }}
-                        />
-                      </FormField>
-                      <FormField id={`qc-users-${qc.id}`} label="Confirmed Users">
-                        <Input
-                          id={`qc-users-${qc.id}`}
-                          type="number"
-                          min={1}
-                          step={1}
-                          value={qc.confirmed_users}
-                          onChange={(e) => {
-                            const next = [...quantityContexts];
-                            next[idx] = { ...qc, confirmed_users: e.target.value };
-                            onQuantityContextsChange(next);
-                          }}
-                        />
-                      </FormField>
-                      <FormField id={`qc-acct-${qc.id}`} label="Account Total Confirmed">
-                        <NativeSelect
-                          id={`qc-acct-${qc.id}`}
-                          value={qc.is_account_total_confirmed}
-                          onChange={(e) => {
-                            const next = [...quantityContexts];
-                            next[idx] = {
-                              ...qc,
-                              is_account_total_confirmed: e.target.value as
-                                | ''
-                                | 'true'
-                                | 'false',
-                            };
-                            onQuantityContextsChange(next);
-                          }}
-                        >
-                          <option value="">Unspecified</option>
-                          <option value="true">Confirmed</option>
-                          <option value="false">Not confirmed</option>
-                        </NativeSelect>
-                      </FormField>
-                      <Button
-                        type="button"
-                        variant="outline"
-                        size="sm"
-                        onClick={() =>
-                          onQuantityContextsChange(
-                            quantityContexts.filter((_, i) => i !== idx)
-                          )
-                        }
-                        aria-label={`Remove quantity override ${idx + 1}`}
+                  {quantityContexts.map((qc, idx) => {
+                    const rawSlug = qc.product_slug.trim();
+                    const slugErr =
+                      errors[`quantity_context_by_slug.${idx}`] ??
+                      (rawSlug ? errors[`quantity_context_by_slug.${rawSlug}`] : undefined);
+                    const seatsErr = rawSlug
+                      ? errors[`quantity_context_by_slug.${rawSlug}.confirmed_seats`]
+                      : undefined;
+                    const usersErr = rawSlug
+                      ? errors[`quantity_context_by_slug.${rawSlug}.confirmed_users`]
+                      : undefined;
+                    const acctErr = rawSlug
+                      ? errors[
+                          `quantity_context_by_slug.${rawSlug}.is_account_total_confirmed`
+                        ]
+                      : undefined;
+
+                    return (
+                      <div
+                        key={qc.id}
+                        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2 items-end rounded-md border border-border bg-surface p-3"
                       >
-                        <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
-                        Remove
-                      </Button>
-                    </div>
-                  ))}
+                        <FormField
+                          id={`qc-slug-${qc.id}`}
+                          label="Catalogue Product"
+                          error={slugErr}
+                        >
+                          <NativeSelect
+                            id={`qc-slug-${qc.id}`}
+                            value={qc.product_slug}
+                            onChange={(e) => {
+                              const next = [...quantityContexts];
+                              next[idx] = { ...qc, product_slug: e.target.value };
+                              onQuantityContextsChange(next);
+                            }}
+                            aria-invalid={Boolean(slugErr)}
+                            aria-describedby={buildDescribedBy(
+                              `qc-slug-${qc.id}`,
+                              false,
+                              Boolean(slugErr)
+                            )}
+                          >
+                            {publishedProducts.map((p) => (
+                              <option key={p.slug} value={p.slug}>
+                                {p.name} ({p.slug})
+                              </option>
+                            ))}
+                          </NativeSelect>
+                        </FormField>
+                        <FormField
+                          id={`qc-seats-${qc.id}`}
+                          label="Confirmed Seats"
+                          error={seatsErr}
+                        >
+                          <Input
+                            id={`qc-seats-${qc.id}`}
+                            type="number"
+                            min={1}
+                            step={1}
+                            value={qc.confirmed_seats}
+                            onChange={(e) => {
+                              const next = [...quantityContexts];
+                              next[idx] = { ...qc, confirmed_seats: e.target.value };
+                              onQuantityContextsChange(next);
+                            }}
+                            aria-invalid={Boolean(seatsErr)}
+                            aria-describedby={buildDescribedBy(
+                              `qc-seats-${qc.id}`,
+                              false,
+                              Boolean(seatsErr)
+                            )}
+                          />
+                        </FormField>
+                        <FormField
+                          id={`qc-users-${qc.id}`}
+                          label="Confirmed Users"
+                          error={usersErr}
+                        >
+                          <Input
+                            id={`qc-users-${qc.id}`}
+                            type="number"
+                            min={1}
+                            step={1}
+                            value={qc.confirmed_users}
+                            onChange={(e) => {
+                              const next = [...quantityContexts];
+                              next[idx] = { ...qc, confirmed_users: e.target.value };
+                              onQuantityContextsChange(next);
+                            }}
+                            aria-invalid={Boolean(usersErr)}
+                            aria-describedby={buildDescribedBy(
+                              `qc-users-${qc.id}`,
+                              false,
+                              Boolean(usersErr)
+                            )}
+                          />
+                        </FormField>
+                        <FormField
+                          id={`qc-acct-${qc.id}`}
+                          label="Account Total Confirmed"
+                          error={acctErr}
+                        >
+                          <NativeSelect
+                            id={`qc-acct-${qc.id}`}
+                            value={qc.is_account_total_confirmed}
+                            onChange={(e) => {
+                              const next = [...quantityContexts];
+                              next[idx] = {
+                                ...qc,
+                                is_account_total_confirmed: e.target.value as
+                                  | ''
+                                  | 'true'
+                                  | 'false',
+                              };
+                              onQuantityContextsChange(next);
+                            }}
+                            aria-invalid={Boolean(acctErr)}
+                            aria-describedby={buildDescribedBy(
+                              `qc-acct-${qc.id}`,
+                              false,
+                              Boolean(acctErr)
+                            )}
+                          >
+                            <option value="">Unspecified</option>
+                            <option value="true">Confirmed</option>
+                            <option value="false">Not confirmed</option>
+                          </NativeSelect>
+                        </FormField>
+                        <Button
+                          type="button"
+                          variant="outline"
+                          size="sm"
+                          onClick={() =>
+                            onQuantityContextsChange(
+                              quantityContexts.filter((_, i) => i !== idx)
+                            )
+                          }
+                          aria-label={`Remove quantity override ${idx + 1}`}
+                        >
+                          <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+                          Remove
+                        </Button>
+                      </div>
+                    );
+                  })}
                 </div>
               )}
 
@@ -584,75 +679,100 @@ export function BudgetConstraintsForm({
                   </Button>
                 </div>
 
-                {explicitDependencies.map((dep, idx) => (
-                  <div
-                    key={dep.id}
-                    className="grid grid-cols-1 md:grid-cols-4 gap-2 items-end rounded-md border border-border bg-surface p-3"
-                  >
-                    <FormField
-                      id={`dep-pre-${dep.id}`}
-                      label="Prerequisite Action ID"
-                      error={errors[`explicit_dependencies.${idx}.prerequisite_action_id`]}
+                {explicitDependencies.map((dep, idx) => {
+                  const preErr =
+                    errors[`explicit_dependencies.${idx}.prerequisite_action_id`];
+                  const postErr =
+                    errors[`explicit_dependencies.${idx}.dependent_action_id`];
+                  const reasonErr = errors[`explicit_dependencies.${idx}.reason`];
+                  return (
+                    <div
+                      key={dep.id}
+                      className="grid grid-cols-1 md:grid-cols-4 gap-2 items-end rounded-md border border-border bg-surface p-3"
                     >
-                      <Input
+                      <FormField
                         id={`dep-pre-${dep.id}`}
-                        placeholder="e.g., act-crm-keep"
-                        value={dep.prerequisite_action_id}
-                        onChange={(e) => {
-                          const next = [...explicitDependencies];
-                          next[idx] = { ...dep, prerequisite_action_id: e.target.value };
-                          onExplicitDependenciesChange(next);
-                        }}
-                      />
-                    </FormField>
-                    <FormField
-                      id={`dep-post-${dep.id}`}
-                      label="Dependent Action ID"
-                      error={errors[`explicit_dependencies.${idx}.dependent_action_id`]}
-                    >
-                      <Input
+                        label="Prerequisite Action ID"
+                        error={preErr}
+                      >
+                        <Input
+                          id={`dep-pre-${dep.id}`}
+                          placeholder="e.g., act-crm-keep"
+                          value={dep.prerequisite_action_id}
+                          onChange={(e) => {
+                            const next = [...explicitDependencies];
+                            next[idx] = { ...dep, prerequisite_action_id: e.target.value };
+                            onExplicitDependenciesChange(next);
+                          }}
+                          aria-invalid={Boolean(preErr)}
+                          aria-describedby={buildDescribedBy(
+                            `dep-pre-${dep.id}`,
+                            false,
+                            Boolean(preErr)
+                          )}
+                        />
+                      </FormField>
+                      <FormField
                         id={`dep-post-${dep.id}`}
-                        placeholder="e.g., act-outbound-setup"
-                        value={dep.dependent_action_id}
-                        onChange={(e) => {
-                          const next = [...explicitDependencies];
-                          next[idx] = { ...dep, dependent_action_id: e.target.value };
-                          onExplicitDependenciesChange(next);
-                        }}
-                      />
-                    </FormField>
-                    <FormField
-                      id={`dep-reason-${dep.id}`}
-                      label="Reason"
-                      error={errors[`explicit_dependencies.${idx}.reason`]}
-                    >
-                      <Input
+                        label="Dependent Action ID"
+                        error={postErr}
+                      >
+                        <Input
+                          id={`dep-post-${dep.id}`}
+                          placeholder="e.g., act-outbound-setup"
+                          value={dep.dependent_action_id}
+                          onChange={(e) => {
+                            const next = [...explicitDependencies];
+                            next[idx] = { ...dep, dependent_action_id: e.target.value };
+                            onExplicitDependenciesChange(next);
+                          }}
+                          aria-invalid={Boolean(postErr)}
+                          aria-describedby={buildDescribedBy(
+                            `dep-post-${dep.id}`,
+                            false,
+                            Boolean(postErr)
+                          )}
+                        />
+                      </FormField>
+                      <FormField
                         id={`dep-reason-${dep.id}`}
-                        placeholder="CRM schema must be live first"
-                        value={dep.reason}
-                        onChange={(e) => {
-                          const next = [...explicitDependencies];
-                          next[idx] = { ...dep, reason: e.target.value };
-                          onExplicitDependenciesChange(next);
-                        }}
-                      />
-                    </FormField>
-                    <Button
-                      type="button"
-                      variant="outline"
-                      size="sm"
-                      onClick={() =>
-                        onExplicitDependenciesChange(
-                          explicitDependencies.filter((_, i) => i !== idx)
-                        )
-                      }
-                      aria-label={`Remove dependency constraint ${idx + 1}`}
-                    >
-                      <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
-                      Remove
-                    </Button>
-                  </div>
-                ))}
+                        label="Reason"
+                        error={reasonErr}
+                      >
+                        <Input
+                          id={`dep-reason-${dep.id}`}
+                          placeholder="CRM schema must be live first"
+                          value={dep.reason}
+                          onChange={(e) => {
+                            const next = [...explicitDependencies];
+                            next[idx] = { ...dep, reason: e.target.value };
+                            onExplicitDependenciesChange(next);
+                          }}
+                          aria-invalid={Boolean(reasonErr)}
+                          aria-describedby={buildDescribedBy(
+                            `dep-reason-${dep.id}`,
+                            false,
+                            Boolean(reasonErr)
+                          )}
+                        />
+                      </FormField>
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="sm"
+                        onClick={() =>
+                          onExplicitDependenciesChange(
+                            explicitDependencies.filter((_, i) => i !== idx)
+                          )
+                        }
+                        aria-label={`Remove dependency constraint ${idx + 1}`}
+                      >
+                        <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+                        Remove
+                      </Button>
+                    </div>
+                  );
+                })}
               </div>
             </div>
           )}
