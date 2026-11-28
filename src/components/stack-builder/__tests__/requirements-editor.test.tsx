@@ -230,7 +230,8 @@ describe('Phase 4.5 WP2B Unit 3: RequirementsEditor Component', () => {
     );
 
     const mechGroup = screen.getByRole('group', { name: /Acceptable Mechanisms/i });
-    expect(mechGroup.getAttribute('aria-invalid')).toBe('true');
+    const firstMechCheckbox = mechGroup.querySelector('input[type="checkbox"]') as HTMLInputElement;
+    expect(firstMechCheckbox.getAttribute('aria-invalid')).toBe('true');
     expect(document.getElementById(mechGroup.getAttribute('aria-describedby')!)?.textContent).toBe(
       'Select at least one acceptable integration mechanism'
     );

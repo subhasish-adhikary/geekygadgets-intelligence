@@ -544,7 +544,6 @@ export function RequirementsEditor({
                   <div
                     role="group"
                     aria-labelledby={`req-int-mechs-label-${req.id}`}
-                    aria-invalid={mechError ? true : undefined}
                     aria-describedby={mechError ? `req-int-mechs-${req.id}-error` : undefined}
                     className="flex flex-wrap gap-3"
                   >
@@ -561,6 +560,7 @@ export function RequirementsEditor({
                           <input
                             type="checkbox"
                             checked={checked}
+                            aria-invalid={Boolean(mechError)}
                             onChange={(e) => {
                               const prev =
                                 req.required_integration?.acceptable_mechanisms ?? [];
@@ -807,7 +807,6 @@ export function RequirementsEditor({
                       <div
                         role="group"
                         aria-labelledby="new-req-mechs-label"
-                        aria-invalid={customErrors.mechanisms ? true : undefined}
                         aria-describedby={
                           customErrors.mechanisms ? 'new-req-mechs-error' : undefined
                         }
@@ -821,6 +820,7 @@ export function RequirementsEditor({
                             <input
                               type="checkbox"
                               checked={customMechanisms.includes(mech.value)}
+                              aria-invalid={Boolean(customErrors.mechanisms)}
                               onChange={(e) =>
                                 setCustomMechanisms((prev) =>
                                   e.target.checked
