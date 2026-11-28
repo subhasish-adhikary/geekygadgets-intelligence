@@ -1,3 +1,6 @@
+/**
+ * @vitest-environment node
+ */
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -551,10 +554,11 @@ describe('Security Acceptance Gate 6: Production Artifact Scanner Tests', () => 
         fileName,
       });
 
-      const zonePath =
-        fileName === 'requirement-presets.ts'
-          ? `static/chunks/${fileName.replace(/\.ts$/, '.js')}`
-          : `server/chunks/${fileName.replace(/\.ts$/, '.js')}`;
+      const isBrowserSafeModule =
+        fileName === 'requirement-presets.ts' || fileName === 'client-contract.ts';
+      const zonePath = isBrowserSafeModule
+        ? `static/chunks/${fileName.replace(/\.ts$/, '.js')}`
+        : `server/chunks/${fileName.replace(/\.ts$/, '.js')}`;
 
       writeArtifact(tempScanDir, zonePath, transpiled.outputText);
     }
@@ -677,7 +681,7 @@ describe('Security Acceptance Gate 6: Production Artifact Scanner Tests', () => 
 
     const violations = scanDirectoryRecursively(tempScanDir, [], tempScanDir, {
       loadTypeScriptCompiler: () => null,
-    } as never);
+    });
     expect(
       violations.some(
         (v) => v.file.includes('turbopack-valid-ts.js.map') && v.token === '"notes"'

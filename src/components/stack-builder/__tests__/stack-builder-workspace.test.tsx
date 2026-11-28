@@ -1,48 +1,59 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import * as React from 'react';
 import { POST as auditRoutePost } from '@/app/api/stack-builder/audit/route';
 import { StackBuilderWorkspace } from '../stack-builder-workspace';
 
 function fillRequiredInputs() {
-  fireEvent.change(screen.getByLabelText(/Business Model/i), {
+  const ctxFieldset = screen.getByRole('group', {
+    name: /Company and Go-To-Market Context/i,
+  });
+  const budgetFieldset = screen.getByRole('group', {
+    name: /Budget and Commercial Constraints/i,
+  });
+
+  // Fill budget and context fields before selecting GTM motion so label queries don't scan generated preset cards repeatedly
+  const ctxQueries = within(ctxFieldset);
+  const budgetQueries = within(budgetFieldset);
+
+  fireEvent.change(ctxQueries.getByLabelText(/Business Model/i), {
     target: { value: 'b2b_saas' },
   });
-  fireEvent.change(screen.getByLabelText(/Industry \/ Vertical/i), {
+  fireEvent.change(ctxQueries.getByLabelText(/Industry \/ Vertical/i), {
     target: { value: 'Fintech SaaS' },
   });
-  fireEvent.change(screen.getByLabelText(/Company Stage/i), {
+  fireEvent.change(ctxQueries.getByLabelText(/Company Stage/i), {
     target: { value: 'seed' },
   });
-  fireEvent.change(screen.getByLabelText(/Total Company Size/i), {
+  fireEvent.change(ctxQueries.getByLabelText(/Total Company Size/i), {
     target: { value: '11_50' },
   });
-  fireEvent.change(screen.getByLabelText(/GTM Team Size/i), {
+  fireEvent.change(ctxQueries.getByLabelText(/GTM Team Size/i), {
     target: { value: '8' },
   });
-  fireEvent.change(screen.getByLabelText(/Primary Target Geography/i), {
+  fireEvent.change(ctxQueries.getByLabelText(/Primary Target Geography/i), {
     target: { value: 'hybrid_india_global' },
   });
-  fireEvent.change(screen.getByLabelText(/Primary GTM Motion/i), {
-    target: { value: 'outbound' },
-  });
-  fireEvent.change(screen.getByLabelText(/Max Recurring Monthly Budget/i), {
+  fireEvent.change(budgetQueries.getByLabelText(/Max Recurring Monthly Budget/i), {
     target: { value: '1000' },
   });
-  fireEvent.change(screen.getByLabelText(/Budget Currency/i), {
+  fireEvent.change(budgetQueries.getByLabelText(/Budget Currency/i), {
     target: { value: 'USD' },
   });
-  fireEvent.change(screen.getByLabelText(/Tax Treatment/i), {
+  fireEvent.change(budgetQueries.getByLabelText(/Tax Treatment/i), {
     target: { value: 'false' },
   });
-  fireEvent.change(screen.getByLabelText(/Billing Preference/i), {
+  fireEvent.change(budgetQueries.getByLabelText(/Billing Preference/i), {
     target: { value: 'monthly' },
   });
-  fireEvent.change(screen.getByLabelText(/Max Acceptable Commitment/i), {
+  fireEvent.change(budgetQueries.getByLabelText(/Max Acceptable Commitment/i), {
     target: { value: 'annual' },
   });
-  fireEvent.change(screen.getByLabelText(/Budget Flexibility/i), {
+  fireEvent.change(budgetQueries.getByLabelText(/Budget Flexibility/i), {
     target: { value: 'strict' },
+  });
+  fireEvent.change(ctxQueries.getByLabelText(/Primary GTM Motion/i), {
+    target: { value: 'outbound' },
   });
 }
 
@@ -122,7 +133,7 @@ describe('Phase 4.5 WP2B Unit 5: StackBuilderWorkspace Client/API Integration', 
     expect(
       screen.queryByRole('heading', { name: /Audit Results & Optimization Roadmap/i })
     ).toBeNull();
-  });
+  }, 15000); // Full workspace UI + unmocked POST route handler + 4-stage engine integration
 
   it('prevents duplicate submissions while in flight and handles sanitized server 500 errors safely', async () => {
     let resolveFetch!: (val: Response) => void;

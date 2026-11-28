@@ -1,3 +1,6 @@
+/**
+ * @vitest-environment node
+ */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import * as catalogue from '@/lib/data/catalogue';
 import * as deterministicAudit from '@/lib/stack-builder/deterministic-audit-engine';

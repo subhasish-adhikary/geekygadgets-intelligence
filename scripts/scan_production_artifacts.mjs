@@ -1062,12 +1062,17 @@ function validateAllNotesInServerJs(content) {
 // =============================================================================
 
 /**
+ * @typedef {{ loadTypeScriptCompiler?: (() => unknown) | undefined }} ScanArtifactOptions
+ */
+
+/**
  * Recursively scans directory for forbidden tokens, property keys, research IDs,
  * or unreadable files.
  *
  * @param {string} dir - Directory to scan
  * @param {Array<{ file: string, token: string, error?: string }>} [violations]
  * @param {string} [scanRoot] - Root directory for relative path zone classification
+ * @param {ScanArtifactOptions} [options] - Optional scanner dependencies/hooks
  * @returns {Array<{ file: string, token: string, error?: string }>}
  */
 export function scanDirectoryRecursively(
