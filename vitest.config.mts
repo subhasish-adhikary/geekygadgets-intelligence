@@ -11,6 +11,8 @@ export default defineConfig({
   },
   test: {
     globals: true,
+    // Limit worker fan-out so parallel jsdom/TypeScript compilation doesn't starve workers into 5000ms timeouts on multi-core hosts
+    maxWorkers: 4,
     projects: [
       {
         extends: true,

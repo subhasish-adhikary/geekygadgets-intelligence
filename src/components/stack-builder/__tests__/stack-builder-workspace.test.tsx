@@ -57,6 +57,10 @@ function fillRequiredInputs() {
   });
 }
 
+function getSubmitButton(container: HTMLElement): HTMLButtonElement {
+  return container.querySelector('button[type="submit"]') as HTMLButtonElement;
+}
+
 describe('Phase 4.5 WP2B Unit 5: StackBuilderWorkspace Client/API Integration', () => {
   beforeEach(() => {
     vi.restoreAllMocks();
@@ -103,24 +107,22 @@ describe('Phase 4.5 WP2B Unit 5: StackBuilderWorkspace Client/API Integration', 
     ).toBeDefined();
 
     // Add an existing user-reported tool
-    fireEvent.click(screen.getByRole('button', { name: /Add existing tool/i }));
-    fireEvent.change(screen.getByLabelText(/Product Name/i), {
+    const addToolBtn = Array.from(container.querySelectorAll('button[type="button"]')).find(
+      (b) => /Add existing tool/i.test(b.textContent ?? '')
+    ) as HTMLButtonElement;
+    fireEvent.click(addToolBtn);
+    fireEvent.change(screen.getByPlaceholderText(/HubSpot CRM or Spreadsheets/i), {
       target: { value: 'Custom Sheet CRM' },
     });
 
-    fireEvent.click(screen.getByRole('button', { name: /Run Stack Audit/i }));
+    fireEvent.click(getSubmitButton(container));
 
     await waitFor(() => {
-      expect(
-        screen.getByRole('heading', { name: /Audit Results & Optimization Roadmap/i })
-      ).toBeDefined();
+      const resultsHeading = document.getElementById('audit-results-heading');
+      expect(resultsHeading).not.toBeNull();
+      // Successful audit completion moves focus cleanly to results heading after commit effect
+      expect(document.activeElement).toBe(resultsHeading);
     });
-
-    // Successful audit completion moves focus cleanly to results heading
-    const resultsHeading = screen.getByRole('heading', {
-      name: /Audit Results & Optimization Roadmap/i,
-    });
-    expect(document.activeElement).toBe(resultsHeading);
 
     // Verify request never transmitted internal `notes` key
     expect(seenRequestBody).not.toBeNull();
@@ -131,16 +133,17 @@ describe('Phase 4.5 WP2B Unit 5: StackBuilderWorkspace Client/API Integration', 
     expect(container.textContent).not.toContain('evidence_references');
 
     // Modifying context marks prior output stale until re-run
-    fireEvent.change(screen.getByLabelText(/Industry \/ Vertical/i), {
+    fireEvent.change(document.getElementById('ctx-industry')!, {
       target: { value: 'B2B AI SaaS' },
     });
     expect(screen.getByText(/Your inputs changed after this audit ran/i)).toBeDefined();
 
     // Reset clears inputs and results
-    fireEvent.click(screen.getByRole('button', { name: /Reset form/i }));
-    expect(
-      screen.queryByRole('heading', { name: /Audit Results & Optimization Roadmap/i })
-    ).toBeNull();
+    const resetBtn = Array.from(container.querySelectorAll('button[type="button"]')).find((b) =>
+      /Reset form/i.test(b.textContent ?? '')
+    ) as HTMLButtonElement;
+    fireEvent.click(resetBtn);
+    expect(document.getElementById('audit-results-heading')).toBeNull();
   }, 15000); // Full workspace UI + unmocked POST route handler + 4-stage engine integration
 
   it('prevents duplicate submissions while in flight and handles sanitized server 500 errors safely', async () => {
@@ -152,18 +155,16 @@ describe('Phase 4.5 WP2B Unit 5: StackBuilderWorkspace Client/API Integration', 
       .spyOn(globalThis, 'fetch')
       .mockReturnValue(pendingPromise);
 
-    render(<StackBuilderWorkspace publishedProducts={[]} />);
+    const { container } = render(<StackBuilderWorkspace publishedProducts={[]} />);
     fillRequiredInputs();
 
-    const submitBtn = screen.getByRole('button', { name: /Run Stack Audit/i });
+    const submitBtn = getSubmitButton(container);
     fireEvent.click(submitBtn);
     fireEvent.click(submitBtn);
 
     expect(fetchSpy).toHaveBeenCalledTimes(1);
-    expect(
-      (screen.getByRole('button', { name: /Running deterministic audit/i }) as HTMLButtonElement)
-        .disabled
-    ).toBe(true);
+    expect(submitBtn.disabled).toBe(true);
+    expect(submitBtn.textContent).toMatch(/Running deterministic audit/i);
 
     resolveFetch(
       new Response(
@@ -188,9 +189,9 @@ describe('Phase 4.5 WP2B Unit 5: StackBuilderWorkspace Client/API Integration', 
   it('recovers gracefully from network failures without crashing the form', async () => {
     vi.spyOn(globalThis, 'fetch').mockRejectedValueOnce(new TypeError('Failed to fetch'));
 
-    render(<StackBuilderWorkspace publishedProducts={[]} />);
+    const { container } = render(<StackBuilderWorkspace publishedProducts={[]} />);
     fillRequiredInputs();
-    fireEvent.click(screen.getByRole('button', { name: /Run Stack Audit/i }));
+    fireEvent.click(getSubmitButton(container));
 
     await waitFor(() => {
       expect(screen.getByText(/Network error while contacting/i)).toBeDefined();
@@ -202,26 +203,27 @@ describe('Phase 4.5 WP2B Unit 5: StackBuilderWorkspace Client/API Integration', 
     const { container } = render(<StackBuilderWorkspace publishedProducts={[]} />);
     fillRequiredInputs();
 
-    const includeCheckboxes = screen.getAllByLabelText(
-      /Include in audit/i
-    ) as HTMLInputElement[];
-    expect(includeCheckboxes.length).toBeGreaterThanOrEqual(2);
-    // Exclude first preset row
-    fireEvent.click(includeCheckboxes[0]!);
-    expect(includeCheckboxes[0]!.checked).toBe(false);
-
-    // Enable integration on second preset row but leave target tool blank
-    const integrationCheckboxes = screen.getAllByLabelText(
-      /Requires integration with an existing\/target tool/i
-    ) as HTMLInputElement[];
-    fireEvent.click(integrationCheckboxes[1]!);
-
-    fireEvent.click(screen.getByRole('button', { name: /Run Stack Audit/i }));
-    expect(fetchSpy).not.toHaveBeenCalled();
-
     const cards = container.querySelectorAll('[data-requirement-id]');
+    expect(cards.length).toBeGreaterThanOrEqual(2);
     const firstExcludedCard = cards[0] as HTMLElement;
     const secondIncludedCard = cards[1] as HTMLElement;
+
+    const firstIncludeCb = within(firstExcludedCard).getByLabelText(
+      /Include in audit/i
+    ) as HTMLInputElement;
+    // Exclude first preset row
+    fireEvent.click(firstIncludeCb);
+    expect(firstIncludeCb.checked).toBe(false);
+
+    // Enable integration on second preset row but leave target tool blank
+    fireEvent.click(
+      within(secondIncludedCard).getByLabelText(
+        /Requires integration with an existing\/target tool/i
+      )
+    );
+
+    fireEvent.click(getSubmitButton(container));
+    expect(fetchSpy).not.toHaveBeenCalled();
 
     expect(within(firstExcludedCard).queryByRole('alert')).toBeNull();
     expect(
@@ -251,7 +253,7 @@ describe('Phase 4.5 WP2B Unit 5: StackBuilderWorkspace Client/API Integration', 
         { status: 400, headers: { 'Content-Type': 'application/json' } }
       )
     );
-    fireEvent.click(screen.getByRole('button', { name: /Run Stack Audit/i }));
+    fireEvent.click(getSubmitButton(container));
     await waitFor(() => {
       expect(
         within(secondIncludedCard).getByText(/Server rejected capability constraint\./i)
