@@ -4,7 +4,7 @@
 
 **Planning baseline:** 10 November 2026  
 **Validation window:** 11 November 2026 – 8 February 2027  
-Dates are planning targets, not delivery guarantees.
+Dates are planning targets, not delivery guarantees. The accelerated Public Beta plan below supersedes earlier phase target dates for near-term execution.
 
 ## Phase 0: Greenfield application foundation
 **Target:** 11–18 November
@@ -122,6 +122,45 @@ Dates are planning targets, not delivery guarantees.
 - [ ] Verify TLS, redirects, canonical tags, sitemap, robots, analytics, forms, and error handling.
 - [ ] Monitor traffic, indexing, uptime, and logs.
 - [ ] Retire WordPress hosting only after a stable cutover and agreed rollback window.
+
+## Accelerated Public Beta Plan (supersedes the earlier phase target dates)
+
+**Public Beta target:** 28 December 2026  
+**Planning baseline:** 29 November 2026  
+**Delivery window:** 29 days. This is an aggressive target, not a delivery guarantee.
+
+This plan reprioritizes the remaining work around a usable, safe public beta. It does not waive the existing evidence, publication-rights, privacy, security, accessibility, or release-approval requirements. The original phase targets above remain as historical planning context; the sequence below is the active schedule.
+
+| Window | Priority | Required outcome |
+|---|---|---|
+| 29 Nov–2 Dec | Stack Builder acceptance | Validate merged WP2B in the integrated application; complete end-to-end acceptance of context input, audit API, recommendations, and roadmap output; resolve launch-blocking defects. |
+| 3–8 Dec | Data and publication readiness | Reconcile the product universe and source evidence; approve only records/fields that pass explicit publication governance; verify pricing dates and source references. Empty catalogue remains acceptable until records qualify. |
+| 9–14 Dec | Core beta journeys | Complete the minimum viable discovery and product-evaluation journeys. Reassess Phase 3E comparison scope against time; defer it if it risks core journey quality. |
+| 15–19 Dec | Workflow proof | Deliver 1–2 evidence-backed, tested workflow blueprints if product-plan verification supports them. Defer the remaining blueprints. |
+| 20–23 Dec | Release validation | Complete responsive and accessibility QA, security/artifact scans, regression tests, performance checks, and a small controlled user-acceptance round. |
+| 24–27 Dec | Release candidate | Freeze scope, resolve launch blockers, verify production configuration and rollback procedure, and obtain explicit release approval. |
+| **28 Dec** | **Public Beta** | **Make the approved beta available on the existing Vercel-hosted URL.** |
+
+### Public Beta acceptance criteria
+
+- A visitor can navigate the product and understand its purpose and limitations.
+- Users can complete the Stack Builder journey end to end and receive deterministic, explainable results.
+- Software discovery and product detail pages expose only explicitly approved public records and fields. Zero published products is not a reason to weaken governance.
+- At least one workflow blueprint is published only if its steps, dependencies, product-plan assumptions, and failure modes have been verified. Otherwise the workflow section remains clearly marked as not yet available.
+- Core journeys pass mobile/responsive, keyboard, accessibility, security, and production artifact checks.
+- Privacy remains zero-PII; no unsupported vendor claims, fabricated pricing, or unapproved research evidence is exposed.
+- A production release candidate is reviewed and explicitly approved before release.
+
+### Scope decisions for the accelerated beta
+
+- **Must ship:** stable application shell, Stack Builder, approved software discovery/detail experience, clear empty/limited-data states, essential legal/privacy disclosures, monitoring and rollback readiness.
+- **Conditional:** comparison engine and workflow blueprints. Ship only if their evidence and QA gates pass without threatening the beta date.
+- **Defer:** remaining workflow blueprints, newsletter and broad distribution, affiliate/paid experiments, non-essential research expansion, and other deferred roadmap capabilities.
+- **Domain boundary:** use the existing Vercel-hosted URL for the beta. Connecting `geekygadgets.in`, changing DNS, or retiring WordPress is explicitly out of scope and requires separate approval.
+
+### Operating rule
+
+The date is fixed as the planning target; scope is adjustable. Evidence integrity, publication permissions, privacy, security, and release approval are non-negotiable. If a launch gate fails, narrow the beta or delay release rather than bypass the gate.
 
 ## Deferred
 
