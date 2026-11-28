@@ -52,9 +52,9 @@
 
 ## B. Current Project Snapshot
 
-- **Current `main` Branch SHA:** `843ab63a03c68e0279efc7a822cb9d4e2e987c29` (PR #35: Phase 4.5 WP2A API Route Integration merged)
-- **Last Verified Update:** 28 November 2026 (Phase 4.5 WP2B implemented and remediated on branch `feat/phase-4-5-wp2b-stack-builder-ui`: Vitest Node/jsdom project split + Gate 8 scan caching eliminating 5000ms timeouts, stable requirement-ID error mapping, synchronized preset integration state, consistent ARIA `aria-invalid`/`aria-describedby` wiring, inline `quantity_context_by_slug` errors, post-audit heading focus, WCAG AA `--muted-foreground` contrast `#475569`, formatting/UTC polish, and Gate 6 JSDoc typing; 576/576 Vitest tests across 42 files green repeatedly without global timeout overrides)
-- **Current Phase & Milestone:** Phase 4.5 WP2A API Route Integration Merged (`843ab63`); Phase 4.5 WP2B Stack Builder Client UI Implemented (`feat/phase-4-5-wp2b-stack-builder-ui`, awaiting independent review)
+- **Current `main` Branch SHA:** `f88b0d9800a4820c29007c0fda0d807df74c65b1` (PR #36: Phase 4.5 WP2B Stack Builder UI merged)
+- **Last Verified Update:** 29 November 2026 (PR #36 merged to `main` at `f88b0d9800a4820c29007c0fda0d807df74c65b1`; WP2B is merged. Accelerated Public Beta target set for 28 December 2026. The merged WP2B implementation includes the validation and remediation details recorded below.)
+- **Current Phase & Milestone:** Phase 4.5 WP2B Stack Builder Client UI merged (PR #36, merge commit `f88b0d9`). Current execution focus: integrated Stack Builder acceptance and the accelerated 28 December Public Beta plan.
 - **Status Classification Legend:**
   - `Completed and merged` — Fully implemented, peer-reviewed, CI-passed, and merged into `main`.
   - `Implemented, awaiting review` — Fully coded, tested, CI-passed, and submitted via an open Pull Request.
@@ -87,13 +87,10 @@
   - Phase 4.2–4.4: Deterministic Audit, Pricing, Integration Compatibility, Action Resolution, Roadmap & Explanation Engines — `Completed and merged` (PR #30 `df6a7a0`, PR #31 `1a5c7e1`, PR #33 `cb3dab5`, PR #32 `c296114`)
   - Phase 4.5 WP1: Stack Builder Foundation (WP1A Gate 6 & Gate 8 compatibility, WP1B stateless orchestration adapter, WP1C context-derived requirement presets) — `Completed and merged` (PR #34, merge commit `84ba4cf5c796219bf6bae2744fb44d1587486439`)
   - Phase 4.5 WP2A: Stack Builder API Route Integration (`POST /api/stack-builder/audit`) — `Completed and merged` (PR #35, merge commit `843ab63a03c68e0279efc7a822cb9d4e2e987c29`, CI run `46043537470` passed)
-  - Phase 4.5 WP2B: Stack Builder Client UI, Preset Integration, Accessibility & Bundle/RSC Verification — `In progress` / Local implementation complete on `feat/phase-4-5-wp2b-stack-builder-ui`, awaiting review
+  - Phase 4.5 WP2B: Stack Builder Client UI, Preset Integration, Accessibility & Bundle/RSC Verification — `Completed and merged` (PR #36, merge commit `f88b0d9800a4820c29007c0fda0d807df74c65b1`)
   - Phase 1 Exit Activities (Evidence Map, Practitioner Feedback, Concierge Validation) — `Planned`
   - Phase 2 Batch 4 Manual Profiles (2 conditional candidates: Lemlist, ActiveCampaign) — `Planned` (Pending Steering Committee Approval)
-- **Active Branch & Worktree:**
-  - Branch: `feat/phase-4-5-wp2b-stack-builder-ui` (branched from verified `origin/main` `843ab63a03c68e0279efc7a822cb9d4e2e987c29`)
-  - Worktree Path: `C:\Users\subh9\Downloads\geekygadgets\geekygadgets-intelligence-phase-4-5-wp2b`
-  - Status: `In progress` (WP2B client UI implementation, review-findings remediation, preset wiring, WP2A low-severity hardening, unit/integration tests, production `.next` static/HTML/RSC inspection, and doc reconciliation prepared for re-review; not pushed or merged)
+- **Active Branch & Worktree:** No active implementation branch is recorded in this status update. WP2B branch `feat/phase-4-5-wp2b-stack-builder-ui` was merged through PR #36. Create a fresh dedicated worktree and short-lived branch for the next implementation task.
 - **Latest Verified Local Validation Status (WP2B Worktree):**
   - Base commit on `origin/main`: `843ab63a03c68e0279efc7a822cb9d4e2e987c29` (PR #35 merge commit).
   - TypeScript strict typecheck (`npm run typecheck`): passed (exit code `0`).
@@ -109,10 +106,13 @@
   - Total Universe: 20 + 2 + 7 + 1 = 30 products (100.0%)
   - *Note on Research Pilot:* Mautic, Activepieces, EspoCRM, and Umami are evaluated strictly under a publication-rights pilot; PostHog is an existing member of the 30-product universe. The remaining 4 are not added to the 30-product candidate universe.
 - **Immediate Next Action:**
-  1. Complete independent review of Phase 4.5 WP2B (`feat/phase-4-5-wp2b-stack-builder-ui`); do not push, merge, or deploy until authorized.
-  2. Maintain zero published products in `src/data/catalogue/` (`[]`) and zero clearances in `src/config/catalogue_governance.json` (`clearances: []`).
-  3. Continue enforcement of administrative factual-storage holds on 7 products, 2 conditional candidates in Batch 4, and legal gate on Brevo.
-  4. Enforce critical publication rule: Do not infer publication eligibility from product existence, source access, factual storage permission, or claim verification. The 523 fact evidence records and 38 signal records remain internal-only unless explicit eligibility decisions change through approved governance.
+  1. Run integrated end-to-end acceptance on merged WP2B from the current `main` commit; verify the complete Stack Builder journey and resolve launch-blocking defects.
+  2. Reconcile the public catalogue data and publication governance. Keep zero clearances and empty public datasets until specific records/fields receive explicit approval.
+  3. Define the smallest useful public beta catalogue and core discovery/detail journeys; do not treat the 20/30 internal profile count as publication clearance.
+  4. Scope Phase 3E comparison and Phase 5 workflow work against the 28 December beta schedule. Defer conditional features if they threaten the core journey or evidence quality.
+  5. Complete accessibility, responsive, security/artifact, regression, and production-readiness checks by 23 December; freeze the release candidate by 24 December.
+  6. Obtain explicit user approval before production release on 28 December. Use the existing Vercel-hosted URL; custom-domain/DNS and WordPress changes remain out of scope.
+  7. Enforce the critical publication rule: do not infer publication eligibility from product existence, source access, factual storage permission, or claim verification.
 
 ---
 
@@ -544,7 +544,7 @@ In accordance with [`docs/SOURCE_REGISTER.md`](./SOURCE_REGISTER.md) v1.4.3, all
 
 ---
 
-## K. Mandatory Update Protocol for Every Subsequent Task
+| 29 Nov 2026 | Accelerated Public Beta Schedule | Set 28 December 2026 as the target for a controlled Public Beta; reprioritized remaining work into Stack Builder acceptance, publication/data readiness, core beta journeys, 1–2 conditional workflow blueprints, release validation, and release-candidate freeze. Preserved publication, evidence, privacy, security, and explicit release-approval gates. Existing Vercel URL only; custom-domain/DNS and WordPress changes excluded. | `docs/ROADMAP.md`, `docs/PROJECT_STATUS.md` | Planning update only; implementation and launch gates remain to be verified | — | Documentation change | Proposed | Not deployed | Begin integrated WP2B acceptance and launch-scope triage |\n\n## K. Mandatory Update Protocol for Every Subsequent Task
 
 Whenever a project milestone or task is completed:
 1. **Verify against GitHub:** Inspect actual commits, PR merge status, CI workflow results (`gh run list`), and Vercel deployment status. Never document an unverified claim.
