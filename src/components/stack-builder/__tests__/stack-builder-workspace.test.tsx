@@ -188,4 +188,67 @@ describe('Phase 4.5 WP2B Unit 5: StackBuilderWorkspace Client/API Integration', 
       expect(screen.getByText(/Network error while contacting/i)).toBeDefined();
     });
   });
+
+  it('attributes validation errors to the exact included requirement card when an earlier preset is excluded', async () => {
+    const fetchSpy = vi.spyOn(globalThis, 'fetch');
+    const { container } = render(<StackBuilderWorkspace publishedProducts={[]} />);
+    fillRequiredInputs();
+
+    const includeCheckboxes = screen.getAllByLabelText(
+      /Include in audit/i
+    ) as HTMLInputElement[];
+    expect(includeCheckboxes.length).toBeGreaterThanOrEqual(2);
+    // Exclude first preset row
+    fireEvent.click(includeCheckboxes[0]!);
+    expect(includeCheckboxes[0]!.checked).toBe(false);
+
+    // Enable integration on second preset row but leave target tool blank
+    const integrationCheckboxes = screen.getAllByLabelText(
+      /Requires integration with an existing\/target tool/i
+    ) as HTMLInputElement[];
+    fireEvent.click(integrationCheckboxes[1]!);
+
+    fireEvent.click(screen.getByRole('button', { name: /Run Stack Audit/i }));
+    expect(fetchSpy).not.toHaveBeenCalled();
+
+    const cards = container.querySelectorAll('[data-requirement-id]');
+    const firstExcludedCard = cards[0] as HTMLElement;
+    const secondIncludedCard = cards[1] as HTMLElement;
+
+    expect(within(firstExcludedCard).queryByRole('alert')).toBeNull();
+    expect(
+      within(secondIncludedCard).getByText(/Target tool name is required/i)
+    ).toBeDefined();
+
+    // Server 400 VALIDATION_ERROR on filtered index 0 must also map to secondIncludedCard cleanly
+    fireEvent.change(
+      within(secondIncludedCard).getByLabelText(/Target Tool Name/i),
+      { target: { value: 'Slack' } }
+    );
+    fetchSpy.mockResolvedValueOnce(
+      new Response(
+        JSON.stringify({
+          ok: false,
+          error: {
+            code: 'VALIDATION_ERROR',
+            message: 'Invalid Stack Builder audit request.',
+            issues: [
+              {
+                path: 'requirements.0.capability',
+                message: 'Server rejected capability constraint.',
+              },
+            ],
+          },
+        }),
+        { status: 400, headers: { 'Content-Type': 'application/json' } }
+      )
+    );
+    fireEvent.click(screen.getByRole('button', { name: /Run Stack Audit/i }));
+    await waitFor(() => {
+      expect(
+        within(secondIncludedCard).getByText(/Server rejected capability constraint\./i)
+      ).toBeDefined();
+    });
+    expect(within(firstExcludedCard).queryByRole('alert')).toBeNull();
+  });
 });

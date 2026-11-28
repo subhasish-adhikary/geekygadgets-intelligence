@@ -12,6 +12,8 @@ import {
   PRESET_RULES_VERSION,
   applyRequirementPresetEdit,
   createUserDefinedRequirement,
+  type GeneratedRequirementPreset,
+  type RequirementPresetEditPatch,
   type SkippedPresetRule,
 } from '@/lib/stack-builder/requirement-presets';
 import {
@@ -19,6 +21,7 @@ import {
   INTEGRATION_MECHANISM_OPTIONS,
   REQUIREMENT_PRIORITY_OPTIONS,
   TRIGGER_MODEL_OPTIONS,
+  getRequirementFieldErrorKey,
   type RequirementDirectionality,
   type RequirementDraftItem,
   type RequirementTriggerModel,
@@ -74,44 +77,22 @@ export function RequirementsEditor({
     onChange(rows.map((r) => (r.requirement.id === reqId ? updater(r) : r)));
   };
 
-  const handlePresetCapabilityEdit = (row: RequirementDraftItem, nextCapability: string) => {
-    if (!row.preset) {
-      updateRowAtId(row.requirement.id, (r) => ({
-        ...r,
-        requirement: {
-          ...r.requirement,
-          capability: nextCapability,
-          source: 'user_defined',
-        },
-      }));
-      return;
-    }
+  const isCompleteIntegrationSpec = (
+    spec:
+      | { target_tool_name: string; acceptable_mechanisms: IntegrationMechanism[] }
+      | null
+      | undefined
+  ): spec is { target_tool_name: string; acceptable_mechanisms: IntegrationMechanism[] } =>
+    Boolean(
+      spec &&
+        spec.target_tool_name.trim().length > 0 &&
+        spec.acceptable_mechanisms.length > 0
+    );
 
-    if (nextCapability.trim().length === 0) {
-      updateRowAtId(row.requirement.id, (r) => ({
-        ...r,
-        requirement: {
-          ...r.requirement,
-          capability: nextCapability,
-          source: 'user_defined',
-        },
-      }));
-      return;
-    }
-
-    const updatedPreset = applyRequirementPresetEdit(row.preset, {
-      capability: nextCapability,
-    });
-    updateRowAtId(row.requirement.id, (r) => ({
-      ...r,
-      preset: updatedPreset,
-      requirement: updatedPreset.requirement,
-    }));
-  };
-
-  const handleRowPatch = (
+  const handleFieldPatch = (
     row: RequirementDraftItem,
     patch: {
+      capability?: string;
       category?: GtmCategory | null;
       priority?: RequirementPriority;
       required_integration?: {
@@ -119,32 +100,99 @@ export function RequirementsEditor({
         acceptable_mechanisms: IntegrationMechanism[];
       } | null;
       additional_context?: string | null;
+      required_directionality?: RequirementDirectionality | '';
+      required_trigger_model?: RequirementTriggerModel | '';
     }
   ) => {
-    if (row.preset) {
-      const targetValid =
-        patch.required_integration === undefined ||
-        patch.required_integration === null ||
-        (patch.required_integration.target_tool_name.trim().length > 0 &&
-          patch.required_integration.acceptable_mechanisms.length > 0);
+    const nextCapability =
+      patch.capability !== undefined ? patch.capability : row.requirement.capability;
+    const nextCategory =
+      patch.category !== undefined ? patch.category : (row.requirement.category ?? null);
+    const nextPriority =
+      patch.priority !== undefined ? patch.priority : row.requirement.priority;
+    const nextIntegration =
+      patch.required_integration !== undefined
+        ? patch.required_integration
+        : (row.requirement.required_integration ?? null);
+    const nextContext =
+      patch.additional_context !== undefined
+        ? patch.additional_context
+        : row.requirement.additional_context;
+    const nextDirectionality =
+      patch.required_directionality !== undefined
+        ? patch.required_directionality
+        : row.required_directionality;
+    const nextTriggerModel =
+      patch.required_trigger_model !== undefined
+        ? patch.required_trigger_model
+        : row.required_trigger_model;
 
-      if (targetValid) {
-        const updatedPreset = applyRequirementPresetEdit(row.preset, patch);
-        updateRowAtId(row.requirement.id, (r) => ({
-          ...r,
-          preset: updatedPreset,
-          requirement: updatedPreset.requirement,
-        }));
-        return;
-      }
+    if (!row.preset) {
+      updateRowAtId(row.requirement.id, (r) => ({
+        ...r,
+        required_directionality: nextDirectionality,
+        required_trigger_model: nextTriggerModel,
+        requirement: {
+          ...r.requirement,
+          capability: nextCapability,
+          category: nextCategory,
+          priority: nextPriority,
+          source: 'user_defined',
+          required_integration: nextIntegration,
+          ...(nextContext !== undefined ? { additional_context: nextContext } : {}),
+        },
+      }));
+      return;
     }
 
-    updateRowAtId(row.requirement.id, (r) => ({
-      ...r,
+    const capIsNonEmpty = nextCapability.trim().length > 0;
+    const integrationComplete = isCompleteIntegrationSpec(nextIntegration);
+
+    // Sync row.preset.requirement cleanly so cleared/transient states cannot leave stale values
+    const syncedBasePreset: GeneratedRequirementPreset = {
       requirement: {
-        ...r.requirement,
-        ...patch,
+        ...row.preset.requirement,
+        source: capIsNonEmpty ? row.requirement.source : 'user_defined',
+        required_integration: isCompleteIntegrationSpec(
+          row.requirement.required_integration
+        )
+          ? row.requirement.required_integration
+          : null,
       },
+      metadata: row.preset.metadata,
+    };
+
+    const presetPatch: RequirementPresetEditPatch = {
+      category: nextCategory,
+      priority: nextPriority,
+      required_integration: integrationComplete ? nextIntegration : null,
+      ...(capIsNonEmpty ? { capability: nextCapability } : {}),
+      ...(nextContext !== undefined ? { additional_context: nextContext } : {}),
+    };
+
+    const updatedPreset = applyRequirementPresetEdit(syncedBasePreset, presetPatch);
+    const finalRequirement = {
+      ...updatedPreset.requirement,
+      capability: capIsNonEmpty ? updatedPreset.requirement.capability : nextCapability,
+      source: capIsNonEmpty ? updatedPreset.requirement.source : ('user_defined' as const),
+      required_integration: nextIntegration,
+    };
+    const syncedPresetSnapshot: GeneratedRequirementPreset = {
+      requirement: {
+        ...updatedPreset.requirement,
+        ...(integrationComplete || nextIntegration === null
+          ? { required_integration: nextIntegration }
+          : { required_integration: null }),
+      },
+      metadata: updatedPreset.metadata,
+    };
+
+    updateRowAtId(row.requirement.id, () => ({
+      requirement: finalRequirement,
+      preset: syncedPresetSnapshot,
+      included: row.included,
+      required_directionality: nextDirectionality,
+      required_trigger_model: nextTriggerModel,
     }));
   };
 
@@ -202,7 +250,7 @@ export function RequirementsEditor({
     setShowCustomCreator(false);
   };
 
-  const renderRequirementCard = (row: RequirementDraftItem, index: number) => {
+  const renderRequirementCard = (row: RequirementDraftItem) => {
     const req = row.requirement;
     const isPreset = Boolean(row.preset);
     const isCustomized =
@@ -215,11 +263,27 @@ export function RequirementsEditor({
         Boolean(req.additional_context));
     const showWhy = Boolean(expandedWhyIds[req.id]);
     const hasInt = Boolean(req.required_integration);
-    const rowErrorPrefix = `requirements.${index}`;
+    const capError = row.included
+      ? errors[getRequirementFieldErrorKey(req.id, 'capability')]
+      : undefined;
+    const targetToolError = row.included
+      ? errors[
+          getRequirementFieldErrorKey(req.id, 'required_integration.target_tool_name')
+        ]
+      : undefined;
+    const mechError = row.included
+      ? errors[
+          getRequirementFieldErrorKey(
+            req.id,
+            'required_integration.acceptable_mechanisms'
+          )
+        ]
+      : undefined;
 
     return (
       <div
         key={req.id}
+        data-requirement-id={req.id}
         className={`rounded-lg border p-4 space-y-4 transition-colors ${
           row.included
             ? 'border-border bg-background/50'
@@ -329,14 +393,14 @@ export function RequirementsEditor({
             id={`req-cap-${req.id}`}
             label="Capability Description"
             required
-            error={errors[`${rowErrorPrefix}.capability`]}
+            error={capError}
             className="lg:col-span-2"
           >
             <Input
               id={`req-cap-${req.id}`}
               value={req.capability}
-              onChange={(e) => handlePresetCapabilityEdit(row, e.target.value)}
-              aria-invalid={Boolean(errors[`${rowErrorPrefix}.capability`])}
+              onChange={(e) => handleFieldPatch(row, { capability: e.target.value })}
+              aria-invalid={Boolean(capError)}
             />
           </FormField>
 
@@ -345,7 +409,7 @@ export function RequirementsEditor({
               id={`req-cat-${req.id}`}
               value={req.category ?? ''}
               onChange={(e) =>
-                handleRowPatch(row, {
+                handleFieldPatch(row, {
                   category: (e.target.value || null) as GtmCategory | null,
                 })
               }
@@ -364,7 +428,7 @@ export function RequirementsEditor({
               id={`req-priority-${req.id}`}
               value={req.priority}
               onChange={(e) =>
-                handleRowPatch(row, {
+                handleFieldPatch(row, {
                   priority: e.target.value as RequirementPriority,
                 })
               }
@@ -388,7 +452,7 @@ export function RequirementsEditor({
               placeholder="Team workflow constraints, reporting expectations, or compliance details..."
               value={req.additional_context ?? ''}
               onChange={(e) =>
-                handleRowPatch(row, {
+                handleFieldPatch(row, {
                   additional_context: e.target.value,
                 })
               }
@@ -402,22 +466,18 @@ export function RequirementsEditor({
                 checked={hasInt}
                 onChange={(e) => {
                   if (e.target.checked) {
-                    handleRowPatch(row, {
+                    handleFieldPatch(row, {
                       required_integration: {
                         target_tool_name: existingToolNames[0] ?? '',
                         acceptable_mechanisms: ['native'],
                       },
                     });
                   } else {
-                    updateRowAtId(req.id, (r) => ({
-                      ...r,
+                    handleFieldPatch(row, {
+                      required_integration: null,
                       required_directionality: '',
                       required_trigger_model: '',
-                      requirement: {
-                        ...r.requirement,
-                        required_integration: null,
-                      },
-                    }));
+                    });
                   }
                 }}
                 className="h-4 w-4 rounded border-input text-primary focus:ring-2 focus:ring-ring"
@@ -431,14 +491,14 @@ export function RequirementsEditor({
                   id={`req-int-target-${req.id}`}
                   label="Target Tool Name"
                   required
-                  error={errors[`${rowErrorPrefix}.required_integration.target_tool_name`]}
+                  error={targetToolError}
                 >
                   <Input
                     id={`req-int-target-${req.id}`}
                     placeholder="e.g., HubSpot CRM or Legacy CRM"
                     value={req.required_integration.target_tool_name}
                     onChange={(e) =>
-                      handleRowPatch(row, {
+                      handleFieldPatch(row, {
                         required_integration: {
                           target_tool_name: e.target.value,
                           acceptable_mechanisms:
@@ -473,7 +533,7 @@ export function RequirementsEditor({
                               const nextMechs = e.target.checked
                                 ? [...prev, mech.value]
                                 : prev.filter((m) => m !== mech.value);
-                              handleRowPatch(row, {
+                              handleFieldPatch(row, {
                                 required_integration: {
                                   target_tool_name:
                                     req.required_integration?.target_tool_name ?? '',
@@ -488,9 +548,9 @@ export function RequirementsEditor({
                       );
                     })}
                   </div>
-                  {errors[`${rowErrorPrefix}.required_integration.acceptable_mechanisms`] && (
+                  {mechError && (
                     <p role="alert" className="text-xs font-medium text-destructive">
-                      {errors[`${rowErrorPrefix}.required_integration.acceptable_mechanisms`]}
+                      {mechError}
                     </p>
                   )}
                 </div>
@@ -776,8 +836,8 @@ export function RequirementsEditor({
             </div>
           ) : (
             <div className="space-y-3">
-              {rows.map((row, index) =>
-                row.preset ? renderRequirementCard(row, index) : null
+              {rows.map((row) =>
+                row.preset ? renderRequirementCard(row) : null
               )}
             </div>
           )}
@@ -790,8 +850,8 @@ export function RequirementsEditor({
               Custom User-Defined Requirements ({userRows.length})
             </h4>
             <div className="space-y-3">
-              {rows.map((row, index) =>
-                !row.preset ? renderRequirementCard(row, index) : null
+              {rows.map((row) =>
+                !row.preset ? renderRequirementCard(row) : null
               )}
             </div>
           </div>

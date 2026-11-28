@@ -115,4 +115,76 @@ describe('Phase 4.5 WP2B Unit 3: RequirementsEditor Component', () => {
     expect(req.additional_context).toBe('Must route alerts to Slack within 5 minutes');
     expect(Object.prototype.hasOwnProperty.call(req, 'notes')).toBe(false);
   });
+
+  it('keeps preset integration state synchronized and prevents stale resurrection after unchecking or clearing fields', () => {
+    const initial = buildInitialRows();
+
+    function Harness() {
+      const [rows, setRows] = React.useState(initial.rows);
+      return (
+        <RequirementsEditor
+          rows={rows}
+          onChange={setRows}
+          skippedRules={initial.skipped}
+          onResetPreset={() => setRows(initial.rows)}
+          existingToolNames={[]}
+          errors={{}}
+        />
+      );
+    }
+
+    render(<Harness />);
+
+    const getIntegrationCheckboxes = () =>
+      screen.getAllByLabelText(/Requires integration with an existing\/target tool/i) as HTMLInputElement[];
+
+    // 1. Enable integration on first preset and type Slack
+    fireEvent.click(getIntegrationCheckboxes()[0]!);
+    const targetInput1 = screen.getAllByLabelText(/Target Tool Name/i)[0] as HTMLInputElement;
+    fireEvent.change(targetInput1, { target: { value: 'Slack' } });
+    expect(targetInput1.value).toBe('Slack');
+
+    // 2. Uncheck integration toggle, then edit priority, category, additional context, and capability
+    fireEvent.click(getIntegrationCheckboxes()[0]!);
+    expect(screen.queryByLabelText(/Target Tool Name/i)).toBeNull();
+
+    fireEvent.change(screen.getAllByLabelText(/Priority/i)[0]!, {
+      target: { value: 'mandatory' },
+    });
+    expect(getIntegrationCheckboxes()[0]!.checked).toBe(false);
+    expect(screen.queryByLabelText(/Target Tool Name/i)).toBeNull();
+
+    // Preserves context_derived provenance across priority edit
+    expect(screen.getAllByText('Context-derived preset').length).toBeGreaterThanOrEqual(1);
+
+    fireEvent.change(screen.getAllByLabelText(/Additional Context/i)[0]!, {
+      target: { value: 'Sync account owners' },
+    });
+    expect(getIntegrationCheckboxes()[0]!.checked).toBe(false);
+
+    // 3. Re-enable integration, type Marketo, then clear target_tool_name and uncheck mechanism; editing priority must not resurrect Marketo
+    fireEvent.click(getIntegrationCheckboxes()[0]!);
+    const targetInput2 = screen.getAllByLabelText(/Target Tool Name/i)[0] as HTMLInputElement;
+    fireEvent.change(targetInput2, { target: { value: 'Marketo' } });
+    fireEvent.change(targetInput2, { target: { value: '' } });
+    fireEvent.click(screen.getByLabelText('Native integration'));
+
+    fireEvent.change(screen.getAllByLabelText(/Priority/i)[0]!, {
+      target: { value: 'optional' },
+    });
+    const refreshedTarget = screen.getAllByLabelText(/Target Tool Name/i)[0] as HTMLInputElement;
+    expect(refreshedTarget.value).toBe('');
+    expect((screen.getByLabelText('Native integration') as HTMLInputElement).checked).toBe(false);
+
+    // 4. Clearing capability to empty and changing priority must keep capability empty and provenance user_defined
+    const capInput = screen.getAllByLabelText(/Capability Description/i)[0] as HTMLInputElement;
+    fireEvent.change(capInput, { target: { value: '' } });
+    fireEvent.change(screen.getAllByLabelText(/Priority/i)[0]!, {
+      target: { value: 'important' },
+    });
+    expect((screen.getAllByLabelText(/Capability Description/i)[0] as HTMLInputElement).value).toBe(
+      ''
+    );
+    expect(screen.getByText('Customized (user-defined)')).toBeDefined();
+  });
 });

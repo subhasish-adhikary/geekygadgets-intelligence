@@ -16,6 +16,7 @@ import {
   extractPartialBusinessContext,
   isClientSafeAuditErrorResponse,
   isClientSafeAuditSuccessResponse,
+  mapRequirementIssuePathToErrorKey,
   type RequirementDraftItem,
   type StackBuilderFormDraft,
 } from '@/lib/stack-builder/client-contract';
@@ -183,6 +184,10 @@ export function StackBuilderWorkspace({
       return;
     }
 
+    const submittedIncludedRequirementIds = requirementRows
+      .filter((row) => row.included)
+      .map((row) => row.requirement.id);
+
     setFieldErrors({});
     setSubmitError(null);
     isSubmittingRef.current = true;
@@ -215,8 +220,12 @@ export function StackBuilderWorkspace({
         if (isClientSafeAuditErrorResponse(payload)) {
           const nextFieldErrs: Record<string, string> = {};
           for (const iss of payload.error.issues ?? []) {
-            if (!(iss.path in nextFieldErrs)) {
-              nextFieldErrs[iss.path] = iss.message;
+            const mappedPath = mapRequirementIssuePathToErrorKey(
+              iss.path,
+              submittedIncludedRequirementIds
+            );
+            if (!(mappedPath in nextFieldErrs)) {
+              nextFieldErrs[mappedPath] = iss.message;
             }
           }
           setFieldErrors(nextFieldErrs);

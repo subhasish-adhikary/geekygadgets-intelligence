@@ -7,6 +7,7 @@ import {
   createEmptyInventoryDraft,
   createEmptyStackBuilderDraft,
   extractPartialBusinessContext,
+  getRequirementFieldErrorKey,
 } from '../client-contract';
 import {
   createUserDefinedRequirement,
@@ -188,5 +189,80 @@ describe('Phase 4.5 WP2B Unit 1: Browser-Safe Client Contract & Request Builder'
     expect(built.issues.some((i) => i.message.includes('Duplicate normalized product slug'))).toBe(
       true
     );
+  });
+
+  it('maps requirement fieldErrors by stable requirement ID even when earlier presets are excluded', () => {
+    const draft = createEmptyStackBuilderDraft();
+    draft.business_context = {
+      business_model: 'b2b_saas',
+      industry: 'Fintech',
+      company_stage: 'seed',
+      employee_range: '11_50',
+      gtm_team_size: '8',
+      primary_geography: 'india_domestic',
+      gtm_motion: 'outbound',
+      average_deal_size: '',
+      sales_cycle: '',
+    };
+    draft.budget = {
+      max_recurring_budget: '1000',
+      currency: 'USD',
+      tax_inclusive: 'false',
+      billing_preference: 'monthly',
+      max_acceptable_commitment: 'monthly',
+      budget_flexibility: 'strict',
+    };
+
+    const presetResult = generateRequirementPresets(
+      extractPartialBusinessContext(draft.business_context)
+    );
+    const firstPreset = presetResult.presets[0]!;
+    const invalidCustom = createUserDefinedRequirement({
+      id: 'req-user-invalid',
+      capability: 'CRM activity sync',
+      category: 'CRM and Revenue Operations',
+      priority: 'mandatory',
+      required_integration: null,
+    });
+    invalidCustom.required_integration = {
+      target_tool_name: '   ',
+      acceptable_mechanisms: ['native'],
+    };
+
+    const built = buildAuditRequestFromDraft(draft, [
+      {
+        requirement: firstPreset.requirement,
+        preset: firstPreset,
+        included: false,
+        required_directionality: '',
+        required_trigger_model: '',
+      },
+      {
+        requirement: invalidCustom,
+        included: true,
+        required_directionality: '',
+        required_trigger_model: '',
+      },
+    ]);
+
+    expect(built.ok).toBe(false);
+    if (built.ok) return;
+
+    expect(
+      built.fieldErrors[
+        getRequirementFieldErrorKey(
+          firstPreset.requirement.id,
+          'required_integration.target_tool_name'
+        )
+      ]
+    ).toBeUndefined();
+    expect(
+      built.fieldErrors[
+        getRequirementFieldErrorKey(
+          'req-user-invalid',
+          'required_integration.target_tool_name'
+        )
+      ]
+    ).toBeDefined();
   });
 });

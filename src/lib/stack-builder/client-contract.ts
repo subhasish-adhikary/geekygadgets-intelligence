@@ -545,6 +545,33 @@ function parseOptionalNonNegativeNumber(
 }
 
 /**
+ * Returns the deterministic UI error key for a specific requirement ID and subpath.
+ */
+export function getRequirementFieldErrorKey(
+  requirementId: string,
+  fieldPath: string
+): string {
+  return `requirements.byId.${requirementId}.${fieldPath}`;
+}
+
+/**
+ * Rewrites Zod `requirements.<submittedIndex>.<field>` paths back to stable
+ * requirement ID keys so excluding/reordering rows never shifts errors.
+ */
+export function mapRequirementIssuePathToErrorKey(
+  issuePath: string,
+  includedRequirementIds: readonly string[]
+): string {
+  const match = /^requirements\.(\d+)\.(.+)$/.exec(issuePath);
+  if (!match) return issuePath;
+  const idx = Number(match[1]);
+  const subPath = match[2];
+  const reqId = includedRequirementIds[idx];
+  if (!reqId || !subPath) return issuePath;
+  return getRequirementFieldErrorKey(reqId, subPath);
+}
+
+/**
  * Serializes and validates WP2B draft state into the exact `POST /api/stack-builder/audit`
  * payload contract without emitting internal `notes` fields or guessing omitted fields.
  */
@@ -669,9 +696,9 @@ export function buildAuditRequestFromDraft(
     };
   });
 
-  const normalizedRequirements = requirementRows
-    .filter((row) => row.included)
-    .map((row) => {
+  const includedRequirementRows = requirementRows.filter((row) => row.included);
+  const includedRequirementIds = includedRequirementRows.map((row) => row.requirement.id);
+  const normalizedRequirements = includedRequirementRows.map((row) => {
       const req = row.requirement;
       const item: Record<string, unknown> = {
         id: req.id,
@@ -812,8 +839,12 @@ export function buildAuditRequestFromDraft(
   if (combinedIssues.length > 0 || !parsed.success) {
     const fieldErrors: Record<string, string> = {};
     for (const issue of combinedIssues) {
-      if (!(issue.path in fieldErrors)) {
-        fieldErrors[issue.path] = issue.message;
+      const mappedPath = mapRequirementIssuePathToErrorKey(
+        issue.path,
+        includedRequirementIds
+      );
+      if (!(mappedPath in fieldErrors)) {
+        fieldErrors[mappedPath] = issue.message;
       }
     }
     return { ok: false, fieldErrors, issues: combinedIssues };
