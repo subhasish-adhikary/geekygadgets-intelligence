@@ -640,5 +640,48 @@ describe('Security Acceptance Gate 6: Production Artifact Scanner Tests', () => 
         (v) => v.file.includes('turbopack-api-route.js.map') && v.token === '"notes"'
       )
     ).toBe(true);
+
+    // 5. Traversal path trying to escape Stack Builder dir must be rejected
+    writeArtifact(
+      tempScanDir,
+      'server/chunks/turbopack-traversal.js.map',
+      JSON.stringify({
+        version: 3,
+        sources: ['../../../src/lib/stack-builder/../../app/secret.ts'],
+        names: [],
+        mappings: '',
+        sourcesContent: [`export function bad() { return { notes: 'Verified capability' }; }`],
+      })
+    );
+    expect(
+      scanDirectoryRecursively(tempScanDir).some(
+        (v) => v.file.includes('turbopack-traversal.js.map') && v.token === '"notes"'
+      )
+    ).toBe(true);
+  });
+
+  it('fails closed when TypeScript compiler is unavailable for Stack Builder .map sourcesContent validation', () => {
+    writeArtifact(
+      tempScanDir,
+      'server/chunks/turbopack-valid-ts.js.map',
+      JSON.stringify({
+        version: 3,
+        sources: ['../../../src/lib/stack-builder/capability-mapping.ts'],
+        names: ['coverage'],
+        mappings: '',
+        sourcesContent: [
+          `export function build(id: string) { let notes: string; notes = 'Verified capability'; return { requirement_id: id, notes }; }`,
+        ],
+      })
+    );
+
+    const violations = scanDirectoryRecursively(tempScanDir, [], tempScanDir, {
+      loadTypeScriptCompiler: () => null,
+    } as never);
+    expect(
+      violations.some(
+        (v) => v.file.includes('turbopack-valid-ts.js.map') && v.token === '"notes"'
+      )
+    ).toBe(true);
   });
 });

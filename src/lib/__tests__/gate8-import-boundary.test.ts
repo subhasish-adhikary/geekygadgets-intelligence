@@ -341,25 +341,29 @@ describe('Security Acceptance Gate 8: Static & Transitive Import Boundary Tests'
     expect(violations).toEqual([]);
   });
 
-  it('verifies client-safe requirement-presets.ts does not import server-only Stack Builder engines or emit `notes` properties', () => {
-    const presetPath = path.join(repoRoot, 'src/lib/stack-builder/requirement-presets.ts');
-    const content = fs.readFileSync(presetPath, 'utf-8');
-    const imports = extractModuleSpecifiers(content).filter((i) => !i.isTypeOnly);
+  it('verifies client-safe stack-builder modules do not import server-only engines or emit `notes` properties', () => {
+    const clientSafeModules = [
+      'src/lib/stack-builder/requirement-presets.ts',
+      'src/lib/stack-builder/client-contract.ts',
+    ];
 
-    for (const imp of imports) {
-      const { resolvedRel } = resolveImportTarget(
-        repoRoot,
-        'src/lib/stack-builder/requirement-presets.ts',
-        imp.specifier
-      );
-      if (resolvedRel) {
-        expect(SERVER_ONLY_STACK_BUILDER_MODULES.has(resolvedRel)).toBe(false);
-        expect(isForbiddenResearchPath(resolvedRel)).toBe(false);
+    for (const relPath of clientSafeModules) {
+      const absPath = path.join(repoRoot, relPath);
+      const content = fs.readFileSync(absPath, 'utf-8');
+      const imports = extractModuleSpecifiers(content).filter((i) => !i.isTypeOnly);
+
+      for (const imp of imports) {
+        const { resolvedRel } = resolveImportTarget(repoRoot, relPath, imp.specifier);
+        if (resolvedRel) {
+          expect(SERVER_ONLY_STACK_BUILDER_MODULES.has(resolvedRel)).toBe(false);
+          expect(isForbiddenResearchPath(resolvedRel)).toBe(false);
+        }
       }
-    }
 
-    // Must never define object properties named `notes`
-    expect(/(?:"notes"|'notes'|\bnotes)\s*:/.test(content)).toBe(false);
+      // Must never define object properties named `notes` or `evidence_references`
+      expect(/(?:"notes"|'notes'|\bnotes)\s*:/.test(content)).toBe(false);
+      expect(/(?:"evidence_references"|'evidence_references'|\bevidence_references)\s*:/.test(content)).toBe(false);
+    }
   });
 
   describe('Synthetic multi-hop & indirect import detection proofs', () => {

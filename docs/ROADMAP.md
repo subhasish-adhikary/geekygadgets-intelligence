@@ -85,8 +85,8 @@ Dates are planning targets, not delivery guarantees.
 - [x] Phase 4.3: Multi-currency/FX pricing engine, integration compatibility evaluator, and action resolution engine (PR #30 `df6a7a0`, PR #33 `cb3dab5`, PR #32 `c296114`).
 - [x] Phase 4.4: Dependency-aware optimization roadmap generator and deterministic explanation generator (PR #31 `1a5c7e1`, PR #32 `c296114`).
 - [x] Phase 4.5 WP1: Production artifact scanner & import-boundary hardening, stateless server orchestration (`orchestrator.ts`), and editable context-derived requirement presets (`requirement-presets.ts`) (PR #34, merge commit `84ba4cf5c796219bf6bae2744fb44d1587486439`).
-- [ ] Phase 4.5 WP2A: Server-side API Route Integration (`POST /api/stack-builder/audit`, client-safe DTO projection, route tests, Turbopack `.map` `sourcesContent` validation) — *Implemented locally on `feat/phase-4-5-wp2a-api-route`; awaiting independent review & merge.*
-- [ ] Phase 4.5 WP2B: Context input & requirement preset UI (`/stack-builder`), client/server integration, recommendations/roadmap presentation, responsive/WCAG AA accessibility QA, and browser/RSC leakage verification (*Pending*).
+- [x] Phase 4.5 WP2A: Server-side API Route Integration (`POST /api/stack-builder/audit`, client-safe DTO projection, route tests, Turbopack `.map` `sourcesContent` validation) (PR #35, merge commit `843ab63a03c68e0279efc7a822cb9d4e2e987c29`).
+- [ ] Phase 4.5 WP2B: Context input & requirement preset UI (`/stack-builder`), client/server integration, recommendations/roadmap presentation, responsive/WCAG AA accessibility & RSC/bundle leakage verification — *Implemented locally on `feat/phase-4-5-wp2b-stack-builder-ui`; awaiting independent review & merge (verified via Vitest/`jsdom` and production `.next` build inspection; live Playwright browser E2E pending setup if added later).*
 
 **Exit:** Repeatable, explainable recommendations for initial validated use cases.
 
