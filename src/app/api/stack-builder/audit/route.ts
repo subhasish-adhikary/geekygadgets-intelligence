@@ -23,8 +23,8 @@ const RESPONSE_HEADERS = {
 } as const;
 
 function sanitizeValidationMessage(raw: string): string {
-  const singleLine = raw.split(/\r?\n/)[0] ?? 'Validation failed.';
-  return singleLine.replace(
+  const firstLine = raw.split(/\r?\n/)[0]?.trim() || 'Validation failed.';
+  return firstLine.replace(
     /[A-Za-z]:\\[^\s]+|\/(?:Users|home|var|tmp|src|app)\/[^\s]+/g,
     '[redacted-path]'
   );
@@ -135,22 +135,22 @@ export async function POST(request: Request): Promise<NextResponse> {
     });
   }
 
-  const boundaryValidation = StackBuilderOrchestrationRequestSchema.safeParse(parsedBody);
-  if (!boundaryValidation.success) {
-    return buildErrorResponse(400, {
-      ok: false,
-      error: {
-        code: 'VALIDATION_ERROR',
-        message: 'Invalid Stack Builder audit request.',
-        issues: boundaryValidation.error.issues.map((issue) => ({
-          path: issue.path.map(String).join('.') || '<root>',
-          message: sanitizeValidationMessage(issue.message),
-        })),
-      },
-    });
-  }
-
   try {
+    const boundaryValidation = StackBuilderOrchestrationRequestSchema.safeParse(parsedBody);
+    if (!boundaryValidation.success) {
+      return buildErrorResponse(400, {
+        ok: false,
+        error: {
+          code: 'VALIDATION_ERROR',
+          message: 'Invalid Stack Builder audit request.',
+          issues: boundaryValidation.error.issues.map((issue) => ({
+            path: issue.path.map(String).join('.') || '<root>',
+            message: sanitizeValidationMessage(issue.message),
+          })),
+        },
+      });
+    }
+
     const outcome = runStackAuditWorkflow(parsedBody);
     if (!outcome.ok) {
       return mapOrchestrationError(outcome.error);

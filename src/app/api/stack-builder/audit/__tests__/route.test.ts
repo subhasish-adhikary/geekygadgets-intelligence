@@ -1,3 +1,6 @@
+/**
+ * @vitest-environment node
+ */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import * as catalogue from '@/lib/data/catalogue';
 import * as deterministicAudit from '@/lib/stack-builder/deterministic-audit-engine';
@@ -311,6 +314,24 @@ describe('Phase 4.5 WP2A: POST /api/stack-builder/audit Route Handler', () => {
     expect(mockedBody.error.code).toBe('VALIDATION_ERROR');
     expect(mockedBody.error.issues).toEqual([
       { path: 'fx_rates', message: 'Missing FX rate entry.' },
+    ]);
+
+    // 3. Empty / leading-newline error messages fall back safely to HTTP 400 (never throw ZodError min(1))
+    vi.spyOn(orchestrator, 'runStackAuditWorkflow').mockReturnValueOnce({
+      ok: false,
+      error: {
+        code: 'VALIDATION_ERROR',
+        message: '\n   ',
+        issues: [{ path: 'business_context.industry', message: '   ' }],
+      },
+    });
+    const emptyMsgResponse = await POST(makeJsonPostRequest(makeValidPayload()));
+    expect(emptyMsgResponse.status).toBe(400);
+    const emptyMsgBody = await emptyMsgResponse.json();
+    expect(emptyMsgBody.error.code).toBe('VALIDATION_ERROR');
+    expect(emptyMsgBody.error.message).toBe('Validation failed.');
+    expect(emptyMsgBody.error.issues).toEqual([
+      { path: 'business_context.industry', message: 'Validation failed.' },
     ]);
   });
 

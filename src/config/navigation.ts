@@ -8,7 +8,7 @@ export const MAIN_NAV_ITEMS: NavItem[] = [
   {
     label: "Software",
     href: "/software",
-    description: "Planned product profiles across six core GTM categories (Phase 2)",
+    description: "Evidence-cleared GTM software catalogue across six core categories",
   },
   {
     label: "Compare",
@@ -18,7 +18,7 @@ export const MAIN_NAV_ITEMS: NavItem[] = [
   {
     label: "Stack Builder",
     href: "/stack-builder",
-    description: "Planned deterministic GTM stack recommendations (Phase 4)",
+    description: "Deterministic GTM stack audit and optimization roadmap builder",
   },
   {
     label: "Workflows",

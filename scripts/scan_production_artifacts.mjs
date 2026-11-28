@@ -39,8 +39,9 @@ function getTypeScriptCompiler() {
   return cachedTypeScriptCompiler;
 }
 
-function transpileTypeScriptSourceContent(srcContent, srcPath) {
-  const tsCompiler = getTypeScriptCompiler();
+function transpileTypeScriptSourceContent(srcContent, srcPath, options = {}) {
+  const compilerLoader = options.loadTypeScriptCompiler ?? getTypeScriptCompiler;
+  const tsCompiler = compilerLoader();
   if (!tsCompiler) {
     return { ok: false };
   }
@@ -56,8 +57,8 @@ function transpileTypeScriptSourceContent(srcContent, srcPath) {
     });
     const hasSyntaxError = Array.isArray(result.diagnostics)
       ? result.diagnostics.some(
-          (diag) => diag.category === tsCompiler.DiagnosticCategory.Error
-        )
+        (diag) => diag.category === tsCompiler.DiagnosticCategory.Error
+      )
       : false;
     if (hasSyntaxError) {
       return { ok: false };
@@ -848,7 +849,19 @@ function isValidServerNotesOccurrence(content, matchIndex, afterColonIdx, enclos
   return false;
 }
 
-function validateServerSourceMap(content) {
+function isApprovedStackBuilderSourcePath(rawSourcePath) {
+  if (typeof rawSourcePath !== 'string') return false;
+  const slashNorm = rawSourcePath.replace(/\\/g, '/');
+  if (/\/src\/.*\/\.\.(?:\/|$)/.test(`/${slashNorm}`)) {
+    return false;
+  }
+  const normalized = path.posix.normalize(slashNorm);
+  return /^(\.\.\/)*src\/(?:lib\/stack-builder\/[^/]+|types\/stack-builder\.ts)$/.test(
+    normalized
+  );
+}
+
+function validateServerSourceMap(content, options = {}) {
   let parsed;
   try {
     parsed = JSON.parse(content);
@@ -867,7 +880,7 @@ function validateServerSourceMap(content) {
   // Block any sourcemap referencing internal research, governance, normalization, or sanitizer paths
   for (const src of parsed.sources) {
     if (typeof src !== 'string') return { valid: false, reason: '"evidence_references"' };
-    const normSrc = src.replace(/\\/g, '/');
+    const normSrc = path.posix.normalize(src.replace(/\\/g, '/'));
     if (
       /(?:^|\/)(?:data\/research|lib\/governance|lib\/normalization|lib\/sanitizer)\//.test(
         normSrc
@@ -890,9 +903,8 @@ function validateServerSourceMap(content) {
   const hasNameNotes = namesList.includes('notes');
   const hasNameEvRefs = namesList.includes('evidence_references');
 
-  const stackBuilderSourcePattern = /src\/(?:lib\/stack-builder\/|types\/stack-builder\.ts)/;
-  const hasStackBuilderSource = parsed.sources.some(
-    (s) => typeof s === 'string' && stackBuilderSourcePattern.test(s.replace(/\\/g, '/'))
+  const hasStackBuilderSource = parsed.sources.some((s) =>
+    isApprovedStackBuilderSourcePath(s)
   );
 
   if ((hasNameNotes || hasNameEvRefs) && !hasStackBuilderSource) {
@@ -917,7 +929,7 @@ function validateServerSourceMap(content) {
       const hasEvRefs = contentHasEvidenceRefs(srcContent);
 
       if (hasNotes || hasEvRefs) {
-        if (!stackBuilderSourcePattern.test(srcPath)) {
+        if (!isApprovedStackBuilderSourcePath(srcPath)) {
           return {
             valid: false,
             reason: hasEvRefs ? '"evidence_references"' : '"notes"',
@@ -929,7 +941,11 @@ function validateServerSourceMap(content) {
         // failing closed if compilation fails or syntax diagnostics appear.
         let validationContent = srcContent;
         if (/\.(?:ts|tsx|mts|cts)$/i.test(srcPath)) {
-          const transpiled = transpileTypeScriptSourceContent(srcContent, srcPath);
+          const transpiled = transpileTypeScriptSourceContent(
+            srcContent,
+            srcPath,
+            options
+          );
           if (!transpiled.ok) {
             return {
               valid: false,
@@ -1046,15 +1062,25 @@ function validateAllNotesInServerJs(content) {
 // =============================================================================
 
 /**
+ * @typedef {{ loadTypeScriptCompiler?: (() => unknown) | undefined }} ScanArtifactOptions
+ */
+
+/**
  * Recursively scans directory for forbidden tokens, property keys, research IDs,
  * or unreadable files.
  *
  * @param {string} dir - Directory to scan
  * @param {Array<{ file: string, token: string, error?: string }>} [violations]
  * @param {string} [scanRoot] - Root directory for relative path zone classification
+ * @param {ScanArtifactOptions} [options] - Optional scanner dependencies/hooks
  * @returns {Array<{ file: string, token: string, error?: string }>}
  */
-export function scanDirectoryRecursively(dir, violations = [], scanRoot = dir) {
+export function scanDirectoryRecursively(
+  dir,
+  violations = [],
+  scanRoot = dir,
+  options = {}
+) {
   if (!fs.existsSync(dir)) {
     return violations;
   }
@@ -1066,7 +1092,7 @@ export function scanDirectoryRecursively(dir, violations = [], scanRoot = dir) {
 
     if (entry.isDirectory()) {
       if (!IGNORED_DIRS.has(entry.name)) {
-        scanDirectoryRecursively(fullPath, violations, scanRoot);
+        scanDirectoryRecursively(fullPath, violations, scanRoot, options);
       }
       continue;
     }
@@ -1145,7 +1171,7 @@ export function scanDirectoryRecursively(dir, violations = [], scanRoot = dir) {
 
     // Server-side sourcemaps must always validate structure and source provenance (fail closed on malformed maps)
     if (isVerifiedServerJsOrMap && ext === '.map') {
-      const mapCheck = validateServerSourceMap(content);
+      const mapCheck = validateServerSourceMap(content, options);
       if (!mapCheck.valid || researchSignalPresent) {
         violations.push({
           file: reportFile,

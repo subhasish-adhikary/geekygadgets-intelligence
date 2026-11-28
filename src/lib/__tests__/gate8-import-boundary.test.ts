@@ -1,3 +1,6 @@
+/**
+ * @vitest-environment node
+ */
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -209,6 +212,16 @@ function isForbiddenResearchPath(relPosix: string): boolean {
 export function scanImportBoundaries(rootDir: string): BoundaryViolation[] {
   const violations: BoundaryViolation[] = [];
   const fileCache = new Map<string, { content: string; imports: ExtractedImportSpec[] }>();
+  const resolveCache = new Map<string, { resolvedRel: string | null; isForbiddenExternal: string | null }>();
+
+  function resolveCached(fromRel: string, specifier: string) {
+    const cacheKey = `${fromRel}\0${specifier}`;
+    const cached = resolveCache.get(cacheKey);
+    if (cached) return cached;
+    const resolved = resolveImportTarget(rootDir, fromRel, specifier);
+    resolveCache.set(cacheKey, resolved);
+    return resolved;
+  }
 
   function getFileMeta(relPosix: string) {
     const cached = fileCache.get(relPosix);
@@ -242,8 +255,7 @@ export function scanImportBoundaries(rootDir: string): BoundaryViolation[] {
       if (!meta) continue;
 
       for (const imp of meta.imports) {
-        const { resolvedRel, isForbiddenExternal } = resolveImportTarget(
-          rootDir,
+        const { resolvedRel, isForbiddenExternal } = resolveCached(
           node.current,
           imp.specifier
         );
@@ -299,7 +311,7 @@ export function scanImportBoundaries(rootDir: string): BoundaryViolation[] {
         // Erase type-only imports/exports since TypeScript drops them from client bundles
         if (imp.isTypeOnly) continue;
 
-        const { resolvedRel } = resolveImportTarget(rootDir, node.current, imp.specifier);
+        const { resolvedRel } = resolveCached(node.current, imp.specifier);
         if (!resolvedRel) continue;
 
         if (SERVER_ONLY_STACK_BUILDER_MODULES.has(resolvedRel)) {
@@ -326,40 +338,51 @@ export function scanImportBoundaries(rootDir: string): BoundaryViolation[] {
 
 describe('Security Acceptance Gate 8: Static & Transitive Import Boundary Tests', () => {
   const repoRoot = process.cwd();
+  let cachedRepoScan: BoundaryViolation[] | null = null;
+
+  function getRepoScanViolations(): BoundaryViolation[] {
+    cachedRepoScan ??= scanImportBoundaries(repoRoot);
+    return cachedRepoScan;
+  }
 
   it('enforces zero direct or transitive research/governance imports from src/app, src/components, src/lib/data, and src/lib/stack-builder', () => {
-    const violations = scanImportBoundaries(repoRoot).filter(
+    expect(typeof window).toBe('undefined');
+    const violations = getRepoScanViolations().filter(
       (v) => v.boundary === 'research_governance'
     );
     expect(violations).toEqual([]);
   });
 
   it('enforces zero direct or transitive runtime imports from client components to server-side Stack Builder engines', () => {
-    const violations = scanImportBoundaries(repoRoot).filter(
+    const violations = getRepoScanViolations().filter(
       (v) => v.boundary === 'client_server_engine'
     );
     expect(violations).toEqual([]);
   });
 
-  it('verifies client-safe requirement-presets.ts does not import server-only Stack Builder engines or emit `notes` properties', () => {
-    const presetPath = path.join(repoRoot, 'src/lib/stack-builder/requirement-presets.ts');
-    const content = fs.readFileSync(presetPath, 'utf-8');
-    const imports = extractModuleSpecifiers(content).filter((i) => !i.isTypeOnly);
+  it('verifies client-safe stack-builder modules do not import server-only engines or emit `notes` properties', () => {
+    const clientSafeModules = [
+      'src/lib/stack-builder/requirement-presets.ts',
+      'src/lib/stack-builder/client-contract.ts',
+    ];
 
-    for (const imp of imports) {
-      const { resolvedRel } = resolveImportTarget(
-        repoRoot,
-        'src/lib/stack-builder/requirement-presets.ts',
-        imp.specifier
-      );
-      if (resolvedRel) {
-        expect(SERVER_ONLY_STACK_BUILDER_MODULES.has(resolvedRel)).toBe(false);
-        expect(isForbiddenResearchPath(resolvedRel)).toBe(false);
+    for (const relPath of clientSafeModules) {
+      const absPath = path.join(repoRoot, relPath);
+      const content = fs.readFileSync(absPath, 'utf-8');
+      const imports = extractModuleSpecifiers(content).filter((i) => !i.isTypeOnly);
+
+      for (const imp of imports) {
+        const { resolvedRel } = resolveImportTarget(repoRoot, relPath, imp.specifier);
+        if (resolvedRel) {
+          expect(SERVER_ONLY_STACK_BUILDER_MODULES.has(resolvedRel)).toBe(false);
+          expect(isForbiddenResearchPath(resolvedRel)).toBe(false);
+        }
       }
-    }
 
-    // Must never define object properties named `notes`
-    expect(/(?:"notes"|'notes'|\bnotes)\s*:/.test(content)).toBe(false);
+      // Must never define object properties named `notes` or `evidence_references`
+      expect(/(?:"notes"|'notes'|\bnotes)\s*:/.test(content)).toBe(false);
+      expect(/(?:"evidence_references"|'evidence_references'|\bevidence_references)\s*:/.test(content)).toBe(false);
+    }
   });
 
   describe('Synthetic multi-hop & indirect import detection proofs', () => {
