@@ -40,7 +40,7 @@ In accordance with [`docs/SOURCE_REGISTER.md`](./SOURCE_REGISTER.md) (v1.4.5, Se
 
 ### 2.1 Candidate Register Summary
 
-All **8 shortlisted products** from [`docs/PHASE_5B_BETA_PRODUCT_SHORTLIST.md`](./PHASE_5B_BETA_PRODUCT_SHORTLIST.md) begin in controlled status **`PENDING`**:
+All **8 shortlisted products** from [`docs/PHASE_5B_BETA_PRODUCT_SHORTLIST.md`](./PHASE_5B_BETA_PRODUCT_SHORTLIST.md) begin and remain in controlled status **`PENDING`**. The operational execution plan for collecting and reviewing evidence across these eight products is documented in [`docs/PHASE_5B_INDIVIDUAL_RIGHTS_DECISION_WORKSTREAM.md`](./PHASE_5B_INDIVIDUAL_RIGHTS_DECISION_WORKSTREAM.md).
 
 | # | Product | Repository Vendor Legal Entity | Exact Hostnames (`SOURCE_REGISTER.md` Sec. 6 Row) | Shortlist Feasibility Verdict | Decision Authorities Required | Initial Decision Status | Decision Date | Evidence Reference |
 | :-: | --- | --- | --- | --- | --- | :---: | --- | --- |
@@ -248,19 +248,26 @@ Per [`docs/PHASE_5B_BETA_PRODUCT_SHORTLIST.md`](./PHASE_5B_BETA_PRODUCT_SHORTLIS
 
 Remaining category candidates (`Lusha`, `Hunter.io`) remain on Administrative Factual-Storage Hold (`S6`). **No excluded product is reintroduced here, and no new candidate is proposed.**
 
-### 3.2 Product Owner Category-Level Scope Decision Record (`PENDING` — Unconfirmed)
+### 3.2 Product Owner Category-Level Scope Decision Record (`PENDING` — Keep Under Consideration)
 
-- **Decision Required:** Explicit Product Owner confirmation on whether **Prospecting and Enrichment** remains intentionally excluded (**zero published products**) for the initial 28 December 2026 Public Beta, with graceful empty-state UI on `/software`, exclusion from `/compare`, and honest category-gap handling in Stack Builder (`preset-prospecting-enrichment`).
-- **Recommended Scope Direction (Not Approved):** Retain zero (`0`) candidates in `Prospecting and Enrichment` for the initial Public Beta rather than reintroducing unverified (`Clay`), opaque quote-only (`ZoomInfo`), or contact-directory permission-gated (`Apollo.io`) tools. *This recommendation is advisory only and does not constitute an approved, accepted, or final decision until explicitly confirmed by the Product Owner.*
+- **Decision Required:** Explicit final Product Owner scope resolution on whether **Prospecting and Enrichment** will ultimately be excluded from or admitted to the initial 28 December 2026 Public Beta (noting that while `0` candidates are currently shortlisted, any published-catalogue empty-state behavior on `/software`, `/compare`, and Stack Builder `preset-prospecting-enrichment` reflects the current `clearances: []` gate rather than a confirmed category exclusion).
+- **Prior WP1 Recommendation (Not Adopted):** Phase 5B WP1 recommended retaining zero (`0`) candidates in `Prospecting and Enrichment` for the initial Public Beta rather than admitting `Clay` (`INSUFFICIENT_EVIDENCE`), `ZoomInfo` (`NOT_FEASIBLE_WITHIN_BETA`), or `Apollo.io` (`FEASIBLE_ONLY_IF_PERMISSION_GRANTED`). The Product Owner has **not** approved this exclusion recommendation.
 - **Decision Authority:** Product Owner.
-- **Decision Status:** `PENDING`
-- **Confirmed Category Scope Outcome:** *(Blank — awaiting explicit Product Owner confirmation)*
-- **Decision Date:** *(Blank)*
-- **Decision Rationale:** *(Blank)*
+- **Decision Status:** `PENDING` *(controlled status under Section 5.1 preserved unchanged; no new controlled status introduced)*.
+- **Product Owner Direction (Scope Note — Recorded 2026-11-29):** **`KEEP UNDER CONSIDERATION`** — The category is **not approved for exclusion**, **not approved for inclusion**, and **not deferred**.
+- **Confirmed Category Scope Outcome:** **No final inclusion or exclusion decision.** *(Category-level Beta scope remains open and unconfirmed.)*
+- **Decision Date:** *(Blank — formal decision date is recorded under Section 5.2 only upon transition away from `PENDING`.)*
+- **Decision Rationale:** The Product Owner has chosen to retain the category for further consideration while individual candidate feasibility and rights questions remain unresolved.
+- **Strict Authorization Boundary & Four-Way Distinction:**
+  1. **Keeping a category under consideration** (`PENDING` with Product Owner note `KEEP UNDER CONSIDERATION`) preserves the option to revisit category scope later and changes zero statuses or records.
+  2. **Approving a category for the initial Public Beta** would require both explicit Product Owner inclusion confirmation and cleared individual candidate feasibility/data readiness — neither is granted here.
+  3. **Excluding a category from the initial Public Beta** (`REJECTED` / `DEFERRED` category closure) has **not** been approved by the Product Owner.
+  4. **Legal or commercial republication clearance for an individual product** (`Dim 6 = Allowed` + Section 4 evidence + Section 5 `APPROVED_WITH_SCOPE`) is governed strictly per hostname and vendor under Section 2 and Section 4 and is completely separate from category-level Product Owner direction.
+  - **Explicit Non-Authorization Notice:** Recording `KEEP UNDER CONSIDERATION` under `PENDING` does **not** authorize publication, candidate reintroduction (`ZoomInfo`, `Clay`, `Apollo.io`, `Lusha`, `Hunter.io`), legal clearance, vendor outreach, Source Register changes, or `Phase 5B WP2` data remediation.
 
-### 3.3 Future Reconsideration Conditions (Post-Decision / Post-Beta Only)
+### 3.3 Conditions for Resolving Category Scope or Reconsidering Candidates
 
-Any future reconsideration of **Prospecting and Enrichment** candidates requires formal closure under Section 4 and Section 5 governance rules and satisfaction of all candidate-specific technical and rights conditions:
+Any future transition away from `PENDING` for **Prospecting and Enrichment** requires explicit Product Owner closure under Section 5, and any future admission of a category candidate additionally requires formal Section 4 legal/rights closure plus satisfaction of all candidate-specific technical and governance conditions:
 
 1. **ZoomInfo:** Publication of verifiable self-serve numeric pricing (eliminating `3/3` quote-only `null`-currency barriers), fresh verified India coverage evidence, full `validateGovernanceManifest()` compatibility, and explicit Section 2 legal/vendor `Dim 6 = Allowed` closure.
 2. **Clay:** Verified resolution of all `6/8` `Requires verification` (`null_claim_invalid`) pricing tiers, complete Batch-1 independent audit & JSON provenance backfill (`30` claims), verified integration trigger models and canonical API documentation URLs, and explicit `Dim 6 = Allowed` closure.
