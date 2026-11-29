@@ -32,6 +32,19 @@ export interface BudgetConstraintsFormProps {
   errors: Record<string, string>;
 }
 
+function hasAdvancedBudgetErrors(errors: Record<string, string>): boolean {
+  return Object.keys(errors).some(
+    (key) =>
+      key === 'fx_rates' ||
+      key.startsWith('fx_rates.') ||
+      key === 'quantity_context_by_slug' ||
+      key.startsWith('quantity_context_by_slug.') ||
+      key === 'explicit_dependencies' ||
+      key.startsWith('explicit_dependencies.') ||
+      key === 'allow_annual_to_monthly_amortization'
+  );
+}
+
 export function BudgetConstraintsForm({
   budget,
   onBudgetChange,
@@ -46,7 +59,17 @@ export function BudgetConstraintsForm({
   publishedProducts,
   errors,
 }: BudgetConstraintsFormProps) {
-  const [showAdvanced, setShowAdvanced] = React.useState(false);
+  const [prevErrors, setPrevErrors] = React.useState(errors);
+  const [showAdvanced, setShowAdvanced] = React.useState(() =>
+    hasAdvancedBudgetErrors(errors)
+  );
+
+  if (errors !== prevErrors) {
+    setPrevErrors(errors);
+    if (hasAdvancedBudgetErrors(errors)) {
+      setShowAdvanced(true);
+    }
+  }
 
   const updateBudget = <K extends keyof BudgetConstraintsDraft>(
     field: K,
@@ -300,6 +323,11 @@ export function BudgetConstraintsForm({
               <ChevronDown className="h-4 w-4" aria-hidden="true" />
             )}
             Advanced financial, FX, seat-count, and dependency controls (optional)
+            {!showAdvanced && hasAdvancedBudgetErrors(errors) && (
+              <span className="ml-1 rounded bg-destructive/10 px-1.5 py-0.5 text-[11px] font-medium text-destructive">
+                Errors present
+              </span>
+            )}
           </Button>
 
           {showAdvanced && (
