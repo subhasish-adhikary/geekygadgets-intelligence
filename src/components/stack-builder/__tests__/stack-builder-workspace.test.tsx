@@ -261,4 +261,100 @@ describe('Phase 4.5 WP2B Unit 5: StackBuilderWorkspace Client/API Integration', 
     });
     expect(within(firstExcludedCard).queryByRole('alert')).toBeNull();
   });
+
+  it('auto-reopens collapsed advanced budget panel on validation failure and handles duplicate tools plus mixed currencies end to end', async () => {
+    const fetchSpy = vi.spyOn(globalThis, 'fetch').mockImplementation(async (_url, init) => {
+      return auditRoutePost(
+        new Request('http://localhost/api/stack-builder/audit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: String(init?.body ?? '{}'),
+        })
+      );
+    });
+
+    const { container } = render(<StackBuilderWorkspace publishedProducts={[]} />);
+    fillRequiredInputs();
+
+    // Switch budget to INR with invalid negative value first to test negative budget check
+    const budgetFieldset = screen.getByRole('group', {
+      name: /Budget and Commercial Constraints/i,
+    });
+    fireEvent.change(within(budgetFieldset).getByLabelText(/Budget Currency/i), {
+      target: { value: 'INR' },
+    });
+
+    // Open Advanced financial panel, add an empty FX row, then collapse before submitting
+    const advToggle = screen.getByRole('button', {
+      name: /Advanced financial, FX, seat-count, and dependency controls/i,
+    });
+    fireEvent.click(advToggle);
+    fireEvent.click(screen.getByRole('button', { name: /Add FX rate/i }));
+    fireEvent.click(advToggle);
+    expect(advToggle.getAttribute('aria-expanded')).toBe('false');
+    expect(document.getElementById('advanced-financial-panel')).toBeNull();
+
+    const submitBtn = getSubmitButton(container);
+    submitBtn.focus();
+    fireEvent.click(submitBtn);
+
+    expect(fetchSpy).not.toHaveBeenCalled();
+    expect(advToggle.getAttribute('aria-expanded')).toBe('true');
+    const advPanel = document.getElementById('advanced-financial-panel') as HTMLElement;
+    expect(advPanel).not.toBeNull();
+    expect(document.activeElement).toBe(submitBtn);
+    expect(document.getElementById('audit-results-heading')).toBeNull();
+    expect(
+      within(advPanel).getByText(/FX rate must be a strictly positive number\./i)
+    ).toBeDefined();
+    expect(
+      within(advPanel).getByLabelText(/^Rate$/i).getAttribute('aria-invalid')
+    ).toBe('true');
+
+    // Remove incomplete FX row so mixed-currency segregation (USD tool vs INR budget) is exercised
+    fireEvent.click(screen.getByRole('button', { name: /Remove FX rate row 1/i }));
+
+    // Add two duplicate normalized tools with mixed USD currency
+    const addToolBtn = Array.from(container.querySelectorAll('button[type="button"]')).find(
+      (b) => /Add existing tool/i.test(b.textContent ?? '')
+    ) as HTMLButtonElement;
+    fireEvent.click(addToolBtn);
+    fireEvent.click(addToolBtn);
+
+    const nameInputs = container.querySelectorAll('input[id^="inv-name-"]');
+    const catSelects = container.querySelectorAll('select[id^="inv-category-"]');
+    const costInputs = container.querySelectorAll('input[id^="inv-cost-"]');
+    const currInputs = container.querySelectorAll('input[id^="inv-currency-"]');
+    const intervalSelects = container.querySelectorAll('select[id^="inv-interval-"]');
+    const basisSelects = container.querySelectorAll('select[id^="inv-basis-"]');
+    expect(nameInputs).toHaveLength(2);
+
+    fireEvent.change(nameInputs[0]!, { target: { value: 'HubSpot CRM' } });
+    fireEvent.change(catSelects[0]!, { target: { value: 'CRM and Revenue Operations' } });
+    fireEvent.change(costInputs[0]!, { target: { value: '120' } });
+    fireEvent.change(currInputs[0]!, { target: { value: 'USD' } });
+    fireEvent.change(intervalSelects[0]!, { target: { value: 'month' } });
+    fireEvent.change(basisSelects[0]!, { target: { value: 'account' } });
+
+    fireEvent.change(nameInputs[1]!, { target: { value: 'hubspot  crm' } });
+    fireEvent.change(catSelects[1]!, { target: { value: 'CRM and Revenue Operations' } });
+    fireEvent.change(costInputs[1]!, { target: { value: '8500' } });
+    fireEvent.change(currInputs[1]!, { target: { value: 'INR' } });
+    fireEvent.change(intervalSelects[1]!, { target: { value: 'month' } });
+    fireEvent.change(basisSelects[1]!, { target: { value: 'account' } });
+
+    fireEvent.click(submitBtn);
+
+    await waitFor(() => {
+      expect(document.getElementById('audit-results-heading')).not.toBeNull();
+    });
+
+    expect(fetchSpy).toHaveBeenCalledTimes(1);
+    expect(screen.getByText(/Duplicate Tool Records/i)).toBeDefined();
+    expect(screen.getByText(/Duplicate tool entries detected: 1/i)).toBeDefined();
+    expect(screen.getByText(/Not directly comparable/i)).toBeDefined();
+    expect(
+      screen.getByText(/requires matching currencies or explicit FX/i)
+    ).toBeDefined();
+  });
 });

@@ -301,7 +301,7 @@ export function RequirementsEditor({
         className={`rounded-lg border p-4 space-y-4 transition-colors ${
           row.included
             ? 'border-border bg-background/50'
-            : 'border-border/60 bg-muted/40 opacity-80'
+            : 'border-border/60 bg-muted/40'
         }`}
       >
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/70 pb-3">
@@ -338,6 +338,12 @@ export function RequirementsEditor({
             <Badge variant="outline" className="text-[11px] capitalize">
               {req.priority}
             </Badge>
+
+            {!row.included && (
+              <Badge variant="outline" className="text-[11px]">
+                Excluded
+              </Badge>
+            )}
           </div>
 
           <div className="flex flex-wrap items-center gap-2">

@@ -184,11 +184,65 @@ describe('Phase 4.5 WP2B Unit 4: AuditResultsView Component', () => {
     expect(projected.ok).toBe(true);
     if (!projected.ok) return;
 
-    const { container } = render(<AuditResultsView result={projected.data} />);
+    const { container, unmount } = render(<AuditResultsView result={projected.data} />);
     expect(
       screen.getByText(/Catalogue Candidate Constraints & Suitability/i)
     ).toBeDefined();
     expect(screen.getAllByText(/synth-crm-pro/i).length).toBeGreaterThanOrEqual(1);
     expect(container.textContent).not.toContain('evidence_references');
+    unmount();
+
+    // Flat monthly pricing over budget + mandatory annual commitment triggers hard-constraint `fail` outcome
+    vi.spyOn(catalogue, 'getPublishedPricingPlans').mockReturnValue([
+      {
+        product_slug: 'synth-crm-pro',
+        plan_name: 'Enterprise Flat',
+        listed_price: 200,
+        currency: 'USD',
+        billing_interval: 'month',
+        billing_basis: 'flat',
+        minimum_seats: 1,
+        annual_commitment: true,
+      },
+    ]);
+    const failOutcome = runStackAuditWorkflow({
+      business_context: {
+        business_model: 'b2b_saas',
+        industry: 'Fintech',
+        company_stage: 'seed',
+        employee_range: '11_50',
+        gtm_team_size: 8,
+        primary_geography: 'hybrid_india_global',
+        gtm_motion: 'outbound',
+      },
+      existing_stack: [],
+      requirements: [
+        {
+          id: 'req-1',
+          capability: 'Pipeline tracking',
+          category: 'CRM and Revenue Operations',
+          priority: 'mandatory',
+          source: 'user_defined',
+          required_integration: null,
+          additional_context: 'Needs stage tracking',
+        },
+      ],
+      budget: {
+        max_recurring_budget: 50,
+        currency: 'USD',
+        tax_inclusive: false,
+        billing_preference: 'monthly',
+        max_acceptable_commitment: 'monthly',
+        budget_flexibility: 'strict',
+      },
+    });
+    expect(failOutcome.ok).toBe(true);
+    if (!failOutcome.ok) return;
+    const failProjected = projectClientSafeAuditResponse(failOutcome.result);
+    expect(failProjected.ok).toBe(true);
+    if (!failProjected.ok) return;
+
+    render(<AuditResultsView result={failProjected.data} />);
+    expect(screen.getAllByText('fail').length).toBeGreaterThanOrEqual(1);
   });
 });

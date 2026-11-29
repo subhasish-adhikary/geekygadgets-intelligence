@@ -246,4 +246,60 @@ describe('Phase 4.5 WP2B Unit 3: RequirementsEditor Component', () => {
       document.getElementById(newCapInput.getAttribute('aria-describedby')!)?.textContent
     ).toBe('Enter a capability description before adding.');
   });
+
+  it('marks excluded rows with an Excluded badge without opacity dimming and supports removing custom requirements', () => {
+    const initial = buildInitialRows();
+    const initialRows: RequirementDraftItem[] = [
+      initial.rows[0]!,
+      {
+        requirement: {
+          id: 'req-custom-remove',
+          capability: 'Custom webhook logging',
+          category: 'Workflow Automation',
+          priority: 'optional',
+          source: 'user_defined',
+          required_integration: null,
+          additional_context: null,
+        },
+        included: true,
+        required_directionality: '',
+        required_trigger_model: '',
+      },
+    ];
+
+    function Harness() {
+      const [rows, setRows] = React.useState(initialRows);
+      return (
+        <RequirementsEditor
+          rows={rows}
+          onChange={setRows}
+          skippedRules={[]}
+          onResetPreset={vi.fn()}
+          existingToolNames={[]}
+          errors={{}}
+        />
+      );
+    }
+
+    const { container } = render(<Harness />);
+    const presetCard = container.querySelector(
+      `[data-requirement-id="${initialRows[0]!.requirement.id}"]`
+    ) as HTMLElement;
+    expect(within(presetCard).queryByText('Excluded')).toBeNull();
+
+    // Exclude preset row
+    fireEvent.click(within(presetCard).getByLabelText(/Include in audit/i));
+    expect(within(presetCard).getByText('Excluded')).toBeDefined();
+    expect(presetCard.className).toContain('bg-muted/40');
+    expect(presetCard.className).toContain('border-border/60');
+    expect(presetCard.className).not.toContain('opacity-80');
+
+    // Remove custom row cleanly
+    const customCard = container.querySelector(
+      '[data-requirement-id="req-custom-remove"]'
+    ) as HTMLElement;
+    expect(customCard).not.toBeNull();
+    fireEvent.click(within(customCard).getByRole('button', { name: /Remove/i }));
+    expect(container.querySelector('[data-requirement-id="req-custom-remove"]')).toBeNull();
+  });
 });
