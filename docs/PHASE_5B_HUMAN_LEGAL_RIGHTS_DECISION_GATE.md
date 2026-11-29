@@ -238,20 +238,38 @@ All **8 shortlisted products** from [`docs/PHASE_5B_BETA_PRODUCT_SHORTLIST.md`](
 
 ## 3. Prospecting & Enrichment Category Decision
 
-Per [`docs/PHASE_5B_BETA_PRODUCT_SHORTLIST.md`](./PHASE_5B_BETA_PRODUCT_SHORTLIST.md) (Sections 1, 4, and 8), `Prospecting and Enrichment` currently holds **zero (`0`) shortlisted candidates** for the initial 28 December 2026 Public Beta across the three internally profiled category candidates:
+### 3.1 Current Candidate Shortlist Assessment
 
-- **ZoomInfo (`zoominfo`):** `NOT_FEASIBLE_WITHIN_BETA` *(all 3 pricing plans are `Custom / quote-based` with `0` public prices and `null` currency; enterprise US sales motion misaligned with Beta core; active Cloudflare protection; `India_data_coverage` `Partially supported`).*
-- **Clay (`clay`):** `INSUFFICIENT_EVIDENCE` *(`6/8` pricing plans carry `Requires verification` and fail `validateFieldSpecificNullClaim()` with `null_claim_invalid`; `30` unaudited Batch-1 claims; `5` integrations missing trigger models and API doc URLs).*
-- **Apollo.io (`apollo`):** `FEASIBLE_ONLY_IF_PERMISSION_GRANTED` *(protected B2B contact-database anti-harvesting Terms; `11/24` claims `Medium` confidence; `5/25` Markdown audit items `Partial`/`Removed`; unbackfilled Batch-2 JSON provenance).*
+Per [`docs/PHASE_5B_BETA_PRODUCT_SHORTLIST.md`](./PHASE_5B_BETA_PRODUCT_SHORTLIST.md) (Sections 1, 4, and 8), **Prospecting and Enrichment** currently holds **zero (`0`) shortlisted candidates** for the initial 28 December 2026 Public Beta across the three internally profiled category candidates:
+
+- **ZoomInfo (`zoominfo`):** `NOT_FEASIBLE_WITHIN_BETA` *(all `3/3` pricing plans are `Custom / quote-based` with `0` public prices and `null` currency; enterprise US sales motion misaligned with Beta core; active Cloudflare protection; `India_data_coverage` `Partially supported`).*
+- **Clay (`clay`):** `INSUFFICIENT_EVIDENCE` *(`6/8` pricing plans carry `Requires verification` and fail `validateFieldSpecificNullClaim()` with `null_claim_invalid`; `30` unaudited Batch-1 claims; `5` integrations missing trigger models and API documentation URLs).*
+- **Apollo.io (`apollo`):** `FEASIBLE_ONLY_IF_PERMISSION_GRANTED` *(core product relies on a protected B2B contact-database under strict anti-harvesting Terms; `11/24` claims `Medium` confidence; `5/25` Markdown audit items `Partial`/`Removed`; unbackfilled Batch-2 JSON provenance).*
 
 Remaining category candidates (`Lusha`, `Hunter.io`) remain on Administrative Factual-Storage Hold (`S6`). **No excluded product is reintroduced here, and no new candidate is proposed.**
 
-### Category Decision Record
-- **Decision Required:** Explicit Product Owner confirmation on whether **`Prospecting and Enrichment` remains intentionally excluded (`0` published products)** for the initial 28 December 2026 Public Beta (with graceful empty-state messaging on `/software`, exclusion from `/compare`, and documented category-gap UX notice in Stack Builder `preset-prospecting-enrichment`).
+### 3.2 Product Owner Category-Level Scope Decision Record (`PENDING` — Unconfirmed)
+
+- **Decision Required:** Explicit Product Owner confirmation on whether **Prospecting and Enrichment** remains intentionally excluded (**zero published products**) for the initial 28 December 2026 Public Beta, with graceful empty-state UI on `/software`, exclusion from `/compare`, and honest category-gap handling in Stack Builder (`preset-prospecting-enrichment`).
+- **Recommended Scope Direction (Not Approved):** Retain zero (`0`) candidates in `Prospecting and Enrichment` for the initial Public Beta rather than reintroducing unverified (`Clay`), opaque quote-only (`ZoomInfo`), or contact-directory permission-gated (`Apollo.io`) tools. *This recommendation is advisory only and does not constitute an approved, accepted, or final decision until explicitly confirmed by the Product Owner.*
 - **Decision Authority:** Product Owner.
 - **Decision Status:** `PENDING`
+- **Confirmed Category Scope Outcome:** *(Blank — awaiting explicit Product Owner confirmation)*
 - **Decision Date:** *(Blank)*
 - **Decision Rationale:** *(Blank)*
+
+### 3.3 Future Reconsideration Conditions (Post-Decision / Post-Beta Only)
+
+Any future reconsideration of **Prospecting and Enrichment** candidates requires formal closure under Section 4 and Section 5 governance rules and satisfaction of all candidate-specific technical and rights conditions:
+
+1. **ZoomInfo:** Publication of verifiable self-serve numeric pricing (eliminating `3/3` quote-only `null`-currency barriers), fresh verified India coverage evidence, full `validateGovernanceManifest()` compatibility, and explicit Section 2 legal/vendor `Dim 6 = Allowed` closure.
+2. **Clay:** Verified resolution of all `6/8` `Requires verification` (`null_claim_invalid`) pricing tiers, complete Batch-1 independent audit & JSON provenance backfill (`30` claims), verified integration trigger models and canonical API documentation URLs, and explicit `Dim 6 = Allowed` closure.
+3. **Apollo.io:** Affirmative written commercial republication consent from `ZenProspect, Inc. dba Apollo.io` addressing contact-database anti-harvesting Terms (`Dim 6 = Allowed`), full Batch-2 JSON provenance backfill, resolution or exclusion of `Medium` / `Partial` / `Removed` claims, and fresh primary-source verification.
+4. **Held Candidates (`Lusha`, `Hunter.io`) or Unprofiled Alternatives:** Formal lifting of Administrative Factual-Storage Holds with documented `Dim 5` and `Dim 6` authorization, full manual profiling and independent audit verification, and separate Product Owner and governance clearances.
+
+### 3.4 Separation from Legal Determinations and Vendor Permissions
+
+Recording or confirming category-level exclusion (or holding zero candidates in `Prospecting and Enrichment`) is strictly a **Product Owner Beta scope decision**. It does **not** constitute legal advice, a legal determination, a copyright/contract ruling, or any source-permission or commercial republication approval or prohibition for `ZoomInfo`, `Clay`, `Apollo.io`, `Lusha`, `Hunter.io`, or any associated hostnames in [`docs/SOURCE_REGISTER.md`](./SOURCE_REGISTER.md). All Source Register classifications, `clearances: []`, and empty public catalogue datasets remain unchanged.
 
 ---
 
