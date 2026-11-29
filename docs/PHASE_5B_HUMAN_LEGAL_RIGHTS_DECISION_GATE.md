@@ -16,7 +16,7 @@ This decision packet formalizes the human and legal decision gate required befor
 
 ### 1.1 Separation of Source Governance Dimensions
 
-In accordance with [`docs/SOURCE_REGISTER.md`](./SOURCE_REGISTER.md) (v1.4.5, Sections 1.1–1.4, 6, 6.1, and 7) and the Four-Layer Preflight Governance framework documented in [`docs/PHASE_3B_PUBLICATION_ELIGIBILITY_PREFLIGHT.md`](./PHASE_3B_PUBLICATION_ELIGIBILITY_PREFLIGHT.md) and [`docs/RESEARCH_PUBLICATION_RIGHTS_PILOT.md`](./docs/RESEARCH_PUBLICATION_RIGHTS_PILOT.md), three operational layers are strictly decoupled:
+In accordance with [`docs/SOURCE_REGISTER.md`](./SOURCE_REGISTER.md) (v1.4.5, Sections 1.1–1.4, 6, 6.1, and 7) and the Four-Layer Preflight Governance framework documented in [`docs/PHASE_3B_PUBLICATION_ELIGIBILITY_PREFLIGHT.md`](./PHASE_3B_PUBLICATION_ELIGIBILITY_PREFLIGHT.md) and [`docs/RESEARCH_PUBLICATION_RIGHTS_PILOT.md`](./RESEARCH_PUBLICATION_RIGHTS_PILOT.md), three operational layers are strictly decoupled:
 
 | Operational Layer | Governing Dimensions in `SOURCE_REGISTER.md` | What It Controls | Current Shortlist Posture | Does It Authorize Commercial Publication? |
 | --- | --- | --- | --- | --- |
