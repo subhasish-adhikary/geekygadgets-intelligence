@@ -213,12 +213,14 @@ describe('Phase 4.5 WP2B Unit 2: Business Context, Budget & Existing Stack Forms
       </>
     );
 
-    // Open Advanced financial/FX/quantity/dependency panel
-    fireEvent.click(
-      screen.getByRole('button', {
-        name: /Advanced financial, FX, seat-count, and dependency controls/i,
-      })
-    );
+    // Advanced financial/FX/quantity/dependency panel auto-opens when mounted with advanced errors
+    expect(
+      screen
+        .getByRole('button', {
+          name: /Advanced financial, FX, seat-count, and dependency controls/i,
+        })
+        .getAttribute('aria-expanded')
+    ).toBe('true');
 
     const rateInput = screen.getByLabelText(/^Rate$/i);
     expect(rateInput.getAttribute('aria-invalid')).toBe('true');
@@ -295,5 +297,88 @@ describe('Phase 4.5 WP2B Unit 2: Business Context, Budget & Existing Stack Forms
     fireEvent.click(screen.getByRole('button', { name: /Add FX rate/i }));
     const created = onFxChange.mock.calls[0]?.[0] as Array<{ as_of_timestamp: string }>;
     expect(created[0]?.as_of_timestamp).toMatch(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z$/);
+  });
+
+  it('auto-expands the advanced budget panel on validation errors without stealing focus and indicates errors if re-collapsed', () => {
+    const sampleProduct: PublicProduct = {
+      name: 'SynthCRM',
+      slug: 'synth-crm',
+      category: 'CRM and Revenue Operations',
+      description: 'Test product',
+    };
+
+    const baseProps = {
+      budget: createEmptyBudgetDraft(),
+      onBudgetChange: vi.fn(),
+      fxRates: [
+        {
+          id: 'fx-1',
+          from_currency: 'USD',
+          to_currency: 'INR',
+          rate: '',
+          source: 'ECB',
+          as_of_timestamp: '2026-11-28T00:00:00Z',
+        },
+      ],
+      onFxRatesChange: vi.fn(),
+      quantityContexts: [
+        {
+          id: 'qc-1',
+          product_slug: 'synth-crm',
+          confirmed_seats: '0',
+          confirmed_users: '',
+          is_account_total_confirmed: '' as const,
+        },
+      ],
+      onQuantityContextsChange: vi.fn(),
+      allowAmortization: false,
+      onAllowAmortizationChange: vi.fn(),
+      explicitDependencies: [],
+      onExplicitDependenciesChange: vi.fn(),
+      publishedProducts: [sampleProduct],
+    };
+
+    const { rerender } = render(<BudgetConstraintsForm {...baseProps} errors={{}} />);
+    const toggleBtn = screen.getByRole('button', {
+      name: /Advanced financial, FX, seat-count, and dependency controls/i,
+    });
+    expect(toggleBtn.getAttribute('aria-expanded')).toBe('false');
+    expect(document.getElementById('advanced-financial-panel')).toBeNull();
+
+    // Focus toggle button and trigger validation errors while collapsed
+    toggleBtn.focus();
+    expect(document.activeElement).toBe(toggleBtn);
+
+    rerender(
+      <BudgetConstraintsForm
+        {...baseProps}
+        errors={{
+          'fx_rates.0.rate': 'FX rate must be a strictly positive number.',
+          'quantity_context_by_slug.synth-crm.confirmed_seats':
+            'Confirmed seats must be a whole number of at least 1.',
+        }}
+      />
+    );
+
+    expect(toggleBtn.getAttribute('aria-expanded')).toBe('true');
+    expect(document.getElementById('advanced-financial-panel')).not.toBeNull();
+    expect(document.activeElement).toBe(toggleBtn);
+
+    const rateInput = screen.getByLabelText(/^Rate$/i);
+    expect(rateInput.getAttribute('aria-invalid')).toBe('true');
+    expect(document.getElementById(rateInput.getAttribute('aria-describedby')!)?.textContent).toBe(
+      'FX rate must be a strictly positive number.'
+    );
+
+    const seatsInput = screen.getByLabelText(/Confirmed Seats/i);
+    expect(seatsInput.getAttribute('aria-invalid')).toBe('true');
+    expect(document.getElementById(seatsInput.getAttribute('aria-describedby')!)?.textContent).toBe(
+      'Confirmed seats must be a whole number of at least 1.'
+    );
+
+    // Manually collapsing while errors remain shows an explicit indicator badge on toggle
+    fireEvent.click(toggleBtn);
+    expect(toggleBtn.getAttribute('aria-expanded')).toBe('false');
+    expect(screen.getByText('Errors present')).toBeDefined();
   });
 });
