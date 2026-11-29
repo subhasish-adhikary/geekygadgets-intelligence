@@ -62,6 +62,10 @@ describe('Phase 4.5 WP2B Unit 2: Business Context, Budget & Existing Stack Forms
     const toggleBtn = screen.getByRole('button', {
       name: /Advanced financial, FX, seat-count, and dependency controls/i,
     });
+    expect(toggleBtn.className).toContain('whitespace-normal');
+    expect(toggleBtn.className).toContain('h-auto');
+    expect(toggleBtn.className).toContain('max-w-full');
+    expect(toggleBtn.className).not.toContain('whitespace-nowrap');
     expect(toggleBtn.getAttribute('aria-expanded')).toBe('false');
     fireEvent.click(toggleBtn);
     expect(toggleBtn.getAttribute('aria-expanded')).toBe('true');
