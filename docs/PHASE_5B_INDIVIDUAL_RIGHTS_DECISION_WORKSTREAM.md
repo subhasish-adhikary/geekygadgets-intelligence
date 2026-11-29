@@ -76,24 +76,35 @@ All `8` products and all `16` registered hostnames remain **`PENDING`** (`0` `Di
 - **Objective:** Maintain fail-closed posture while governance baseline and open Product Owner scope decisions (`Prospecting & Enrichment = PENDING / KEEP UNDER CONSIDERATION`) remain active.
 - **Activities:** Keep all `8` products `PENDING`, `clearances: []`, `src/data/catalogue/*.json` empty, `SOURCE_REGISTER.md` unchanged, and `Phase 5B WP2` blocked.
 
-### Stage 1 — Internal Primary Terms & Ambiguity Packet Assembly *(Read-Only Desk Preparation)*
-- **Objective:** Assemble exact, immutable primary-source reference inputs for each of the `16` hostnames so any subsequent counsel or vendor review inspects identical source baselines.
-- **Activities:**
-  1. Record exact canonical Terms/Developer/API URLs, published version/effective dates, and inspection timestamps for all `16` hostnames via read-only manual inspection (no automated scraping).
-  2. Prepare a clean resolution proposal (held as an internal governance note — **not applied to `SOURCE_REGISTER.md` yet**) for the documented Source Register / citation ambiguities:
-     - `Zapier`: `platform.zapier.com` Row 67 (`Permission required`) vs §2.52 (`Not applicable`), plus retiring `platform.zapier.com` citations in favor of `docs.zapier.com` (Row 68) during future WP2.
-     - `Smartlead.ai`: confirming §1.4 (`api.smartlead.ai` → `www.smartlead.ai`), Row 5, §2.3, and §6.1 linkage.
-     - Vendor entity string standardization (`Zoho`, `Zapier`) strictly within existing verified documents.
-  3. Define exact proposed public field allowlist per hostname mapped to `FIELD_MAPPING` (clean-room numeric prices, currencies, billing intervals/basis, binary API/trial/free-plan availability, canonical URLs, India legal entity/INR/GST statuses, plain-text nominative names — zero logos, zero verbatim vendor prose).
-- **Exit Criteria:** Complete internal evidence-routing dossier; zero external contacts made.
+### Stage 1 — Internal Primary Terms & Ambiguity Packet Assembly *(Read-Only, Non-Interpretive Desk Capture)*
+- **Objective:** Assemble exact, immutable primary-source factual inputs for each of the `16` hostnames so any subsequent authorized counsel (`Category 1`) or vendor (`Category 2`) review inspects identical source baselines.
+- **Permitted Factual, Non-Interpretive Evidence Capture:** Internal Stage 1 work is strictly limited to factual, non-interpretive evidence capture, including:
+  1. **Canonical Source URLs & Hostname Identification:** Exact URLs and registered hostnames via read-only manual inspection (zero automated scraping).
+  2. **Terms or Policy Version & Effective Date:** Document title, clause references, and published version/effective or last-updated date, where available.
+  3. **Access or Capture Date:** Exact ISO date (`YYYY-MM-DD`) inspected.
+  4. **Verbatim Clauses or Accurately Attributed Excerpts:** Verbatim relevant Terms/Developer/API clauses or accurately attributed factual excerpts.
+  5. **Existing `FIELD_MAPPING` Allowlists:** Mapping proposed public fields strictly against existing `FIELD_MAPPING` schemas (numeric prices, currencies, billing intervals/basis, binary API/trial/free-plan availability, canonical URLs, India legal entity/INR/GST statuses, plain-text nominative names — zero logos, zero verbatim marketing prose).
+  6. **Factual Discrepancies, Missing Documents, Redirects & Unresolved Hostname Boundaries:** Documenting without altering `docs/SOURCE_REGISTER.md` (for example, `Zapier` `platform.zapier.com` Row 67 `Permission required` vs §2.52 `Not applicable`, HTTP 301 redirect to `docs.zapier.com/platform/`, and unlinked `docs.zapier.com` Row 68; `Smartlead.ai` `api.smartlead.ai` §1.4 / Row 5 / §2.3 / §6.1 linkage; vendor entity naming variance across `Zoho` and `Zapier`).
+  7. **Evidence References & Provenance:** Immutable internal dossier references and audit trails.
+- **Explicit Stage 1 Prohibitions:** Stage 1 internal work is strictly **prohibited** from:
+  - Determining legal enforceability of any Terms of Use, browsewrap notice, or API covenant.
+  - Concluding that a contractual restriction is invalid, unenforceable, superseded, or inapplicable.
+  - Determining whether commercial or factual republication is legally permissible.
+  - Resolving copyright, database-right (`Directive 96/9/EC`), trademark, or jurisdictional questions.
+  - Treating internal notes, excerpts, or discrepancy logs as legal advice or a legal clearance.
+- **Mandatory Escalation Rule:** All unresolved legal or contractual interpretation questions must be routed to **Qualified Legal Counsel (`Category 1`)** through the authorized **Stage 2** process.
+- **Exit Criteria:** Complete internal factual evidence-routing dossier with zero legal conclusions and zero external contacts made.
 
 ### Stage 2 — Explicit Product Owner Authorization for External Routing
-- **Objective:** Obtain explicit Product Owner sign-off before any legal counsel engagement or outbound vendor permission request occurs.
-- **Decisions Required from Product Owner:**
-  1. Authorize routing the Stage 1 dossier (`16` hostnames, Gate Questions `Q1`–`Q3`) to Qualified Legal Counsel (`Category 1`).
-  2. Decide whether to authorize outbound written permission outreach (`Category 2`) for **`Customer.io`** (`Peaberry Software, Inc.`), defer `Customer.io` (`DEFERRED` under Section 5.1) for initial Beta, or include its `"reproduction of site assets"` clause in counsel review first.
-  3. Confirm prioritization order (recommended: **Analytics pair** [`PostHog`, `Plausible Analytics`] and **Workflow pair** [`n8n`, `Zapier`] + **CRM pair** [`Zoho CRM`, `HubSpot CRM`] + **Outbound** [`Smartlead.ai`] + **Marketing Automation** [`Customer.io`], enabling paired `/compare` coverage and Stack Builder presets once cleared).
-- **Exit Criteria:** Written Product Owner authorization on who may be engaged and in what order.
+- **Objective:** Enforce explicit, scoped Product Owner authorization before any external legal counsel engagement or outbound vendor/rights-holder request occurs.
+- **Authorization & Separation Rules:**
+  1. **No Implied External Engagement:** Internal evidence capture under Stage 1 does **not** require or imply any external engagement with counsel, vendors, or rights holders.
+  2. **Counsel Engagement Authorization (`Category 1`):** Engaging **Qualified Legal Counsel** requires **explicit Product Owner authorization**.
+  3. **Separate Vendor / Rights-Holder Outreach Authorization (`Category 2`):** Contacting any **Vendor / Rights Holder** requires a **separate explicit Product Owner authorization** distinct from any counsel-routing approval (including deciding whether to authorize `Category 2` outreach for **`Customer.io`**, defer `Customer.io` under Section 5.1, or route its `"reproduction of site assets"` clause to counsel first).
+  4. **Mandatory Authorization Content:** Any Product Owner external-routing authorization must explicitly identify the **intended recipient**, **purpose**, **relevant product and exact hostname scope**, and **permitted questions or requests** (e.g., Gate Questions `Q1`–`Q3` and cohort prioritization order across `16` hostnames).
+  5. **Zero Inferred Authorization:** No employee, agent, or implementation workflow may infer counsel engagement or vendor outreach authorization from this workstream plan.
+  6. **Preservation of Decision Authorities:** Product Owner authorization allows outreach/review routing and scope prioritization only; it **never** replaces `Category 1` **Qualified Legal Counsel** advice or `Category 2` **Vendor / Rights Holder** written permission where those are required (preserving all Gate Section 2 and Section 5.2 rule 4 authorities).
+- **Exit Criteria:** Written Product Owner external-routing authorization specifying exact recipient, purpose, product/hostname scope, and permitted questions/requests for each authorized contact path.
 
 ### Stage 3 — Qualified Legal Counsel Review (`Category 1` Evidence Path)
 - **Objective:** Obtain signed/documented legal advice for the `7` `FEASIBLE_ONLY_WITH_LEGAL_REVIEW` products (`15` hostnames) — and `Customer.io` (`1` hostname) if authorized in Stage 2 — organized around the shared legal questions already identified in [`docs/PHASE_5B_BETA_PRODUCT_SHORTLIST.md`](./PHASE_5B_BETA_PRODUCT_SHORTLIST.md) §6.2:
