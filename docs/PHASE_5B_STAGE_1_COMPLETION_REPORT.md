@@ -3,7 +3,7 @@
 - **Report Date:** `2026-11-30`
 - **Primary Evidence Packet:** [`docs/PHASE_5B_STAGE_1_EVIDENCE_PACKET.md`](./PHASE_5B_STAGE_1_EVIDENCE_PACKET.md)
 - **Workstream Plan Executed:** [`docs/PHASE_5B_INDIVIDUAL_RIGHTS_DECISION_WORKSTREAM.md`](./PHASE_5B_INDIVIDUAL_RIGHTS_DECISION_WORKSTREAM.md) (Stages 0 and 1 only)
-- **Verified `origin/main` Baseline:** `9c560ac995b30b3bae69495ca60a8311f6e95555` (`Merge pull request #44 from subhasish-adhikary/docs/post-pr43-status-reconciliation`)
+- **Verified `origin/main` Baseline (Addendum Branch):** `cebaa7818e984b620f995de2c9ed9919f9737b5c` (`Merge pull request #46 from subhasish-adhikary/docs/post-pr45-status-reconciliation`, CI Run `46478478198` `success`; building on PR #45 `99c32c022f79f644a96cde602ad3ec3e6d890a4c` and Stage 0 baseline `9c560ac995b30b3bae69495ca60a8311f6e95555`)
 
 ---
 
@@ -15,7 +15,7 @@ Executed **Stage 0 (Governance Freeze Verification)** and **Repository-Based Sta
 | --- | --- | --- |
 | **Stage 0 freeze** | **Completed against recorded repository baseline** | Programmatically verified against `origin/main` (`9c560ac995b30b3bae69495ca60a8311f6e95555`): `8/8` product decisions `PENDING`, Prospecting & Enrichment `PENDING` (`KEEP UNDER CONSIDERATION`), `clearances: []`, `0` catalogue records, `WP2` `Blocked / Gated`. |
 | **Repository-based Stage 1 evidence packet assembly** | **Completed** | Consolidated prior manual repository records (`2026-11-11`–`2026-11-22`), coverage matrix, `MEA-01`–`MEA-07`, `AMB-01`–`AMB-07`, provenance ledger, and neutral `ULQ-01`–`ULQ-11` into [`docs/PHASE_5B_STAGE_1_EVIDENCE_PACKET.md`](./PHASE_5B_STAGE_1_EVIDENCE_PACKET.md). |
-| **Live manual browser evidence addendum** | **Not completed / Incomplete** | Attempted twice on `2026-11-30` (including `https://www.zoho.com/terms.html` preflight via `browser` subagent): `0` captured, `0` partial, all live targets `[UNAVAILABLE]`. Chrome DevTools MCP failed (`DevToolsActivePort` `ENOENT`, lacking `new_page`/`navigate_page`/`take_snapshot`/`take_screenshot`/`evaluate_script`), and `Dim 3/4` bars automated HTTP retrieval. `MEA-01`–`MEA-06` remain `UNAVAILABLE`. |
+| **Live manual browser evidence addendum** | **Not completed / Incomplete** | Executed preflight gate on `docs/phase-5b-stage1-browser-addendum` (`2026-11-30`, `https://www.zoho.com/terms.html` via `browser` subagent): **`0` `CAPTURED`**, **`0` `PARTIAL`**, **`MEA-01`–`MEA-06` all `UNAVAILABLE`**. Chrome DevTools MCP failed (`DevToolsActivePort` `ENOENT`, lacking `new_page`/`navigate_page`/`take_snapshot`/`take_screenshot`/`evaluate_script`), and `Dim 3/4` bars automated HTTP retrieval. Detailed MEA coverage table added in Packet Section 3.1. |
 | **Stages 2–6** | **Not started / Blocked** | No Product Owner Stage 2 external routing authorization; zero legal counsel review, zero vendor outreach, zero `SOURCE_REGISTER.md` Dim 6 updates, and `Phase 5B WP2` remains `Blocked / Gated`. |
 
 Boundary guarantees preserved across all steps:
