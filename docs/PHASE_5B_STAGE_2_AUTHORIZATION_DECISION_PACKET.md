@@ -2,7 +2,7 @@
 
 - **Packet Document:** `docs/PHASE_5B_STAGE_2_AUTHORIZATION_DECISION_PACKET.md`
 - **Packet Date:** `2026-12-04`
-- **Verified Repository Baseline:** `origin/main` at `4cf44e75b2c49b158d4e08b25373fb467160bbe6` (`Merge pull request #49 from subhasish-adhikary/docs/post-pr48-status-reconciliation`, merged `2026-12-04T16:57:03Z`)
+- **Verified Repository Baseline:** `origin/main` at `a798fa4654cc41cea6fb18141c131df2d0d47b43` (`Merge pull request #50 from subhasish-adhikary/docs/phase-5b-stage2-authorization-decision-packet`, merged `2026-12-04T17:28:14Z`)
 - **Authoritative Governance & Stage 1 References:**
   - [`docs/PHASE_5B_HUMAN_LEGAL_RIGHTS_DECISION_GATE.md`](./PHASE_5B_HUMAN_LEGAL_RIGHTS_DECISION_GATE.md)
   - [`docs/PHASE_5B_INDIVIDUAL_RIGHTS_DECISION_WORKSTREAM.md`](./PHASE_5B_INDIVIDUAL_RIGHTS_DECISION_WORKSTREAM.md)
@@ -11,8 +11,8 @@
   - [`docs/SOURCE_REGISTER.md`](./SOURCE_REGISTER.md) (v1.4.5, read-only baseline)
   - [`docs/PROJECT_STATUS.md`](./PROJECT_STATUS.md)
 - **Public Beta Planning Context (`docs/ROADMAP.md`):** Target `28 December 2026` *(unchanged; release-candidate freeze target `24 December 2026` noted in Gate header; per `ROADMAP.md`, release gates are non-negotiable and scope or dates adjust before gates are bypassed)*
-- **Packet Authorization Status:** **`PENDING PRODUCT OWNER DECISION — STAGE 2 NOT AUTHORIZED`**
-- **Strict Non-Authorization Notice:** This packet is strictly for **Product Owner decision preparation**. Preparing, reviewing, or merging this document into `main` does **not** authorize legal counsel engagement (`Stage 3`), initiate any external legal or vendor communication (`Stage 4`), modify any rights status (`8/8` remain `PENDING`), change `docs/SOURCE_REGISTER.md` Dimension 6 (`16/16` remain `Restricted`), grant any governance clearance (`src/config/catalogue_governance.json` retains `clearances: []`), populate any public catalogue file (`5/5` remain empty `[]`), or unblock `Phase 5B WP2` (`Blocked / Gated`).
+- **Packet Authorization Status:** **`DEFERRED PENDING CLARIFICATION` (`Option C` Selected on `2026-12-04` — STAGE 2 NOT AUTHORIZED)**
+- **Strict Non-Authorization Notice:** This packet records the Product Owner's **Option C deferral (`DEFERRED PENDING CLARIFICATION`)** only. It is **not** an authorization for Stage 2 routing, does **not** authorize legal counsel engagement (`Stage 3`), does **not** initiate or authorize any external legal or vendor/rights-holder communication (`Stage 4`), does **not** modify any rights status (`8/8` remain `PENDING`; `Prospecting & Enrichment` remains `KEEP UNDER CONSIDERATION` / `PENDING`), does **not** change `docs/SOURCE_REGISTER.md` Dimension 6 (`16/16` remain `Restricted`), does **not** grant any governance clearance (`src/config/catalogue_governance.json` retains `clearances: []`), does **not** populate any public catalogue file (`5/5` remain empty `[]`), and does **not** unblock `Phase 5B WP2` (`Blocked / Gated`). The five unresolved clarification areas in Section 8 remain open.
 
 ---
 
@@ -200,15 +200,16 @@ Counsel's written analysis must address each approved question below (incorporat
 
 ## 6. Product Owner Stage 2 Decision Record
 
-*(To be completed and signed/approved exclusively by the Product Owner. Leaving this section blank preserves **`PENDING`** / **`Stage 2 Not Authorized`**.)*
+*(Option C recorded on `2026-12-04`: Stage 2 authorization is **`DEFERRED PENDING CLARIFICATION`**. Deferral preserves **`Stage 2 Not Authorized`** until the five unresolved clarification areas in Section 8 are addressed by a subsequent Product Owner decision.)*
 
 ### 6.1 Primary Authorization Determination
 
-- **Stage 2 Authorization Status:** `[ ] APPROVED FOR STAGE 2 COUNSEL ROUTING (Category 1 Only)` | `[ ] DECLINED` | `[ ] DEFERRED PENDING CLARIFICATION` *(Current baseline: **`PENDING / NOT AUTHORIZED`**)*
-- **Approved Counsel Recipient or Recipient-Selection Process:** `[Blank — Product Owner to name selected Qualified Legal Counsel or documented selection criteria/process]`
-- **Authorized Budget & Engagement Constraints:** `[Blank — e.g., fee cap, currency, billing approval rule, conflict-check gate, maximum turnaround window]`
-- **Authorizing Person (Name & Authority Role):** `[Blank — Product Owner]`
-- **Authorization Date (`YYYY-MM-DD`):** `[Blank]`
+- **Stage 2 Authorization Status:** `[ ] APPROVED FOR STAGE 2 COUNSEL ROUTING (Category 1 Only)` | `[ ] DECLINED` | `[X] DEFERRED PENDING CLARIFICATION`
+- **Recorded Decision:** Product Owner selected **Option C** — defer Stage 2 authorization pending additional evidence or clarification. **This decision is strictly a deferral, not an authorization.** Stage 2 external routing, Stage 3 legal counsel engagement, and Stage 4 vendor/rights-holder outreach remain **Not authorized**.
+- **Counsel Recipient:** `Not selected` *(no law firm or practitioner contacted, evaluated for quotes, or retained)*
+- **Budget & Fee Cap:** `Not approved or specified` *(no fee cap, currency limit, engagement structure, or counsel turnaround target approved)*
+- **Authorizing / Recording Role:** `Product Owner` *(recorded governance deferral direction; no signature details fabricated)*
+- **Recorded Decision Date (`YYYY-MM-DD`):** `2026-12-04` *(Stage 2 Authorization Date: `[N/A — DEFERRED / NOT AUTHORIZED]`)*
 
 ### 6.2 Approved Product & Hostname Scope Matrix (`For Product Owner Check-Off`)
 
@@ -224,14 +225,15 @@ Counsel's written analysis must address each approved question below (incorporat
 | 8 | **Plausible Analytics** (`plausible-analytics`) | `[ ] plausible.io` (Row 75) | Review Estonian Terms vs `AGPLv3` (`EVD-LIVE-C04`) & EU `96/9/EC` | `[ ]` | `[ ] PENDING` |
 
 ### 6.3 Permitted Questions, Permitted Documents, Conditions, and Exclusions
-- **Permitted Questions:** `[Blank — e.g., ULQ-01 through ULQ-11 with Section 2.3 live primary-source cross-references; adjust ULQ-03 based on Customer.io election]`
-- **Permitted Documents:** `[Blank — e.g., Section 5.2 Items 1–3 only, or Items 1–4 including private local PNG/snapshot archive transfer]`
+- **Permitted Questions:** `[None authorized — Stage 2 DEFERRED PENDING CLARIFICATION]`
+- **Permitted Documents:** `[None authorized for external transfer — Stage 2 DEFERRED PENDING CLARIFICATION]`
 - **Mandatory Conditions & Exclusions Applied:**
-  - Stage 2 approval covers **internal preparation and external routing to Qualified Legal Counsel (`Stage 3`) only**.
-  - **Excludes** any vendor/rights-holder contact (`Stage 4`), any `SOURCE_REGISTER.md` Dimension 6 edit (`Stage 5`), any `catalogue_governance.json` or `src/data/catalogue/*.json` change (`Phase 5C`), and any `Phase 5B WP2` engineering/data work (`Stage 6`).
-  - **Excludes** `Prospecting & Enrichment` candidates (`ZoomInfo`, `Clay`, `Apollo.io`, `Lusha`, `Hunter.io`) and all `7` `S6` held products unless separately authorized in a future decision record.
-  - Additional Product Owner conditions: `[Blank]`
-- **Product Owner Signature / Recorded Approval Reference:** `[Blank — Signed Name / Role / Timestamp / Document Reference]`
+  - Under the recorded **Option C** deferral (`2026-12-04`), **Stage 2 routing (`Stage 2`), legal counsel engagement (`Stage 3`), and vendor/rights-holder outreach (`Stage 4`) are NOT authorized**.
+  - All `8` product/hostname scope elections (`Section 6.2`) remain unselected (`PENDING`), and the `5` clarification areas in `Section 8` remain open without resolution.
+  - **Excludes** any `SOURCE_REGISTER.md` Dimension 6 edit (`Stage 5`), any `catalogue_governance.json` (`clearances: []`) or `src/data/catalogue/*.json` (`0` records) change (`Phase 5C`), and any `Phase 5B WP2` engineering/data work (`Blocked / Gated`).
+  - **Excludes** `Prospecting & Enrichment` candidates (`ZoomInfo`, `Clay`, `Apollo.io`, `Lusha`, `Hunter.io`) and all `7` `S6` held products.
+  - Additional Product Owner conditions: `[None recorded — pending Product Owner clarification resolution]`
+- **Product Owner Signature / Recorded Approval Reference:** `[Not recorded — Option C deferral logged without fabricated signature or external engagement approval]`
 
 ---
 
@@ -251,12 +253,12 @@ Counsel's written analysis must address each approved question below (incorporat
 
 ---
 
-## 8. Unresolved Questions Requiring Product Owner Input
+## 8. Preserved Unresolved Clarification Register *(Option C Deferral — Open Areas)*
 
-Before closing Section 6 of this decision packet, explicit Product Owner input is required on:
+Following the Product Owner's **Option C** selection (`DEFERRED PENDING CLARIFICATION` on `2026-12-04`), the following **five unresolved decision areas** remain explicitly open and must not be resolved without subsequent Product Owner input:
 
-1. **Primary Decision (`Option A`, `Option B`, or `Option C`):** Authorize Stage 2 Qualified Legal Counsel routing, decline counsel routing, or defer pending clarification?
-2. **`Customer.io` Strategy (`customer.io`):** Route `Customer.io` (`ULQ-03`) to counsel first, hold it solely for a future Stage 4 vendor-consent request, or defer `Customer.io` beyond the `28 December 2026` Public Beta window?
-3. **Zapier Citation Handling (`platform.zapier.com`):** Confirm whether to include `platform.zapier.com` in counsel review alongside `zapier.com` and `docs.zapier.com`, or pre-mark `platform.zapier.com` redirect citations for retirement in favor of canonical `docs.zapier.com`?
-4. **Counsel Selection, Conflict Check, Budget Cap & Turnaround (`Section 5.6`):** Name the intended Qualified Legal Counsel recipient (or formal selection process), confirm multi-jurisdictional coverage (India, US, Australia, England & Wales, Germany/Estonia EU Directive `96/9/EC`), set fee cap/budget limits, and state target delivery timing relative to the `28 December 2026` planning window (noting `Phase 5B WP2` requires `~23–34` post-gate hours plus `ROADMAP.md` operating rule that gates are never bypassed for dates).
-5. **External Screenshot/DOM Archive Sharing & Supplemental Priority 3 Captures:** Confirm confidential sharing of the locally archived Stage 1 evidence folder (`36` + `43` PNGs and `20` `.txt` DOM snapshots), and confirm whether to supplement Priority 3 pages (`EVD-LIVE-H02`, `H03`, `H04` below-the-fold footers) before or only if requested by counsel.
+1. **`Customer.io` Strategy (`customer.io`):** Decide whether to (a) include `Customer.io` in counsel review (`ULQ-03`), (b) hold `Customer.io` for a separate future Stage 4 vendor-consent decision (`Peaberry Software, Inc.`), or (c) defer `Customer.io` beyond the Beta window (`28 December 2026`).
+2. **Zapier Hostname Handling (`platform.zapier.com`):** Decide whether to (a) include `platform.zapier.com` in counsel review alongside `zapier.com` and `docs.zapier.com`, or (b) retire its redirect citations in favour of canonical `docs.zapier.com`.
+3. **Counsel Selection:** (a) Identify a qualified counsel selection process, and (b) confirm required jurisdictional coverage (preserving Section 5.1 criteria across India, US [`California`, `Delaware`, `Massachusetts` direct competence or qualified local co-counsel, `Oregon`], Australia / NSW, England & Wales, and Germany / Estonia / EU Directive `96/9/EC`).
+4. **Budget and Timing:** (a) Define an approved fee cap and engagement structure, and (b) establish a realistic turnaround target (noting the `28 December 2026` Public Beta target remains unchanged and no release gate may be bypassed to meet that date).
+5. **Evidence Handling:** (a) Decide whether the private local archive containing `36` original PNGs, `43` remediation PNGs, and `20` DOM snapshots will be shared with counsel, and (b) decide whether Priority 3 supplemental captures for `H02`, `H03`, and `H04` should be completed before counsel review or only if requested.
