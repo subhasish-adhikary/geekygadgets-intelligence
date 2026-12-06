@@ -1,9 +1,9 @@
 import { z } from 'zod';
 import {
-  getPublishedIntegrations,
-  getPublishedPricingPlans,
-  getPublishedProducts,
-} from '@/lib/data/catalogue';
+  resolveStackCatalogProvider,
+  type StackCatalogMode,
+  type StackCatalogProvider,
+} from './catalog-provider';
 import type { PublicPricingPlan, PublicProduct } from '@/types/catalogue';
 import type {
   BudgetConstraints,
@@ -239,6 +239,7 @@ export interface ActionExplanationContext {
   base_monthly_retained_spend?: number | null;
   base_spend_comparable?: boolean;
   base_incomparable_reason?: string | null;
+  catalog_mode?: StackCatalogMode;
 }
 
 export interface BatchExplanationParams {
@@ -251,6 +252,7 @@ export interface BatchExplanationParams {
   inventory_pricing_by_id?: ReadonlyMap<string, EvaluatedPricingItem>;
   integration_compatibility_by_inventory_id?: ReadonlyMap<string, IntegrationCompatibilityReport>;
   allow_annual_to_monthly_amortization?: boolean;
+  catalog_mode?: StackCatalogMode;
 }
 
 // =============================================================================
@@ -588,6 +590,7 @@ function collectRejectedAlternatives(params: {
   baseMonthlyRetainedSpend: number | null;
   baseSpendComparable: boolean;
   baseIncomparableReason: string | null;
+  catalogProvider: StackCatalogProvider;
 }): RejectedAlternative[] {
   const {
     decision,
@@ -603,6 +606,7 @@ function collectRejectedAlternatives(params: {
     baseMonthlyRetainedSpend,
     baseSpendComparable,
     baseIncomparableReason,
+    catalogProvider,
   } = params;
 
   const { action_item: act, decision_rule_id: ruleId, affected_requirement_ids: affectedReqIds } = decision;
@@ -664,8 +668,8 @@ function collectRejectedAlternatives(params: {
   if (inspectedPlanSlug) {
     const prod = trustedProductsBySlug.get(inspectedPlanSlug.toLowerCase());
     if (prod) {
-      const plans = getPublishedPricingPlans(prod.slug);
-      const ints = getPublishedIntegrations(prod.slug);
+      const plans = catalogProvider.getPublishedPricingPlans(prod.slug);
+      const ints = catalogProvider.getPublishedIntegrations(prod.slug);
       if (plans.length > 1 || act.recommended_plan_name) {
         const qtyCtx =
           quantityContextBySlug?.get(prod.slug) ??
@@ -835,7 +839,7 @@ function collectRejectedAlternatives(params: {
         continue;
       }
 
-      const plans = getPublishedPricingPlans(prod.slug);
+      const plans = catalogProvider.getPublishedPricingPlans(prod.slug);
       if (plans.length === 0) {
         addRejection({
           candidate_slug: prod.slug,
@@ -855,7 +859,7 @@ function collectRejectedAlternatives(params: {
         product: prod,
         plans,
         targetReqs: targetIntReqs,
-        publishedInts: getPublishedIntegrations(prod.slug),
+        publishedInts: catalogProvider.getPublishedIntegrations(prod.slug),
         budget,
         fxRates,
         qtyCtx,
@@ -955,9 +959,11 @@ export function buildActionExplanation(ctx: ActionExplanationContext): ActionExp
     base_monthly_retained_spend = null,
     base_spend_comparable = false,
     base_incomparable_reason = null,
+    catalog_mode,
   } = ctx;
 
-  const trustedProducts = getPublishedProducts();
+  const catalogProvider = resolveStackCatalogProvider(catalog_mode);
+  const trustedProducts = catalogProvider.getPublishedProducts();
   const trustedProductsBySlug = new Map(trustedProducts.map((p) => [p.slug.toLowerCase(), p]));
 
   const resolvedInvItem =
@@ -1086,6 +1092,7 @@ export function buildActionExplanation(ctx: ActionExplanationContext): ActionExp
     baseMonthlyRetainedSpend: base_monthly_retained_spend,
     baseSpendComparable: base_spend_comparable,
     baseIncomparableReason: base_incomparable_reason,
+    catalogProvider,
   });
 
   return ActionExplanationSchema.parse({
@@ -1149,10 +1156,12 @@ export function buildAllActionExplanations(
     inventory_pricing_by_id,
     integration_compatibility_by_inventory_id,
     allow_annual_to_monthly_amortization = false,
+    catalog_mode,
   } = params;
 
   const targetCurrency = normalizeCurrencyCode(budget.currency) ?? 'USD';
-  const trustedProducts = getPublishedProducts();
+  const catalogProvider = resolveStackCatalogProvider(catalog_mode);
+  const trustedProducts = catalogProvider.getPublishedProducts();
   const trustedProductsBySlug = new Map(trustedProducts.map((p) => [p.slug.toLowerCase(), p]));
   const invById = new Map(audit.normalized_inventory.map((i) => [i.id, i]));
   const reqById = new Map(requirements.map((r) => [r.id, r]));
@@ -1204,7 +1213,7 @@ export function buildAllActionExplanations(
     const recProd = recSlug ? trustedProductsBySlug.get(recSlug.toLowerCase()) ?? null : null;
 
     if (recProd) {
-      const plans = getPublishedPricingPlans(recProd.slug);
+      const plans = catalogProvider.getPublishedPricingPlans(recProd.slug);
       const matchedPlan: PublicPricingPlan | null = recPlanName
         ? plans.find((p) => p.plan_name.toLowerCase() === recPlanName.toLowerCase()) ?? null
         : plans.length === 1
@@ -1246,7 +1255,7 @@ export function buildAllActionExplanations(
           source_tool_name: recProd.name,
           source_product_slug: recProd.slug,
           requirements: affectedIntReqs,
-          published_integrations: getPublishedIntegrations(recProd.slug),
+          published_integrations: catalogProvider.getPublishedIntegrations(recProd.slug),
           candidate_plan: matchedPlan,
         });
       }
@@ -1264,9 +1273,9 @@ export function buildAllActionExplanations(
             trustedProductsBySlug.has(invItem.product_slug.toLowerCase())
         );
         const pubInts =
-          isCleared && invItem.product_slug ? getPublishedIntegrations(invItem.product_slug) : [];
+          isCleared && invItem.product_slug ? catalogProvider.getPublishedIntegrations(invItem.product_slug) : [];
         const pubPlans =
-          isCleared && invItem.product_slug ? getPublishedPricingPlans(invItem.product_slug) : [];
+          isCleared && invItem.product_slug ? catalogProvider.getPublishedPricingPlans(invItem.product_slug) : [];
         const currPlan = invItem.current_plan
           ? pubPlans.find((p) => p.plan_name.toLowerCase() === invItem.current_plan!.toLowerCase()) ??
             (pubPlans.length === 1 ? pubPlans[0]! : null)
@@ -1319,6 +1328,7 @@ export function buildAllActionExplanations(
       base_monthly_retained_spend: baseline.baseline_monthly_spend,
       base_spend_comparable: baseline.comparable,
       base_incomparable_reason: baseline.incomparable_reason,
+      catalog_mode,
     });
 
     explanationByActionId.set(act.id, explanation);

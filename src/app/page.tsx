@@ -78,7 +78,7 @@ export default function HomePage() {
                   href="/software"
                   className="text-xs font-medium text-primary hover:underline inline-flex items-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
                 >
-                  View catalogue shell <ArrowRight className="h-3 w-3" />
+                  Explore software catalogue <ArrowRight className="h-3 w-3" />
                 </Link>
               </CardContent>
             </Card>
@@ -102,7 +102,7 @@ export default function HomePage() {
                   href="/compare"
                   className="text-xs font-medium text-primary hover:underline inline-flex items-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
                 >
-                  View comparison shell <ArrowRight className="h-3 w-3" />
+                  Compare products side by side <ArrowRight className="h-3 w-3" />
                 </Link>
               </CardContent>
             </Card>
@@ -126,7 +126,7 @@ export default function HomePage() {
                   href="/stack-builder"
                   className="text-xs font-medium text-primary hover:underline inline-flex items-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
                 >
-                  View Stack Builder design <ArrowRight className="h-3 w-3" />
+                  Launch Stack Builder <ArrowRight className="h-3 w-3" />
                 </Link>
               </CardContent>
             </Card>
@@ -150,7 +150,7 @@ export default function HomePage() {
                   href="/workflows"
                   className="text-xs font-medium text-primary hover:underline inline-flex items-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
                 >
-                  View workflow library shell <ArrowRight className="h-3 w-3" />
+                  View workflow library <ArrowRight className="h-3 w-3" />
                 </Link>
               </CardContent>
             </Card>

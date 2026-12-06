@@ -1,10 +1,10 @@
 import { z } from 'zod';
 import {
-  getPublishedIntegrations,
-  getPublishedPricingPlans,
-  getPublishedProducts,
-} from '@/lib/data/catalogue';
-import type { PublicPricingPlan, PublicProduct } from '@/types/catalogue';
+  resolveStackCatalogProvider,
+  type StackCatalogMode,
+  type StackCatalogProvider,
+} from './catalog-provider';
+import type { PublicIntegration, PublicPricingPlan, PublicProduct } from '@/types/catalogue';
 import type {
   BudgetConstraints,
   BusinessContext,
@@ -111,6 +111,10 @@ export interface ActionResolutionInput {
    * Explicit flag allowing deterministic annual total / 12 amortization in delta comparisons.
    */
   allow_annual_to_monthly_amortization?: boolean;
+  /**
+   * Server-side catalogue data provider mode (`'published'` default, or `'prototype_demo'`).
+   */
+  catalog_mode?: StackCatalogMode;
 }
 
 // =============================================================================
@@ -371,7 +375,7 @@ export function evaluateAllPlansForProduct(params: {
   product: PublicProduct;
   plans: readonly PublicPricingPlan[];
   targetReqs: readonly ExtendedIntegrationRequirement[];
-  publishedInts: ReturnType<typeof getPublishedIntegrations>;
+  publishedInts: PublicIntegration[];
   budget: BudgetConstraints;
   fxRates: readonly ExplicitFxRate[];
   qtyCtx: PricingQuantityContext | null;
@@ -596,7 +600,7 @@ export function selectLowestCostEligiblePlan(params: {
   product: PublicProduct;
   plans: readonly PublicPricingPlan[];
   targetReqs: readonly ExtendedIntegrationRequirement[];
-  publishedInts: ReturnType<typeof getPublishedIntegrations>;
+  publishedInts: PublicIntegration[];
   budget: BudgetConstraints;
   fxRates: readonly ExplicitFxRate[];
   qtyCtx: PricingQuantityContext | null;
@@ -693,7 +697,8 @@ function findDefensibleAlternativeCandidate(
   baseMonthlyRetainedSpend?: number | null,
   baseSpendComparable?: boolean,
   allowAnnualAmortization = false,
-  outLimitations?: string[]
+  outLimitations?: string[],
+  catalogProvider: StackCatalogProvider = resolveStackCatalogProvider('published')
 ): EvaluatedAlternativeCandidate | null {
   // Ensure candidates strictly follow deterministic suitability ranking
   const sortedScoring = [...rankedCandidates].sort(compareSuitabilityResults);
@@ -724,8 +729,8 @@ function findDefensibleAlternativeCandidate(
     );
     if (!coversAll) continue;
 
-    const pubPlans = getPublishedPricingPlans(pubProduct.slug);
-    const pubInts = getPublishedIntegrations(pubProduct.slug);
+    const pubPlans = catalogProvider.getPublishedPricingPlans(pubProduct.slug);
+    const pubInts = catalogProvider.getPublishedIntegrations(pubProduct.slug);
 
     if (pubPlans.length === 0) {
       outLimitations?.push(
@@ -801,7 +806,8 @@ export function resolveStackActions(input: ActionResolutionInput): ActionResolut
   const allowAnnualAmortization = input.allow_annual_to_monthly_amortization ?? false;
 
   // 1. Resolve Layer 4 cleared public catalogue directly inside engine boundary
-  const publishedProducts = getPublishedProducts();
+  const catalogProvider = resolveStackCatalogProvider(input.catalog_mode);
+  const publishedProducts = catalogProvider.getPublishedProducts();
   const trustedProductsBySlug = new Map<string, PublicProduct>();
   for (const prod of publishedProducts) {
     trustedProductsBySlug.set(prod.slug.toLowerCase(), prod);
@@ -864,11 +870,11 @@ export function resolveStackActions(input: ActionResolutionInput): ActionResolut
     } else {
       const pubInts =
         item.source === 'published_catalogue' && item.product_slug && trustedProductsBySlug.has(item.product_slug.toLowerCase())
-          ? getPublishedIntegrations(item.product_slug)
+          ? catalogProvider.getPublishedIntegrations(item.product_slug)
           : [];
       const pubPlans =
         item.source === 'published_catalogue' && item.product_slug && trustedProductsBySlug.has(item.product_slug.toLowerCase())
-          ? getPublishedPricingPlans(item.product_slug)
+          ? catalogProvider.getPublishedPricingPlans(item.product_slug)
           : [];
       const matchedPlan = item.current_plan
         ? pubPlans.find((p) => p.plan_name.toLowerCase() === item.current_plan?.toLowerCase()) ??
@@ -1248,7 +1254,8 @@ export function resolveStackActions(input: ActionResolutionInput): ActionResolut
         null,
         false,
         allowAnnualAmortization,
-        replacePlanLimitations
+        replacePlanLimitations,
+        catalogProvider
       );
 
       if (replacePlanLimitations.length > 0) {
@@ -1343,7 +1350,7 @@ export function resolveStackActions(input: ActionResolutionInput): ActionResolut
       let upgradeSelection: PlanSelectionResult | null = null;
 
       if (onlyPlanDependent && pubProduct) {
-        const allPlans = getPublishedPricingPlans(pubProduct.slug);
+        const allPlans = catalogProvider.getPublishedPricingPlans(pubProduct.slug);
         const mandatoryIntReqs = sortedReqs.filter(
           (r) => Boolean(r.required_integration) && r.priority === 'mandatory'
         );
@@ -1359,7 +1366,7 @@ export function resolveStackActions(input: ActionResolutionInput): ActionResolut
           product: pubProduct,
           plans: allPlans,
           targetReqs: mandatoryIntReqs,
-          publishedInts: getPublishedIntegrations(pubProduct.slug),
+          publishedInts: catalogProvider.getPublishedIntegrations(pubProduct.slug),
           budget: input.budget,
           fxRates,
           qtyCtx,
@@ -1613,7 +1620,7 @@ export function resolveStackActions(input: ActionResolutionInput): ActionResolut
           source_tool_name: addedEntry.candidate.product.name,
           source_product_slug: addedEntry.candidate.product.slug,
           requirements: targetReqs,
-          published_integrations: getPublishedIntegrations(addedEntry.candidate.product.slug),
+          published_integrations: catalogProvider.getPublishedIntegrations(addedEntry.candidate.product.slug),
           candidate_plan: addedEntry.candidate.selectedPlan,
         });
         if (extraInt.hard_constraint_outcome === 'pass' || extraInt.hard_constraint_outcome === 'not_applicable') {
@@ -1646,7 +1653,8 @@ export function resolveStackActions(input: ActionResolutionInput): ActionResolut
       runningMonthlySpend,
       runningSpendComparable,
       allowAnnualAmortization,
-      gapFallbackLimitations
+      gapFallbackLimitations,
+      catalogProvider
     );
 
     if (gapFallbackLimitations.length > 0) {

@@ -10,6 +10,8 @@ import {
   CreditCard,
   Ban,
   HelpCircle,
+  GitCompare,
+  Wrench,
 } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -18,9 +20,10 @@ import type { PublicProduct, PublicVendor } from '@/types/catalogue';
 export interface ProductProfileHeroProps {
   product: PublicProduct;
   vendor?: PublicVendor | null;
+  isDemoMode?: boolean;
 }
 
-export function ProductProfileHero({ product, vendor }: ProductProfileHeroProps) {
+export function ProductProfileHero({ product, vendor, isDemoMode = false }: ProductProfileHeroProps) {
   // Determine API status presentation.
   // Rules:
   //   1. Only show "Public API Documented" when api_status is explicitly 'Documented Public API'.
@@ -134,6 +137,14 @@ export function ProductProfileHero({ product, vendor }: ProductProfileHeroProps)
             <Badge variant="outline" className="font-medium text-foreground">
               {product.category}
             </Badge>
+            {isDemoMode && (
+              <Badge
+                variant="outline"
+                className="font-medium border-amber-500/40 bg-amber-50/70 text-amber-800 dark:bg-amber-950/30 dark:text-amber-300"
+              >
+                Synthetic Demonstration Fixture
+              </Badge>
+            )}
 
             {vendor && (
               <span className="flex items-center gap-1.5 text-muted-foreground">
@@ -158,20 +169,34 @@ export function ProductProfileHero({ product, vendor }: ProductProfileHeroProps)
             )}
           </div>
 
-          {/* External Product Website Link */}
-          {product.product_url && (
+          <div className="flex flex-wrap items-center gap-2">
             <Button asChild variant="outline" size="sm" className="gap-1.5">
-              <a
-                href={product.product_url}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`Visit official website for ${product.name}`}
-              >
-                <span>Visit Official Website</span>
-                <ExternalLink className="h-3.5 w-3.5" />
-              </a>
+              <Link href={`/compare?products=${encodeURIComponent(product.slug)}`}>
+                <GitCompare className="h-3.5 w-3.5" />
+                <span>Compare alternatives</span>
+              </Link>
             </Button>
-          )}
+            <Button asChild size="sm" className="gap-1.5">
+              <Link href={`/stack-builder?product=${encodeURIComponent(product.slug)}`}>
+                <Wrench className="h-3.5 w-3.5" />
+                <span>Evaluate in Stack Builder</span>
+              </Link>
+            </Button>
+            {/* External Product Website Link */}
+            {product.product_url && (
+              <Button asChild variant="outline" size="sm" className="gap-1.5">
+                <a
+                  href={product.product_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Visit official website for ${product.name}`}
+                >
+                  <span>Visit Official Website</span>
+                  <ExternalLink className="h-3.5 w-3.5" />
+                </a>
+              </Button>
+            )}
+          </div>
         </div>
 
         {/* Product Title */}

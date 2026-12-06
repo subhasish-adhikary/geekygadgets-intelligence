@@ -1,7 +1,7 @@
 'use client';
 
 import * as React from 'react';
-import { AlertCircle, Loader2, Play, RotateCcw, ShieldCheck } from 'lucide-react';
+import { AlertCircle, Loader2, Play, RotateCcw, ShieldAlert, ShieldCheck, Sparkles } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
 import type { PublicProduct } from '@/types/catalogue';
@@ -12,6 +12,7 @@ import {
 } from '@/lib/stack-builder/requirement-presets';
 import {
   buildAuditRequestFromDraft,
+  createEmptyInventoryDraft,
   createEmptyStackBuilderDraft,
   extractPartialBusinessContext,
   isClientSafeAuditErrorResponse,
@@ -19,7 +20,9 @@ import {
   mapRequirementIssuePathToErrorKey,
   type RequirementDraftItem,
   type StackBuilderFormDraft,
+  type StackCatalogMode,
 } from '@/lib/stack-builder/client-contract';
+import { trackProductEvent } from '@/lib/analytics/events';
 import { BusinessContextForm } from './business-context-form';
 import { BudgetConstraintsForm } from './budget-constraints-form';
 import { ExistingStackEditor } from './existing-stack-editor';
@@ -28,6 +31,8 @@ import { AuditResultsView } from './audit-results-view';
 
 export interface StackBuilderWorkspaceProps {
   publishedProducts: PublicProduct[];
+  demoProducts?: PublicProduct[];
+  initialProductSlug?: string | null;
 }
 
 function mergePresetRows(
@@ -88,16 +93,78 @@ function mergePresetRows(
   return [...nextPresetRows, ...userDefinedManualRows];
 }
 
+function buildInitialDraft(
+  publishedProducts: PublicProduct[],
+  demoProducts: PublicProduct[],
+  initialProductSlug?: string | null
+): {
+  catalogMode: StackCatalogMode;
+  draft: StackBuilderFormDraft;
+  presets: ReturnType<typeof generateRequirementPresets>;
+} {
+  const catalogMode: StackCatalogMode =
+    publishedProducts.length === 0 && demoProducts.length > 0 ? 'prototype_demo' : 'published';
+  const activePool = catalogMode === 'prototype_demo' ? demoProducts : publishedProducts;
+  const draft = createEmptyStackBuilderDraft();
+  draft.catalog_mode = catalogMode;
+
+  if (initialProductSlug) {
+    const matched = activePool.find(
+      (p) => p.slug.toLowerCase() === initialProductSlug.trim().toLowerCase()
+    );
+    if (matched) {
+      draft.existing_stack = [
+        {
+          ...createEmptyInventoryDraft('inv-handoff-1'),
+          source: 'published_catalogue',
+          product_slug: matched.slug,
+          product_name: matched.name,
+          category: matched.category,
+          status: 'essential',
+        },
+      ];
+    }
+  }
+
+  return {
+    catalogMode,
+    draft,
+    presets: generateRequirementPresets({}),
+  };
+}
+
 export function StackBuilderWorkspace({
   publishedProducts,
+  demoProducts = [],
+  initialProductSlug = null,
 }: StackBuilderWorkspaceProps) {
-  const [draft, setDraft] = React.useState<StackBuilderFormDraft>(() =>
-    createEmptyStackBuilderDraft()
+  const isDemoAvailable = publishedProducts.length === 0 && demoProducts.length > 0;
+  const initialSetup = React.useMemo(
+    () => buildInitialDraft(publishedProducts, demoProducts, initialProductSlug),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    []
   );
+
+  const [catalogMode, setCatalogMode] = React.useState<StackCatalogMode>(initialSetup.catalogMode);
+  const [draft, setDraft] = React.useState<StackBuilderFormDraft>(initialSetup.draft);
   const [requirementRows, setRequirementRows] = React.useState<RequirementDraftItem[]>([]);
-  const [skippedRules, setSkippedRules] = React.useState<SkippedPresetRule[]>(() =>
-    generateRequirementPresets({}).skipped_rules
+  const [skippedRules, setSkippedRules] = React.useState<SkippedPresetRule[]>(
+    initialSetup.presets.skipped_rules
   );
+  const activeProducts = React.useMemo(
+    () => (catalogMode === 'prototype_demo' ? demoProducts : publishedProducts),
+    [catalogMode, demoProducts, publishedProducts]
+  );
+  const hasTrackedStartRef = React.useRef(false);
+
+  React.useEffect(() => {
+    if (hasTrackedStartRef.current) return;
+    hasTrackedStartRef.current = true;
+    trackProductEvent('stack_builder_started', {
+      catalog_mode: initialSetup.catalogMode,
+      entry_source: initialProductSlug ? 'profile_handoff' : 'direct',
+    });
+  }, [initialSetup.catalogMode, initialProductSlug]);
   const [fieldErrors, setFieldErrors] = React.useState<Record<string, string>>({});
   const [submitError, setSubmitError] = React.useState<{
     message: string;
@@ -165,12 +232,100 @@ export function StackBuilderWorkspace({
     );
   };
 
+  const handleToggleCatalogMode = (nextMode: StackCatalogMode) => {
+    markModified();
+    setCatalogMode(nextMode);
+    setDraft((prev) => ({
+      ...prev,
+      catalog_mode: nextMode,
+    }));
+  };
+
+  const handleLoadSampleScenario = () => {
+    markModified();
+    const targetMode: StackCatalogMode = isDemoAvailable ? 'prototype_demo' : catalogMode;
+    setCatalogMode(targetMode);
+    const sampleContext: StackBuilderFormDraft['business_context'] = {
+      business_model: 'b2b_saas',
+      industry: 'B2B FinTech',
+      company_stage: 'seed',
+      employee_range: '11_50',
+      gtm_team_size: '6',
+      primary_geography: 'india_domestic',
+      gtm_motion: 'outbound',
+      average_deal_size: '5k_25k',
+      sales_cycle: '1_to_3_months',
+    };
+    const presetResult = generateRequirementPresets(extractPartialBusinessContext(sampleContext));
+    const sampleCrm = demoProducts.find((p) => p.slug === 'demo-pulse-crm') ?? activeProducts[0];
+    const sampleStack = sampleCrm
+      ? [
+          {
+            ...createEmptyInventoryDraft('inv-demo-1'),
+            source: 'published_catalogue' as const,
+            product_slug: sampleCrm.slug,
+            product_name: sampleCrm.name,
+            category: sampleCrm.category,
+            current_plan: 'Growth',
+            seat_count: '4',
+            recurring_cost: '116',
+            currency: 'USD',
+            billing_interval: 'month' as const,
+            billing_basis: 'account' as const,
+            primary_usage: 'Core CRM deal pipeline and contact management',
+            status: 'essential' as const,
+          },
+        ]
+      : [];
+
+    setDraft({
+      business_context: sampleContext,
+      budget: {
+        max_recurring_budget: '450',
+        currency: 'USD',
+        tax_inclusive: 'false',
+        billing_preference: 'monthly',
+        max_acceptable_commitment: 'annual',
+        budget_flexibility: 'moderate_10_percent',
+      },
+      existing_stack: sampleStack,
+      fx_rates: [],
+      quantity_contexts: sampleCrm
+        ? [
+            {
+              id: 'qty-demo-1',
+              product_slug: sampleCrm.slug,
+              confirmed_seats: '4',
+              confirmed_users: '4',
+              is_account_total_confirmed: 'false',
+            },
+          ]
+        : [],
+      allow_annual_to_monthly_amortization: true,
+      explicit_dependencies: [],
+      catalog_mode: targetMode,
+    });
+    setSkippedRules(presetResult.skipped_rules);
+    setRequirementRows(
+      presetResult.presets.map((preset) => ({
+        requirement: preset.requirement,
+        preset,
+        included: true,
+        required_directionality: '',
+        required_trigger_model: '',
+      }))
+    );
+    setFieldErrors({});
+  };
+
   const handleResetAll = () => {
     inFlightController.current?.abort();
     isSubmittingRef.current = false;
     shouldFocusResultsRef.current = false;
     setIsSubmitting(false);
-    setDraft(createEmptyStackBuilderDraft());
+    const resetDraft = createEmptyStackBuilderDraft();
+    resetDraft.catalog_mode = catalogMode;
+    setDraft(resetDraft);
     setRequirementRows([]);
     setSkippedRules(generateRequirementPresets({}).skipped_rules);
     setFieldErrors({});
@@ -242,6 +397,13 @@ export function StackBuilderWorkspace({
             message: payload.error.message,
             issues: payload.error.issues ?? [],
           });
+          trackProductEvent('stack_recommendation_completed', {
+            catalog_mode: catalogMode,
+            total_actions: 0,
+            candidate_count: 0,
+            gap_count: 0,
+            outcome: 'error',
+          });
         } else {
           setSubmitError({
             message: 'Unable to complete the stack audit. Please try again.',
@@ -262,6 +424,13 @@ export function StackBuilderWorkspace({
       shouldFocusResultsRef.current = true;
       setAuditResponse(payload);
       setIsResultStale(false);
+      trackProductEvent('stack_recommendation_completed', {
+        catalog_mode: catalogMode,
+        total_actions: payload.audit_result.actions.length,
+        candidate_count: payload.audit_details.ranked_candidates.length,
+        gap_count: payload.audit_result.gaps.length,
+        outcome: 'success',
+      });
     } catch (err) {
       if (err instanceof DOMException && err.name === 'AbortError') {
         return;
@@ -284,20 +453,78 @@ export function StackBuilderWorkspace({
 
   return (
     <div className="space-y-8">
-      {/* Governance / Zero-Clearance Transparency Banner */}
-      <div className="rounded-lg border border-border bg-surface p-4 flex items-start gap-3 text-xs text-muted-foreground">
-        <ShieldCheck className="h-4 w-4 text-primary shrink-0 mt-0.5" aria-hidden="true" />
-        <div className="space-y-1">
-          <p className="text-foreground font-medium">
-            Deterministic, Evidence-Bounded Evaluation (Server Validated)
-          </p>
-          <p>
-            {publishedProducts.length === 0
-              ? 'Published catalogue currently holds 0 approved products (Layer 4 zero-clearance baseline). Audits evaluate your reported stack, requirement coverage, cost baselines, and verification blockers honestly without recommending unverified external tools.'
-              : `${publishedProducts.length} cleared public catalogue product(s) active alongside user-reported inventory assessment.`}
-          </p>
+      {/* Governance / Demo Transparency Banner */}
+      {catalogMode === 'prototype_demo' ? (
+        <div
+          role="note"
+          className="rounded-lg border border-amber-500/40 bg-amber-50/60 dark:bg-amber-950/20 p-4 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 text-xs"
+        >
+          <div className="flex items-start gap-3">
+            <ShieldAlert
+              className="h-4 w-4 text-amber-700 dark:text-amber-400 shrink-0 mt-0.5"
+              aria-hidden="true"
+            />
+            <div className="space-y-1">
+              <p className="text-foreground font-semibold uppercase tracking-wide">
+                Deterministic Stack Engine • Synthetic Demonstration Catalogue Active
+              </p>
+              <p className="text-muted-foreground leading-relaxed">
+                Layer 4 published catalogue currently holds 0 approved products. Prototype Demo Mode
+                evaluates 6 separated synthetic GTM tools across budget, hard constraints,
+                integrations, and India suitability without touching internal research files.
+              </p>
+            </div>
+          </div>
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
+            <Button
+              type="button"
+              variant="secondary"
+              size="sm"
+              className="h-8 text-xs gap-1.5"
+              onClick={handleLoadSampleScenario}
+            >
+              <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+              Load Sample Scenario
+            </Button>
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              className="h-8 text-xs"
+              onClick={() => handleToggleCatalogMode('published')}
+            >
+              Switch to Zero-Clearance Baseline
+            </Button>
+          </div>
         </div>
-      </div>
+      ) : (
+        <div className="rounded-lg border border-border bg-surface p-4 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 text-xs text-muted-foreground">
+          <div className="flex items-start gap-3">
+            <ShieldCheck className="h-4 w-4 text-primary shrink-0 mt-0.5" aria-hidden="true" />
+            <div className="space-y-1">
+              <p className="text-foreground font-medium">
+                Deterministic, Evidence-Bounded Evaluation (Server Validated)
+              </p>
+              <p>
+                {publishedProducts.length === 0
+                  ? 'Published catalogue currently holds 0 approved products (Layer 4 zero-clearance baseline). Audits evaluate your reported stack, requirement coverage, cost baselines, and verification blockers honestly without recommending unverified external tools.'
+                  : `${publishedProducts.length} cleared public catalogue product(s) active alongside user-reported inventory assessment.`}
+              </p>
+            </div>
+          </div>
+          {isDemoAvailable && (
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              className="h-8 text-xs shrink-0"
+              onClick={() => handleToggleCatalogMode('prototype_demo')}
+            >
+              Enable Synthetic Demo Catalogue
+            </Button>
+          )}
+        </div>
+      )}
 
       <form onSubmit={handleSubmit} noValidate className="space-y-6">
         <BusinessContextForm
@@ -335,7 +562,7 @@ export function StackBuilderWorkspace({
             markModified();
             setDraft((prev) => ({ ...prev, explicit_dependencies: nextDeps }));
           }}
-          publishedProducts={publishedProducts}
+          publishedProducts={activeProducts}
           errors={fieldErrors}
         />
 
@@ -345,7 +572,7 @@ export function StackBuilderWorkspace({
             markModified();
             setDraft((prev) => ({ ...prev, existing_stack: nextStack }));
           }}
-          publishedProducts={publishedProducts}
+          publishedProducts={activeProducts}
           errors={fieldErrors}
         />
 

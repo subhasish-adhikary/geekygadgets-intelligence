@@ -1,39 +1,114 @@
-import type { Metadata } from "next";
-import { PageContainer } from "@/components/layout/page-container";
-import { PageHeading } from "@/components/layout/page-heading";
-import { ModulePlaceholder } from "@/components/layout/module-placeholder";
+import type { Metadata } from 'next';
+import { PageContainer } from '@/components/layout/page-container';
+import { PageHeading } from '@/components/layout/page-heading';
+import { ProductCompareWorkspace } from '@/components/compare/product-compare-workspace';
+import {
+  getPublishedProducts,
+  getPublishedVendors,
+  getPublishedPricingPlans,
+  getPublishedIntegrations,
+  getPublishedIndiaSuitability,
+} from '@/lib/data/catalogue';
+import {
+  getPrototypeDemoProducts,
+  getPrototypeDemoVendors,
+  getPrototypeDemoPricingPlans,
+  getPrototypeDemoIntegrations,
+  getPrototypeDemoIndiaSuitability,
+  getPrototypeDemoVerificationMeta,
+  type PrototypeDemoVerificationMeta,
+} from '@/lib/prototype/demo-catalogue';
 
 export const metadata: Metadata = {
-  title: "Product Comparison Engine",
+  title: 'Product Comparison Engine | GeekyGadgets Intelligence',
   description:
-    "Evidence-backed side-by-side GTM product comparisons evaluating capabilities, pricing assumptions, and integration limits.",
+    'Side-by-side GTM software evaluations comparing capabilities, pricing assumptions, integrations, and India-market suitability.',
 };
 
-export default function ComparePage() {
+interface ComparePageProps {
+  searchParams?: Promise<{
+    products?: string | string[];
+  }>;
+}
+
+function parseSelectedSlugsParam(raw?: string | string[]): string[] {
+  const value = Array.isArray(raw) ? raw[0] : raw;
+  if (!value) return [];
+  return value
+    .split(',')
+    .map((s) => s.trim())
+    .filter(Boolean);
+}
+
+export default async function ComparePage({ searchParams }: ComparePageProps) {
+  const resolvedSearchParams = searchParams ? await searchParams : undefined;
+  const initialSelectedSlugs = parseSelectedSlugsParam(resolvedSearchParams?.products);
+
+  const publishedProducts = getPublishedProducts();
+  const isDemoMode = publishedProducts.length === 0;
+
+  if (isDemoMode) {
+    const demoProducts = getPrototypeDemoProducts();
+    const demoVendors = getPrototypeDemoVendors();
+    const demoPlans = demoProducts.flatMap((p) => getPrototypeDemoPricingPlans(p.slug));
+    const demoIntegrations = demoProducts.flatMap((p) => getPrototypeDemoIntegrations(p.slug));
+    const demoIndia = demoProducts
+      .map((p) => getPrototypeDemoIndiaSuitability(p.slug))
+      .filter((entry): entry is NonNullable<typeof entry> => entry !== null);
+    const verificationMetaBySlug: Record<string, PrototypeDemoVerificationMeta> = {};
+    for (const p of demoProducts) {
+      const meta = getPrototypeDemoVerificationMeta(p.slug);
+      if (meta) verificationMetaBySlug[p.slug] = meta;
+    }
+
+    return (
+      <div className="py-8 md:py-12">
+        <PageContainer>
+          <PageHeading
+            eyebrow="Module 02"
+            title="Product Comparison Engine"
+            description="Compare capabilities, pricing tiers, verified integrations, and India-market attributes side by side."
+          />
+
+          <ProductCompareWorkspace
+            products={demoProducts}
+            vendors={demoVendors}
+            pricingPlans={demoPlans}
+            integrations={demoIntegrations}
+            indiaSuitability={demoIndia}
+            verificationMetaBySlug={verificationMetaBySlug}
+            initialSelectedSlugs={initialSelectedSlugs}
+            isDemoMode
+          />
+        </PageContainer>
+      </div>
+    );
+  }
+
+  const publishedPlans = publishedProducts.flatMap((p) => getPublishedPricingPlans(p.slug));
+  const publishedIntegrations = publishedProducts.flatMap((p) => getPublishedIntegrations(p.slug));
+  const publishedIndia = publishedProducts
+    .map((p) => getPublishedIndiaSuitability(p.slug))
+    .filter((entry): entry is NonNullable<typeof entry> => entry !== null);
+
   return (
     <div className="py-8 md:py-12">
       <PageContainer>
         <PageHeading
           eyebrow="Module 02"
           title="Product Comparison Engine"
-          description="Direct, side-by-side evaluations comparing software across verifiable technical capabilities, true plan costs, and integration requirements."
+          description="Compare capabilities, pricing tiers, verified integrations, and India-market attributes side by side."
         />
 
-        <ModulePlaceholder
-          moduleName="Comparison Engine"
-          statusBadge="Planned for Phase 3"
-          plannedPhase="Phase 3 (Catalogue & Comparison MVP)"
-          description="Side-by-side product comparisons are planned for Phase 3 once curated product records and verified pricing tiers are established in Phase 2."
-          plannedFeatures={[
-            "Category-specific comparison matrices across the six core GTM categories.",
-            "Transparent pricing comparisons specifying billing currency, billing basis, and seat commitments.",
-            "Detailed capability support tiers distinguishing native features from higher-plan add-ons.",
-            "Integration compatibility matrices highlighting required connectors and data flow direction.",
-            "Editorial independence: comparisons avoid unsupported composite scores or sponsored ranking biases.",
-          ]}
+        <ProductCompareWorkspace
+          products={publishedProducts}
+          vendors={getPublishedVendors()}
+          pricingPlans={publishedPlans}
+          integrations={publishedIntegrations}
+          indiaSuitability={publishedIndia}
+          initialSelectedSlugs={initialSelectedSlugs}
         />
       </PageContainer>
     </div>
   );
 }
-
