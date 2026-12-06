@@ -2,9 +2,9 @@
 
 **Document:** `docs/SOURCE_REGISTER.md`  
 **Phase:** Phase 1 & Phase 2: Public-Source-First Research Foundation & Phase 2 Source Permission Assessment  
-**Version:** 1.4.5 (Reconciled Six-Dimension Model with Seven Assessed Operational Fields in Section 8)  
+**Version:** 1.4.6 (Post-Phase 2 `WP-C1`/`WP-C2` Canonical Documentation Hostname Closure; Section 6 baseline table retained at 78 rows for pipeline compatibility)
 **Date Evaluated:** 14 November 2026  
-**Date Updated:** 22 November 2026  
+**Date Updated:** 7 December 2026
 **Status:** Active / Phase 2 Preparation Underway (30-Product Universe Assessed; Brevo Retained Gated Pending Terms Verification; Factors Legacy Docs Unknown)  
 **Scope:** Legal, contractual, and technical evaluation of candidate public data source hostnames across official software vendors, technology adoption signals, buyer-pain discussions, and category research platforms.
 
@@ -73,6 +73,10 @@ To maintain deterministic hostname resolution without losing granular domain pro
 |---|---|---|---|
 | `docs.apollo.io` | `www.apollo.io` | Official Apollo Developer Documentation Portal | `approved_manual_only` |
 | `api.smartlead.ai` | `www.smartlead.ai` | Official Smartlead REST API Reference Portal | `approved_manual_only` |
+| `docs.customer.io` | `customer.io` | Official Customer.io Canonical Documentation Hostname (`WP-C1` PO decision; terms & rights assessment ongoing; no commercial republication clearance) | `approved_manual_only` |
+| `docs.zapier.com` | `zapier.com` | Official Zapier Canonical Documentation Portal (`WP-C2` PO decision: preferred over `platform.zapier.com` redirect citations; Row 68 in Section 6) | `approved_manual_only` |
+
+> **Canonical Documentation Provenance Note (`WP-C1` / `WP-C2`, `2026-12-07`):** Per Product Owner decisions recorded in [`docs/DECISIONS.md`](./DECISIONS.md) (`D-016`, `D-017`), `docs.customer.io` is added to the registered hostname inventory (`### 2.4.1`, `### 6.2`) for future factual documentation research where appropriate while remaining subject to the existing Customer.io rights assessment (`PENDING`, `ULQ-03` unresolved, zero commercial republication clearance), and `docs.zapier.com` (Row 68) is designated as the preferred canonical documentation source over `platform.zapier.com` redirect citations. Section 6 rows `1..78` (prior to `### 6.1`) remain unchanged to preserve existing deterministic build/validator parity.
 
 **Deterministic Hostname Validation Rule:**
 1. Parse every `exact_source_url` using a standard URL parser (e.g. `new URL(url).hostname`).
@@ -185,14 +189,14 @@ Official vendor hostnames provide primary, documented facts regarding positionin
 - **Exact URLs:**
   - Product Home: `https://customer.io/`
   - Pricing: `https://customer.io/pricing/`
-  - Developer Docs: `https://customer.io/docs/api/`
+  - Developer & Product Docs (Canonical Documentation Destination): `https://docs.customer.io/` (replaces legacy `customer.io/docs/api/` redirect; see `### 2.4.1`)
   - Terms of Service: `https://customer.io/legal/terms-of-service/`
   - Case Studies: `https://customer.io/learn/case-studies/livestorm`
   - Robots.txt: `https://customer.io/robots.txt`
-- **Terms of Service Analysis:** Customer.io Terms of Service govern platform usage; website terms prohibit unauthorized automated access, reproduction, or scraping of site assets.
+- **Terms of Service Analysis:** Customer.io Terms of Service govern platform usage; website terms prohibit unauthorized automated access, reproduction, or scraping of site assets. Canonical documentation hostname `docs.customer.io` (`WP-C1` PO decision, `2026-12-07`) remains subject to this existing rights assessment (`ULQ-03` unresolved; no commercial republication permission inferred and no publication clearance created).
 - **Robots.txt Analysis:** Disallows app paths (`/api`, `/studio`). Public marketing and documentation open.
 - **Access Controls:** Public pricing and docs open. CDP/App portal authenticated.
-- **Official API / Feed:** Extensive public Track API and App API documentation (`customer.io/docs/api/`).
+- **Official API / Feed:** Extensive public Track API and App API documentation (`https://docs.customer.io/`).
   - *Authentication:* Site ID + API Key (Track API) or Bearer Token (App API).
   - *Permitted Purpose:* Ingesting user behavioural events and managing campaigns/broadcasts.
   - *Rate Limits:* 100 req/s (Track API), 10 req/s (App API).
@@ -206,6 +210,26 @@ Official vendor hostnames provide primary, documented facts regarding positionin
   - *Commercial Republication:* `Restricted`
 - **Final Source Decision:** `approved_manual_only`
 - **Operational Condition:** Manual research of pricing tiers, case studies, and API documentation.
+
+### 2.4.1 `docs.customer.io` (Canonical Documentation Hostname — `WP-C1` Closure)
+- **Hostname:** `docs.customer.io`
+- **Parent Registered Hostname:** `customer.io` (Row 6)
+- **Source Owner:** Peaberry Software, Inc. dba Customer.io (Portland, OR, USA)
+- **Source Category:** Category A — Official Vendor Information
+- **Exact URLs:**
+  - Canonical Documentation Home: `https://docs.customer.io/`
+  - Redirect Origin (legacy path preserved for provenance): `https://customer.io/docs/api/`
+- **Terms & Governance Basis (`WP-C1`, `2026-12-07`):** Included in the registered hostname inventory per Product Owner decision (`docs/DECISIONS.md` D-016) as the canonical documentation hostname for future factual research where appropriate. All applicable terms and relevant provisions remain subject to the existing Customer.io rights assessment (`ULQ-03` preserved unchanged; `Customer.io` remains `PENDING`). Commercial republication permission is not inferred and no publication clearance is created.
+- **Permission Matrix:**
+  - *Manual Research:* `Allowed` (Canonical documentation inspection for factual research where appropriate)
+  - *Public API Access:* `Permission required` (Developer documentation portal; account-holder credentials govern workspace APIs)
+  - *Automated Monitoring:* `Restricted`
+  - *Automated Extraction:* `Prohibited`
+  - *Factual Storage:* `Allowed` (Subject to existing Customer.io terms and `ULQ-03` assessment)
+  - *Commercial Republication:* `Restricted` (No publication clearance)
+- **Final Source Decision:** `approved_manual_only`
+- **Operational Condition:** Registered canonical documentation hostname (`WP-C1` PO decision); commercial republication clearance remains `PENDING`.
+- **Last Verified Date:** 2026-12-07
 
 ### 2.5 `www.make.com`
 - **Hostname:** `www.make.com`
@@ -1388,7 +1412,7 @@ Official vendor hostnames provide primary, documented facts regarding positionin
   - Legacy Platform URL: `https://platform.zapier.com/`
   - Redirect Destination: `https://docs.zapier.com/platform/`
   - Robots.txt: `https://platform.zapier.com/robots.txt`
-- **Terms & Technical Analysis:** Governed by Zapier terms. Issues HTTP 301 Moved Permanently redirecting to `https://docs.zapier.com/platform/`. Registered as an active canonical redirector.
+- **Terms & Technical Analysis:** Governed by Zapier terms. Issues HTTP 301 Moved Permanently redirecting to `https://docs.zapier.com/platform/`. Registered as an active canonical redirector and preserved for historical Batch 5 source provenance (`WP-C2`: do not rely on `platform.zapier.com` redirect citations when the canonical `docs.zapier.com` documentation source is available).
 - **Access Controls:** Public HTTP redirect.
 - **Official API / Feed:** None on this hostname.
 - **Permission Matrix:**
@@ -1399,32 +1423,32 @@ Official vendor hostnames provide primary, documented facts regarding positionin
   - *Factual Storage:* `Allowed`
   - *Commercial Republication:* `Restricted`
 - **Final Source Decision:** `approved_manual_only`
-- **Operational Condition:** Registered as an active canonical redirector.
-- **Last Verified Date:** 2026-11-14
+- **Operational Condition:** Registered as an active canonical redirector; prefer canonical `docs.zapier.com` citations per `WP-C2` decision (`2026-12-07`). Do not infer permission for automated extraction or commercial republication.
+- **Last Verified Date:** 2026-12-07
 
 ### 2.53 `docs.zapier.com`
 - **Hostname:** `docs.zapier.com`
 - **Source Owner:** Zapier, Inc.
 - **Source Category:** Category A — Official Vendor Information
 - **Exact URLs:**
-  - Documentation Platform: `https://docs.zapier.com/`
-  - Platform Developer Docs: `https://docs.zapier.com/platform/`
+  - Documentation Platform (Canonical): `https://docs.zapier.com/`
+  - Platform Developer Docs (Canonical): `https://docs.zapier.com/platform/`
   - Platform Developer Terms: `https://zapier.com/legal/platform-developer-terms`
   - Robots.txt: `https://docs.zapier.com/robots.txt`
-- **Terms Analysis:** Mintlify-hosted canonical documentation platform. Developer terms govern creating public/private integrations; automated scraping of documentation is barred.
+- **Terms Analysis:** Mintlify-hosted canonical documentation platform. Developer terms govern creating public/private integrations; automated scraping of documentation is barred. Designated under `WP-C2` Product Owner decision (`2026-12-07`) as the canonical Zapier documentation hostname — prefer canonical `docs.zapier.com` citations over `platform.zapier.com` redirect citations while preserving existing source records and hostname provenance. Does not grant permission for automated extraction or commercial republication.
 - **Robots.txt Analysis:** Documentation paths accessible for search indexing.
 - **Access Controls:** Public documentation portal open to browser inspection.
 - **Official API / Feed:** Zapier Platform CLI & Partner API (Account-Holder CLI/API; developer authentication required; does not support public research).
 - **Permission Matrix:**
-  - *Manual Research:* `Allowed` (Human review of developer documentation)
+  - *Manual Research:* `Allowed` (Human review of canonical developer documentation)
   - *Public API Access:* `Permission required` (Developer token)
   - *Automated Monitoring:* `Restricted`
   - *Automated Extraction:* `Prohibited`
   - *Factual Storage:* `Allowed`
   - *Commercial Republication:* `Restricted`
 - **Final Source Decision:** `approved_manual_only`
-- **Operational Condition:** Manual review of integration architecture, CLI specifications, and connector schemas only.
-- **Last Verified Date:** 2026-11-14
+- **Operational Condition:** Canonical documentation source (`WP-C2` PO decision, `2026-12-07`) for manual review of integration architecture, CLI specifications, and connector schemas; no automated extraction or commercial republication clearance inferred.
+- **Last Verified Date:** 2026-12-07
 
 ### 2.54 `n8n.io`
 - **Hostname:** `n8n.io`
@@ -2076,6 +2100,14 @@ An approved API or syndication feed does not grant permission for general websit
 | `www.amplitude.com` | Amplitude HTTP API v2 | Account-Holder API | Authenticated Amplitude project admins | API Key + Secret Key (Basic Auth) | Behavioral event ingestion and cohort analysis for customer project. | Tiered plan limits | **No** — Customer event ingestion only; competitive intelligence barred. | Yes | Amplitude Terms of Service. |
 | `plausible.io` | Plausible Stats API | Account-Holder API | Active Plausible site owners | Site Owner API Token (Bearer) | Dashboard stats querying and custom reporting for authenticated site owners. | 600 req/hour | **No** — Authenticated site analytics only. | Yes | Plausible Terms of Service. |
 | `help.june.so` | June API / SDK | Account-Holder API | Active June workspace users | Workspace Write Key / Bearer Token | User event capture and company cohort synchronization for account holders. | Enforced per workspace | **No** — Workspace event analytics only. | Yes | June Terms of Service. |
+
+### 6.2 Post-Phase 2 Canonical Documentation Hostname Additions (`WP-C1` / `WP-C2`)
+*(Preserves the 78-row Phase 1–2 register in Section 6 above for existing dataset validator compatibility while recording subsequent Product Owner hostname registrations from [`docs/DECISIONS.md`](./DECISIONS.md) D-016 and D-017.)*
+
+| Ref | Source Hostname | Owner | Parent Hostname | Manual Research | Auto Extraction | Commercial Republication | Final Source Decision | Provenance & Rights Posture (`2026-12-07`) |
+|---|---|---|---|---|---|---|---|---|
+| `WP-C1` | `docs.customer.io` | Peaberry Software, Inc. | `customer.io` (Row 6) | Allowed | Prohibited | Restricted | `approved_manual_only` | Registered canonical documentation hostname (`D-016`). Remains subject to existing Customer.io rights assessment (`ULQ-03` unresolved, `Customer.io` `PENDING`); zero commercial republication permission inferred. |
+| `WP-C2` | `docs.zapier.com` | Zapier, Inc. | `zapier.com` (Row 66; already Row 68 in §6) | Allowed | Prohibited | Restricted | `approved_manual_only` | Designated canonical documentation source (`D-017`); prefer `docs.zapier.com` citations over `platform.zapier.com` (Row 67) redirect citations while preserving existing provenance. Zero automated extraction or commercial republication permission inferred. |
 
 ---
 

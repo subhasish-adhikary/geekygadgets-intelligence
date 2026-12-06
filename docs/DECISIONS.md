@@ -92,3 +92,36 @@ Use `/software/` and `/software/[slug]` for software discovery and profiles. Do 
 **Status:** Approved
 
 Task 1 is limited to the application scaffold, design-token foundation, shadcn initialisation, validation/test setup, GitHub Actions CI, and a minimal noindex route deployed through the existing Vercel project URL. Do not provision Supabase, implement product modules, build the admin system, or connect `geekygadgets.in` in this task.
+
+## D-016: WP-C1 Customer.io canonical documentation hostname registration
+**Date:** 7 December 2026 | **Status:** Accepted
+
+Include `docs.customer.io` in the registered hostname inventory (`docs/SOURCE_REGISTER.md`) and treat it as a canonical documentation hostname for future factual research where appropriate. Its terms and relevant provisions remain subject to the existing rights assessment (`ULQ-03` and related open factual questions preserved unchanged). Do not infer commercial republication permission or create publication clearance. Customer.io remains `PENDING` for individual rights clearance and `src/config/catalogue_governance.json` remains `clearances: []`.
+
+## D-017: WP-C2 Zapier canonical documentation hostname preference
+**Date:** 7 December 2026 | **Status:** Accepted
+
+Keep `docs.zapier.com` registered as the canonical documentation hostname in `docs/SOURCE_REGISTER.md`. Prefer canonical documentation citations from `docs.zapier.com` and do not rely on `platform.zapier.com` redirect citations when the canonical documentation source is available. Preserve hostname provenance and existing source records; do not infer permission for automated extraction or commercial republication.
+
+## D-018: WP-C3 Defer external counsel selection and engagement at prototype stage
+**Date:** 7 December 2026 | **Status:** Accepted
+
+Defer external counsel selection and engagement at the prototype stage and follow a proportionate public-source research approach:
+- Consult current publicly available Indian laws, government notifications, official guidance, vendor terms, and official product documentation.
+- Record source URLs and verification dates, use original wording for product descriptions and comparisons, and link to original vendor sources where practical.
+- Avoid reproducing vendor marketing paragraphs, proprietary images, screenshots, or logos without an appropriate basis.
+- Provide a public contact channel for factual corrections, rights concerns, and removal requests once supplied, and assess credible complaints to correct or remove disputed material where appropriate.
+
+Public contact email is **pending configuration** by the Product Owner (do not invent an email address or render a fabricated address in public UI until supplied). This decision does not claim legal clearance, blanket permission, or immunity from claims, does not authorize external counsel engagement or vendor outreach, and does not authorize public release of currently restricted or pending records.
+
+## D-019: WP-C4 Defer legal budget and engagement structure
+**Date:** 7 December 2026 | **Status:** Accepted
+
+Defer legal budget and engagement planning: no counsel shortlist, no legal budget exercise, no fee-cap analysis, and no procurement or engagement structure. Reopen only if a specific issue makes external counsel necessary.
+
+## D-020: WP-C5 Private evidence archive retention and working prototype priority
+**Date:** 7 December 2026 | **Status:** Accepted
+
+Retain the existing private evidence archive internally (`WP-C5`). Do not share it externally, package it for counsel, or commission supplemental captures; revisit only if a concrete issue requires additional evidence.
+
+Active execution priority shifts from extended governance clarification to building and validating an end-to-end working product prototype (`Discover. Evaluate. Build. Implement.` across `/software`, `/software/[slug]`, `/compare`, and `/stack-builder`). Public catalogue datasets (`src/data/catalogue/*.json`) must not be populated with restricted or pending internal research records; clearly labelled synthetic demonstration fixtures may power the prototype interface where verified cleared records are unavailable. Production domain (`geekygadgets.in`), DNS, WordPress, and formal production release changes remain unauthorized.
