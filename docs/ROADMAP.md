@@ -126,10 +126,11 @@ Dates are planning targets, not delivery guarantees. The accelerated Public Beta
 ## Accelerated Public Beta Plan (supersedes the earlier phase target dates)
 
 **Public Beta target:** 28 December 2026  
-**Planning baseline:** 29 November 2026  
-**Delivery window:** 29 days. This is an aggressive target, not a delivery guarantee.
+- **Planning baseline:** 29 November 2026 (reprioritized 7 December 2026 upon `WP-C1`–`WP-C5` closure)
+- **Active execution priority (7 December 2026):** **Working End-to-End GTM Product Prototype** (`Discover. Evaluate. Build. Implement.`) across `/software`, `/software/[slug]`, `/compare`, and `/stack-builder`, following Product Owner closure/deferral of clarification workstreams `WP-C1`–`WP-C5` (`docs/DECISIONS.md` D-016–D-020).
+- **Delivery window:** 29 days. This is an aggressive target, not a delivery guarantee.
 
-This plan reprioritizes the remaining work around a usable, safe public beta. It does not waive the existing evidence, publication-rights, privacy, security, accessibility, or release-approval requirements. The original phase targets above remain as historical planning context; the sequence below is the active schedule.
+This plan prioritizes an end-to-end working product prototype on the existing Vercel preview/development flow while preserving non-negotiable evidence, publication-rights, privacy, security, accessibility, and release-approval requirements. Public catalogue datasets (`src/data/catalogue/*.json`) remain separated from restricted internal research records (`clearances: []`), using clearly labelled synthetic demonstration data for the prototype interface where cleared public records are absent. The original phase targets above remain as historical planning context; the sequence below is the active schedule.
 
 | Window | Priority | Required outcome |
 |---|---|---|
