@@ -10,9 +10,11 @@ import {
   Tag,
   ArrowRight,
   ShieldCheck,
+  ShieldAlert,
   CheckCircle2,
   XCircle,
   HelpCircle,
+  GitCompare,
 } from 'lucide-react';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -33,12 +35,16 @@ import {
 } from '@/lib/data/catalogue';
 import { formatStartingPrice } from '@/lib/catalogue/pricing';
 import { getIndiaSuitabilityIndicators } from '@/lib/catalogue/india-suitability';
+import type { PrototypeDemoVerificationMeta } from '@/lib/prototype/demo-catalogue';
+import { trackProductEvent } from '@/lib/analytics/events';
 
 export interface SoftwareCatalogueIndexProps {
   initialProducts?: PublicProduct[];
   initialVendors?: PublicVendor[];
   initialPricingPlans?: PublicPricingPlan[];
   initialIndiaSuitability?: PublicIndiaSuitability[];
+  isDemoMode?: boolean;
+  verificationMetaBySlug?: Record<string, PrototypeDemoVerificationMeta>;
 }
 
 export function SoftwareCatalogueIndex({
@@ -46,6 +52,8 @@ export function SoftwareCatalogueIndex({
   initialVendors,
   initialPricingPlans,
   initialIndiaSuitability,
+  isDemoMode = false,
+  verificationMetaBySlug,
 }: SoftwareCatalogueIndexProps) {
   // Support either injected synthetic fixtures (in tests) or live published catalogue data (production)
   const products = React.useMemo(
@@ -67,6 +75,8 @@ export function SoftwareCatalogueIndex({
 
   const [searchQuery, setSearchQuery] = React.useState('');
   const [selectedCategory, setSelectedCategory] = React.useState<string>('all');
+  const [compareSlugs, setCompareSlugs] = React.useState<string[]>([]);
+  const catalogMode = isDemoMode ? 'prototype_demo' : 'published';
 
   // Vendor lookup map
   const vendorMap = React.useMemo(() => {
@@ -144,8 +154,119 @@ export function SoftwareCatalogueIndex({
     });
   }, [products, searchQuery, selectedCategory]);
 
+  const countMatchingFilter = React.useCallback(
+    (query: string, category: string) => {
+      const q = query.trim().toLowerCase();
+      return products.filter((product) => {
+        if (category !== 'all' && product.category !== category) return false;
+        if (!q) return true;
+        return (
+          product.name.toLowerCase().includes(q) ||
+          product.description.toLowerCase().includes(q) ||
+          (product.primary_use_cases?.some((uc) => uc.toLowerCase().includes(q)) ?? false) ||
+          (product.target_customer_segments?.some((seg) => seg.toLowerCase().includes(q)) ?? false)
+        );
+      }).length;
+    },
+    [products]
+  );
+
+  const handleSearchChange = (nextQuery: string) => {
+    setSearchQuery(nextQuery);
+    trackProductEvent('catalogue_search', {
+      query_length: nextQuery.trim().length,
+      active_category: selectedCategory,
+      result_count: countMatchingFilter(nextQuery, selectedCategory),
+      catalog_mode: catalogMode,
+    });
+  };
+
+  const handleCategoryChange = (nextCategory: string) => {
+    setSelectedCategory(nextCategory);
+    trackProductEvent('category_filter_used', {
+      category: nextCategory,
+      result_count: countMatchingFilter(searchQuery, nextCategory),
+      catalog_mode: catalogMode,
+    });
+  };
+
+  const toggleCompareSlug = (slug: string) => {
+    setCompareSlugs((prev) => {
+      const exists = prev.includes(slug);
+      let next: string[];
+      if (exists) {
+        next = prev.filter((item) => item !== slug);
+      } else if (prev.length >= 4) {
+        next = [...prev.slice(1), slug];
+      } else {
+        next = [...prev, slug];
+      }
+      trackProductEvent('compare_selection_changed', {
+        selected_slugs: next,
+        selection_count: next.length,
+        catalog_mode: catalogMode,
+      });
+      return next;
+    });
+  };
+
   return (
     <div className="space-y-8">
+      {isDemoMode && (
+        <div
+          role="note"
+          className="rounded-lg border border-amber-500/40 bg-amber-50/60 dark:bg-amber-950/20 p-4 flex items-start gap-3 text-xs"
+        >
+          <ShieldAlert
+            className="h-4 w-4 text-amber-700 dark:text-amber-400 shrink-0 mt-0.5"
+            aria-hidden="true"
+          />
+          <div className="space-y-1">
+            <p className="font-semibold text-foreground uppercase tracking-wide">
+              Synthetic Demonstration Data Active
+            </p>
+            <p className="text-muted-foreground leading-relaxed">
+              Layer 4 published catalogue clearances currently stand at zero. To let you test end-to-end
+              discovery, comparison, and stack evaluation safely, these 6 fixtures represent synthetic
+              demonstration records completely separate from internal research files.
+            </p>
+          </div>
+        </div>
+      )}
+
+      {compareSlugs.length > 0 && (
+        <div className="rounded-lg border border-primary/30 bg-primary/5 p-3.5 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-2 text-xs">
+            <GitCompare className="h-4 w-4 text-primary shrink-0" aria-hidden="true" />
+            <span className="font-medium text-foreground">
+              {compareSlugs.length} {compareSlugs.length === 1 ? 'product' : 'products'} selected for
+              comparison (select 2–4):
+            </span>
+            <span className="text-muted-foreground font-mono">
+              {compareSlugs
+                .map((s) => products.find((p) => p.slug === s)?.name ?? s)
+                .join(', ')}
+            </span>
+          </div>
+          <div className="flex items-center gap-2">
+            <Button
+              type="button"
+              variant="ghost"
+              size="sm"
+              className="h-8 text-xs"
+              onClick={() => setCompareSlugs([])}
+            >
+              Clear
+            </Button>
+            <Button asChild size="sm" className="h-8 text-xs">
+              <Link href={`/compare?products=${encodeURIComponent(compareSlugs.join(','))}`}>
+                Compare Selected
+                <ArrowRight className="h-3.5 w-3.5 ml-1" aria-hidden="true" />
+              </Link>
+            </Button>
+          </div>
+        </div>
+      )}
       {/* Search and Category Filter Section */}
       <div className="space-y-4">
         {/* Search Bar */}
@@ -164,14 +285,14 @@ export function SoftwareCatalogueIndex({
               role="searchbox"
               placeholder="Search by product name, capability, or use case..."
               value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
+              onChange={(e) => handleSearchChange(e.target.value)}
               className="pl-10 pr-10 h-11 text-sm bg-surface border-border focus-visible:ring-2 focus-visible:ring-primary"
               aria-label="Search software catalogue"
             />
             {searchQuery && (
               <button
                 type="button"
-                onClick={() => setSearchQuery('')}
+                onClick={() => handleSearchChange('')}
                 className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground p-1 rounded-sm focus:outline-none focus:ring-2 focus:ring-primary"
                 aria-label="Clear search"
               >
@@ -195,7 +316,7 @@ export function SoftwareCatalogueIndex({
               key="all"
               variant={selectedCategory === 'all' ? 'default' : 'outline'}
               size="sm"
-              onClick={() => setSelectedCategory('all')}
+              onClick={() => handleCategoryChange('all')}
               className="h-8 text-xs font-medium"
               role="tab"
               aria-selected={selectedCategory === 'all'}
@@ -220,7 +341,7 @@ export function SoftwareCatalogueIndex({
                   key={cat}
                   variant={isSelected ? 'default' : 'outline'}
                   size="sm"
-                  onClick={() => setSelectedCategory(cat)}
+                  onClick={() => handleCategoryChange(cat)}
                   className="h-8 text-xs font-medium"
                   role="tab"
                   aria-selected={isSelected}
@@ -346,6 +467,14 @@ export function SoftwareCatalogueIndex({
                         Free tier available
                       </Badge>
                     )}
+                    {(verificationMetaBySlug?.[product.slug]?.missing_fields.length ?? 0) > 0 && (
+                      <Badge
+                        variant="outline"
+                        className="text-[11px] font-medium border-amber-500/30 text-amber-800 dark:text-amber-300"
+                      >
+                        Incomplete info ({verificationMetaBySlug![product.slug]!.missing_fields.length})
+                      </Badge>
+                    )}
                   </div>
 
                   {/* Product Title and Link */}
@@ -460,12 +589,23 @@ export function SoftwareCatalogueIndex({
                   </div>
                 </CardContent>
 
-                <CardFooter className="pt-2 border-t border-border/50">
-                  <Button asChild variant="outline" size="sm" className="w-full text-xs font-medium">
+                <CardFooter className="pt-2 border-t border-border/50 flex items-center gap-2">
+                  <Button asChild variant="outline" size="sm" className="flex-1 text-xs font-medium">
                     <Link href={`/software/${product.slug}`} className="flex items-center justify-center gap-1.5">
                       <span>View Profile</span>
                       <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                     </Link>
+                  </Button>
+                  <Button
+                    type="button"
+                    variant={compareSlugs.includes(product.slug) ? 'default' : 'ghost'}
+                    size="sm"
+                    className="text-xs font-medium shrink-0"
+                    onClick={() => toggleCompareSlug(product.slug)}
+                    aria-pressed={compareSlugs.includes(product.slug)}
+                  >
+                    <GitCompare className="h-3.5 w-3.5 mr-1" aria-hidden="true" />
+                    {compareSlugs.includes(product.slug) ? 'Selected' : 'Compare'}
                   </Button>
                 </CardFooter>
               </Card>

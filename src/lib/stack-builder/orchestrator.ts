@@ -38,6 +38,10 @@ import {
   ExtendedIntegrationRequirementSchema,
   type ExtendedIntegrationRequirement,
 } from './integration-compatibility';
+import {
+  StackCatalogModeSchema,
+  type StackCatalogMode,
+} from './catalog-provider';
 
 export const ORCHESTRATOR_VERSION = '0.1.0-phase4.5-wp1';
 export const DEFAULT_DETERMINISTIC_AUDIT_ID = 'audit-deterministic-run';
@@ -80,6 +84,7 @@ export const StackBuilderOrchestrationRequestSchema = z
       .optional(),
     allow_annual_to_monthly_amortization: z.boolean().optional(),
     explicit_dependencies: z.array(ExplicitDependencyConstraintSchema).optional(),
+    catalog_mode: StackCatalogModeSchema.optional(),
     audit_id: z.string().trim().min(1, 'audit_id must not be empty when provided').optional(),
     executed_at: z
       .string()
@@ -102,6 +107,7 @@ export interface StackBuilderOrchestrationRequest {
   quantity_context_by_slug?: Record<string, PricingQuantityContext>;
   allow_annual_to_monthly_amortization?: boolean;
   explicit_dependencies?: ExplicitDependencyConstraint[];
+  catalog_mode?: StackCatalogMode;
   audit_id?: string;
   executed_at?: string;
 }
@@ -312,8 +318,12 @@ export function runStackAuditWorkflow(rawRequest: unknown): StackBuilderOrchestr
   };
 
   try {
+    const isDemoMode = req.catalog_mode === 'prototype_demo';
+    const catalogOption = isDemoMode ? { catalogMode: 'prototype_demo' as const } : {};
+    const catalogInputOption = isDemoMode ? { catalog_mode: 'prototype_demo' as const } : {};
+
     // 4. Phase 4.2 Deterministic Audit (no caller-supplied candidate or evidence pools)
-    const audit = runDeterministicAudit(auditInput, { auditId });
+    const audit = runDeterministicAudit(auditInput, { auditId, ...catalogOption });
 
     // 5. Phase 4.3 Action Resolution
     const actionResolution = resolveStackActions({
@@ -328,6 +338,7 @@ export function runStackAuditWorkflow(rawRequest: unknown): StackBuilderOrchestr
       fx_rates: req.fx_rates,
       quantity_context_by_slug: quantityNormalized.map,
       allow_annual_to_monthly_amortization: req.allow_annual_to_monthly_amortization,
+      ...catalogInputOption,
     });
 
     // 6. Phase 4.4 Optimization Roadmap Generation
@@ -340,6 +351,7 @@ export function runStackAuditWorkflow(rawRequest: unknown): StackBuilderOrchestr
       quantity_context_by_slug: quantityNormalized.map,
       allow_annual_to_monthly_amortization: req.allow_annual_to_monthly_amortization,
       explicit_dependencies: req.explicit_dependencies,
+      ...catalogInputOption,
     });
 
     const validatedRoadmap = StackOptimizationRoadmapResultSchema.safeParse(rawRoadmap);

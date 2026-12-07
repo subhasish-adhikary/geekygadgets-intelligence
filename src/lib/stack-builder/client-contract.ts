@@ -331,6 +331,7 @@ export const ClientAuditRequestSchema = z
       .optional(),
     allow_annual_to_monthly_amortization: z.boolean().optional(),
     explicit_dependencies: z.array(ClientExplicitDependencySchema).optional(),
+    catalog_mode: z.enum(['published', 'prototype_demo']).optional(),
   })
   .strict();
 export type ClientAuditRequestPayload = z.infer<typeof ClientAuditRequestSchema>;
@@ -406,6 +407,8 @@ export interface ExplicitDependencyDraft {
   reason: string;
 }
 
+export type StackCatalogMode = 'published' | 'prototype_demo';
+
 export interface StackBuilderFormDraft {
   business_context: BusinessContextDraft;
   budget: BudgetConstraintsDraft;
@@ -414,6 +417,7 @@ export interface StackBuilderFormDraft {
   quantity_contexts: QuantityContextDraft[];
   allow_annual_to_monthly_amortization: boolean;
   explicit_dependencies: ExplicitDependencyDraft[];
+  catalog_mode?: StackCatalogMode;
 }
 
 export interface ClientFormIssue {
@@ -822,6 +826,9 @@ export function buildAuditRequestFromDraft(
   }
   if (explicitDependencies.length > 0) {
     rawCandidate.explicit_dependencies = explicitDependencies;
+  }
+  if (draft.catalog_mode === 'prototype_demo') {
+    rawCandidate.catalog_mode = 'prototype_demo';
   }
 
   const parsed = ClientAuditRequestSchema.safeParse(rawCandidate);

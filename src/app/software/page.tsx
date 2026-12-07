@@ -2,6 +2,20 @@ import type { Metadata } from 'next';
 import { PageContainer } from '@/components/layout/page-container';
 import { PageHeading } from '@/components/layout/page-heading';
 import { SoftwareCatalogueIndex } from '@/components/catalogue/software-catalogue-index';
+import {
+  getPublishedProducts,
+  getPublishedVendors,
+  getPublishedPricingPlans,
+  getPublishedIndiaSuitability,
+} from '@/lib/data/catalogue';
+import {
+  getPrototypeDemoProducts,
+  getPrototypeDemoVendors,
+  getPrototypeDemoPricingPlans,
+  getPrototypeDemoIndiaSuitability,
+  getPrototypeDemoVerificationMeta,
+  type PrototypeDemoVerificationMeta,
+} from '@/lib/prototype/demo-catalogue';
 
 export const metadata: Metadata = {
   title: 'Software Intelligence Catalogue | GeekyGadgets Intelligence',
@@ -10,6 +24,49 @@ export const metadata: Metadata = {
 };
 
 export default function SoftwarePage() {
+  const publishedProducts = getPublishedProducts();
+  const isDemoMode = publishedProducts.length === 0;
+
+  if (isDemoMode) {
+    const demoProducts = getPrototypeDemoProducts();
+    const demoVendors = getPrototypeDemoVendors();
+    const demoPlans = demoProducts.flatMap((p) => getPrototypeDemoPricingPlans(p.slug));
+    const demoIndia = demoProducts
+      .map((p) => getPrototypeDemoIndiaSuitability(p.slug))
+      .filter((entry): entry is NonNullable<typeof entry> => entry !== null);
+    const verificationMetaBySlug: Record<string, PrototypeDemoVerificationMeta> = {};
+    for (const p of demoProducts) {
+      const meta = getPrototypeDemoVerificationMeta(p.slug);
+      if (meta) verificationMetaBySlug[p.slug] = meta;
+    }
+
+    return (
+      <div className="py-8 md:py-12">
+        <PageContainer>
+          <PageHeading
+            eyebrow="Module 01"
+            title="Software Intelligence Catalogue"
+            description="A curated repository of GTM technology evaluated specifically for Indian B2B SaaS companies and growth teams."
+          />
+
+          <SoftwareCatalogueIndex
+            initialProducts={demoProducts}
+            initialVendors={demoVendors}
+            initialPricingPlans={demoPlans}
+            initialIndiaSuitability={demoIndia}
+            isDemoMode
+            verificationMetaBySlug={verificationMetaBySlug}
+          />
+        </PageContainer>
+      </div>
+    );
+  }
+
+  const publishedPlans = publishedProducts.flatMap((p) => getPublishedPricingPlans(p.slug));
+  const publishedIndia = publishedProducts
+    .map((p) => getPublishedIndiaSuitability(p.slug))
+    .filter((entry): entry is NonNullable<typeof entry> => entry !== null);
+
   return (
     <div className="py-8 md:py-12">
       <PageContainer>
@@ -19,7 +76,12 @@ export default function SoftwarePage() {
           description="A curated repository of GTM technology evaluated specifically for Indian B2B SaaS companies and growth teams."
         />
 
-        <SoftwareCatalogueIndex />
+        <SoftwareCatalogueIndex
+          initialProducts={publishedProducts}
+          initialVendors={getPublishedVendors()}
+          initialPricingPlans={publishedPlans}
+          initialIndiaSuitability={publishedIndia}
+        />
       </PageContainer>
     </div>
   );

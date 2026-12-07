@@ -1,10 +1,9 @@
 import { z } from 'zod';
 import {
-  getPublishedIndiaSuitability,
-  getPublishedIntegrations,
-  getPublishedPricingPlans,
-  getPublishedProducts,
-} from '@/lib/data/catalogue';
+  resolveStackCatalogProvider,
+  type StackCatalogMode,
+  type StackCatalogProvider,
+} from './catalog-provider';
 import type { PublicPricingPlan, PublicProduct } from '@/types/catalogue';
 import type {
   BudgetConstraints,
@@ -182,6 +181,7 @@ export interface RoadmapGeneratorInput {
   integration_compatibility_by_inventory_id?: ReadonlyMap<string, IntegrationCompatibilityReport>;
   allow_annual_to_monthly_amortization?: boolean;
   explicit_dependencies?: readonly ExplicitDependencyConstraint[];
+  catalog_mode?: StackCatalogMode;
 }
 
 // =============================================================================
@@ -485,6 +485,7 @@ function generateEvidenceBackedAlternatives(params: {
   fxRates: readonly ExplicitFxRate[];
   quantityContextBySlug?: ReadonlyMap<string, PricingQuantityContext>;
   allowAnnualAmortization: boolean;
+  catalogProvider: StackCatalogProvider;
 }): {
   alternatives: RoadmapAlternativeOption[];
   exclusionNotesByActionId: Map<string, string[]>;
@@ -502,6 +503,7 @@ function generateEvidenceBackedAlternatives(params: {
     fxRates,
     quantityContextBySlug,
     allowAnnualAmortization,
+    catalogProvider,
   } = params;
 
   const budgetCurrency = normalizeCurrencyCode(budget.currency) ?? 'USD';
@@ -596,7 +598,7 @@ function generateEvidenceBackedAlternatives(params: {
         const winnerSlugLower = act.recommended_product_slug.toLowerCase();
         const winnerProd = trustedProductsBySlug.get(winnerSlugLower) ?? null;
         const winnerScore = scoreBySlug.get(winnerSlugLower) ?? null;
-        const winnerIndia = winnerProd ? getPublishedIndiaSuitability(winnerProd.slug) : null;
+        const winnerIndia = winnerProd ? catalogProvider.getPublishedIndiaSuitability(winnerProd.slug) : null;
 
         for (const candScore of sortedScoring) {
           const candSlugLower = candScore.candidate_product_slug.toLowerCase();
@@ -619,7 +621,7 @@ function generateEvidenceBackedAlternatives(params: {
             continue;
           }
 
-          const candPlans = getPublishedPricingPlans(candProd.slug);
+          const candPlans = catalogProvider.getPublishedPricingPlans(candProd.slug);
           if (candPlans.length === 0) continue;
           if (candPlans.length === 1 && candEval.hard_constraints.overall_outcome !== 'pass') continue;
 
@@ -631,7 +633,7 @@ function generateEvidenceBackedAlternatives(params: {
             product: candProd,
             plans: candPlans,
             targetReqs: targetIntReqs,
-            publishedInts: getPublishedIntegrations(candProd.slug),
+            publishedInts: catalogProvider.getPublishedIntegrations(candProd.slug),
             budget,
             fxRates,
             qtyCtx,
@@ -661,7 +663,7 @@ function generateEvidenceBackedAlternatives(params: {
             { fx_rates: fxRates, allow_annual_to_monthly_amortization: allowAnnualAmortization }
           );
 
-          const candIndia = getPublishedIndiaSuitability(candProd.slug);
+          const candIndia = catalogProvider.getPublishedIndiaSuitability(candProd.slug);
           const tradeOffs: string[] = [];
           const preferableWhen: string[] = [];
 
@@ -768,7 +770,7 @@ function generateEvidenceBackedAlternatives(params: {
       if (planProductSlug) {
         const prod = trustedProductsBySlug.get(planProductSlug.toLowerCase());
         if (prod) {
-          const plans = getPublishedPricingPlans(prod.slug);
+          const plans = catalogProvider.getPublishedPricingPlans(prod.slug);
           if (plans.length > 1) {
             const qtyCtx =
               quantityContextBySlug?.get(prod.slug) ??
@@ -778,7 +780,7 @@ function generateEvidenceBackedAlternatives(params: {
               product: prod,
               plans,
               targetReqs: targetIntReqs,
-              publishedInts: getPublishedIntegrations(prod.slug),
+              publishedInts: catalogProvider.getPublishedIntegrations(prod.slug),
               budget,
               fxRates,
               qtyCtx,
@@ -917,7 +919,7 @@ function generateEvidenceBackedAlternatives(params: {
           : null;
 
         const survivorPricing = inventoryPricingById.get(survivorItem.id) ?? null;
-        const redundantPlans = getPublishedPricingPlans(redundantProd.slug);
+        const redundantPlans = catalogProvider.getPublishedPricingPlans(redundantProd.slug);
         const redundantCurrentPlanObj = invItem.current_plan
           ? redundantPlans.find(
               (p) => p.plan_name.toLowerCase() === invItem.current_plan!.toLowerCase()
@@ -929,7 +931,7 @@ function generateEvidenceBackedAlternatives(params: {
           source_tool_name: redundantProd.name,
           source_product_slug: redundantProd.slug,
           requirements: targetIntReqs,
-          published_integrations: getPublishedIntegrations(redundantProd.slug),
+          published_integrations: catalogProvider.getPublishedIntegrations(redundantProd.slug),
           candidate_plan: redundantCurrentPlanObj,
           inventory_item: invItem,
         });
@@ -1069,6 +1071,7 @@ function verifyConsolidatedSurvivingEndpoint(params: {
   decisionByInvId: ReadonlyMap<string, ResolvedActionDecision>;
   invById: ReadonlyMap<string, NormalizedInventoryItem>;
   trustedProductsBySlug: ReadonlyMap<string, PublicProduct>;
+  catalogProvider: StackCatalogProvider;
 }):
   | { resolved: true; survivorId: string; survivorName: string }
   | { resolved: false; reason: string } {
@@ -1080,6 +1083,7 @@ function verifyConsolidatedSurvivingEndpoint(params: {
     decisionByInvId,
     invById,
     trustedProductsBySlug,
+    catalogProvider,
   } = params;
   const act = decision.action_item;
 
@@ -1126,7 +1130,7 @@ function verifyConsolidatedSurvivingEndpoint(params: {
     };
   }
 
-  const sourcePlans = getPublishedPricingPlans(sourceProd.slug);
+  const sourcePlans = catalogProvider.getPublishedPricingPlans(sourceProd.slug);
   const effectivePlanName = act.recommended_plan_name ?? invItem?.current_plan ?? null;
   const sourcePlan = effectivePlanName
     ? sourcePlans.find((p) => p.plan_name.toLowerCase() === effectivePlanName.toLowerCase()) ??
@@ -1147,7 +1151,7 @@ function verifyConsolidatedSurvivingEndpoint(params: {
         },
       },
     ],
-    published_integrations: getPublishedIntegrations(sourceProd.slug),
+    published_integrations: catalogProvider.getPublishedIntegrations(sourceProd.slug),
     candidate_plan: sourcePlan,
   });
 
@@ -1246,13 +1250,15 @@ export function generateOptimizationRoadmap(
     integration_compatibility_by_inventory_id,
     allow_annual_to_monthly_amortization = false,
     explicit_dependencies = [],
+    catalog_mode,
   } = input;
 
   const budgetCurrency = normalizeCurrencyCode(budget.currency) ?? 'USD';
   const maxAllowed = budget.max_recurring_budget * getBudgetMultiplier(budget.budget_flexibility);
   const dependencyWarnings: string[] = [];
 
-  const trustedProducts = getPublishedProducts();
+  const catalogProvider = resolveStackCatalogProvider(catalog_mode);
+  const trustedProducts = catalogProvider.getPublishedProducts();
   const trustedProductsBySlug = new Map(trustedProducts.map((p) => [p.slug.toLowerCase(), p]));
   const invById = new Map(audit.normalized_inventory.map((i) => [i.id, i]));
   const reqById = new Map(requirements.map((r) => [r.id, r]));
@@ -1294,9 +1300,9 @@ export function generateOptimizationRoadmap(
             trustedProductsBySlug.has(invItem.product_slug.toLowerCase())
         );
         const pubInts =
-          isCleared && invItem.product_slug ? getPublishedIntegrations(invItem.product_slug) : [];
+          isCleared && invItem.product_slug ? catalogProvider.getPublishedIntegrations(invItem.product_slug) : [];
         const pubPlans =
-          isCleared && invItem.product_slug ? getPublishedPricingPlans(invItem.product_slug) : [];
+          isCleared && invItem.product_slug ? catalogProvider.getPublishedPricingPlans(invItem.product_slug) : [];
         const currPlan = invItem.current_plan
           ? pubPlans.find(
               (p) => p.plan_name.toLowerCase() === invItem.current_plan!.toLowerCase()
@@ -1329,7 +1335,7 @@ export function generateOptimizationRoadmap(
     ) {
       const prod = trustedProductsBySlug.get(act.recommended_product_slug.toLowerCase()) ?? null;
       if (prod) {
-        const plans = getPublishedPricingPlans(prod.slug);
+        const plans = catalogProvider.getPublishedPricingPlans(prod.slug);
         const plan = act.recommended_plan_name
           ? plans.find(
               (p) => p.plan_name.toLowerCase() === act.recommended_plan_name!.toLowerCase()
@@ -1361,7 +1367,7 @@ export function generateOptimizationRoadmap(
             source_tool_name: prod.name,
             source_product_slug: prod.slug,
             requirements: intReqs,
-            published_integrations: getPublishedIntegrations(prod.slug),
+            published_integrations: catalogProvider.getPublishedIntegrations(prod.slug),
             candidate_plan: plan,
           });
         }
@@ -1442,6 +1448,7 @@ export function generateOptimizationRoadmap(
     inventory_pricing_by_id,
     integration_compatibility_by_inventory_id,
     allow_annual_to_monthly_amortization,
+    catalog_mode,
   });
 
   // 5. Extract strictly evidence-grounded prerequisite edges (P -> D)
@@ -1556,6 +1563,7 @@ export function generateOptimizationRoadmap(
               decisionByInvId,
               invById,
               trustedProductsBySlug,
+              catalogProvider,
             });
             if (verification.resolved) {
               addDependencyEdge(targetDec.action_item.id, act.id);
@@ -1942,6 +1950,7 @@ export function generateOptimizationRoadmap(
     fxRates: fx_rates,
     quantityContextBySlug: quantity_context_by_slug,
     allowAnnualAmortization: allow_annual_to_monthly_amortization,
+    catalogProvider,
   });
 
   const alternativeActions = alternatives.map((a) => a.proposed_action);

@@ -30,12 +30,9 @@ import {
   SCORING_CONFIG_VERSION,
 } from './suitability-scoring';
 import {
-  getPublishedProducts,
-  getPublishedPricingPlans,
-  getPublishedIntegrations,
-  getPublishedIndiaSuitability,
-  getCatalogueMetadata,
-} from '@/lib/data/catalogue';
+  resolveStackCatalogProvider,
+  type StackCatalogMode,
+} from './catalog-provider';
 import type { PublicProduct } from '@/types/catalogue';
 
 export const ENGINE_VERSION = '0.2.0-deterministic-phase4.2';
@@ -114,6 +111,7 @@ export function classifyCustomerSegment(raw: string): CanonicalCustomerSegment {
 
 export interface AuditEngineOptions {
   auditId?: string;
+  catalogMode?: StackCatalogMode;
   candidateSlugs?: string[];
   candidatePool?: Array<{ product_slug: string;[key: string]: unknown }>;
   candidateScoringPool?: CandidateScoringInputRaw[];
@@ -169,9 +167,10 @@ export function runDeterministicAudit(
   // 1. Syntactic validation
   const input = StackAuditInputSchema.parse(rawInput);
 
-  // 2. Metadata discovery from public catalogue layer
-  const catalogueMeta = getCatalogueMetadata();
-  const publishedProducts = getPublishedProducts();
+  // 2. Metadata discovery from selected catalogue provider
+  const catalogProvider = resolveStackCatalogProvider(options?.catalogMode);
+  const catalogueMeta = catalogProvider.getCatalogueMetadata();
+  const publishedProducts = catalogProvider.getPublishedProducts();
   const catalogue_version = catalogueMeta.generated_at ?? '2026-11-23';
   const audit_id = options?.auditId ?? 'audit-deterministic-run';
 
@@ -259,7 +258,7 @@ export function runDeterministicAudit(
       // Requirement C: Resolve commercial data from published pricing plans ONLY
       // Never select an arbitrary plan or alphabetical first priced plan.
       // If multiple plans exist, preserve ambiguity.
-      const pubPlans = getPublishedPricingPlans(pubProduct.slug);
+      const pubPlans = catalogProvider.getPublishedPricingPlans(pubProduct.slug);
       let plan_name: string | null = null;
       let listed_price: number | null = null;
       let monthly_cost: number | null = null;
@@ -332,7 +331,7 @@ export function runDeterministicAudit(
 
       // Requirement A: Resolve integrations from published integrations ONLY
       // Never convert unrecognized integration types into 'native'. Unknown mechanism remains 'unknown'.
-      const pubIntegrations = getPublishedIntegrations(pubProduct.slug);
+      const pubIntegrations = catalogProvider.getPublishedIntegrations(pubProduct.slug);
       const supported_integrations = pubIntegrations.map((pi) => {
         const rawType = pi.integration_type?.toLowerCase().trim();
         const mechanism = isIntegrationMechanism(rawType) ? rawType : ('unknown' as const);
@@ -509,7 +508,7 @@ export function runDeterministicAudit(
       }
 
       // 5. India market suitability
-      const pubIndia = getPublishedIndiaSuitability(pubProduct.slug);
+      const pubIndia = catalogProvider.getPublishedIndiaSuitability(pubProduct.slug);
       let india_score: number | null = null;
       let india_status: 'sufficient' | 'partial' | 'insufficient' = 'insufficient';
       let india_verified_signals = 0;
