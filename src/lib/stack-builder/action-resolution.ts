@@ -27,6 +27,7 @@ import {
   convertCurrencyWithExplicitFx,
   evaluateInventoryItemPricing,
   evaluatePublishedPlanPricing,
+  formatCurrencyAmountText,
   normalizeCurrencyCode,
   type EvaluatedPricingItem,
   type ExplicitFxRate,
@@ -264,13 +265,13 @@ export function isWithinSingleBudgetCeiling(
   if (comparableMonthlyAmount > maxAllowed) {
     return {
       outcome: 'fail',
-      reason: `Comparable monthly cost (${Math.round(comparableMonthlyAmount * 100) / 100} ${budgetCurrency}) exceeds maximum allowed budget ceiling (${maxAllowed} ${budgetCurrency}).`,
+      reason: `Comparable monthly cost (${formatCurrencyAmountText(comparableMonthlyAmount)} ${budgetCurrency}) exceeds maximum allowed budget ceiling (${formatCurrencyAmountText(maxAllowed)} ${budgetCurrency}).`,
     };
   }
 
   return {
     outcome: 'pass',
-    reason: `Comparable monthly cost (${Math.round(comparableMonthlyAmount * 100) / 100} ${budgetCurrency}) is within budget ceiling (${maxAllowed} ${budgetCurrency}).`,
+    reason: `Comparable monthly cost (${formatCurrencyAmountText(comparableMonthlyAmount)} ${budgetCurrency}) is within budget ceiling (${formatCurrencyAmountText(maxAllowed)} ${budgetCurrency}).`,
   };
 }
 
@@ -566,7 +567,7 @@ export function evaluateAllPlansForProduct(params: {
       rejectedPlans.push({
         plan: planOption,
         rejection_category: 'cumulative_budget_exceeded',
-        reason: `Retained spend (${Math.round(baseMonthlyRetainedSpend * 100) / 100} ${budgetCurrency}) plus plan "${planOption.plan_name}" (${Math.round(comparableMonthlyAmount * 100) / 100} ${budgetCurrency}) exceeds cumulative ceiling (${maxAllowed} ${budgetCurrency}).`,
+        reason: `Retained spend (${formatCurrencyAmountText(baseMonthlyRetainedSpend)} ${budgetCurrency}) plus plan "${planOption.plan_name}" (${formatCurrencyAmountText(comparableMonthlyAmount)} ${budgetCurrency}) exceeds cumulative ceiling (${formatCurrencyAmountText(maxAllowed)} ${budgetCurrency}).`,
       });
       continue;
     }

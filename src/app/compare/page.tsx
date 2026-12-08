@@ -20,7 +20,7 @@ import {
 } from '@/lib/prototype/demo-catalogue';
 
 export const metadata: Metadata = {
-  title: 'Product Comparison Engine | GeekyGadgets Intelligence',
+  title: 'Product Comparison Engine',
   description:
     'Side-by-side GTM software evaluations comparing capabilities, pricing assumptions, integrations, and India-market suitability.',
 };

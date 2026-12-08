@@ -342,4 +342,34 @@ describe('SoftwareCatalogueIndex Component', () => {
       expect(html).not.toContain('reviewer_status');
     });
   });
+
+  describe('Synthetic Demo Terminology & Unclipped India Suitability Badges', () => {
+    it('labels counts as synthetic demonstration products in demo mode and renders unclipped India suitability labels', () => {
+      const { container } = render(
+        <SoftwareCatalogueIndex
+          initialProducts={syntheticProducts}
+          initialVendors={syntheticVendors}
+          initialPricingPlans={syntheticPricingPlans}
+          initialIndiaSuitability={syntheticIndiaSuitability}
+          isDemoMode
+        />
+      );
+
+      expect(screen.getByText(/synthetic demonstration products/i)).toBeDefined();
+      expect(screen.queryByText(/approved products/i)).toBeNull();
+
+      const badgeLabels = [
+        screen.getByText('INR Billing: Supported'),
+        screen.getByText('GST Invoices: Available'),
+        screen.getByText('INR Billing: Not supported'),
+        screen.getByText('GST Invoices: Unknown'),
+      ];
+      for (const labelEl of badgeLabels) {
+        expect(labelEl.className).not.toContain('truncate');
+      }
+
+      const indiaGrids = container.querySelectorAll('.grid.grid-cols-2');
+      expect(indiaGrids.length).toBe(0);
+    });
+  });
 });

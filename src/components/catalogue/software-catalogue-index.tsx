@@ -367,12 +367,17 @@ export function SoftwareCatalogueIndex({
           {products.length > 0 ? (
             <span>
               Showing <span className="font-medium text-foreground">{filteredProducts.length}</span> of{' '}
-              <span className="font-medium text-foreground">{products.length}</span> approved products
+              <span className="font-medium text-foreground">{products.length}</span>{' '}
+              {isDemoMode ? 'synthetic demonstration products' : 'approved products'}
               {selectedCategory !== 'all' && ` in "${selectedCategory}"`}
               {searchQuery.trim() && ` matching "${searchQuery.trim()}"`}
             </span>
           ) : (
-            <span>0 products approved for publication</span>
+            <span>
+              {isDemoMode
+                ? '0 synthetic demonstration products available'
+                : '0 products approved for publication'}
+            </span>
           )}
 
           {(searchQuery.trim() || selectedCategory !== 'all') && products.length > 0 && (
@@ -545,7 +550,7 @@ export function SoftwareCatalogueIndex({
                     <span className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground block">
                       India Suitability
                     </span>
-                    <div className="grid grid-cols-2 gap-2 text-xs">
+                    <div className="flex flex-col gap-1.5 text-xs">
                       {/* INR Billing Badge */}
                       <div
                         className={`flex items-center gap-1.5 rounded border px-2 py-1 ${
@@ -563,7 +568,7 @@ export function SoftwareCatalogueIndex({
                         ) : (
                           <HelpCircle className="h-3.5 w-3.5 text-muted-foreground shrink-0" aria-hidden="true" />
                         )}
-                        <span className="truncate">{indiaInfo.inrBilling.label}</span>
+                        <span className="leading-snug">{indiaInfo.inrBilling.label}</span>
                       </div>
 
                       {/* GST Invoicing Badge */}
@@ -583,7 +588,7 @@ export function SoftwareCatalogueIndex({
                         ) : (
                           <HelpCircle className="h-3.5 w-3.5 text-muted-foreground shrink-0" aria-hidden="true" />
                         )}
-                        <span className="truncate">{indiaInfo.gstInvoices.label}</span>
+                        <span className="leading-snug">{indiaInfo.gstInvoices.label}</span>
                       </div>
                     </div>
                   </div>

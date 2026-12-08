@@ -104,4 +104,45 @@ describe('Stack Builder Prototype Demo Mode Integration', () => {
     const dto = projectClientSafeAuditResponse(outcome.result);
     expect(dto.ok).toBe(true);
   });
+
+  it('formats monetary ceilings in assumptions cleanly without IEEE-754 float artefacts while preserving decimals', () => {
+    const wholeOutcome = runStackAuditWorkflow({
+      ...BASE_DEMO_REQUEST,
+      catalog_mode: 'prototype_demo',
+      budget: {
+        ...BASE_DEMO_REQUEST.budget,
+        max_recurring_budget: 450,
+        budget_flexibility: 'moderate_10_percent',
+      },
+      quantity_context_by_slug: { 'demo-pulse-crm': { confirmed_seats: 4 } },
+    });
+    expect(wholeOutcome.ok).toBe(true);
+    if (!wholeOutcome.ok) return;
+
+    const wholeBudgetAssumption = wholeOutcome.result.roadmap.assumptions.find((a) =>
+      a.includes('max recurring ceiling')
+    );
+    expect(wholeBudgetAssumption).toBeDefined();
+    expect(wholeBudgetAssumption).toContain('max recurring ceiling 495 USD');
+    expect(wholeBudgetAssumption).not.toContain('495.000000');
+
+    const decimalOutcome = runStackAuditWorkflow({
+      ...BASE_DEMO_REQUEST,
+      catalog_mode: 'prototype_demo',
+      budget: {
+        ...BASE_DEMO_REQUEST.budget,
+        max_recurring_budget: 454.5,
+        budget_flexibility: 'moderate_10_percent',
+      },
+      quantity_context_by_slug: { 'demo-pulse-crm': { confirmed_seats: 4 } },
+    });
+    expect(decimalOutcome.ok).toBe(true);
+    if (!decimalOutcome.ok) return;
+
+    const decimalBudgetAssumption = decimalOutcome.result.roadmap.assumptions.find((a) =>
+      a.includes('max recurring ceiling')
+    );
+    expect(decimalBudgetAssumption).toBeDefined();
+    expect(decimalBudgetAssumption).toContain('max recurring ceiling 499.95 USD');
+  });
 });

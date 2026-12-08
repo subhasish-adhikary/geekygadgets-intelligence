@@ -153,8 +153,18 @@ export interface RecurringSpendAggregation {
 /**
  * Deterministic 2-decimal currency rounding avoiding binary IEEE 754 noise.
  */
-function roundCurrencyAmount(val: number): number {
-  return Math.round((val + Number.EPSILON) * 100) / 100;
+export function roundCurrencyAmount(val: number): number {
+  const sign = val < 0 ? -1 : 1;
+  const rounded = sign * (Math.round((Math.abs(val) + Number.EPSILON) * 100) / 100);
+  return Object.is(rounded, -0) ? 0 : rounded;
+}
+
+/**
+ * Formats computed monetary quantities for display strings without IEEE-754 artefacts
+ * while preserving meaningful decimal precision (up to 2 decimal places).
+ */
+export function formatCurrencyAmountText(val: number): string {
+  return String(roundCurrencyAmount(val));
 }
 
 export function normalizeCurrencyCode(raw: string | null | undefined): string | null {

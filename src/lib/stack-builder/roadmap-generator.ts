@@ -46,6 +46,7 @@ import {
   calculateStackCostSummary,
   evaluateInventoryItemPricing,
   evaluatePublishedPlanPricing,
+  formatCurrencyAmountText,
   normalizeCurrencyCode,
   type EvaluatedPricingItem,
   type ExplicitFxRate,
@@ -741,7 +742,7 @@ function generateEvidenceBackedAlternatives(params: {
               replaces_or_modifies_action_id: act.id,
               alternative_kind: 'candidate_product',
               proposed_action: proposedAction,
-              viability: `Layer 4 cleared product "${candProd.name}" (plan "${bestCandPlan.plan.plan_name}") passed hard constraints, cumulative stack budget (${Math.round((baselineMonthly + (bestCandPlan.comparableMonthlyAmount ?? 0)) * 100) / 100} <= ${maxAllowed} ${budgetCurrency}), and achieved evaluated suitability rank (${candScore.weighted_total ?? 'n/a'}).`,
+              viability: `Layer 4 cleared product "${candProd.name}" (plan "${bestCandPlan.plan.plan_name}") passed hard constraints, cumulative stack budget (${formatCurrencyAmountText(baselineMonthly + (bestCandPlan.comparableMonthlyAmount ?? 0))} <= ${formatCurrencyAmountText(maxAllowed)} ${budgetCurrency}), and achieved evaluated suitability rank (${candScore.weighted_total ?? 'n/a'}).`,
               trade_offs: tradeOffs,
               cost_implication:
                 delta.comparable && delta.monthly_delta !== null
@@ -864,7 +865,7 @@ function generateEvidenceBackedAlternatives(params: {
                     replaces_or_modifies_action_id: act.id,
                     alternative_kind: 'plan_tier',
                     proposed_action: proposedAction,
-                    viability: `Plan "${tierOption.plan.plan_name}" on ${prod.name} passes integration, commitment, and cumulative budget checks (${Math.round((baselineMonthly + (tierOption.comparableMonthlyAmount ?? 0)) * 100) / 100} <= ${maxAllowed} ${budgetCurrency}).`,
+                    viability: `Plan "${tierOption.plan.plan_name}" on ${prod.name} passes integration, commitment, and cumulative budget checks (${formatCurrencyAmountText(baselineMonthly + (tierOption.comparableMonthlyAmount ?? 0))} <= ${formatCurrencyAmountText(maxAllowed)} ${budgetCurrency}).`,
                     trade_offs: tradeOffs,
                     cost_implication:
                       delta.comparable && delta.monthly_delta !== null
@@ -969,7 +970,7 @@ function generateEvidenceBackedAlternatives(params: {
         } else if (pairBaseline.baseline_monthly_spend + redMonthly > maxAllowed) {
           addExclusionNote(
             act.id,
-            `Excluded reverse consolidation alternative retaining ${invItem.product_name}: remaining stack spend (${Math.round(pairBaseline.baseline_monthly_spend * 100) / 100} ${budgetCurrency}) plus ${invItem.product_name} (${Math.round(redMonthly * 100) / 100} ${budgetCurrency}) exceeds cumulative budget ceiling (${maxAllowed} ${budgetCurrency}).`
+            `Excluded reverse consolidation alternative retaining ${invItem.product_name}: remaining stack spend (${formatCurrencyAmountText(pairBaseline.baseline_monthly_spend)} ${budgetCurrency}) plus ${invItem.product_name} (${formatCurrencyAmountText(redMonthly)} ${budgetCurrency}) exceeds cumulative budget ceiling (${formatCurrencyAmountText(maxAllowed)} ${budgetCurrency}).`
           );
         } else if (
           redundantPreservesAll &&
@@ -1032,7 +1033,7 @@ function generateEvidenceBackedAlternatives(params: {
               replaces_or_modifies_action_id: act.id,
               alternative_kind: 'consolidation_direction',
               proposed_action: proposedAction,
-              viability: `Layer 4 cleared ${invItem.product_name} also preserves all mandatory/important capabilities (${survivorReqs.map((r) => r.capability).join(', ') || 'mapped scope'}) within cumulative stack budget (${Math.round((pairBaseline.baseline_monthly_spend + redMonthly) * 100) / 100} <= ${maxAllowed} ${budgetCurrency}).`,
+              viability: `Layer 4 cleared ${invItem.product_name} also preserves all mandatory/important capabilities (${survivorReqs.map((r) => r.capability).join(', ') || 'mapped scope'}) within cumulative stack budget (${formatCurrencyAmountText(pairBaseline.baseline_monthly_spend + redMonthly)} <= ${formatCurrencyAmountText(maxAllowed)} ${budgetCurrency}).`,
               trade_offs: tradeOffs,
               cost_implication:
                 reverseDelta.comparable && reverseDelta.monthly_delta !== null
@@ -2134,7 +2135,7 @@ export function generateOptimizationRoadmap(
   const rawAssumptions: string[] = [
     'All Phase 4.4 roadmap sequencing uses relative horizons (immediate, near_term, long_term) rather than calendar completion dates or effort estimates.',
     'Only recurring software subscription charges are included in quantified spend totals; implementation, migration, and maintenance costs remain outside quantified totals.',
-    `Budget ceiling evaluated in ${budgetCurrency} with flexibility "${budget.budget_flexibility}" (max recurring ceiling ${maxAllowed} ${budgetCurrency}) and commitment limit "${budget.max_acceptable_commitment}".`,
+    `Budget ceiling evaluated in ${budgetCurrency} with flexibility "${budget.budget_flexibility}" (max recurring ceiling ${formatCurrencyAmountText(maxAllowed)} ${budgetCurrency}) and commitment limit "${budget.max_acceptable_commitment}".`,
     `User budget tax treatment preference: tax_inclusive=${String(budget.tax_inclusive)}; catalogue/inventory taxes are never fabricated.`,
     allow_annual_to_monthly_amortization
       ? 'Explicit annual-to-monthly amortization (annual total / 12) enabled for annual total pricing records.'
