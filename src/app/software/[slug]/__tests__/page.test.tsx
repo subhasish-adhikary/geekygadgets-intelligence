@@ -1,7 +1,11 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { notFound } from 'next/navigation';
-import ProductProfilePage, { generateMetadata } from '../page';
+import ProductProfilePage, {
+  dynamicParams,
+  generateMetadata,
+  generateStaticParams,
+} from '../page';
 import * as catalogueData from '@/lib/data/catalogue';
 import type { PublicProduct } from '@/types/catalogue';
 
@@ -97,8 +101,9 @@ describe('Software Product Profile Route Guarding & Metadata (/software/[slug])'
           params: Promise.resolve({ slug }),
         });
 
-        // 1. Generic, constant fallback values
-        expect(metadata.title).toBe('Product Not Found | GeekyGadgets Intelligence');
+        // 1. Generic, constant fallback values (site template adds "| GeekyGadgets Intelligence" once)
+        expect(metadata.title).toBe('Product Not Found');
+        expect(metadata.title).not.toContain('| GeekyGadgets Intelligence');
         expect(metadata.description).toBe(
           'The requested software product profile is not available or has not been published.'
         );
@@ -143,9 +148,41 @@ describe('Software Product Profile Route Guarding & Metadata (/software/[slug])'
         params: Promise.resolve({ slug: 'freshsales-crm-test' }),
       });
 
-      expect(metadata.title).toBe('Freshsales CRM | GeekyGadgets Intelligence');
+      expect(metadata.title).toBe('Freshsales CRM');
+      expect(metadata.title).not.toContain('| GeekyGadgets Intelligence');
       expect(metadata.description).toBe(syntheticClearedProduct.description);
       expect(notFound).not.toHaveBeenCalled();
+    });
+
+    it('disables fallback dynamicParams and emits only allowed demo slugs from generateStaticParams', () => {
+      expect(dynamicParams).toBe(false);
+      const staticSlugs = generateStaticParams().map((entry) => entry.slug);
+
+      expect(staticSlugs).toContain('demo-pulse-crm');
+      expect(staticSlugs).not.toContain('hubspot');
+      expect(staticSlugs).not.toContain('freshsales');
+      expect(staticSlugs).not.toContain('clay');
+      expect(staticSlugs).not.toContain('cand_crm_001');
+    });
+
+    it('generates non-duplicated title composition and renders valid demo product profiles', async () => {
+      vi.restoreAllMocks();
+      vi.spyOn(catalogueData, 'getPublishedProductBySlug').mockReturnValue(null);
+
+      const metadata = await generateMetadata({
+        params: Promise.resolve({ slug: 'demo-pulse-crm' }),
+      });
+
+      expect(metadata.title).toBe('PulseCRM Cloud (Synthetic Demo)');
+      expect(metadata.title).not.toContain('| GeekyGadgets Intelligence');
+
+      const pageJsx = await ProductProfilePage({
+        params: Promise.resolve({ slug: 'demo-pulse-crm' }),
+      });
+      expect(notFound).not.toHaveBeenCalled();
+
+      render(pageJsx);
+      expect(screen.getByRole('heading', { level: 1, name: 'PulseCRM Cloud' })).toBeDefined();
     });
 
     it('renders heading and container without calling notFound() when product is cleared', async () => {

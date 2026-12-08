@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { PageContainer } from '@/components/layout/page-container';
 import {
+  getPublishedProducts,
   getPublishedProductBySlug,
   getPublishedVendorBySlug,
   getPublishedPricingPlans,
@@ -9,7 +10,10 @@ import {
   getPublishedIndiaSuitability,
   getCatalogueMetadata,
 } from '@/lib/data/catalogue';
-import { getPrototypeDemoBundleBySlug } from '@/lib/prototype/demo-catalogue';
+import {
+  getPrototypeDemoBundleBySlug,
+  getPrototypeDemoProducts,
+} from '@/lib/prototype/demo-catalogue';
 import { ProductProfileHero } from '@/components/catalogue/product-profile/product-profile-hero';
 import { ProductOverviewSection } from '@/components/catalogue/product-profile/product-overview-section';
 import { ProductPricingMatrix } from '@/components/catalogue/product-profile/product-pricing-matrix';
@@ -18,6 +22,14 @@ import { ProductIndiaSuitabilitySection } from '@/components/catalogue/product-p
 import { ProductVerificationSection } from '@/components/catalogue/product-profile/product-verification-section';
 import { ProductProfileTracker } from '@/components/catalogue/product-profile/product-profile-tracker';
 import { ShieldAlert } from 'lucide-react';
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  const published = getPublishedProducts();
+  const products = published.length > 0 ? published : getPrototypeDemoProducts();
+  return products.map((product) => ({ slug: product.slug }));
+}
 
 interface ProductProfilePageProps {
   params: Promise<{
@@ -35,16 +47,14 @@ export async function generateMetadata({
 
   if (!product) {
     return {
-      title: 'Product Not Found | GeekyGadgets Intelligence',
+      title: 'Product Not Found',
       description:
         'The requested software product profile is not available or has not been published.',
     };
   }
 
   return {
-    title: demoBundle
-      ? `${product.name} (Synthetic Demo) | GeekyGadgets Intelligence`
-      : `${product.name} | GeekyGadgets Intelligence`,
+    title: demoBundle ? `${product.name} (Synthetic Demo)` : product.name,
     description: product.description,
   };
 }
