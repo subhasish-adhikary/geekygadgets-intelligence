@@ -13,6 +13,7 @@ import {
 } from './schemas';
 import type { PublicIntegration } from '@/types/catalogue';
 import { evaluateAllIntegrationRequirements } from './integration-matching';
+import { formatCurrencyAmountText } from './pricing-engine';
 
 export const PricingPlanSummarySchema = z.object({
   plan_name: z.string(),
@@ -186,10 +187,10 @@ export function evaluateCandidateHardConstraints(
       const maxAllowed = budget.max_recurring_budget * getBudgetMultiplier(budget.budget_flexibility);
       if (totalMonthlyCost > maxAllowed) {
         budgetOutcome = 'fail';
-        budgetRationale = `Total monthly recurring cost (${totalMonthlyCost} ${candidate.currency} for ${licensedSeats} confirmed seats @ ${effectivePrice}/seat) exceeds maximum allowed budget ceiling (${maxAllowed} ${budget.currency}).`;
+        budgetRationale = `Total monthly recurring cost (${formatCurrencyAmountText(totalMonthlyCost)} ${candidate.currency} for ${licensedSeats} confirmed seats @ ${effectivePrice}/seat) exceeds maximum allowed budget ceiling (${formatCurrencyAmountText(maxAllowed)} ${budget.currency}).`;
       } else {
         budgetOutcome = 'pass';
-        budgetRationale = `Total monthly recurring cost (${totalMonthlyCost} ${candidate.currency} for ${licensedSeats} confirmed seats @ ${effectivePrice}/seat) is within acceptable budget limits (${maxAllowed} ${budget.currency}).`;
+        budgetRationale = `Total monthly recurring cost (${formatCurrencyAmountText(totalMonthlyCost)} ${candidate.currency} for ${licensedSeats} confirmed seats @ ${effectivePrice}/seat) is within acceptable budget limits (${formatCurrencyAmountText(maxAllowed)} ${budget.currency}).`;
       }
     }
   } else if (rawBasis === 'account') {
@@ -201,10 +202,10 @@ export function evaluateCandidateHardConstraints(
       const maxAllowed = budget.max_recurring_budget * getBudgetMultiplier(budget.budget_flexibility);
       if (effectivePrice > maxAllowed) {
         budgetOutcome = 'fail';
-        budgetRationale = `Total account monthly recurring cost (${effectivePrice} ${candidate.currency}) exceeds maximum allowed budget ceiling (${maxAllowed} ${budget.currency}).`;
+        budgetRationale = `Total account monthly recurring cost (${formatCurrencyAmountText(effectivePrice)} ${candidate.currency}) exceeds maximum allowed budget ceiling (${formatCurrencyAmountText(maxAllowed)} ${budget.currency}).`;
       } else {
         budgetOutcome = 'pass';
-        budgetRationale = `Total account monthly recurring cost (${effectivePrice} ${candidate.currency}) is within acceptable budget limits (${maxAllowed} ${budget.currency}).`;
+        budgetRationale = `Total account monthly recurring cost (${formatCurrencyAmountText(effectivePrice)} ${candidate.currency}) is within acceptable budget limits (${formatCurrencyAmountText(maxAllowed)} ${budget.currency}).`;
       }
     }
   } else {
@@ -212,10 +213,10 @@ export function evaluateCandidateHardConstraints(
     const maxAllowed = budget.max_recurring_budget * getBudgetMultiplier(budget.budget_flexibility);
     if (effectivePrice > maxAllowed) {
       budgetOutcome = 'fail';
-      budgetRationale = `Monthly recurring cost (${effectivePrice} ${candidate.currency}) exceeds maximum allowed budget ceiling (${maxAllowed} ${budget.currency}).`;
+      budgetRationale = `Monthly recurring cost (${formatCurrencyAmountText(effectivePrice)} ${candidate.currency}) exceeds maximum allowed budget ceiling (${formatCurrencyAmountText(maxAllowed)} ${budget.currency}).`;
     } else {
       budgetOutcome = 'pass';
-      budgetRationale = `Monthly recurring cost (${effectivePrice} ${candidate.currency}) is within acceptable budget limits (${maxAllowed} ${budget.currency}).`;
+      budgetRationale = `Monthly recurring cost (${formatCurrencyAmountText(effectivePrice)} ${candidate.currency}) is within acceptable budget limits (${formatCurrencyAmountText(maxAllowed)} ${budget.currency}).`;
     }
   }
 

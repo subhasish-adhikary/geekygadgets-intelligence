@@ -18,7 +18,7 @@ import {
 } from '@/lib/prototype/demo-catalogue';
 
 export const metadata: Metadata = {
-  title: 'Software Intelligence Catalogue | GeekyGadgets Intelligence',
+  title: 'Software Intelligence Catalogue',
   description:
     'Structured GTM software intelligence evaluated for Indian B2B SaaS teams. Fact-based profiles, verified pricing, and India-market attributes across six canonical categories.',
 };
