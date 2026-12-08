@@ -139,7 +139,7 @@ export function MobileNavigation() {
           role="dialog"
           aria-modal="true"
           aria-label="Mobile Navigation"
-          className="fixed inset-x-0 top-[65px] bottom-0 z-50 bg-background/95 backdrop-blur-sm border-t border-border flex flex-col p-6 overflow-y-auto"
+          className="fixed inset-x-0 top-[65px] bottom-0 z-50 bg-surface border-t border-border flex flex-col p-6 overflow-y-auto shadow-lg"
         >
           <div className="flex items-center justify-between pb-4 border-b border-border">
             <span className="text-xs font-mono font-medium tracking-wider uppercase text-muted-foreground">

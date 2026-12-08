@@ -5,7 +5,7 @@ import { Badge } from "@/components/ui/badge";
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-border bg-surface/95 backdrop-blur-sm">
+    <header className="sticky top-0 z-40 w-full border-b border-border bg-surface">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
         {/* Brand Wordmark */}
         <div className="flex items-center gap-3">

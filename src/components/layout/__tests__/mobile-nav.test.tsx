@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { render, screen, fireEvent } from "@testing-library/react";
 import { MobileNavigation } from "@/components/layout/mobile-nav";
+import { SiteHeader } from "@/components/layout/site-header";
 
 vi.mock("next/navigation", () => ({
   usePathname: () => "/",
@@ -159,5 +160,22 @@ describe("MobileNavigation Component", () => {
     // Unmount while open: cleans up and restores
     unmount();
     expect(document.body.style.overflow).toBe("scroll");
+  });
+
+  it("renders an opaque drawer surface outside any backdrop-filter header containing block (DEF-001)", () => {
+    const { container } = render(<SiteHeader />);
+
+    const header = container.querySelector("header");
+    expect(header).not.toBeNull();
+    // backdrop-blur creates a containing block that collapses fixed-position drawers to header height
+    expect(header?.className).not.toContain("backdrop-blur");
+
+    const toggleButton = screen.getByRole("button", { name: "Open main menu" });
+    fireEvent.click(toggleButton);
+
+    const dialog = screen.getByRole("dialog", { name: "Mobile Navigation" });
+    expect(dialog.className).toContain("bg-surface");
+    expect(dialog.className).not.toContain("bg-background/95");
+    expect(dialog.className).not.toContain("backdrop-blur");
   });
 });
