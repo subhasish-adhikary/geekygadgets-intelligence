@@ -73,8 +73,8 @@ Dates are planning targets, not delivery guarantees. The accelerated Public Beta
   - *Critical Publication Rule:* Do not infer publication eligibility from product existence, source access, factual storage permission, or claim verification. The 523 fact evidence records and 38 signal records remain internal-only unless explicit eligibility decisions change through approved governance.
 - [x] Phase 3C: Software Catalogue Index (`/software` search, category filter tabs, starting price indicators, India suitability badges).
 - [x] Phase 3D: Product Profile Detail Page (`/software/[slug]` route guarding, hero overview, structured pricing matrix, verified integrations, India-market operational evaluation card; PR #25–#28).
-- [ ] Phase 3E: Product Comparison Engine (`/compare` side-by-side product selector, normalized evaluation matrix, listed-currency pricing comparison, integration overlap, India suitability comparison).
-- [ ] Phase 3F: Verification, Accessibility and CI Sign-Off (WCAG AA accessibility audit, responsive QA, production artifact scans, end-to-end regression validation).
+- [x] Phase 3E: Product Comparison Engine (`/compare` side-by-side product selector, normalized evaluation matrix, listed-currency pricing comparison, integration overlap, India suitability comparison; prototype UI shipped via PR #64 `13c18a3` & PR #66 `172c4d0` using separated synthetic `demo-*` fixtures while real clearances remain `0`).
+- [ ] Phase 3F: Verification, Accessibility and CI Sign-Off (WCAG AA accessibility audit, responsive QA, production artifact scans, end-to-end regression validation — *PR #65/`#66` remediated initial prototype QA findings; post-merge beta validation ongoing*).
 
 **Exit:** A user can discover, inspect, and compare the initial products without leaking internal research evidence or unverified attributes.
 
@@ -86,17 +86,17 @@ Dates are planning targets, not delivery guarantees. The accelerated Public Beta
 - [x] Phase 4.4: Dependency-aware optimization roadmap generator and deterministic explanation generator (PR #31 `1a5c7e1`, PR #32 `c296114`).
 - [x] Phase 4.5 WP1: Production artifact scanner & import-boundary hardening, stateless server orchestration (`orchestrator.ts`), and editable context-derived requirement presets (`requirement-presets.ts`) (PR #34, merge commit `84ba4cf5c796219bf6bae2744fb44d1587486439`).
 - [x] Phase 4.5 WP2A: Server-side API Route Integration (`POST /api/stack-builder/audit`, client-safe DTO projection, route tests, Turbopack `.map` `sourcesContent` validation) (PR #35, merge commit `843ab63a03c68e0279efc7a822cb9d4e2e987c29`).
-- [ ] Phase 4.5 WP2B: Context input & requirement preset UI (`/stack-builder`), client/server integration, recommendations/roadmap presentation, responsive/WCAG AA accessibility & RSC/bundle leakage verification — *Implemented locally on `feat/phase-4-5-wp2b-stack-builder-ui`; awaiting independent review & merge (verified via Vitest/`jsdom` and production `.next` build inspection; live Playwright browser E2E pending setup if added later).*
+- [x] Phase 4.5 WP2B: Context input & requirement preset UI (`/stack-builder`), client/server integration, recommendations/roadmap presentation, responsive/WCAG AA accessibility & RSC/bundle leakage verification (`Completed and merged` via PR #36 `f88b0d9`, integrated live Chromium acceptance in PR #38 `14c0856`, and prototype demo/formatting updates in PR #64 `13c18a3` & PR #66 `172c4d0`).
 
 **Exit:** Repeatable, explainable recommendations for initial validated use cases.
 
 ## Phase 5: Workflow intelligence
 **Target:** 6–19 January
-- [ ] Publish five tested workflow blueprints.
-- [ ] Add architecture diagrams.
-- [ ] Add implementation steps and failure modes.
-- [ ] Link workflows to product records.
-- [ ] Test documentation against actual product plans.
+- [ ] Publish five tested workflow blueprints *(1 synthetic demonstration blueprint — `Lead capture to CRM to sales follow-up` — merged via PR #67 `352c790`; remaining 4 roadmap slots deferred and marked unavailable)*.
+- [x] Add architecture diagrams *(1/5 synthetic prototype stage-flow diagram merged in PR #67; remaining 4 deferred)*.
+- [x] Add implementation steps and failure modes *(1/5 synthetic prototype setup guidance, failure modes & zero-PII acceptance checks merged in PR #67; remaining 4 deferred)*.
+- [x] Link workflows to product records *(1/5 synthetic prototype linked strictly to `demo-*` fixtures in PR #67; real vendor product linking awaits publication clearances)*.
+- [ ] Test documentation against actual product plans *(deferred while prototype uses synthetic workflows and `clearances: []`)*.
 
 **Exit:** Users can move from recommended stack to a credible implementation path.
 
@@ -127,7 +127,7 @@ Dates are planning targets, not delivery guarantees. The accelerated Public Beta
 
 **Public Beta target:** 28 December 2026  
 - **Planning baseline:** 29 November 2026 (reprioritized 7 December 2026 upon `WP-C1`–`WP-C5` closure)
-- **Active execution priority (7 December 2026):** **Working End-to-End GTM Product Prototype** (`Discover. Evaluate. Build. Implement.`) across `/software`, `/software/[slug]`, `/compare`, and `/stack-builder`, following Product Owner closure/deferral of clarification workstreams `WP-C1`–`WP-C5` (`docs/DECISIONS.md` D-016–D-020).
+- **Active execution priority (reprioritized 7 Dec 2026, updated 9 Dec 2026):** **Working End-to-End GTM Product Prototype** (`Discover. Evaluate. Build. Implement.`) across `/software`, `/software/[slug]`, `/compare`, `/stack-builder` (merged via PR #64–#66), and `/workflows` + `/workflows/[slug]` (first synthetic blueprint merged via PR #67), following Product Owner closure/deferral of clarification workstreams `WP-C1`–`WP-C5` (`docs/DECISIONS.md` D-016–D-020).
 - **Delivery window:** 29 days. This is an aggressive target, not a delivery guarantee.
 
 This plan prioritizes an end-to-end working product prototype on the existing Vercel preview/development flow while preserving non-negotiable evidence, publication-rights, privacy, security, accessibility, and release-approval requirements. Public catalogue datasets (`src/data/catalogue/*.json`) remain separated from restricted internal research records (`clearances: []`), using clearly labelled synthetic demonstration data for the prototype interface where cleared public records are absent. The original phase targets above remain as historical planning context; the sequence below is the active schedule.
