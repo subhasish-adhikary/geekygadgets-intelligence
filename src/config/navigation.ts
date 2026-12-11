@@ -13,7 +13,7 @@ export const MAIN_NAV_ITEMS: NavItem[] = [
   {
     label: "Compare",
     href: "/compare",
-    description: "Planned side-by-side product evaluations (Phase 3)",
+    description: "Compare product options side by side using synthetic prototype data",
   },
   {
     label: "Stack Builder",
@@ -23,7 +23,7 @@ export const MAIN_NAV_ITEMS: NavItem[] = [
   {
     label: "Workflows",
     href: "/workflows",
-    description: "Planned implementation blueprints and failure modes (Phase 5)",
+    description: "Explore implementation blueprints, workflow stages, and failure recovery",
   },
   {
     label: "Research",
