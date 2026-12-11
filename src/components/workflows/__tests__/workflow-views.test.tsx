@@ -78,5 +78,9 @@ describe('WorkflowDetailView', () => {
     // Zero PII-collecting form elements rendered
     expect(container.querySelectorAll('form')).toHaveLength(0);
     expect(container.querySelectorAll('input')).toHaveLength(0);
+
+    // Stage transition connectors must not use prohibited aria-label on generic spans
+    expect(container.querySelectorAll('span[aria-label]')).toHaveLength(0);
+    expect(screen.getAllByText(/Flows into Stage/i)).toHaveLength(blueprint!.stages.length - 1);
   });
 });
