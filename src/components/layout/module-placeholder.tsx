@@ -21,8 +21,8 @@ export function ModulePlaceholder({
   return (
     <Card className="border-border bg-surface shadow-sm">
       <CardHeader className="space-y-3">
-        <div className="flex items-center justify-between">
-          <Badge variant="prototype" className="text-xs">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <Badge variant="prototype" className="shrink-0 whitespace-nowrap text-xs">
             {statusBadge}
           </Badge>
           <span className="text-xs font-mono text-muted-foreground">

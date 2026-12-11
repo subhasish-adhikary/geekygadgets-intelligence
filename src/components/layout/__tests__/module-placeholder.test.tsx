@@ -30,5 +30,24 @@ describe("ModulePlaceholder Component", () => {
       expect(screen.getByText(feature)).toBeDefined();
     }
   });
+
+  it("uses responsive flex-wrap and gap spacing on the placeholder status header", () => {
+    render(
+      <ModulePlaceholder
+        moduleName="Research & Benchmarks"
+        statusBadge="Planned for Phase 6"
+        description="Placeholder description."
+        plannedFeatures={["Feature A"]}
+        plannedPhase="Phase 6 (Distribution & Commercial Tests)"
+      />
+    );
+
+    const badge = screen.getByText("Planned for Phase 6");
+    const headerRow = badge.parentElement;
+    expect(headerRow).not.toBeNull();
+    expect(headerRow?.className).toContain("flex-wrap");
+    expect(headerRow?.className).toContain("gap-2");
+    expect(badge.className).toContain("whitespace-nowrap");
+  });
 });
 

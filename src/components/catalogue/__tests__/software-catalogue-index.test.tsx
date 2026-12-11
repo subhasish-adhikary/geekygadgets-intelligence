@@ -371,5 +371,25 @@ describe('SoftwareCatalogueIndex Component', () => {
       const indiaGrids = container.querySelectorAll('.grid.grid-cols-2');
       expect(indiaGrids.length).toBe(0);
     });
+
+    it('uses opaque high-contrast design tokens for active category count badges instead of translucent white overlays', () => {
+      const { container } = render(
+        <SoftwareCatalogueIndex
+          initialProducts={syntheticProducts}
+          initialVendors={syntheticVendors}
+          initialPricingPlans={syntheticPricingPlans}
+          initialIndiaSuitability={syntheticIndiaSuitability}
+          isDemoMode
+        />
+      );
+
+      const activeTab = screen.getByRole('tab', { name: /All Categories/i });
+      const activeBadge = activeTab.querySelector('span');
+      expect(activeBadge).not.toBeNull();
+      expect(activeBadge?.className).toContain('bg-accent');
+      expect(activeBadge?.className).toContain('text-accent-foreground');
+      expect(activeBadge?.className).not.toContain('bg-primary-foreground/20');
+      expect(container.querySelector('.bg-primary-foreground\\/20')).toBeNull();
+    });
   });
 });

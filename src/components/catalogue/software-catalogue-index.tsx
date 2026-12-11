@@ -325,7 +325,7 @@ export function SoftwareCatalogueIndex({
               <span
                 className={`ml-1.5 rounded-full px-1.5 py-0.2 text-[10px] ${
                   selectedCategory === 'all'
-                    ? 'bg-primary-foreground/20 text-primary-foreground'
+                    ? 'bg-accent text-accent-foreground'
                     : 'bg-muted text-muted-foreground'
                 }`}
               >
@@ -350,7 +350,7 @@ export function SoftwareCatalogueIndex({
                   <span
                     className={`ml-1.5 rounded-full px-1.5 py-0.2 text-[10px] ${
                       isSelected
-                        ? 'bg-primary-foreground/20 text-primary-foreground'
+                        ? 'bg-accent text-accent-foreground'
                         : 'bg-muted text-muted-foreground'
                     }`}
                   >

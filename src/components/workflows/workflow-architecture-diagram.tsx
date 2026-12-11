@@ -87,12 +87,10 @@ export function WorkflowArchitectureDiagram({
                         </span>
                       </div>
                       {hasNextStage ? (
-                        <span
-                          className="inline-flex items-center gap-1 text-[11px] font-mono text-muted-foreground shrink-0"
-                          aria-label={`Flows into Stage 0${stage.stageNumber + 1}`}
-                        >
+                        <span className="inline-flex items-center gap-1 text-[11px] font-mono text-muted-foreground shrink-0">
                           <ArrowRight className="hidden md:inline h-3.5 w-3.5 text-primary" aria-hidden="true" />
                           <ArrowDown className="md:hidden h-3.5 w-3.5 text-primary" aria-hidden="true" />
+                          <span className="sr-only">Flows into Stage </span>
                           <span>0{stage.stageNumber + 1}</span>
                         </span>
                       ) : (
