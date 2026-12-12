@@ -72,6 +72,6 @@ To preserve audit clarity across QA artifacts, automated/programmatic accessibil
 - **Cross-AT coverage:** Manual confirmation covered **Windows Narrator + Google Chrome** only; NVDA, JAWS, and VoiceOver remain outside this acceptance pass.
 - **Scope sign-off vs beta release:** This closes the **beta accessibility sign-off gate for the tested prototype scope** (Phase 3F screen-reader acceptance). It does **not** constitute full multi-screen-reader conformance certification, authorization of the full public beta release, or approval of custom-domain (`geekygadgets.in`) cutover.
 - **Unchanged Release & Governance Gates:**
-  - `WP-C3` public contact email remains `pending configuration` until supplied by the Product Owner.
+  - `WP-C3` public contact email is configured as `logicalnerds@aol.com` in the global site footer for factual corrections, rights concerns, and removal requests.
   - `src/config/catalogue_governance.json` retains `clearances: []`; all five `src/data/catalogue/*.json` public datasets remain empty (`[]`); live cleared-catalogue rendering paths remain untested in production until records qualify.
   - Stage 2 external routing, Stage 3 external counsel engagement, Stage 4 vendor/rights-holder outreach, `Customer.io` clearance, and `geekygadgets.in` / DNS / WordPress / Vercel Deployment Protection changes remain unauthorized or deferred.

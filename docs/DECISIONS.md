@@ -112,7 +112,7 @@ Defer external counsel selection and engagement at the prototype stage and follo
 - Avoid reproducing vendor marketing paragraphs, proprietary images, screenshots, or logos without an appropriate basis.
 - Provide a public contact channel for factual corrections, rights concerns, and removal requests once supplied, and assess credible complaints to correct or remove disputed material where appropriate.
 
-Public contact email is **pending configuration** by the Product Owner (do not invent an email address or render a fabricated address in public UI until supplied). This decision does not claim legal clearance, blanket permission, or immunity from claims, does not authorize external counsel engagement or vendor outreach, and does not authorize public release of currently restricted or pending records.
+The Product Owner supplied **logicalnerds@aol.com** on 13 December 2026 as the public contact channel for factual corrections, rights concerns, and removal requests. The address is configured as a `mailto:` link in the global site footer. This does not claim legal clearance, blanket permission, or immunity from claims, does not authorize external counsel engagement or vendor outreach, and does not authorize public release of currently restricted or pending records.
 
 ## D-019: WP-C4 Defer legal budget and engagement structure
 **Date:** 7 December 2026 | **Status:** Accepted

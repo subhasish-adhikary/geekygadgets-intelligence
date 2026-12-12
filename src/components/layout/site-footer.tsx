@@ -55,6 +55,15 @@ export function SiteFooter() {
           </div>
         </div>
 
+        <div className="mb-8 border-t border-border pt-6 text-sm text-muted-foreground">
+          <a
+            href="mailto:logicalnerds@aol.com"
+            className="underline underline-offset-4 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
+          >
+            Contact for factual corrections, rights concerns, and removal requests
+          </a>
+        </div>
+
         {/* Bottom bar */}
         <div className="pt-8 border-t border-border flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-muted-foreground">
           <span>&copy; 2026 GeekyGadgets Intelligence. All rights reserved.</span>
