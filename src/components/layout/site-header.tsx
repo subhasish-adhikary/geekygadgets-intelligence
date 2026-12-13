@@ -28,8 +28,14 @@ export function SiteHeader() {
         {/* Desktop Navigation */}
         <PrimaryNavigation />
 
-        {/* Right side status / mobile menu */}
-        <div className="flex items-center gap-2">
+        {/* Right side status / utility pathway / mobile menu */}
+        <div className="flex items-center gap-3">
+          <Link
+            href="/corrections"
+            className="hidden lg:inline-flex text-xs font-medium text-muted-foreground hover:text-foreground transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 rounded-sm px-2 py-1"
+          >
+            Corrections &amp; Claims
+          </Link>
           <Badge variant="prototype" className="lg:hidden text-[10px] py-0 px-1.5">
             PROTOTYPE
           </Badge>

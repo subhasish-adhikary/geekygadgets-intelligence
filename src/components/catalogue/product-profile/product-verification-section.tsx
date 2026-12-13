@@ -1,6 +1,7 @@
 import type { PrototypeDemoVerificationMeta } from '@/lib/prototype/demo-catalogue';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
+import { VendorContactPathway } from '@/components/governance/vendor-contact-pathway';
 import { ExternalLink, ShieldAlert, ShieldCheck } from 'lucide-react';
 
 interface ProductVerificationSectionProps {
@@ -10,6 +11,8 @@ interface ProductVerificationSectionProps {
   sourceAttribution: string;
   officialReferenceUrl?: string | null;
   verificationMeta?: PrototypeDemoVerificationMeta | null;
+  productName?: string;
+  productSlug?: string;
 }
 
 export function ProductVerificationSection({
@@ -19,19 +22,21 @@ export function ProductVerificationSection({
   sourceAttribution,
   officialReferenceUrl,
   verificationMeta,
+  productName,
+  productSlug,
 }: ProductVerificationSectionProps) {
   const missingFields = verificationMeta?.missing_fields ?? [];
 
   return (
-    <section aria-labelledby="verification-heading">
+    <section aria-labelledby="verification-heading" className="space-y-6">
       <Card>
         <CardHeader>
           <div className="flex items-center justify-between gap-3 flex-wrap">
             <CardTitle id="verification-heading" className="text-lg flex items-center gap-2">
               {isDemoMode ? (
-                <ShieldAlert className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
+                <ShieldAlert className="h-4 w-4 text-amber-800 shrink-0" aria-hidden="true" />
               ) : (
-                <ShieldCheck className="h-4 w-4 text-primary" aria-hidden="true" />
+                <ShieldCheck className="h-4 w-4 text-primary shrink-0" aria-hidden="true" />
               )}
               Source &amp; Verification Transparency
             </CardTitle>
@@ -73,7 +78,7 @@ export function ProductVerificationSection({
           </div>
 
           {missingFields.length > 0 && (
-            <div className="rounded-md border border-border bg-surface/60 p-3 text-xs space-y-1.5">
+            <div className="rounded-md border border-amber-500/30 bg-amber-50/40 p-3.5 text-xs space-y-1.5">
               <div className="font-medium text-foreground">
                 Unverified or Missing Fields ({missingFields.length})
               </div>
@@ -86,6 +91,13 @@ export function ProductVerificationSection({
           )}
         </CardContent>
       </Card>
+
+      <VendorContactPathway
+        variant="panel"
+        productName={productName}
+        productSlug={productSlug}
+        isDemoMode={isDemoMode}
+      />
     </section>
   );
 }

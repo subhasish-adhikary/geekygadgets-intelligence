@@ -80,4 +80,28 @@ describe('ProductCompareWorkspace', () => {
       expect(changeEvent.selected_slugs).toContain('demo-signal-enrich');
     }
   });
+
+  it('toggles Differences & gaps only filter cleanly and surfaces vendor correction link', () => {
+    render(
+      <ProductCompareWorkspace
+        products={products}
+        vendors={vendors}
+        pricingPlans={pricingPlans}
+        integrations={integrations}
+        indiaSuitability={indiaSuitability}
+        verificationMetaBySlug={verificationMetaBySlug}
+        initialSelectedSlugs={['demo-pulse-crm', 'demo-route-bridge']}
+        isDemoMode
+      />
+    );
+
+    const diffButton = screen.getByRole('button', { name: /Differences & gaps only/i });
+    expect(diffButton.getAttribute('aria-pressed')).toBe('false');
+    fireEvent.click(diffButton);
+    expect(diffButton.getAttribute('aria-pressed')).toBe('true');
+
+    expect(
+      screen.getByRole('link', { name: /Process details/i }).getAttribute('href')
+    ).toBe('/corrections');
+  });
 });

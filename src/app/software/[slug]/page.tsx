@@ -14,6 +14,7 @@ import {
   getPrototypeDemoBundleBySlug,
   getPrototypeDemoProducts,
 } from '@/lib/prototype/demo-catalogue';
+import { CatalogueStatusBanner } from '@/components/governance/catalogue-status-banner';
 import { ProductProfileHero } from '@/components/catalogue/product-profile/product-profile-hero';
 import { ProductOverviewSection } from '@/components/catalogue/product-profile/product-overview-section';
 import { ProductPricingMatrix } from '@/components/catalogue/product-profile/product-pricing-matrix';
@@ -21,7 +22,6 @@ import { ProductIntegrationsSection } from '@/components/catalogue/product-profi
 import { ProductIndiaSuitabilitySection } from '@/components/catalogue/product-profile/product-india-suitability-section';
 import { ProductVerificationSection } from '@/components/catalogue/product-profile/product-verification-section';
 import { ProductProfileTracker } from '@/components/catalogue/product-profile/product-profile-tracker';
-import { ShieldAlert } from 'lucide-react';
 
 export const dynamicParams = false;
 
@@ -58,6 +58,14 @@ export async function generateMetadata({
     description: product.description,
   };
 }
+
+const PROFILE_SECTIONS = [
+  { href: '#overview-heading', label: 'Capabilities & Fit' },
+  { href: '#pricing-plans-heading', label: 'Pricing Plans' },
+  { href: '#integrations-heading', label: 'Integrations' },
+  { href: '#india-suitability-heading', label: 'India Suitability' },
+  { href: '#verification-heading', label: 'Verification & Removal' },
+] as const;
 
 export default async function ProductProfilePage({
   params,
@@ -110,30 +118,30 @@ export default async function ProductProfilePage({
           category={product.category}
           catalogMode={isDemoMode ? 'prototype_demo' : 'published'}
         />
-        <article className="space-y-10">
-          {isDemoMode && (
-            <div
-              role="note"
-              className="rounded-lg border border-amber-500/40 bg-amber-50/60 dark:bg-amber-950/20 p-4 flex items-start gap-3 text-xs"
-            >
-              <ShieldAlert
-                className="h-4 w-4 text-amber-700 dark:text-amber-400 shrink-0 mt-0.5"
-                aria-hidden="true"
-              />
-              <div className="space-y-1">
-                <p className="font-semibold text-foreground uppercase tracking-wide">
-                  Synthetic Demonstration Profile
-                </p>
-                <p className="text-muted-foreground leading-relaxed">
-                  This profile displays an illustrative demonstration fixture because zero Layer 4
-                  commercial republication clearances are currently active. Data shown is separate
-                  from private internal research.
-                </p>
-              </div>
-            </div>
-          )}
+        <article className="space-y-8">
+          <CatalogueStatusBanner isDemoMode={isDemoMode} context="profile" />
 
           <ProductProfileHero product={product} vendor={vendor} isDemoMode={isDemoMode} />
+
+          {/* Section Jump Navigation */}
+          <nav
+            aria-label="Profile sections"
+            className="rounded-lg border border-border bg-surface px-4 py-2.5 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs"
+          >
+            <span className="font-mono uppercase tracking-wider text-muted-foreground">
+              Jump to:
+            </span>
+            {PROFILE_SECTIONS.map((sec) => (
+              <a
+                key={sec.href}
+                href={sec.href}
+                className="font-medium text-foreground hover:text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm py-0.5"
+              >
+                {sec.label}
+              </a>
+            ))}
+          </nav>
+
           <ProductOverviewSection product={product} />
           <ProductPricingMatrix plans={pricingPlans} />
           <ProductIntegrationsSection integrations={integrations} productName={product.name} />
@@ -145,6 +153,8 @@ export default async function ProductProfilePage({
             sourceAttribution={sourceAttribution}
             officialReferenceUrl={officialReferenceUrl}
             verificationMeta={demoBundle?.verification ?? null}
+            productName={product.name}
+            productSlug={product.slug}
           />
         </article>
       </PageContainer>

@@ -3,6 +3,8 @@
 :root {
   --background: #f8fafc;
   --surface: #ffffff;
+  --card: #ffffff;
+  --card-foreground: #0f172a;
   --foreground: #0f172a;
   --muted: #f1f5f9;
   --muted-foreground: #475569;
@@ -23,6 +25,8 @@
 @theme inline {
   --color-background: var(--background);
   --color-surface: var(--surface);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);

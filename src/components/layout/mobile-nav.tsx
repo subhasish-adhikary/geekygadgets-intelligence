@@ -184,8 +184,15 @@ export function MobileNavigation() {
             })}
           </nav>
 
-          <div className="mt-auto pt-6 border-t border-border text-xs text-muted-foreground">
-            <p>India-first GTM technology intelligence for B2B teams.</p>
+          <div className="mt-auto pt-5 border-t border-border space-y-2 text-xs text-muted-foreground">
+            <p className="font-medium text-foreground">
+              Independent India-First B2B GTM Intelligence
+            </p>
+            <p className="leading-relaxed">
+              Synthetic demonstration fixtures active while Layer 4 clearances stand at 0. Zero PII
+              forms or tracking cookies. Vendor correction and removal links are available at the
+              bottom of every page.
+            </p>
           </div>
         </div>
       )}

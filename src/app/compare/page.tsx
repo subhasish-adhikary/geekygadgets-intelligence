@@ -65,9 +65,9 @@ export default async function ComparePage({ searchParams }: ComparePageProps) {
       <div className="py-8 md:py-12">
         <PageContainer>
           <PageHeading
-            eyebrow="Module 02"
+            eyebrow="Module 02 · Side-by-Side Comparison"
             title="Product Comparison Engine"
-            description="Compare capabilities, pricing tiers, verified integrations, and India-market attributes side by side."
+            description="Compare up to 4 GTM tools across listed pricing, API and trial access, documented integrations, India procurement readiness, and missing-data caveats."
           />
 
           <ProductCompareWorkspace
@@ -95,9 +95,9 @@ export default async function ComparePage({ searchParams }: ComparePageProps) {
     <div className="py-8 md:py-12">
       <PageContainer>
         <PageHeading
-          eyebrow="Module 02"
+          eyebrow="Module 02 · Side-by-Side Comparison"
           title="Product Comparison Engine"
-          description="Compare capabilities, pricing tiers, verified integrations, and India-market attributes side by side."
+          description="Compare up to 4 GTM tools across listed pricing, API and trial access, documented integrations, India procurement readiness, and missing-data caveats."
         />
 
         <ProductCompareWorkspace

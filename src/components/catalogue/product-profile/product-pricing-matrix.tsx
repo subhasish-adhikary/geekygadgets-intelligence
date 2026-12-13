@@ -23,15 +23,43 @@ export function ProductPricingMatrix({ plans }: ProductPricingMatrixProps) {
     );
   }
 
+  const documentedCurrencies = Array.from(
+    new Set(
+      plans
+        .map((p) => p.currency?.trim().toUpperCase())
+        .filter((c): c is string => Boolean(c))
+    )
+  );
+  const quoteOnlyCount = plans.filter(
+    (p) => p.pricing_status === 'Custom / quote-based'
+  ).length;
+
   return (
     <section aria-labelledby="pricing-plans-heading" className="space-y-4">
-      <div className="space-y-1">
-        <h2 id="pricing-plans-heading" className="text-xl font-bold tracking-tight text-foreground">
-          Pricing Plans
-        </h2>
-        <p className="text-sm text-muted-foreground">
-          Published pricing tiers and terms as documented from official vendor disclosures.
-        </p>
+      <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2">
+        <div className="space-y-1">
+          <h2 id="pricing-plans-heading" className="text-xl font-bold tracking-tight text-foreground">
+            Pricing Plans
+          </h2>
+          <p className="text-sm text-muted-foreground">
+            Published pricing tiers and terms documented in native listed currency without assumed FX conversion.
+          </p>
+        </div>
+        <div className="flex flex-wrap items-center gap-2 text-xs">
+          {documentedCurrencies.length > 0 && (
+            <Badge variant="outline" className="font-mono text-[11px]">
+              Currency: {documentedCurrencies.join(', ')}
+            </Badge>
+          )}
+          {quoteOnlyCount > 0 && (
+            <Badge
+              variant="outline"
+              className="text-[11px] border-amber-500/40 bg-amber-50/60 text-amber-800"
+            >
+              {quoteOnlyCount} quote-based tier{quoteOnlyCount === 1 ? '' : 's'}
+            </Badge>
+          )}
+        </div>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -69,7 +97,7 @@ export function ProductPricingMatrix({ plans }: ProductPricingMatrixProps) {
                 </div>
 
                 {/* Price Display */}
-                <div className="pt-1">
+                <div className="pt-1 tabular-nums">
                   {isFree ? (
                     <span className="text-2xl font-bold text-foreground">Free</span>
                   ) : isPaid ? (

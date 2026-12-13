@@ -1,7 +1,7 @@
 import type { PublicIntegration } from '@/types/catalogue';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Link2, AlertCircle } from 'lucide-react';
+import { Link2, AlertCircle, ExternalLink } from 'lucide-react';
 
 interface ProductIntegrationsSectionProps {
   integrations: PublicIntegration[];
@@ -80,6 +80,9 @@ export function ProductIntegrationsSection({
                     <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
                       <span>Flow: {directionLabel}</span>
                       <span>
+                        Trigger: {intItem.trigger_model ? intItem.trigger_model : 'Not specified'}
+                      </span>
+                      <span>
                         Plan tier: {intItem.plan_dependency ? intItem.plan_dependency : 'Not specified'}
                       </span>
                       <span>
@@ -87,6 +90,19 @@ export function ProductIntegrationsSection({
                         {intItem.verification_status === 'verified' ? 'Verified' : 'Unverified'}
                       </span>
                     </div>
+                    {intItem.api_documentation_url && (
+                      <div className="pt-1">
+                        <a
+                          href={intItem.api_documentation_url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
+                        >
+                          <span>Integration documentation</span>
+                          <ExternalLink className="h-3 w-3 shrink-0" aria-hidden="true" />
+                        </a>
+                      </div>
+                    )}
                   </div>
                 );
               })}

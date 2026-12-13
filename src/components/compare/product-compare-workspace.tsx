@@ -8,7 +8,7 @@ import {
   CheckCircle2,
   GitCompare,
   HelpCircle,
-  ShieldAlert,
+  SlidersHorizontal,
   Wrench,
   XCircle,
 } from 'lucide-react';
@@ -24,6 +24,8 @@ import type { PrototypeDemoVerificationMeta } from '@/lib/prototype/demo-catalog
 import { formatStartingPrice } from '@/lib/catalogue/pricing';
 import { getIndiaSuitabilityIndicators } from '@/lib/catalogue/india-suitability';
 import { trackProductEvent } from '@/lib/analytics/events';
+import { CatalogueStatusBanner } from '@/components/governance/catalogue-status-banner';
+import { VendorContactPathway } from '@/components/governance/vendor-contact-pathway';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -72,7 +74,7 @@ function IndiaStatusPill({
 }) {
   if (status === 'confirmed') {
     return (
-      <span className="inline-flex items-center gap-1 text-xs text-emerald-700 dark:text-emerald-300">
+      <span className="inline-flex items-center gap-1 text-xs text-emerald-800">
         <CheckCircle2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
         <span>{label}</span>
       </span>
@@ -80,7 +82,7 @@ function IndiaStatusPill({
   }
   if (status === 'not_supported') {
     return (
-      <span className="inline-flex items-center gap-1 text-xs text-amber-700 dark:text-amber-300">
+      <span className="inline-flex items-center gap-1 text-xs text-amber-800">
         <XCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
         <span>{label}</span>
       </span>
@@ -106,6 +108,7 @@ export function ProductCompareWorkspace({
 }: ProductCompareWorkspaceProps) {
   const catalogMode = isDemoMode ? 'prototype_demo' : 'published';
   const [categoryFilter, setCategoryFilter] = React.useState<string>('all');
+  const [showDifferencesOnly, setShowDifferencesOnly] = React.useState(false);
   const [selectedSlugs, setSelectedSlugs] = React.useState<string[]>(() =>
     resolveInitialSelection(products, initialSelectedSlugs)
   );
@@ -153,119 +156,210 @@ export function ProductCompareWorkspace({
     window.history.replaceState({}, '', `${url.pathname}${url.search}`);
   };
 
-  const handleToggleProduct = (slug: string) => {
-    setSelectedSlugs((prev) => {
-      const exists = prev.includes(slug);
-      let next: string[];
-      if (exists) {
-        next = prev.filter((item) => item !== slug);
-      } else if (prev.length >= MAX_COMPARE_PRODUCTS) {
-        next = [...prev.slice(1), slug];
-      } else {
-        next = [...prev, slug];
-      }
-      trackProductEvent('compare_selection_changed', {
-        selected_slugs: next,
-        selection_count: next.length,
-        catalog_mode: catalogMode,
-      });
-      syncUrlQuery(next);
-      return next;
+  const applySelection = (next: string[]) => {
+    setSelectedSlugs(next);
+    trackProductEvent('compare_selection_changed', {
+      selected_slugs: next,
+      selection_count: next.length,
+      catalog_mode: catalogMode,
     });
+    syncUrlQuery(next);
   };
 
-  const getProductDetails = (product: PublicProduct) => {
-    const slugLower = product.slug.toLowerCase();
-    const vendor = product.vendor_slug ? vendorBySlug.get(product.vendor_slug.toLowerCase()) ?? null : null;
-    const plans = pricingPlans.filter((p) => p.product_slug.toLowerCase() === slugLower);
-    const productInts = integrations.filter((i) => i.product_slug.toLowerCase() === slugLower);
-    const india = indiaSuitability.find((i) => i.product_slug.toLowerCase() === slugLower) ?? null;
-    const priceInfo = formatStartingPrice(plans, product);
-    const indiaInfo = getIndiaSuitabilityIndicators(india);
-    const verification = verificationMetaBySlug?.[product.slug] ?? null;
-
-    return { vendor, plans, productInts, india, priceInfo, indiaInfo, verification };
+  const handleToggleProduct = (slug: string) => {
+    const exists = selectedSlugs.includes(slug);
+    let next: string[];
+    if (exists) {
+      next = selectedSlugs.filter((item) => item !== slug);
+    } else if (selectedSlugs.length >= MAX_COMPARE_PRODUCTS) {
+      next = [...selectedSlugs.slice(1), slug];
+    } else {
+      next = [...selectedSlugs, slug];
+    }
+    applySelection(next);
   };
+
+  const getProductDetails = React.useCallback(
+    (product: PublicProduct) => {
+      const slugLower = product.slug.toLowerCase();
+      const vendor = product.vendor_slug
+        ? vendorBySlug.get(product.vendor_slug.toLowerCase()) ?? null
+        : null;
+      const plans = pricingPlans.filter((p) => p.product_slug.toLowerCase() === slugLower);
+      const productInts = integrations.filter((i) => i.product_slug.toLowerCase() === slugLower);
+      const india = indiaSuitability.find((i) => i.product_slug.toLowerCase() === slugLower) ?? null;
+      const priceInfo = formatStartingPrice(plans, product);
+      const indiaInfo = getIndiaSuitabilityIndicators(india);
+      const verification = verificationMetaBySlug?.[product.slug] ?? null;
+
+      return { vendor, plans, productInts, india, priceInfo, indiaInfo, verification };
+    },
+    [vendorBySlug, pricingPlans, integrations, indiaSuitability, verificationMetaBySlug]
+  );
+
+  // Determine which comparison rows differ across currently selected products
+  const rowDiffs = React.useMemo(() => {
+    if (selectedProducts.length < 2) {
+      return {
+        category: true,
+        pricing: true,
+        capabilities: true,
+        access: true,
+        integrations: true,
+        india: true,
+        verification: true,
+      };
+    }
+
+    const details = selectedProducts.map((p) => ({ product: p, ...getProductDetails(p) }));
+    const allSame = (values: string[]) => new Set(values).size <= 1;
+
+    return {
+      category: !allSame(
+        details.map(
+          (d) => `${d.product.category}|${(d.product.target_customer_segments ?? []).join(',')}`
+        )
+      ),
+      pricing: !allSame(
+        details.map((d) => `${d.priceInfo.display}|${d.plans.length}|${d.priceInfo.isQuoteOnly}`)
+      ),
+      capabilities: !allSame(
+        details.map((d) => (d.product.primary_use_cases ?? []).join(','))
+      ),
+      access: !allSame(
+        details.map(
+          (d) =>
+            `${d.product.api_status ?? ''}|${d.product.trial_status ?? ''}|${Boolean(
+              d.product.free_plan_available
+            )}`
+        )
+      ),
+      integrations: !allSame(
+        details.map((d) =>
+          d.productInts
+            .map((i) => `${i.target_name}:${i.integration_type ?? ''}:${i.trigger_model ?? ''}`)
+            .join(',')
+        )
+      ),
+      india: !allSame(
+        details.map(
+          (d) =>
+            `${d.indiaInfo.inrBilling.status}|${d.indiaInfo.gstInvoices.status}|${
+              d.india?.data_residency_options ?? ''
+            }|${d.india?.legal_contracting_entity ?? ''}`
+        )
+      ),
+      verification: !allSame(
+        details.map((d) =>
+          (d.verification?.missing_fields ?? []).join(',')
+        )
+      ),
+    };
+  }, [selectedProducts, getProductDetails]);
+
+  const hiddenIdenticalCount = showDifferencesOnly
+    ? Object.values(rowDiffs).filter((differs) => !differs).length
+    : 0;
 
   if (products.length === 0) {
     return (
-      <div className="rounded-xl border border-dashed border-border bg-surface/50 p-8 text-center space-y-2">
-        <AlertCircle className="h-7 w-7 text-muted-foreground mx-auto" aria-hidden="true" />
-        <h2 className="text-lg font-semibold text-foreground">
-          No software products are available for comparison
-        </h2>
-        <p className="text-sm text-muted-foreground max-w-lg mx-auto">
-          Once cleared products or demonstration fixtures are loaded, side-by-side comparisons will
-          appear here.
-        </p>
+      <div className="space-y-6">
+        <div className="rounded-xl border border-dashed border-border bg-surface/50 p-8 text-center space-y-2">
+          <AlertCircle className="h-7 w-7 text-muted-foreground mx-auto" aria-hidden="true" />
+          <h2 className="text-lg font-semibold text-foreground">
+            No software products are available for comparison
+          </h2>
+          <p className="text-sm text-muted-foreground max-w-lg mx-auto">
+            Once cleared products or demonstration fixtures are loaded, side-by-side comparisons will
+            appear here.
+          </p>
+        </div>
+        <VendorContactPathway variant="inline" />
       </div>
     );
   }
 
   return (
     <div className="space-y-8">
-      {isDemoMode && (
-        <div
-          role="note"
-          className="rounded-lg border border-amber-500/40 bg-amber-50/60 dark:bg-amber-950/20 p-4 flex items-start gap-3 text-xs"
-        >
-          <ShieldAlert
-            className="h-4 w-4 text-amber-700 dark:text-amber-400 shrink-0 mt-0.5"
-            aria-hidden="true"
-          />
-          <div className="space-y-1">
-            <p className="font-semibold text-foreground uppercase tracking-wide">
-              Synthetic Demonstration Comparison Mode
-            </p>
-            <p className="text-muted-foreground leading-relaxed">
-              Comparing synthetic demonstration fixtures while Layer 4 public catalogue clearances are
-              at zero. Missing pricing, absent integrations, and unknown India compliance states are
-              surfaced honestly rather than estimated.
-            </p>
-          </div>
-        </div>
-      )}
+      <CatalogueStatusBanner isDemoMode={isDemoMode} context="comparison" />
 
       {/* Selection Bar */}
-      <Card className="border-border bg-surface">
+      <Card className="border-border bg-surface shadow-sm">
         <CardHeader className="pb-3">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <CardTitle className="text-base font-semibold flex items-center gap-2">
-              <GitCompare className="h-4 w-4 text-primary" aria-hidden="true" />
+              <GitCompare className="h-4 w-4 text-primary shrink-0" aria-hidden="true" />
               <span>Select 2 to 4 Products to Compare</span>
             </CardTitle>
-            <span className="text-xs text-muted-foreground">
-              {selectedProducts.length} / {MAX_COMPARE_PRODUCTS} selected
-            </span>
+            <div className="flex flex-wrap items-center gap-2 text-xs">
+              <span className="font-mono text-muted-foreground">
+                {selectedProducts.length} / {MAX_COMPARE_PRODUCTS} selected
+              </span>
+              {products.length >= 2 && (
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="ghost"
+                  className="h-7 text-xs px-2 text-primary"
+                  onClick={() =>
+                    applySelection(products.slice(0, Math.min(2, products.length)).map((p) => p.slug))
+                  }
+                >
+                  Reset default pair
+                </Button>
+              )}
+            </div>
           </div>
         </CardHeader>
         <CardContent className="space-y-4">
-          <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter product picker by category">
-            <Button
-              type="button"
-              size="sm"
-              variant={categoryFilter === 'all' ? 'default' : 'outline'}
-              className="h-7 text-xs"
-              onClick={() => setCategoryFilter('all')}
+          <div
+            className="flex flex-wrap items-center justify-between gap-3"
+          >
+            <div
+              className="flex flex-wrap items-center gap-1.5"
+              role="group"
+              aria-label="Filter product picker by category"
             >
-              All ({products.length})
-            </Button>
-            {CANONICAL_GTM_CATEGORIES.map((cat) => {
-              const count = products.filter((p) => p.category === cat).length;
-              if (count === 0) return null;
-              return (
-                <Button
-                  key={cat}
-                  type="button"
-                  size="sm"
-                  variant={categoryFilter === cat ? 'default' : 'outline'}
-                  className="h-7 text-xs"
-                  onClick={() => setCategoryFilter(cat)}
-                >
-                  {cat} ({count})
-                </Button>
-              );
-            })}
+              <Button
+                type="button"
+                size="sm"
+                variant={categoryFilter === 'all' ? 'default' : 'outline'}
+                className="h-7 text-xs"
+                onClick={() => setCategoryFilter('all')}
+              >
+                All ({products.length})
+              </Button>
+              {CANONICAL_GTM_CATEGORIES.map((cat) => {
+                const count = products.filter((p) => p.category === cat).length;
+                if (count === 0) return null;
+                return (
+                  <Button
+                    key={cat}
+                    type="button"
+                    size="sm"
+                    variant={categoryFilter === cat ? 'default' : 'outline'}
+                    className="h-7 text-xs"
+                    onClick={() => setCategoryFilter(cat)}
+                  >
+                    {cat} ({count})
+                  </Button>
+                );
+              })}
+            </div>
+
+            {selectedProducts.length >= 2 && (
+              <Button
+                type="button"
+                size="sm"
+                variant={showDifferencesOnly ? 'default' : 'outline'}
+                className="h-7 text-xs gap-1.5"
+                aria-pressed={showDifferencesOnly}
+                onClick={() => setShowDifferencesOnly((v) => !v)}
+              >
+                <SlidersHorizontal className="h-3 w-3 shrink-0" aria-hidden="true" />
+                <span>Differences &amp; gaps only</span>
+              </Button>
+            )}
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
@@ -277,15 +371,15 @@ export function ProductCompareWorkspace({
                   type="button"
                   onClick={() => handleToggleProduct(product.slug)}
                   aria-pressed={isSelected}
-                  className={`flex items-start justify-between gap-2 rounded-md border p-3 text-left transition-colors ${
+                  className={`flex items-start justify-between gap-2 rounded-md border p-3 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                     isSelected
-                      ? 'border-primary bg-primary/5 text-foreground'
+                      ? 'border-primary bg-accent/60 text-foreground'
                       : 'border-border bg-background hover:border-primary/40 text-foreground'
                   }`}
                 >
                   <div className="space-y-0.5 min-w-0">
-                    <div className="text-sm font-medium truncate">{product.name}</div>
-                    <div className="text-[11px] text-muted-foreground truncate">
+                    <div className="text-sm font-medium">{product.name}</div>
+                    <div className="text-[11px] text-muted-foreground">
                       {product.category}
                     </div>
                   </div>
@@ -305,19 +399,38 @@ export function ProductCompareWorkspace({
         </div>
       ) : (
         <>
+          {showDifferencesOnly && hiddenIdenticalCount > 0 && (
+            <div
+              role="status"
+              className="rounded-md border border-border bg-muted/50 px-3.5 py-2 text-xs text-muted-foreground flex items-center justify-between gap-2"
+            >
+              <span>
+                Showing dimensions with differences or caveats ({hiddenIdenticalCount} identical
+                dimension{hiddenIdenticalCount === 1 ? '' : 's'} hidden).
+              </span>
+              <button
+                type="button"
+                onClick={() => setShowDifferencesOnly(false)}
+                className="font-medium text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
+              >
+                Show all dimensions
+              </button>
+            </div>
+          )}
+
           {/* Desktop Side-by-Side Table */}
-          <div className="hidden md:block overflow-x-auto rounded-lg border border-border bg-surface">
+          <div className="hidden md:block overflow-x-auto rounded-lg border border-border bg-surface shadow-sm">
             <table className="w-full border-collapse text-sm">
               <thead>
-                <tr className="border-b border-border bg-muted/40">
-                  <th className="w-48 p-4 text-left text-xs font-semibold uppercase tracking-wider text-muted-foreground align-top">
+                <tr className="border-b border-border bg-muted/50">
+                  <th className="w-48 p-4 text-left text-xs font-semibold uppercase tracking-wider text-muted-foreground align-top sticky left-0 bg-muted/95 z-10 border-r border-border/60">
                     Evaluation Dimension
                   </th>
                   {selectedProducts.map((product) => {
-                    const { vendor } = getProductDetails(product);
+                    const { vendor, priceInfo } = getProductDetails(product);
                     return (
                       <th key={product.slug} className="p-4 text-left align-top min-w-[220px]">
-                        <div className="space-y-1">
+                        <div className="space-y-1.5">
                           <Link
                             href={`/software/${product.slug}`}
                             className="text-base font-bold text-foreground hover:text-primary hover:underline block"
@@ -327,6 +440,9 @@ export function ProductCompareWorkspace({
                           <div className="text-xs font-normal text-muted-foreground">
                             {vendor ? vendor.name : 'Vendor unlisted'}
                           </div>
+                          <div className="text-xs font-semibold font-mono tabular-nums text-foreground pt-0.5">
+                            {priceInfo.display}
+                          </div>
                         </div>
                       </th>
                     );
@@ -334,185 +450,234 @@ export function ProductCompareWorkspace({
                 </tr>
               </thead>
               <tbody className="divide-y divide-border">
-                <tr>
-                  <th scope="row" className="p-4 text-left text-xs font-semibold uppercase tracking-wide text-muted-foreground align-top">
-                    Category &amp; Segments
-                  </th>
-                  {selectedProducts.map((product) => (
-                    <td key={product.slug} className="p-4 align-top space-y-2">
-                      <Badge variant="secondary" className="text-xs">
-                        {product.category}
-                      </Badge>
-                      <div className="text-xs text-muted-foreground">
-                        {product.target_customer_segments?.length
-                          ? product.target_customer_segments.join(', ')
-                          : 'Target segments unverified'}
-                      </div>
-                    </td>
-                  ))}
-                </tr>
-
-                <tr>
-                  <th scope="row" className="p-4 text-left text-xs font-semibold uppercase tracking-wide text-muted-foreground align-top">
-                    Pricing &amp; Billing Model
-                  </th>
-                  {selectedProducts.map((product) => {
-                    const { plans, priceInfo } = getProductDetails(product);
-                    return (
-                      <td key={product.slug} className="p-4 align-top space-y-1.5">
-                        <div className="font-semibold text-foreground">{priceInfo.display}</div>
+                {(!showDifferencesOnly || rowDiffs.category) && (
+                  <tr>
+                    <th
+                      scope="row"
+                      className="p-4 text-left text-xs font-semibold uppercase tracking-wide text-muted-foreground align-top sticky left-0 bg-surface z-10 border-r border-border/60"
+                    >
+                      Category &amp; Segments
+                    </th>
+                    {selectedProducts.map((product) => (
+                      <td key={product.slug} className="p-4 align-top space-y-2">
+                        <Badge variant="secondary" className="text-xs">
+                          {product.category}
+                        </Badge>
                         <div className="text-xs text-muted-foreground">
-                          {plans.length > 0
-                            ? `${plans.length} plan tier(s) documented`
-                            : 'No plan tiers documented'}
+                          {product.target_customer_segments?.length
+                            ? product.target_customer_segments.join(', ')
+                            : 'Target segments unverified'}
                         </div>
-                        {priceInfo.isQuoteOnly && (
-                          <Badge variant="outline" className="text-[11px] text-amber-700 dark:text-amber-300 border-amber-500/30">
-                            Quote required / rate unpublished
-                          </Badge>
-                        )}
                       </td>
-                    );
-                  })}
-                </tr>
+                    ))}
+                  </tr>
+                )}
 
-                <tr>
-                  <th scope="row" className="p-4 text-left text-xs font-semibold uppercase tracking-wide text-muted-foreground align-top">
-                    Primary Capabilities
-                  </th>
-                  {selectedProducts.map((product) => (
-                    <td key={product.slug} className="p-4 align-top">
-                      {product.primary_use_cases?.length ? (
-                        <ul className="list-disc list-inside space-y-1 text-xs text-foreground">
-                          {product.primary_use_cases.map((cap) => (
-                            <li key={cap}>{cap}</li>
-                          ))}
-                        </ul>
-                      ) : (
-                        <span className="text-xs text-muted-foreground">Capabilities unavailable</span>
-                      )}
-                    </td>
-                  ))}
-                </tr>
+                {(!showDifferencesOnly || rowDiffs.pricing) && (
+                  <tr className="bg-background/40">
+                    <th
+                      scope="row"
+                      className="p-4 text-left text-xs font-semibold uppercase tracking-wide text-muted-foreground align-top sticky left-0 bg-background z-10 border-r border-border/60"
+                    >
+                      Pricing &amp; Billing Model
+                    </th>
+                    {selectedProducts.map((product) => {
+                      const { plans, priceInfo } = getProductDetails(product);
+                      const currencies = Array.from(
+                        new Set(plans.map((p) => p.currency?.trim()).filter(Boolean))
+                      );
+                      return (
+                        <td key={product.slug} className="p-4 align-top space-y-1.5">
+                          <div className="font-semibold tabular-nums text-foreground">
+                            {priceInfo.display}
+                          </div>
+                          <div className="text-xs text-muted-foreground">
+                            {plans.length > 0
+                              ? `${plans.length} plan tier(s)${
+                                  currencies.length > 0 ? ` · ${currencies.join('/')}` : ''
+                                }`
+                              : 'No plan tiers documented'}
+                          </div>
+                          {priceInfo.isQuoteOnly && (
+                            <Badge variant="outline" className="text-[11px] text-amber-800 border-amber-500/40 bg-amber-50/50">
+                              Quote required / rate unpublished
+                            </Badge>
+                          )}
+                        </td>
+                      );
+                    })}
+                  </tr>
+                )}
 
-                <tr>
-                  <th scope="row" className="p-4 text-left text-xs font-semibold uppercase tracking-wide text-muted-foreground align-top">
-                    API &amp; Trial Access
-                  </th>
-                  {selectedProducts.map((product) => (
-                    <td key={product.slug} className="p-4 align-top space-y-1 text-xs">
-                      <div>
-                        <span className="text-muted-foreground">API: </span>
-                        <span className="font-medium text-foreground">
-                          {product.api_status ?? 'Unknown'}
-                        </span>
-                      </div>
-                      <div>
-                        <span className="text-muted-foreground">Trial: </span>
-                        <span className="font-medium text-foreground">
-                          {product.trial_status ?? 'Unknown'}
-                        </span>
-                      </div>
-                      <div>
-                        <span className="text-muted-foreground">Free Plan: </span>
-                        <span className="font-medium text-foreground">
-                          {product.free_plan_available ? 'Yes' : 'No / Unverified'}
-                        </span>
-                      </div>
-                    </td>
-                  ))}
-                </tr>
-
-                <tr>
-                  <th scope="row" className="p-4 text-left text-xs font-semibold uppercase tracking-wide text-muted-foreground align-top">
-                    Verified Integrations
-                  </th>
-                  {selectedProducts.map((product) => {
-                    const { productInts } = getProductDetails(product);
-                    return (
+                {(!showDifferencesOnly || rowDiffs.capabilities) && (
+                  <tr>
+                    <th
+                      scope="row"
+                      className="p-4 text-left text-xs font-semibold uppercase tracking-wide text-muted-foreground align-top sticky left-0 bg-surface z-10 border-r border-border/60"
+                    >
+                      Primary Capabilities
+                    </th>
+                    {selectedProducts.map((product) => (
                       <td key={product.slug} className="p-4 align-top">
-                        {productInts.length === 0 ? (
-                          <span className="text-xs text-amber-700 dark:text-amber-300">
-                            No verified integrations listed (manual verification required)
-                          </span>
-                        ) : (
-                          <ul className="space-y-1 text-xs text-foreground">
-                            {productInts.map((item) => (
-                              <li key={`${item.product_slug}-${item.target_name}`}>
-                                <span className="font-medium">
-                                  {item.target_product_name || item.target_name}
-                                </span>{' '}
-                                <span className="text-muted-foreground">
-                                  ({item.integration_type ?? 'unknown'})
-                                </span>
-                              </li>
+                        {product.primary_use_cases?.length ? (
+                          <ul className="list-disc list-inside space-y-1 text-xs text-foreground">
+                            {product.primary_use_cases.map((cap) => (
+                              <li key={cap}>{cap}</li>
                             ))}
                           </ul>
-                        )}
-                      </td>
-                    );
-                  })}
-                </tr>
-
-                <tr>
-                  <th scope="row" className="p-4 text-left text-xs font-semibold uppercase tracking-wide text-muted-foreground align-top">
-                    India Market Suitability
-                  </th>
-                  {selectedProducts.map((product) => {
-                    const { india, indiaInfo } = getProductDetails(product);
-                    return (
-                      <td key={product.slug} className="p-4 align-top space-y-1.5">
-                        <div>
-                          <IndiaStatusPill
-                            status={indiaInfo.inrBilling.status}
-                            label={indiaInfo.inrBilling.label}
-                          />
-                        </div>
-                        <div>
-                          <IndiaStatusPill
-                            status={indiaInfo.gstInvoices.status}
-                            label={indiaInfo.gstInvoices.label}
-                          />
-                        </div>
-                        <div className="text-[11px] text-muted-foreground">
-                          Residency: {india?.data_residency_options ?? 'Unverified'}
-                        </div>
-                      </td>
-                    );
-                  })}
-                </tr>
-
-                <tr>
-                  <th scope="row" className="p-4 text-left text-xs font-semibold uppercase tracking-wide text-muted-foreground align-top">
-                    Verification &amp; Gaps
-                  </th>
-                  {selectedProducts.map((product) => {
-                    const { verification } = getProductDetails(product);
-                    const gapCount = verification?.missing_fields.length ?? 0;
-                    return (
-                      <td key={product.slug} className="p-4 align-top space-y-1 text-xs">
-                        <div className="font-medium text-foreground">
-                          {verification?.availability_badge ?? 'Published Record'}
-                        </div>
-                        <div className="text-muted-foreground">
-                          Checked: {verification?.last_checked_at ?? '2026-12-07'}
-                        </div>
-                        {gapCount > 0 ? (
-                          <div className="text-amber-700 dark:text-amber-300">
-                            Missing fields: {verification!.missing_fields.join(', ')}
-                          </div>
                         ) : (
-                          <div className="text-emerald-700 dark:text-emerald-300">
-                            All core fields populated in fixture
-                          </div>
+                          <span className="text-xs text-muted-foreground">Capabilities unavailable</span>
                         )}
                       </td>
-                    );
-                  })}
-                </tr>
+                    ))}
+                  </tr>
+                )}
 
-                <tr>
-                  <th scope="row" className="p-4 text-left text-xs font-semibold uppercase tracking-wide text-muted-foreground align-top">
+                {(!showDifferencesOnly || rowDiffs.access) && (
+                  <tr className="bg-background/40">
+                    <th
+                      scope="row"
+                      className="p-4 text-left text-xs font-semibold uppercase tracking-wide text-muted-foreground align-top sticky left-0 bg-background z-10 border-r border-border/60"
+                    >
+                      API &amp; Trial Access
+                    </th>
+                    {selectedProducts.map((product) => (
+                      <td key={product.slug} className="p-4 align-top space-y-1 text-xs">
+                        <div>
+                          <span className="text-muted-foreground">API: </span>
+                          <span className="font-medium text-foreground">
+                            {product.api_status ?? 'Unknown'}
+                          </span>
+                        </div>
+                        <div>
+                          <span className="text-muted-foreground">Trial: </span>
+                          <span className="font-medium text-foreground">
+                            {product.trial_status ?? 'Unknown'}
+                          </span>
+                        </div>
+                        <div>
+                          <span className="text-muted-foreground">Free Plan: </span>
+                          <span className="font-medium text-foreground">
+                            {product.free_plan_available ? 'Yes' : 'No / Unverified'}
+                          </span>
+                        </div>
+                      </td>
+                    ))}
+                  </tr>
+                )}
+
+                {(!showDifferencesOnly || rowDiffs.integrations) && (
+                  <tr>
+                    <th
+                      scope="row"
+                      className="p-4 text-left text-xs font-semibold uppercase tracking-wide text-muted-foreground align-top sticky left-0 bg-surface z-10 border-r border-border/60"
+                    >
+                      Verified Integrations
+                    </th>
+                    {selectedProducts.map((product) => {
+                      const { productInts } = getProductDetails(product);
+                      return (
+                        <td key={product.slug} className="p-4 align-top">
+                          {productInts.length === 0 ? (
+                            <span className="text-xs text-amber-800">
+                              No verified integrations listed (manual verification required)
+                            </span>
+                          ) : (
+                            <ul className="space-y-1 text-xs text-foreground">
+                              {productInts.map((item) => (
+                                <li key={`${item.product_slug}-${item.target_name}`}>
+                                  <span className="font-medium">
+                                    {item.target_product_name || item.target_name}
+                                  </span>{' '}
+                                  <span className="text-muted-foreground">
+                                    ({item.integration_type ?? 'unknown'}
+                                    {item.trigger_model ? ` · ${item.trigger_model}` : ''})
+                                  </span>
+                                </li>
+                              ))}
+                            </ul>
+                          )}
+                        </td>
+                      );
+                    })}
+                  </tr>
+                )}
+
+                {(!showDifferencesOnly || rowDiffs.india) && (
+                  <tr className="bg-background/40">
+                    <th
+                      scope="row"
+                      className="p-4 text-left text-xs font-semibold uppercase tracking-wide text-muted-foreground align-top sticky left-0 bg-background z-10 border-r border-border/60"
+                    >
+                      India Market Suitability
+                    </th>
+                    {selectedProducts.map((product) => {
+                      const { india, indiaInfo } = getProductDetails(product);
+                      return (
+                        <td key={product.slug} className="p-4 align-top space-y-1.5">
+                          <div>
+                            <IndiaStatusPill
+                              status={indiaInfo.inrBilling.status}
+                              label={indiaInfo.inrBilling.label}
+                            />
+                          </div>
+                          <div>
+                            <IndiaStatusPill
+                              status={indiaInfo.gstInvoices.status}
+                              label={indiaInfo.gstInvoices.label}
+                            />
+                          </div>
+                          <div className="text-[11px] text-muted-foreground">
+                            Entity: {india?.legal_contracting_entity?.trim() || 'Not documented'}
+                          </div>
+                          <div className="text-[11px] text-muted-foreground">
+                            Residency: {india?.data_residency_options ?? 'Unverified'}
+                          </div>
+                        </td>
+                      );
+                    })}
+                  </tr>
+                )}
+
+                {(!showDifferencesOnly || rowDiffs.verification) && (
+                  <tr>
+                    <th
+                      scope="row"
+                      className="p-4 text-left text-xs font-semibold uppercase tracking-wide text-muted-foreground align-top sticky left-0 bg-surface z-10 border-r border-border/60"
+                    >
+                      Verification &amp; Gaps
+                    </th>
+                    {selectedProducts.map((product) => {
+                      const { verification } = getProductDetails(product);
+                      const gapCount = verification?.missing_fields.length ?? 0;
+                      return (
+                        <td key={product.slug} className="p-4 align-top space-y-1 text-xs">
+                          <div className="font-medium text-foreground">
+                            {verification?.availability_badge ?? 'Published Record'}
+                          </div>
+                          <div className="text-muted-foreground font-mono">
+                            Checked: {verification?.last_checked_at ?? '2026-12-07'}
+                          </div>
+                          {gapCount > 0 ? (
+                            <div className="text-amber-800">
+                              Missing fields: {verification!.missing_fields.join(', ')}
+                            </div>
+                          ) : (
+                            <div className="text-emerald-800">
+                              All core fields populated in fixture
+                            </div>
+                          )}
+                        </td>
+                      );
+                    })}
+                  </tr>
+                )}
+
+                <tr className="bg-background/40">
+                  <th
+                    scope="row"
+                    className="p-4 text-left text-xs font-semibold uppercase tracking-wide text-muted-foreground align-top sticky left-0 bg-background z-10 border-r border-border/60"
+                  >
                     Next Actions
                   </th>
                   {selectedProducts.map((product) => (
@@ -541,11 +706,11 @@ export function ProductCompareWorkspace({
           {/* Mobile Stacked Cards */}
           <div className="md:hidden space-y-4">
             {selectedProducts.map((product) => {
-              const { plans, productInts, india, priceInfo, indiaInfo, verification } =
+              const { vendor, plans, productInts, india, priceInfo, indiaInfo, verification } =
                 getProductDetails(product);
               return (
-                <Card key={product.slug} className="border-border bg-surface">
-                  <CardHeader className="pb-3 space-y-1.5">
+                <Card key={product.slug} className="border-border bg-surface shadow-sm">
+                  <CardHeader className="pb-3 space-y-1.5 border-b border-border/60">
                     <Badge variant="secondary" className="w-fit text-xs">
                       {product.category}
                     </Badge>
@@ -554,14 +719,29 @@ export function ProductCompareWorkspace({
                         {product.name}
                       </Link>
                     </CardTitle>
+                    <div className="text-xs text-muted-foreground">
+                      {vendor ? vendor.name : 'Vendor unlisted'}
+                    </div>
                   </CardHeader>
-                  <CardContent className="space-y-3 text-xs">
-                    <div>
+                  <CardContent className="pt-4 space-y-3.5 text-xs">
+                    <div className="rounded-md border border-border/80 bg-background/60 p-2.5">
                       <span className="font-semibold text-muted-foreground block uppercase">
                         Starting Price
                       </span>
-                      <span className="text-sm font-semibold text-foreground">{priceInfo.display}</span>{' '}
+                      <span className="text-sm font-semibold tabular-nums text-foreground">
+                        {priceInfo.display}
+                      </span>{' '}
                       <span className="text-muted-foreground">({plans.length} tier(s))</span>
+                    </div>
+
+                    <div>
+                      <span className="font-semibold text-muted-foreground block uppercase">
+                        API &amp; Trial Access
+                      </span>
+                      <div className="text-foreground mt-1 space-y-0.5">
+                        <div>API: {product.api_status ?? 'Unknown'}</div>
+                        <div>Trial: {product.trial_status ?? 'Unknown'}</div>
+                      </div>
                     </div>
 
                     <div>
@@ -584,13 +764,18 @@ export function ProductCompareWorkspace({
                         Integrations ({productInts.length})
                       </span>
                       {productInts.length === 0 ? (
-                        <span className="text-amber-700 dark:text-amber-300">
-                          No verified integrations recorded
+                        <span className="text-amber-800">
+                          No verified integrations listed (manual verification required)
                         </span>
                       ) : (
                         <span className="text-foreground">
                           {productInts
-                            .map((i) => `${i.target_product_name || i.target_name} (${i.integration_type ?? 'unknown'})`)
+                            .map(
+                              (i) =>
+                                `${i.target_product_name || i.target_name} (${
+                                  i.integration_type ?? 'unknown'
+                                })`
+                            )
                             .join(', ')}
                         </span>
                       )}
@@ -613,12 +798,15 @@ export function ProductCompareWorkspace({
                         />
                       </div>
                       <div className="text-muted-foreground">
+                        Entity: {india?.legal_contracting_entity?.trim() || 'Not documented'}
+                      </div>
+                      <div className="text-muted-foreground">
                         Residency: {india?.data_residency_options ?? 'Unverified'}
                       </div>
                     </div>
 
                     {verification && verification.missing_fields.length > 0 && (
-                      <div className="text-amber-700 dark:text-amber-300">
+                      <div className="text-amber-800">
                         Missing: {verification.missing_fields.join(', ')}
                       </div>
                     )}
@@ -640,6 +828,8 @@ export function ProductCompareWorkspace({
           </div>
         </>
       )}
+
+      <VendorContactPathway variant="inline" />
     </div>
   );
 }

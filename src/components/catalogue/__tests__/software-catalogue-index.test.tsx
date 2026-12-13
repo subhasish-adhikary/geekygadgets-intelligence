@@ -392,4 +392,51 @@ describe('SoftwareCatalogueIndex Component', () => {
       expect(container.querySelector('.bg-primary-foreground\\/20')).toBeNull();
     });
   });
+
+  describe('India Operational Quick Filters, Sort & Initial Category', () => {
+    it('filters strictly by confirmed INR Billing and GST Invoices without inferring unknown records', () => {
+      render(
+        <SoftwareCatalogueIndex
+          initialProducts={syntheticProducts}
+          initialVendors={syntheticVendors}
+          initialPricingPlans={syntheticPricingPlans}
+          initialIndiaSuitability={syntheticIndiaSuitability}
+        />
+      );
+
+      const inrBtn = screen.getByRole('button', { name: 'INR Billing Supported' });
+      fireEvent.click(inrBtn);
+      expect(inrBtn.getAttribute('aria-pressed')).toBe('true');
+      expect(screen.getByText('Freshsales CRM')).toBeDefined();
+      expect(screen.queryByText('Apollo Lead Intelligence')).toBeNull();
+
+      const gstBtn = screen.getByRole('button', { name: 'GST Invoice Available' });
+      fireEvent.click(gstBtn);
+      expect(screen.getByText('Freshsales CRM')).toBeDefined();
+    });
+
+    it('honors initialCategory prop and allows alphabetical sorting', () => {
+      render(
+        <SoftwareCatalogueIndex
+          initialProducts={syntheticProducts}
+          initialVendors={syntheticVendors}
+          initialPricingPlans={syntheticPricingPlans}
+          initialIndiaSuitability={syntheticIndiaSuitability}
+          initialCategory="Prospecting and Enrichment"
+        />
+      );
+
+      expect(screen.queryByText('Freshsales CRM')).toBeNull();
+      expect(screen.getByText('Apollo Lead Intelligence')).toBeDefined();
+
+      fireEvent.click(screen.getByRole('button', { name: /Reset all filters/i }));
+      expect(screen.getByText('Freshsales CRM')).toBeDefined();
+
+      const sortSelect = screen.getByLabelText('Sort software directory');
+      fireEvent.change(sortSelect, { target: { value: 'name_asc' } });
+      const headings = screen.getAllByRole('heading', { level: 3 }).map((el) => el.textContent);
+      expect(headings[0]).toBe('Apollo Lead Intelligence');
+      expect(headings[1]).toBe('Freshsales CRM');
+    });
+  });
 });
