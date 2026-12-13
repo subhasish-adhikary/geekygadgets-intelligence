@@ -8,12 +8,12 @@ export const MAIN_NAV_ITEMS: NavItem[] = [
   {
     label: "Software",
     href: "/software",
-    description: "Evidence-cleared GTM software catalogue across six core categories",
+    description: "GTM software directory and synthetic demo profiles across six categories",
   },
   {
     label: "Compare",
     href: "/compare",
-    description: "Compare product options side by side using synthetic prototype data",
+    description: "Compare pricing, integrations, and India suitability side by side",
   },
   {
     label: "Stack Builder",

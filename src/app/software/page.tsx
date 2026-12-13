@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { PageContainer } from '@/components/layout/page-container';
 import { PageHeading } from '@/components/layout/page-heading';
 import { SoftwareCatalogueIndex } from '@/components/catalogue/software-catalogue-index';
+import { CANONICAL_GTM_CATEGORIES } from '@/types/catalogue';
 import {
   getPublishedProducts,
   getPublishedVendors,
@@ -23,7 +24,23 @@ export const metadata: Metadata = {
     'Structured GTM software intelligence evaluated for Indian B2B SaaS teams. Fact-based profiles, verified pricing, and India-market attributes across six canonical categories.',
 };
 
-export default function SoftwarePage() {
+interface SoftwarePageProps {
+  searchParams?: Promise<{
+    category?: string | string[];
+  }>;
+}
+
+function resolveInitialCategory(raw?: string | string[]): string {
+  const value = Array.isArray(raw) ? raw[0] : raw;
+  if (!value) return 'all';
+  const trimmed = value.trim();
+  return (CANONICAL_GTM_CATEGORIES as readonly string[]).includes(trimmed) ? trimmed : 'all';
+}
+
+export default async function SoftwarePage({ searchParams }: SoftwarePageProps) {
+  const resolvedSearchParams = searchParams ? await searchParams : undefined;
+  const initialCategory = resolveInitialCategory(resolvedSearchParams?.category);
+
   const publishedProducts = getPublishedProducts();
   const isDemoMode = publishedProducts.length === 0;
 
@@ -44,9 +61,9 @@ export default function SoftwarePage() {
       <div className="py-8 md:py-12">
         <PageContainer>
           <PageHeading
-            eyebrow="Module 01"
+            eyebrow="Module 01 · Software Directory"
             title="Software Intelligence Catalogue"
-            description="A curated repository of GTM technology evaluated specifically for Indian B2B SaaS companies and growth teams."
+            description="Browse B2B GTM software with explicit pricing structure, API access status, INR billing, GST invoice clarity, and honest missing-data disclosure."
           />
 
           <SoftwareCatalogueIndex
@@ -54,6 +71,7 @@ export default function SoftwarePage() {
             initialVendors={demoVendors}
             initialPricingPlans={demoPlans}
             initialIndiaSuitability={demoIndia}
+            initialCategory={initialCategory}
             isDemoMode
             verificationMetaBySlug={verificationMetaBySlug}
           />
@@ -71,9 +89,9 @@ export default function SoftwarePage() {
     <div className="py-8 md:py-12">
       <PageContainer>
         <PageHeading
-          eyebrow="Module 01"
+          eyebrow="Module 01 · Software Directory"
           title="Software Intelligence Catalogue"
-          description="A curated repository of GTM technology evaluated specifically for Indian B2B SaaS companies and growth teams."
+          description="Browse B2B GTM software with explicit pricing structure, API access status, INR billing, GST invoice clarity, and honest missing-data disclosure."
         />
 
         <SoftwareCatalogueIndex
@@ -81,6 +99,7 @@ export default function SoftwarePage() {
           initialVendors={getPublishedVendors()}
           initialPricingPlans={publishedPlans}
           initialIndiaSuitability={publishedIndia}
+          initialCategory={initialCategory}
         />
       </PageContainer>
     </div>

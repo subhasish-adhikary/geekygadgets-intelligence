@@ -1,13 +1,17 @@
 import Link from "next/link";
 import { MAIN_NAV_ITEMS } from "@/config/navigation";
+import {
+  PUBLIC_GOVERNANCE_EMAIL,
+  buildGovernanceMailto,
+} from "@/components/governance/vendor-contact-pathway";
 
 export function SiteFooter() {
   return (
     <footer className="w-full border-t border-border bg-surface mt-auto">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 mb-8">
           {/* Brand & Purpose */}
-          <div className="md:col-span-2 space-y-3">
+          <div className="md:col-span-5 space-y-3">
             <div className="flex items-baseline gap-1.5">
               <span className="text-base font-bold text-foreground">
                 GeekyGadgets
@@ -17,14 +21,19 @@ export function SiteFooter() {
               </span>
             </div>
             <p className="text-sm text-muted-foreground max-w-md leading-relaxed">
-              India-first GTM technology intelligence for B2B SaaS companies, growth teams,
-              and agencies. Practical software decision support built on sourced facts,
-              deterministic recommendations, and implementation blueprints.
+              Independent India-first GTM technology intelligence for B2B SaaS companies, growth
+              teams, and agencies. Decision support grounded in verifiable vendor facts, INR/GST
+              procurement clarity, and zero-PII architecture.
             </p>
+            <div className="pt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
+              <span className="font-mono text-foreground">Clearances: 0</span>
+              <span aria-hidden="true">&bull;</span>
+              <span>Zero PII &amp; zero third-party tracking</span>
+            </div>
           </div>
 
           {/* Module Navigation */}
-          <div className="space-y-3">
+          <div className="md:col-span-3 space-y-3">
             <h2 className="text-xs font-semibold uppercase tracking-wider text-foreground">
               Intelligence Modules
             </h2>
@@ -42,26 +51,53 @@ export function SiteFooter() {
             </ul>
           </div>
 
-          {/* Editorial & Standards */}
-          <div className="space-y-3">
+          {/* Governance & Vendor Contact Pathways */}
+          <div className="md:col-span-4 space-y-3">
             <h2 className="text-xs font-semibold uppercase tracking-wider text-foreground">
-              Standards & Principles
+              Standards &amp; Vendor Pathways
             </h2>
             <p className="text-xs text-muted-foreground leading-relaxed">
-              Editorial independence is maintained. Commercial sponsorships will never alter
-              independent suitability scoring. Our editorial standard requires pricing to be
-              verified from official public sources and never fabricated.
+              Editorial independence is maintained strictly. Commercial sponsorships never alter
+              suitability assessments, and undocumented pricing or India terms are withheld
+              rather than estimated.
             </p>
+            <ul className="space-y-1.5 text-xs">
+              <li>
+                <Link
+                  href="/corrections"
+                  className="font-medium text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
+                >
+                  Vendor Claims, Corrections &amp; Removal Pathway &rarr;
+                </Link>
+              </li>
+              <li>
+                <a
+                  href={buildGovernanceMailto("correction")}
+                  className="text-muted-foreground hover:text-foreground underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
+                >
+                  Submit a factual or pricing correction
+                </a>
+              </li>
+              <li>
+                <a
+                  href={buildGovernanceMailto("claim-or-removal")}
+                  className="text-muted-foreground hover:text-foreground underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
+                >
+                  Submit a vendor claim or removal notice
+                </a>
+              </li>
+            </ul>
           </div>
         </div>
 
-        <div className="mb-8 border-t border-border pt-6 text-sm text-muted-foreground">
+        <div className="mb-8 border-t border-border pt-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-sm text-muted-foreground">
           <a
-            href="mailto:logicalnerds@aol.com"
+            href={`mailto:${PUBLIC_GOVERNANCE_EMAIL}`}
             className="underline underline-offset-4 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
           >
             Contact for factual corrections, rights concerns, and removal requests
           </a>
+          <span className="font-mono text-xs text-foreground">{PUBLIC_GOVERNANCE_EMAIL}</span>
         </div>
 
         {/* Bottom bar */}

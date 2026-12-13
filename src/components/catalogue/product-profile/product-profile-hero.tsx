@@ -130,7 +130,7 @@ export function ProductProfileHero({ product, vendor, isDemoMode = false }: Prod
       </div>
 
       {/* Main Hero Card */}
-      <div className="rounded-lg border border-border bg-card p-6 shadow-sm sm:p-8 space-y-6">
+      <div className="rounded-xl border border-border bg-card p-6 shadow-sm sm:p-8 space-y-6">
         {/* Top Meta Row: Category & Vendor */}
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2 text-xs">
@@ -140,7 +140,7 @@ export function ProductProfileHero({ product, vendor, isDemoMode = false }: Prod
             {isDemoMode && (
               <Badge
                 variant="outline"
-                className="font-medium border-amber-500/40 bg-amber-50/70 text-amber-800 dark:bg-amber-950/30 dark:text-amber-300"
+                className="font-medium border-amber-500/40 bg-amber-50/70 text-amber-800"
               >
                 Synthetic Demonstration Fixture
               </Badge>
@@ -148,7 +148,7 @@ export function ProductProfileHero({ product, vendor, isDemoMode = false }: Prod
 
             {vendor && (
               <span className="flex items-center gap-1.5 text-muted-foreground">
-                <Building2 className="h-3.5 w-3.5" />
+                <Building2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                 {vendor.website_url ? (
                   <a
                     href={vendor.website_url}
@@ -157,7 +157,7 @@ export function ProductProfileHero({ product, vendor, isDemoMode = false }: Prod
                     className="font-medium text-foreground hover:underline inline-flex items-center gap-1"
                   >
                     {vendor.name}
-                    <ExternalLink className="h-3 w-3 text-muted-foreground" />
+                    <ExternalLink className="h-3 w-3 text-muted-foreground" aria-hidden="true" />
                   </a>
                 ) : (
                   <span className="font-medium text-foreground">{vendor.name}</span>
@@ -172,13 +172,13 @@ export function ProductProfileHero({ product, vendor, isDemoMode = false }: Prod
           <div className="flex flex-wrap items-center gap-2">
             <Button asChild variant="outline" size="sm" className="gap-1.5">
               <Link href={`/compare?products=${encodeURIComponent(product.slug)}`}>
-                <GitCompare className="h-3.5 w-3.5" />
+                <GitCompare className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Compare alternatives</span>
               </Link>
             </Button>
             <Button asChild size="sm" className="gap-1.5">
               <Link href={`/stack-builder?product=${encodeURIComponent(product.slug)}`}>
-                <Wrench className="h-3.5 w-3.5" />
+                <Wrench className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Evaluate in Stack Builder</span>
               </Link>
             </Button>
@@ -192,7 +192,7 @@ export function ProductProfileHero({ product, vendor, isDemoMode = false }: Prod
                   aria-label={`Visit official website for ${product.name}`}
                 >
                   <span>Visit Official Website</span>
-                  <ExternalLink className="h-3.5 w-3.5" />
+                  <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                 </a>
               </Button>
             )}
@@ -200,7 +200,7 @@ export function ProductProfileHero({ product, vendor, isDemoMode = false }: Prod
         </div>
 
         {/* Product Title */}
-        <div className="space-y-2">
+        <div className="space-y-2.5">
           <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-foreground">
             {product.name}
           </h1>
@@ -210,31 +210,40 @@ export function ProductProfileHero({ product, vendor, isDemoMode = false }: Prod
         </div>
 
         {/* Operational Attributes & Status Badges */}
-        <div className="pt-2 border-t border-border/60 flex flex-wrap items-center gap-2 text-xs">
-          {/* Deployment Type */}
-          {product.deployment_type && (
-            <Badge variant="secondary" className="gap-1 font-normal">
-              <Layers className="h-3 w-3 text-muted-foreground" />
-              <span>{product.deployment_type}</span>
-            </Badge>
-          )}
+        <div className="pt-4 border-t border-border/70 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center gap-2 text-xs">
+            {/* Deployment Type */}
+            {product.deployment_type && (
+              <Badge variant="secondary" className="gap-1 font-normal">
+                <Layers className="h-3 w-3 text-muted-foreground" aria-hidden="true" />
+                <span>{product.deployment_type}</span>
+              </Badge>
+            )}
 
-          {/* API Status */}
-          {renderApiBadge()}
+            {/* API Status */}
+            {renderApiBadge()}
 
-          {/* Free Plan Availability */}
-          {product.free_plan_available === true && (
-            <Badge
-              variant="secondary"
-              className="gap-1 font-normal border-emerald-500/20 bg-emerald-500/10 text-emerald-800 dark:text-emerald-300"
-            >
-              <CheckCircle2 className="h-3 w-3" />
-              <span>Free Plan Available</span>
-            </Badge>
-          )}
+            {/* Free Plan Availability */}
+            {product.free_plan_available === true && (
+              <Badge
+                variant="secondary"
+                className="gap-1 font-normal border-emerald-500/20 bg-emerald-500/10 text-emerald-800"
+              >
+                <CheckCircle2 className="h-3 w-3" aria-hidden="true" />
+                <span>Free Plan Available</span>
+              </Badge>
+            )}
 
-          {/* Trial Status */}
-          {renderTrialBadge()}
+            {/* Trial Status */}
+            {renderTrialBadge()}
+          </div>
+
+          <a
+            href="#verification-heading"
+            className="text-xs font-medium text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
+          >
+            Report correction or claim profile &rarr;
+          </a>
         </div>
       </div>
     </header>

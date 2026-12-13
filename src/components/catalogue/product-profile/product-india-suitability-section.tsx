@@ -59,7 +59,7 @@ export function ProductIndiaSuitabilitySection({
       return (
         <Badge
           variant="secondary"
-          className="gap-1 font-normal border-emerald-500/20 bg-emerald-500/10 text-emerald-800 dark:text-emerald-300"
+          className="gap-1 font-normal border-emerald-500/20 bg-emerald-500/10 text-emerald-800"
         >
           <CheckCircle2 className="h-3 w-3 shrink-0" aria-hidden="true" />
           <span>{confirmedLabel}</span>
@@ -70,7 +70,7 @@ export function ProductIndiaSuitabilitySection({
       return (
         <Badge
           variant="outline"
-          className="gap-1 font-normal border-amber-500/30 bg-amber-50/50 dark:bg-amber-950/20 text-amber-800 dark:text-amber-300"
+          className="gap-1 font-normal border-amber-500/30 bg-amber-50/50 text-amber-800"
         >
           <XCircle className="h-3 w-3 shrink-0" aria-hidden="true" />
           <span>{unsupportedLabel}</span>
