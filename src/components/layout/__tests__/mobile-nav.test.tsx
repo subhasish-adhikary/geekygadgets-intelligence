@@ -106,18 +106,18 @@ describe("MobileNavigation Component", () => {
 
     fireEvent.click(toggleButton);
 
-    const researchLink = screen.getByRole("link", { name: /Research/i });
-    researchLink.focus();
-    expect(document.activeElement).toBe(researchLink);
+    const lastLink = screen.getByRole("link", { name: /Corrections & Claims/i });
+    lastLink.focus();
+    expect(document.activeElement).toBe(lastLink);
 
     // Press Tab from last item: wraps to toggleButton instead of bgButton
     fireEvent.keyDown(document, { key: "Tab" });
     expect(document.activeElement).toBe(toggleButton);
     expect(document.activeElement).not.toBe(bgButton);
 
-    // Press Shift+Tab from first item: wraps to researchLink instead of bgButton
+    // Press Shift+Tab from first item: wraps to lastLink instead of bgButton
     fireEvent.keyDown(document, { key: "Tab", shiftKey: true });
-    expect(document.activeElement).toBe(researchLink);
+    expect(document.activeElement).toBe(lastLink);
     expect(document.activeElement).not.toBe(bgButton);
 
     // If an external focusin event targets the background element, redirect into menu

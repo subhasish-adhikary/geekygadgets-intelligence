@@ -31,7 +31,7 @@ export default async function StackBuilderPage({ searchParams }: StackBuilderPag
     <div className="py-8 md:py-12">
       <PageContainer>
         <PageHeading
-          eyebrow="Module 03 . Flagship"
+          eyebrow="Module 03 · Flagship"
           title="GTM Stack Builder"
           badge="Deterministic Audit MVP"
           description="Collect your business context, budget envelope, existing GTM tools, and editable requirements to run a deterministic stack audit, action resolution, and phased optimization roadmap."

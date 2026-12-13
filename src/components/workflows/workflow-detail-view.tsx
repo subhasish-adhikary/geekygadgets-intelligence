@@ -96,6 +96,9 @@ export function WorkflowDetailView({
             <Layers className="h-3 w-3 text-muted-foreground" aria-hidden="true" />
             <span>{blueprint.stages.length} Process Stages</span>
           </Badge>
+          <Badge variant="outline" className="text-xs gap-1 font-mono font-normal text-muted-foreground">
+            <span>Last reviewed: {blueprint.lastReviewedDate}</span>
+          </Badge>
           <Badge
             variant="secondary"
             className="text-xs border-emerald-500/20 bg-emerald-500/10 text-emerald-800 dark:text-emerald-300"

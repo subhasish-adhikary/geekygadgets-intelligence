@@ -4,6 +4,11 @@ import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import type { PublicPricingPlan } from '@/types/catalogue';
 import { formatCurrency } from '@/lib/catalogue/pricing';
+import {
+  formatPricingStatusLabel,
+  getPrimaryCurrencyLabels,
+  isQuoteBasedPricingStatus,
+} from '@/lib/catalogue/labels';
 
 export interface ProductPricingMatrixProps {
   plans: PublicPricingPlan[];
@@ -23,15 +28,9 @@ export function ProductPricingMatrix({ plans }: ProductPricingMatrixProps) {
     );
   }
 
-  const documentedCurrencies = Array.from(
-    new Set(
-      plans
-        .map((p) => p.currency?.trim().toUpperCase())
-        .filter((c): c is string => Boolean(c))
-    )
-  );
-  const quoteOnlyCount = plans.filter(
-    (p) => p.pricing_status === 'Custom / quote-based'
+  const documentedCurrencies = getPrimaryCurrencyLabels(plans);
+  const quoteOnlyCount = plans.filter((p) =>
+    isQuoteBasedPricingStatus(p.pricing_status)
   ).length;
 
   return (
@@ -79,6 +78,9 @@ export function ProductPricingMatrix({ plans }: ProductPricingMatrixProps) {
           }
           const billingSuffix = suffixParts.join(' / ');
 
+          const isQuoteTier = isQuoteBasedPricingStatus(plan.pricing_status);
+          const pricingStatusLabel = formatPricingStatusLabel(plan.pricing_status);
+
           return (
             <Card
               key={`${plan.plan_name}-${idx}`}
@@ -89,9 +91,9 @@ export function ProductPricingMatrix({ plans }: ProductPricingMatrixProps) {
                   <CardTitle className="text-lg font-semibold text-foreground">
                     {plan.plan_name}
                   </CardTitle>
-                  {plan.pricing_status && (isNumeric || plan.pricing_status !== 'Custom / quote-based') && (
+                  {pricingStatusLabel && (isNumeric || !isQuoteTier) && (
                     <Badge variant="outline" className="text-[11px] font-normal shrink-0 text-muted-foreground">
-                      {plan.pricing_status}
+                      {pricingStatusLabel}
                     </Badge>
                   )}
                 </div>
@@ -123,7 +125,7 @@ export function ProductPricingMatrix({ plans }: ProductPricingMatrixProps) {
                         </span>
                       )}
                     </div>
-                  ) : plan.pricing_status === 'Custom / quote-based' ? (
+                  ) : isQuoteTier ? (
                     <span className="text-base font-semibold text-foreground">
                       Custom / quote-based
                     </span>

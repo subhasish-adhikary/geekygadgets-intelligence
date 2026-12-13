@@ -22,7 +22,7 @@ export default function NotFound() {
           </CardHeader>
           <CardContent className="space-y-6">
             <p className="text-xs text-muted-foreground">
-              Please check the URL or navigate to one of the active module shells.
+              Please check the URL or navigate to one of the active modules.
             </p>
             <div className="flex justify-center gap-3">
               <Button asChild size="sm">

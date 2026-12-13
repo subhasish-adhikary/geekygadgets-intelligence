@@ -22,6 +22,11 @@ import type {
 import { CANONICAL_GTM_CATEGORIES } from '@/types/catalogue';
 import type { PrototypeDemoVerificationMeta } from '@/lib/prototype/demo-catalogue';
 import { formatStartingPrice } from '@/lib/catalogue/pricing';
+import {
+  formatIntegrationMechanism,
+  formatTriggerModel,
+  getPrimaryCurrencyLabels,
+} from '@/lib/catalogue/labels';
 import { getIndiaSuitabilityIndicators } from '@/lib/catalogue/india-suitability';
 import { trackProductEvent } from '@/lib/analytics/events';
 import { CatalogueStatusBanner } from '@/components/governance/catalogue-status-banner';
@@ -39,6 +44,7 @@ export interface ProductCompareWorkspaceProps {
   verificationMetaBySlug?: Record<string, PrototypeDemoVerificationMeta>;
   initialSelectedSlugs?: string[];
   isDemoMode?: boolean;
+  publishedCheckedAt?: string;
 }
 
 const MAX_COMPARE_PRODUCTS = 4;
@@ -105,6 +111,7 @@ export function ProductCompareWorkspace({
   verificationMetaBySlug,
   initialSelectedSlugs,
   isDemoMode = false,
+  publishedCheckedAt,
 }: ProductCompareWorkspaceProps) {
   const catalogMode = isDemoMode ? 'prototype_demo' : 'published';
   const [categoryFilter, setCategoryFilter] = React.useState<string>('all');
@@ -483,9 +490,7 @@ export function ProductCompareWorkspace({
                     </th>
                     {selectedProducts.map((product) => {
                       const { plans, priceInfo } = getProductDetails(product);
-                      const currencies = Array.from(
-                        new Set(plans.map((p) => p.currency?.trim()).filter(Boolean))
-                      );
+                      const currencies = getPrimaryCurrencyLabels(plans);
                       return (
                         <td key={product.slug} className="p-4 align-top space-y-1.5">
                           <div className="font-semibold tabular-nums text-foreground">
@@ -558,7 +563,11 @@ export function ProductCompareWorkspace({
                         <div>
                           <span className="text-muted-foreground">Free Plan: </span>
                           <span className="font-medium text-foreground">
-                            {product.free_plan_available ? 'Yes' : 'No / Unverified'}
+                            {product.free_plan_available === true
+                              ? 'Yes'
+                              : product.free_plan_available === false
+                                ? 'No'
+                                : 'Unverified'}
                           </span>
                         </div>
                       </td>
@@ -590,8 +599,10 @@ export function ProductCompareWorkspace({
                                     {item.target_product_name || item.target_name}
                                   </span>{' '}
                                   <span className="text-muted-foreground">
-                                    ({item.integration_type ?? 'unknown'}
-                                    {item.trigger_model ? ` · ${item.trigger_model}` : ''})
+                                    ({formatIntegrationMechanism(item.integration_type)}
+                                    {item.trigger_model
+                                      ? ` · ${formatTriggerModel(item.trigger_model)}`
+                                      : ''})
                                   </span>
                                 </li>
                               ))}
@@ -631,7 +642,7 @@ export function ProductCompareWorkspace({
                             Entity: {india?.legal_contracting_entity?.trim() || 'Not documented'}
                           </div>
                           <div className="text-[11px] text-muted-foreground">
-                            Residency: {india?.data_residency_options ?? 'Unverified'}
+                            Residency: {india?.data_residency_options?.trim() || 'Not documented'}
                           </div>
                         </td>
                       );
@@ -650,14 +661,17 @@ export function ProductCompareWorkspace({
                     {selectedProducts.map((product) => {
                       const { verification } = getProductDetails(product);
                       const gapCount = verification?.missing_fields.length ?? 0;
+                      const checkedAt = verification?.last_checked_at ?? publishedCheckedAt;
                       return (
                         <td key={product.slug} className="p-4 align-top space-y-1 text-xs">
                           <div className="font-medium text-foreground">
                             {verification?.availability_badge ?? 'Published Record'}
                           </div>
-                          <div className="text-muted-foreground font-mono">
-                            Checked: {verification?.last_checked_at ?? '2026-12-07'}
-                          </div>
+                          {checkedAt && (
+                            <div className="text-muted-foreground font-mono">
+                              Checked: {checkedAt}
+                            </div>
+                          )}
                           {gapCount > 0 ? (
                             <div className="text-amber-800">
                               Missing fields: {verification!.missing_fields.join(', ')}
@@ -741,6 +755,14 @@ export function ProductCompareWorkspace({
                       <div className="text-foreground mt-1 space-y-0.5">
                         <div>API: {product.api_status ?? 'Unknown'}</div>
                         <div>Trial: {product.trial_status ?? 'Unknown'}</div>
+                        <div>
+                          Free Plan:{' '}
+                          {product.free_plan_available === true
+                            ? 'Yes'
+                            : product.free_plan_available === false
+                              ? 'No'
+                              : 'Unverified'}
+                        </div>
                       </div>
                     </div>
 
@@ -772,9 +794,9 @@ export function ProductCompareWorkspace({
                           {productInts
                             .map(
                               (i) =>
-                                `${i.target_product_name || i.target_name} (${
-                                  i.integration_type ?? 'unknown'
-                                })`
+                                `${i.target_product_name || i.target_name} (${formatIntegrationMechanism(
+                                  i.integration_type
+                                )}${i.trigger_model ? ` · ${formatTriggerModel(i.trigger_model)}` : ''})`
                             )
                             .join(', ')}
                         </span>
@@ -801,7 +823,7 @@ export function ProductCompareWorkspace({
                         Entity: {india?.legal_contracting_entity?.trim() || 'Not documented'}
                       </div>
                       <div className="text-muted-foreground">
-                        Residency: {india?.data_residency_options ?? 'Unverified'}
+                        Residency: {india?.data_residency_options?.trim() || 'Not documented'}
                       </div>
                     </div>
 
