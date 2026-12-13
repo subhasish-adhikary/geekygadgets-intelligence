@@ -1,11 +1,12 @@
 # GeekyGadgets Intelligence — Beta Release Candidate (RC) Scope Freeze
 
-**Status:** Scope Freeze Approved (13 December 2026) — **NOT** Formal Release Approval  
-**Decision Record:** `D-021` ([`docs/DECISIONS.md`](DECISIONS.md))  
-**Repository Baseline (`main`):** `9c7121f7709ef1ee4ea775427d9748fd0d410cf0` (PR #73 merged)  
-**Public Beta Target:** 28 December 2026 (`docs/ROADMAP.md`)
+- **Status:** Scope Freeze Approved (`D-021`) & Formal Beta RC Release Approved (`D-022`) — 13 December 2026 (Existing Vercel-Hosted Production URL Only)
+- **Decision Records:** `D-021` (Scope Freeze) & `D-022` (Formal Beta RC Release Approval) ([`docs/DECISIONS.md`](DECISIONS.md))
+- **Approved Baseline (`main`):** `8d9f8c1b26991987edb77abaefc8216135b8482c` (PR #74 merged)
+- **Production Deployment:** `dpl_PL6ffYbx3ShcUNj5rRvYW5BG6stR`
+- **Public Beta Target:** 28 December 2026 (`docs/ROADMAP.md`)
 
-> **Important Distinction:** Product Owner approval on 13 December 2026 authorizes documentation and freeze of the Beta Release Candidate scope below. It does **not** authorize formal Beta RC release, production-domain launch on `geekygadgets.in`, DNS changes, WordPress retirement, production Vercel configuration changes, or removal of `noindex`.
+> **Important Distinction:** Both Beta RC scope-freeze approval (`D-021`) and formal restricted Beta RC release approval (`D-022`) are now complete on 13 December 2026 for the **existing Vercel-hosted production URL only** (baseline `8d9f8c1b26991987edb77abaefc8216135b8482c`, deployment `dpl_PL6ffYbx3ShcUNj5rRvYW5BG6stR`). Neither approval authorizes removing `noindex, nofollow`, launching on custom domain `geekygadgets.in`, modifying DNS or legacy WordPress, altering Vercel production settings, publishing uncleared vendor/commercial records, external counsel/vendor outreach, or enabling accounts, payments, or third-party tracking.
 
 ---
 
@@ -50,7 +51,7 @@ The following items are **excluded** from the Beta RC and must not be introduced
 
 ## 3. Beta RC Acceptance Criteria
 
-Before formal Beta RC release approval is requested ahead of 28 December 2026, the baseline must satisfy:
+Baseline acceptance criteria established ahead of formal Beta RC approval (`D-022`, 13 December 2026):
 
 1. **Code & Build Quality Gates:** `git diff --check`, ESLint (`npm run lint`), strict TypeScript typecheck (`npm run typecheck`), full Vitest suite (`npm test`), research/governance validators, and production Next.js build pass cleanly.
 2. **Browser & Responsive QA:** Verified desktop (`1440×900`) and mobile (`390×844`, `375×812`) behaviour across `/`, `/research`, `/software`, `/software/[slug]`, `/compare`, `/stack-builder`, `/workflows`, and `/workflows/lead-capture-to-crm-to-sales-followup`, including actual HTTP `404` on `/software/hubspot` and `/workflows/unknown-workflow-slug`, zero console/hydration errors, zero horizontal overflow, and unmistakable synthetic-data disclosures.
@@ -84,8 +85,8 @@ All of the following constraints remain strictly enforced throughout Beta RC pre
 
 ---
 
-## 5. Separate Release-Approval Gate
+## 5. Release Approval Record & Remaining Launch Boundaries
 
-- **Scope Freeze (`D-021`, 13 December 2026) ≠ Release Approval:** Freezing the Beta RC scope establishes what belongs inside the candidate; it does **not** grant permission to declare the Public Beta released or to switch production traffic.
-- **Formal Beta RC Release Gate:** Requires an explicit Product Owner release-approval decision after confirming RC validation, resolving or accepting any documented operational dependencies (including Vercel rollback-candidate verification permissions documented in [`docs/PRODUCTION_ROLLBACK_RUNBOOK.md`](PRODUCTION_ROLLBACK_RUNBOOK.md)), and confirming the 28 December 2026 release window.
-- **Custom-Domain Launch Gate:** Any transition from the Vercel-hosted beta URL to `geekygadgets.in`, DNS updates, removal of `noindex`, or legacy WordPress retirement requires a separate, explicit Product Owner authorization and launch checklist.
+- **Scope Freeze & Release Approval Complete (`D-021` & `D-022`, 13 December 2026):** Product Owner approved freezing the Beta RC scope (`D-021`) and granted formal restricted Beta RC release approval (`D-022`) on 13 December 2026 for the **existing Vercel-hosted production URL only**, anchored to baseline commit `8d9f8c1b26991987edb77abaefc8216135b8482c` and production deployment `dpl_PL6ffYbx3ShcUNj5rRvYW5BG6stR`.
+- **Restrictions Remaining Strictly in Force:** `noindex, nofollow` remains active, catalogue governance invariants (`clearances: []`, all five public catalogue JSON datasets empty) remain unchanged, and all excluded items in Section 2 remain unauthorized.
+- **Custom-Domain Launch Gate:** Any transition from the existing Vercel-hosted production URL to `geekygadgets.in`, DNS updates, removal of `noindex, nofollow`, production configuration changes, or legacy WordPress retirement remains deferred and requires a separate, explicit Product Owner authorization.

@@ -135,3 +135,21 @@ Product Owner approved freezing the Beta Release Candidate scope (recorded canon
 - **Included:** Application shell and navigation, software discovery (`/software`, `/software/[slug]`) with intentional empty public catalogue state and six synthetic demo fixtures, synthetic comparison (`/compare`), deterministic Stack Builder demonstration (`/stack-builder`), the first synthetic workflow blueprint (`/workflows`, `/workflows/lead-capture-to-crm-to-sales-followup`), research interface (`/research` with `data/research/**` isolated), public contact channel (`mailto:logicalnerds@aol.com` configured in `src/components/layout/site-footer.tsx` via PR #73), and the existing Vercel-hosted beta URL (`noindex` active).
 - **Excluded:** Real vendor catalogue publication without explicit clearance, remaining four workflow blueprints, external vendor outreach (Stage 4) and external counsel engagement (Stage 3) / Stage 2 external routing, user accounts/payments/third-party tracking, newsletter/affiliate/commercial experiments, and custom-domain (`geekygadgets.in`), DNS, or WordPress retirement changes.
 - **Boundary:** This decision authorizes documenting and freezing the Beta RC scope and rollback runbook ([`docs/PRODUCTION_ROLLBACK_RUNBOOK.md`](PRODUCTION_ROLLBACK_RUNBOOK.md)) only. It does **not** constitute formal Beta RC release approval, authorize custom-domain cutover on `geekygadgets.in`, modify DNS or legacy WordPress, alter production Vercel settings, or authorize removal of `noindex`. All existing governance invariants (`clearances: []`, five empty `src/data/catalogue/*.json` datasets, `data/research/**` isolation, zero PII/tracking, and `Customer.io` `PENDING` status) remain unchanged.
+
+---
+
+## D-022: Formal Beta Release Candidate (RC) Release Approval
+**Date:** 13 December 2026 | **Status:** Approved (Restricted Beta RC on Existing Vercel-Hosted Production URL Only)
+
+On **13 December 2026**, the Product Owner granted formal Beta RC release approval for the frozen, restricted scope documented in [`docs/BETA_RC_SCOPE.md`](BETA_RC_SCOPE.md) (`D-021`):
+- **Approved Release Destination:** Existing Vercel-hosted production URL only.
+- **Approved Baseline Commit:** `8d9f8c1b26991987edb77abaefc8216135b8482c` (merge commit of PR #74 `docs/beta-rc-scope-freeze-and-rollback-readiness`, `2026-12-13T15:42:00Z`).
+- **Production Deployment Identifier:** `dpl_PL6ffYbx3ShcUNj5rRvYW5BG6stR`.
+- **Explicit Restrictions (NOT Authorized):** This formal Beta RC release approval does **not** authorize:
+  - Removing `noindex, nofollow`.
+  - Custom-domain (`geekygadgets.in`) launch or DNS changes.
+  - Legacy WordPress retirement.
+  - Publishing uncleared vendor or commercial information (`src/config/catalogue_governance.json` retains `clearances: []`; all five `src/data/catalogue/*.json` datasets remain `[]`; `data/research/**` remains isolated; `Customer.io` & all `8/8` individual product rights decisions remain `PENDING`).
+  - External counsel engagement (Stage 3), Stage 2 external routing, or vendor/rights-holder outreach (Stage 4).
+  - User accounts, payments, or third-party tracking/analytics/non-essential cookies.
+  - Modifying production Vercel configuration or Deployment Protection settings.
