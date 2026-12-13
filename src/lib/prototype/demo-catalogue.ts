@@ -561,7 +561,12 @@ const DEMO_VERIFICATION_META: readonly PrototypeDemoVerificationMeta[] = [
     availability_badge: 'Synthetic Demo • Partial Fixture',
     source_attribution: 'Synthetic Demonstration Dataset (Commercial Rate Card Demo)',
     official_reference_url: 'https://demo.geekygadgets.example/reference/demo-outreach-flow',
-    missing_fields: ['GST tax invoice confirmation', 'India data residency', 'Enterprise rate'],
+    missing_fields: [
+      'GST tax invoice confirmation',
+      'Legal contracting entity',
+      'India data residency',
+      'Enterprise rate',
+    ],
   },
   {
     product_slug: 'demo-campaign-grid',
@@ -589,7 +594,11 @@ const DEMO_VERIFICATION_META: readonly PrototypeDemoVerificationMeta[] = [
     availability_badge: 'Synthetic Demo • Partial Fixture',
     source_attribution: 'Synthetic Demonstration Dataset (Illustrative Analytics Fixture)',
     official_reference_url: 'https://demo.geekygadgets.example/reference/demo-funnel-lens',
-    missing_fields: ['INR billing status', 'GST tax invoice verification'],
+    missing_fields: [
+      'INR billing status',
+      'GST tax invoice verification',
+      'Legal contracting entity & India support hours',
+    ],
   },
 ];
 

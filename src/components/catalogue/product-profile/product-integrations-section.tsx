@@ -1,20 +1,17 @@
 import type { PublicIntegration } from '@/types/catalogue';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
+import {
+  formatIntegrationMechanism,
+  formatTriggerModel,
+  isExampleDemoUrl,
+} from '@/lib/catalogue/labels';
 import { Link2, AlertCircle, ExternalLink } from 'lucide-react';
 
 interface ProductIntegrationsSectionProps {
   integrations: PublicIntegration[];
   productName: string;
 }
-
-const MECHANISM_LABELS: Record<string, string> = {
-  native: 'Native Integration',
-  public_api: 'Public REST / GraphQL API',
-  webhook: 'Webhook',
-  third_party_connector: 'Third-party Connector',
-  custom: 'Custom Build',
-};
 
 const DIRECTION_LABELS: Record<string, string> = {
   bidirectional: 'Bi-directional sync',
@@ -55,16 +52,14 @@ export function ProductIntegrationsSection({
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
               {integrations.map((intItem) => {
                 const target = intItem.target_product_name || intItem.target_name;
-                const mechanismLabel =
-                  (intItem.integration_type &&
-                    MECHANISM_LABELS[intItem.integration_type.toLowerCase()]) ||
-                  intItem.integration_type ||
-                  'Mechanism unverified';
+                const mechanismLabel = formatIntegrationMechanism(intItem.integration_type);
+                const triggerLabel = formatTriggerModel(intItem.trigger_model);
                 const directionLabel =
                   (intItem.data_flow_direction &&
                     DIRECTION_LABELS[intItem.data_flow_direction.toLowerCase()]) ||
                   intItem.data_flow_direction ||
                   'Direction unknown';
+                const isPlaceholderDocUrl = isExampleDemoUrl(intItem.api_documentation_url);
 
                 return (
                   <div
@@ -79,9 +74,7 @@ export function ProductIntegrationsSection({
                     </div>
                     <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
                       <span>Flow: {directionLabel}</span>
-                      <span>
-                        Trigger: {intItem.trigger_model ? intItem.trigger_model : 'Not specified'}
-                      </span>
+                      <span>Trigger: {triggerLabel}</span>
                       <span>
                         Plan tier: {intItem.plan_dependency ? intItem.plan_dependency : 'Not specified'}
                       </span>
@@ -92,15 +85,21 @@ export function ProductIntegrationsSection({
                     </div>
                     {intItem.api_documentation_url && (
                       <div className="pt-1">
-                        <a
-                          href={intItem.api_documentation_url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
-                        >
-                          <span>Integration documentation</span>
-                          <ExternalLink className="h-3 w-3 shrink-0" aria-hidden="true" />
-                        </a>
+                        {isPlaceholderDocUrl ? (
+                          <span className="inline-flex items-center text-[11px] font-mono text-muted-foreground">
+                            Illustrative demo reference URL (non-resolvable placeholder)
+                          </span>
+                        ) : (
+                          <a
+                            href={intItem.api_documentation_url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
+                          >
+                            <span>Integration documentation</span>
+                            <ExternalLink className="h-3 w-3 shrink-0" aria-hidden="true" />
+                          </a>
+                        )}
                       </div>
                     )}
                   </div>

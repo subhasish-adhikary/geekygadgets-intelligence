@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import { isExampleDemoUrl } from '@/lib/catalogue/labels';
 import type { PublicProduct, PublicVendor } from '@/types/catalogue';
 
 export interface ProductProfileHeroProps {
@@ -149,7 +150,7 @@ export function ProductProfileHero({ product, vendor, isDemoMode = false }: Prod
             {vendor && (
               <span className="flex items-center gap-1.5 text-muted-foreground">
                 <Building2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                {vendor.website_url ? (
+                {vendor.website_url && !isExampleDemoUrl(vendor.website_url) ? (
                   <a
                     href={vendor.website_url}
                     target="_blank"
@@ -182,19 +183,28 @@ export function ProductProfileHero({ product, vendor, isDemoMode = false }: Prod
                 <span>Evaluate in Stack Builder</span>
               </Link>
             </Button>
-            {/* External Product Website Link */}
+            {/* External Product Website Link (suppressed for RFC 2606 .example demo placeholders) */}
             {product.product_url && (
-              <Button asChild variant="outline" size="sm" className="gap-1.5">
-                <a
-                  href={product.product_url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`Visit official website for ${product.name}`}
+              isExampleDemoUrl(product.product_url) ? (
+                <Badge
+                  variant="outline"
+                  className="text-[11px] font-mono text-muted-foreground py-1"
                 >
-                  <span>Visit Official Website</span>
-                  <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                </a>
-              </Button>
+                  Illustrative Demo URL (Placeholder)
+                </Badge>
+              ) : (
+                <Button asChild variant="outline" size="sm" className="gap-1.5">
+                  <a
+                    href={product.product_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Visit official website for ${product.name}`}
+                  >
+                    <span>Visit Official Website</span>
+                    <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                  </a>
+                </Button>
+              )
             )}
           </div>
         </div>

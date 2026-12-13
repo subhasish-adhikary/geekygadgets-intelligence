@@ -182,6 +182,27 @@ export function MobileNavigation() {
                 </Link>
               );
             })}
+            <Link
+              href="/corrections"
+              onClick={handleLinkClick}
+              className={cn(
+                "flex flex-col py-3 px-3 rounded-md transition-colors border-t border-border/60 mt-2 pt-3",
+                "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+                pathname === "/corrections" || pathname.startsWith("/corrections/")
+                  ? "bg-accent text-accent-foreground font-semibold"
+                  : "text-foreground hover:bg-muted"
+              )}
+              aria-current={
+                pathname === "/corrections" || pathname.startsWith("/corrections/")
+                  ? "page"
+                  : undefined
+              }
+            >
+              <span className="text-base font-medium">Corrections &amp; Claims</span>
+              <span className="text-xs text-muted-foreground">
+                Report factual updates, India evidence, or vendor removal requests.
+              </span>
+            </Link>
           </nav>
 
           <div className="mt-auto pt-5 border-t border-border space-y-2 text-xs text-muted-foreground">
