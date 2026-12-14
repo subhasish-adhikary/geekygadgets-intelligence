@@ -5,6 +5,7 @@
     "candidate_id": "cand_crm_002",
     "product_name": "HubSpot CRM",
     "slug": "hubspot-crm",
+    "product_status": "Active",
     "primary_category": "CRM and Revenue Operations",
     "secondary_category": [
       "pipeline-management",
@@ -35,6 +36,7 @@
     "candidate_id": "cand_crm_005",
     "product_name": "Pipedrive",
     "slug": "pipedrive",
+    "product_status": "Active",
     "primary_category": "CRM and Revenue Operations",
     "secondary_category": [
       "deal-tracking",
@@ -64,6 +66,7 @@
     "candidate_id": "cand_pro_005",
     "product_name": "ZoomInfo",
     "slug": "zoominfo",
+    "product_status": "Active",
     "primary_category": "Prospecting and Enrichment",
     "secondary_category": [
       "b2b-contact-data",

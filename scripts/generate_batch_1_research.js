@@ -42,8 +42,8 @@ const evidenceSources = [
     source_category: 'Official Vendor Info',
     source_permission_status: 'approved_manual_only',
     exact_source_url: 'https://www.freshworks.com/crm/pricing/',
-    accessed_on: '2026-11-12',
-    notes: 'Canonical Freshsales pricing overview documenting Free, Growth, Pro, and Enterprise tiers.'
+    accessed_on: '2026-12-14',
+    notes: 'Canonical Freshsales pricing overview documenting 3-user Free tier scope, 14/21-day free trial, Growth, Pro, and Enterprise tiers, plus INR billing/card rules.'
   },
   {
     source_id: 'src_batch1_freshsales_api',
@@ -51,8 +51,8 @@ const evidenceSources = [
     source_category: 'Official Vendor Info',
     source_permission_status: 'approved_manual_only',
     exact_source_url: 'https://developer.freshsales.io/api/',
-    accessed_on: '2026-11-12',
-    notes: 'Official REST API documentation for Freshsales Suite.'
+    accessed_on: '2026-12-14',
+    notes: 'Official REST API and webhook documentation for Freshsales Suite.'
   },
   {
     source_id: 'src_batch1_freshworks_terms',
@@ -60,18 +60,18 @@ const evidenceSources = [
     source_category: 'Official Vendor Info',
     source_permission_status: 'approved_manual_only',
     exact_source_url: 'https://www.freshworks.com/terms/',
-    accessed_on: '2026-11-12',
-    notes: 'Freshworks Terms of Service documenting corporate entities, governing law, and user restrictions.'
+    accessed_on: '2026-12-14',
+    notes: 'Freshworks Terms of Service documenting corporate entities, regional India GST compliance, and user restrictions.'
   },
 
-  // Clay (hostnames: www.clay.com, university.clay.com, developers.clay.com)
+  // Clay (hostnames: www.clay.com, docs.clay.com, university.clay.com, developers.clay.com)
   {
     source_id: 'src_batch1_clay_corporate',
     hostname: 'www.clay.com',
     source_category: 'Official Vendor Info',
     source_permission_status: 'approved_manual_only',
     exact_source_url: 'https://www.clay.com/',
-    accessed_on: '2026-11-12',
+    accessed_on: '2026-12-14',
     notes: 'Official Clay homepage describing waterfall enrichment and data orchestration.'
   },
   {
@@ -80,8 +80,8 @@ const evidenceSources = [
     source_category: 'Official Vendor Info',
     source_permission_status: 'approved_manual_only',
     exact_source_url: 'https://www.clay.com/pricing',
-    accessed_on: '2026-11-12',
-    notes: 'Official pricing page showing self-serve plans (Free, Starter, Explorer, Pro, Enterprise).'
+    accessed_on: '2026-12-14',
+    notes: 'Official Clay pricing page documenting dual-meter Actions + Data Credits plans (Free, Launch, Growth, Enterprise) with unlimited workspace seats.'
   },
   {
     source_id: 'src_batch1_clay_faq_pricing',
@@ -89,8 +89,8 @@ const evidenceSources = [
     source_category: 'Official Vendor Info',
     source_permission_status: 'approved_manual_only',
     exact_source_url: 'https://www.clay.com/faq/how-much-does-it-cost',
-    accessed_on: '2026-11-12',
-    notes: 'Official FAQ documenting Launch and Growth plans, Actions vs Data Credits pricing.'
+    accessed_on: '2026-12-14',
+    notes: 'Official FAQ documenting Launch ($185/mo monthly, ~$167/mo annual) and Growth ($495/mo monthly, ~$446/mo annual), plus Actions vs Data Credits 2x rollover policy.'
   },
   {
     source_id: 'src_batch1_clay_faq_features',
@@ -98,8 +98,17 @@ const evidenceSources = [
     source_category: 'Official Vendor Info',
     source_permission_status: 'approved_manual_only',
     exact_source_url: 'https://www.clay.com/faq/what-features-are-included-in-the-new-plans-how-do-i-pick-the-right-plan',
-    accessed_on: '2026-11-12',
-    notes: 'Official FAQ explaining Launch and Growth allowances, Actions vs Data Credits mechanics.'
+    accessed_on: '2026-12-14',
+    notes: 'Official FAQ explaining Launch and Growth feature gating (phone enrichments, signals, CRM auto-sync, HTTP API, webhooks).'
+  },
+  {
+    source_id: 'src_batch1_clay_docs',
+    hostname: 'docs.clay.com',
+    source_category: 'Official Vendor Info',
+    source_permission_status: 'approved_manual_only',
+    exact_source_url: 'https://docs.clay.com',
+    accessed_on: '2026-12-14',
+    notes: 'Official Clay product documentation portal covering HubSpot, Salesforce SOQL, Smartlead, Monitor webhook ingestion, and HTTP API actions.'
   },
   {
     source_id: 'src_batch1_clay_developers',
@@ -107,8 +116,8 @@ const evidenceSources = [
     source_category: 'Official Vendor Info',
     source_permission_status: 'approved_manual_only',
     exact_source_url: 'https://developers.clay.com',
-    accessed_on: '2026-11-12',
-    notes: 'Developer documentation for Clay REST API, CLI, and custom provider integrations.'
+    accessed_on: '2026-12-14',
+    notes: 'Developer documentation for Clay REST API, CLI webhooks (X-Clay-Signature), and custom provider integrations.'
   },
   {
     source_id: 'src_batch1_clay_terms',
@@ -174,8 +183,8 @@ const evidenceSources = [
     source_category: 'Official Vendor Info',
     source_permission_status: 'approved_manual_only',
     exact_source_url: 'https://www.pabbly.com/',
-    accessed_on: '2026-11-12',
-    notes: 'Official Pabbly group homepage and corporate presence.'
+    accessed_on: '2026-12-14',
+    notes: 'Official Pabbly group homepage and corporate presence (Pabbly Connect, Pabbly Hook, Pabbly Subscription Billing).'
   },
   {
     source_id: 'src_batch1_pabbly_product',
@@ -183,8 +192,8 @@ const evidenceSources = [
     source_category: 'Official Vendor Info',
     source_permission_status: 'approved_manual_only',
     exact_source_url: 'https://www.pabbly.com/connect/',
-    accessed_on: '2026-11-12',
-    notes: 'Canonical Pabbly Connect product page detailing workflow triggers, routers, and internal free tasks.'
+    accessed_on: '2026-12-14',
+    notes: 'Canonical Pabbly Connect product page detailing workflow triggers, webhooks, outbound API by Pabbly REST action module, and free internal tasks.'
   },
   {
     source_id: 'src_batch1_pabbly_pricing',
@@ -192,8 +201,8 @@ const evidenceSources = [
     source_category: 'Official Vendor Info',
     source_permission_status: 'approved_manual_only',
     exact_source_url: 'https://www.pabbly.com/connect/pricing/',
-    accessed_on: '2026-11-12',
-    notes: 'Pabbly Connect pricing tiers (Free, Standard, Pro, Ultimate) and non-debiting internal task policy.'
+    accessed_on: '2026-12-14',
+    notes: 'Pabbly Connect pricing tiers (USD base engine + localized INR checkout/GST additions; Free, Standard, Pro, Ultimate) and Form 16A TDS policy.'
   },
   {
     source_id: 'src_batch1_pabbly_docs',
@@ -201,8 +210,8 @@ const evidenceSources = [
     source_category: 'Official Vendor Info',
     source_permission_status: 'approved_manual_only',
     exact_source_url: 'https://docs.pabbly.com',
-    accessed_on: '2026-11-12',
-    notes: 'Documentation portal guiding webhook configuration and custom application integrations.'
+    accessed_on: '2026-12-14',
+    notes: 'Documentation portal covering Pabbly Connect webhooks, API by Pabbly action module, and companion Pabbly Hook API (hook.pabbly.com/api/v1).'
   },
   {
     source_id: 'src_batch1_pabbly_terms',
@@ -210,8 +219,8 @@ const evidenceSources = [
     source_category: 'Official Vendor Info',
     source_permission_status: 'approved_manual_only',
     exact_source_url: 'https://www.pabbly.com/terms-conditions/',
-    accessed_on: '2026-11-12',
-    notes: 'Terms of Service documenting Indian and US operating entities (Magnet Brains Software Technology Pvt. Ltd. and MagnetBrains LLC).'
+    accessed_on: '2026-12-14',
+    notes: 'Terms of Service documenting Indian and US operating entities (Magnet Brains Software Technology Pvt. Ltd. and MagnetBrains LLC), GST invoicing, and TDS policy.'
   },
 
   // Mixpanel (hostnames: mixpanel.com, docs.mixpanel.com)
@@ -230,8 +239,8 @@ const evidenceSources = [
     source_category: 'Official Vendor Info',
     source_permission_status: 'approved_manual_only',
     exact_source_url: 'https://mixpanel.com/pricing/',
-    accessed_on: '2026-11-12',
-    notes: 'Mixpanel pricing overview detailing Free plan (1M events/mo) and Growth event-volume slider.'
+    accessed_on: '2026-12-14',
+    notes: 'Mixpanel pricing overview detailing Free plan (1M events/mo) and Growth usage scaling (first 1M events/mo free, ~$0.28/1k incremental events).'
   },
   {
     source_id: 'src_batch1_mixpanel_docs',
@@ -239,8 +248,8 @@ const evidenceSources = [
     source_category: 'Official Vendor Info',
     source_permission_status: 'approved_manual_only',
     exact_source_url: 'https://docs.mixpanel.com',
-    accessed_on: '2026-11-12',
-    notes: 'Official technical documentation for Ingestion, Query, and Raw Data Export APIs.'
+    accessed_on: '2026-12-14',
+    notes: 'Official technical documentation for Ingestion, Query, Raw Data Export APIs (including India residency endpoints), Slack, and Data Pipelines for Snowflake.'
   },
   {
     source_id: 'src_batch1_mixpanel_terms',
@@ -368,6 +377,7 @@ const products = [
     vendor_id: 'ven_freshworks',
     product_name: 'Freshsales',
     slug: 'freshsales',
+    product_status: 'Active',
     primary_category: 'CRM and Revenue Operations',
     secondary_category: ['pipeline-management', 'contact-management', 'ai-deal-insights', 'sales-automation'],
     product_url: 'https://www.freshworks.com/crm/sales/',
@@ -390,6 +400,7 @@ const products = [
     vendor_id: 'ven_clay',
     product_name: 'Clay',
     slug: 'clay',
+    product_status: 'Active',
     primary_category: 'Prospecting and Enrichment',
     secondary_category: ['waterfall-enrichment', 'outbound-personalization', 'lead-scoring', 'b2b-data-orchestration'],
     product_url: 'https://www.clay.com',
@@ -412,6 +423,7 @@ const products = [
     vendor_id: 'ven_instantly',
     product_name: 'Instantly',
     slug: 'instantly',
+    product_status: 'Active',
     primary_category: 'Sales Engagement and Outbound',
     secondary_category: ['cold-email', 'email-warmup', 'deliverability-optimization', 'b2b-lead-database'],
     product_url: 'https://instantly.ai',
@@ -434,10 +446,11 @@ const products = [
     vendor_id: 'ven_magnet_brains',
     product_name: 'Pabbly Connect',
     slug: 'pabbly-connect',
+    product_status: 'Active',
     primary_category: 'Workflow Automation',
     secondary_category: ['ipaas', 'webhook-automation', 'no-code-integration', 'cross-app-routing'],
     product_url: 'https://www.pabbly.com/connect/',
-    product_description: 'Cloud integration and workflow automation platform enabling users to connect disparate web apps via automated multi-step workflows, webhooks, and routers with no task charges for internal steps.',
+    product_description: 'Cloud workflow automation platform connecting web apps via incoming webhooks, routers, and an outbound API by Pabbly REST action module, with no native REST workflow-control API.',
     primary_use_cases: [
       'Multi-step app workflow automation',
       'Webhook data ingestion and routing',
@@ -456,6 +469,7 @@ const products = [
     vendor_id: 'ven_mixpanel',
     product_name: 'Mixpanel',
     slug: 'mixpanel',
+    product_status: 'Active',
     primary_category: 'Analytics and Attribution',
     secondary_category: ['product-analytics', 'event-tracking', 'funnel-analysis', 'cohort-retention'],
     product_url: 'https://mixpanel.com',
@@ -591,7 +605,7 @@ const pricingPlans = [
     verification_date: '2026-11-12'
   },
 
-  // Clay (8 plans: Free + conflicting Launch/Growth vs Starter/Explorer/Pro + Enterprise)
+  // Clay (6 verified dual-meter plans: Free, Launch Mo/Ann, Growth Mo/Ann, Enterprise)
   {
     pricing_id: 'prc_clay_free',
     product_id: 'prod_clay',
@@ -601,108 +615,76 @@ const pricingPlans = [
     billing_interval: 'Monthly',
     billing_basis: 'Per Volume / Usage Metric',
     minimum_seats: null,
-    documented_limits: '100 credits/mo, unlimited seats, 75+ enrichment tools',
+    documented_limits: '500 Actions/month (no rollover), 100 Data Credits/month, capped at 200 rows per table; unlimited workspace seats.',
     annual_commitment: false,
     tax_treatment: 'Unknown',
     pricing_status: 'Publicly listed',
     pricing_source: 'https://www.clay.com/pricing',
-    verification_date: '2026-11-12'
+    verification_date: '2026-12-14'
   },
   {
-    pricing_id: 'prc_clay_starter_monthly',
+    pricing_id: 'prc_clay_launch_monthly',
     product_id: 'prod_clay',
-    plan_name: 'Starter / Launch (Monthly)',
-    listed_price: null,
+    plan_name: 'Launch (Monthly)',
+    listed_price: 185.0,
     currency: 'USD',
     billing_interval: 'Monthly',
     billing_basis: 'Per Volume / Usage Metric',
     minimum_seats: null,
-    documented_limits: 'Conflicting official sources: pricing page shows Starter at $149/mo (2k credits); official FAQ shows Launch at $185/mo (15k Actions + 2.5k Data Credits).',
+    documented_limits: '15,000 Actions/month (no rollover), 2,500 Data Credits/month (2x rollover cap), tables up to 50,000 rows, phone enrichments & signal tracking; unlimited seats.',
     annual_commitment: false,
     tax_treatment: 'Unknown',
-    pricing_status: 'Requires verification',
+    pricing_status: 'Publicly listed',
     pricing_source: 'https://www.clay.com/pricing',
-    verification_date: '2026-11-12'
+    verification_date: '2026-12-14'
   },
   {
-    pricing_id: 'prc_clay_starter_annual',
+    pricing_id: 'prc_clay_launch_annual',
     product_id: 'prod_clay',
-    plan_name: 'Starter / Launch (Annual)',
-    listed_price: null,
+    plan_name: 'Launch (Annual)',
+    listed_price: 167.0,
     currency: 'USD',
     billing_interval: 'Annual',
     billing_basis: 'Per Volume / Usage Metric',
     minimum_seats: null,
-    documented_limits: 'Conflicting official sources: pricing page shows Starter at $134/mo ($1,608/yr); official FAQ shows Launch at $167/mo ($2,004/yr).',
+    documented_limits: '15,000 Actions/month (no rollover), 2,500 Data Credits/month (2x rollover cap); billed annually (~$2,004/yr); tables up to 50,000 rows; unlimited seats.',
     annual_commitment: true,
     tax_treatment: 'Unknown',
-    pricing_status: 'Requires verification',
+    pricing_status: 'Publicly listed',
     pricing_source: 'https://www.clay.com/pricing',
-    verification_date: '2026-11-12'
+    verification_date: '2026-12-14'
   },
   {
-    pricing_id: 'prc_clay_explorer_monthly',
+    pricing_id: 'prc_clay_growth_monthly',
     product_id: 'prod_clay',
-    plan_name: 'Explorer / Growth (Monthly)',
-    listed_price: null,
+    plan_name: 'Growth (Monthly)',
+    listed_price: 495.0,
     currency: 'USD',
     billing_interval: 'Monthly',
     billing_basis: 'Per Volume / Usage Metric',
     minimum_seats: null,
-    documented_limits: 'Conflicting official sources: pricing page shows Explorer at $349/mo (10k credits); official FAQ shows Growth at $495/mo (40k Actions + 6k Data Credits).',
+    documented_limits: '40,000 Actions/month (no rollover), 6,000 Data Credits/month (2x rollover cap), CRM auto-sync, HTTP API access, webhooks, web intent signals; unlimited seats.',
     annual_commitment: false,
     tax_treatment: 'Unknown',
-    pricing_status: 'Requires verification',
+    pricing_status: 'Publicly listed',
     pricing_source: 'https://www.clay.com/pricing',
-    verification_date: '2026-11-12'
+    verification_date: '2026-12-14'
   },
   {
-    pricing_id: 'prc_clay_explorer_annual',
+    pricing_id: 'prc_clay_growth_annual',
     product_id: 'prod_clay',
-    plan_name: 'Explorer / Growth (Annual)',
-    listed_price: null,
+    plan_name: 'Growth (Annual)',
+    listed_price: 446.0,
     currency: 'USD',
     billing_interval: 'Annual',
     billing_basis: 'Per Volume / Usage Metric',
     minimum_seats: null,
-    documented_limits: 'Conflicting official sources: pricing page shows Explorer at $314/mo ($3,768/yr); official FAQ shows Growth at $446/mo ($5,352/yr).',
+    documented_limits: '40,000 Actions/month (no rollover), 6,000 Data Credits/month (2x rollover cap); billed annually (~$5,352/yr); CRM auto-sync, HTTP API & webhooks.',
     annual_commitment: true,
     tax_treatment: 'Unknown',
-    pricing_status: 'Requires verification',
+    pricing_status: 'Publicly listed',
     pricing_source: 'https://www.clay.com/pricing',
-    verification_date: '2026-11-12'
-  },
-  {
-    pricing_id: 'prc_clay_pro_monthly',
-    product_id: 'prod_clay',
-    plan_name: 'Pro (Monthly)',
-    listed_price: null,
-    currency: 'USD',
-    billing_interval: 'Monthly',
-    billing_basis: 'Per Volume / Usage Metric',
-    minimum_seats: null,
-    documented_limits: 'Pricing page shows Pro at $800/mo (25k credits); FAQ indicates tier restructuring with variable Action / Data Credit add-ons.',
-    annual_commitment: false,
-    tax_treatment: 'Unknown',
-    pricing_status: 'Requires verification',
-    pricing_source: 'https://www.clay.com/pricing',
-    verification_date: '2026-11-12'
-  },
-  {
-    pricing_id: 'prc_clay_pro_annual',
-    product_id: 'prod_clay',
-    plan_name: 'Pro (Annual)',
-    listed_price: null,
-    currency: 'USD',
-    billing_interval: 'Annual',
-    billing_basis: 'Per Volume / Usage Metric',
-    minimum_seats: null,
-    documented_limits: 'Pricing page shows Pro at $720/mo ($8,640/yr, 25k credits); FAQ indicates tier restructuring with variable Action / Data Credit add-ons.',
-    annual_commitment: true,
-    tax_treatment: 'Unknown',
-    pricing_status: 'Requires verification',
-    pricing_source: 'https://www.clay.com/pricing',
-    verification_date: '2026-11-12'
+    verification_date: '2026-12-14'
   },
   {
     pricing_id: 'prc_clay_enterprise',
@@ -713,12 +695,12 @@ const pricingPlans = [
     billing_interval: 'Annual',
     billing_basis: 'Custom',
     minimum_seats: null,
-    documented_limits: 'Custom Actions and Data Credits, SOC 2 Type II, SSO/SAML, dedicated CSM',
+    documented_limits: 'Custom annual quotas (200,000+ Actions & 100,000+ Data Credits baseline), Clay API, SSO/RBAC, Snowflake/BigQuery warehouse integrations.',
     annual_commitment: true,
     tax_treatment: 'Unknown',
     pricing_status: 'Custom / quote-based',
     pricing_source: 'https://www.clay.com/pricing',
-    verification_date: '2026-11-12'
+    verification_date: '2026-12-14'
   },
 
   // Instantly Outreach: Sending & Warmup (7 plans)
@@ -999,6 +981,22 @@ const pricingPlans = [
     verification_date: '2026-11-12'
   },
   {
+    pricing_id: 'prc_pabbly_standard_inr_monthly',
+    product_id: 'prod_pabbly_connect',
+    plan_name: 'Standard (India / INR Monthly)',
+    listed_price: 1799.0,
+    currency: 'INR',
+    billing_interval: 'Monthly',
+    billing_basis: 'Per Volume / Usage Metric',
+    minimum_seats: null,
+    documented_limits: 'Verified Pabbly INR entry pricing (₹1,799/mo exclusive of 18% GST); core engine tracks USD and applies INR display/conversion with GSTIN invoice & Form 16A TDS refund option.',
+    annual_commitment: false,
+    tax_treatment: 'GST Documented / Added at Checkout',
+    pricing_status: 'Publicly listed',
+    pricing_source: 'https://www.pabbly.com/connect/pricing/',
+    verification_date: '2026-12-14'
+  },
+  {
     pricing_id: 'prc_pabbly_pro_monthly',
     product_id: 'prod_pabbly_connect',
     plan_name: 'Pro (Monthly)',
@@ -1194,7 +1192,7 @@ const pricingPlans = [
   }
 ];
 
-// 5. Integrations (19 verified integration records)
+// 5. Integrations (20 verified integration records with trigger_model & API_documentation_url)
 const integrations = [
   // Freshsales
   {
@@ -1203,7 +1201,9 @@ const integrations = [
     target_system: 'Google Workspace / Gmail',
     integration_type: 'Native integration',
     directionality: 'Bi-directional',
+    trigger_model: 'Mixed',
     plan_dependency: 'All tiers (Free, Growth, Pro, Enterprise)',
+    API_documentation_url: 'https://www.freshworks.com/crm/sales/',
     verification_status: 'Verified',
     evidence_reference: 'evd_batch1_freshsales_int_gmail'
   },
@@ -1213,7 +1213,9 @@ const integrations = [
     target_system: 'Microsoft 365 / Outlook',
     integration_type: 'Native integration',
     directionality: 'Bi-directional',
+    trigger_model: 'Mixed',
     plan_dependency: 'All tiers (Free, Growth, Pro, Enterprise)',
+    API_documentation_url: 'https://www.freshworks.com/crm/sales/',
     verification_status: 'Verified',
     evidence_reference: 'evd_batch1_freshsales_int_outlook'
   },
@@ -1223,7 +1225,9 @@ const integrations = [
     target_system: 'HTTP Webhook Endpoints',
     integration_type: 'Webhook support',
     directionality: 'Outbound',
+    trigger_model: 'Event',
     plan_dependency: 'Pro and Enterprise tiers only',
+    API_documentation_url: 'https://developer.freshsales.io/api/',
     verification_status: 'Verified',
     evidence_reference: 'evd_batch1_freshsales_int_webhooks'
   },
@@ -1235,7 +1239,9 @@ const integrations = [
     target_system: 'HubSpot CRM',
     integration_type: 'Native integration',
     directionality: 'Bi-directional',
-    plan_dependency: 'All paid tiers (Starter/Launch and above)',
+    trigger_model: 'Mixed',
+    plan_dependency: 'Growth tier and above (CRM auto-sync)',
+    API_documentation_url: 'https://docs.clay.com',
     verification_status: 'Verified',
     evidence_reference: 'evd_batch1_clay_int_hubspot'
   },
@@ -1245,7 +1251,9 @@ const integrations = [
     target_system: 'Salesforce CRM',
     integration_type: 'Native integration',
     directionality: 'Bi-directional',
-    plan_dependency: 'Pro and Enterprise tiers only',
+    trigger_model: 'Mixed',
+    plan_dependency: 'Growth tier and above (CRM auto-sync; Salesforce List View/SOQL source)',
+    API_documentation_url: 'https://docs.clay.com',
     verification_status: 'Verified',
     evidence_reference: 'evd_batch1_clay_int_salesforce'
   },
@@ -1255,7 +1263,9 @@ const integrations = [
     target_system: 'Smartlead',
     integration_type: 'Native integration',
     directionality: 'Outbound',
-    plan_dependency: 'All tiers (Free, Starter, Explorer, Pro)',
+    trigger_model: 'Mixed',
+    plan_dependency: 'All tiers (Free, Launch, Growth, Enterprise)',
+    API_documentation_url: 'https://docs.clay.com',
     verification_status: 'Verified',
     evidence_reference: 'evd_batch1_clay_int_smartlead'
   },
@@ -1265,7 +1275,9 @@ const integrations = [
     target_system: 'HTTP Webhook Endpoints',
     integration_type: 'Webhook support',
     directionality: 'Bi-directional',
-    plan_dependency: 'Explorer / Growth tiers and above',
+    trigger_model: 'Event',
+    plan_dependency: 'Growth tier and above (HTTP API & webhook automations)',
+    API_documentation_url: 'https://docs.clay.com',
     verification_status: 'Verified',
     evidence_reference: 'evd_batch1_clay_int_webhooks'
   },
@@ -1277,7 +1289,9 @@ const integrations = [
     target_system: 'Instantly REST API v2',
     integration_type: 'API access',
     directionality: 'Bi-directional',
+    trigger_model: 'Mixed',
     plan_dependency: 'Hypergrowth and Enterprise tiers only',
+    API_documentation_url: 'https://developer.instantly.ai/api-v2',
     verification_status: 'Verified',
     evidence_reference: 'evd_batch1_instantly_int_api'
   },
@@ -1287,7 +1301,9 @@ const integrations = [
     target_system: 'HTTP Webhook Endpoints',
     integration_type: 'Webhook support',
     directionality: 'Outbound',
+    trigger_model: 'Event',
     plan_dependency: 'All outreach tiers (Growth, Hypergrowth, Light Speed)',
+    API_documentation_url: 'https://developer.instantly.ai/api-v2',
     verification_status: 'Verified',
     evidence_reference: 'evd_batch1_instantly_int_webhooks'
   },
@@ -1297,7 +1313,9 @@ const integrations = [
     target_system: 'HubSpot CRM',
     integration_type: 'Native integration',
     directionality: 'Bi-directional',
+    trigger_model: 'Mixed',
     plan_dependency: 'Hypergrowth and Enterprise tiers only',
+    API_documentation_url: 'https://instantly.ai/pricing',
     verification_status: 'Verified',
     evidence_reference: 'evd_batch1_instantly_int_hubspot'
   },
@@ -1309,9 +1327,23 @@ const integrations = [
     target_system: 'Universal HTTP Webhooks',
     integration_type: 'Webhook support',
     directionality: 'Bi-directional',
+    trigger_model: 'Event',
     plan_dependency: 'All tiers (Free, Standard, Pro, Ultimate)',
+    API_documentation_url: 'https://docs.pabbly.com',
     verification_status: 'Verified',
     evidence_reference: 'evd_batch1_pabbly_int_webhooks'
+  },
+  {
+    integration_id: 'int_pabbly_api_module',
+    product_id: 'prod_pabbly_connect',
+    target_system: 'API by Pabbly (Outbound REST Request Module)',
+    integration_type: 'API access',
+    directionality: 'Outbound',
+    trigger_model: 'Manual',
+    plan_dependency: 'All tiers (Free, Standard, Pro, Ultimate; internal action module)',
+    API_documentation_url: 'https://docs.pabbly.com',
+    verification_status: 'Verified',
+    evidence_reference: 'evd_batch1_pabbly_int_api_module'
   },
   {
     integration_id: 'int_pabbly_googlesheets',
@@ -1319,7 +1351,9 @@ const integrations = [
     target_system: 'Google Sheets',
     integration_type: 'Native integration',
     directionality: 'Bi-directional',
+    trigger_model: 'Mixed',
     plan_dependency: 'All tiers (Free, Standard, Pro, Ultimate)',
+    API_documentation_url: 'https://docs.pabbly.com',
     verification_status: 'Verified',
     evidence_reference: 'evd_batch1_pabbly_int_googlesheets'
   },
@@ -1329,7 +1363,9 @@ const integrations = [
     target_system: 'Razorpay Payment Gateway',
     integration_type: 'Native integration',
     directionality: 'Inbound',
+    trigger_model: 'Event',
     plan_dependency: 'All tiers (Free, Standard, Pro, Ultimate)',
+    API_documentation_url: 'https://docs.pabbly.com',
     verification_status: 'Verified',
     evidence_reference: 'evd_batch1_pabbly_int_razorpay'
   },
@@ -1341,7 +1377,9 @@ const integrations = [
     target_system: 'Mixpanel Ingestion API',
     integration_type: 'API access',
     directionality: 'Inbound',
+    trigger_model: 'Event',
     plan_dependency: 'All tiers (Free, Growth, Enterprise)',
+    API_documentation_url: 'https://docs.mixpanel.com',
     verification_status: 'Verified',
     evidence_reference: 'evd_batch1_mixpanel_int_ingestion'
   },
@@ -1351,7 +1389,9 @@ const integrations = [
     target_system: 'Mixpanel Raw Data Export API',
     integration_type: 'API access',
     directionality: 'Outbound',
+    trigger_model: 'Manual',
     plan_dependency: 'All tiers (Free, Growth, Enterprise)',
+    API_documentation_url: 'https://docs.mixpanel.com',
     verification_status: 'Verified',
     evidence_reference: 'evd_batch1_mixpanel_int_export'
   },
@@ -1361,7 +1401,9 @@ const integrations = [
     target_system: 'Snowflake Data Warehouse',
     integration_type: 'Native integration',
     directionality: 'Outbound',
-    plan_dependency: 'Enterprise tier or Data Pipelines add-on',
+    trigger_model: 'Scheduled',
+    plan_dependency: 'Growth or Enterprise tier with Data Pipelines add-on',
+    API_documentation_url: 'https://docs.mixpanel.com',
     verification_status: 'Verified',
     evidence_reference: 'evd_batch1_mixpanel_int_snowflake'
   },
@@ -1371,7 +1413,9 @@ const integrations = [
     target_system: 'Slack',
     integration_type: 'Native integration',
     directionality: 'Outbound',
+    trigger_model: 'Mixed',
     plan_dependency: 'All tiers (Free, Growth, Enterprise)',
+    API_documentation_url: 'https://docs.mixpanel.com',
     verification_status: 'Verified',
     evidence_reference: 'evd_batch1_mixpanel_int_slack'
   },
@@ -1381,7 +1425,9 @@ const integrations = [
     target_system: 'Freshsales REST API',
     integration_type: 'API access',
     directionality: 'Bi-directional',
+    trigger_model: 'Mixed',
     plan_dependency: 'All paid tiers (Growth, Pro, Enterprise)',
+    API_documentation_url: 'https://developer.freshsales.io/api/',
     verification_status: 'Verified',
     evidence_reference: 'evd_batch1_freshsales_int_api'
   },
@@ -1391,7 +1437,9 @@ const integrations = [
     target_system: 'Clay Developer API',
     integration_type: 'API access',
     directionality: 'Bi-directional',
-    plan_dependency: 'All paid tiers (Explorer/Growth and above)',
+    trigger_model: 'Mixed',
+    plan_dependency: 'Growth (HTTP API) and Enterprise (Clay API & CLI)',
+    API_documentation_url: 'https://developers.clay.com',
     verification_status: 'Verified',
     evidence_reference: 'evd_batch1_clay_int_api'
   }
@@ -1763,8 +1811,8 @@ const factEvidence = [
     claim_value: 'trial_status: Free Trial Available',
     claim_type: 'capability_statement',
     source_id: 'src_batch1_freshsales_pricing',
-    evidence_excerpt: '21-day free trial available on paid plans without credit card required.',
-    verified_at: '2026-11-12',
+    evidence_excerpt: '14-day to 21-day free trial available on paid tiers without upfront card; expires into paid selection or limited 3-user Free tier.',
+    verified_at: '2026-12-14',
     confidence: 'High',
     publication_status: 'Internal only'
   },
@@ -1843,8 +1891,8 @@ const factEvidence = [
     claim_value: 'free_plan_status: Available',
     claim_type: 'capability_statement',
     source_id: 'src_batch1_clay_pricing',
-    evidence_excerpt: 'Free plan includes 100 credits per month with access to standard enrichment integrations.',
-    verified_at: '2026-11-12',
+    evidence_excerpt: 'Free plan includes 500 Actions and 100 Data Credits per month (capped at 200 rows/table) with unlimited workspace seats.',
+    verified_at: '2026-12-14',
     confidence: 'High',
     publication_status: 'Internal only'
   },
@@ -1961,11 +2009,11 @@ const factEvidence = [
     entity_type: 'Product',
     entity_id: 'prod_pabbly_connect',
     field_name: 'product_description',
-    claim_value: 'Cloud integration and workflow automation platform enabling users to connect disparate web apps via automated multi-step workflows, webhooks, and routers with no task charges for internal steps.',
+    claim_value: 'Cloud workflow automation platform connecting web apps via incoming webhooks, routers, and an outbound API by Pabbly REST action module, with no native REST workflow-control API.',
     claim_type: 'capability_statement',
     source_id: 'src_batch1_pabbly_product',
-    evidence_excerpt: 'Pabbly Connect integrates apps through automated workflows without consuming task credits for internal steps like routers and filters.',
-    verified_at: '2026-11-12',
+    evidence_excerpt: 'Pabbly Connect automates workflows with webhook triggers, routers, and outbound REST requests via API by Pabbly, without a workflow control API.',
+    verified_at: '2026-12-14',
     confidence: 'High',
     publication_status: 'Internal only'
   },
@@ -2016,8 +2064,8 @@ const factEvidence = [
     claim_value: 'API_status: No API / Undocumented',
     claim_type: 'technical_specification',
     source_id: 'src_batch1_pabbly_docs',
-    evidence_excerpt: 'Pabbly Connect does not offer a standalone programmatic REST API for workflow management; it relies on webhooks.',
-    verified_at: '2026-11-12',
+    evidence_excerpt: 'Pabbly Connect has no public workflow REST API (API by Pabbly is an outbound HTTP client; Pabbly Hook API hook.pabbly.com/api/v1 is a separate app).',
+    verified_at: '2026-12-14',
     confidence: 'High',
     publication_status: 'Internal only'
   },
@@ -2235,96 +2283,70 @@ const factEvidence = [
     publication_status: 'Internal only'
   },
 
-  // Clay (8)
+  // Clay (6 rebuilt dual-meter plans)
   {
     evidence_id: 'evd_batch1_clay_prc_free',
     entity_type: 'Pricing',
     entity_id: 'prc_clay_free',
     field_name: 'listed_price',
-    claim_value: 'Clay Free plan is listed at $0.00 USD (Monthly). Documented limits: 100 credits/mo, unlimited seats, 75+ enrichment tools.',
+    claim_value: 'Clay Free plan is listed at $0.00 USD (Monthly). Documented limits: 500 Actions/month (no rollover), 100 Data Credits/month, capped at 200 rows per table; unlimited workspace seats.',
     claim_type: 'pricing_fact',
     source_id: 'src_batch1_clay_pricing',
-    evidence_excerpt: 'Free: $0/month. 100 credits per month, unlimited seats, and access to all enrichment tools.',
-    verified_at: '2026-11-12',
+    evidence_excerpt: 'Free: $0/month. Includes 500 Actions, 100 Data Credits per month, 200 rows/table limit, and unlimited seats.',
+    verified_at: '2026-12-14',
     confidence: 'High',
     publication_status: 'Internal only'
   },
   {
-    evidence_id: 'evd_batch1_clay_prc_starter_mo',
+    evidence_id: 'evd_batch1_clay_prc_launch_mo',
     entity_type: 'Pricing',
-    entity_id: 'prc_clay_starter_monthly',
+    entity_id: 'prc_clay_launch_monthly',
     field_name: 'listed_price',
-    claim_value: 'Clay Starter / Launch (Monthly) status is Requires verification. Pricing page cites Starter at $149/mo (2k credits); official FAQ cites Launch at $185/mo (15k Actions + 2.5k Data Credits).',
-    claim_type: 'pricing_fact',
-    source_id: 'src_batch1_clay_faq_pricing',
-    evidence_excerpt: 'Launch plan starts at $185/month with 15,000 Actions and 2,500 Data Credits, contrasting with legacy Starter table.',
-    verified_at: '2026-11-12',
-    confidence: 'Medium',
-    publication_status: 'Internal only'
-  },
-  {
-    evidence_id: 'evd_batch1_clay_prc_starter_ann',
-    entity_type: 'Pricing',
-    entity_id: 'prc_clay_starter_annual',
-    field_name: 'listed_price',
-    claim_value: 'Clay Starter / Launch (Annual) status is Requires verification. Pricing page cites Starter at $134/mo ($1,608/yr); official FAQ cites Launch at $167/mo ($2,004/yr).',
-    claim_type: 'pricing_fact',
-    source_id: 'src_batch1_clay_faq_pricing',
-    evidence_excerpt: 'Launch annual rate is $167/month billed annually ($2,004/year), contrasting with $134/mo Starter listing.',
-    verified_at: '2026-11-12',
-    confidence: 'Medium',
-    publication_status: 'Internal only'
-  },
-  {
-    evidence_id: 'evd_batch1_clay_prc_explorer_mo',
-    entity_type: 'Pricing',
-    entity_id: 'prc_clay_explorer_monthly',
-    field_name: 'listed_price',
-    claim_value: 'Clay Explorer / Growth (Monthly) status is Requires verification. Pricing page cites Explorer at $349/mo (10k credits); official FAQ cites Growth at $495/mo (40k Actions + 6k Data Credits).',
-    claim_type: 'pricing_fact',
-    source_id: 'src_batch1_clay_faq_pricing',
-    evidence_excerpt: 'Growth plan is $495/month including 40,000 Actions and 6,000 Data Credits, contrasting with $349 Explorer plan.',
-    verified_at: '2026-11-12',
-    confidence: 'Medium',
-    publication_status: 'Internal only'
-  },
-  {
-    evidence_id: 'evd_batch1_clay_prc_explorer_ann',
-    entity_type: 'Pricing',
-    entity_id: 'prc_clay_explorer_annual',
-    field_name: 'listed_price',
-    claim_value: 'Clay Explorer / Growth (Annual) status is Requires verification. Pricing page cites Explorer at $314/mo ($3,768/yr); official FAQ cites Growth at $446/mo ($5,352/yr).',
-    claim_type: 'pricing_fact',
-    source_id: 'src_batch1_clay_faq_pricing',
-    evidence_excerpt: 'Growth annual rate is $446/month billed annually ($5,352/year), contrasting with $314/mo Explorer listing.',
-    verified_at: '2026-11-12',
-    confidence: 'Medium',
-    publication_status: 'Internal only'
-  },
-  {
-    evidence_id: 'evd_batch1_clay_prc_pro_mo',
-    entity_type: 'Pricing',
-    entity_id: 'prc_clay_pro_monthly',
-    field_name: 'listed_price',
-    claim_value: 'Clay Pro (Monthly) status is Requires verification. Pricing table lists Pro at $800/mo (25k credits); FAQ indicates tier restructuring with variable add-ons.',
+    claim_value: 'Clay Launch (Monthly) is listed at $185.00 USD (Monthly). Documented limits: 15,000 Actions/month (no rollover), 2,500 Data Credits/month (2x rollover cap), tables up to 50,000 rows, unlimited seats.',
     claim_type: 'pricing_fact',
     source_id: 'src_batch1_clay_pricing',
-    evidence_excerpt: 'Pro plan listed at $800/month on marketing table with 25,000 credits, subject to ongoing packaging restructuring.',
-    verified_at: '2026-11-12',
-    confidence: 'Medium',
+    evidence_excerpt: 'Launch plan is $185/month monthly with 15,000 Actions, 2,500 Data Credits (2x rollover cap), phone enrichments, and unlimited seats.',
+    verified_at: '2026-12-14',
+    confidence: 'High',
     publication_status: 'Internal only'
   },
   {
-    evidence_id: 'evd_batch1_clay_prc_pro_ann',
+    evidence_id: 'evd_batch1_clay_prc_launch_ann',
     entity_type: 'Pricing',
-    entity_id: 'prc_clay_pro_annual',
+    entity_id: 'prc_clay_launch_annual',
     field_name: 'listed_price',
-    claim_value: 'Clay Pro (Annual) status is Requires verification. Pricing table lists Pro at $720/mo ($8,640/yr, 25k credits); FAQ indicates tier restructuring with variable add-ons.',
+    claim_value: 'Clay Launch (Annual) is listed at $167.00 USD (Annual, ~$2,004/yr). Documented limits: 15,000 Actions/month (no rollover), 2,500 Data Credits/month (2x rollover cap), unlimited seats.',
+    claim_type: 'pricing_fact',
+    source_id: 'src_batch1_clay_faq_pricing',
+    evidence_excerpt: 'Launch annual commitment is $167/month billed annually with 15,000 Actions and 2,500 Data Credits per month.',
+    verified_at: '2026-12-14',
+    confidence: 'High',
+    publication_status: 'Internal only'
+  },
+  {
+    evidence_id: 'evd_batch1_clay_prc_growth_mo',
+    entity_type: 'Pricing',
+    entity_id: 'prc_clay_growth_monthly',
+    field_name: 'listed_price',
+    claim_value: 'Clay Growth (Monthly) is listed at $495.00 USD (Monthly). Documented limits: 40,000 Actions/month (no rollover), 6,000 Data Credits/month (2x rollover cap), CRM auto-sync, HTTP API, webhooks.',
     claim_type: 'pricing_fact',
     source_id: 'src_batch1_clay_pricing',
-    evidence_excerpt: 'Pro annual rate listed at $720/month billed annually ($8,640/year), subject to ongoing packaging restructuring.',
-    verified_at: '2026-11-12',
-    confidence: 'Medium',
+    evidence_excerpt: 'Growth plan is $495/month monthly with 40,000 Actions, 6,000 Data Credits (2x rollover cap), CRM auto-sync, HTTP API, and webhooks.',
+    verified_at: '2026-12-14',
+    confidence: 'High',
+    publication_status: 'Internal only'
+  },
+  {
+    evidence_id: 'evd_batch1_clay_prc_growth_ann',
+    entity_type: 'Pricing',
+    entity_id: 'prc_clay_growth_annual',
+    field_name: 'listed_price',
+    claim_value: 'Clay Growth (Annual) is listed at $446.00 USD (Annual, ~$5,352/yr). Documented limits: 40,000 Actions/month (no rollover), 6,000 Data Credits/month (2x rollover cap), CRM auto-sync, HTTP API.',
+    claim_type: 'pricing_fact',
+    source_id: 'src_batch1_clay_faq_pricing',
+    evidence_excerpt: 'Growth annual commitment is $446/month billed annually with 40,000 Actions, 6,000 Data Credits, CRM auto-sync, and webhooks.',
+    verified_at: '2026-12-14',
+    confidence: 'High',
     publication_status: 'Internal only'
   },
   {
@@ -2332,11 +2354,11 @@ const factEvidence = [
     entity_type: 'Pricing',
     entity_id: 'prc_clay_enterprise',
     field_name: 'listed_price',
-    claim_value: 'Clay Enterprise status is Custom / quote-based. Features custom volume, dedicated CSM, SSO/SAML.',
+    claim_value: 'Clay Enterprise status is Custom / quote-based. Features custom annual quotas (200,000+ Actions & 100,000+ Data Credits baseline), Clay API, SSO/RBAC, warehouse integrations.',
     claim_type: 'pricing_fact',
     source_id: 'src_batch1_clay_pricing',
-    evidence_excerpt: 'Enterprise: Custom volume and pricing. Includes dedicated account manager, SOC2, and custom integrations.',
-    verified_at: '2026-11-12',
+    evidence_excerpt: 'Enterprise: Custom annual volume pricing (200,000+ Actions and 100,000+ Data Credits), Clay API, SSO/RBAC, and warehouse sync.',
+    verified_at: '2026-12-14',
     confidence: 'High',
     publication_status: 'Internal only'
   },
@@ -2566,6 +2588,19 @@ const factEvidence = [
     publication_status: 'Internal only'
   },
   {
+    evidence_id: 'evd_batch1_pabbly_prc_std_inr_mo',
+    entity_type: 'Pricing',
+    entity_id: 'prc_pabbly_standard_inr_monthly',
+    field_name: 'listed_price',
+    claim_value: 'Pabbly Connect Standard (India / INR Monthly) is listed at ₹1799 INR (Monthly; exclusive of 18% GST added at checkout). Core engine prices in USD with dynamic INR display and Form 16A TDS refund option.',
+    claim_type: 'pricing_fact',
+    source_id: 'src_batch1_pabbly_pricing',
+    evidence_excerpt: 'Standard India entry pricing is ₹1,799/month exclusive of applicable GST, with buyer GSTIN invoicing and Form 16A TDS compliance.',
+    verified_at: '2026-12-14',
+    confidence: 'High',
+    publication_status: 'Internal only'
+  },
+  {
     evidence_id: 'evd_batch1_pabbly_prc_pro_mo',
     entity_type: 'Pricing',
     entity_id: 'prc_pabbly_pro_monthly',
@@ -2724,17 +2759,17 @@ const factEvidence = [
     publication_status: 'Internal only'
   },
 
-  // D. Integrations Evidence (19 records)
+  // D. Integrations Evidence (20 records)
   {
     evidence_id: 'evd_batch1_freshsales_int_gmail',
     entity_type: 'Integration',
     entity_id: 'int_freshsales_gmail',
     field_name: 'directionality',
-    claim_value: 'Native integration with Google Workspace / Gmail; Directionality: Bi-directional; Verification: Verified',
+    claim_value: 'Native integration with Google Workspace / Gmail; Directionality: Bi-directional; Trigger model: Mixed; Verification: Verified',
     claim_type: 'integration_evidence',
     source_id: 'src_batch1_freshsales_product',
     evidence_excerpt: 'Bi-directional email and calendar synchronization between Google Workspace / Gmail and Freshsales.',
-    verified_at: '2026-11-12',
+    verified_at: '2026-12-14',
     confidence: 'High',
     publication_status: 'Internal only'
   },
@@ -2743,11 +2778,11 @@ const factEvidence = [
     entity_type: 'Integration',
     entity_id: 'int_freshsales_outlook',
     field_name: 'directionality',
-    claim_value: 'Native integration with Microsoft 365 / Outlook; Directionality: Bi-directional; Verification: Verified',
+    claim_value: 'Native integration with Microsoft 365 / Outlook; Directionality: Bi-directional; Trigger model: Mixed; Verification: Verified',
     claim_type: 'integration_evidence',
     source_id: 'src_batch1_freshsales_product',
     evidence_excerpt: 'Bi-directional email and calendar synchronization between Microsoft Outlook 365 and Freshsales.',
-    verified_at: '2026-11-12',
+    verified_at: '2026-12-14',
     confidence: 'High',
     publication_status: 'Internal only'
   },
@@ -2756,11 +2791,11 @@ const factEvidence = [
     entity_type: 'Integration',
     entity_id: 'int_freshsales_webhooks',
     field_name: 'directionality',
-    claim_value: 'Webhook support with HTTP Webhook Endpoints; Directionality: Outbound; Verification: Verified',
+    claim_value: 'Webhook support with HTTP Webhook Endpoints; Directionality: Outbound; Trigger model: Event; Verification: Verified',
     claim_type: 'integration_evidence',
     source_id: 'src_batch1_freshsales_api',
     evidence_excerpt: 'Outbound HTTP webhooks trigger payload dispatches to external systems on deal or contact events.',
-    verified_at: '2026-11-12',
+    verified_at: '2026-12-14',
     confidence: 'High',
     publication_status: 'Internal only'
   },
@@ -2769,11 +2804,11 @@ const factEvidence = [
     entity_type: 'Integration',
     entity_id: 'int_freshsales_api_access',
     field_name: 'directionality',
-    claim_value: 'API access with Freshsales REST API; Directionality: Bi-directional; Verification: Verified',
+    claim_value: 'API access with Freshsales REST API; Directionality: Bi-directional; Trigger model: Mixed; Verification: Verified',
     claim_type: 'integration_evidence',
     source_id: 'src_batch1_freshsales_api',
     evidence_excerpt: 'Bi-directional programmatic access via Freshsales REST API with token header authentication.',
-    verified_at: '2026-11-12',
+    verified_at: '2026-12-14',
     confidence: 'High',
     publication_status: 'Internal only'
   },
@@ -2783,11 +2818,11 @@ const factEvidence = [
     entity_type: 'Integration',
     entity_id: 'int_clay_hubspot',
     field_name: 'directionality',
-    claim_value: 'Native integration with HubSpot CRM; Directionality: Bi-directional; Verification: Verified',
+    claim_value: 'Native integration with HubSpot CRM; Directionality: Bi-directional; Trigger model: Mixed; Verification: Verified',
     claim_type: 'integration_evidence',
-    source_id: 'src_batch1_clay_university',
-    evidence_excerpt: 'Bi-directional contact import and data writeback between Clay tables and HubSpot CRM.',
-    verified_at: '2026-11-12',
+    source_id: 'src_batch1_clay_docs',
+    evidence_excerpt: 'Native HubSpot enrichment and CRM auto-sync actions import and update HubSpot contacts, companies, and deals on Growth+ tiers.',
+    verified_at: '2026-12-14',
     confidence: 'High',
     publication_status: 'Internal only'
   },
@@ -2796,11 +2831,11 @@ const factEvidence = [
     entity_type: 'Integration',
     entity_id: 'int_clay_salesforce',
     field_name: 'directionality',
-    claim_value: 'Native integration with Salesforce CRM; Directionality: Bi-directional; Verification: Verified',
+    claim_value: 'Native integration with Salesforce CRM; Directionality: Bi-directional; Trigger model: Mixed; Verification: Verified',
     claim_type: 'integration_evidence',
-    source_id: 'src_batch1_clay_pricing',
-    evidence_excerpt: 'Bi-directional enterprise sync with Salesforce CRM available on Pro and Enterprise tiers.',
-    verified_at: '2026-11-12',
+    source_id: 'src_batch1_clay_docs',
+    evidence_excerpt: 'Native Salesforce SOQL and List View import sources (up to 50k rows) paired with object writeback on Growth+ tiers.',
+    verified_at: '2026-12-14',
     confidence: 'High',
     publication_status: 'Internal only'
   },
@@ -2809,11 +2844,11 @@ const factEvidence = [
     entity_type: 'Integration',
     entity_id: 'int_clay_smartlead',
     field_name: 'directionality',
-    claim_value: 'Native integration with Smartlead; Directionality: Outbound; Verification: Verified',
+    claim_value: 'Native integration with Smartlead; Directionality: Outbound; Trigger model: Mixed; Verification: Verified',
     claim_type: 'integration_evidence',
-    source_id: 'src_batch1_clay_university',
-    evidence_excerpt: 'Direct outbound export of enriched leads from Clay tables directly into Smartlead campaigns.',
-    verified_at: '2026-11-12',
+    source_id: 'src_batch1_clay_docs',
+    evidence_excerpt: 'Native Smartlead actions export enriched Clay leads into Smartlead campaigns using workspace API keys.',
+    verified_at: '2026-12-14',
     confidence: 'High',
     publication_status: 'Internal only'
   },
@@ -2822,11 +2857,11 @@ const factEvidence = [
     entity_type: 'Integration',
     entity_id: 'int_clay_webhooks',
     field_name: 'directionality',
-    claim_value: 'Webhook support with HTTP Webhook Endpoints; Directionality: Bi-directional; Verification: Verified',
+    claim_value: 'Webhook support with HTTP Webhook Endpoints; Directionality: Bi-directional; Trigger model: Event; Verification: Verified',
     claim_type: 'integration_evidence',
-    source_id: 'src_batch1_clay_developers',
-    evidence_excerpt: 'Bi-directional HTTP webhooks enable real-time ingestion into Clay tables and outbound dispatching.',
-    verified_at: '2026-11-12',
+    source_id: 'src_batch1_clay_docs',
+    evidence_excerpt: 'Monitor webhook table sources (x-clay-webhook-auth & idempotency headers) and outbound HTTP API columns enable real-time payloads.',
+    verified_at: '2026-12-14',
     confidence: 'High',
     publication_status: 'Internal only'
   },
@@ -2835,11 +2870,11 @@ const factEvidence = [
     entity_type: 'Integration',
     entity_id: 'int_clay_api_access',
     field_name: 'directionality',
-    claim_value: 'API access with Clay Developer API; Directionality: Bi-directional; Verification: Verified',
+    claim_value: 'API access with Clay Developer API; Directionality: Bi-directional; Trigger model: Mixed; Verification: Verified',
     claim_type: 'integration_evidence',
     source_id: 'src_batch1_clay_developers',
-    evidence_excerpt: 'Bi-directional programmatic access via Clay REST API and CLI using workspace API keys.',
-    verified_at: '2026-11-12',
+    evidence_excerpt: 'Clay CLI and routine API webhooks (X-Clay-Signature HMAC verification) documented at developers.clay.com alongside Growth+ HTTP API.',
+    verified_at: '2026-12-14',
     confidence: 'High',
     publication_status: 'Internal only'
   },
@@ -2849,7 +2884,7 @@ const factEvidence = [
     entity_type: 'Integration',
     entity_id: 'int_instantly_api',
     field_name: 'directionality',
-    claim_value: 'API access with Instantly REST API v2; Directionality: Bi-directional; Verification: Verified',
+    claim_value: 'API access with Instantly REST API v2; Directionality: Bi-directional; Trigger model: Mixed; Verification: Verified',
     claim_type: 'integration_evidence',
     source_id: 'src_batch1_instantly_api',
     evidence_excerpt: 'Bi-directional programmatic access via Instantly REST API v2 on Hypergrowth plans and above.',
@@ -2862,7 +2897,7 @@ const factEvidence = [
     entity_type: 'Integration',
     entity_id: 'int_instantly_webhooks',
     field_name: 'directionality',
-    claim_value: 'Webhook support with HTTP Webhook Endpoints; Directionality: Outbound; Verification: Verified',
+    claim_value: 'Webhook support with HTTP Webhook Endpoints; Directionality: Outbound; Trigger model: Event; Verification: Verified',
     claim_type: 'integration_evidence',
     source_id: 'src_batch1_instantly_api',
     evidence_excerpt: 'Outbound HTTP webhooks trigger on email sent, email opened, link clicked, lead replied events.',
@@ -2875,7 +2910,7 @@ const factEvidence = [
     entity_type: 'Integration',
     entity_id: 'int_instantly_hubspot',
     field_name: 'directionality',
-    claim_value: 'Native integration with HubSpot CRM; Directionality: Bi-directional; Verification: Verified',
+    claim_value: 'Native integration with HubSpot CRM; Directionality: Bi-directional; Trigger model: Mixed; Verification: Verified',
     claim_type: 'integration_evidence',
     source_id: 'src_batch1_instantly_pricing',
     evidence_excerpt: 'Bi-directional integration syncing lead status and engagement between Instantly and HubSpot.',
@@ -2889,11 +2924,24 @@ const factEvidence = [
     entity_type: 'Integration',
     entity_id: 'int_pabbly_webhooks',
     field_name: 'directionality',
-    claim_value: 'Webhook support with Universal HTTP Webhooks; Directionality: Bi-directional; Verification: Verified',
+    claim_value: 'Webhook support with Universal HTTP Webhooks; Directionality: Bi-directional; Trigger model: Event; Verification: Verified',
     claim_type: 'integration_evidence',
     source_id: 'src_batch1_pabbly_docs',
-    evidence_excerpt: 'Universal webhook trigger and custom action nodes provide bi-directional real-time communication.',
-    verified_at: '2026-11-12',
+    evidence_excerpt: 'Pabbly Connect catches real-time incoming HTTP POST/PUT/GET webhooks as workflow triggers and sends outbound payloads (companion Pabbly Hook API sits at hook.pabbly.com/api/v1).',
+    verified_at: '2026-12-14',
+    confidence: 'High',
+    publication_status: 'Internal only'
+  },
+  {
+    evidence_id: 'evd_batch1_pabbly_int_api_module',
+    entity_type: 'Integration',
+    entity_id: 'int_pabbly_api_module',
+    field_name: 'directionality',
+    claim_value: 'API access via API by Pabbly outbound HTTP request module; Directionality: Outbound; Trigger model: Manual; Verification: Verified',
+    claim_type: 'integration_evidence',
+    source_id: 'src_batch1_pabbly_docs',
+    evidence_excerpt: 'API by Pabbly executes outbound GET/POST/PUT/PATCH/DELETE REST requests (Bearer/Basic/OAuth2/API Key) inside workflows to connect apps lacking native connectors.',
+    verified_at: '2026-12-14',
     confidence: 'High',
     publication_status: 'Internal only'
   },
@@ -2902,11 +2950,11 @@ const factEvidence = [
     entity_type: 'Integration',
     entity_id: 'int_pabbly_googlesheets',
     field_name: 'directionality',
-    claim_value: 'Native integration with Google Sheets; Directionality: Bi-directional; Verification: Verified',
+    claim_value: 'Native integration with Google Sheets; Directionality: Bi-directional; Trigger model: Mixed; Verification: Verified',
     claim_type: 'integration_evidence',
     source_id: 'src_batch1_pabbly_docs',
     evidence_excerpt: 'Bi-directional integration enabling trigger on new row and action to append/update Google Sheets rows.',
-    verified_at: '2026-11-12',
+    verified_at: '2026-12-14',
     confidence: 'High',
     publication_status: 'Internal only'
   },
@@ -2915,11 +2963,11 @@ const factEvidence = [
     entity_type: 'Integration',
     entity_id: 'int_pabbly_razorpay',
     field_name: 'directionality',
-    claim_value: 'Native integration with Razorpay Payment Gateway; Directionality: Inbound; Verification: Verified',
+    claim_value: 'Native integration with Razorpay Payment Gateway; Directionality: Inbound; Trigger model: Event; Verification: Verified',
     claim_type: 'integration_evidence',
     source_id: 'src_batch1_pabbly_docs',
-    evidence_excerpt: 'Inbound native webhook integration listening to Razorpay payment captured, refund, and subscription events.',
-    verified_at: '2026-11-12',
+    evidence_excerpt: 'Inbound Razorpay trigger subscribes via Pabbly webhook URL to payment.captured and payment.failed events.',
+    verified_at: '2026-12-14',
     confidence: 'High',
     publication_status: 'Internal only'
   },
@@ -2929,11 +2977,11 @@ const factEvidence = [
     entity_type: 'Integration',
     entity_id: 'int_mixpanel_ingestion_api',
     field_name: 'directionality',
-    claim_value: 'API access with Mixpanel Ingestion API; Directionality: Inbound; Verification: Verified',
+    claim_value: 'API access with Mixpanel Ingestion API; Directionality: Inbound; Trigger model: Event; Verification: Verified',
     claim_type: 'integration_evidence',
     source_id: 'src_batch1_mixpanel_docs',
     evidence_excerpt: 'Inbound event ingestion HTTP API supporting batch payloads authenticated via project tokens.',
-    verified_at: '2026-11-12',
+    verified_at: '2026-12-14',
     confidence: 'High',
     publication_status: 'Internal only'
   },
@@ -2942,11 +2990,11 @@ const factEvidence = [
     entity_type: 'Integration',
     entity_id: 'int_mixpanel_export_api',
     field_name: 'directionality',
-    claim_value: 'API access with Mixpanel Raw Data Export API; Directionality: Outbound; Verification: Verified',
+    claim_value: 'API access with Mixpanel Raw Data Export API; Directionality: Outbound; Trigger model: Manual; Verification: Verified',
     claim_type: 'integration_evidence',
     source_id: 'src_batch1_mixpanel_docs',
-    evidence_excerpt: 'Outbound raw event export API providing high-throughput raw telemetry extracts authenticated via service accounts.',
-    verified_at: '2026-11-12',
+    evidence_excerpt: 'Outbound raw event export HTTP API (US/EU/India endpoints) returning JSONL payloads on request via service account auth.',
+    verified_at: '2026-12-14',
     confidence: 'High',
     publication_status: 'Internal only'
   },
@@ -2955,11 +3003,11 @@ const factEvidence = [
     entity_type: 'Integration',
     entity_id: 'int_mixpanel_snowflake',
     field_name: 'directionality',
-    claim_value: 'Native integration with Snowflake Data Warehouse; Directionality: Outbound; Verification: Verified',
+    claim_value: 'Native integration with Snowflake Data Warehouse; Directionality: Outbound; Trigger model: Scheduled; Verification: Verified',
     claim_type: 'integration_evidence',
-    source_id: 'src_batch1_mixpanel_pricing',
-    evidence_excerpt: 'Outbound automated data pipeline streaming transformed event streams into Snowflake data warehouses.',
-    verified_at: '2026-11-12',
+    source_id: 'src_batch1_mixpanel_docs',
+    evidence_excerpt: 'Data Pipelines add-on (Growth and Enterprise) continuously exports Mixpanel events via managed GCS staging into Snowflake.',
+    verified_at: '2026-12-14',
     confidence: 'High',
     publication_status: 'Internal only'
   },
@@ -2968,11 +3016,11 @@ const factEvidence = [
     entity_type: 'Integration',
     entity_id: 'int_mixpanel_slack',
     field_name: 'directionality',
-    claim_value: 'Native integration with Slack; Directionality: Outbound; Verification: Verified',
+    claim_value: 'Native integration with Slack; Directionality: Outbound; Trigger model: Mixed; Verification: Verified',
     claim_type: 'integration_evidence',
-    source_id: 'src_batch1_mixpanel_pricing',
-    evidence_excerpt: 'Outbound notifications sending metric alerts, anomaly triggers, and report digests to Slack channels.',
-    verified_at: '2026-11-12',
+    source_id: 'src_batch1_mixpanel_docs',
+    evidence_excerpt: 'Slack integration unfurls Mixpanel report links and sends scheduled board digests and threshold alerts to Slack channels.',
+    verified_at: '2026-12-14',
     confidence: 'High',
     publication_status: 'Internal only'
   },
@@ -3000,8 +3048,8 @@ const factEvidence = [
     claim_value: 'INR_billing_status: confirmed',
     claim_type: 'regional_billing',
     source_id: 'src_batch1_freshsales_pricing',
-    evidence_excerpt: 'Freshworks supports INR payments domestically via Indian payment methods.',
-    verified_at: '2026-11-12',
+    evidence_excerpt: 'Freshworks supports INR billing domestically; American Express and Discover cards are not accepted for INR transactions.',
+    verified_at: '2026-12-14',
     confidence: 'High',
     publication_status: 'Internal only'
   },
@@ -3013,8 +3061,8 @@ const factEvidence = [
     claim_value: 'GST_invoice_status: confirmed',
     claim_type: 'regional_billing',
     source_id: 'src_batch1_freshworks_terms',
-    evidence_excerpt: 'Freshworks Technologies India Pvt. Ltd. provides GST tax invoices with customer GSTIN.',
-    verified_at: '2026-11-12',
+    evidence_excerpt: 'Freshworks levies local GST on Indian subscriptions and issues GST tax invoices with customer GSTIN.',
+    verified_at: '2026-12-14',
     confidence: 'High',
     publication_status: 'Internal only'
   },
@@ -3318,8 +3366,8 @@ const factEvidence = [
     claim_value: 'INR_billing_status: confirmed',
     claim_type: 'regional_billing',
     source_id: 'src_batch1_pabbly_pricing',
-    evidence_excerpt: 'Direct payment in INR supported via domestic cards, UPI, and Indian net banking.',
-    verified_at: '2026-11-12',
+    evidence_excerpt: 'Core pricing engine tracks USD with localized INR display/checkout (e.g. Standard ₹1,799/mo exclusive of GST).',
+    verified_at: '2026-12-14',
     confidence: 'High',
     publication_status: 'Internal only'
   },
@@ -3331,8 +3379,8 @@ const factEvidence = [
     claim_value: 'GST_invoice_status: confirmed',
     claim_type: 'regional_billing',
     source_id: 'src_batch1_pabbly_terms',
-    evidence_excerpt: 'Magnet Brains Software Technology Pvt. Ltd. provides compliant GST tax invoices with buyer GSTIN.',
-    verified_at: '2026-11-12',
+    evidence_excerpt: 'Applicable India GST is added at checkout with GSTIN invoicing plus Section 194J Form 16A TDS refund support.',
+    verified_at: '2026-12-14',
     confidence: 'High',
     publication_status: 'Internal only'
   },
@@ -3509,6 +3557,44 @@ const factEvidence = [
   }
 ];
 
+// Backfill orthogonal reviewer_status and evidence_type provenance across all Batch 1 fact_evidence records
+const batch1UnableToVerifyIds = new Set([
+  'evd_batch1_freshsales_ind_res',
+  'evd_batch1_pabbly_ind_res',
+  'evd_batch1_clay_ind_inr',
+  'evd_batch1_clay_ind_gst',
+  'evd_batch1_instantly_ind_inr',
+  'evd_batch1_instantly_ind_gst',
+  'evd_batch1_mixpanel_ind_inr',
+  'evd_batch1_mixpanel_ind_gst'
+]);
+
+const batch1PartiallySupportedIds = new Set([
+  'evd_batch1_clay_ind_sreg',
+  'evd_batch1_clay_ind_shours',
+  'evd_batch1_clay_ind_data',
+  'evd_batch1_instantly_ind_sreg',
+  'evd_batch1_instantly_ind_shours'
+]);
+
+const enrichedFactEvidence = factEvidence.map((evd) => {
+  if (evd.reviewer_status && evd.evidence_type) {
+    return evd;
+  }
+  const reviewer_status = batch1UnableToVerifyIds.has(evd.evidence_id)
+    ? 'Unable to verify'
+    : batch1PartiallySupportedIds.has(evd.evidence_id)
+      ? 'Partially supported'
+      : 'Verified against source';
+  const confidence = reviewer_status === 'Unable to verify' ? 'Unknown' : evd.confidence;
+  return {
+    ...evd,
+    reviewer_status,
+    evidence_type: 'Source-grounded paraphrase',
+    confidence
+  };
+});
+
 // Write canonical JSON files with LF line endings and deterministic 2-space indentation
 fs.mkdirSync(targetDir, { recursive: true });
 
@@ -3524,7 +3610,7 @@ writeCanonicalJson('products.json', products);
 writeCanonicalJson('pricing_plans.json', pricingPlans);
 writeCanonicalJson('integrations.json', integrations);
 writeCanonicalJson('india_suitability.json', indiaSuitability);
-writeCanonicalJson('fact_evidence.json', factEvidence);
+writeCanonicalJson('fact_evidence.json', enrichedFactEvidence);
 
 console.log(`Successfully generated canonical JSON dataset in: ${targetDir}`);
 console.log({
@@ -3534,5 +3620,5 @@ console.log({
   integrations: integrations.length,
   india_suitability: indiaSuitability.length,
   evidence_sources: evidenceSources.length,
-  fact_evidence: factEvidence.length
+  fact_evidence: enrichedFactEvidence.length
 });

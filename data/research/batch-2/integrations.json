@@ -51,8 +51,8 @@
     "data_flow_direction": "Scenario-dependent",
     "trigger_model": "Mixed",
     "plan_dependency": "All plans",
-    "API_documentation_url": null,
-    "verification_status": "Vendor-claimed",
+    "API_documentation_url": "https://zapier.com/apps/zoho-crm/integrations",
+    "verification_status": "Verified",
     "evidence_reference": "evd_batch2_zohocrm_int_zapier"
   },
   {
@@ -134,7 +134,7 @@
     "directionality": "Bi-directional",
     "data_flow_direction": "Bi-directional",
     "trigger_model": "Event",
-    "plan_dependency": "Pro and Custom plans",
+    "plan_dependency": "Pro and Unlimited Smart/Prime plans",
     "API_documentation_url": "https://helpcenter.smartlead.ai/en/articles/127-how-to-set-up-hubspot-integration-with-smartlead",
     "verification_status": "Verified",
     "evidence_reference": "evd_batch2_smartlead_int_hubspot"
@@ -148,9 +148,9 @@
     "directionality": "Outbound",
     "data_flow_direction": "Outbound",
     "trigger_model": "Mixed",
-    "plan_dependency": "Pro and Custom plans",
-    "API_documentation_url": null,
-    "verification_status": "Vendor-claimed",
+    "plan_dependency": "Pro and Unlimited Smart/Prime plans",
+    "API_documentation_url": "https://zapier.com/apps/smartlead/integrations",
+    "verification_status": "Verified",
     "evidence_reference": "evd_batch2_smartlead_int_zapier"
   },
   {
@@ -162,7 +162,7 @@
     "directionality": "Outbound",
     "data_flow_direction": "Outbound",
     "trigger_model": "Event",
-    "plan_dependency": "Pro and Custom plans",
+    "plan_dependency": "Pro and Unlimited Smart/Prime plans",
     "API_documentation_url": "https://api.smartlead.ai/reference/webhook-settings",
     "verification_status": "Verified",
     "evidence_reference": "evd_batch2_smartlead_int_webhooks"
@@ -176,7 +176,7 @@
     "directionality": "Outbound",
     "data_flow_direction": "Outbound",
     "trigger_model": "Event",
-    "plan_dependency": "Pro and Custom plans",
+    "plan_dependency": "Pro and Unlimited Smart/Prime plans",
     "API_documentation_url": null,
     "verification_status": "Vendor-claimed",
     "evidence_reference": "evd_batch2_smartlead_int_make"

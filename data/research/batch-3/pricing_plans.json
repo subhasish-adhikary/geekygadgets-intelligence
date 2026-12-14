@@ -8,12 +8,12 @@
     "billing_interval": "Monthly",
     "billing_basis": "Flat Rate",
     "minimum_seats": null,
-    "usage_limits": "Up to 1,000,000 contacts, basic reporting dashboard, 1 shared inbox",
+    "usage_limits": "Up to 1,000,000 contacts (up to 2 users on free CRM tools), basic reporting dashboard, 1 shared inbox",
     "annual_commitment": false,
     "tax_treatment": "GST Documented / Added at Checkout",
     "pricing_status": "Publicly listed",
     "pricing_source": "https://www.hubspot.com/pricing/crm",
-    "verification_date": "2026-11-15"
+    "verification_date": "2026-12-14"
   },
   {
     "pricing_id": "prc_hubspot_crm_starter_monthly",
@@ -24,12 +24,12 @@
     "billing_interval": "Monthly",
     "billing_basis": "Per User / Per Seat",
     "minimum_seats": null,
-    "usage_limits": "1,000 marketing contacts, simple forms, deal pipelines, live chat",
+    "usage_limits": "1,000 marketing contacts, simple forms, deal pipelines, live chat; no mandatory onboarding fee",
     "annual_commitment": false,
     "tax_treatment": "GST Documented / Added at Checkout",
     "pricing_status": "Publicly listed",
     "pricing_source": "https://www.hubspot.com/pricing/crm",
-    "verification_date": "2026-11-15"
+    "verification_date": "2026-12-14"
   },
   {
     "pricing_id": "prc_hubspot_crm_starter_annual",
@@ -40,12 +40,12 @@
     "billing_interval": "Annual",
     "billing_basis": "Per User / Per Seat",
     "minimum_seats": null,
-    "usage_limits": "1,000 marketing contacts, simple forms, deal pipelines, live chat",
+    "usage_limits": "1,000 marketing contacts, simple forms, deal pipelines, live chat; no mandatory onboarding fee",
     "annual_commitment": true,
     "tax_treatment": "GST Documented / Added at Checkout",
     "pricing_status": "Publicly listed",
     "pricing_source": "https://www.hubspot.com/pricing/crm",
-    "verification_date": "2026-11-15"
+    "verification_date": "2026-12-14"
   },
   {
     "pricing_id": "prc_hubspot_crm_pro_monthly",
@@ -56,12 +56,12 @@
     "billing_interval": "Monthly",
     "billing_basis": "Per Volume / Usage Metric",
     "minimum_seats": 5,
-    "usage_limits": "Includes 5 core seats, 2,000 marketing contacts, automated workflows, custom reporting",
+    "usage_limits": "Includes 5 core seats, 2,000 marketing contacts, automated workflows, custom reporting; mandatory one-time onboarding fee applies",
     "annual_commitment": false,
     "tax_treatment": "GST Documented / Added at Checkout",
     "pricing_status": "Publicly listed",
     "pricing_source": "https://www.hubspot.com/pricing/crm",
-    "verification_date": "2026-11-15"
+    "verification_date": "2026-12-14"
   },
   {
     "pricing_id": "prc_hubspot_crm_pro_annual",
@@ -72,12 +72,12 @@
     "billing_interval": "Annual",
     "billing_basis": "Per Volume / Usage Metric",
     "minimum_seats": 5,
-    "usage_limits": "Includes 5 core seats, 2,000 marketing contacts, automated workflows, custom reporting",
+    "usage_limits": "Includes 5 core seats, 2,000 marketing contacts, automated workflows, custom reporting; mandatory one-time onboarding fee ($1,500 USD indicative)",
     "annual_commitment": true,
     "tax_treatment": "GST Documented / Added at Checkout",
     "pricing_status": "Publicly listed",
     "pricing_source": "https://www.hubspot.com/pricing/crm",
-    "verification_date": "2026-11-15"
+    "verification_date": "2026-12-14"
   },
   {
     "pricing_id": "prc_hubspot_crm_enterprise",
@@ -88,12 +88,12 @@
     "billing_interval": "Annual",
     "billing_basis": "Per Volume / Usage Metric",
     "minimum_seats": 10,
-    "usage_limits": "Includes 10 core seats, 10,000 marketing contacts, custom objects, advanced permissions, predictive lead scoring",
+    "usage_limits": "Includes 10 core seats, 10,000 marketing contacts, custom objects, predictive lead scoring; mandatory one-time onboarding fee ($3,500 USD indicative)",
     "annual_commitment": true,
     "tax_treatment": "GST Documented / Added at Checkout",
     "pricing_status": "Publicly listed",
     "pricing_source": "https://www.hubspot.com/pricing/crm",
-    "verification_date": "2026-11-15"
+    "verification_date": "2026-12-14"
   },
   {
     "pricing_id": "prc_pipedrive_lite_monthly",
@@ -109,7 +109,7 @@
     "tax_treatment": "Unknown",
     "pricing_status": "Publicly listed",
     "pricing_source": "https://www.pipedrive.com/en/pricing",
-    "verification_date": "2026-11-15"
+    "verification_date": "2026-12-14"
   },
   {
     "pricing_id": "prc_pipedrive_lite_annual",
@@ -125,7 +125,7 @@
     "tax_treatment": "Unknown",
     "pricing_status": "Publicly listed",
     "pricing_source": "https://www.pipedrive.com/en/pricing",
-    "verification_date": "2026-11-15"
+    "verification_date": "2026-12-14"
   },
   {
     "pricing_id": "prc_pipedrive_growth_monthly",
@@ -141,7 +141,7 @@
     "tax_treatment": "Unknown",
     "pricing_status": "Publicly listed",
     "pricing_source": "https://www.pipedrive.com/en/pricing",
-    "verification_date": "2026-11-15"
+    "verification_date": "2026-12-14"
   },
   {
     "pricing_id": "prc_pipedrive_growth_annual",
@@ -157,7 +157,7 @@
     "tax_treatment": "Unknown",
     "pricing_status": "Publicly listed",
     "pricing_source": "https://www.pipedrive.com/en/pricing",
-    "verification_date": "2026-11-15"
+    "verification_date": "2026-12-14"
   },
   {
     "pricing_id": "prc_pipedrive_premium_monthly",
@@ -173,7 +173,7 @@
     "tax_treatment": "Unknown",
     "pricing_status": "Publicly listed",
     "pricing_source": "https://www.pipedrive.com/en/pricing",
-    "verification_date": "2026-11-15"
+    "verification_date": "2026-12-14"
   },
   {
     "pricing_id": "prc_pipedrive_premium_annual",
@@ -189,7 +189,7 @@
     "tax_treatment": "Unknown",
     "pricing_status": "Publicly listed",
     "pricing_source": "https://www.pipedrive.com/en/pricing",
-    "verification_date": "2026-11-15"
+    "verification_date": "2026-12-14"
   },
   {
     "pricing_id": "prc_pipedrive_ultimate_monthly",
@@ -205,7 +205,7 @@
     "tax_treatment": "Unknown",
     "pricing_status": "Publicly listed",
     "pricing_source": "https://www.pipedrive.com/en/pricing",
-    "verification_date": "2026-11-15"
+    "verification_date": "2026-12-14"
   },
   {
     "pricing_id": "prc_pipedrive_ultimate_annual",
@@ -221,7 +221,7 @@
     "tax_treatment": "Unknown",
     "pricing_status": "Publicly listed",
     "pricing_source": "https://www.pipedrive.com/en/pricing",
-    "verification_date": "2026-11-15"
+    "verification_date": "2026-12-14"
   },
   {
     "pricing_id": "prc_zoominfo_salesos",

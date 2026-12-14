@@ -10,6 +10,7 @@ export interface NormalizedVendor {
   slug: string;
   website_url: string;
   hq_country: string;
+  vendor_status?: string;
   associated_legal_entities: string[];
   [key: string]: unknown;
 }
@@ -31,6 +32,7 @@ export interface NormalizedProduct {
   trial_status: string;
   free_trial_available: boolean | null;
   free_plan_available: boolean;
+  product_status?: string;
   [key: string]: unknown;
 }
 
@@ -97,6 +99,9 @@ export interface FactEvidence {
   field_name: string;
   claim_value?: unknown;
   reviewer_status?: string;
+  evidence_type?: string;
+  verified_at?: string | null;
+  confidence?: string | null;
   publication_status: string;
 }
 

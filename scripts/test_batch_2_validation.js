@@ -628,10 +628,10 @@ try {
     42,
     'Manifest Section 1 summary count mismatch',
     null,
-    /Manifest Section 1 states 111 Verified against source, but table has 110/i,
+    /Manifest Section 1 states 124 Verified against source, but table has 123/i,
     (raw) => raw.replace(
-      '- **Verified against source:** 110 claims',
-      '- **Verified against source:** 111 claims'
+      '- **Verified against source:** 123 claims',
+      '- **Verified against source:** 124 claims'
     )
   );
 
@@ -685,11 +685,11 @@ try {
     47,
     'Research report status totals mismatch',
     null,
-    /Research report states 111 Verified against source, expected 110/i,
+    /Research report states 124 Verified against source, expected 123/i,
     null,
     (raw) => raw.replace(
-      '110 `Verified against source`',
-      '111 `Verified against source`'
+      '123 `Verified against source`',
+      '124 `Verified against source`'
     )
   );
 

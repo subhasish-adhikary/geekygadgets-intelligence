@@ -23,8 +23,8 @@
     "source_category": "Official Vendor Info",
     "source_permission_status": "approved_manual_only",
     "exact_source_url": "https://www.freshworks.com/crm/pricing/",
-    "accessed_on": "2026-11-12",
-    "notes": "Canonical Freshsales pricing overview documenting Free, Growth, Pro, and Enterprise tiers."
+    "accessed_on": "2026-12-14",
+    "notes": "Canonical Freshsales pricing overview documenting 3-user Free tier scope, 14/21-day free trial, Growth, Pro, and Enterprise tiers, plus INR billing/card rules."
   },
   {
     "source_id": "src_batch1_freshsales_api",
@@ -32,8 +32,8 @@
     "source_category": "Official Vendor Info",
     "source_permission_status": "approved_manual_only",
     "exact_source_url": "https://developer.freshsales.io/api/",
-    "accessed_on": "2026-11-12",
-    "notes": "Official REST API documentation for Freshsales Suite."
+    "accessed_on": "2026-12-14",
+    "notes": "Official REST API and webhook documentation for Freshsales Suite."
   },
   {
     "source_id": "src_batch1_freshworks_terms",
@@ -41,8 +41,8 @@
     "source_category": "Official Vendor Info",
     "source_permission_status": "approved_manual_only",
     "exact_source_url": "https://www.freshworks.com/terms/",
-    "accessed_on": "2026-11-12",
-    "notes": "Freshworks Terms of Service documenting corporate entities, governing law, and user restrictions."
+    "accessed_on": "2026-12-14",
+    "notes": "Freshworks Terms of Service documenting corporate entities, regional India GST compliance, and user restrictions."
   },
   {
     "source_id": "src_batch1_clay_corporate",
@@ -50,7 +50,7 @@
     "source_category": "Official Vendor Info",
     "source_permission_status": "approved_manual_only",
     "exact_source_url": "https://www.clay.com/",
-    "accessed_on": "2026-11-12",
+    "accessed_on": "2026-12-14",
     "notes": "Official Clay homepage describing waterfall enrichment and data orchestration."
   },
   {
@@ -59,8 +59,8 @@
     "source_category": "Official Vendor Info",
     "source_permission_status": "approved_manual_only",
     "exact_source_url": "https://www.clay.com/pricing",
-    "accessed_on": "2026-11-12",
-    "notes": "Official pricing page showing self-serve plans (Free, Starter, Explorer, Pro, Enterprise)."
+    "accessed_on": "2026-12-14",
+    "notes": "Official Clay pricing page documenting dual-meter Actions + Data Credits plans (Free, Launch, Growth, Enterprise) with unlimited workspace seats."
   },
   {
     "source_id": "src_batch1_clay_faq_pricing",
@@ -68,8 +68,8 @@
     "source_category": "Official Vendor Info",
     "source_permission_status": "approved_manual_only",
     "exact_source_url": "https://www.clay.com/faq/how-much-does-it-cost",
-    "accessed_on": "2026-11-12",
-    "notes": "Official FAQ documenting Launch and Growth plans, Actions vs Data Credits pricing."
+    "accessed_on": "2026-12-14",
+    "notes": "Official FAQ documenting Launch ($185/mo monthly, ~$167/mo annual) and Growth ($495/mo monthly, ~$446/mo annual), plus Actions vs Data Credits 2x rollover policy."
   },
   {
     "source_id": "src_batch1_clay_faq_features",
@@ -77,8 +77,17 @@
     "source_category": "Official Vendor Info",
     "source_permission_status": "approved_manual_only",
     "exact_source_url": "https://www.clay.com/faq/what-features-are-included-in-the-new-plans-how-do-i-pick-the-right-plan",
-    "accessed_on": "2026-11-12",
-    "notes": "Official FAQ explaining Launch and Growth allowances, Actions vs Data Credits mechanics."
+    "accessed_on": "2026-12-14",
+    "notes": "Official FAQ explaining Launch and Growth feature gating (phone enrichments, signals, CRM auto-sync, HTTP API, webhooks)."
+  },
+  {
+    "source_id": "src_batch1_clay_docs",
+    "hostname": "docs.clay.com",
+    "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
+    "exact_source_url": "https://docs.clay.com",
+    "accessed_on": "2026-12-14",
+    "notes": "Official Clay product documentation portal covering HubSpot, Salesforce SOQL, Smartlead, Monitor webhook ingestion, and HTTP API actions."
   },
   {
     "source_id": "src_batch1_clay_developers",
@@ -86,8 +95,8 @@
     "source_category": "Official Vendor Info",
     "source_permission_status": "approved_manual_only",
     "exact_source_url": "https://developers.clay.com",
-    "accessed_on": "2026-11-12",
-    "notes": "Developer documentation for Clay REST API, CLI, and custom provider integrations."
+    "accessed_on": "2026-12-14",
+    "notes": "Developer documentation for Clay REST API, CLI webhooks (X-Clay-Signature), and custom provider integrations."
   },
   {
     "source_id": "src_batch1_clay_terms",
@@ -149,8 +158,8 @@
     "source_category": "Official Vendor Info",
     "source_permission_status": "approved_manual_only",
     "exact_source_url": "https://www.pabbly.com/",
-    "accessed_on": "2026-11-12",
-    "notes": "Official Pabbly group homepage and corporate presence."
+    "accessed_on": "2026-12-14",
+    "notes": "Official Pabbly group homepage and corporate presence (Pabbly Connect, Pabbly Hook, Pabbly Subscription Billing)."
   },
   {
     "source_id": "src_batch1_pabbly_product",
@@ -158,8 +167,8 @@
     "source_category": "Official Vendor Info",
     "source_permission_status": "approved_manual_only",
     "exact_source_url": "https://www.pabbly.com/connect/",
-    "accessed_on": "2026-11-12",
-    "notes": "Canonical Pabbly Connect product page detailing workflow triggers, routers, and internal free tasks."
+    "accessed_on": "2026-12-14",
+    "notes": "Canonical Pabbly Connect product page detailing workflow triggers, webhooks, outbound API by Pabbly REST action module, and free internal tasks."
   },
   {
     "source_id": "src_batch1_pabbly_pricing",
@@ -167,8 +176,8 @@
     "source_category": "Official Vendor Info",
     "source_permission_status": "approved_manual_only",
     "exact_source_url": "https://www.pabbly.com/connect/pricing/",
-    "accessed_on": "2026-11-12",
-    "notes": "Pabbly Connect pricing tiers (Free, Standard, Pro, Ultimate) and non-debiting internal task policy."
+    "accessed_on": "2026-12-14",
+    "notes": "Pabbly Connect pricing tiers (USD base engine + localized INR checkout/GST additions; Free, Standard, Pro, Ultimate) and Form 16A TDS policy."
   },
   {
     "source_id": "src_batch1_pabbly_docs",
@@ -176,8 +185,8 @@
     "source_category": "Official Vendor Info",
     "source_permission_status": "approved_manual_only",
     "exact_source_url": "https://docs.pabbly.com",
-    "accessed_on": "2026-11-12",
-    "notes": "Documentation portal guiding webhook configuration and custom application integrations."
+    "accessed_on": "2026-12-14",
+    "notes": "Documentation portal covering Pabbly Connect webhooks, API by Pabbly action module, and companion Pabbly Hook API (hook.pabbly.com/api/v1)."
   },
   {
     "source_id": "src_batch1_pabbly_terms",
@@ -185,8 +194,8 @@
     "source_category": "Official Vendor Info",
     "source_permission_status": "approved_manual_only",
     "exact_source_url": "https://www.pabbly.com/terms-conditions/",
-    "accessed_on": "2026-11-12",
-    "notes": "Terms of Service documenting Indian and US operating entities (Magnet Brains Software Technology Pvt. Ltd. and MagnetBrains LLC)."
+    "accessed_on": "2026-12-14",
+    "notes": "Terms of Service documenting Indian and US operating entities (Magnet Brains Software Technology Pvt. Ltd. and MagnetBrains LLC), GST invoicing, and TDS policy."
   },
   {
     "source_id": "src_batch1_mixpanel_corporate",
@@ -203,8 +212,8 @@
     "source_category": "Official Vendor Info",
     "source_permission_status": "approved_manual_only",
     "exact_source_url": "https://mixpanel.com/pricing/",
-    "accessed_on": "2026-11-12",
-    "notes": "Mixpanel pricing overview detailing Free plan (1M events/mo) and Growth event-volume slider."
+    "accessed_on": "2026-12-14",
+    "notes": "Mixpanel pricing overview detailing Free plan (1M events/mo) and Growth usage scaling (first 1M events/mo free, ~$0.28/1k incremental events)."
   },
   {
     "source_id": "src_batch1_mixpanel_docs",
@@ -212,8 +221,8 @@
     "source_category": "Official Vendor Info",
     "source_permission_status": "approved_manual_only",
     "exact_source_url": "https://docs.mixpanel.com",
-    "accessed_on": "2026-11-12",
-    "notes": "Official technical documentation for Ingestion, Query, and Raw Data Export APIs."
+    "accessed_on": "2026-12-14",
+    "notes": "Official technical documentation for Ingestion, Query, Raw Data Export APIs (including India residency endpoints), Slack, and Data Pipelines for Snowflake."
   },
   {
     "source_id": "src_batch1_mixpanel_terms",

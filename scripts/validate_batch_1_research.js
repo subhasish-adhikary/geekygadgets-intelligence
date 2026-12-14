@@ -471,7 +471,6 @@ function validateDataset(researchDir = defaultResearchDir, sourceRegisterPath = 
       );
     }
 
-    // Check 5: tax_treatment must be Unknown unless supported by explicit tax evidence
     if (plan.tax_treatment !== 'Unknown') {
       const taxEvd = factEvidence.find(
         e => e.entity_id === plan.pricing_id && (e.claim_type === 'regional_billing' || e.claim_value.toLowerCase().includes('tax') || e.claim_value.toLowerCase().includes('gst'))
@@ -480,6 +479,12 @@ function validateDataset(researchDir = defaultResearchDir, sourceRegisterPath = 
         taxEvd !== undefined,
         `tax_treatment in ${plan.pricing_id} is '${plan.tax_treatment}' but lacks explicit supporting tax evidence`
       );
+      if (plan.tax_treatment === 'GST Documented / Added at Checkout') {
+        assert(
+          ['prod_freshsales', 'prod_pabbly_connect'].includes(plan.product_id),
+          `Unsupported GST tax treatment on ${plan.pricing_id}`
+        );
+      }
     }
 
     // Check 1 & Check 2 & Check 3: Deterministic Price Matching
@@ -504,21 +509,23 @@ function validateDataset(researchDir = defaultResearchDir, sourceRegisterPath = 
       assert(plan.billing_interval !== null, `Publicly listed plan ${plan.pricing_id} must define billing_interval`);
 
       if (planEvd && typeof plan.listed_price === 'number') {
-        // Compare structured listed_price with claim_value deterministically
+        // Compare structured listed_price with claim_value deterministically across supported currencies
+        const currencySym = plan.currency === 'INR' ? '₹' : plan.currency === 'EUR' ? '€' : '$';
         const priceStr = plan.listed_price.toFixed(2);
         const altPriceStr = String(plan.listed_price);
         assert(
-          planEvd.claim_value.includes(`$${priceStr}`) || planEvd.claim_value.includes(`$${altPriceStr}`),
-          `Price mismatch: Plan ${plan.pricing_id} listed_price ($${plan.listed_price}) is not reflected in evidence claim_value: "${planEvd.claim_value}"`
+          planEvd.claim_value.includes(`${currencySym}${priceStr}`) || planEvd.claim_value.includes(`${currencySym}${altPriceStr}`),
+          `Price mismatch: Plan ${plan.pricing_id} listed_price (${currencySym}${plan.listed_price}) is not reflected in evidence claim_value: "${planEvd.claim_value}"`
         );
 
-        // Extract dollar price from evidence claim_value to verify exact reverse alignment
-        const dollarMatch = planEvd.claim_value.match(/\$([0-9]+(?:\.[0-9]+)?)/);
-        if (dollarMatch) {
-          const evdPrice = parseFloat(dollarMatch[1]);
+        // Extract currency price from evidence claim_value to verify exact reverse alignment
+        const priceRegex = new RegExp(`\\${currencySym}([0-9]+(?:\\.[0-9]+)?)`);
+        const priceMatch = planEvd.claim_value.match(priceRegex);
+        if (priceMatch) {
+          const evdPrice = parseFloat(priceMatch[1]);
           assert(
             Math.abs(evdPrice - plan.listed_price) < 0.001,
-            `Price claim mismatch: Evidence ${planEvd.evidence_id} claims $${evdPrice} but plan ${plan.pricing_id} listed_price is $${plan.listed_price}`
+            `Price claim mismatch: Evidence ${planEvd.evidence_id} claims ${currencySym}${evdPrice} but plan ${plan.pricing_id} listed_price is ${currencySym}${plan.listed_price}`
           );
         }
       }
@@ -642,8 +649,39 @@ function validateDataset(researchDir = defaultResearchDir, sourceRegisterPath = 
     assert(evidenceIds.has(ind.evidence_reference), `Unresolved primary evidence_reference in india_suitability for ${ind.product_id}: ${ind.evidence_reference}`);
   });
 
-  // 15. Cross-Entity Evidence Integrity
+  // 15. Cross-Entity Evidence Integrity & P1 Hygiene Invariants
+  const validProductStatuses = new Set(['Active', 'Discontinued', 'Archived']);
+  const validReviewerStatuses = new Set(['Verified against source', 'Partially supported', 'Unsupported', 'Unable to verify']);
+  const validEvidenceTypes = new Set(['Verbatim', 'Source-grounded paraphrase']);
+  const validIntegrationTriggerModels = new Set(['Event', 'Polling', 'Scheduled', 'Manual', 'Mixed', 'Unknown']);
+
+  products.forEach(prod => {
+    assert(
+      typeof prod.product_status === 'string' && validProductStatuses.has(prod.product_status),
+      `Product ${prod.product_id} has missing or invalid product_status: '${prod.product_status}'`
+    );
+  });
+
+  integrations.forEach(intg => {
+    assert(
+      typeof intg.trigger_model === 'string' && validIntegrationTriggerModels.has(intg.trigger_model) && intg.trigger_model !== 'Unknown',
+      `Batch 1 integration ${intg.integration_id} must define a concrete non-Unknown trigger_model, got '${intg.trigger_model}'`
+    );
+    assert(
+      typeof intg.API_documentation_url === 'string' && /^https?:\/\/.+/.test(intg.API_documentation_url),
+      `Batch 1 verified integration ${intg.integration_id} must define a canonical API_documentation_url, got '${intg.API_documentation_url}'`
+    );
+  });
+
   factEvidence.forEach(evd => {
+    assert(
+      typeof evd.reviewer_status === 'string' && validReviewerStatuses.has(evd.reviewer_status),
+      `Evidence ${evd.evidence_id} has missing or invalid reviewer_status: '${evd.reviewer_status}'`
+    );
+    assert(
+      typeof evd.evidence_type === 'string' && validEvidenceTypes.has(evd.evidence_type),
+      `Evidence ${evd.evidence_id} has missing or invalid evidence_type: '${evd.evidence_type}'`
+    );
     if (evd.entity_type === 'Vendor') {
       assert(vendorIds.has(evd.entity_id), `fact_evidence ${evd.evidence_id} references non-existent vendor_id: ${evd.entity_id}`);
     } else if (evd.entity_type === 'Product') {

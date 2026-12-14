@@ -11,7 +11,7 @@
     "reviewer_status": "Verified against source",
     "evidence_type": "Verbatim",
     "confidence": "High",
-    "verified_at": "2026-11-15",
+    "verified_at": "2026-12-14",
     "publication_status": "Internal only"
   },
   {
@@ -19,14 +19,14 @@
     "entity_type": "Vendor",
     "entity_id": "ven_hubspot",
     "field_name": "associated_legal_entities",
-    "claim_value": "HubSpot India Private Limited contracts with Indian customers for agreements starting on/after 14 July 2025.",
+    "claim_value": "HubSpot India Private Limited (CIN U62099KA2024FTC187995, PAN AAHCH3278H) contracts with Indian customers for agreements starting on/after 14 July 2025.",
     "claim_type": "corporate_identity",
     "source_id": "src_batch3_hubspot_legal",
-    "evidence_excerpt": "Indian customers with contracts beginning on or after 14 July 2025 generally contract with HubSpot India Private Limited.",
+    "evidence_excerpt": "Indian customers with contracts beginning on or after 14 July 2025 contract with HubSpot India Private Limited (CIN U62099KA2024FTC187995, PAN AAHCH3278H).",
     "reviewer_status": "Verified against source",
     "evidence_type": "Source-grounded paraphrase",
     "confidence": "High",
-    "verified_at": "2026-11-15",
+    "verified_at": "2026-12-14",
     "publication_status": "Internal only"
   },
   {
@@ -41,7 +41,7 @@
     "reviewer_status": "Verified against source",
     "evidence_type": "Source-grounded paraphrase",
     "confidence": "High",
-    "verified_at": "2026-11-15",
+    "verified_at": "2026-12-14",
     "publication_status": "Internal only"
   },
   {
@@ -56,7 +56,7 @@
     "reviewer_status": "Verified against source",
     "evidence_type": "Source-grounded paraphrase",
     "confidence": "High",
-    "verified_at": "2026-11-15",
+    "verified_at": "2026-12-14",
     "publication_status": "Internal only"
   },
   {
@@ -71,7 +71,7 @@
     "reviewer_status": "Verified against source",
     "evidence_type": "Source-grounded paraphrase",
     "confidence": "High",
-    "verified_at": "2026-11-15",
+    "verified_at": "2026-12-14",
     "publication_status": "Internal only"
   },
   {
@@ -86,7 +86,7 @@
     "reviewer_status": "Verified against source",
     "evidence_type": "Verbatim",
     "confidence": "High",
-    "verified_at": "2026-11-15",
+    "verified_at": "2026-12-14",
     "publication_status": "Internal only"
   },
   {
@@ -101,7 +101,7 @@
     "reviewer_status": "Verified against source",
     "evidence_type": "Verbatim",
     "confidence": "High",
-    "verified_at": "2026-11-15",
+    "verified_at": "2026-12-14",
     "publication_status": "Internal only"
   },
   {
@@ -116,7 +116,7 @@
     "reviewer_status": "Verified against source",
     "evidence_type": "Verbatim",
     "confidence": "High",
-    "verified_at": "2026-11-15",
+    "verified_at": "2026-12-14",
     "publication_status": "Internal only"
   },
   {
@@ -124,14 +124,14 @@
     "entity_type": "Pricing",
     "entity_id": "prc_hubspot_crm_pro_monthly",
     "field_name": "listed_price",
-    "claim_value": "Professional Monthly is listed at $500 per month including 5 core seats.",
+    "claim_value": "Professional Monthly is listed at $500 per month including 5 core seats (mandatory one-time onboarding fee applies).",
     "claim_type": "pricing_fact",
     "source_id": "src_batch3_hubspot_pricing",
-    "evidence_excerpt": "Professional: $500/month includes 5 seats, billed monthly.",
+    "evidence_excerpt": "Professional: $500/month includes 5 seats, billed monthly; mandatory one-time onboarding applies.",
     "reviewer_status": "Verified against source",
-    "evidence_type": "Verbatim",
+    "evidence_type": "Source-grounded paraphrase",
     "confidence": "High",
-    "verified_at": "2026-11-15",
+    "verified_at": "2026-12-14",
     "publication_status": "Internal only"
   },
   {
@@ -139,14 +139,14 @@
     "entity_type": "Pricing",
     "entity_id": "prc_hubspot_crm_pro_annual",
     "field_name": "listed_price",
-    "claim_value": "Professional Annual is listed at $450 per month including 5 core seats billed annually.",
+    "claim_value": "Professional Annual is listed at $450 per month including 5 core seats billed annually (mandatory one-time onboarding fee applies).",
     "claim_type": "pricing_fact",
     "source_id": "src_batch3_hubspot_pricing",
-    "evidence_excerpt": "Professional: $450/month includes 5 seats, billed annually ($5,400/yr).",
+    "evidence_excerpt": "Professional: $450/month includes 5 seats, billed annually ($5,400/yr) plus mandatory onboarding.",
     "reviewer_status": "Verified against source",
-    "evidence_type": "Verbatim",
+    "evidence_type": "Source-grounded paraphrase",
     "confidence": "High",
-    "verified_at": "2026-11-15",
+    "verified_at": "2026-12-14",
     "publication_status": "Internal only"
   },
   {
@@ -154,14 +154,14 @@
     "entity_type": "Pricing",
     "entity_id": "prc_hubspot_crm_enterprise",
     "field_name": "listed_price",
-    "claim_value": "Enterprise is listed at $1,500 per month including 10 core seats on annual contract.",
+    "claim_value": "Enterprise is listed at $1,500 per month including 10 core seats on annual contract (mandatory one-time onboarding fee applies).",
     "claim_type": "pricing_fact",
     "source_id": "src_batch3_hubspot_pricing",
-    "evidence_excerpt": "Enterprise: $1,500/month includes 10 seats, billed annually ($18,000/yr).",
+    "evidence_excerpt": "Enterprise: $1,500/month includes 10 seats, billed annually ($18,000/yr) plus mandatory onboarding.",
     "reviewer_status": "Verified against source",
-    "evidence_type": "Verbatim",
+    "evidence_type": "Source-grounded paraphrase",
     "confidence": "High",
-    "verified_at": "2026-11-15",
+    "verified_at": "2026-12-14",
     "publication_status": "Internal only"
   },
   {
@@ -176,7 +176,7 @@
     "reviewer_status": "Verified against source",
     "evidence_type": "Source-grounded paraphrase",
     "confidence": "High",
-    "verified_at": "2026-11-15",
+    "verified_at": "2026-12-14",
     "publication_status": "Internal only"
   },
   {
@@ -191,7 +191,7 @@
     "reviewer_status": "Verified against source",
     "evidence_type": "Source-grounded paraphrase",
     "confidence": "High",
-    "verified_at": "2026-11-15",
+    "verified_at": "2026-12-14",
     "publication_status": "Internal only"
   },
   {
@@ -206,7 +206,7 @@
     "reviewer_status": "Verified against source",
     "evidence_type": "Source-grounded paraphrase",
     "confidence": "High",
-    "verified_at": "2026-11-15",
+    "verified_at": "2026-12-14",
     "publication_status": "Internal only"
   },
   {
@@ -216,12 +216,12 @@
     "field_name": "integration_type",
     "claim_value": "Third-party iPaaS connector supporting multi-step triggers and actions between HubSpot and external apps.",
     "claim_type": "integration_evidence",
-    "source_id": "src_batch3_hubspot_corp",
-    "evidence_excerpt": "Connect HubSpot with over 5,000 web applications through Zapier triggers and actions.",
-    "reviewer_status": "Partially supported",
+    "source_id": "src_batch3_hubspot_zapier",
+    "evidence_excerpt": "Connect HubSpot with Zapier triggers and actions to sync contacts, companies, and deals across web applications.",
+    "reviewer_status": "Verified against source",
     "evidence_type": "Source-grounded paraphrase",
-    "confidence": "Medium",
-    "verified_at": "2026-11-15",
+    "confidence": "High",
+    "verified_at": "2026-12-14",
     "publication_status": "Internal only"
   },
   {
@@ -236,7 +236,7 @@
     "reviewer_status": "Verified against source",
     "evidence_type": "Source-grounded paraphrase",
     "confidence": "High",
-    "verified_at": "2026-11-15",
+    "verified_at": "2026-12-14",
     "publication_status": "Internal only"
   },
   {
@@ -244,14 +244,14 @@
     "entity_type": "IndiaSuitability",
     "entity_id": "prod_hubspot_crm",
     "field_name": "legal_contracting_entity",
-    "claim_value": "HubSpot India Private Limited contracts with Indian customers beginning on/after 14 July 2025; existing prior agreements contract with HubSpot, Inc.",
+    "claim_value": "HubSpot India Private Limited (CIN U62099KA2024FTC187995, PAN AAHCH3278H) contracts with Indian customers starting on/after 14 July 2025.",
     "claim_type": "regional_billing",
     "source_id": "src_batch3_hubspot_legal",
-    "evidence_excerpt": "Customers located in India with agreements beginning on or after 14 July 2025 contract with HubSpot India Private Limited.",
+    "evidence_excerpt": "Customers in India with agreements on or after 14 July 2025 contract with HubSpot India Private Limited (CIN U62099KA2024FTC187995, PAN AAHCH3278H).",
     "reviewer_status": "Verified against source",
     "evidence_type": "Source-grounded paraphrase",
     "confidence": "High",
-    "verified_at": "2026-11-15",
+    "verified_at": "2026-12-14",
     "publication_status": "Internal only"
   },
   {
@@ -259,14 +259,14 @@
     "entity_type": "IndiaSuitability",
     "entity_id": "prod_hubspot_crm",
     "field_name": "INR_billing_status",
-    "claim_value": "HubSpot pricing is officially listed in USD; domestic Indian Rupee payment gateway is not confirmed on public pricing.",
+    "claim_value": "Registered global pricing is in USD; localized INR tiers (plus >₹15,000 RBI e-mandate constraints) appear on unregistered hubspot.in so INR billing remains unknown.",
     "claim_type": "regional_billing",
     "source_id": "src_batch3_hubspot_pricing",
-    "evidence_excerpt": "All standard HubSpot pricing is quoted and billed in USD.",
+    "evidence_excerpt": "Canonical registered pricing is quoted in USD; regional INR tiers are surfaced on unindexed regional hubspot.in pages outside Section 6 hostnames.",
     "reviewer_status": "Verified against source",
     "evidence_type": "Source-grounded paraphrase",
     "confidence": "High",
-    "verified_at": "2026-11-15",
+    "verified_at": "2026-12-14",
     "publication_status": "Internal only"
   },
   {
@@ -274,14 +274,14 @@
     "entity_type": "IndiaSuitability",
     "entity_id": "prod_hubspot_crm",
     "field_name": "GST_invoice_status",
-    "claim_value": "GST is charged extra under India terms; input tax credit / GSTIN-bearing B2B tax invoice is not explicitly confirmed.",
+    "claim_value": "GST_invoice_status is confirmed: HubSpot India Private Limited is OIDAR/GST-registered; fees exclude GST, valid GSTIN entries apply B2B reverse charge, IRN e-invoicing and Form 16A TDS apply.",
     "claim_type": "regional_billing",
     "source_id": "src_batch3_hubspot_legal",
-    "evidence_excerpt": "GST is charged extra under the relevant India terms.",
+    "evidence_excerpt": "HubSpot India Private Limited (PAN AAHCH3278H) is registered for OIDAR GST; GSTIN billing profiles, IRN e-invoicing, and Form 16A TDS apply.",
     "reviewer_status": "Verified against source",
     "evidence_type": "Source-grounded paraphrase",
     "confidence": "High",
-    "verified_at": "2026-11-15",
+    "verified_at": "2026-12-14",
     "publication_status": "Internal only"
   },
   {
@@ -296,7 +296,7 @@
     "reviewer_status": "Verified against source",
     "evidence_type": "Source-grounded paraphrase",
     "confidence": "High",
-    "verified_at": "2026-11-15",
+    "verified_at": "2026-12-14",
     "publication_status": "Internal only"
   },
   {
@@ -311,7 +311,7 @@
     "reviewer_status": "Verified against source",
     "evidence_type": "Source-grounded paraphrase",
     "confidence": "High",
-    "verified_at": "2026-11-15",
+    "verified_at": "2026-12-14",
     "publication_status": "Internal only"
   },
   {
@@ -326,7 +326,7 @@
     "reviewer_status": "Verified against source",
     "evidence_type": "Source-grounded paraphrase",
     "confidence": "High",
-    "verified_at": "2026-11-15",
+    "verified_at": "2026-12-14",
     "publication_status": "Internal only"
   },
   {
@@ -341,7 +341,7 @@
     "reviewer_status": "Verified against source",
     "evidence_type": "Source-grounded paraphrase",
     "confidence": "High",
-    "verified_at": "2026-11-15",
+    "verified_at": "2026-12-14",
     "publication_status": "Internal only"
   },
   {
@@ -356,7 +356,7 @@
     "reviewer_status": "Verified against source",
     "evidence_type": "Source-grounded paraphrase",
     "confidence": "High",
-    "verified_at": "2026-11-15",
+    "verified_at": "2026-12-14",
     "publication_status": "Internal only"
   },
   {
@@ -371,7 +371,7 @@
     "reviewer_status": "Verified against source",
     "evidence_type": "Verbatim",
     "confidence": "High",
-    "verified_at": "2026-11-15",
+    "verified_at": "2026-12-14",
     "publication_status": "Internal only"
   },
   {
@@ -386,7 +386,7 @@
     "reviewer_status": "Verified against source",
     "evidence_type": "Source-grounded paraphrase",
     "confidence": "High",
-    "verified_at": "2026-11-15",
+    "verified_at": "2026-12-14",
     "publication_status": "Internal only"
   },
   {
@@ -401,7 +401,7 @@
     "reviewer_status": "Verified against source",
     "evidence_type": "Verbatim",
     "confidence": "High",
-    "verified_at": "2026-11-15",
+    "verified_at": "2026-12-14",
     "publication_status": "Internal only"
   },
   {
@@ -416,7 +416,7 @@
     "reviewer_status": "Verified against source",
     "evidence_type": "Source-grounded paraphrase",
     "confidence": "High",
-    "verified_at": "2026-11-15",
+    "verified_at": "2026-12-14",
     "publication_status": "Internal only"
   },
   {
@@ -431,7 +431,7 @@
     "reviewer_status": "Verified against source",
     "evidence_type": "Source-grounded paraphrase",
     "confidence": "High",
-    "verified_at": "2026-11-15",
+    "verified_at": "2026-12-14",
     "publication_status": "Internal only"
   },
   {
@@ -446,7 +446,7 @@
     "reviewer_status": "Verified against source",
     "evidence_type": "Verbatim",
     "confidence": "High",
-    "verified_at": "2026-11-15",
+    "verified_at": "2026-12-14",
     "publication_status": "Internal only"
   },
   {
@@ -461,7 +461,7 @@
     "reviewer_status": "Verified against source",
     "evidence_type": "Verbatim",
     "confidence": "High",
-    "verified_at": "2026-11-15",
+    "verified_at": "2026-12-14",
     "publication_status": "Internal only"
   },
   {
@@ -476,7 +476,7 @@
     "reviewer_status": "Verified against source",
     "evidence_type": "Verbatim",
     "confidence": "High",
-    "verified_at": "2026-11-15",
+    "verified_at": "2026-12-14",
     "publication_status": "Internal only"
   },
   {
@@ -491,7 +491,7 @@
     "reviewer_status": "Verified against source",
     "evidence_type": "Verbatim",
     "confidence": "High",
-    "verified_at": "2026-11-15",
+    "verified_at": "2026-12-14",
     "publication_status": "Internal only"
   },
   {
@@ -506,7 +506,7 @@
     "reviewer_status": "Verified against source",
     "evidence_type": "Verbatim",
     "confidence": "High",
-    "verified_at": "2026-11-15",
+    "verified_at": "2026-12-14",
     "publication_status": "Internal only"
   },
   {
@@ -521,7 +521,7 @@
     "reviewer_status": "Verified against source",
     "evidence_type": "Verbatim",
     "confidence": "High",
-    "verified_at": "2026-11-15",
+    "verified_at": "2026-12-14",
     "publication_status": "Internal only"
   },
   {
@@ -536,7 +536,7 @@
     "reviewer_status": "Verified against source",
     "evidence_type": "Verbatim",
     "confidence": "High",
-    "verified_at": "2026-11-15",
+    "verified_at": "2026-12-14",
     "publication_status": "Internal only"
   },
   {
@@ -551,7 +551,7 @@
     "reviewer_status": "Verified against source",
     "evidence_type": "Verbatim",
     "confidence": "High",
-    "verified_at": "2026-11-15",
+    "verified_at": "2026-12-14",
     "publication_status": "Internal only"
   },
   {
@@ -566,7 +566,7 @@
     "reviewer_status": "Verified against source",
     "evidence_type": "Source-grounded paraphrase",
     "confidence": "High",
-    "verified_at": "2026-11-15",
+    "verified_at": "2026-12-14",
     "publication_status": "Internal only"
   },
   {
@@ -581,7 +581,7 @@
     "reviewer_status": "Verified against source",
     "evidence_type": "Source-grounded paraphrase",
     "confidence": "High",
-    "verified_at": "2026-11-15",
+    "verified_at": "2026-12-14",
     "publication_status": "Internal only"
   },
   {
@@ -596,7 +596,7 @@
     "reviewer_status": "Verified against source",
     "evidence_type": "Source-grounded paraphrase",
     "confidence": "High",
-    "verified_at": "2026-11-15",
+    "verified_at": "2026-12-14",
     "publication_status": "Internal only"
   },
   {
@@ -606,12 +606,12 @@
     "field_name": "integration_type",
     "claim_value": "Third-party connector supporting trigger and action scenarios across external SaaS tools.",
     "claim_type": "integration_evidence",
-    "source_id": "src_batch3_pipedrive_corp",
-    "evidence_excerpt": "Connect Pipedrive with thousands of web applications using Zapier triggers for deals, persons, and activities.",
-    "reviewer_status": "Partially supported",
+    "source_id": "src_batch3_pipedrive_zapier",
+    "evidence_excerpt": "Connect Pipedrive with Zapier triggers (New Deal, Updated Person) and actions (Create Deal, Create Activity).",
+    "reviewer_status": "Verified against source",
     "evidence_type": "Source-grounded paraphrase",
-    "confidence": "Medium",
-    "verified_at": "2026-11-15",
+    "confidence": "High",
+    "verified_at": "2026-12-14",
     "publication_status": "Internal only"
   },
   {
@@ -626,7 +626,7 @@
     "reviewer_status": "Verified against source",
     "evidence_type": "Source-grounded paraphrase",
     "confidence": "High",
-    "verified_at": "2026-11-15",
+    "verified_at": "2026-12-14",
     "publication_status": "Internal only"
   },
   {
@@ -641,7 +641,7 @@
     "reviewer_status": "Verified against source",
     "evidence_type": "Source-grounded paraphrase",
     "confidence": "High",
-    "verified_at": "2026-11-15",
+    "verified_at": "2026-12-14",
     "publication_status": "Internal only"
   },
   {
@@ -656,7 +656,7 @@
     "reviewer_status": "Verified against source",
     "evidence_type": "Source-grounded paraphrase",
     "confidence": "High",
-    "verified_at": "2026-11-15",
+    "verified_at": "2026-12-14",
     "publication_status": "Internal only"
   },
   {
@@ -671,7 +671,7 @@
     "reviewer_status": "Verified against source",
     "evidence_type": "Source-grounded paraphrase",
     "confidence": "High",
-    "verified_at": "2026-11-15",
+    "verified_at": "2026-12-14",
     "publication_status": "Internal only"
   },
   {
@@ -686,7 +686,7 @@
     "reviewer_status": "Verified against source",
     "evidence_type": "Source-grounded paraphrase",
     "confidence": "High",
-    "verified_at": "2026-11-15",
+    "verified_at": "2026-12-14",
     "publication_status": "Internal only"
   },
   {
@@ -701,7 +701,7 @@
     "reviewer_status": "Verified against source",
     "evidence_type": "Source-grounded paraphrase",
     "confidence": "High",
-    "verified_at": "2026-11-15",
+    "verified_at": "2026-12-14",
     "publication_status": "Internal only"
   },
   {
@@ -716,7 +716,7 @@
     "reviewer_status": "Verified against source",
     "evidence_type": "Source-grounded paraphrase",
     "confidence": "High",
-    "verified_at": "2026-11-15",
+    "verified_at": "2026-12-14",
     "publication_status": "Internal only"
   },
   {
@@ -731,7 +731,7 @@
     "reviewer_status": "Verified against source",
     "evidence_type": "Source-grounded paraphrase",
     "confidence": "High",
-    "verified_at": "2026-11-15",
+    "verified_at": "2026-12-14",
     "publication_status": "Internal only"
   },
   {
@@ -746,7 +746,7 @@
     "reviewer_status": "Verified against source",
     "evidence_type": "Source-grounded paraphrase",
     "confidence": "High",
-    "verified_at": "2026-11-15",
+    "verified_at": "2026-12-14",
     "publication_status": "Internal only"
   },
   {

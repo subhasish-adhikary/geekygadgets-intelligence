@@ -349,6 +349,26 @@ try {
     /All Batch 1 claims must have publication_status = 'Internal only'/i
   );
 
+  // Scenario 23: Missing reviewer_status in fact_evidence
+  runNegativeTest(
+    23,
+    'Missing reviewer_status in fact_evidence',
+    (data) => {
+      delete data['fact_evidence.json'][0].reviewer_status;
+    },
+    /missing or invalid reviewer_status/i
+  );
+
+  // Scenario 24: Unknown trigger_model in Batch 1 integration
+  runNegativeTest(
+    24,
+    'Unknown trigger_model in Batch 1 integration',
+    (data) => {
+      data['integrations.json'][0].trigger_model = 'Unknown';
+    },
+    /must define a concrete non-Unknown trigger_model/i
+  );
+
 } finally {
   // Clean up temporary directory
   try {
@@ -368,5 +388,5 @@ if (failedTests > 0) {
   process.exit(1);
 }
 
-console.log('\nAll 22 regression tests PASSED successfully!');
+console.log(`\nAll ${passedTests} regression tests PASSED successfully!`);
 process.exit(0);

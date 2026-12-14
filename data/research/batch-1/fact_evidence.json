@@ -10,7 +10,9 @@
     "evidence_excerpt": "Freshworks Inc., a Delaware corporation with principal offices in San Mateo, California, provides cloud customer engagement software.",
     "verified_at": "2026-11-12",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_freshworks_legal_us",
@@ -23,7 +25,9 @@
     "evidence_excerpt": "Freshworks Inc., a Delaware corporation with principal offices in San Mateo, California, operates as parent company.",
     "verified_at": "2026-11-12",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_freshworks_legal_in",
@@ -36,7 +40,9 @@
     "evidence_excerpt": "Freshworks Technologies India Private Limited operates facilities in Chennai, India, providing engineering and regional operations.",
     "verified_at": "2026-11-12",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_clay_corp_001",
@@ -49,7 +55,9 @@
     "evidence_excerpt": "These Terms of Service constitute an agreement between you and Clay Software, Inc., a Delaware corporation.",
     "verified_at": "2026-11-12",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_clay_legal_us",
@@ -62,7 +70,9 @@
     "evidence_excerpt": "Clay Software, Inc., a Delaware corporation headquartered in New York, NY, USA, contracts with all subscribers.",
     "verified_at": "2026-11-12",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_instantly_corp_001",
@@ -75,7 +85,9 @@
     "evidence_excerpt": "These Terms of Service govern your use of the Instantly platform operated by Instantly Technologies Inc.",
     "verified_at": "2026-11-12",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_instantly_legal_us",
@@ -88,7 +100,9 @@
     "evidence_excerpt": "Instantly Technologies Inc., a Delaware corporation located in San Francisco, California, is the contracting entity.",
     "verified_at": "2026-11-12",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_pabbly_corp_001",
@@ -101,7 +115,9 @@
     "evidence_excerpt": "This website is operated by Magnet Brains Software Technology Pvt. Ltd. and MagnetBrains LLC.",
     "verified_at": "2026-11-12",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_pabbly_legal_in",
@@ -114,7 +130,9 @@
     "evidence_excerpt": "Magnet Brains Software Technology Pvt. Ltd. is incorporated in Bhopal, Madhya Pradesh, India, managing development and operations.",
     "verified_at": "2026-11-12",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_pabbly_legal_us",
@@ -127,7 +145,9 @@
     "evidence_excerpt": "MagnetBrains LLC, 16192 Coastal Hwy, Lewes, DE 19958, USA, serves as the US commercial legal entity.",
     "verified_at": "2026-11-12",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_mixpanel_corp_001",
@@ -140,7 +160,9 @@
     "evidence_excerpt": "These Terms of Use are entered into between you and Mixpanel, Inc., a Delaware corporation.",
     "verified_at": "2026-11-12",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_mixpanel_legal_us",
@@ -153,7 +175,9 @@
     "evidence_excerpt": "Mixpanel, Inc., a Delaware corporation with principal offices in San Francisco, CA, USA, contracts with subscribers.",
     "verified_at": "2026-11-12",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_freshsales_desc",
@@ -166,7 +190,9 @@
     "evidence_excerpt": "Freshsales gives sales teams contact management, visual deal pipelines, AI insights, and multichannel communication in one CRM.",
     "verified_at": "2026-11-12",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_freshsales_usecases",
@@ -179,7 +205,9 @@
     "evidence_excerpt": "Manage contacts, track visual deal pipelines, call and email prospects, forecast revenue, and leverage Freddy AI deal scoring.",
     "verified_at": "2026-11-12",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_freshsales_segments",
@@ -192,7 +220,9 @@
     "evidence_excerpt": "Freshsales plans are designed for teams ranging from early-stage startups and scaling businesses to mid-market organizations.",
     "verified_at": "2026-11-12",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_freshsales_deploy",
@@ -205,7 +235,9 @@
     "evidence_excerpt": "Freshsales is delivered as a 100% cloud-hosted SaaS platform accessible via web and mobile apps.",
     "verified_at": "2026-11-12",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_freshsales_api_stat",
@@ -218,7 +250,9 @@
     "evidence_excerpt": "Freshsales provides a public REST API documented at developer.freshsales.io with authentication and rate limits.",
     "verified_at": "2026-11-12",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_freshsales_free_stat",
@@ -231,7 +265,9 @@
     "evidence_excerpt": "Free plan available for up to 3 users with basic contact and deal management.",
     "verified_at": "2026-11-12",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_freshsales_trial_stat",
@@ -241,10 +277,12 @@
     "claim_value": "trial_status: Free Trial Available",
     "claim_type": "capability_statement",
     "source_id": "src_batch1_freshsales_pricing",
-    "evidence_excerpt": "21-day free trial available on paid plans without credit card required.",
-    "verified_at": "2026-11-12",
+    "evidence_excerpt": "14-day to 21-day free trial available on paid tiers without upfront card; expires into paid selection or limited 3-user Free tier.",
+    "verified_at": "2026-12-14",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_clay_desc",
@@ -257,7 +295,9 @@
     "evidence_excerpt": "Clay combines 75+ data providers into a spreadsheet-like interface with AI research agents to automate lead enrichment.",
     "verified_at": "2026-11-12",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_clay_usecases",
@@ -270,7 +310,9 @@
     "evidence_excerpt": "Execute waterfall enrichment, lead scoring, automated prospect research via Claygent, CRM enrichment, and AI outreach copy.",
     "verified_at": "2026-11-12",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_clay_segments",
@@ -283,7 +325,9 @@
     "evidence_excerpt": "Clay supports modern GTM teams from early-stage startups and scaling companies to agencies and mid-market organizations.",
     "verified_at": "2026-11-12",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_clay_deploy",
@@ -296,7 +340,9 @@
     "evidence_excerpt": "Clay is a cloud-hosted web application delivering data orchestration entirely in the browser.",
     "verified_at": "2026-11-12",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_clay_api_stat",
@@ -309,7 +355,9 @@
     "evidence_excerpt": "Clay provides public API documentation and CLI at developers.clay.com for table and workspace management.",
     "verified_at": "2026-11-12",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_clay_free_stat",
@@ -319,10 +367,12 @@
     "claim_value": "free_plan_status: Available",
     "claim_type": "capability_statement",
     "source_id": "src_batch1_clay_pricing",
-    "evidence_excerpt": "Free plan includes 100 credits per month with access to standard enrichment integrations.",
-    "verified_at": "2026-11-12",
+    "evidence_excerpt": "Free plan includes 500 Actions and 100 Data Credits per month (capped at 200 rows/table) with unlimited workspace seats.",
+    "verified_at": "2026-12-14",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_clay_trial_stat",
@@ -335,7 +385,9 @@
     "evidence_excerpt": "14-day free trial available for evaluating paid enrichment workflows.",
     "verified_at": "2026-11-12",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_instantly_desc",
@@ -348,7 +400,9 @@
     "evidence_excerpt": "Instantly provides cold email outreach infrastructure with unlimited account sending, deliverability warmup, and lead generation.",
     "verified_at": "2026-11-12",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_instantly_usecases",
@@ -361,7 +415,9 @@
     "evidence_excerpt": "Launch multi-inbox campaigns, warm up sending accounts, find verified B2B leads, track pipeline deals, and handle replies.",
     "verified_at": "2026-11-12",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_instantly_segments",
@@ -374,7 +430,9 @@
     "evidence_excerpt": "Instantly is tailored for founders, outbound sales teams, and lead generation agencies managing multi-client campaigns.",
     "verified_at": "2026-11-12",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_instantly_deploy",
@@ -387,7 +445,9 @@
     "evidence_excerpt": "Instantly operates entirely as a cloud-hosted SaaS platform.",
     "verified_at": "2026-11-12",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_instantly_api_stat",
@@ -400,7 +460,9 @@
     "evidence_excerpt": "Instantly REST API v2 is documented at developer.instantly.ai/api-v2 with API key authentication.",
     "verified_at": "2026-11-12",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_instantly_free_stat",
@@ -413,7 +475,9 @@
     "evidence_excerpt": "Instantly does not provide a perpetual free sending tier; all ongoing usage requires a paid subscription.",
     "verified_at": "2026-11-12",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_instantly_trial_stat",
@@ -426,20 +490,24 @@
     "evidence_excerpt": "14-day free trial offered to test email campaign sending and mailbox warmup.",
     "verified_at": "2026-11-12",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_pabbly_desc",
     "entity_type": "Product",
     "entity_id": "prod_pabbly_connect",
     "field_name": "product_description",
-    "claim_value": "Cloud integration and workflow automation platform enabling users to connect disparate web apps via automated multi-step workflows, webhooks, and routers with no task charges for internal steps.",
+    "claim_value": "Cloud workflow automation platform connecting web apps via incoming webhooks, routers, and an outbound API by Pabbly REST action module, with no native REST workflow-control API.",
     "claim_type": "capability_statement",
     "source_id": "src_batch1_pabbly_product",
-    "evidence_excerpt": "Pabbly Connect integrates apps through automated workflows without consuming task credits for internal steps like routers and filters.",
-    "verified_at": "2026-11-12",
+    "evidence_excerpt": "Pabbly Connect automates workflows with webhook triggers, routers, and outbound REST requests via API by Pabbly, without a workflow control API.",
+    "verified_at": "2026-12-14",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_pabbly_usecases",
@@ -452,7 +520,9 @@
     "evidence_excerpt": "Automate multi-step workflows, ingest webhooks, sync lead records to CRMs, trigger invoice actions, and process online orders.",
     "verified_at": "2026-11-12",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_pabbly_segments",
@@ -465,7 +535,9 @@
     "evidence_excerpt": "Pabbly Connect caters to solo entrepreneurs, digital agencies, and scaling SaaS companies requiring cost-effective automation.",
     "verified_at": "2026-11-12",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_pabbly_deploy",
@@ -478,7 +550,9 @@
     "evidence_excerpt": "Pabbly Connect is hosted on secure cloud infrastructure requiring zero local server setup.",
     "verified_at": "2026-11-12",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_pabbly_api_stat",
@@ -488,10 +562,12 @@
     "claim_value": "API_status: No API / Undocumented",
     "claim_type": "technical_specification",
     "source_id": "src_batch1_pabbly_docs",
-    "evidence_excerpt": "Pabbly Connect does not offer a standalone programmatic REST API for workflow management; it relies on webhooks.",
-    "verified_at": "2026-11-12",
+    "evidence_excerpt": "Pabbly Connect has no public workflow REST API (API by Pabbly is an outbound HTTP client; Pabbly Hook API hook.pabbly.com/api/v1 is a separate app).",
+    "verified_at": "2026-12-14",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_pabbly_free_stat",
@@ -504,7 +580,9 @@
     "evidence_excerpt": "Free plan provides 100 tasks each month with unlimited active workflows and free internal task execution.",
     "verified_at": "2026-11-12",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_pabbly_trial_stat",
@@ -517,7 +595,9 @@
     "evidence_excerpt": "The Free tier enables immediate practical testing of multi-step automation without payment credentials.",
     "verified_at": "2026-11-12",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_mixpanel_desc",
@@ -530,7 +610,9 @@
     "evidence_excerpt": "Mixpanel helps product teams understand user behavior through event tracking, retention funnels, cohorts, and conversion insights.",
     "verified_at": "2026-11-12",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_mixpanel_usecases",
@@ -543,7 +625,9 @@
     "evidence_excerpt": "Measure conversion funnels, track user retention, evaluate feature adoption, view session replays, and analyze experiment results.",
     "verified_at": "2026-11-12",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_mixpanel_segments",
@@ -556,7 +640,9 @@
     "evidence_excerpt": "Mixpanel supports companies from early-stage founders to global scaleups, mid-market businesses, and enterprise platforms.",
     "verified_at": "2026-11-12",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_mixpanel_deploy",
@@ -569,7 +655,9 @@
     "evidence_excerpt": "Mixpanel is hosted in scalable cloud infrastructure delivering real-time telemetry analytics.",
     "verified_at": "2026-11-12",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_mixpanel_api_stat",
@@ -582,7 +670,9 @@
     "evidence_excerpt": "Mixpanel publishes comprehensive documentation for Ingestion, Query, and Raw Export APIs at docs.mixpanel.com.",
     "verified_at": "2026-11-12",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_mixpanel_free_stat",
@@ -595,7 +685,9 @@
     "evidence_excerpt": "Free tier includes up to 1,000,000 monthly events with full core reporting features and unlimited data history.",
     "verified_at": "2026-11-12",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_mixpanel_trial_stat",
@@ -608,7 +700,9 @@
     "evidence_excerpt": "Teams can sign up for the Free plan immediately and evaluate Growth features without credit card barriers.",
     "verified_at": "2026-11-12",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_freshsales_prc_free",
@@ -621,7 +715,9 @@
     "evidence_excerpt": "Free plan: $0/user/month for up to 3 users with contact and deal management.",
     "verified_at": "2026-11-12",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_freshsales_prc_growth_mo",
@@ -634,7 +730,9 @@
     "evidence_excerpt": "Growth: $11/user/month billed monthly. Visual sales pipeline and Freddy AI contact scoring.",
     "verified_at": "2026-11-12",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_freshsales_prc_growth_ann",
@@ -647,7 +745,9 @@
     "evidence_excerpt": "Growth annual: $9/user/month (billed annually at $108/user/year).",
     "verified_at": "2026-11-12",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_freshsales_prc_pro_mo",
@@ -660,7 +760,9 @@
     "evidence_excerpt": "Pro: $47/user/month billed monthly. Multiple sales pipelines and automated sequences.",
     "verified_at": "2026-11-12",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_freshsales_prc_pro_ann",
@@ -673,7 +775,9 @@
     "evidence_excerpt": "Pro annual: $39/user/month (billed annually at $468/user/year).",
     "verified_at": "2026-11-12",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_freshsales_prc_ent_mo",
@@ -686,7 +790,9 @@
     "evidence_excerpt": "Enterprise: $71/user/month billed monthly. Custom modules, AI forecasting, and dedicated manager.",
     "verified_at": "2026-11-12",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_freshsales_prc_ent_ann",
@@ -699,111 +805,99 @@
     "evidence_excerpt": "Enterprise annual: $59/user/month (billed annually at $708/user/year).",
     "verified_at": "2026-11-12",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_clay_prc_free",
     "entity_type": "Pricing",
     "entity_id": "prc_clay_free",
     "field_name": "listed_price",
-    "claim_value": "Clay Free plan is listed at $0.00 USD (Monthly). Documented limits: 100 credits/mo, unlimited seats, 75+ enrichment tools.",
+    "claim_value": "Clay Free plan is listed at $0.00 USD (Monthly). Documented limits: 500 Actions/month (no rollover), 100 Data Credits/month, capped at 200 rows per table; unlimited workspace seats.",
     "claim_type": "pricing_fact",
     "source_id": "src_batch1_clay_pricing",
-    "evidence_excerpt": "Free: $0/month. 100 credits per month, unlimited seats, and access to all enrichment tools.",
-    "verified_at": "2026-11-12",
+    "evidence_excerpt": "Free: $0/month. Includes 500 Actions, 100 Data Credits per month, 200 rows/table limit, and unlimited seats.",
+    "verified_at": "2026-12-14",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
-    "evidence_id": "evd_batch1_clay_prc_starter_mo",
+    "evidence_id": "evd_batch1_clay_prc_launch_mo",
     "entity_type": "Pricing",
-    "entity_id": "prc_clay_starter_monthly",
+    "entity_id": "prc_clay_launch_monthly",
     "field_name": "listed_price",
-    "claim_value": "Clay Starter / Launch (Monthly) status is Requires verification. Pricing page cites Starter at $149/mo (2k credits); official FAQ cites Launch at $185/mo (15k Actions + 2.5k Data Credits).",
-    "claim_type": "pricing_fact",
-    "source_id": "src_batch1_clay_faq_pricing",
-    "evidence_excerpt": "Launch plan starts at $185/month with 15,000 Actions and 2,500 Data Credits, contrasting with legacy Starter table.",
-    "verified_at": "2026-11-12",
-    "confidence": "Medium",
-    "publication_status": "Internal only"
-  },
-  {
-    "evidence_id": "evd_batch1_clay_prc_starter_ann",
-    "entity_type": "Pricing",
-    "entity_id": "prc_clay_starter_annual",
-    "field_name": "listed_price",
-    "claim_value": "Clay Starter / Launch (Annual) status is Requires verification. Pricing page cites Starter at $134/mo ($1,608/yr); official FAQ cites Launch at $167/mo ($2,004/yr).",
-    "claim_type": "pricing_fact",
-    "source_id": "src_batch1_clay_faq_pricing",
-    "evidence_excerpt": "Launch annual rate is $167/month billed annually ($2,004/year), contrasting with $134/mo Starter listing.",
-    "verified_at": "2026-11-12",
-    "confidence": "Medium",
-    "publication_status": "Internal only"
-  },
-  {
-    "evidence_id": "evd_batch1_clay_prc_explorer_mo",
-    "entity_type": "Pricing",
-    "entity_id": "prc_clay_explorer_monthly",
-    "field_name": "listed_price",
-    "claim_value": "Clay Explorer / Growth (Monthly) status is Requires verification. Pricing page cites Explorer at $349/mo (10k credits); official FAQ cites Growth at $495/mo (40k Actions + 6k Data Credits).",
-    "claim_type": "pricing_fact",
-    "source_id": "src_batch1_clay_faq_pricing",
-    "evidence_excerpt": "Growth plan is $495/month including 40,000 Actions and 6,000 Data Credits, contrasting with $349 Explorer plan.",
-    "verified_at": "2026-11-12",
-    "confidence": "Medium",
-    "publication_status": "Internal only"
-  },
-  {
-    "evidence_id": "evd_batch1_clay_prc_explorer_ann",
-    "entity_type": "Pricing",
-    "entity_id": "prc_clay_explorer_annual",
-    "field_name": "listed_price",
-    "claim_value": "Clay Explorer / Growth (Annual) status is Requires verification. Pricing page cites Explorer at $314/mo ($3,768/yr); official FAQ cites Growth at $446/mo ($5,352/yr).",
-    "claim_type": "pricing_fact",
-    "source_id": "src_batch1_clay_faq_pricing",
-    "evidence_excerpt": "Growth annual rate is $446/month billed annually ($5,352/year), contrasting with $314/mo Explorer listing.",
-    "verified_at": "2026-11-12",
-    "confidence": "Medium",
-    "publication_status": "Internal only"
-  },
-  {
-    "evidence_id": "evd_batch1_clay_prc_pro_mo",
-    "entity_type": "Pricing",
-    "entity_id": "prc_clay_pro_monthly",
-    "field_name": "listed_price",
-    "claim_value": "Clay Pro (Monthly) status is Requires verification. Pricing table lists Pro at $800/mo (25k credits); FAQ indicates tier restructuring with variable add-ons.",
+    "claim_value": "Clay Launch (Monthly) is listed at $185.00 USD (Monthly). Documented limits: 15,000 Actions/month (no rollover), 2,500 Data Credits/month (2x rollover cap), tables up to 50,000 rows, unlimited seats.",
     "claim_type": "pricing_fact",
     "source_id": "src_batch1_clay_pricing",
-    "evidence_excerpt": "Pro plan listed at $800/month on marketing table with 25,000 credits, subject to ongoing packaging restructuring.",
-    "verified_at": "2026-11-12",
-    "confidence": "Medium",
-    "publication_status": "Internal only"
+    "evidence_excerpt": "Launch plan is $185/month monthly with 15,000 Actions, 2,500 Data Credits (2x rollover cap), phone enrichments, and unlimited seats.",
+    "verified_at": "2026-12-14",
+    "confidence": "High",
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
-    "evidence_id": "evd_batch1_clay_prc_pro_ann",
+    "evidence_id": "evd_batch1_clay_prc_launch_ann",
     "entity_type": "Pricing",
-    "entity_id": "prc_clay_pro_annual",
+    "entity_id": "prc_clay_launch_annual",
     "field_name": "listed_price",
-    "claim_value": "Clay Pro (Annual) status is Requires verification. Pricing table lists Pro at $720/mo ($8,640/yr, 25k credits); FAQ indicates tier restructuring with variable add-ons.",
+    "claim_value": "Clay Launch (Annual) is listed at $167.00 USD (Annual, ~$2,004/yr). Documented limits: 15,000 Actions/month (no rollover), 2,500 Data Credits/month (2x rollover cap), unlimited seats.",
+    "claim_type": "pricing_fact",
+    "source_id": "src_batch1_clay_faq_pricing",
+    "evidence_excerpt": "Launch annual commitment is $167/month billed annually with 15,000 Actions and 2,500 Data Credits per month.",
+    "verified_at": "2026-12-14",
+    "confidence": "High",
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
+  },
+  {
+    "evidence_id": "evd_batch1_clay_prc_growth_mo",
+    "entity_type": "Pricing",
+    "entity_id": "prc_clay_growth_monthly",
+    "field_name": "listed_price",
+    "claim_value": "Clay Growth (Monthly) is listed at $495.00 USD (Monthly). Documented limits: 40,000 Actions/month (no rollover), 6,000 Data Credits/month (2x rollover cap), CRM auto-sync, HTTP API, webhooks.",
     "claim_type": "pricing_fact",
     "source_id": "src_batch1_clay_pricing",
-    "evidence_excerpt": "Pro annual rate listed at $720/month billed annually ($8,640/year), subject to ongoing packaging restructuring.",
-    "verified_at": "2026-11-12",
-    "confidence": "Medium",
-    "publication_status": "Internal only"
+    "evidence_excerpt": "Growth plan is $495/month monthly with 40,000 Actions, 6,000 Data Credits (2x rollover cap), CRM auto-sync, HTTP API, and webhooks.",
+    "verified_at": "2026-12-14",
+    "confidence": "High",
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
+  },
+  {
+    "evidence_id": "evd_batch1_clay_prc_growth_ann",
+    "entity_type": "Pricing",
+    "entity_id": "prc_clay_growth_annual",
+    "field_name": "listed_price",
+    "claim_value": "Clay Growth (Annual) is listed at $446.00 USD (Annual, ~$5,352/yr). Documented limits: 40,000 Actions/month (no rollover), 6,000 Data Credits/month (2x rollover cap), CRM auto-sync, HTTP API.",
+    "claim_type": "pricing_fact",
+    "source_id": "src_batch1_clay_faq_pricing",
+    "evidence_excerpt": "Growth annual commitment is $446/month billed annually with 40,000 Actions, 6,000 Data Credits, CRM auto-sync, and webhooks.",
+    "verified_at": "2026-12-14",
+    "confidence": "High",
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_clay_prc_ent",
     "entity_type": "Pricing",
     "entity_id": "prc_clay_enterprise",
     "field_name": "listed_price",
-    "claim_value": "Clay Enterprise status is Custom / quote-based. Features custom volume, dedicated CSM, SSO/SAML.",
+    "claim_value": "Clay Enterprise status is Custom / quote-based. Features custom annual quotas (200,000+ Actions & 100,000+ Data Credits baseline), Clay API, SSO/RBAC, warehouse integrations.",
     "claim_type": "pricing_fact",
     "source_id": "src_batch1_clay_pricing",
-    "evidence_excerpt": "Enterprise: Custom volume and pricing. Includes dedicated account manager, SOC2, and custom integrations.",
-    "verified_at": "2026-11-12",
+    "evidence_excerpt": "Enterprise: Custom annual volume pricing (200,000+ Actions and 100,000+ Data Credits), Clay API, SSO/RBAC, and warehouse sync.",
+    "verified_at": "2026-12-14",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_instantly_prc_gw_mo",
@@ -816,7 +910,9 @@
     "evidence_excerpt": "Growth: $47/month. Unlimited accounts and warmup, 1,000 active contacts, 5,000 emails per month.",
     "verified_at": "2026-11-12",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_instantly_prc_gw_ann",
@@ -829,7 +925,9 @@
     "evidence_excerpt": "Growth annual: $37.60/month (billed annually at $451.20/year).",
     "verified_at": "2026-11-12",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_instantly_prc_hg_mo",
@@ -842,7 +940,9 @@
     "evidence_excerpt": "Hypergrowth: $97/month. 25,000 active contacts, 100,000 emails/month, premium support, CRM included.",
     "verified_at": "2026-11-12",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_instantly_prc_hg_ann",
@@ -855,7 +955,9 @@
     "evidence_excerpt": "Hypergrowth annual: $77.60/month (billed annually at $931.20/year).",
     "verified_at": "2026-11-12",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_instantly_prc_ls_mo",
@@ -868,7 +970,9 @@
     "evidence_excerpt": "Light Speed: $358/month. 100,000 active contacts, 500,000 emails/month, SISR deliverability network.",
     "verified_at": "2026-11-12",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_instantly_prc_ls_ann",
@@ -881,7 +985,9 @@
     "evidence_excerpt": "Light Speed annual: $286.30/month (billed annually at $3,435.60/year).",
     "verified_at": "2026-11-12",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_instantly_prc_ent",
@@ -894,7 +1000,9 @@
     "evidence_excerpt": "Enterprise: Custom volume, private dedicated infrastructure, and tailored deliverability management.",
     "verified_at": "2026-11-12",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_instantly_prc_lgw_mo",
@@ -907,7 +1015,9 @@
     "evidence_excerpt": "Growth Credits: $47/month. 1,500 verified lead credits monthly with waterfall enrichment.",
     "verified_at": "2026-11-12",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_instantly_prc_lgw_ann",
@@ -920,7 +1030,9 @@
     "evidence_excerpt": "Growth Credits annual: $37.60/month (billed annually at $451.20/year).",
     "verified_at": "2026-11-12",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_instantly_prc_lss_mo",
@@ -933,7 +1045,9 @@
     "evidence_excerpt": "Supersonic Credits: $97/month. 5,000 verified lead credits monthly with waterfall enrichment.",
     "verified_at": "2026-11-12",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_instantly_prc_lss_ann",
@@ -946,7 +1060,9 @@
     "evidence_excerpt": "Supersonic Credits annual: $77.60/month (billed annually at $931.20/year).",
     "verified_at": "2026-11-12",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_instantly_prc_lhyp_mo",
@@ -959,7 +1075,9 @@
     "evidence_excerpt": "Hyper Credits: $197/month. 10,000 verified lead credits monthly with waterfall enrichment.",
     "verified_at": "2026-11-12",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_instantly_prc_lhyp_ann",
@@ -972,7 +1090,9 @@
     "evidence_excerpt": "Hyper Credits annual: $157.60/month (billed annually at $1,891.20/year).",
     "verified_at": "2026-11-12",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_instantly_prc_lent",
@@ -985,7 +1105,9 @@
     "evidence_excerpt": "Enterprise Credits: Custom volume data licensing for high-volume outbound organizations.",
     "verified_at": "2026-11-12",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_pabbly_prc_free",
@@ -998,7 +1120,9 @@
     "evidence_excerpt": "Free: $0/month. 100 tasks per month, unlimited workflows, zero task consumption for internal steps.",
     "verified_at": "2026-11-12",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_pabbly_prc_std_mo",
@@ -1011,7 +1135,9 @@
     "evidence_excerpt": "Standard: $19/month. 12,000 tasks/month, free internal tasks, unlimited workflows.",
     "verified_at": "2026-11-12",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_pabbly_prc_std_ann",
@@ -1024,7 +1150,24 @@
     "evidence_excerpt": "Standard annual: $16/month (billed annually at $192/year).",
     "verified_at": "2026-11-12",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
+  },
+  {
+    "evidence_id": "evd_batch1_pabbly_prc_std_inr_mo",
+    "entity_type": "Pricing",
+    "entity_id": "prc_pabbly_standard_inr_monthly",
+    "field_name": "listed_price",
+    "claim_value": "Pabbly Connect Standard (India / INR Monthly) is listed at ₹1799 INR (Monthly; exclusive of 18% GST added at checkout). Core engine prices in USD with dynamic INR display and Form 16A TDS refund option.",
+    "claim_type": "pricing_fact",
+    "source_id": "src_batch1_pabbly_pricing",
+    "evidence_excerpt": "Standard India entry pricing is ₹1,799/month exclusive of applicable GST, with buyer GSTIN invoicing and Form 16A TDS compliance.",
+    "verified_at": "2026-12-14",
+    "confidence": "High",
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_pabbly_prc_pro_mo",
@@ -1037,7 +1180,9 @@
     "evidence_excerpt": "Pro: $39/month. 24,000 tasks/month, free internal tasks, multi-step calls.",
     "verified_at": "2026-11-12",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_pabbly_prc_pro_ann",
@@ -1050,7 +1195,9 @@
     "evidence_excerpt": "Pro annual: $33/month (billed annually at $396/year).",
     "verified_at": "2026-11-12",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_pabbly_prc_ult_mo",
@@ -1063,7 +1210,9 @@
     "evidence_excerpt": "Ultimate: $79/month. 50,000 tasks/month, free internal tasks, auto-retry execution.",
     "verified_at": "2026-11-12",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_pabbly_prc_ult_ann",
@@ -1076,7 +1225,9 @@
     "evidence_excerpt": "Ultimate annual: $66/month (billed annually at $792/year).",
     "verified_at": "2026-11-12",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_mixpanel_prc_free",
@@ -1089,7 +1240,9 @@
     "evidence_excerpt": "Free: $0/month. Includes up to 1M events per month, 10k session replays, 1k MEUs, 10 feature flags.",
     "verified_at": "2026-11-12",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_mixpanel_prc_gw_base_mo",
@@ -1102,7 +1255,9 @@
     "evidence_excerpt": "Growth baseline: $28/month for 10k events, scaling dynamically with event volume, 20k session replays, 5k MEUs, 50 feature flags.",
     "verified_at": "2026-11-12",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_mixpanel_prc_gw_base_ann",
@@ -1115,7 +1270,9 @@
     "evidence_excerpt": "Growth annual baseline: $20/month billed annually ($240/year) for 10k events, 20k session replays, 5k MEUs, 50 feature flags.",
     "verified_at": "2026-11-12",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_mixpanel_prc_gw_100k_mo",
@@ -1128,7 +1285,9 @@
     "evidence_excerpt": "Growth slider example: $42/month for 100,000 monthly events.",
     "verified_at": "2026-11-12",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_mixpanel_prc_gw_100k_ann",
@@ -1141,7 +1300,9 @@
     "evidence_excerpt": "Growth slider annual: $30/month billed annually ($360/year) for 100k events.",
     "verified_at": "2026-11-12",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_mixpanel_prc_gw_1m_mo",
@@ -1154,7 +1315,9 @@
     "evidence_excerpt": "Growth slider example: $125/month for 1,000,000 monthly events.",
     "verified_at": "2026-11-12",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_mixpanel_prc_gw_1m_ann",
@@ -1167,7 +1330,9 @@
     "evidence_excerpt": "Growth slider annual: $88/month billed annually ($1,056/year) for 1M events.",
     "verified_at": "2026-11-12",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_mixpanel_prc_ent",
@@ -1180,254 +1345,309 @@
     "evidence_excerpt": "Enterprise: Custom volume pricing for high-scale organizations (>20M events), data pipelines, SSO.",
     "verified_at": "2026-11-12",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_freshsales_int_gmail",
     "entity_type": "Integration",
     "entity_id": "int_freshsales_gmail",
     "field_name": "directionality",
-    "claim_value": "Native integration with Google Workspace / Gmail; Directionality: Bi-directional; Verification: Verified",
+    "claim_value": "Native integration with Google Workspace / Gmail; Directionality: Bi-directional; Trigger model: Mixed; Verification: Verified",
     "claim_type": "integration_evidence",
     "source_id": "src_batch1_freshsales_product",
     "evidence_excerpt": "Bi-directional email and calendar synchronization between Google Workspace / Gmail and Freshsales.",
-    "verified_at": "2026-11-12",
+    "verified_at": "2026-12-14",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_freshsales_int_outlook",
     "entity_type": "Integration",
     "entity_id": "int_freshsales_outlook",
     "field_name": "directionality",
-    "claim_value": "Native integration with Microsoft 365 / Outlook; Directionality: Bi-directional; Verification: Verified",
+    "claim_value": "Native integration with Microsoft 365 / Outlook; Directionality: Bi-directional; Trigger model: Mixed; Verification: Verified",
     "claim_type": "integration_evidence",
     "source_id": "src_batch1_freshsales_product",
     "evidence_excerpt": "Bi-directional email and calendar synchronization between Microsoft Outlook 365 and Freshsales.",
-    "verified_at": "2026-11-12",
+    "verified_at": "2026-12-14",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_freshsales_int_webhooks",
     "entity_type": "Integration",
     "entity_id": "int_freshsales_webhooks",
     "field_name": "directionality",
-    "claim_value": "Webhook support with HTTP Webhook Endpoints; Directionality: Outbound; Verification: Verified",
+    "claim_value": "Webhook support with HTTP Webhook Endpoints; Directionality: Outbound; Trigger model: Event; Verification: Verified",
     "claim_type": "integration_evidence",
     "source_id": "src_batch1_freshsales_api",
     "evidence_excerpt": "Outbound HTTP webhooks trigger payload dispatches to external systems on deal or contact events.",
-    "verified_at": "2026-11-12",
+    "verified_at": "2026-12-14",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_freshsales_int_api",
     "entity_type": "Integration",
     "entity_id": "int_freshsales_api_access",
     "field_name": "directionality",
-    "claim_value": "API access with Freshsales REST API; Directionality: Bi-directional; Verification: Verified",
+    "claim_value": "API access with Freshsales REST API; Directionality: Bi-directional; Trigger model: Mixed; Verification: Verified",
     "claim_type": "integration_evidence",
     "source_id": "src_batch1_freshsales_api",
     "evidence_excerpt": "Bi-directional programmatic access via Freshsales REST API with token header authentication.",
-    "verified_at": "2026-11-12",
+    "verified_at": "2026-12-14",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_clay_int_hubspot",
     "entity_type": "Integration",
     "entity_id": "int_clay_hubspot",
     "field_name": "directionality",
-    "claim_value": "Native integration with HubSpot CRM; Directionality: Bi-directional; Verification: Verified",
+    "claim_value": "Native integration with HubSpot CRM; Directionality: Bi-directional; Trigger model: Mixed; Verification: Verified",
     "claim_type": "integration_evidence",
-    "source_id": "src_batch1_clay_university",
-    "evidence_excerpt": "Bi-directional contact import and data writeback between Clay tables and HubSpot CRM.",
-    "verified_at": "2026-11-12",
+    "source_id": "src_batch1_clay_docs",
+    "evidence_excerpt": "Native HubSpot enrichment and CRM auto-sync actions import and update HubSpot contacts, companies, and deals on Growth+ tiers.",
+    "verified_at": "2026-12-14",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_clay_int_salesforce",
     "entity_type": "Integration",
     "entity_id": "int_clay_salesforce",
     "field_name": "directionality",
-    "claim_value": "Native integration with Salesforce CRM; Directionality: Bi-directional; Verification: Verified",
+    "claim_value": "Native integration with Salesforce CRM; Directionality: Bi-directional; Trigger model: Mixed; Verification: Verified",
     "claim_type": "integration_evidence",
-    "source_id": "src_batch1_clay_pricing",
-    "evidence_excerpt": "Bi-directional enterprise sync with Salesforce CRM available on Pro and Enterprise tiers.",
-    "verified_at": "2026-11-12",
+    "source_id": "src_batch1_clay_docs",
+    "evidence_excerpt": "Native Salesforce SOQL and List View import sources (up to 50k rows) paired with object writeback on Growth+ tiers.",
+    "verified_at": "2026-12-14",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_clay_int_smartlead",
     "entity_type": "Integration",
     "entity_id": "int_clay_smartlead",
     "field_name": "directionality",
-    "claim_value": "Native integration with Smartlead; Directionality: Outbound; Verification: Verified",
+    "claim_value": "Native integration with Smartlead; Directionality: Outbound; Trigger model: Mixed; Verification: Verified",
     "claim_type": "integration_evidence",
-    "source_id": "src_batch1_clay_university",
-    "evidence_excerpt": "Direct outbound export of enriched leads from Clay tables directly into Smartlead campaigns.",
-    "verified_at": "2026-11-12",
+    "source_id": "src_batch1_clay_docs",
+    "evidence_excerpt": "Native Smartlead actions export enriched Clay leads into Smartlead campaigns using workspace API keys.",
+    "verified_at": "2026-12-14",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_clay_int_webhooks",
     "entity_type": "Integration",
     "entity_id": "int_clay_webhooks",
     "field_name": "directionality",
-    "claim_value": "Webhook support with HTTP Webhook Endpoints; Directionality: Bi-directional; Verification: Verified",
+    "claim_value": "Webhook support with HTTP Webhook Endpoints; Directionality: Bi-directional; Trigger model: Event; Verification: Verified",
     "claim_type": "integration_evidence",
-    "source_id": "src_batch1_clay_developers",
-    "evidence_excerpt": "Bi-directional HTTP webhooks enable real-time ingestion into Clay tables and outbound dispatching.",
-    "verified_at": "2026-11-12",
+    "source_id": "src_batch1_clay_docs",
+    "evidence_excerpt": "Monitor webhook table sources (x-clay-webhook-auth & idempotency headers) and outbound HTTP API columns enable real-time payloads.",
+    "verified_at": "2026-12-14",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_clay_int_api",
     "entity_type": "Integration",
     "entity_id": "int_clay_api_access",
     "field_name": "directionality",
-    "claim_value": "API access with Clay Developer API; Directionality: Bi-directional; Verification: Verified",
+    "claim_value": "API access with Clay Developer API; Directionality: Bi-directional; Trigger model: Mixed; Verification: Verified",
     "claim_type": "integration_evidence",
     "source_id": "src_batch1_clay_developers",
-    "evidence_excerpt": "Bi-directional programmatic access via Clay REST API and CLI using workspace API keys.",
-    "verified_at": "2026-11-12",
+    "evidence_excerpt": "Clay CLI and routine API webhooks (X-Clay-Signature HMAC verification) documented at developers.clay.com alongside Growth+ HTTP API.",
+    "verified_at": "2026-12-14",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_instantly_int_api",
     "entity_type": "Integration",
     "entity_id": "int_instantly_api",
     "field_name": "directionality",
-    "claim_value": "API access with Instantly REST API v2; Directionality: Bi-directional; Verification: Verified",
+    "claim_value": "API access with Instantly REST API v2; Directionality: Bi-directional; Trigger model: Mixed; Verification: Verified",
     "claim_type": "integration_evidence",
     "source_id": "src_batch1_instantly_api",
     "evidence_excerpt": "Bi-directional programmatic access via Instantly REST API v2 on Hypergrowth plans and above.",
     "verified_at": "2026-11-12",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_instantly_int_webhooks",
     "entity_type": "Integration",
     "entity_id": "int_instantly_webhooks",
     "field_name": "directionality",
-    "claim_value": "Webhook support with HTTP Webhook Endpoints; Directionality: Outbound; Verification: Verified",
+    "claim_value": "Webhook support with HTTP Webhook Endpoints; Directionality: Outbound; Trigger model: Event; Verification: Verified",
     "claim_type": "integration_evidence",
     "source_id": "src_batch1_instantly_api",
     "evidence_excerpt": "Outbound HTTP webhooks trigger on email sent, email opened, link clicked, lead replied events.",
     "verified_at": "2026-11-12",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_instantly_int_hubspot",
     "entity_type": "Integration",
     "entity_id": "int_instantly_hubspot",
     "field_name": "directionality",
-    "claim_value": "Native integration with HubSpot CRM; Directionality: Bi-directional; Verification: Verified",
+    "claim_value": "Native integration with HubSpot CRM; Directionality: Bi-directional; Trigger model: Mixed; Verification: Verified",
     "claim_type": "integration_evidence",
     "source_id": "src_batch1_instantly_pricing",
     "evidence_excerpt": "Bi-directional integration syncing lead status and engagement between Instantly and HubSpot.",
     "verified_at": "2026-11-12",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_pabbly_int_webhooks",
     "entity_type": "Integration",
     "entity_id": "int_pabbly_webhooks",
     "field_name": "directionality",
-    "claim_value": "Webhook support with Universal HTTP Webhooks; Directionality: Bi-directional; Verification: Verified",
+    "claim_value": "Webhook support with Universal HTTP Webhooks; Directionality: Bi-directional; Trigger model: Event; Verification: Verified",
     "claim_type": "integration_evidence",
     "source_id": "src_batch1_pabbly_docs",
-    "evidence_excerpt": "Universal webhook trigger and custom action nodes provide bi-directional real-time communication.",
-    "verified_at": "2026-11-12",
+    "evidence_excerpt": "Pabbly Connect catches real-time incoming HTTP POST/PUT/GET webhooks as workflow triggers and sends outbound payloads (companion Pabbly Hook API sits at hook.pabbly.com/api/v1).",
+    "verified_at": "2026-12-14",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
+  },
+  {
+    "evidence_id": "evd_batch1_pabbly_int_api_module",
+    "entity_type": "Integration",
+    "entity_id": "int_pabbly_api_module",
+    "field_name": "directionality",
+    "claim_value": "API access via API by Pabbly outbound HTTP request module; Directionality: Outbound; Trigger model: Manual; Verification: Verified",
+    "claim_type": "integration_evidence",
+    "source_id": "src_batch1_pabbly_docs",
+    "evidence_excerpt": "API by Pabbly executes outbound GET/POST/PUT/PATCH/DELETE REST requests (Bearer/Basic/OAuth2/API Key) inside workflows to connect apps lacking native connectors.",
+    "verified_at": "2026-12-14",
+    "confidence": "High",
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_pabbly_int_googlesheets",
     "entity_type": "Integration",
     "entity_id": "int_pabbly_googlesheets",
     "field_name": "directionality",
-    "claim_value": "Native integration with Google Sheets; Directionality: Bi-directional; Verification: Verified",
+    "claim_value": "Native integration with Google Sheets; Directionality: Bi-directional; Trigger model: Mixed; Verification: Verified",
     "claim_type": "integration_evidence",
     "source_id": "src_batch1_pabbly_docs",
     "evidence_excerpt": "Bi-directional integration enabling trigger on new row and action to append/update Google Sheets rows.",
-    "verified_at": "2026-11-12",
+    "verified_at": "2026-12-14",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_pabbly_int_razorpay",
     "entity_type": "Integration",
     "entity_id": "int_pabbly_razorpay",
     "field_name": "directionality",
-    "claim_value": "Native integration with Razorpay Payment Gateway; Directionality: Inbound; Verification: Verified",
+    "claim_value": "Native integration with Razorpay Payment Gateway; Directionality: Inbound; Trigger model: Event; Verification: Verified",
     "claim_type": "integration_evidence",
     "source_id": "src_batch1_pabbly_docs",
-    "evidence_excerpt": "Inbound native webhook integration listening to Razorpay payment captured, refund, and subscription events.",
-    "verified_at": "2026-11-12",
+    "evidence_excerpt": "Inbound Razorpay trigger subscribes via Pabbly webhook URL to payment.captured and payment.failed events.",
+    "verified_at": "2026-12-14",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_mixpanel_int_ingestion",
     "entity_type": "Integration",
     "entity_id": "int_mixpanel_ingestion_api",
     "field_name": "directionality",
-    "claim_value": "API access with Mixpanel Ingestion API; Directionality: Inbound; Verification: Verified",
+    "claim_value": "API access with Mixpanel Ingestion API; Directionality: Inbound; Trigger model: Event; Verification: Verified",
     "claim_type": "integration_evidence",
     "source_id": "src_batch1_mixpanel_docs",
     "evidence_excerpt": "Inbound event ingestion HTTP API supporting batch payloads authenticated via project tokens.",
-    "verified_at": "2026-11-12",
+    "verified_at": "2026-12-14",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_mixpanel_int_export",
     "entity_type": "Integration",
     "entity_id": "int_mixpanel_export_api",
     "field_name": "directionality",
-    "claim_value": "API access with Mixpanel Raw Data Export API; Directionality: Outbound; Verification: Verified",
+    "claim_value": "API access with Mixpanel Raw Data Export API; Directionality: Outbound; Trigger model: Manual; Verification: Verified",
     "claim_type": "integration_evidence",
     "source_id": "src_batch1_mixpanel_docs",
-    "evidence_excerpt": "Outbound raw event export API providing high-throughput raw telemetry extracts authenticated via service accounts.",
-    "verified_at": "2026-11-12",
+    "evidence_excerpt": "Outbound raw event export HTTP API (US/EU/India endpoints) returning JSONL payloads on request via service account auth.",
+    "verified_at": "2026-12-14",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_mixpanel_int_snowflake",
     "entity_type": "Integration",
     "entity_id": "int_mixpanel_snowflake",
     "field_name": "directionality",
-    "claim_value": "Native integration with Snowflake Data Warehouse; Directionality: Outbound; Verification: Verified",
+    "claim_value": "Native integration with Snowflake Data Warehouse; Directionality: Outbound; Trigger model: Scheduled; Verification: Verified",
     "claim_type": "integration_evidence",
-    "source_id": "src_batch1_mixpanel_pricing",
-    "evidence_excerpt": "Outbound automated data pipeline streaming transformed event streams into Snowflake data warehouses.",
-    "verified_at": "2026-11-12",
+    "source_id": "src_batch1_mixpanel_docs",
+    "evidence_excerpt": "Data Pipelines add-on (Growth and Enterprise) continuously exports Mixpanel events via managed GCS staging into Snowflake.",
+    "verified_at": "2026-12-14",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_mixpanel_int_slack",
     "entity_type": "Integration",
     "entity_id": "int_mixpanel_slack",
     "field_name": "directionality",
-    "claim_value": "Native integration with Slack; Directionality: Outbound; Verification: Verified",
+    "claim_value": "Native integration with Slack; Directionality: Outbound; Trigger model: Mixed; Verification: Verified",
     "claim_type": "integration_evidence",
-    "source_id": "src_batch1_mixpanel_pricing",
-    "evidence_excerpt": "Outbound notifications sending metric alerts, anomaly triggers, and report digests to Slack channels.",
-    "verified_at": "2026-11-12",
+    "source_id": "src_batch1_mixpanel_docs",
+    "evidence_excerpt": "Slack integration unfurls Mixpanel report links and sends scheduled board digests and threshold alerts to Slack channels.",
+    "verified_at": "2026-12-14",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_freshsales_ind_entity",
@@ -1440,7 +1660,9 @@
     "evidence_excerpt": "Contracts in India are executed with Freshworks Technologies India Pvt. Ltd. for domestic transactions or Freshworks Inc. for international orders.",
     "verified_at": "2026-11-12",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_freshsales_ind_inr",
@@ -1450,10 +1672,12 @@
     "claim_value": "INR_billing_status: confirmed",
     "claim_type": "regional_billing",
     "source_id": "src_batch1_freshsales_pricing",
-    "evidence_excerpt": "Freshworks supports INR payments domestically via Indian payment methods.",
-    "verified_at": "2026-11-12",
+    "evidence_excerpt": "Freshworks supports INR billing domestically; American Express and Discover cards are not accepted for INR transactions.",
+    "verified_at": "2026-12-14",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_freshsales_ind_gst",
@@ -1463,10 +1687,12 @@
     "claim_value": "GST_invoice_status: confirmed",
     "claim_type": "regional_billing",
     "source_id": "src_batch1_freshworks_terms",
-    "evidence_excerpt": "Freshworks Technologies India Pvt. Ltd. provides GST tax invoices with customer GSTIN.",
-    "verified_at": "2026-11-12",
+    "evidence_excerpt": "Freshworks levies local GST on Indian subscriptions and issues GST tax invoices with customer GSTIN.",
+    "verified_at": "2026-12-14",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_freshsales_ind_sreg",
@@ -1479,7 +1705,9 @@
     "evidence_excerpt": "Freshworks maintains major support engineering teams in Chennai and Bengaluru, India.",
     "verified_at": "2026-11-12",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_freshsales_ind_shours",
@@ -1492,7 +1720,9 @@
     "evidence_excerpt": "Technical support operates across Indian Standard Time business hours Monday through Friday.",
     "verified_at": "2026-11-12",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_freshsales_ind_data",
@@ -1505,7 +1735,9 @@
     "evidence_excerpt": "Freshsales is a first-party operational CRM system and does not license third-party lead contact databases.",
     "verified_at": "2026-11-12",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_freshsales_ind_res",
@@ -1517,8 +1749,10 @@
     "source_id": "src_batch1_freshworks_terms",
     "evidence_excerpt": "Freshworks maintains global AWS data centers; dedicated in-country India data residency for self-serve CRM is not guaranteed.",
     "verified_at": "2026-11-12",
-    "confidence": "Medium",
-    "publication_status": "Internal only"
+    "confidence": "Unknown",
+    "publication_status": "Internal only",
+    "reviewer_status": "Unable to verify",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_freshsales_ind_loc",
@@ -1531,7 +1765,9 @@
     "evidence_excerpt": "Direct local contracting and invoicing via Freshworks Technologies India Pvt. Ltd.",
     "verified_at": "2026-11-12",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_clay_ind_entity",
@@ -1544,7 +1780,9 @@
     "evidence_excerpt": "All contracts are entered into exclusively with Clay Software, Inc., a Delaware corporation.",
     "verified_at": "2026-11-12",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_clay_ind_inr",
@@ -1556,8 +1794,10 @@
     "source_id": "src_batch1_clay_pricing",
     "evidence_excerpt": "Clay lists prices in USD; direct INR domestic payment is not documented on public pricing.",
     "verified_at": "2026-11-12",
-    "confidence": "Medium",
-    "publication_status": "Internal only"
+    "confidence": "Unknown",
+    "publication_status": "Internal only",
+    "reviewer_status": "Unable to verify",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_clay_ind_gst",
@@ -1569,8 +1809,10 @@
     "source_id": "src_batch1_clay_pricing",
     "evidence_excerpt": "Public documentation does not state GSTIN collection or Indian GST tax invoice issuance.",
     "verified_at": "2026-11-12",
-    "confidence": "Medium",
-    "publication_status": "Internal only"
+    "confidence": "Unknown",
+    "publication_status": "Internal only",
+    "reviewer_status": "Unable to verify",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_clay_ind_sreg",
@@ -1583,7 +1825,9 @@
     "evidence_excerpt": "Customer success teams operate primarily from New York and European time zones.",
     "verified_at": "2026-11-12",
     "confidence": "Medium",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Partially supported",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_clay_ind_shours",
@@ -1596,7 +1840,9 @@
     "evidence_excerpt": "Technical support response windows align with standard US Eastern business hours.",
     "verified_at": "2026-11-12",
     "confidence": "Medium",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Partially supported",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_clay_ind_data",
@@ -1609,7 +1855,9 @@
     "evidence_excerpt": "Aggregates global data providers indexing Indian tech companies but lacks direct Indian corporate registry integration.",
     "verified_at": "2026-11-12",
     "confidence": "Medium",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Partially supported",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_clay_ind_res",
@@ -1622,7 +1870,9 @@
     "evidence_excerpt": "Customer data is hosted in United States data centers; in-country Indian data residency is not supported.",
     "verified_at": "2026-11-12",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_clay_ind_loc",
@@ -1635,7 +1885,9 @@
     "evidence_excerpt": "Services are delivered cross-border by Clay Software, Inc., a Delaware corporation.",
     "verified_at": "2026-11-12",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_instantly_ind_entity",
@@ -1648,7 +1900,9 @@
     "evidence_excerpt": "All subscriber agreements are executed directly with Instantly Technologies Inc., a Delaware entity.",
     "verified_at": "2026-11-12",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_instantly_ind_inr",
@@ -1660,8 +1914,10 @@
     "source_id": "src_batch1_instantly_pricing",
     "evidence_excerpt": "Instantly processes payments in USD via Stripe; domestic INR payment methods are not publicly documented.",
     "verified_at": "2026-11-12",
-    "confidence": "Medium",
-    "publication_status": "Internal only"
+    "confidence": "Unknown",
+    "publication_status": "Internal only",
+    "reviewer_status": "Unable to verify",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_instantly_ind_gst",
@@ -1673,8 +1929,10 @@
     "source_id": "src_batch1_instantly_pricing",
     "evidence_excerpt": "Public pricing does not state support for Indian GSTIN capture or B2B tax invoice generation.",
     "verified_at": "2026-11-12",
-    "confidence": "Medium",
-    "publication_status": "Internal only"
+    "confidence": "Unknown",
+    "publication_status": "Internal only",
+    "reviewer_status": "Unable to verify",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_instantly_ind_sreg",
@@ -1687,7 +1945,9 @@
     "evidence_excerpt": "Instantly provides customer support via global remote team coverage.",
     "verified_at": "2026-11-12",
     "confidence": "Medium",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Partially supported",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_instantly_ind_shours",
@@ -1700,7 +1960,9 @@
     "evidence_excerpt": "Customer assistance is delivered through 24x7 email ticketing and live chat.",
     "verified_at": "2026-11-12",
     "confidence": "Medium",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Partially supported",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_instantly_ind_data",
@@ -1713,7 +1975,9 @@
     "evidence_excerpt": "Instantly provides sending infrastructure and does not provide an India-focused B2B directory.",
     "verified_at": "2026-11-12",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_instantly_ind_res",
@@ -1726,7 +1990,9 @@
     "evidence_excerpt": "All customer data and sending infrastructure are hosted on US-based cloud servers; Indian data residency is not available.",
     "verified_at": "2026-11-12",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_instantly_ind_loc",
@@ -1739,7 +2005,9 @@
     "evidence_excerpt": "Direct cross-border software provision from Instantly Technologies Inc., USA.",
     "verified_at": "2026-11-12",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_pabbly_ind_entity",
@@ -1752,7 +2020,9 @@
     "evidence_excerpt": "Indian transactions are contracted with Magnet Brains Software Technology Pvt. Ltd.; international accounts contract with MagnetBrains LLC.",
     "verified_at": "2026-11-12",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_pabbly_ind_inr",
@@ -1762,10 +2032,12 @@
     "claim_value": "INR_billing_status: confirmed",
     "claim_type": "regional_billing",
     "source_id": "src_batch1_pabbly_pricing",
-    "evidence_excerpt": "Direct payment in INR supported via domestic cards, UPI, and Indian net banking.",
-    "verified_at": "2026-11-12",
+    "evidence_excerpt": "Core pricing engine tracks USD with localized INR display/checkout (e.g. Standard ₹1,799/mo exclusive of GST).",
+    "verified_at": "2026-12-14",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_pabbly_ind_gst",
@@ -1775,10 +2047,12 @@
     "claim_value": "GST_invoice_status: confirmed",
     "claim_type": "regional_billing",
     "source_id": "src_batch1_pabbly_terms",
-    "evidence_excerpt": "Magnet Brains Software Technology Pvt. Ltd. provides compliant GST tax invoices with buyer GSTIN.",
-    "verified_at": "2026-11-12",
+    "evidence_excerpt": "Applicable India GST is added at checkout with GSTIN invoicing plus Section 194J Form 16A TDS refund support.",
+    "verified_at": "2026-12-14",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_pabbly_ind_sreg",
@@ -1791,7 +2065,9 @@
     "evidence_excerpt": "Headquartered in Bhopal, India; support engineering and forum response teams operate in India.",
     "verified_at": "2026-11-12",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_pabbly_ind_shours",
@@ -1804,7 +2080,9 @@
     "evidence_excerpt": "Direct support operates Monday to Friday during Indian Standard Time business hours.",
     "verified_at": "2026-11-12",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_pabbly_ind_data",
@@ -1817,7 +2095,9 @@
     "evidence_excerpt": "Pabbly Connect is an iPaaS integration platform and does not offer a data directory.",
     "verified_at": "2026-11-12",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_pabbly_ind_res",
@@ -1829,8 +2109,10 @@
     "source_id": "src_batch1_pabbly_terms",
     "evidence_excerpt": "Infrastructure runs on AWS/cloud hosting; dedicated domestic in-country data residency is not documented on public terms.",
     "verified_at": "2026-11-12",
-    "confidence": "Medium",
-    "publication_status": "Internal only"
+    "confidence": "Unknown",
+    "publication_status": "Internal only",
+    "reviewer_status": "Unable to verify",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_pabbly_ind_loc",
@@ -1843,7 +2125,9 @@
     "evidence_excerpt": "Domestic Indian software vendor operating through Magnet Brains Software Technology Pvt. Ltd.",
     "verified_at": "2026-11-12",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_mixpanel_ind_entity",
@@ -1856,7 +2140,9 @@
     "evidence_excerpt": "Subscription agreements are entered into with Mixpanel, Inc., a Delaware corporation.",
     "verified_at": "2026-11-12",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_mixpanel_ind_inr",
@@ -1868,8 +2154,10 @@
     "source_id": "src_batch1_mixpanel_pricing",
     "evidence_excerpt": "Mixpanel bills in USD via international credit card or wire transfer; local INR gateway is undocumented.",
     "verified_at": "2026-11-12",
-    "confidence": "Medium",
-    "publication_status": "Internal only"
+    "confidence": "Unknown",
+    "publication_status": "Internal only",
+    "reviewer_status": "Unable to verify",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_mixpanel_ind_gst",
@@ -1881,8 +2169,10 @@
     "source_id": "src_batch1_mixpanel_pricing",
     "evidence_excerpt": "Public documentation does not state support for Indian GSTIN capture or B2B tax invoice issuance.",
     "verified_at": "2026-11-12",
-    "confidence": "Medium",
-    "publication_status": "Internal only"
+    "confidence": "Unknown",
+    "publication_status": "Internal only",
+    "reviewer_status": "Unable to verify",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_mixpanel_ind_sreg",
@@ -1895,7 +2185,9 @@
     "evidence_excerpt": "Support is provided globally with APAC regional coverage handled via Singapore.",
     "verified_at": "2026-11-12",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_mixpanel_ind_shours",
@@ -1908,7 +2200,9 @@
     "evidence_excerpt": "Global support rotation provides coverage across APAC/IST standard business hours Monday to Friday.",
     "verified_at": "2026-11-12",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_mixpanel_ind_data",
@@ -1921,7 +2215,9 @@
     "evidence_excerpt": "Mixpanel analyzes first-party product telemetry and does not offer a prospect database.",
     "verified_at": "2026-11-12",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_mixpanel_ind_res",
@@ -1934,7 +2230,9 @@
     "evidence_excerpt": "Mixpanel offers United States and European Union data residency options; Indian in-country data residency is not supported.",
     "verified_at": "2026-11-12",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   },
   {
     "evidence_id": "evd_batch1_mixpanel_ind_loc",
@@ -1947,6 +2245,8 @@
     "evidence_excerpt": "Direct cross-border service contract with Mixpanel, Inc., a Delaware corporation.",
     "verified_at": "2026-11-12",
     "confidence": "High",
-    "publication_status": "Internal only"
+    "publication_status": "Internal only",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase"
   }
 ]

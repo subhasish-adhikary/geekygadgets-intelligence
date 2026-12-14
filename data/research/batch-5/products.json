@@ -5,6 +5,7 @@
     "candidate_id": "cand_ana_003",
     "product_name": "Amplitude",
     "slug": "amplitude",
+    "product_status": "Active",
     "primary_category": "Analytics and Attribution",
     "secondary_category": [
       "behavioral-analytics",
@@ -36,6 +37,7 @@
     "candidate_id": "cand_ana_005",
     "product_name": "June.so",
     "slug": "june",
+    "product_status": "Discontinued",
     "primary_category": "Analytics and Attribution",
     "secondary_category": [
       "b2b-product-analytics",
@@ -45,7 +47,7 @@
       "churn-alerts"
     ],
     "product_url": "https://www.june.so/",
-    "product_description": "B2B product analytics tool built for SaaS teams, providing automated company-level activation reports, feature adoption tracking, account engagement scoring, and retention analytics.",
+    "product_description": "[Discontinued standalone product as of 8 August 2025] Legacy B2B product analytics tool built for SaaS teams, historically providing company-level activation reports, feature adoption tracking, and retention analytics.",
     "primary_use_cases": [
       "Automated company-level account activation tracking from existing Segment or PostHog event streams",
       "Feature adoption scoring and power-user discovery across multi-tenant B2B accounts",
@@ -58,7 +60,7 @@
     "deployment_type": "Cloud / SaaS",
     "API_status": "Documented Public API",
     "free_plan_status": "Unavailable",
-    "trial_status": "Unknown"
+    "trial_status": "No Trial"
   },
   {
     "product_id": "prod_n8n",
@@ -66,6 +68,7 @@
     "candidate_id": "cand_wrk_003",
     "product_name": "n8n",
     "slug": "n8n",
+    "product_status": "Active",
     "primary_category": "Workflow Automation",
     "secondary_category": [
       "fair-code-automation",
@@ -96,6 +99,7 @@
     "candidate_id": "cand_ana_004",
     "product_name": "Plausible Analytics",
     "slug": "plausible-analytics",
+    "product_status": "Active",
     "primary_category": "Analytics and Attribution",
     "secondary_category": [
       "privacy-first-analytics",
@@ -126,6 +130,7 @@
     "candidate_id": "cand_ana_001",
     "product_name": "PostHog",
     "slug": "posthog",
+    "product_status": "Active",
     "primary_category": "Analytics and Attribution",
     "secondary_category": [
       "product-analytics",
@@ -157,6 +162,7 @@
     "candidate_id": "cand_wrk_005",
     "product_name": "Workato",
     "slug": "workato",
+    "product_status": "Active",
     "primary_category": "Workflow Automation",
     "secondary_category": [
       "enterprise-ipaas",
@@ -186,6 +192,7 @@
     "candidate_id": "cand_wrk_002",
     "product_name": "Zapier",
     "slug": "zapier",
+    "product_status": "Active",
     "primary_category": "Workflow Automation",
     "secondary_category": [
       "no-code-integration",

@@ -14,10 +14,10 @@ describe('Batch 1 Research Dataset Validation', () => {
     expect(result.errors).toHaveLength(0);
     expect(result.stats.vendors).toBe(5);
     expect(result.stats.products).toBe(5);
-    expect(result.stats.pricingPlans).toBe(44);
-    expect(result.stats.integrations).toBe(19);
+    expect(result.stats.pricingPlans).toBe(43);
+    expect(result.stats.integrations).toBe(20);
     expect(result.stats.indiaSuitability).toBe(5);
-    expect(result.stats.evidenceSources).toBe(25);
+    expect(result.stats.evidenceSources).toBe(26);
     expect(result.stats.factEvidence).toBe(150);
   });
 });

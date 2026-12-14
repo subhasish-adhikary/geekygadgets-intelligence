@@ -16,18 +16,18 @@ Every claim-level evidence item in the Phase 2 Batch 5 active research cohort (Z
 Lemlist and ActiveCampaign remain conditional pending Steering Committee review (0 active research records in Batch 5). Saleshandy, Outreach, WebEngage, Factors.ai, LeadSquared, Lusha, and Hunter.io remain under administrative factual-storage hold (0 active research records). Brevo remains legally gated (0 active research records).
 
 ### Status Distribution:
-- **Verified against source:** 108 claims (108 High confidence, 0 Medium confidence)
+- **Verified against source:** 112 claims (112 High confidence, 0 Medium confidence)
 - **Partially supported:** 9 claims (0 High confidence, 9 Medium confidence)
 - **Unsupported (Removed from Active Dataset):** 0 claims
 - **Unable to verify:** 22 claims (22 Unknown confidence)
-- **Total Ledger Tracked:** 139 claims (139 active in `data/research/batch-5/fact_evidence.json`, 0 removed)
+- **Total Ledger Tracked:** 143 claims (143 active in `data/research/batch-5/fact_evidence.json`, 0 removed)
 
 ### Evidence Type Distribution:
 - **Verbatim:** 20 claims (all 20 active, Verified against source: 20, Partially supported: 0)
-- **Source-grounded paraphrase:** 119 claims (all 119 active, Verified against source: 88, Partially supported: 9, Unable to verify: 22)
+- **Source-grounded paraphrase:** 123 claims (all 123 active, Verified against source: 92, Partially supported: 9, Unable to verify: 22)
 
 ### Source Section Anchoring & Granularity:
-- **Precise Subsection & Structural Anchors:** 121 claims (audited against discrete headings, tables, or legal clauses)
+- **Precise Subsection & Structural Anchors:** 125 claims (audited against discrete headings, tables, or legal clauses)
 - **Page-Level Fallback Citations (with verified page title):** 18 claims (audited against observed page content where no discrete subsection heading is displayed; not treated as equivalent to precise subsection citations)
 
 ### Integration Audit Findings:
@@ -43,14 +43,15 @@ Lemlist and ActiveCampaign remain conditional pending Steering Committee review 
 - `n8n.io`: 17 claims
 - `amplitude.com`: 15 claims
 - `www.workato.com`: 15 claims
+- `docs.n8n.io`: 6 claims
 - `www.amplitude.com`: 5 claims
 - `docs.workato.com`: 5 claims
-- `docs.n8n.io`: 4 claims
-- `platform.zapier.com`: 1 claims
+- `www.june.so`: 2 claims
+- `docs.zapier.com`: 1 claims
 
 ---
 
-## 2. Active Evidence Audit Manifest (139 Active Records)
+## 2. Active Evidence Audit Manifest (143 Active Records)
 
 | Evidence ID | Entity Type | Entity ID | Exact Source URL | Source Section or Heading | Evidence Type | Manual Reviewer Status | Confidence | Audit Notes |
 |---|---|---|---|---|---|---|---|---|
@@ -80,6 +81,8 @@ Lemlist and ActiveCampaign remain conditional pending Steering Committee review 
 | `evd_batch5_june_int_salesforce` | Integration | `int_batch5_june_salesforce` | https://help.june.so/en/articles/10576277-salesforce-integration | Salesforce integration > Automatic sync and manual sync options | Source-grounded paraphrase | Verified against source | High | Integration mechanism, directionality, and plan dependency verified against native configuration and developer documentation. |
 | `evd_batch5_june_prod_api` | Product | `prod_june` | https://help.june.so/en/articles/9832226-api-documentation | API documentation > Tracking API (Identify, Track and Group Endpoints) | Source-grounded paraphrase | Verified against source | High | Audited against official vendor documentation (help.june.so). |
 | `evd_batch5_june_prod_desc` | Product | `prod_june` | https://help.june.so/en/articles/10441767-how-much-does-june-cost | How much does June cost? > All Features Included (Company-level analytics and reports) | Verbatim | Verified against source | High | Audited against official vendor documentation (help.june.so). |
+| `evd_batch5_june_prod_status` | Product | `prod_june` | https://www.june.so/ | Homepage & Transition Announcement > July-August 2025 Shutdown Notice | Source-grounded paraphrase | Verified against source | High | Audited against official vendor documentation (www.june.so). |
+| `evd_batch5_june_vendor_status` | Vendor | `ven_june` | https://www.june.so/ | Homepage & Transition Announcement > Team Transition to Amplitude | Source-grounded paraphrase | Verified against source | High | Corporate entity identity, legal jurisdiction, and corporate structure verified via official terms of service. |
 | `evd_batch5_june_prod_usecases` | Product | `prod_june` | https://help.june.so/en/articles/10441767-how-much-does-june-cost | How much does June cost? > All Features Included (B2B activation and feature adoption) | Source-grounded paraphrase | Verified against source | High | Audited against official vendor documentation (help.june.so). |
 | `evd_batch5_june_suit_data_cov` | IndiaSuitability | `prod_june` | https://help.june.so/en/articles/10441767-how-much-does-june-cost | Page-level citation: "How much does June cost?" (pricing documentation; no discrete subsection displayed). | Source-grounded paraphrase | Verified against source | High | Regional operational dimension verified against vendor terms, support documentation, and cloud infrastructure disclosures. [Page-level fallback citation; audited against observed page content where no discrete subsection is displayed]. |
 | `evd_batch5_june_suit_data_res` | IndiaSuitability | `prod_june` | https://help.june.so/en/articles/6823511-terms-of-service | Not disclosed in reviewed public product, pricing or terms sources; vendor confirmation required. | Source-grounded paraphrase | Unable to verify | Unknown | Regional operational dimension unconfirmed on reviewed official public pages; recorded as Unknown. |
@@ -96,7 +99,9 @@ Lemlist and ActiveCampaign remain conditional pending Steering Committee review 
 | `evd_batch5_n8n_enterprise` | Pricing | `prc_n8n_enterprise` | https://n8n.io/pricing/ | Pricing > Enterprise | Source-grounded paraphrase | Verified against source | High | Custom quote-based packaging verified via pricing page; pricing_status is Custom / quote-based with null listed_price. |
 | `evd_batch5_n8n_int_github` | Integration | `int_batch5_n8n_github` | https://docs.n8n.io/integrations/builtin/trigger-nodes/n8n-nodes-base.githubtrigger/ | GitHub Trigger > Trigger events | Source-grounded paraphrase | Verified against source | High | Integration mechanism, directionality, and plan dependency verified against native configuration and developer documentation. |
 | `evd_batch5_n8n_int_postgres` | Integration | `int_batch5_n8n_postgres` | https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-base.postgres/ | Postgres node > Supported operations | Source-grounded paraphrase | Verified against source | High | Integration mechanism, directionality, and plan dependency verified against native configuration and developer documentation. |
+| `evd_batch5_n8n_int_postgres_trigger` | Integration | `int_batch5_n8n_postgres` | https://docs.n8n.io/integrations/builtin/trigger-nodes/n8n-nodes-base.postgrestrigger/ | Postgres Trigger > Supported Events and Permissions | Source-grounded paraphrase | Verified against source | High | Integration mechanism, directionality, and plan dependency verified against native configuration and developer documentation. |
 | `evd_batch5_n8n_int_slack` | Integration | `int_batch5_n8n_slack` | https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-base.slack/ | Slack node > Supported operations | Source-grounded paraphrase | Verified against source | High | Integration mechanism, directionality, and plan dependency verified against native configuration and developer documentation. |
+| `evd_batch5_n8n_int_slack_trigger` | Integration | `int_batch5_n8n_slack` | https://docs.n8n.io/integrations/builtin/trigger-nodes/n8n-nodes-base.slacktrigger/ | Slack Trigger > Authentication and Event Subscriptions | Source-grounded paraphrase | Verified against source | High | Integration mechanism, directionality, and plan dependency verified against native configuration and developer documentation. |
 | `evd_batch5_n8n_pro_annual` | Pricing | `prc_n8n_pro_annual` | https://n8n.io/pricing/ | Pricing > Pro | Source-grounded paraphrase | Verified against source | High | Plan pricing, cadence, and packaging allowances verified against public pricing table. |
 | `evd_batch5_n8n_prod_api` | Product | `prod_n8n` | https://docs.n8n.io/api/ | n8n API > Overview (REST API and Endpoints) | Source-grounded paraphrase | Verified against source | High | Audited against official vendor documentation (docs.n8n.io). |
 | `evd_batch5_n8n_prod_desc` | Product | `prod_n8n` | https://n8n.io/ | Page-level citation: "n8n - Workflow Automation Platform" (official homepage hero; no discrete subsection displayed). | Verbatim | Verified against source | High | Audited against official vendor documentation (n8n.io). [Page-level fallback citation; audited against observed page content where no discrete subsection is displayed]. |
@@ -118,7 +123,7 @@ Lemlist and ActiveCampaign remain conditional pending Steering Committee review 
 | `evd_batch5_plausible_int_gtm` | Integration | `int_batch5_plausible_gtm` | https://plausible.io/docs/google-tag-manager-integration | Adding Plausible with Google Tag Manager > official template | Source-grounded paraphrase | Verified against source | High | Integration mechanism, directionality, and plan dependency verified against native configuration and developer documentation. |
 | `evd_batch5_plausible_int_gsc` | Integration | `int_batch5_plausible_gsc` | https://plausible.io/docs/google-search-console-integration | Google Search Console integration > Check your search query data | Source-grounded paraphrase | Verified against source | High | Integration mechanism, directionality, and plan dependency verified against native configuration and developer documentation. |
 | `evd_batch5_plausible_int_wordpress` | Integration | `int_batch5_plausible_wordpress` | https://plausible.io/docs/wordpress-integration | Adding Plausible to WordPress > official plugin | Source-grounded paraphrase | Verified against source | High | Integration mechanism, directionality, and plan dependency verified against native configuration and developer documentation. |
-| `evd_batch5_plausible_prod_api` | Product | `prod_plausible` | https://plausible.io/docs/stats-api | Stats API > Overview and Endpoints | Source-grounded paraphrase | Verified against source | High | Audited against official vendor documentation (plausible.io). |
+| `evd_batch5_plausible_prod_api` | Product | `prod_plausible` | https://plausible.io/docs/stats-api | Stats API > Plan Requirements and Rate Limits | Source-grounded paraphrase | Verified against source | High | Audited against official vendor documentation (plausible.io). |
 | `evd_batch5_plausible_prod_desc` | Product | `prod_plausible` | https://plausible.io/#pricing | Plausible Analytics Homepage > #pricing (Simple, privacy-friendly pricing overview) | Verbatim | Verified against source | High | Audited against official vendor documentation (plausible.io). |
 | `evd_batch5_plausible_prod_usecases` | Product | `prod_plausible` | https://plausible.io/#pricing | Plausible Analytics Homepage > #pricing (Simple, privacy-friendly pricing overview) | Source-grounded paraphrase | Verified against source | High | Audited against official vendor documentation (plausible.io). |
 | `evd_batch5_plausible_starter` | Pricing | `prc_plausible_starter` | https://plausible.io/#pricing | Homepage pricing section > Starter | Source-grounded paraphrase | Verified against source | High | Plan pricing, cadence, and packaging allowances verified against public pricing table. |
@@ -155,9 +160,9 @@ Lemlist and ActiveCampaign remain conditional pending Steering Committee review 
 | `evd_batch5_posthog_vendor_hq` | Vendor | `ven_posthog` | https://posthog.com/ | Page-level citation: "PostHog: The single platform for building better products" (official company overview; no discrete subsection displayed). | Source-grounded paraphrase | Verified against source | High | Corporate entity identity, legal jurisdiction, and corporate structure verified via official terms of service. [Page-level fallback citation; audited against observed page content where no discrete subsection is displayed]. |
 | `evd_batch5_workato_business_mcp` | Pricing | `prc_workato_business_mcp` | https://www.workato.com/pricing | Explore our platform editions > Business MCP | Source-grounded paraphrase | Verified against source | High | Custom quote-based packaging verified via pricing page; pricing_status is Custom / quote-based with null listed_price. |
 | `evd_batch5_workato_enterprise_mcp` | Pricing | `prc_workato_enterprise_mcp` | https://www.workato.com/pricing | Explore our platform editions > Enterprise MCP | Source-grounded paraphrase | Verified against source | High | Custom quote-based packaging verified via pricing page; pricing_status is Custom / quote-based with null listed_price. |
-| `evd_batch5_workato_int_netsuite` | Integration | `int_batch5_workato_netsuite` | https://docs.workato.com/connectors/netsuite.html | NetSuite connector > Overview and operations | Source-grounded paraphrase | Verified against source | High | Integration mechanism, directionality, and plan dependency verified against native configuration and developer documentation. |
-| `evd_batch5_workato_int_salesforce` | Integration | `int_batch5_workato_salesforce` | https://docs.workato.com/connectors/salesforce.html | Salesforce connector > Use cases and supported operations | Source-grounded paraphrase | Verified against source | High | Integration mechanism, directionality, and plan dependency verified against native configuration and developer documentation. |
-| `evd_batch5_workato_int_snowflake` | Integration | `int_batch5_workato_snowflake` | https://docs.workato.com/connectors/snowflake.html | Snowflake connector > Supported operations | Source-grounded paraphrase | Verified against source | High | Integration mechanism, directionality, and plan dependency verified against native configuration and developer documentation. |
+| `evd_batch5_workato_int_netsuite` | Integration | `int_batch5_workato_netsuite` | https://docs.workato.com/connectors/netsuite.html | NetSuite connector > Triggers and Polling Operations | Source-grounded paraphrase | Verified against source | High | Integration mechanism, directionality, and plan dependency verified against native configuration and developer documentation. |
+| `evd_batch5_workato_int_salesforce` | Integration | `int_batch5_workato_salesforce` | https://docs.workato.com/connectors/salesforce.html | Salesforce connector > Real-Time and Polling Triggers | Source-grounded paraphrase | Verified against source | High | Integration mechanism, directionality, and plan dependency verified against native configuration and developer documentation. |
+| `evd_batch5_workato_int_snowflake` | Integration | `int_batch5_workato_snowflake` | https://docs.workato.com/connectors/snowflake.html | Snowflake connector > Triggers and Scheduled Queries | Source-grounded paraphrase | Verified against source | High | Integration mechanism, directionality, and plan dependency verified against native configuration and developer documentation. |
 | `evd_batch5_workato_one` | Pricing | `prc_workato_one` | https://www.workato.com/pricing | Explore our platform editions > Workato ONE | Source-grounded paraphrase | Verified against source | High | Custom quote-based packaging verified via pricing page; pricing_status is Custom / quote-based with null listed_price. |
 | `evd_batch5_workato_prod_api` | Product | `prod_workato` | https://docs.workato.com/ | Workato Documentation > API Platform (Creating and Managing APIs) | Source-grounded paraphrase | Verified against source | High | Audited against official vendor documentation (docs.workato.com). |
 | `evd_batch5_workato_prod_desc` | Product | `prod_workato` | https://www.workato.com/ | Page-level citation: "Workato | Enterprise Automation & AI Integration Platform" (official homepage hero; no discrete subsection displayed). | Verbatim | Verified against source | High | Audited against official vendor documentation (www.workato.com). [Page-level fallback citation; audited against observed page content where no discrete subsection is displayed]. |
@@ -179,7 +184,7 @@ Lemlist and ActiveCampaign remain conditional pending Steering Committee review 
 | `evd_batch5_zapier_int_hubspot` | Integration | `int_batch5_zapier_hubspot` | https://zapier.com/apps/hubspot/integrations | HubSpot integrations > Triggers and actions | Source-grounded paraphrase | Verified against source | High | Integration mechanism, directionality, and plan dependency verified against native configuration and developer documentation. |
 | `evd_batch5_zapier_int_slack` | Integration | `int_batch5_zapier_slack` | https://zapier.com/apps/slack/integrations | Slack integrations > Triggers and actions | Source-grounded paraphrase | Verified against source | High | Integration mechanism, directionality, and plan dependency verified against native configuration and developer documentation. |
 | `evd_batch5_zapier_pro_monthly` | Pricing | `prc_zapier_pro_monthly` | https://zapier.com/pricing | Pricing > Professional | Source-grounded paraphrase | Verified against source | High | Plan pricing, cadence, and packaging allowances verified against public pricing table. |
-| `evd_batch5_zapier_prod_api` | Product | `prod_zapier` | https://platform.zapier.com/ | Zapier Developer Platform > Platform UI and CLI Overview | Source-grounded paraphrase | Verified against source | High | Audited against official vendor documentation (platform.zapier.com). |
+| `evd_batch5_zapier_prod_api` | Product | `prod_zapier` | https://docs.zapier.com/platform/ | Zapier Developer Platform (docs.zapier.com/platform/) > Platform UI, CLI and REST Hooks | Source-grounded paraphrase | Verified against source | High | Audited against official vendor documentation (docs.zapier.com). |
 | `evd_batch5_zapier_prod_desc` | Product | `prod_zapier` | https://zapier.com/ | Page-level citation: "Zapier | Automation that moves you forward" (official homepage hero; no discrete subsection displayed). | Verbatim | Verified against source | High | Audited against official vendor documentation (zapier.com). [Page-level fallback citation; audited against observed page content where no discrete subsection is displayed]. |
 | `evd_batch5_zapier_prod_usecases` | Product | `prod_zapier` | https://zapier.com/ | Page-level citation: "Zapier | Automation that moves you forward" (official homepage workflow overview; no discrete subsection displayed). | Verbatim | Verified against source | High | Audited against official vendor documentation (zapier.com). [Page-level fallback citation; audited against observed page content where no discrete subsection is displayed]. |
 | `evd_batch5_zapier_suit_data_cov` | IndiaSuitability | `prod_zapier` | https://zapier.com/ | Page-level citation: "Zapier | Automation that moves you forward" (official homepage product scope; no discrete subsection displayed). | Source-grounded paraphrase | Verified against source | High | Regional operational dimension verified against vendor terms, support documentation, and cloud infrastructure disclosures. [Page-level fallback citation; audited against observed page content where no discrete subsection is displayed]. |
@@ -208,19 +213,19 @@ Lemlist and ActiveCampaign remain conditional pending Steering Committee review 
 
 | Metric | Programmatic Value | Audit Reconciled State | Discrepancy |
 |---|---|---|---|
-| Total Tracked Evidence Claims | 139 | 139 | 0 |
-| Active Evidence Claims | 139 | 139 | 0 |
+| Total Tracked Evidence Claims | 143 | 143 | 0 |
+| Active Evidence Claims | 143 | 143 | 0 |
 | Removed / Unsupported Claims | 0 | 0 | 0 |
-| Verified Against Source | 108 | 108 | 0 |
+| Verified Against Source | 112 | 112 | 0 |
 | Partially Supported | 9 | 9 | 0 |
 | Unable to Verify | 22 | 22 | 0 |
-| High Confidence Claims | 108 | 108 | 0 |
+| High Confidence Claims | 112 | 112 | 0 |
 | Medium Confidence Claims | 9 | 9 | 0 |
 | Low Confidence Claims | 0 | 0 | 0 |
 | Unknown Confidence Claims | 22 | 22 | 0 |
 | Verbatim Excerpts | 20 | 20 | 0 |
-| Source-Grounded Paraphrases | 119 | 119 | 0 |
-| Precise Subsection Citations | 121 | 121 | 0 |
+| Source-Grounded Paraphrases | 123 | 123 | 0 |
+| Precise Subsection Citations | 125 | 125 | 0 |
 | Page-Level Fallback Citations | 18 | 18 | 0 |
 | Total Integrations Mapped | 21 | 21 | 0 |
 | Verified Integrations | 21 | 21 | 0 |
