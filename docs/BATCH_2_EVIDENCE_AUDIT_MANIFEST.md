@@ -2,7 +2,7 @@
 
 **Document:** `docs/BATCH_2_EVIDENCE_AUDIT_MANIFEST.md`  
 **Milestone:** Phase 1.2.3 (Batch 2 Manual Product Profiling)  
-**Audit Date:** 14 November 2026  
+**Audit Date:** 14 November 2026 (Updated 14 December 2026 — P1 Corpus Hygiene Sprint)
 **Auditor:** Independent Research & Evidence Integrity Review  
 **Governing Standard:** [`docs/RESEARCH_DATA_DICTIONARY.md`](./RESEARCH_DATA_DICTIONARY.md) & [`docs/SOURCE_REGISTER.md`](./SOURCE_REGISTER.md)  
 **Dataset Reference:** `data/research/batch-2/`
@@ -14,26 +14,26 @@
 Every claim-level evidence item in the Batch 2 research universe has been audited against its exact source URL, page section, and source excerpt.
 
 ### Status Distribution:
-- **Verified against source:** 110 claims (84 High confidence, 26 Medium confidence)
-- **Partially supported:** 15 claims (0 High confidence, 15 Medium confidence)
+- **Verified against source:** 123 claims (97 High confidence, 26 Medium confidence)
+- **Partially supported:** 13 claims (0 High confidence, 13 Medium confidence)
 - **Unsupported (Removed from Active Dataset):** 2 claims (Documented in Section 3 below)
 - **Unable to verify:** 0 claims
-- **Total Ledger Tracked:** 127 claims (125 active in `data/research/batch-2/fact_evidence.json`, 2 removed)
+- **Total Ledger Tracked:** 138 claims (136 active in `data/research/batch-2/fact_evidence.json`, 2 removed)
 
 ### Evidence Type Distribution:
 - **Verbatim:** 9 claims (all 9 active, Verified against source: 3 High confidence, 6 Medium confidence)
-- **Source-grounded paraphrase:** 118 claims (116 active [101 Verified against source, 15 Partially supported]; 2 removed [2 Unsupported])
+- **Source-grounded paraphrase:** 129 claims (127 active [114 Verified against source, 13 Partially supported]; 2 removed [2 Unsupported])
 
 ### Integration Audit Findings:
-- **Retained & Verified (18 records):** Supported by first-party developer documentation, setup guides, or native product configuration.
-- **Retained as Vendor-claimed (5 records):** Supported by directory listings or marketing overviews; data flow direction calibrated to `Outbound` or `Scenario-dependent` and confidence calibrated to `Medium`.
+- **Retained & Verified (20 records):** Supported by first-party developer documentation, setup guides, native product configuration, or verified Zapier app directory listings (`Zoho CRM`, `Smartlead.ai`).
+- **Retained as Vendor-claimed (3 records):** Supported by directory listings or marketing overviews (`Apollo.io -> Zapier`, `Customer.io -> Zapier`, `Smartlead.ai -> Make` pending WAF-blocked Make page verification); data flow direction calibrated to `Outbound` and confidence calibrated to `Medium`.
 - **Removed (2 records):**
   1. `int_apollo_linkedin` (Apollo & LinkedIn Sales Navigator) — A browser extension DOM overlay is not a formal integration.
   2. `int_smartlead_clay` (Smartlead & Clay) — Third-party tool calling Smartlead's public REST API endpoint confuses a product API with a native integration.
 
 ---
 
-## 2. Active Evidence Audit Manifest (125 Active Records)
+## 2. Active Evidence Audit Manifest (136 Active Records)
 
 | Evidence ID | Entity Type | Entity ID | Exact Source URL | Source Section or Heading | Evidence Type | Manual Reviewer Status | Confidence | Audit Notes |
 |---|---|---|---|---|---|---|---|---|
@@ -97,14 +97,14 @@ Every claim-level evidence item in the Batch 2 research universe has been audite
 | `evd_batch2_zohocrm_int_google` | Integration | `int_zohocrm_google_workspace` | https://help.zoho.com/portal/en/kb/crm/extensions/sales/articles/google-apps-sync-crm-integration | Google Apps Sync CRM Integration - Google Workspace Extension & Sync Guide | Source-grounded paraphrase | Verified against source | High | Source-grounded paraphrase of technical integration specification supported by official integration documentation. |
 | `evd_batch2_zohocrm_int_ms365` | Integration | `int_zohocrm_microsoft_365` | https://www.zoho.com/crm/office-365-integration.html | Zoho CRM Microsoft 365 Integration - Outlook & Calendar Sync | Source-grounded paraphrase | Verified against source | High | Source-grounded paraphrase of technical integration specification supported by official API/integration documentation. |
 | `evd_batch2_zohocrm_int_slack` | Integration | `int_zohocrm_slack` | https://help.zoho.com/portal/en/kb/crm/extensions/team-collaboration/articles/slack-crm-integration | Zoho CRM Help - Slack Team Collaboration Extension | Source-grounded paraphrase | Verified against source | High | Source-grounded paraphrase confirming Outbound event notifications and Slack slash command integration. |
-| `evd_batch2_zohocrm_int_zapier` | Integration | `int_zohocrm_zapier` | https://www.zoho.com/crm/ | Zoho CRM Overview - Omnichannel Features & Marketplace | Source-grounded paraphrase | Partially supported | Medium | Vendor-claimed connector listed in platform directory/marketing; configuration relies on third-party iPaaS. |
+| `evd_batch2_zohocrm_int_zapier` | Integration | `int_zohocrm_zapier` | https://zapier.com/apps/zoho-crm/integrations | Zapier App Directory - Zoho CRM Integrations | Source-grounded paraphrase | Verified against source | High | Verified Zapier app integration directory page documenting Zoho CRM triggers, actions, and searches. |
 | `evd_batch2_zohocrm_int_finance` | Integration | `int_zohocrm_zoho_finance` | https://www.zoho.com/in/books/help/integrations/crm-integration.html | Zoho Books Help - Zoho CRM Integration Configuration | Verbatim | Verified against source | High | Verbatim technical integration specification confirming two-way sync between Zoho CRM and Zoho Books. |
 | `evd_batch2_apollo_int_salesforce` | Integration | `int_apollo_salesforce` | https://knowledge.apollo.io/hc/en-us/articles/4414356051725-Integrate-Salesforce-with-Apollo | Apollo Knowledge Base - Integrate Salesforce with Apollo | Source-grounded paraphrase | Verified against source | High | Source-grounded paraphrase of technical integration specification supported by official API/integration documentation. |
 | `evd_batch2_apollo_int_hubspot` | Integration | `int_apollo_hubspot` | https://knowledge.apollo.io/hc/en-us/articles/4416619021837-Integrate-HubSpot-with-Apollo | Apollo Knowledge Base - Integrate HubSpot with Apollo | Verbatim | Verified against source | High | Verbatim technical integration specification confirming bi-directional sync between HubSpot and Apollo. |
 | `evd_batch2_apollo_int_gmail` | Integration | `int_apollo_gmail` | https://knowledge.apollo.io/hc/en-us/articles/4409127806093-Link-Your-Mailbox-to-Apollo | Link Your Mailbox to Apollo - Connecting Gmail and Google Workspace | Source-grounded paraphrase | Verified against source | High | Source-grounded paraphrase of technical integration specification supported by official setup documentation. |
 | `evd_batch2_apollo_int_zapier` | Integration | `int_apollo_zapier` | https://www.apollo.io/ | About Apollo - Corporate Identity & Global Directory | Source-grounded paraphrase | Partially supported | Medium | Vendor-claimed connector listed in platform directory/marketing; configuration relies on third-party iPaaS. |
 | `evd_batch2_smartlead_int_hubspot` | Integration | `int_smartlead_hubspot` | https://helpcenter.smartlead.ai/en/articles/127-how-to-set-up-hubspot-integration-with-smartlead | Smartlead Help Center - How to Set Up HubSpot Integration with Smartlead | Source-grounded paraphrase | Verified against source | High | Source-grounded paraphrase of technical integration specification supported by official API/integration documentation. |
-| `evd_batch2_smartlead_int_zapier` | Integration | `int_smartlead_zapier` | https://www.smartlead.ai/ | Smartlead Overview - Outbound Email Infrastructure | Source-grounded paraphrase | Partially supported | Medium | Vendor-claimed connector listed in platform directory/marketing; configuration relies on third-party iPaaS. |
+| `evd_batch2_smartlead_int_zapier` | Integration | `int_smartlead_zapier` | https://zapier.com/apps/smartlead/integrations | Zapier App Directory - Smartlead Integrations | Source-grounded paraphrase | Verified against source | High | Verified Zapier app integration directory page documenting Smartlead outbound triggers and actions. |
 | `evd_batch2_smartlead_int_webhooks` | Integration | `int_smartlead_webhooks` | https://api.smartlead.ai/reference/webhook-settings | Smartlead API Reference - Webhook Settings & Events | Source-grounded paraphrase | Verified against source | High | Source-grounded paraphrase of technical integration specification supported by official API/integration documentation. |
 | `evd_batch2_smartlead_int_make` | Integration | `int_smartlead_make` | https://www.smartlead.ai/ | Smartlead Overview - Outbound Email Infrastructure | Source-grounded paraphrase | Partially supported | Medium | Vendor-claimed connector listed in platform directory/marketing; configuration relies on third-party iPaaS. |
 | `evd_batch2_customerio_int_segment` | Integration | `int_customerio_segment` | https://customer.io/docs/integrations/sources/segment/ | Customer.io Docs - Segment Source Integration Guide | Source-grounded paraphrase | Verified against source | High | Source-grounded paraphrase of technical integration specification supported by official API/integration documentation. |
@@ -119,8 +119,8 @@ Every claim-level evidence item in the Batch 2 research universe has been audite
 | `evd_batch2_make_int_webhooks` | Integration | `int_make_webhooks` | https://apps.make.com/webhooks | Make Apps - Webhooks Instant Triggers and Responses | Verbatim | Verified against source | High | Verbatim technical integration specification confirming Custom Webhook module instant triggers and unique URLs. |
 | `evd_batch2_zohocrm_ind_primary` | IndiaSuitability | `prod_zoho_crm` | https://www.zoho.com/terms.html | Zoho Terms of Service - Section 26 Contracting Entities | Source-grounded paraphrase | Verified against source | High | Source-grounded paraphrase of operational disclosure confirming domestic Indian operational status for local_availability. |
 | `evd_batch2_zohocrm_ind_entity` | IndiaSuitability | `prod_zoho_crm` | https://www.zoho.com/terms.html | Zoho Terms of Service - Section 26 Contracting Entities | Source-grounded paraphrase | Verified against source | High | Source-grounded paraphrase of operational disclosure confirming domestic Indian operational status for legal_contracting_entity. |
-| `evd_batch2_zohocrm_ind_inr` | IndiaSuitability | `prod_zoho_crm` | https://www.zoho.com/crm/zohocrm-pricing.html | Zoho CRM Pricing - Edition Limits & Add-ons | Source-grounded paraphrase | Verified against source | High | Source-grounded paraphrase of operational disclosure confirming domestic Indian operational status for INR_billing_status. |
-| `evd_batch2_zohocrm_ind_gst` | IndiaSuitability | `prod_zoho_crm` | https://www.zoho.com/crm/zohocrm-pricing.html | Zoho CRM Pricing - Edition Limits & Add-ons | Source-grounded paraphrase | Verified against source | High | Source-grounded paraphrase of operational disclosure confirming domestic Indian operational status for GST_invoice_status. |
+| `evd_batch2_zohocrm_ind_inr` | IndiaSuitability | `prod_zoho_crm` | https://www.zoho.com/in/crm/zohocrm-pricing.html | Zoho CRM India Pricing - INR Tiers & GST | Source-grounded paraphrase | Verified against source | High | Source-grounded paraphrase of operational disclosure confirming domestic Indian Rupee pricing and checkout options for INR_billing_status. |
+| `evd_batch2_zohocrm_ind_gst` | IndiaSuitability | `prod_zoho_crm` | https://www.zoho.com/in/crm/zohocrm-pricing.html | Zoho CRM India Pricing - INR Tiers & GST | Source-grounded paraphrase | Verified against source | High | Source-grounded paraphrase of operational disclosure confirming 18% GST added at Indian checkout and GSTIN tax invoices for GST_invoice_status. |
 | `evd_batch2_zohocrm_ind_region` | IndiaSuitability | `prod_zoho_crm` | https://www.zoho.com/crm/support-plans.html | General Documentation | Source-grounded paraphrase | Verified against source | High | Source-grounded paraphrase of operational disclosure confirming domestic Indian operational status for support_region. |
 | `evd_batch2_zohocrm_ind_hours` | IndiaSuitability | `prod_zoho_crm` | https://www.zoho.com/crm/support-plans.html | General Documentation | Source-grounded paraphrase | Verified against source | High | Source-grounded paraphrase of operational disclosure confirming domestic Indian operational status for support_hours. |
 | `evd_batch2_zohocrm_ind_coverage` | IndiaSuitability | `prod_zoho_crm` | https://www.zoho.com/crm/ | Zoho CRM Overview - Omnichannel Features & Marketplace | Source-grounded paraphrase | Verified against source | High | Source-grounded paraphrase of operational disclosure confirming domestic Indian operational status for India_data_coverage. |
@@ -162,6 +162,17 @@ Every claim-level evidence item in the Batch 2 research universe has been audite
 | `evd_batch2_make_ind_coverage` | IndiaSuitability | `prod_make` | https://www.make.com/en | About Make - Celonis Operating Division | Source-grounded paraphrase | Verified against source | High | Source-grounded paraphrase confirming iPaaS workflow engine model (Not applicable for India_data_coverage). |
 | `evd_batch2_make_ind_residency` | IndiaSuitability | `prod_make` | https://www.make.com/terms-and-conditions | Make Terms & Conditions - Celonis SE Legal Notice | Source-grounded paraphrase | Verified against source | Medium | Source-grounded paraphrase of clause from public terms confirming US and EU zones for data_residency_options. |
 | `evd_batch2_make_ind_availability` | IndiaSuitability | `prod_make` | https://www.make.com/terms-and-conditions | Make Terms & Conditions - Celonis SE Legal Notice | Source-grounded paraphrase | Verified against source | High | Source-grounded paraphrase of operational disclosure confirming German European entity for local_availability. |
+| `evd_batch2_zohocrm_free_inr` | Pricing | `prc_zohocrm_free_inr` | https://www.zoho.com/in/crm/zohocrm-pricing.html | Zoho CRM India Pricing - INR Editions | Source-grounded paraphrase | Verified against source | High | Source-grounded paraphrase of Free Edition India INR pricing tier (₹0, up to 3 users). |
+| `evd_batch2_zohocrm_standard_inr_monthly` | Pricing | `prc_zohocrm_standard_inr_monthly` | https://www.zoho.com/in/crm/zohocrm-pricing.html | Zoho CRM India Pricing - INR Editions | Source-grounded paraphrase | Verified against source | High | Source-grounded paraphrase of Standard India INR monthly tier (₹1,300/user/mo excl. 18% GST). |
+| `evd_batch2_zohocrm_standard_inr_annual` | Pricing | `prc_zohocrm_standard_inr_annual` | https://www.zoho.com/in/crm/zohocrm-pricing.html | Zoho CRM India Pricing - INR Editions | Source-grounded paraphrase | Verified against source | High | Source-grounded paraphrase of Standard India INR annual tier (₹800/user/mo excl. 18% GST). |
+| `evd_batch2_zohocrm_pro_inr_monthly` | Pricing | `prc_zohocrm_pro_inr_monthly` | https://www.zoho.com/in/crm/zohocrm-pricing.html | Zoho CRM India Pricing - INR Editions | Source-grounded paraphrase | Verified against source | High | Source-grounded paraphrase of Professional India INR monthly tier (₹2,100/user/mo excl. 18% GST). |
+| `evd_batch2_zohocrm_pro_inr_annual` | Pricing | `prc_zohocrm_pro_inr_annual` | https://www.zoho.com/in/crm/zohocrm-pricing.html | Zoho CRM India Pricing - INR Editions | Source-grounded paraphrase | Verified against source | High | Source-grounded paraphrase of Professional India INR annual tier (₹1,400/user/mo excl. 18% GST). |
+| `evd_batch2_zohocrm_ent_inr_monthly` | Pricing | `prc_zohocrm_ent_inr_monthly` | https://www.zoho.com/in/crm/zohocrm-pricing.html | Zoho CRM India Pricing - INR Editions | Source-grounded paraphrase | Verified against source | High | Source-grounded paraphrase of Enterprise India INR monthly tier (₹3,000/user/mo excl. 18% GST). |
+| `evd_batch2_zohocrm_ent_inr_annual` | Pricing | `prc_zohocrm_ent_inr_annual` | https://www.zoho.com/in/crm/zohocrm-pricing.html | Zoho CRM India Pricing - INR Editions | Source-grounded paraphrase | Verified against source | High | Source-grounded paraphrase of Enterprise India INR annual tier (₹2,400/user/mo excl. 18% GST). |
+| `evd_batch2_zohocrm_ult_inr_monthly` | Pricing | `prc_zohocrm_ult_inr_monthly` | https://www.zoho.com/in/crm/zohocrm-pricing.html | Zoho CRM India Pricing - INR Editions | Source-grounded paraphrase | Verified against source | High | Source-grounded paraphrase of Ultimate India INR monthly tier (₹3,200/user/mo excl. 18% GST). |
+| `evd_batch2_zohocrm_ult_inr_annual` | Pricing | `prc_zohocrm_ult_inr_annual` | https://www.zoho.com/in/crm/zohocrm-pricing.html | Zoho CRM India Pricing - INR Editions | Source-grounded paraphrase | Verified against source | High | Source-grounded paraphrase of Ultimate India INR annual tier (₹2,600/user/mo excl. 18% GST). |
+| `evd_batch2_smartlead_prime_monthly` | Pricing | `prc_smartlead_prime_monthly` | https://www.smartlead.ai/pricing | Smartlead Pricing - Outbound Volume Tiers | Source-grounded paraphrase | Verified against source | High | Source-grounded paraphrase of Unlimited Prime Monthly tier ($379/mo, 500k emails/mo). |
+| `evd_batch2_smartlead_prime_annual` | Pricing | `prc_smartlead_prime_annual` | https://www.smartlead.ai/pricing | Smartlead Pricing - Outbound Volume Tiers | Source-grounded paraphrase | Verified against source | High | Source-grounded paraphrase of Unlimited Prime Annual tier ($315/mo billed annually). |
 
 ---
 

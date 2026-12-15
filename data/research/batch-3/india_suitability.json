@@ -1,9 +1,9 @@
 [
   {
     "product_id": "prod_hubspot_crm",
-    "legal_contracting_entity": "HubSpot India Private Limited (for contracts beginning on/after 14 July 2025; existing prior agreements contract with HubSpot, Inc. unless Order Form provides otherwise)",
+    "legal_contracting_entity": "HubSpot India Private Limited (CIN U62099KA2024FTC187995, PAN AAHCH3278H; for contracts beginning on/after 14 July 2025; existing prior agreements contract with HubSpot, Inc. unless Order Form provides otherwise)",
     "INR_billing_status": "unknown",
-    "GST_invoice_status": "unknown",
+    "GST_invoice_status": "confirmed",
     "support_region": "Global / APAC",
     "support_hours": "US business hours (EST) with 24x5 email ticket support",
     "India_data_coverage": "Not applicable",

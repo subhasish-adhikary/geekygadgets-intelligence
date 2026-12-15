@@ -182,6 +182,7 @@ export function loadAllResearchData(baseDir) {
       slug,
       website_url,
       hq_country,
+      vendor_status: v.vendor_status || 'Active',
       associated_legal_entities: Array.isArray(v.associated_legal_entities) ? v.associated_legal_entities : [],
     };
   });
@@ -246,6 +247,7 @@ export function loadAllResearchData(baseDir) {
       trial_status,
       free_trial_available,
       free_plan_available: p.free_plan_status === 'Available',
+      product_status: p.product_status || 'Active',
     };
   });
 
@@ -389,6 +391,9 @@ export function loadAllResearchData(baseDir) {
     claim_value: e.claim_value,
     publication_status: e.publication_status || 'Internal only',
     reviewer_status: e.reviewer_status,
+    evidence_type: e.evidence_type,
+    verified_at: e.verified_at || null,
+    confidence: e.confidence || null,
   }));
 
   // Build index maps

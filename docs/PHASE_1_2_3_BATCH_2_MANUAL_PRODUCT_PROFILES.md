@@ -29,15 +29,15 @@ Brevo (`cand_mkt_003` — Marketing Automation and ABM) remains unassessed and e
 The structured research artifacts generated in `data/research/batch-2/` comprise:
 - **Vendors:** 5 corporate entities evaluated (with multi-entity corporate hierarchies, registered jurisdictions, official addresses, and verified legal entity evidence references)
 - **Products:** 5 software tools profiled across canonical categories with material field evidence
-- **Pricing Plans:** 35 granular pricing plan records (monthly, annual, volume tiers, seat minimums, and custom enterprise plans)
-- **Integrations:** 23 native, API, webhook, and third-party connector records (18 `Verified`, 5 `Vendor-claimed`)
+- **Pricing Plans:** 46 granular pricing plan records (monthly, annual, Zoho India INR tiers, volume tiers, seat minimums, and custom enterprise plans)
+- **Integrations:** 23 native, API, webhook, and third-party connector records (20 `Verified`, 3 `Vendor-claimed`)
 - **India Suitability:** 5 discrete multi-dimensional assessments covering all 8 required operational dimensions (supported by 40 field-level evidence claims and 5 primary records)
-- **Evidence Sources:** 44 canonical URLs across 11 approved canonical hostnames (`www.zoho.com`, `www.apollo.io`, `docs.apollo.io`, `www.smartlead.ai`, `api.smartlead.ai`, `customer.io`, `www.make.com`, `help.zoho.com`, `knowledge.apollo.io`, `helpcenter.smartlead.ai`, `apps.make.com`)
-- **Fact Claims:** 125 claim-level evidence records with verified source excerpts and source-grounded paraphrases ($\le 300$ characters) and strictly valid calendar dates
-- **Confidence Calibration:** 84 `High` (67.2%), 41 `Medium` (32.8%), 0 `Low`, 0 `Unknown` (no blanket high confidence; unconfirmed regional statuses and vendor-claimed integrations calibrated to Medium)
-- **Evidence Audit Manifest:** Governed by [`docs/BATCH_2_EVIDENCE_AUDIT_MANIFEST.md`](./BATCH_2_EVIDENCE_AUDIT_MANIFEST.md) tracking all 127 evidence entries (110 `Verified against source` [84 High, 26 Medium], 15 `Partially supported` [15 Medium], 2 `Unsupported` [2 Low, removed from active dataset]). Evidence type breakdown: 9 Verbatim (all 9 active, Verified against source: 3 High, 6 Medium), 118 Source-grounded paraphrase (116 active [81 High, 35 Medium], 2 removed [2 Low]).
+- **Evidence Sources:** 47 canonical URLs across 12 approved canonical hostnames (`www.zoho.com`, `www.apollo.io`, `docs.apollo.io`, `www.smartlead.ai`, `api.smartlead.ai`, `customer.io`, `www.make.com`, `help.zoho.com`, `knowledge.apollo.io`, `helpcenter.smartlead.ai`, `apps.make.com`, `zapier.com`)
+- **Fact Claims:** 136 claim-level evidence records with verified source excerpts and source-grounded paraphrases ($\le 300$ characters) and strictly valid calendar dates
+- **Confidence Calibration:** 97 `High` (71.3%), 39 `Medium` (28.7%), 0 `Low`, 0 `Unknown` (no blanket high confidence; unconfirmed regional statuses and remaining vendor-claimed integrations calibrated to Medium)
+- **Evidence Audit Manifest:** Governed by [`docs/BATCH_2_EVIDENCE_AUDIT_MANIFEST.md`](./BATCH_2_EVIDENCE_AUDIT_MANIFEST.md) tracking all 138 evidence entries (123 `Verified against source` [97 High, 26 Medium], 13 `Partially supported` [13 Medium], 2 `Unsupported` [2 Low, removed from active dataset]). Evidence type breakdown: 9 Verbatim (all 9 active, Verified against source: 3 High, 6 Medium), 129 Source-grounded paraphrase (127 active [114 Verified against source, 13 Partially supported], 2 removed [2 Low]).
 
-All 125 active claim-level records carry `publication_status = "Internal only"`. This research is an internal baseline and is not cleared for commercial public release or front-end presentation.
+All 136 active claim-level records carry `publication_status = "Internal only"`. This research is an internal baseline and is not cleared for commercial public release or front-end presentation.
 
 ---
 

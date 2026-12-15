@@ -31,7 +31,7 @@ const evidenceSources = [
     source_category: 'Official Vendor Info',
     source_permission_status: 'approved_manual_only',
     exact_source_url: 'https://www.hubspot.com/',
-    accessed_on: '2026-11-15',
+    accessed_on: '2026-12-14',
     access_method: 'manual_browser_review',
     metadata_verification_method: 'manual_browser_review',
     research_use_permission: 'allowed_manual_research',
@@ -45,7 +45,7 @@ const evidenceSources = [
     source_category: 'Official Vendor Info',
     source_permission_status: 'approved_manual_only',
     exact_source_url: 'https://www.hubspot.com/pricing/crm',
-    accessed_on: '2026-11-15',
+    accessed_on: '2026-12-14',
     access_method: 'manual_browser_review',
     metadata_verification_method: 'manual_browser_review',
     research_use_permission: 'allowed_manual_research',
@@ -59,7 +59,7 @@ const evidenceSources = [
     source_category: 'Official Vendor Info',
     source_permission_status: 'approved_manual_only',
     exact_source_url: 'https://developers.hubspot.com/docs/',
-    accessed_on: '2026-11-15',
+    accessed_on: '2026-12-14',
     access_method: 'manual_browser_review',
     metadata_verification_method: 'manual_browser_review',
     research_use_permission: 'allowed_manual_research',
@@ -73,13 +73,13 @@ const evidenceSources = [
     source_category: 'Official Vendor Info',
     source_permission_status: 'approved_manual_only',
     exact_source_url: 'https://legal.hubspot.com/jst-india',
-    accessed_on: '2026-11-15',
+    accessed_on: '2026-12-14',
     access_method: 'manual_browser_review',
     metadata_verification_method: 'manual_browser_review',
     research_use_permission: 'allowed_manual_research',
     reuse_restriction: 'internal_research_only_no_republication',
     source_verification_status: 'verified_canonical_url',
-    notes: 'Official HubSpot Jurisdiction Specific Terms for India detailing contracting entity HubSpot India Private Limited and GST treatment.'
+    notes: 'Official HubSpot Jurisdiction Specific Terms for India detailing contracting entity HubSpot India Private Limited (CIN U62099KA2024FTC187995, PAN AAHCH3278H), OIDAR GST, IRN e-invoicing, and TDS.'
   },
   {
     source_id: 'src_batch3_hubspot_terms',
@@ -87,7 +87,7 @@ const evidenceSources = [
     source_category: 'Official Vendor Info',
     source_permission_status: 'approved_manual_only',
     exact_source_url: 'https://legal.hubspot.com/terms-of-service',
-    accessed_on: '2026-11-15',
+    accessed_on: '2026-12-14',
     access_method: 'manual_browser_review',
     metadata_verification_method: 'manual_browser_review',
     research_use_permission: 'allowed_manual_research',
@@ -95,15 +95,29 @@ const evidenceSources = [
     source_verification_status: 'verified_canonical_url',
     notes: 'Official HubSpot Customer Terms of Service governing platform usage, support SLAs, and global parent contracting.'
   },
+  {
+    source_id: 'src_batch3_hubspot_zapier',
+    hostname: 'zapier.com',
+    source_category: 'Official Vendor Info',
+    source_permission_status: 'approved_manual_only',
+    exact_source_url: 'https://zapier.com/apps/hubspot/integrations',
+    accessed_on: '2026-12-14',
+    access_method: 'manual_browser_review',
+    metadata_verification_method: 'manual_browser_review',
+    research_use_permission: 'allowed_manual_research',
+    reuse_restriction: 'internal_research_only_no_republication',
+    source_verification_status: 'verified_canonical_url',
+    notes: 'Official Zapier app integration directory page documenting HubSpot triggers, actions, and searches.'
+  },
 
-  // Pipedrive (www.pipedrive.com, developers.pipedrive.com)
+  // Pipedrive (www.pipedrive.com, developers.pipedrive.com, zapier.com)
   {
     source_id: 'src_batch3_pipedrive_corp',
     hostname: 'www.pipedrive.com',
     source_category: 'Official Vendor Info',
     source_permission_status: 'approved_manual_only',
     exact_source_url: 'https://www.pipedrive.com/',
-    accessed_on: '2026-11-15',
+    accessed_on: '2026-12-14',
     access_method: 'manual_browser_review',
     metadata_verification_method: 'manual_browser_review',
     research_use_permission: 'allowed_manual_research',
@@ -117,7 +131,7 @@ const evidenceSources = [
     source_category: 'Official Vendor Info',
     source_permission_status: 'approved_manual_only',
     exact_source_url: 'https://www.pipedrive.com/en/pricing',
-    accessed_on: '2026-11-15',
+    accessed_on: '2026-12-14',
     access_method: 'manual_browser_review',
     metadata_verification_method: 'manual_browser_review',
     research_use_permission: 'allowed_manual_research',
@@ -131,7 +145,7 @@ const evidenceSources = [
     source_category: 'Official Vendor Info',
     source_permission_status: 'approved_manual_only',
     exact_source_url: 'https://developers.pipedrive.com/docs/api/v1',
-    accessed_on: '2026-11-15',
+    accessed_on: '2026-12-14',
     access_method: 'manual_browser_review',
     metadata_verification_method: 'manual_browser_review',
     research_use_permission: 'allowed_manual_research',
@@ -145,13 +159,27 @@ const evidenceSources = [
     source_category: 'Official Vendor Info',
     source_permission_status: 'approved_manual_only',
     exact_source_url: 'https://www.pipedrive.com/en/terms-of-service',
-    accessed_on: '2026-11-15',
+    accessed_on: '2026-12-14',
     access_method: 'manual_browser_review',
     metadata_verification_method: 'manual_browser_review',
     research_use_permission: 'allowed_manual_research',
     reuse_restriction: 'internal_research_only_no_republication',
     source_verification_status: 'verified_canonical_url',
     notes: 'Official Pipedrive Terms of Service governing corporate entities (Pipedrive Inc. / Pipedrive OU) and cross-border billing.'
+  },
+  {
+    source_id: 'src_batch3_pipedrive_zapier',
+    hostname: 'zapier.com',
+    source_category: 'Official Vendor Info',
+    source_permission_status: 'approved_manual_only',
+    exact_source_url: 'https://zapier.com/apps/pipedrive/integrations',
+    accessed_on: '2026-12-14',
+    access_method: 'manual_browser_review',
+    metadata_verification_method: 'manual_browser_review',
+    research_use_permission: 'allowed_manual_research',
+    reuse_restriction: 'internal_research_only_no_republication',
+    source_verification_status: 'verified_canonical_url',
+    notes: 'Official Zapier app integration directory page documenting Pipedrive triggers, actions, and searches.'
   },
 
   // ZoomInfo (www.zoominfo.com, api-docs.zoominfo.com)
@@ -291,6 +319,7 @@ const products = [
     candidate_id: 'cand_crm_002',
     product_name: 'HubSpot CRM',
     slug: 'hubspot-crm',
+    product_status: 'Active',
     primary_category: 'CRM and Revenue Operations',
     secondary_category: ['pipeline-management', 'contact-tracking', 'sales-automation'],
     product_url: 'https://www.hubspot.com/products/crm',
@@ -312,6 +341,7 @@ const products = [
     candidate_id: 'cand_crm_005',
     product_name: 'Pipedrive',
     slug: 'pipedrive',
+    product_status: 'Active',
     primary_category: 'CRM and Revenue Operations',
     secondary_category: ['deal-tracking', 'activity-management', 'sales-forecasting'],
     product_url: 'https://www.pipedrive.com/',
@@ -333,6 +363,7 @@ const products = [
     candidate_id: 'cand_pro_005',
     product_name: 'ZoomInfo',
     slug: 'zoominfo',
+    product_status: 'Active',
     primary_category: 'Prospecting and Enrichment',
     secondary_category: ['b2b-contact-data', 'data-enrichment', 'buyer-intent'],
     product_url: 'https://www.zoominfo.com/',
@@ -362,12 +393,12 @@ const pricingPlans = [
     billing_interval: 'Monthly',
     billing_basis: 'Flat Rate',
     minimum_seats: null,
-    usage_limits: 'Up to 1,000,000 contacts, basic reporting dashboard, 1 shared inbox',
+    usage_limits: 'Up to 1,000,000 contacts (up to 2 users on free CRM tools), basic reporting dashboard, 1 shared inbox',
     annual_commitment: false,
     tax_treatment: 'GST Documented / Added at Checkout',
     pricing_status: 'Publicly listed',
     pricing_source: 'https://www.hubspot.com/pricing/crm',
-    verification_date: '2026-11-15'
+    verification_date: '2026-12-14'
   },
   {
     pricing_id: 'prc_hubspot_crm_starter_monthly',
@@ -378,12 +409,12 @@ const pricingPlans = [
     billing_interval: 'Monthly',
     billing_basis: 'Per User / Per Seat',
     minimum_seats: null,
-    usage_limits: '1,000 marketing contacts, simple forms, deal pipelines, live chat',
+    usage_limits: '1,000 marketing contacts, simple forms, deal pipelines, live chat; no mandatory onboarding fee',
     annual_commitment: false,
     tax_treatment: 'GST Documented / Added at Checkout',
     pricing_status: 'Publicly listed',
     pricing_source: 'https://www.hubspot.com/pricing/crm',
-    verification_date: '2026-11-15'
+    verification_date: '2026-12-14'
   },
   {
     pricing_id: 'prc_hubspot_crm_starter_annual',
@@ -394,12 +425,12 @@ const pricingPlans = [
     billing_interval: 'Annual',
     billing_basis: 'Per User / Per Seat',
     minimum_seats: null,
-    usage_limits: '1,000 marketing contacts, simple forms, deal pipelines, live chat',
+    usage_limits: '1,000 marketing contacts, simple forms, deal pipelines, live chat; no mandatory onboarding fee',
     annual_commitment: true,
     tax_treatment: 'GST Documented / Added at Checkout',
     pricing_status: 'Publicly listed',
     pricing_source: 'https://www.hubspot.com/pricing/crm',
-    verification_date: '2026-11-15'
+    verification_date: '2026-12-14'
   },
   {
     pricing_id: 'prc_hubspot_crm_pro_monthly',
@@ -410,12 +441,12 @@ const pricingPlans = [
     billing_interval: 'Monthly',
     billing_basis: 'Per Volume / Usage Metric',
     minimum_seats: 5,
-    usage_limits: 'Includes 5 core seats, 2,000 marketing contacts, automated workflows, custom reporting',
+    usage_limits: 'Includes 5 core seats, 2,000 marketing contacts, automated workflows, custom reporting; mandatory one-time onboarding fee applies',
     annual_commitment: false,
     tax_treatment: 'GST Documented / Added at Checkout',
     pricing_status: 'Publicly listed',
     pricing_source: 'https://www.hubspot.com/pricing/crm',
-    verification_date: '2026-11-15'
+    verification_date: '2026-12-14'
   },
   {
     pricing_id: 'prc_hubspot_crm_pro_annual',
@@ -426,12 +457,12 @@ const pricingPlans = [
     billing_interval: 'Annual',
     billing_basis: 'Per Volume / Usage Metric',
     minimum_seats: 5,
-    usage_limits: 'Includes 5 core seats, 2,000 marketing contacts, automated workflows, custom reporting',
+    usage_limits: 'Includes 5 core seats, 2,000 marketing contacts, automated workflows, custom reporting; mandatory one-time onboarding fee ($1,500 USD indicative)',
     annual_commitment: true,
     tax_treatment: 'GST Documented / Added at Checkout',
     pricing_status: 'Publicly listed',
     pricing_source: 'https://www.hubspot.com/pricing/crm',
-    verification_date: '2026-11-15'
+    verification_date: '2026-12-14'
   },
   {
     pricing_id: 'prc_hubspot_crm_enterprise',
@@ -442,12 +473,12 @@ const pricingPlans = [
     billing_interval: 'Annual',
     billing_basis: 'Per Volume / Usage Metric',
     minimum_seats: 10,
-    usage_limits: 'Includes 10 core seats, 10,000 marketing contacts, custom objects, advanced permissions, predictive lead scoring',
+    usage_limits: 'Includes 10 core seats, 10,000 marketing contacts, custom objects, predictive lead scoring; mandatory one-time onboarding fee ($3,500 USD indicative)',
     annual_commitment: true,
     tax_treatment: 'GST Documented / Added at Checkout',
     pricing_status: 'Publicly listed',
     pricing_source: 'https://www.hubspot.com/pricing/crm',
-    verification_date: '2026-11-15'
+    verification_date: '2026-12-14'
   },
 
   // Pipedrive (8 plans - current Lite, Growth, Premium, Ultimate)
@@ -465,7 +496,7 @@ const pricingPlans = [
     tax_treatment: 'Unknown',
     pricing_status: 'Publicly listed',
     pricing_source: 'https://www.pipedrive.com/en/pricing',
-    verification_date: '2026-11-15'
+    verification_date: '2026-12-14'
   },
   {
     pricing_id: 'prc_pipedrive_lite_annual',
@@ -481,7 +512,7 @@ const pricingPlans = [
     tax_treatment: 'Unknown',
     pricing_status: 'Publicly listed',
     pricing_source: 'https://www.pipedrive.com/en/pricing',
-    verification_date: '2026-11-15'
+    verification_date: '2026-12-14'
   },
   {
     pricing_id: 'prc_pipedrive_growth_monthly',
@@ -497,7 +528,7 @@ const pricingPlans = [
     tax_treatment: 'Unknown',
     pricing_status: 'Publicly listed',
     pricing_source: 'https://www.pipedrive.com/en/pricing',
-    verification_date: '2026-11-15'
+    verification_date: '2026-12-14'
   },
   {
     pricing_id: 'prc_pipedrive_growth_annual',
@@ -513,7 +544,7 @@ const pricingPlans = [
     tax_treatment: 'Unknown',
     pricing_status: 'Publicly listed',
     pricing_source: 'https://www.pipedrive.com/en/pricing',
-    verification_date: '2026-11-15'
+    verification_date: '2026-12-14'
   },
   {
     pricing_id: 'prc_pipedrive_premium_monthly',
@@ -529,7 +560,7 @@ const pricingPlans = [
     tax_treatment: 'Unknown',
     pricing_status: 'Publicly listed',
     pricing_source: 'https://www.pipedrive.com/en/pricing',
-    verification_date: '2026-11-15'
+    verification_date: '2026-12-14'
   },
   {
     pricing_id: 'prc_pipedrive_premium_annual',
@@ -545,7 +576,7 @@ const pricingPlans = [
     tax_treatment: 'Unknown',
     pricing_status: 'Publicly listed',
     pricing_source: 'https://www.pipedrive.com/en/pricing',
-    verification_date: '2026-11-15'
+    verification_date: '2026-12-14'
   },
   {
     pricing_id: 'prc_pipedrive_ultimate_monthly',
@@ -561,7 +592,7 @@ const pricingPlans = [
     tax_treatment: 'Unknown',
     pricing_status: 'Publicly listed',
     pricing_source: 'https://www.pipedrive.com/en/pricing',
-    verification_date: '2026-11-15'
+    verification_date: '2026-12-14'
   },
   {
     pricing_id: 'prc_pipedrive_ultimate_annual',
@@ -577,7 +608,7 @@ const pricingPlans = [
     tax_treatment: 'Unknown',
     pricing_status: 'Publicly listed',
     pricing_source: 'https://www.pipedrive.com/en/pricing',
-    verification_date: '2026-11-15'
+    verification_date: '2026-12-14'
   },
 
   // ZoomInfo (3 custom quote-based solutions)
@@ -686,8 +717,8 @@ const integrations = [
     data_flow_direction: 'Scenario-dependent',
     trigger_model: 'Mixed',
     plan_dependency: 'All plans',
-    API_documentation_url: null,
-    verification_status: 'Vendor-claimed',
+    API_documentation_url: 'https://zapier.com/apps/hubspot/integrations',
+    verification_status: 'Verified',
     evidence_reference: 'evd_batch3_hubspot_int_zapier'
   },
   {
@@ -758,8 +789,8 @@ const integrations = [
     data_flow_direction: 'Scenario-dependent',
     trigger_model: 'Mixed',
     plan_dependency: 'All plans',
-    API_documentation_url: null,
-    verification_status: 'Vendor-claimed',
+    API_documentation_url: 'https://zapier.com/apps/pipedrive/integrations',
+    verification_status: 'Verified',
     evidence_reference: 'evd_batch3_pipedrive_int_zapier'
   },
   {
@@ -854,9 +885,9 @@ const integrations = [
 const indiaSuitability = [
   {
     product_id: 'prod_hubspot_crm',
-    legal_contracting_entity: 'HubSpot India Private Limited (for contracts beginning on/after 14 July 2025; existing prior agreements contract with HubSpot, Inc. unless Order Form provides otherwise)',
+    legal_contracting_entity: 'HubSpot India Private Limited (CIN U62099KA2024FTC187995, PAN AAHCH3278H; for contracts beginning on/after 14 July 2025; existing prior agreements contract with HubSpot, Inc. unless Order Form provides otherwise)',
     INR_billing_status: 'unknown',
-    GST_invoice_status: 'unknown',
+    GST_invoice_status: 'confirmed',
     support_region: 'Global / APAC',
     support_hours: 'US business hours (EST) with 24x5 email ticket support',
     India_data_coverage: 'Not applicable',
@@ -936,7 +967,7 @@ const factEvidence = [
     reviewer_status: 'Verified against source',
     evidence_type: 'Verbatim',
     confidence: 'High',
-    verified_at: '2026-11-15',
+    verified_at: '2026-12-14',
     publication_status: 'Internal only'
   },
   {
@@ -944,14 +975,14 @@ const factEvidence = [
     entity_type: 'Vendor',
     entity_id: 'ven_hubspot',
     field_name: 'associated_legal_entities',
-    claim_value: 'HubSpot India Private Limited contracts with Indian customers for agreements starting on/after 14 July 2025.',
+    claim_value: 'HubSpot India Private Limited (CIN U62099KA2024FTC187995, PAN AAHCH3278H) contracts with Indian customers for agreements starting on/after 14 July 2025.',
     claim_type: 'corporate_identity',
     source_id: 'src_batch3_hubspot_legal',
-    evidence_excerpt: 'Indian customers with contracts beginning on or after 14 July 2025 generally contract with HubSpot India Private Limited.',
+    evidence_excerpt: 'Indian customers with contracts beginning on or after 14 July 2025 contract with HubSpot India Private Limited (CIN U62099KA2024FTC187995, PAN AAHCH3278H).',
     reviewer_status: 'Verified against source',
     evidence_type: 'Source-grounded paraphrase',
     confidence: 'High',
-    verified_at: '2026-11-15',
+    verified_at: '2026-12-14',
     publication_status: 'Internal only'
   },
 
@@ -968,7 +999,7 @@ const factEvidence = [
     reviewer_status: 'Verified against source',
     evidence_type: 'Source-grounded paraphrase',
     confidence: 'High',
-    verified_at: '2026-11-15',
+    verified_at: '2026-12-14',
     publication_status: 'Internal only'
   },
   {
@@ -983,7 +1014,7 @@ const factEvidence = [
     reviewer_status: 'Verified against source',
     evidence_type: 'Source-grounded paraphrase',
     confidence: 'High',
-    verified_at: '2026-11-15',
+    verified_at: '2026-12-14',
     publication_status: 'Internal only'
   },
   {
@@ -998,7 +1029,7 @@ const factEvidence = [
     reviewer_status: 'Verified against source',
     evidence_type: 'Source-grounded paraphrase',
     confidence: 'High',
-    verified_at: '2026-11-15',
+    verified_at: '2026-12-14',
     publication_status: 'Internal only'
   },
 
@@ -1015,7 +1046,7 @@ const factEvidence = [
     reviewer_status: 'Verified against source',
     evidence_type: 'Verbatim',
     confidence: 'High',
-    verified_at: '2026-11-15',
+    verified_at: '2026-12-14',
     publication_status: 'Internal only'
   },
   {
@@ -1030,7 +1061,7 @@ const factEvidence = [
     reviewer_status: 'Verified against source',
     evidence_type: 'Verbatim',
     confidence: 'High',
-    verified_at: '2026-11-15',
+    verified_at: '2026-12-14',
     publication_status: 'Internal only'
   },
   {
@@ -1045,7 +1076,7 @@ const factEvidence = [
     reviewer_status: 'Verified against source',
     evidence_type: 'Verbatim',
     confidence: 'High',
-    verified_at: '2026-11-15',
+    verified_at: '2026-12-14',
     publication_status: 'Internal only'
   },
   {
@@ -1053,14 +1084,14 @@ const factEvidence = [
     entity_type: 'Pricing',
     entity_id: 'prc_hubspot_crm_pro_monthly',
     field_name: 'listed_price',
-    claim_value: 'Professional Monthly is listed at $500 per month including 5 core seats.',
+    claim_value: 'Professional Monthly is listed at $500 per month including 5 core seats (mandatory one-time onboarding fee applies).',
     claim_type: 'pricing_fact',
     source_id: 'src_batch3_hubspot_pricing',
-    evidence_excerpt: 'Professional: $500/month includes 5 seats, billed monthly.',
+    evidence_excerpt: 'Professional: $500/month includes 5 seats, billed monthly; mandatory one-time onboarding applies.',
     reviewer_status: 'Verified against source',
-    evidence_type: 'Verbatim',
+    evidence_type: 'Source-grounded paraphrase',
     confidence: 'High',
-    verified_at: '2026-11-15',
+    verified_at: '2026-12-14',
     publication_status: 'Internal only'
   },
   {
@@ -1068,14 +1099,14 @@ const factEvidence = [
     entity_type: 'Pricing',
     entity_id: 'prc_hubspot_crm_pro_annual',
     field_name: 'listed_price',
-    claim_value: 'Professional Annual is listed at $450 per month including 5 core seats billed annually.',
+    claim_value: 'Professional Annual is listed at $450 per month including 5 core seats billed annually (mandatory one-time onboarding fee applies).',
     claim_type: 'pricing_fact',
     source_id: 'src_batch3_hubspot_pricing',
-    evidence_excerpt: 'Professional: $450/month includes 5 seats, billed annually ($5,400/yr).',
+    evidence_excerpt: 'Professional: $450/month includes 5 seats, billed annually ($5,400/yr) plus mandatory onboarding.',
     reviewer_status: 'Verified against source',
-    evidence_type: 'Verbatim',
+    evidence_type: 'Source-grounded paraphrase',
     confidence: 'High',
-    verified_at: '2026-11-15',
+    verified_at: '2026-12-14',
     publication_status: 'Internal only'
   },
   {
@@ -1083,14 +1114,14 @@ const factEvidence = [
     entity_type: 'Pricing',
     entity_id: 'prc_hubspot_crm_enterprise',
     field_name: 'listed_price',
-    claim_value: 'Enterprise is listed at $1,500 per month including 10 core seats on annual contract.',
+    claim_value: 'Enterprise is listed at $1,500 per month including 10 core seats on annual contract (mandatory one-time onboarding fee applies).',
     claim_type: 'pricing_fact',
     source_id: 'src_batch3_hubspot_pricing',
-    evidence_excerpt: 'Enterprise: $1,500/month includes 10 seats, billed annually ($18,000/yr).',
+    evidence_excerpt: 'Enterprise: $1,500/month includes 10 seats, billed annually ($18,000/yr) plus mandatory onboarding.',
     reviewer_status: 'Verified against source',
-    evidence_type: 'Verbatim',
+    evidence_type: 'Source-grounded paraphrase',
     confidence: 'High',
-    verified_at: '2026-11-15',
+    verified_at: '2026-12-14',
     publication_status: 'Internal only'
   },
 
@@ -1107,7 +1138,7 @@ const factEvidence = [
     reviewer_status: 'Verified against source',
     evidence_type: 'Source-grounded paraphrase',
     confidence: 'High',
-    verified_at: '2026-11-15',
+    verified_at: '2026-12-14',
     publication_status: 'Internal only'
   },
   {
@@ -1122,7 +1153,7 @@ const factEvidence = [
     reviewer_status: 'Verified against source',
     evidence_type: 'Source-grounded paraphrase',
     confidence: 'High',
-    verified_at: '2026-11-15',
+    verified_at: '2026-12-14',
     publication_status: 'Internal only'
   },
   {
@@ -1137,7 +1168,7 @@ const factEvidence = [
     reviewer_status: 'Verified against source',
     evidence_type: 'Source-grounded paraphrase',
     confidence: 'High',
-    verified_at: '2026-11-15',
+    verified_at: '2026-12-14',
     publication_status: 'Internal only'
   },
   {
@@ -1147,12 +1178,12 @@ const factEvidence = [
     field_name: 'integration_type',
     claim_value: 'Third-party iPaaS connector supporting multi-step triggers and actions between HubSpot and external apps.',
     claim_type: 'integration_evidence',
-    source_id: 'src_batch3_hubspot_corp',
-    evidence_excerpt: 'Connect HubSpot with over 5,000 web applications through Zapier triggers and actions.',
-    reviewer_status: 'Partially supported',
+    source_id: 'src_batch3_hubspot_zapier',
+    evidence_excerpt: 'Connect HubSpot with Zapier triggers and actions to sync contacts, companies, and deals across web applications.',
+    reviewer_status: 'Verified against source',
     evidence_type: 'Source-grounded paraphrase',
-    confidence: 'Medium',
-    verified_at: '2026-11-15',
+    confidence: 'High',
+    verified_at: '2026-12-14',
     publication_status: 'Internal only'
   },
   {
@@ -1167,7 +1198,7 @@ const factEvidence = [
     reviewer_status: 'Verified against source',
     evidence_type: 'Source-grounded paraphrase',
     confidence: 'High',
-    verified_at: '2026-11-15',
+    verified_at: '2026-12-14',
     publication_status: 'Internal only'
   },
 
@@ -1177,14 +1208,14 @@ const factEvidence = [
     entity_type: 'IndiaSuitability',
     entity_id: 'prod_hubspot_crm',
     field_name: 'legal_contracting_entity',
-    claim_value: 'HubSpot India Private Limited contracts with Indian customers beginning on/after 14 July 2025; existing prior agreements contract with HubSpot, Inc.',
+    claim_value: 'HubSpot India Private Limited (CIN U62099KA2024FTC187995, PAN AAHCH3278H) contracts with Indian customers starting on/after 14 July 2025.',
     claim_type: 'regional_billing',
     source_id: 'src_batch3_hubspot_legal',
-    evidence_excerpt: 'Customers located in India with agreements beginning on or after 14 July 2025 contract with HubSpot India Private Limited.',
+    evidence_excerpt: 'Customers in India with agreements on or after 14 July 2025 contract with HubSpot India Private Limited (CIN U62099KA2024FTC187995, PAN AAHCH3278H).',
     reviewer_status: 'Verified against source',
     evidence_type: 'Source-grounded paraphrase',
     confidence: 'High',
-    verified_at: '2026-11-15',
+    verified_at: '2026-12-14',
     publication_status: 'Internal only'
   },
   {
@@ -1192,14 +1223,14 @@ const factEvidence = [
     entity_type: 'IndiaSuitability',
     entity_id: 'prod_hubspot_crm',
     field_name: 'INR_billing_status',
-    claim_value: 'HubSpot pricing is officially listed in USD; domestic Indian Rupee payment gateway is not confirmed on public pricing.',
+    claim_value: 'Registered global pricing is in USD; localized INR tiers (plus >₹15,000 RBI e-mandate constraints) appear on unregistered hubspot.in so INR billing remains unknown.',
     claim_type: 'regional_billing',
     source_id: 'src_batch3_hubspot_pricing',
-    evidence_excerpt: 'All standard HubSpot pricing is quoted and billed in USD.',
+    evidence_excerpt: 'Canonical registered pricing is quoted in USD; regional INR tiers are surfaced on unindexed regional hubspot.in pages outside Section 6 hostnames.',
     reviewer_status: 'Verified against source',
     evidence_type: 'Source-grounded paraphrase',
     confidence: 'High',
-    verified_at: '2026-11-15',
+    verified_at: '2026-12-14',
     publication_status: 'Internal only'
   },
   {
@@ -1207,14 +1238,14 @@ const factEvidence = [
     entity_type: 'IndiaSuitability',
     entity_id: 'prod_hubspot_crm',
     field_name: 'GST_invoice_status',
-    claim_value: 'GST is charged extra under India terms; input tax credit / GSTIN-bearing B2B tax invoice is not explicitly confirmed.',
+    claim_value: 'GST_invoice_status is confirmed: HubSpot India Private Limited is OIDAR/GST-registered; fees exclude GST, valid GSTIN entries apply B2B reverse charge, IRN e-invoicing and Form 16A TDS apply.',
     claim_type: 'regional_billing',
     source_id: 'src_batch3_hubspot_legal',
-    evidence_excerpt: 'GST is charged extra under the relevant India terms.',
+    evidence_excerpt: 'HubSpot India Private Limited (PAN AAHCH3278H) is registered for OIDAR GST; GSTIN billing profiles, IRN e-invoicing, and Form 16A TDS apply.',
     reviewer_status: 'Verified against source',
     evidence_type: 'Source-grounded paraphrase',
     confidence: 'High',
-    verified_at: '2026-11-15',
+    verified_at: '2026-12-14',
     publication_status: 'Internal only'
   },
   {
@@ -1229,7 +1260,7 @@ const factEvidence = [
     reviewer_status: 'Verified against source',
     evidence_type: 'Source-grounded paraphrase',
     confidence: 'High',
-    verified_at: '2026-11-15',
+    verified_at: '2026-12-14',
     publication_status: 'Internal only'
   },
   {
@@ -1244,7 +1275,7 @@ const factEvidence = [
     reviewer_status: 'Verified against source',
     evidence_type: 'Source-grounded paraphrase',
     confidence: 'High',
-    verified_at: '2026-11-15',
+    verified_at: '2026-12-14',
     publication_status: 'Internal only'
   },
   {
@@ -1259,7 +1290,7 @@ const factEvidence = [
     reviewer_status: 'Verified against source',
     evidence_type: 'Source-grounded paraphrase',
     confidence: 'High',
-    verified_at: '2026-11-15',
+    verified_at: '2026-12-14',
     publication_status: 'Internal only'
   },
   {
@@ -1274,7 +1305,7 @@ const factEvidence = [
     reviewer_status: 'Verified against source',
     evidence_type: 'Source-grounded paraphrase',
     confidence: 'High',
-    verified_at: '2026-11-15',
+    verified_at: '2026-12-14',
     publication_status: 'Internal only'
   },
   {
@@ -1289,7 +1320,7 @@ const factEvidence = [
     reviewer_status: 'Verified against source',
     evidence_type: 'Source-grounded paraphrase',
     confidence: 'High',
-    verified_at: '2026-11-15',
+    verified_at: '2026-12-14',
     publication_status: 'Internal only'
   },
 
@@ -1307,7 +1338,7 @@ const factEvidence = [
     reviewer_status: 'Verified against source',
     evidence_type: 'Verbatim',
     confidence: 'High',
-    verified_at: '2026-11-15',
+    verified_at: '2026-12-14',
     publication_status: 'Internal only'
   },
   {
@@ -1322,7 +1353,7 @@ const factEvidence = [
     reviewer_status: 'Verified against source',
     evidence_type: 'Source-grounded paraphrase',
     confidence: 'High',
-    verified_at: '2026-11-15',
+    verified_at: '2026-12-14',
     publication_status: 'Internal only'
   },
 
@@ -1339,7 +1370,7 @@ const factEvidence = [
     reviewer_status: 'Verified against source',
     evidence_type: 'Verbatim',
     confidence: 'High',
-    verified_at: '2026-11-15',
+    verified_at: '2026-12-14',
     publication_status: 'Internal only'
   },
   {
@@ -1354,7 +1385,7 @@ const factEvidence = [
     reviewer_status: 'Verified against source',
     evidence_type: 'Source-grounded paraphrase',
     confidence: 'High',
-    verified_at: '2026-11-15',
+    verified_at: '2026-12-14',
     publication_status: 'Internal only'
   },
   {
@@ -1369,7 +1400,7 @@ const factEvidence = [
     reviewer_status: 'Verified against source',
     evidence_type: 'Source-grounded paraphrase',
     confidence: 'High',
-    verified_at: '2026-11-15',
+    verified_at: '2026-12-14',
     publication_status: 'Internal only'
   },
 
@@ -1386,7 +1417,7 @@ const factEvidence = [
     reviewer_status: 'Verified against source',
     evidence_type: 'Verbatim',
     confidence: 'High',
-    verified_at: '2026-11-15',
+    verified_at: '2026-12-14',
     publication_status: 'Internal only'
   },
   {
@@ -1401,7 +1432,7 @@ const factEvidence = [
     reviewer_status: 'Verified against source',
     evidence_type: 'Verbatim',
     confidence: 'High',
-    verified_at: '2026-11-15',
+    verified_at: '2026-12-14',
     publication_status: 'Internal only'
   },
   {
@@ -1416,7 +1447,7 @@ const factEvidence = [
     reviewer_status: 'Verified against source',
     evidence_type: 'Verbatim',
     confidence: 'High',
-    verified_at: '2026-11-15',
+    verified_at: '2026-12-14',
     publication_status: 'Internal only'
   },
   {
@@ -1431,7 +1462,7 @@ const factEvidence = [
     reviewer_status: 'Verified against source',
     evidence_type: 'Verbatim',
     confidence: 'High',
-    verified_at: '2026-11-15',
+    verified_at: '2026-12-14',
     publication_status: 'Internal only'
   },
   {
@@ -1446,7 +1477,7 @@ const factEvidence = [
     reviewer_status: 'Verified against source',
     evidence_type: 'Verbatim',
     confidence: 'High',
-    verified_at: '2026-11-15',
+    verified_at: '2026-12-14',
     publication_status: 'Internal only'
   },
   {
@@ -1461,7 +1492,7 @@ const factEvidence = [
     reviewer_status: 'Verified against source',
     evidence_type: 'Verbatim',
     confidence: 'High',
-    verified_at: '2026-11-15',
+    verified_at: '2026-12-14',
     publication_status: 'Internal only'
   },
   {
@@ -1476,7 +1507,7 @@ const factEvidence = [
     reviewer_status: 'Verified against source',
     evidence_type: 'Verbatim',
     confidence: 'High',
-    verified_at: '2026-11-15',
+    verified_at: '2026-12-14',
     publication_status: 'Internal only'
   },
   {
@@ -1491,7 +1522,7 @@ const factEvidence = [
     reviewer_status: 'Verified against source',
     evidence_type: 'Verbatim',
     confidence: 'High',
-    verified_at: '2026-11-15',
+    verified_at: '2026-12-14',
     publication_status: 'Internal only'
   },
 
@@ -1508,7 +1539,7 @@ const factEvidence = [
     reviewer_status: 'Verified against source',
     evidence_type: 'Source-grounded paraphrase',
     confidence: 'High',
-    verified_at: '2026-11-15',
+    verified_at: '2026-12-14',
     publication_status: 'Internal only'
   },
   {
@@ -1523,7 +1554,7 @@ const factEvidence = [
     reviewer_status: 'Verified against source',
     evidence_type: 'Source-grounded paraphrase',
     confidence: 'High',
-    verified_at: '2026-11-15',
+    verified_at: '2026-12-14',
     publication_status: 'Internal only'
   },
   {
@@ -1538,7 +1569,7 @@ const factEvidence = [
     reviewer_status: 'Verified against source',
     evidence_type: 'Source-grounded paraphrase',
     confidence: 'High',
-    verified_at: '2026-11-15',
+    verified_at: '2026-12-14',
     publication_status: 'Internal only'
   },
   {
@@ -1548,12 +1579,12 @@ const factEvidence = [
     field_name: 'integration_type',
     claim_value: 'Third-party connector supporting trigger and action scenarios across external SaaS tools.',
     claim_type: 'integration_evidence',
-    source_id: 'src_batch3_pipedrive_corp',
-    evidence_excerpt: 'Connect Pipedrive with thousands of web applications using Zapier triggers for deals, persons, and activities.',
-    reviewer_status: 'Partially supported',
+    source_id: 'src_batch3_pipedrive_zapier',
+    evidence_excerpt: 'Connect Pipedrive with Zapier triggers (New Deal, Updated Person) and actions (Create Deal, Create Activity).',
+    reviewer_status: 'Verified against source',
     evidence_type: 'Source-grounded paraphrase',
-    confidence: 'Medium',
-    verified_at: '2026-11-15',
+    confidence: 'High',
+    verified_at: '2026-12-14',
     publication_status: 'Internal only'
   },
   {
@@ -1568,7 +1599,7 @@ const factEvidence = [
     reviewer_status: 'Verified against source',
     evidence_type: 'Source-grounded paraphrase',
     confidence: 'High',
-    verified_at: '2026-11-15',
+    verified_at: '2026-12-14',
     publication_status: 'Internal only'
   },
 
@@ -1585,7 +1616,7 @@ const factEvidence = [
     reviewer_status: 'Verified against source',
     evidence_type: 'Source-grounded paraphrase',
     confidence: 'High',
-    verified_at: '2026-11-15',
+    verified_at: '2026-12-14',
     publication_status: 'Internal only'
   },
   {
@@ -1600,7 +1631,7 @@ const factEvidence = [
     reviewer_status: 'Verified against source',
     evidence_type: 'Source-grounded paraphrase',
     confidence: 'High',
-    verified_at: '2026-11-15',
+    verified_at: '2026-12-14',
     publication_status: 'Internal only'
   },
   {
@@ -1615,7 +1646,7 @@ const factEvidence = [
     reviewer_status: 'Verified against source',
     evidence_type: 'Source-grounded paraphrase',
     confidence: 'High',
-    verified_at: '2026-11-15',
+    verified_at: '2026-12-14',
     publication_status: 'Internal only'
   },
   {
@@ -1630,7 +1661,7 @@ const factEvidence = [
     reviewer_status: 'Verified against source',
     evidence_type: 'Source-grounded paraphrase',
     confidence: 'High',
-    verified_at: '2026-11-15',
+    verified_at: '2026-12-14',
     publication_status: 'Internal only'
   },
   {
@@ -1645,7 +1676,7 @@ const factEvidence = [
     reviewer_status: 'Verified against source',
     evidence_type: 'Source-grounded paraphrase',
     confidence: 'High',
-    verified_at: '2026-11-15',
+    verified_at: '2026-12-14',
     publication_status: 'Internal only'
   },
   {
@@ -1660,7 +1691,7 @@ const factEvidence = [
     reviewer_status: 'Verified against source',
     evidence_type: 'Source-grounded paraphrase',
     confidence: 'High',
-    verified_at: '2026-11-15',
+    verified_at: '2026-12-14',
     publication_status: 'Internal only'
   },
   {
@@ -1675,7 +1706,7 @@ const factEvidence = [
     reviewer_status: 'Verified against source',
     evidence_type: 'Source-grounded paraphrase',
     confidence: 'High',
-    verified_at: '2026-11-15',
+    verified_at: '2026-12-14',
     publication_status: 'Internal only'
   },
   {
@@ -1690,7 +1721,7 @@ const factEvidence = [
     reviewer_status: 'Verified against source',
     evidence_type: 'Source-grounded paraphrase',
     confidence: 'High',
-    verified_at: '2026-11-15',
+    verified_at: '2026-12-14',
     publication_status: 'Internal only'
   },
 

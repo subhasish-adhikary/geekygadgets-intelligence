@@ -5,7 +5,7 @@
     "source_category": "Official Vendor Info",
     "source_permission_status": "approved_manual_only",
     "exact_source_url": "https://www.zoho.com/",
-    "accessed_on": "2026-11-14",
+    "accessed_on": "2026-12-14",
     "notes": "Official Zoho corporate overview, global presence, and company profile."
   },
   {
@@ -14,7 +14,7 @@
     "source_category": "Official Vendor Info",
     "source_permission_status": "approved_manual_only",
     "exact_source_url": "https://www.zoho.com/crm/",
-    "accessed_on": "2026-11-14",
+    "accessed_on": "2026-12-14",
     "notes": "Canonical Zoho CRM product landing page detailing omnichannel sales, pipelines, and automation."
   },
   {
@@ -23,8 +23,17 @@
     "source_category": "Official Vendor Info",
     "source_permission_status": "approved_manual_only",
     "exact_source_url": "https://www.zoho.com/crm/zohocrm-pricing.html",
-    "accessed_on": "2026-11-14",
-    "notes": "Canonical Zoho CRM pricing page detailing Free, Standard, Professional, Enterprise, and Ultimate editions."
+    "accessed_on": "2026-12-14",
+    "notes": "Canonical Zoho CRM USD pricing page detailing Free, Standard, Professional, Enterprise, and Ultimate editions."
+  },
+  {
+    "source_id": "src_batch2_zoho_in_pricing",
+    "hostname": "www.zoho.com",
+    "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
+    "exact_source_url": "https://www.zoho.com/in/crm/zohocrm-pricing.html",
+    "accessed_on": "2026-12-14",
+    "notes": "Official Zoho CRM India pricing page detailing INR billing tiers (Free, Standard, Professional, Enterprise, Ultimate) exclusive of 18% GST."
   },
   {
     "source_id": "src_batch2_zoho_api",
@@ -104,7 +113,7 @@
     "source_category": "Official Vendor Info",
     "source_permission_status": "approved_manual_only",
     "exact_source_url": "https://www.smartlead.ai/",
-    "accessed_on": "2026-11-14",
+    "accessed_on": "2026-12-14",
     "notes": "Official Smartlead homepage detailing cold email deliverability, mailbox rotation, and warmup."
   },
   {
@@ -113,8 +122,8 @@
     "source_category": "Official Vendor Info",
     "source_permission_status": "approved_manual_only",
     "exact_source_url": "https://www.smartlead.ai/pricing",
-    "accessed_on": "2026-11-14",
-    "notes": "Official Smartlead pricing page detailing Basic, Pro, and Custom outbound plans."
+    "accessed_on": "2026-12-14",
+    "notes": "Official Smartlead pricing page detailing Base/Basic, Pro, Unlimited Smart, and Unlimited Prime outbound plans."
   },
   {
     "source_id": "src_batch2_smartlead_api",
@@ -122,7 +131,7 @@
     "source_category": "Official Vendor Info",
     "source_permission_status": "approved_manual_only",
     "exact_source_url": "https://api.smartlead.ai/reference/",
-    "accessed_on": "2026-11-14",
+    "accessed_on": "2026-12-14",
     "notes": "Official Smartlead REST API documentation hosted on ReadMe."
   },
   {
@@ -131,7 +140,7 @@
     "source_category": "Official Vendor Info",
     "source_permission_status": "approved_manual_only",
     "exact_source_url": "https://www.smartlead.ai/faq",
-    "accessed_on": "2026-11-14",
+    "accessed_on": "2026-12-14",
     "notes": "Official Smartlead FAQ page detailing mailbox limits, warmup mechanisms, and lead management."
   },
   {
@@ -140,7 +149,7 @@
     "source_category": "Official Vendor Info",
     "source_permission_status": "approved_manual_only",
     "exact_source_url": "https://www.smartlead.ai/new-terms-and-conditions",
-    "accessed_on": "2026-11-14",
+    "accessed_on": "2026-12-14",
     "notes": "Official Smartlead Terms and Conditions documenting 521 Products Pty Ltd Australian legal entity."
   },
   {
@@ -311,8 +320,26 @@
     "source_category": "Official Vendor Info",
     "source_permission_status": "approved_manual_only",
     "exact_source_url": "https://api.smartlead.ai/reference/webhook-settings",
-    "accessed_on": "2026-11-14",
+    "accessed_on": "2026-12-14",
     "notes": "Official Smartlead API documentation for webhook event notifications."
+  },
+  {
+    "source_id": "src_batch2_zapier_zohocrm",
+    "hostname": "zapier.com",
+    "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
+    "exact_source_url": "https://zapier.com/apps/zoho-crm/integrations",
+    "accessed_on": "2026-12-14",
+    "notes": "Official Zapier app integration directory page documenting Zoho CRM triggers, actions, and searches."
+  },
+  {
+    "source_id": "src_batch2_zapier_smartlead",
+    "hostname": "zapier.com",
+    "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
+    "exact_source_url": "https://zapier.com/apps/smartlead/integrations",
+    "accessed_on": "2026-12-14",
+    "notes": "Official Zapier app integration directory page documenting Smartlead outbound triggers and actions."
   },
   {
     "source_id": "src_batch2_customerio_segment_docs",

@@ -5,7 +5,9 @@
     "target_system": "Google Workspace / Gmail",
     "integration_type": "Native integration",
     "directionality": "Bi-directional",
+    "trigger_model": "Mixed",
     "plan_dependency": "All tiers (Free, Growth, Pro, Enterprise)",
+    "API_documentation_url": "https://www.freshworks.com/crm/sales/",
     "verification_status": "Verified",
     "evidence_reference": "evd_batch1_freshsales_int_gmail"
   },
@@ -15,7 +17,9 @@
     "target_system": "Microsoft 365 / Outlook",
     "integration_type": "Native integration",
     "directionality": "Bi-directional",
+    "trigger_model": "Mixed",
     "plan_dependency": "All tiers (Free, Growth, Pro, Enterprise)",
+    "API_documentation_url": "https://www.freshworks.com/crm/sales/",
     "verification_status": "Verified",
     "evidence_reference": "evd_batch1_freshsales_int_outlook"
   },
@@ -25,7 +29,9 @@
     "target_system": "HTTP Webhook Endpoints",
     "integration_type": "Webhook support",
     "directionality": "Outbound",
+    "trigger_model": "Event",
     "plan_dependency": "Pro and Enterprise tiers only",
+    "API_documentation_url": "https://developer.freshsales.io/api/",
     "verification_status": "Verified",
     "evidence_reference": "evd_batch1_freshsales_int_webhooks"
   },
@@ -35,7 +41,9 @@
     "target_system": "HubSpot CRM",
     "integration_type": "Native integration",
     "directionality": "Bi-directional",
-    "plan_dependency": "All paid tiers (Starter/Launch and above)",
+    "trigger_model": "Mixed",
+    "plan_dependency": "Growth tier and above (CRM auto-sync)",
+    "API_documentation_url": "https://docs.clay.com",
     "verification_status": "Verified",
     "evidence_reference": "evd_batch1_clay_int_hubspot"
   },
@@ -45,7 +53,9 @@
     "target_system": "Salesforce CRM",
     "integration_type": "Native integration",
     "directionality": "Bi-directional",
-    "plan_dependency": "Pro and Enterprise tiers only",
+    "trigger_model": "Mixed",
+    "plan_dependency": "Growth tier and above (CRM auto-sync; Salesforce List View/SOQL source)",
+    "API_documentation_url": "https://docs.clay.com",
     "verification_status": "Verified",
     "evidence_reference": "evd_batch1_clay_int_salesforce"
   },
@@ -55,7 +65,9 @@
     "target_system": "Smartlead",
     "integration_type": "Native integration",
     "directionality": "Outbound",
-    "plan_dependency": "All tiers (Free, Starter, Explorer, Pro)",
+    "trigger_model": "Mixed",
+    "plan_dependency": "All tiers (Free, Launch, Growth, Enterprise)",
+    "API_documentation_url": "https://docs.clay.com",
     "verification_status": "Verified",
     "evidence_reference": "evd_batch1_clay_int_smartlead"
   },
@@ -65,7 +77,9 @@
     "target_system": "HTTP Webhook Endpoints",
     "integration_type": "Webhook support",
     "directionality": "Bi-directional",
-    "plan_dependency": "Explorer / Growth tiers and above",
+    "trigger_model": "Event",
+    "plan_dependency": "Growth tier and above (HTTP API & webhook automations)",
+    "API_documentation_url": "https://docs.clay.com",
     "verification_status": "Verified",
     "evidence_reference": "evd_batch1_clay_int_webhooks"
   },
@@ -75,7 +89,9 @@
     "target_system": "Instantly REST API v2",
     "integration_type": "API access",
     "directionality": "Bi-directional",
+    "trigger_model": "Mixed",
     "plan_dependency": "Hypergrowth and Enterprise tiers only",
+    "API_documentation_url": "https://developer.instantly.ai/api-v2",
     "verification_status": "Verified",
     "evidence_reference": "evd_batch1_instantly_int_api"
   },
@@ -85,7 +101,9 @@
     "target_system": "HTTP Webhook Endpoints",
     "integration_type": "Webhook support",
     "directionality": "Outbound",
+    "trigger_model": "Event",
     "plan_dependency": "All outreach tiers (Growth, Hypergrowth, Light Speed)",
+    "API_documentation_url": "https://developer.instantly.ai/api-v2",
     "verification_status": "Verified",
     "evidence_reference": "evd_batch1_instantly_int_webhooks"
   },
@@ -95,7 +113,9 @@
     "target_system": "HubSpot CRM",
     "integration_type": "Native integration",
     "directionality": "Bi-directional",
+    "trigger_model": "Mixed",
     "plan_dependency": "Hypergrowth and Enterprise tiers only",
+    "API_documentation_url": "https://instantly.ai/pricing",
     "verification_status": "Verified",
     "evidence_reference": "evd_batch1_instantly_int_hubspot"
   },
@@ -105,9 +125,23 @@
     "target_system": "Universal HTTP Webhooks",
     "integration_type": "Webhook support",
     "directionality": "Bi-directional",
+    "trigger_model": "Event",
     "plan_dependency": "All tiers (Free, Standard, Pro, Ultimate)",
+    "API_documentation_url": "https://docs.pabbly.com",
     "verification_status": "Verified",
     "evidence_reference": "evd_batch1_pabbly_int_webhooks"
+  },
+  {
+    "integration_id": "int_pabbly_api_module",
+    "product_id": "prod_pabbly_connect",
+    "target_system": "API by Pabbly (Outbound REST Request Module)",
+    "integration_type": "API access",
+    "directionality": "Outbound",
+    "trigger_model": "Manual",
+    "plan_dependency": "All tiers (Free, Standard, Pro, Ultimate; internal action module)",
+    "API_documentation_url": "https://docs.pabbly.com",
+    "verification_status": "Verified",
+    "evidence_reference": "evd_batch1_pabbly_int_api_module"
   },
   {
     "integration_id": "int_pabbly_googlesheets",
@@ -115,7 +149,9 @@
     "target_system": "Google Sheets",
     "integration_type": "Native integration",
     "directionality": "Bi-directional",
+    "trigger_model": "Mixed",
     "plan_dependency": "All tiers (Free, Standard, Pro, Ultimate)",
+    "API_documentation_url": "https://docs.pabbly.com",
     "verification_status": "Verified",
     "evidence_reference": "evd_batch1_pabbly_int_googlesheets"
   },
@@ -125,7 +161,9 @@
     "target_system": "Razorpay Payment Gateway",
     "integration_type": "Native integration",
     "directionality": "Inbound",
+    "trigger_model": "Event",
     "plan_dependency": "All tiers (Free, Standard, Pro, Ultimate)",
+    "API_documentation_url": "https://docs.pabbly.com",
     "verification_status": "Verified",
     "evidence_reference": "evd_batch1_pabbly_int_razorpay"
   },
@@ -135,7 +173,9 @@
     "target_system": "Mixpanel Ingestion API",
     "integration_type": "API access",
     "directionality": "Inbound",
+    "trigger_model": "Event",
     "plan_dependency": "All tiers (Free, Growth, Enterprise)",
+    "API_documentation_url": "https://docs.mixpanel.com",
     "verification_status": "Verified",
     "evidence_reference": "evd_batch1_mixpanel_int_ingestion"
   },
@@ -145,7 +185,9 @@
     "target_system": "Mixpanel Raw Data Export API",
     "integration_type": "API access",
     "directionality": "Outbound",
+    "trigger_model": "Manual",
     "plan_dependency": "All tiers (Free, Growth, Enterprise)",
+    "API_documentation_url": "https://docs.mixpanel.com",
     "verification_status": "Verified",
     "evidence_reference": "evd_batch1_mixpanel_int_export"
   },
@@ -155,7 +197,9 @@
     "target_system": "Snowflake Data Warehouse",
     "integration_type": "Native integration",
     "directionality": "Outbound",
-    "plan_dependency": "Enterprise tier or Data Pipelines add-on",
+    "trigger_model": "Scheduled",
+    "plan_dependency": "Growth or Enterprise tier with Data Pipelines add-on",
+    "API_documentation_url": "https://docs.mixpanel.com",
     "verification_status": "Verified",
     "evidence_reference": "evd_batch1_mixpanel_int_snowflake"
   },
@@ -165,7 +209,9 @@
     "target_system": "Slack",
     "integration_type": "Native integration",
     "directionality": "Outbound",
+    "trigger_model": "Mixed",
     "plan_dependency": "All tiers (Free, Growth, Enterprise)",
+    "API_documentation_url": "https://docs.mixpanel.com",
     "verification_status": "Verified",
     "evidence_reference": "evd_batch1_mixpanel_int_slack"
   },
@@ -175,7 +221,9 @@
     "target_system": "Freshsales REST API",
     "integration_type": "API access",
     "directionality": "Bi-directional",
+    "trigger_model": "Mixed",
     "plan_dependency": "All paid tiers (Growth, Pro, Enterprise)",
+    "API_documentation_url": "https://developer.freshsales.io/api/",
     "verification_status": "Verified",
     "evidence_reference": "evd_batch1_freshsales_int_api"
   },
@@ -185,7 +233,9 @@
     "target_system": "Clay Developer API",
     "integration_type": "API access",
     "directionality": "Bi-directional",
-    "plan_dependency": "All paid tiers (Explorer/Growth and above)",
+    "trigger_model": "Mixed",
+    "plan_dependency": "Growth (HTTP API) and Enterprise (Clay API & CLI)",
+    "API_documentation_url": "https://developers.clay.com",
     "verification_status": "Verified",
     "evidence_reference": "evd_batch1_clay_int_api"
   }

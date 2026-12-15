@@ -4,6 +4,7 @@
     "vendor_id": "ven_freshworks",
     "product_name": "Freshsales",
     "slug": "freshsales",
+    "product_status": "Active",
     "primary_category": "CRM and Revenue Operations",
     "secondary_category": [
       "pipeline-management",
@@ -35,6 +36,7 @@
     "vendor_id": "ven_clay",
     "product_name": "Clay",
     "slug": "clay",
+    "product_status": "Active",
     "primary_category": "Prospecting and Enrichment",
     "secondary_category": [
       "waterfall-enrichment",
@@ -67,6 +69,7 @@
     "vendor_id": "ven_instantly",
     "product_name": "Instantly",
     "slug": "instantly",
+    "product_status": "Active",
     "primary_category": "Sales Engagement and Outbound",
     "secondary_category": [
       "cold-email",
@@ -98,6 +101,7 @@
     "vendor_id": "ven_magnet_brains",
     "product_name": "Pabbly Connect",
     "slug": "pabbly-connect",
+    "product_status": "Active",
     "primary_category": "Workflow Automation",
     "secondary_category": [
       "ipaas",
@@ -106,7 +110,7 @@
       "cross-app-routing"
     ],
     "product_url": "https://www.pabbly.com/connect/",
-    "product_description": "Cloud integration and workflow automation platform enabling users to connect disparate web apps via automated multi-step workflows, webhooks, and routers with no task charges for internal steps.",
+    "product_description": "Cloud workflow automation platform connecting web apps via incoming webhooks, routers, and an outbound API by Pabbly REST action module, with no native REST workflow-control API.",
     "primary_use_cases": [
       "Multi-step app workflow automation",
       "Webhook data ingestion and routing",
@@ -129,6 +133,7 @@
     "vendor_id": "ven_mixpanel",
     "product_name": "Mixpanel",
     "slug": "mixpanel",
+    "product_status": "Active",
     "primary_category": "Analytics and Attribution",
     "secondary_category": [
       "product-analytics",

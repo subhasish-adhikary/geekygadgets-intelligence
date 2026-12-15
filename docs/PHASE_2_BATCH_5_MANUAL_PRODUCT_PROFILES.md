@@ -42,12 +42,12 @@ The structured dataset created in `data/research/batch-5/` comprises:
 - **Pricing Plans:** 27 documented pricing plans across free allowances, self-serve volume/user tiers, and custom quote-based plans with explicit tax treatment disclosures.
 - **Integrations:** 21 documented integrations (3 verified integrations per product) with documented directionality, trigger models, plan dependencies, and developer documentation URLs.
 - **India Suitability:** 7 discrete assessments covering all 8 operational dimensions, supported by 56 field-level evidence claims (all 7 products evaluated as Cross-border SaaS with unknown INR/GST).
-- **Evidence Sources:** 51 approved canonical URLs across 13 approved Category A hostnames.
-- **Fact Claims:** 139 claim-level evidence records with verified source excerpts ($\le 300$ characters), strict calendar dates, and zero PII.
-- **Confidence Distribution:** 108 High (77.7%), 9 Medium (6.5%), 0 Low, 22 Unknown (15.8%).
-- **Reviewer Status Distribution:** 108 Verified against source (77.7%), 9 Partially supported (6.5%), 0 Unsupported, 22 Unable to verify (15.8%).
-- **Evidence Type Distribution:** 20 Verbatim (14.4%), 119 Source-grounded paraphrase (85.6%).
-- **Audit Ledger:** Governed by [`docs/BATCH_5_EVIDENCE_AUDIT_MANIFEST.md`](./BATCH_5_EVIDENCE_AUDIT_MANIFEST.md) verifying 139 active claims (0 unsupported claims removed).
+- **Evidence Sources:** 53 approved canonical URLs across 13 approved Category A hostnames.
+- **Fact Claims:** 143 claim-level evidence records with verified source excerpts ($\le 300$ characters), strict calendar dates, and zero PII.
+- **Confidence Distribution:** 112 High (78.3%), 9 Medium (6.3%), 0 Low, 22 Unknown (15.4%).
+- **Reviewer Status Distribution:** 112 Verified against source (78.3%), 9 Partially supported (6.3%), 0 Unsupported, 22 Unable to verify (15.4%).
+- **Evidence Type Distribution:** 20 Verbatim (14.0%), 123 Source-grounded paraphrase (86.0%).
+- **Audit Ledger:** Governed by [`docs/BATCH_5_EVIDENCE_AUDIT_MANIFEST.md`](./BATCH_5_EVIDENCE_AUDIT_MANIFEST.md) verifying 143 active claims (0 unsupported claims removed).
 
 All records carry `publication_status = "Internal only"`.
 
@@ -215,8 +215,9 @@ All 51 source URLs accessed in Batch 5 reside on the 13 approved Category A host
 - **Integrations:** Google Search Console (Inbound, Manual), Google Tag Manager (Inbound, Event), WordPress (Inbound, Event).
 - **Major Limitations:** Lacks individual user session recording, user-level behavioral paths, and cross-device fingerprinting; EU hosting only.
 
-### 5.7 June.so (`prod_june`)
-- **Vendor:** June Inc. (`ven_june`), United States (Service provider named in public Terms of Service last updated 11 January 2023; specific state of incorporation and relation to June Technology Inc. unverified).
+### 5.7 June.so (`prod_june` — Discontinued / Acquired Lifecycle)
+- **Lifecycle Status (Updated 14 Dec 2026):** `product_status: Discontinued`, `vendor_status: Acquired` (`trial_status: No Trial`). June announced product wind-down on 8 July 2025 and shut down the standalone June.so product on 8 August 2025 following Amplitude team acquisition/transition. Historical provenance records are retained strictly as archival evidence; June.so is excluded from active catalogue publication and recommendation eligibility without automatically substituting Amplitude.
+- **Vendor:** June Inc. (`ven_june`), United States (Service provider named in historical public Terms of Service last updated 11 January 2023; specific state of incorporation and relation to June Technology Inc. unverified).
 - **Product Overview:** Product analytics platform built specifically for B2B SaaS companies, auto-generating company-level product usage metrics, feature adoption reports, and user onboarding funnels from existing event streams.
 - **Key Positioning:** Instant, opinionated B2B product analytics that eliminates SQL dashboard maintenance by providing out-of-the-box company retention and feature adoption metrics.
 - **Packaging Architecture:**
@@ -290,12 +291,12 @@ All seven products were evaluated across eight operational dimensions:
 
 ## 9. Evidence Audit Summary
 
-- **Total Tracked Claims:** 139
-- **Verified Against Source:** 108 (all 108 High confidence)
+- **Total Tracked Claims:** 143
+- **Verified Against Source:** 112 (all 112 High confidence)
 - **Partially Supported:** 9 (all 9 Medium confidence)
 - **Unable to Verify:** 22 (all 22 Unknown confidence)
 - **Unsupported Claims:** 0 (zero unevidenced or fabricated claims retained)
-- **Evidence Formatting:** 20 Verbatim excerpts (14.4%), 119 Source-grounded paraphrases (85.6%).
+- **Evidence Formatting:** 20 Verbatim excerpts (14.0%), 123 Source-grounded paraphrases (86.0%).
 - **Section Anchoring:** 100% of fact evidence claims carry granular, claim-specific `source_section` anchors (34 precise source anchors to discrete subsections/headings, 18 structured page-level fallbacks for flat single-page sources).
 - **Cross-Reconciliation:** Full reconciliation against `docs/BATCH_5_EVIDENCE_AUDIT_MANIFEST.md` with 0 discrepancies.
 

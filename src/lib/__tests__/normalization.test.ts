@@ -9,14 +9,14 @@ import {
 describe('Research Normalizer & Schema Scope Verification', () => {
   const corpus = loadAllResearchData();
 
-  it('loads exactly 32 files and 954 records across 28 batch arrays and 4 pilot arrays', () => {
+  it('loads exactly 32 files and 988 records across 28 batch arrays and 4 pilot arrays', () => {
     expect(corpus.vendors).toHaveLength(20);
     expect(corpus.products).toHaveLength(20);
-    expect(corpus.pricingPlans).toHaveLength(123);
-    expect(corpus.integrations).toHaveLength(78);
+    expect(corpus.pricingPlans).toHaveLength(133);
+    expect(corpus.integrations).toHaveLength(79);
     expect(corpus.indiaSuitability).toHaveLength(20);
-    expect(corpus.evidenceSources).toHaveLength(170);
-    expect(corpus.factEvidence).toHaveLength(523);
+    expect(corpus.evidenceSources).toHaveLength(178);
+    expect(corpus.factEvidence).toHaveLength(538);
 
     const totalRecords =
       corpus.vendors.length +
@@ -27,7 +27,7 @@ describe('Research Normalizer & Schema Scope Verification', () => {
       corpus.evidenceSources.length +
       corpus.factEvidence.length;
 
-    expect(totalRecords).toBe(954);
+    expect(totalRecords).toBe(988);
   });
 
   it('normalizes Product API statuses to canonical enum without data loss', () => {
@@ -98,8 +98,8 @@ describe('Research Normalizer & Schema Scope Verification', () => {
     }
 
     expect(trialDistribution['Free Trial Available']).toBe(15);
-    expect(trialDistribution['No Trial']).toBe(3);
-    expect(trialDistribution['Unknown']).toBe(2);
+    expect(trialDistribution['No Trial']).toBe(4);
+    expect(trialDistribution['Unknown']).toBe(1);
   });
 
   it('normalizes India suitability INR and GST billing statuses to confirmed vs unknown tri-state booleans', () => {
@@ -123,11 +123,11 @@ describe('Research Normalizer & Schema Scope Verification', () => {
 
     expect(inrConfirmed).toBe(3);
     expect(inrUnknown).toBe(17);
-    expect(gstConfirmed).toBe(3);
-    expect(gstUnknown).toBe(17);
+    expect(gstConfirmed).toBe(4);
+    expect(gstUnknown).toBe(16);
   });
 
-  it('preserves exact 71 Verified / 7 Vendor-claimed integration verification status distribution', () => {
+  it('preserves exact 76 Verified / 3 Vendor-claimed integration verification status distribution', () => {
     let verifiedCount = 0;
     let vendorClaimedCount = 0;
 
@@ -136,17 +136,17 @@ describe('Research Normalizer & Schema Scope Verification', () => {
       if (intg.verification_status === 'Vendor-claimed') vendorClaimedCount++;
     }
 
-    expect(verifiedCount).toBe(71);
-    expect(vendorClaimedCount).toBe(7);
-    expect(verifiedCount + vendorClaimedCount).toBe(78);
+    expect(verifiedCount).toBe(76);
+    expect(vendorClaimedCount).toBe(3);
+    expect(verifiedCount + vendorClaimedCount).toBe(79);
   });
 
-  it('preserves trigger model null vs string distinction', () => {
+  it('preserves canonical trigger_model values with complete coverage across all 79 integrations', () => {
     const withTrigger = corpus.integrations.filter((int) => int.trigger_model !== null);
     const withoutTrigger = corpus.integrations.filter((int) => int.trigger_model === null);
 
-    expect(withTrigger.length).toBeGreaterThan(0);
-    expect(withoutTrigger.length).toBeGreaterThan(0);
+    expect(withTrigger.length).toBe(79);
+    expect(withoutTrigger.length).toBe(0);
   });
 
   it('enforces 100% referential integrity across all loaded research entities', () => {

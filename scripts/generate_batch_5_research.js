@@ -29,6 +29,7 @@ const vendors = [
     "slug": "amplitude",
     "hq_country": "USA",
     "website_url": "https://amplitude.com/",
+    "vendor_status": "Active",
     "associated_legal_entities": [
       {
         "entity_name": "Amplitude, Inc.",
@@ -45,11 +46,12 @@ const vendors = [
     "slug": "june",
     "hq_country": "USA",
     "website_url": "https://www.june.so/",
+    "vendor_status": "Acquired",
     "associated_legal_entities": [
       {
         "entity_name": "June Inc.",
         "jurisdiction": "United States; specific state of incorporation not established by the reviewed Terms page",
-        "entity_role": "Service provider named in public Terms of Service last updated 11 January 2023; current order-form contracting entity should be reconfirmed",
+        "entity_role": "Service provider named in public Terms of Service; team acquired/transitioned to Amplitude (July-August 2025) and standalone product shut down 8 August 2025",
         "evidence_reference": "evd_batch5_june_vendor_corp"
       }
     ]
@@ -61,6 +63,7 @@ const vendors = [
     "slug": "n8n",
     "hq_country": "Germany",
     "website_url": "https://n8n.io/",
+    "vendor_status": "Active",
     "associated_legal_entities": [
       {
         "entity_name": "n8n GmbH",
@@ -77,6 +80,7 @@ const vendors = [
     "slug": "plausible",
     "hq_country": "Estonia",
     "website_url": "https://plausible.io/",
+    "vendor_status": "Active",
     "associated_legal_entities": [
       {
         "entity_name": "Plausible Insights OÜ",
@@ -93,6 +97,7 @@ const vendors = [
     "slug": "posthog",
     "hq_country": "USA",
     "website_url": "https://posthog.com/",
+    "vendor_status": "Active",
     "associated_legal_entities": [
       {
         "entity_name": "PostHog, Inc.",
@@ -109,6 +114,7 @@ const vendors = [
     "slug": "workato",
     "hq_country": "USA",
     "website_url": "https://www.workato.com/",
+    "vendor_status": "Active",
     "associated_legal_entities": [
       {
         "entity_name": "Workato, Inc.",
@@ -125,6 +131,7 @@ const vendors = [
     "slug": "zapier",
     "hq_country": "USA",
     "website_url": "https://zapier.com/",
+    "vendor_status": "Active",
     "associated_legal_entities": [
       {
         "entity_name": "Zapier Inc.",
@@ -143,6 +150,7 @@ const products = [
     "candidate_id": "cand_ana_003",
     "product_name": "Amplitude",
     "slug": "amplitude",
+    "product_status": "Active",
     "primary_category": "Analytics and Attribution",
     "secondary_category": [
       "behavioral-analytics",
@@ -174,6 +182,7 @@ const products = [
     "candidate_id": "cand_ana_005",
     "product_name": "June.so",
     "slug": "june",
+    "product_status": "Discontinued",
     "primary_category": "Analytics and Attribution",
     "secondary_category": [
       "b2b-product-analytics",
@@ -183,7 +192,7 @@ const products = [
       "churn-alerts"
     ],
     "product_url": "https://www.june.so/",
-    "product_description": "B2B product analytics tool built for SaaS teams, providing automated company-level activation reports, feature adoption tracking, account engagement scoring, and retention analytics.",
+    "product_description": "[Discontinued standalone product as of 8 August 2025] Legacy B2B product analytics tool built for SaaS teams, historically providing company-level activation reports, feature adoption tracking, and retention analytics.",
     "primary_use_cases": [
       "Automated company-level account activation tracking from existing Segment or PostHog event streams",
       "Feature adoption scoring and power-user discovery across multi-tenant B2B accounts",
@@ -196,7 +205,7 @@ const products = [
     "deployment_type": "Cloud / SaaS",
     "API_status": "Documented Public API",
     "free_plan_status": "Unavailable",
-    "trial_status": "Unknown"
+    "trial_status": "No Trial"
   },
   {
     "product_id": "prod_n8n",
@@ -204,6 +213,7 @@ const products = [
     "candidate_id": "cand_wrk_003",
     "product_name": "n8n",
     "slug": "n8n",
+    "product_status": "Active",
     "primary_category": "Workflow Automation",
     "secondary_category": [
       "fair-code-automation",
@@ -234,6 +244,7 @@ const products = [
     "candidate_id": "cand_ana_004",
     "product_name": "Plausible Analytics",
     "slug": "plausible-analytics",
+    "product_status": "Active",
     "primary_category": "Analytics and Attribution",
     "secondary_category": [
       "privacy-first-analytics",
@@ -264,6 +275,7 @@ const products = [
     "candidate_id": "cand_ana_001",
     "product_name": "PostHog",
     "slug": "posthog",
+    "product_status": "Active",
     "primary_category": "Analytics and Attribution",
     "secondary_category": [
       "product-analytics",
@@ -295,6 +307,7 @@ const products = [
     "candidate_id": "cand_wrk_005",
     "product_name": "Workato",
     "slug": "workato",
+    "product_status": "Active",
     "primary_category": "Workflow Automation",
     "secondary_category": [
       "enterprise-ipaas",
@@ -324,6 +337,7 @@ const products = [
     "candidate_id": "cand_wrk_002",
     "product_name": "Zapier",
     "slug": "zapier",
+    "product_status": "Active",
     "primary_category": "Workflow Automation",
     "secondary_category": [
       "no-code-integration",
@@ -446,7 +460,7 @@ const pricingPlans = [
     "tax_treatment": "Unknown",
     "pricing_status": "Publicly listed",
     "pricing_source": "https://n8n.io/pricing/",
-    "verification_date": "2026-11-16"
+    "verification_date": "2026-12-14"
   },
   {
     "pricing_id": "prc_n8n_community",
@@ -462,7 +476,7 @@ const pricingPlans = [
     "tax_treatment": "Unknown",
     "pricing_status": "Publicly listed",
     "pricing_source": "https://n8n.io/pricing/",
-    "verification_date": "2026-11-16"
+    "verification_date": "2026-12-14"
   },
   {
     "pricing_id": "prc_n8n_enterprise",
@@ -478,7 +492,7 @@ const pricingPlans = [
     "tax_treatment": "Unknown",
     "pricing_status": "Custom / quote-based",
     "pricing_source": "https://n8n.io/pricing/",
-    "verification_date": "2026-11-16"
+    "verification_date": "2026-12-14"
   },
   {
     "pricing_id": "prc_n8n_pro_annual",
@@ -494,7 +508,7 @@ const pricingPlans = [
     "tax_treatment": "Unknown",
     "pricing_status": "Publicly listed",
     "pricing_source": "https://n8n.io/pricing/",
-    "verification_date": "2026-11-16"
+    "verification_date": "2026-12-14"
   },
   {
     "pricing_id": "prc_n8n_starter_annual",
@@ -510,7 +524,7 @@ const pricingPlans = [
     "tax_treatment": "Unknown",
     "pricing_status": "Publicly listed",
     "pricing_source": "https://n8n.io/pricing/",
-    "verification_date": "2026-11-16"
+    "verification_date": "2026-12-14"
   },
   {
     "pricing_id": "prc_plausible_business",
@@ -521,12 +535,12 @@ const pricingPlans = [
     "billing_interval": "Monthly",
     "billing_basis": "Per Volume / Usage Metric",
     "minimum_seats": null,
-    "usage_limits": "Starting tier at 10,000 monthly pageviews; up to ten sites and ten team members; Stats API, funnels and revenue attribution; displayed at $19 per month.",
+    "usage_limits": "Starting tier at 10,000 monthly pageviews; up to ten sites and ten team members; unlocks Stats API v2 (600 req/hr shared pool), funnels and revenue attribution; displayed at $19 per month.",
     "annual_commitment": false,
     "tax_treatment": "Unknown",
     "pricing_status": "Publicly listed",
     "pricing_source": "https://plausible.io/#pricing",
-    "verification_date": "2026-11-16"
+    "verification_date": "2026-12-14"
   },
   {
     "pricing_id": "prc_plausible_enterprise",
@@ -537,12 +551,12 @@ const pricingPlans = [
     "billing_interval": "Usage-based",
     "billing_basis": "Custom",
     "minimum_seats": null,
-    "usage_limits": "Custom pricing and limits for sites, team members, API usage and enterprise features; contact sales.",
+    "usage_limits": "Custom pricing and limits for 10+ sites, team members, Stats API v2 (600+ req/hr) plus Sites API provisioning, SSO and managed proxy; contact sales.",
     "annual_commitment": true,
     "tax_treatment": "Unknown",
     "pricing_status": "Custom / quote-based",
     "pricing_source": "https://plausible.io/#pricing",
-    "verification_date": "2026-11-16"
+    "verification_date": "2026-12-14"
   },
   {
     "pricing_id": "prc_plausible_growth",
@@ -553,12 +567,12 @@ const pricingPlans = [
     "billing_interval": "Monthly",
     "billing_basis": "Per Volume / Usage Metric",
     "minimum_seats": null,
-    "usage_limits": "Starting tier at 10,000 monthly pageviews; up to three sites and three team members; displayed at $14 per month.",
+    "usage_limits": "Starting tier at 10,000 monthly pageviews; up to three sites and three team members; includes 300 req/hr AI/MCP calls but excludes Stats API v2; displayed at $14 per month.",
     "annual_commitment": false,
     "tax_treatment": "Unknown",
     "pricing_status": "Publicly listed",
     "pricing_source": "https://plausible.io/#pricing",
-    "verification_date": "2026-11-16"
+    "verification_date": "2026-12-14"
   },
   {
     "pricing_id": "prc_plausible_starter",
@@ -569,12 +583,12 @@ const pricingPlans = [
     "billing_interval": "Monthly",
     "billing_basis": "Per Volume / Usage Metric",
     "minimum_seats": null,
-    "usage_limits": "Starting tier at 10,000 monthly pageviews; one site; no retention limit; displayed at $9 per month.",
+    "usage_limits": "Starting tier at 10,000 monthly pageviews; one site; includes 300 req/hr AI/MCP calls but excludes Stats API v2; displayed at $9 per month.",
     "annual_commitment": false,
     "tax_treatment": "Unknown",
     "pricing_status": "Publicly listed",
     "pricing_source": "https://plausible.io/#pricing",
-    "verification_date": "2026-11-16"
+    "verification_date": "2026-12-14"
   },
   {
     "pricing_id": "prc_posthog_boost",
@@ -590,7 +604,7 @@ const pricingPlans = [
     "tax_treatment": "Tax Exclusive",
     "pricing_status": "Publicly listed",
     "pricing_source": "https://posthog.com/enterprise",
-    "verification_date": "2026-11-16"
+    "verification_date": "2026-12-14"
   },
   {
     "pricing_id": "prc_posthog_enterprise",
@@ -606,7 +620,7 @@ const pricingPlans = [
     "tax_treatment": "Tax Exclusive",
     "pricing_status": "Custom / quote-based",
     "pricing_source": "https://posthog.com/enterprise",
-    "verification_date": "2026-11-16"
+    "verification_date": "2026-12-14"
   },
   {
     "pricing_id": "prc_posthog_free",
@@ -622,7 +636,7 @@ const pricingPlans = [
     "tax_treatment": "Tax Exclusive",
     "pricing_status": "Publicly listed",
     "pricing_source": "https://posthog.com/pricing",
-    "verification_date": "2026-11-16"
+    "verification_date": "2026-12-14"
   },
   {
     "pricing_id": "prc_posthog_payg",
@@ -638,7 +652,7 @@ const pricingPlans = [
     "tax_treatment": "Tax Exclusive",
     "pricing_status": "Publicly listed",
     "pricing_source": "https://posthog.com/product-analytics/pricing",
-    "verification_date": "2026-11-16"
+    "verification_date": "2026-12-14"
   },
   {
     "pricing_id": "prc_posthog_scale",
@@ -654,7 +668,7 @@ const pricingPlans = [
     "tax_treatment": "Tax Exclusive",
     "pricing_status": "Publicly listed",
     "pricing_source": "https://posthog.com/enterprise",
-    "verification_date": "2026-11-16"
+    "verification_date": "2026-12-14"
   },
   {
     "pricing_id": "prc_workato_business_mcp",
@@ -729,12 +743,12 @@ const pricingPlans = [
     "billing_interval": "Usage-based",
     "billing_basis": "Custom",
     "minimum_seats": null,
-    "usage_limits": "Contact sales for custom pricing, task limits, enterprise administration, security and deployment controls.",
+    "usage_limits": "Contact sales for custom pricing, annual task volumes, unlimited users, SCIM provisioning, enterprise administration, security and observability.",
     "annual_commitment": true,
     "tax_treatment": "Unknown",
     "pricing_status": "Custom / quote-based",
     "pricing_source": "https://zapier.com/pricing",
-    "verification_date": "2026-11-16"
+    "verification_date": "2026-12-14"
   },
   {
     "pricing_id": "prc_zapier_free",
@@ -745,12 +759,12 @@ const pricingPlans = [
     "billing_interval": "Monthly",
     "billing_basis": "Flat Rate",
     "minimum_seats": null,
-    "usage_limits": "100 tasks per month; two-step Zaps; unlimited Zaps, Tables and Forms as shown on the current pricing page.",
+    "usage_limits": "100 tasks per month; two-step Zaps; single user; standard polling intervals.",
     "annual_commitment": false,
     "tax_treatment": "Unknown",
     "pricing_status": "Publicly listed",
     "pricing_source": "https://zapier.com/pricing",
-    "verification_date": "2026-11-16"
+    "verification_date": "2026-12-14"
   },
   {
     "pricing_id": "prc_zapier_pro_monthly",
@@ -761,12 +775,12 @@ const pricingPlans = [
     "billing_interval": "Monthly",
     "billing_basis": "Per Volume / Usage Metric",
     "minimum_seats": null,
-    "usage_limits": "Starting from $19.99 per month; multi-step Zaps, premium apps and webhooks; final price varies with task tier and configuration.",
+    "usage_limits": "Starting from $19.99/mo billed annually ($29.99/mo monthly) at 750 tasks/month; multi-step Zaps, premium apps and webhooks; scales with task tier.",
     "annual_commitment": false,
     "tax_treatment": "Unknown",
     "pricing_status": "Publicly listed",
     "pricing_source": "https://zapier.com/pricing",
-    "verification_date": "2026-11-16"
+    "verification_date": "2026-12-14"
   },
   {
     "pricing_id": "prc_zapier_team_monthly",
@@ -777,12 +791,12 @@ const pricingPlans = [
     "billing_interval": "Monthly",
     "billing_basis": "Per Volume / Usage Metric",
     "minimum_seats": null,
-    "usage_limits": "Starting from $69 per month; 25 users, shared Zaps, shared folders, shared app connections and SAML SSO.",
+    "usage_limits": "Starting from $69/mo billed annually ($103.50/mo monthly) at 2,000 tasks/month; up to 25 users, shared workspaces, shared app connections and SAML SSO.",
     "annual_commitment": false,
     "tax_treatment": "Unknown",
     "pricing_status": "Publicly listed",
     "pricing_source": "https://zapier.com/pricing",
-    "verification_date": "2026-11-16"
+    "verification_date": "2026-12-14"
   }
 ];
 
@@ -893,8 +907,8 @@ const integrations = [
     "integration_type": "Native integration",
     "directionality": "Scenario-dependent",
     "data_flow_direction": "Scenario-dependent",
-    "trigger_model": "Unknown",
-    "plan_dependency": "Requires access to the Postgres node and valid database credentials; vendor plan dependency is not specified in the cited node guide.",
+    "trigger_model": "Mixed",
+    "plan_dependency": "Requires access to the Postgres node / Postgres Trigger node and database privileges (`TRIGGER`/`CREATE`) for DB event listeners; vendor plan dependency not specified.",
     "API_documentation_url": "https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-base.postgres/",
     "verification_status": "Verified",
     "evidence_reference": "evd_batch5_n8n_int_postgres"
@@ -907,8 +921,8 @@ const integrations = [
     "integration_type": "Native integration",
     "directionality": "Scenario-dependent",
     "data_flow_direction": "Scenario-dependent",
-    "trigger_model": "Unknown",
-    "plan_dependency": "Requires Slack credentials and an available n8n Slack node; vendor plan dependency is not specified in the cited node guide.",
+    "trigger_model": "Mixed",
+    "plan_dependency": "Requires Slack app credentials (API Access Token for Slack Trigger; OAuth2/Bot token for Slack app actions); vendor plan dependency not specified.",
     "API_documentation_url": "https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-base.slack/",
     "verification_status": "Verified",
     "evidence_reference": "evd_batch5_n8n_int_slack"
@@ -1005,7 +1019,7 @@ const integrations = [
     "integration_type": "Native integration",
     "directionality": "Scenario-dependent",
     "data_flow_direction": "Scenario-dependent",
-    "trigger_model": "Unknown",
+    "trigger_model": "Polling",
     "plan_dependency": "Workato platform edition and usage entitlements apply; exact entitlement is customer-contract dependent.",
     "API_documentation_url": "https://docs.workato.com/connectors/netsuite.html",
     "verification_status": "Verified",
@@ -1019,7 +1033,7 @@ const integrations = [
     "integration_type": "Native integration",
     "directionality": "Scenario-dependent",
     "data_flow_direction": "Scenario-dependent",
-    "trigger_model": "Unknown",
+    "trigger_model": "Mixed",
     "plan_dependency": "Workato platform edition and usage entitlements apply; exact entitlement is customer-contract dependent.",
     "API_documentation_url": "https://docs.workato.com/connectors/salesforce.html",
     "verification_status": "Verified",
@@ -1033,7 +1047,7 @@ const integrations = [
     "integration_type": "Native integration",
     "directionality": "Scenario-dependent",
     "data_flow_direction": "Scenario-dependent",
-    "trigger_model": "Unknown",
+    "trigger_model": "Polling",
     "plan_dependency": "Workato platform edition and usage entitlements apply; exact entitlement is customer-contract dependent.",
     "API_documentation_url": "https://docs.workato.com/connectors/snowflake.html",
     "verification_status": "Verified",
@@ -1345,13 +1359,13 @@ const evidenceSources = [
     "source_category": "Official Vendor Info",
     "source_permission_status": "approved_manual_only",
     "exact_source_url": "https://www.june.so/",
-    "accessed_on": "2026-11-16",
+    "accessed_on": "2026-12-14",
     "access_method": "manual_browser_review",
     "metadata_verification_method": "manual_browser_review",
     "research_use_permission": "allowed_manual_research",
     "reuse_restriction": "internal_research_only_no_republication",
     "source_verification_status": "verified_canonical_url",
-    "notes": "June official homepage; Source Register names June Technology Inc. as source owner, while the public Terms of Service names June Inc. as service provider. The relationship between the names is not established by the reviewed pages."
+    "notes": "June official homepage / shutdown notice (July 8, 2025 wind-down announcement as team joined Amplitude; standalone product operations shut down August 8, 2025). Source Register names June Technology Inc., while public Terms of Service identify June Inc."
   },
   {
     "source_id": "src_batch5_june_docs",
@@ -1443,7 +1457,7 @@ const evidenceSources = [
     "source_category": "Official Vendor Info",
     "source_permission_status": "approved_manual_only",
     "exact_source_url": "https://n8n.io/",
-    "accessed_on": "2026-11-15",
+    "accessed_on": "2026-12-14",
     "access_method": "manual_browser_review",
     "metadata_verification_method": "manual_browser_review",
     "research_use_permission": "allowed_manual_research",
@@ -1457,7 +1471,7 @@ const evidenceSources = [
     "source_category": "Official Vendor Info",
     "source_permission_status": "approved_manual_only",
     "exact_source_url": "https://docs.n8n.io/api/",
-    "accessed_on": "2026-11-15",
+    "accessed_on": "2026-12-14",
     "access_method": "manual_browser_review",
     "metadata_verification_method": "manual_browser_review",
     "research_use_permission": "allowed_manual_research",
@@ -1485,7 +1499,7 @@ const evidenceSources = [
     "source_category": "Official Vendor Info",
     "source_permission_status": "approved_manual_only",
     "exact_source_url": "https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-base.postgres/",
-    "accessed_on": "2026-11-16",
+    "accessed_on": "2026-12-14",
     "access_method": "manual_browser_review",
     "metadata_verification_method": "manual_browser_review",
     "research_use_permission": "allowed_manual_research",
@@ -1494,12 +1508,26 @@ const evidenceSources = [
     "notes": "n8n built-in Postgres node operation reference."
   },
   {
+    "source_id": "src_batch5_n8n_int_postgres_trigger",
+    "hostname": "docs.n8n.io",
+    "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
+    "exact_source_url": "https://docs.n8n.io/integrations/builtin/trigger-nodes/n8n-nodes-base.postgrestrigger/",
+    "accessed_on": "2026-12-14",
+    "access_method": "manual_browser_review",
+    "metadata_verification_method": "manual_browser_review",
+    "research_use_permission": "allowed_manual_research",
+    "reuse_restriction": "internal_research_only_no_republication",
+    "source_verification_status": "verified_canonical_url",
+    "notes": "n8n built-in Postgres Trigger node documentation covering database Insert/Update/Delete triggers."
+  },
+  {
     "source_id": "src_batch5_n8n_int_slack",
     "hostname": "docs.n8n.io",
     "source_category": "Official Vendor Info",
     "source_permission_status": "approved_manual_only",
     "exact_source_url": "https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-base.slack/",
-    "accessed_on": "2026-11-16",
+    "accessed_on": "2026-12-14",
     "access_method": "manual_browser_review",
     "metadata_verification_method": "manual_browser_review",
     "research_use_permission": "allowed_manual_research",
@@ -1508,12 +1536,26 @@ const evidenceSources = [
     "notes": "n8n built-in Slack node operation reference."
   },
   {
+    "source_id": "src_batch5_n8n_int_slack_trigger",
+    "hostname": "docs.n8n.io",
+    "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
+    "exact_source_url": "https://docs.n8n.io/integrations/builtin/trigger-nodes/n8n-nodes-base.slacktrigger/",
+    "accessed_on": "2026-12-14",
+    "access_method": "manual_browser_review",
+    "metadata_verification_method": "manual_browser_review",
+    "research_use_permission": "allowed_manual_research",
+    "reuse_restriction": "internal_research_only_no_republication",
+    "source_verification_status": "verified_canonical_url",
+    "notes": "n8n built-in Slack Trigger node documentation covering Slack Events API webhook triggers."
+  },
+  {
     "source_id": "src_batch5_n8n_pricing",
     "hostname": "n8n.io",
     "source_category": "Official Vendor Info",
     "source_permission_status": "approved_manual_only",
     "exact_source_url": "https://n8n.io/pricing/",
-    "accessed_on": "2026-11-16",
+    "accessed_on": "2026-12-14",
     "access_method": "manual_browser_review",
     "metadata_verification_method": "manual_browser_review",
     "research_use_permission": "allowed_manual_research",
@@ -1541,13 +1583,13 @@ const evidenceSources = [
     "source_category": "Official Vendor Info",
     "source_permission_status": "approved_manual_only",
     "exact_source_url": "https://plausible.io/docs/stats-api",
-    "accessed_on": "2026-11-15",
+    "accessed_on": "2026-12-14",
     "access_method": "manual_browser_review",
     "metadata_verification_method": "manual_browser_review",
     "research_use_permission": "allowed_manual_research",
     "reuse_restriction": "internal_research_only_no_republication",
     "source_verification_status": "verified_canonical_url",
-    "notes": "Official Plausible Stats API documentation detailing programmatic access to aggregated site metrics."
+    "notes": "Official Plausible Stats API v2 documentation detailing Business/Enterprise plan requirement and programmatic metric endpoints."
   },
   {
     "source_id": "src_batch5_plausible_int_gsc",
@@ -1597,13 +1639,13 @@ const evidenceSources = [
     "source_category": "Official Vendor Info",
     "source_permission_status": "approved_manual_only",
     "exact_source_url": "https://plausible.io/#pricing",
-    "accessed_on": "2026-11-16",
+    "accessed_on": "2026-12-14",
     "access_method": "manual_browser_review",
     "metadata_verification_method": "manual_browser_review",
     "research_use_permission": "allowed_manual_research",
     "reuse_restriction": "internal_research_only_no_republication",
     "source_verification_status": "verified_canonical_url",
-    "notes": "Plausible homepage pricing section with 10k monthly pageview starting prices and Enterprise quote tier."
+    "notes": "Plausible homepage pricing section with 10k monthly pageview starting prices, Stats API v2 gating, and Enterprise quote tier."
   },
   {
     "source_id": "src_batch5_plausible_terms",
@@ -1625,7 +1667,7 @@ const evidenceSources = [
     "source_category": "Official Vendor Info",
     "source_permission_status": "approved_manual_only",
     "exact_source_url": "https://posthog.com/",
-    "accessed_on": "2026-11-15",
+    "accessed_on": "2026-12-14",
     "access_method": "manual_browser_review",
     "metadata_verification_method": "manual_browser_review",
     "research_use_permission": "allowed_manual_research",
@@ -1639,13 +1681,13 @@ const evidenceSources = [
     "source_category": "Official Vendor Info",
     "source_permission_status": "approved_manual_only",
     "exact_source_url": "https://posthog.com/docs/api",
-    "accessed_on": "2026-11-15",
+    "accessed_on": "2026-12-14",
     "access_method": "manual_browser_review",
     "metadata_verification_method": "manual_browser_review",
     "research_use_permission": "allowed_manual_research",
     "reuse_restriction": "internal_research_only_no_republication",
     "source_verification_status": "verified_canonical_url",
-    "notes": "Official PostHog technical documentation covering event capture API, data exports, and warehouse integration."
+    "notes": "Official PostHog technical documentation covering event capture API, data exports, US/EU cloud parity, and warehouse integration."
   },
   {
     "source_id": "src_batch5_posthog_enterprise_pricing",
@@ -1653,7 +1695,7 @@ const evidenceSources = [
     "source_category": "Official Vendor Info",
     "source_permission_status": "approved_manual_only",
     "exact_source_url": "https://posthog.com/enterprise",
-    "accessed_on": "2026-11-16",
+    "accessed_on": "2026-12-14",
     "access_method": "manual_browser_review",
     "metadata_verification_method": "manual_browser_review",
     "research_use_permission": "allowed_manual_research",
@@ -1709,7 +1751,7 @@ const evidenceSources = [
     "source_category": "Official Vendor Info",
     "source_permission_status": "approved_manual_only",
     "exact_source_url": "https://posthog.com/pricing",
-    "accessed_on": "2026-11-15",
+    "accessed_on": "2026-12-14",
     "access_method": "manual_browser_review",
     "metadata_verification_method": "manual_browser_review",
     "research_use_permission": "allowed_manual_research",
@@ -1723,7 +1765,7 @@ const evidenceSources = [
     "source_category": "Official Vendor Info",
     "source_permission_status": "approved_manual_only",
     "exact_source_url": "https://posthog.com/product-analytics/pricing",
-    "accessed_on": "2026-11-16",
+    "accessed_on": "2026-12-14",
     "access_method": "manual_browser_review",
     "metadata_verification_method": "manual_browser_review",
     "research_use_permission": "allowed_manual_research",
@@ -1779,13 +1821,13 @@ const evidenceSources = [
     "source_category": "Official Vendor Info",
     "source_permission_status": "approved_manual_only",
     "exact_source_url": "https://docs.workato.com/connectors/netsuite.html",
-    "accessed_on": "2026-11-16",
+    "accessed_on": "2026-12-14",
     "access_method": "manual_browser_review",
     "metadata_verification_method": "manual_browser_review",
     "research_use_permission": "allowed_manual_research",
     "reuse_restriction": "internal_research_only_no_republication",
     "source_verification_status": "verified_canonical_url",
-    "notes": "Workato official NetSuite connector documentation."
+    "notes": "Workato official NetSuite connector documentation covering saved-search and timestamp polling triggers."
   },
   {
     "source_id": "src_batch5_workato_int_salesforce",
@@ -1793,13 +1835,13 @@ const evidenceSources = [
     "source_category": "Official Vendor Info",
     "source_permission_status": "approved_manual_only",
     "exact_source_url": "https://docs.workato.com/connectors/salesforce.html",
-    "accessed_on": "2026-11-16",
+    "accessed_on": "2026-12-14",
     "access_method": "manual_browser_review",
     "metadata_verification_method": "manual_browser_review",
     "research_use_permission": "allowed_manual_research",
     "reuse_restriction": "internal_research_only_no_republication",
     "source_verification_status": "verified_canonical_url",
-    "notes": "Workato official Salesforce connector documentation."
+    "notes": "Workato official Salesforce connector documentation covering Streaming API/Platform Event triggers and batch polling."
   },
   {
     "source_id": "src_batch5_workato_int_snowflake",
@@ -1807,13 +1849,13 @@ const evidenceSources = [
     "source_category": "Official Vendor Info",
     "source_permission_status": "approved_manual_only",
     "exact_source_url": "https://docs.workato.com/connectors/snowflake.html",
-    "accessed_on": "2026-11-16",
+    "accessed_on": "2026-12-14",
     "access_method": "manual_browser_review",
     "metadata_verification_method": "manual_browser_review",
     "research_use_permission": "allowed_manual_research",
     "reuse_restriction": "internal_research_only_no_republication",
     "source_verification_status": "verified_canonical_url",
-    "notes": "Workato official Snowflake connector documentation."
+    "notes": "Workato official Snowflake connector documentation covering interval row polling and scheduled SQL triggers."
   },
   {
     "source_id": "src_batch5_workato_pricing",
@@ -1849,7 +1891,7 @@ const evidenceSources = [
     "source_category": "Official Vendor Info",
     "source_permission_status": "approved_manual_only",
     "exact_source_url": "https://zapier.com/",
-    "accessed_on": "2026-11-15",
+    "accessed_on": "2026-12-14",
     "access_method": "manual_browser_review",
     "metadata_verification_method": "manual_browser_review",
     "research_use_permission": "allowed_manual_research",
@@ -1863,13 +1905,13 @@ const evidenceSources = [
     "source_category": "Official Vendor Info",
     "source_permission_status": "approved_manual_only",
     "exact_source_url": "https://docs.zapier.com/platform/",
-    "accessed_on": "2026-11-15",
+    "accessed_on": "2026-12-14",
     "access_method": "manual_browser_review",
     "metadata_verification_method": "manual_browser_review",
     "research_use_permission": "allowed_manual_research",
     "reuse_restriction": "internal_research_only_no_republication",
     "source_verification_status": "verified_canonical_url",
-    "notes": "Official Zapier Developer Platform documentation detailing trigger architectures, actions, and API CLI."
+    "notes": "Official Zapier canonical Developer Platform documentation (D-017 preferred over platform.zapier.com redirect) detailing triggers, REST Hooks, actions, and CLI."
   },
   {
     "source_id": "src_batch5_zapier_int_hubspot",
@@ -1933,7 +1975,7 @@ const evidenceSources = [
     "source_category": "Official Vendor Info",
     "source_permission_status": "approved_manual_only",
     "exact_source_url": "https://zapier.com/pricing",
-    "accessed_on": "2026-11-15",
+    "accessed_on": "2026-12-14",
     "access_method": "manual_browser_review",
     "metadata_verification_method": "manual_browser_review",
     "research_use_permission": "allowed_manual_research",
@@ -2363,7 +2405,7 @@ const factEvidence = [
     "entity_type": "Product",
     "entity_id": "prod_june",
     "field_name": "product_description",
-    "claim_value": "B2B product analytics tool built for SaaS teams, providing automated company-level activation reports, feature adoption tracking, account engagement scoring, and retention analytics.",
+    "claim_value": "[Discontinued standalone product as of 8 August 2025] Legacy B2B product analytics tool built for SaaS teams, historically providing company-level activation reports, feature adoption tracking, and retention analytics.",
     "claim_type": "capability_statement",
     "source_id": "src_batch5_june_pricing",
     "evidence_excerpt": "June is product analytics for B2B SaaS. Automatically track company-level activation, feature adoption, and retention.",
@@ -2373,6 +2415,38 @@ const factEvidence = [
     "verified_at": "2026-11-15",
     "publication_status": "Internal only",
     "source_section": "How much does June cost? > All Features Included (Company-level analytics and reports)"
+  },
+  {
+    "evidence_id": "evd_batch5_june_prod_status",
+    "entity_type": "Product",
+    "entity_id": "prod_june",
+    "field_name": "product_status",
+    "claim_value": "Discontinued: June.so announced on 8 July 2025 that it was winding down standalone operations as its founding team joined Amplitude, and shut down standalone June product operations on 8 August 2025.",
+    "claim_type": "capability_statement",
+    "source_id": "src_batch5_june_corp",
+    "evidence_excerpt": "On 8 July 2025, June announced it was winding down standalone operations as its team joined Amplitude, giving 30 days before shutting down on 8 August 2025.",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase",
+    "confidence": "High",
+    "verified_at": "2026-12-14",
+    "publication_status": "Internal only",
+    "source_section": "Homepage & Transition Announcement > July-August 2025 Shutdown Notice"
+  },
+  {
+    "evidence_id": "evd_batch5_june_vendor_status",
+    "entity_type": "Vendor",
+    "entity_id": "ven_june",
+    "field_name": "vendor_status",
+    "claim_value": "Acquired: June Inc. founding team joined Amplitude as announced on 8 July 2025 and standalone June product operations concluded on 8 August 2025.",
+    "claim_type": "corporate_identity",
+    "source_id": "src_batch5_june_corp",
+    "evidence_excerpt": "June announced on 8 July 2025 that its founding team was joining Amplitude and standalone product operations wound down on 8 August 2025.",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase",
+    "confidence": "High",
+    "verified_at": "2026-12-14",
+    "publication_status": "Internal only",
+    "source_section": "Homepage & Transition Announcement > Team Transition to Amplitude"
   },
   {
     "evidence_id": "evd_batch5_june_prod_usecases",
@@ -2562,7 +2636,7 @@ const factEvidence = [
     "reviewer_status": "Verified against source",
     "evidence_type": "Source-grounded paraphrase",
     "confidence": "High",
-    "verified_at": "2026-11-16",
+    "verified_at": "2026-12-14",
     "publication_status": "Internal only",
     "source_section": "Pricing > Business"
   },
@@ -2578,7 +2652,7 @@ const factEvidence = [
     "reviewer_status": "Verified against source",
     "evidence_type": "Source-grounded paraphrase",
     "confidence": "High",
-    "verified_at": "2026-11-16",
+    "verified_at": "2026-12-14",
     "publication_status": "Internal only",
     "source_section": "Pricing > Community Edition"
   },
@@ -2594,7 +2668,7 @@ const factEvidence = [
     "reviewer_status": "Verified against source",
     "evidence_type": "Source-grounded paraphrase",
     "confidence": "High",
-    "verified_at": "2026-11-16",
+    "verified_at": "2026-12-14",
     "publication_status": "Internal only",
     "source_section": "Pricing > Enterprise"
   },
@@ -2619,32 +2693,64 @@ const factEvidence = [
     "entity_type": "Integration",
     "entity_id": "int_batch5_n8n_postgres",
     "field_name": "directionality",
-    "claim_value": "The n8n Postgres node supports SQL queries and row insert/update operations; data direction depends on the operation configured in a workflow.",
+    "claim_value": "The n8n Postgres node supports SQL queries and row insert/update operations, while Postgres Trigger reacts to database events; data direction and trigger model are Mixed/Scenario-dependent.",
     "claim_type": "integration_evidence",
     "source_id": "src_batch5_n8n_int_postgres",
     "evidence_excerpt": "The n8n Postgres node supports SQL queries and row insert/update operations; data direction depends on the operation configured in a workflow.",
     "reviewer_status": "Verified against source",
     "evidence_type": "Source-grounded paraphrase",
     "confidence": "High",
-    "verified_at": "2026-11-16",
+    "verified_at": "2026-12-14",
     "publication_status": "Internal only",
     "source_section": "Postgres node > Supported operations"
+  },
+  {
+    "evidence_id": "evd_batch5_n8n_int_postgres_trigger",
+    "entity_type": "Integration",
+    "entity_id": "int_batch5_n8n_postgres",
+    "field_name": "trigger_model",
+    "claim_value": "Mixed: n8n Postgres Trigger listens for PostgreSQL Insert, Update, Delete, or channel events via managed DB triggers, paired with action queries in the Postgres node.",
+    "claim_type": "integration_evidence",
+    "source_id": "src_batch5_n8n_int_postgres_trigger",
+    "evidence_excerpt": "Postgres Trigger listens for Insert, Update, Delete, or channel notifications by creating database triggers and helper procedures when published.",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase",
+    "confidence": "High",
+    "verified_at": "2026-12-14",
+    "publication_status": "Internal only",
+    "source_section": "Postgres Trigger > Supported Events and Permissions"
   },
   {
     "evidence_id": "evd_batch5_n8n_int_slack",
     "entity_type": "Integration",
     "entity_id": "int_batch5_n8n_slack",
     "field_name": "directionality",
-    "claim_value": "The n8n Slack node supports channel, user, file and message operations; direction depends on the operation configured in the workflow.",
+    "claim_value": "The n8n Slack integration pairs action operations with event-driven Slack Trigger listeners; data direction is Scenario-dependent and trigger model is Mixed.",
     "claim_type": "integration_evidence",
     "source_id": "src_batch5_n8n_int_slack",
     "evidence_excerpt": "The n8n Slack node supports channel, user, file and message operations; direction depends on the operation configured in the workflow.",
     "reviewer_status": "Verified against source",
     "evidence_type": "Source-grounded paraphrase",
     "confidence": "High",
-    "verified_at": "2026-11-16",
+    "verified_at": "2026-12-14",
     "publication_status": "Internal only",
     "source_section": "Slack node > Supported operations"
+  },
+  {
+    "evidence_id": "evd_batch5_n8n_int_slack_trigger",
+    "entity_type": "Integration",
+    "entity_id": "int_batch5_n8n_slack",
+    "field_name": "trigger_model",
+    "claim_value": "Mixed: n8n Slack Trigger listens to Slack workspace webhook events via an API Access Token, paired with OAuth2/Bot action calls in the Slack node.",
+    "claim_type": "integration_evidence",
+    "source_id": "src_batch5_n8n_int_slack_trigger",
+    "evidence_excerpt": "Slack Trigger listens for Slack workspace events using an API Access Token created via a Slack App manifest, distinct from OAuth2 action nodes.",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase",
+    "confidence": "High",
+    "verified_at": "2026-12-14",
+    "publication_status": "Internal only",
+    "source_section": "Slack Trigger > Authentication and Event Subscriptions"
   },
   {
     "evidence_id": "evd_batch5_n8n_pro_annual",
@@ -2658,7 +2764,7 @@ const factEvidence = [
     "reviewer_status": "Verified against source",
     "evidence_type": "Source-grounded paraphrase",
     "confidence": "High",
-    "verified_at": "2026-11-16",
+    "verified_at": "2026-12-14",
     "publication_status": "Internal only",
     "source_section": "Pricing > Pro"
   },
@@ -2674,7 +2780,7 @@ const factEvidence = [
     "reviewer_status": "Verified against source",
     "evidence_type": "Source-grounded paraphrase",
     "confidence": "High",
-    "verified_at": "2026-11-15",
+    "verified_at": "2026-12-14",
     "publication_status": "Internal only",
     "source_section": "n8n API > Overview (REST API and Endpoints)"
   },
@@ -2690,7 +2796,7 @@ const factEvidence = [
     "reviewer_status": "Verified against source",
     "evidence_type": "Verbatim",
     "confidence": "High",
-    "verified_at": "2026-11-15",
+    "verified_at": "2026-12-14",
     "publication_status": "Internal only",
     "source_section": "Page-level citation: \"n8n - Workflow Automation Platform\" (official homepage hero; no discrete subsection displayed)."
   },
@@ -2706,7 +2812,7 @@ const factEvidence = [
     "reviewer_status": "Verified against source",
     "evidence_type": "Source-grounded paraphrase",
     "confidence": "High",
-    "verified_at": "2026-11-15",
+    "verified_at": "2026-12-14",
     "publication_status": "Internal only",
     "source_section": "Page-level citation: \"n8n - Workflow Automation Platform\" (official homepage overview; no discrete subsection displayed)."
   },
@@ -2722,7 +2828,7 @@ const factEvidence = [
     "reviewer_status": "Verified against source",
     "evidence_type": "Source-grounded paraphrase",
     "confidence": "High",
-    "verified_at": "2026-11-16",
+    "verified_at": "2026-12-14",
     "publication_status": "Internal only",
     "source_section": "Pricing > Starter"
   },
@@ -2891,14 +2997,14 @@ const factEvidence = [
     "entity_type": "Pricing",
     "entity_id": "prc_plausible_business",
     "field_name": "listed_price",
-    "claim_value": "Business (10k pageviews, Monthly) is listed at USD 19; Starting tier at 10,000 monthly pageviews; up to ten sites and ten team members; Stats API, funnels and revenue attribution; displayed at $19 per month.",
+    "claim_value": "Business (10k pageviews, Monthly) is listed at USD 19; Starting tier at 10,000 monthly pageviews; up to ten sites and ten team members; unlocks Stats API v2 (600 req/hr shared pool), funnels and revenue attribution; displayed at $19 per month.",
     "claim_type": "pricing_fact",
     "source_id": "src_batch5_plausible_pricing",
-    "evidence_excerpt": "The official pricing source lists Business (10k pageviews, Monthly) at USD 19 with the stated usage basis and limits.",
+    "evidence_excerpt": "The official pricing source lists Business (10k pageviews, Monthly) at USD 19 with Stats API v2 (600 req/hr) unlocked.",
     "reviewer_status": "Verified against source",
     "evidence_type": "Source-grounded paraphrase",
     "confidence": "High",
-    "verified_at": "2026-11-16",
+    "verified_at": "2026-12-14",
     "publication_status": "Internal only",
     "source_section": "Homepage pricing section > Business"
   },
@@ -2914,7 +3020,7 @@ const factEvidence = [
     "reviewer_status": "Verified against source",
     "evidence_type": "Source-grounded paraphrase",
     "confidence": "High",
-    "verified_at": "2026-11-16",
+    "verified_at": "2026-12-14",
     "publication_status": "Internal only",
     "source_section": "Homepage pricing section > Enterprise"
   },
@@ -2923,14 +3029,14 @@ const factEvidence = [
     "entity_type": "Pricing",
     "entity_id": "prc_plausible_growth",
     "field_name": "listed_price",
-    "claim_value": "Growth (10k pageviews, Monthly) is listed at USD 14; Starting tier at 10,000 monthly pageviews; up to three sites and three team members; displayed at $14 per month.",
+    "claim_value": "Growth (10k pageviews, Monthly) is listed at USD 14; Starting tier at 10,000 monthly pageviews; up to three sites and three team members; includes 300 req/hr AI/MCP calls but excludes Stats API v2; displayed at $14 per month.",
     "claim_type": "pricing_fact",
     "source_id": "src_batch5_plausible_pricing",
-    "evidence_excerpt": "The official pricing source lists Growth (10k pageviews, Monthly) at USD 14 with the stated usage basis and limits.",
+    "evidence_excerpt": "The official pricing source lists Growth (10k pageviews, Monthly) at USD 14; Stats API v2 requires Business or Enterprise.",
     "reviewer_status": "Verified against source",
     "evidence_type": "Source-grounded paraphrase",
     "confidence": "High",
-    "verified_at": "2026-11-16",
+    "verified_at": "2026-12-14",
     "publication_status": "Internal only",
     "source_section": "Homepage pricing section > Growth"
   },
@@ -2987,16 +3093,16 @@ const factEvidence = [
     "entity_type": "Product",
     "entity_id": "prod_plausible",
     "field_name": "API_status",
-    "claim_value": "Plausible provides a documented Stats API for programmatically retrieving aggregated traffic metrics.",
+    "claim_value": "Plausible provides a documented Stats API v2 (600 req/hr shared pool) gated to Business ($19/mo+) and Enterprise tiers; Starter ($9) and Growth ($14) include 300 req/hr AI/MCP calls without Stats API v2.",
     "claim_type": "technical_specification",
     "source_id": "src_batch5_plausible_docs",
-    "evidence_excerpt": "The Plausible Stats API provides programmatic access to your aggregated website statistics and custom event counts.",
+    "evidence_excerpt": "Stats API v2 requires a Business or Enterprise subscription (600 req/hr shared pool); Starter and Growth cover AI/MCP integration (300 req/hr) without Stats API access.",
     "reviewer_status": "Verified against source",
     "evidence_type": "Source-grounded paraphrase",
     "confidence": "High",
-    "verified_at": "2026-11-15",
+    "verified_at": "2026-12-14",
     "publication_status": "Internal only",
-    "source_section": "Stats API > Overview and Endpoints"
+    "source_section": "Stats API > Plan Requirements and Rate Limits"
   },
   {
     "evidence_id": "evd_batch5_plausible_prod_desc",
@@ -3010,7 +3116,7 @@ const factEvidence = [
     "reviewer_status": "Verified against source",
     "evidence_type": "Verbatim",
     "confidence": "High",
-    "verified_at": "2026-11-15",
+    "verified_at": "2026-12-14",
     "publication_status": "Internal only",
     "source_section": "Plausible Analytics Homepage > #pricing (Simple, privacy-friendly pricing overview)"
   },
@@ -3026,7 +3132,7 @@ const factEvidence = [
     "reviewer_status": "Verified against source",
     "evidence_type": "Source-grounded paraphrase",
     "confidence": "High",
-    "verified_at": "2026-11-15",
+    "verified_at": "2026-12-14",
     "publication_status": "Internal only",
     "source_section": "Plausible Analytics Homepage > #pricing (Simple, privacy-friendly pricing overview)"
   },
@@ -3035,14 +3141,14 @@ const factEvidence = [
     "entity_type": "Pricing",
     "entity_id": "prc_plausible_starter",
     "field_name": "listed_price",
-    "claim_value": "Starter (10k pageviews, Monthly) is listed at USD 9; Starting tier at 10,000 monthly pageviews; one site; no retention limit; displayed at $9 per month.",
+    "claim_value": "Starter (10k pageviews, Monthly) is listed at USD 9; Starting tier at 10,000 monthly pageviews; one site; includes 300 req/hr AI/MCP calls but excludes Stats API v2; displayed at $9 per month.",
     "claim_type": "pricing_fact",
     "source_id": "src_batch5_plausible_pricing",
-    "evidence_excerpt": "The official pricing source lists Starter (10k pageviews, Monthly) at USD 9 with the stated usage basis and limits.",
+    "evidence_excerpt": "The official pricing source lists Starter (10k pageviews, Monthly) at USD 9; Stats API v2 requires Business or Enterprise.",
     "reviewer_status": "Verified against source",
     "evidence_type": "Source-grounded paraphrase",
     "confidence": "High",
-    "verified_at": "2026-11-16",
+    "verified_at": "2026-12-14",
     "publication_status": "Internal only",
     "source_section": "Homepage pricing section > Starter"
   },
@@ -3218,7 +3324,7 @@ const factEvidence = [
     "reviewer_status": "Verified against source",
     "evidence_type": "Source-grounded paraphrase",
     "confidence": "High",
-    "verified_at": "2026-11-16",
+    "verified_at": "2026-12-14",
     "publication_status": "Internal only",
     "source_section": "Enterprise platform packages > Boost"
   },
@@ -3234,7 +3340,7 @@ const factEvidence = [
     "reviewer_status": "Verified against source",
     "evidence_type": "Source-grounded paraphrase",
     "confidence": "High",
-    "verified_at": "2026-11-16",
+    "verified_at": "2026-12-14",
     "publication_status": "Internal only",
     "source_section": "Enterprise platform packages > Enterprise"
   },
@@ -3250,7 +3356,7 @@ const factEvidence = [
     "reviewer_status": "Verified against source",
     "evidence_type": "Source-grounded paraphrase",
     "confidence": "High",
-    "verified_at": "2026-11-16",
+    "verified_at": "2026-12-14",
     "publication_status": "Internal only",
     "source_section": "Pricing > Free monthly allowances"
   },
@@ -3314,7 +3420,7 @@ const factEvidence = [
     "reviewer_status": "Verified against source",
     "evidence_type": "Source-grounded paraphrase",
     "confidence": "High",
-    "verified_at": "2026-11-16",
+    "verified_at": "2026-12-14",
     "publication_status": "Internal only",
     "source_section": "Product Analytics pricing > event-volume rates"
   },
@@ -3330,7 +3436,7 @@ const factEvidence = [
     "reviewer_status": "Verified against source",
     "evidence_type": "Source-grounded paraphrase",
     "confidence": "High",
-    "verified_at": "2026-11-15",
+    "verified_at": "2026-12-14",
     "publication_status": "Internal only",
     "source_section": "PostHog API Docs > Overview (Public and Private Endpoints)"
   },
@@ -3346,7 +3452,7 @@ const factEvidence = [
     "reviewer_status": "Verified against source",
     "evidence_type": "Verbatim",
     "confidence": "High",
-    "verified_at": "2026-11-15",
+    "verified_at": "2026-12-14",
     "publication_status": "Internal only",
     "source_section": "Page-level citation: \"PostHog: The single platform for building better products\" (official homepage hero; no discrete subsection displayed)."
   },
@@ -3362,7 +3468,7 @@ const factEvidence = [
     "reviewer_status": "Verified against source",
     "evidence_type": "Source-grounded paraphrase",
     "confidence": "High",
-    "verified_at": "2026-11-15",
+    "verified_at": "2026-12-14",
     "publication_status": "Internal only",
     "source_section": "Page-level citation: \"PostHog: The single platform for building better products\" (official homepage product overview; no discrete subsection displayed)."
   },
@@ -3378,7 +3484,7 @@ const factEvidence = [
     "reviewer_status": "Verified against source",
     "evidence_type": "Source-grounded paraphrase",
     "confidence": "High",
-    "verified_at": "2026-11-16",
+    "verified_at": "2026-12-14",
     "publication_status": "Internal only",
     "source_section": "Enterprise platform packages > Scale"
   },
@@ -3403,14 +3509,14 @@ const factEvidence = [
     "entity_type": "IndiaSuitability",
     "entity_id": "prod_posthog",
     "field_name": "data_residency_options",
-    "claim_value": "US Cloud (Virginia) and EU Cloud (Frankfurt) regions are documented; the reviewed page does not identify an India-specific region.",
+    "claim_value": "US Cloud (Virginia) and EU Cloud (Frankfurt) regions are documented with equivalent pricing and free allowances; the reviewed page does not identify an India-specific region.",
     "claim_type": "technical_specification",
     "source_id": "src_batch5_posthog_docs",
     "evidence_excerpt": "PostHog Cloud lists US Cloud (Virginia) and EU Cloud (Frankfurt) hosting regions.",
     "reviewer_status": "Verified against source",
     "evidence_type": "Source-grounded paraphrase",
     "confidence": "High",
-    "verified_at": "2026-11-16",
+    "verified_at": "2026-12-14",
     "publication_status": "Internal only",
     "source_section": "PostHog API Docs > Base URLs and Cloud Regions (US Cloud vs EU Cloud)"
   },
@@ -3578,49 +3684,49 @@ const factEvidence = [
     "evidence_id": "evd_batch5_workato_int_netsuite",
     "entity_type": "Integration",
     "entity_id": "int_batch5_workato_netsuite",
-    "field_name": "directionality",
-    "claim_value": "Workato provides a documented NetSuite connector for ERP and financial workflows; direction depends on the configured recipe and selected operations.",
+    "field_name": "trigger_model",
+    "claim_value": "Polling: Workato NetSuite connector triggers use scheduled saved-search and timestamp (lastModifiedDate) polling across standard and custom NetSuite records.",
     "claim_type": "integration_evidence",
     "source_id": "src_batch5_workato_int_netsuite",
-    "evidence_excerpt": "Workato provides a documented NetSuite connector for ERP and financial workflows; direction depends on the configured recipe and selected operations.",
+    "evidence_excerpt": "Workato NetSuite triggers periodically query NetSuite endpoints via saved searches or timestamp criteria to detect new or updated records.",
     "reviewer_status": "Verified against source",
     "evidence_type": "Source-grounded paraphrase",
     "confidence": "High",
-    "verified_at": "2026-11-16",
+    "verified_at": "2026-12-14",
     "publication_status": "Internal only",
-    "source_section": "NetSuite connector > Overview and operations"
+    "source_section": "NetSuite connector > Triggers and Polling Operations"
   },
   {
     "evidence_id": "evd_batch5_workato_int_salesforce",
     "entity_type": "Integration",
     "entity_id": "int_batch5_workato_salesforce",
-    "field_name": "directionality",
-    "claim_value": "Workato provides a documented Salesforce connector for recipes that connect Salesforce with other business applications; direction depends on recipe triggers and actions.",
+    "field_name": "trigger_model",
+    "claim_value": "Mixed: Workato Salesforce connector supports real-time triggers (Streaming API, Platform Events, PushTopics) as well as scheduled/batch SOQL polling triggers.",
     "claim_type": "integration_evidence",
     "source_id": "src_batch5_workato_int_salesforce",
-    "evidence_excerpt": "Workato provides a documented Salesforce connector for recipes that connect Salesforce with other business applications; direction depends on recipe triggers and actions.",
+    "evidence_excerpt": "Workato Salesforce supports real-time Streaming/Platform Event triggers and batch/scheduled SOQL polling triggers.",
     "reviewer_status": "Verified against source",
     "evidence_type": "Source-grounded paraphrase",
     "confidence": "High",
-    "verified_at": "2026-11-16",
+    "verified_at": "2026-12-14",
     "publication_status": "Internal only",
-    "source_section": "Salesforce connector > Use cases and supported operations"
+    "source_section": "Salesforce connector > Real-Time and Polling Triggers"
   },
   {
     "evidence_id": "evd_batch5_workato_int_snowflake",
     "entity_type": "Integration",
     "entity_id": "int_batch5_workato_snowflake",
-    "field_name": "directionality",
-    "claim_value": "Workato's Snowflake connector documents SELECT, INSERT, UPDATE and DELETE operations; the recipe configuration determines data direction.",
+    "field_name": "trigger_model",
+    "claim_value": "Polling: Workato Snowflake connector triggers (New row, New/updated row, batch rows, and scheduled SQL queries) query Snowflake tables at configured intervals.",
     "claim_type": "integration_evidence",
     "source_id": "src_batch5_workato_int_snowflake",
-    "evidence_excerpt": "Workato's Snowflake connector documents SELECT, INSERT, UPDATE and DELETE operations; the recipe configuration determines data direction.",
+    "evidence_excerpt": "Workato Snowflake triggers execute interval queries for new rows, updated rows, batch rows, or custom SQL schedules.",
     "reviewer_status": "Verified against source",
     "evidence_type": "Source-grounded paraphrase",
     "confidence": "High",
-    "verified_at": "2026-11-16",
+    "verified_at": "2026-12-14",
     "publication_status": "Internal only",
-    "source_section": "Snowflake connector > Supported operations"
+    "source_section": "Snowflake connector > Triggers and Scheduled Queries"
   },
   {
     "evidence_id": "evd_batch5_workato_one",
@@ -3874,7 +3980,7 @@ const factEvidence = [
     "reviewer_status": "Verified against source",
     "evidence_type": "Source-grounded paraphrase",
     "confidence": "High",
-    "verified_at": "2026-11-16",
+    "verified_at": "2026-12-14",
     "publication_status": "Internal only",
     "source_section": "Pricing > Enterprise"
   },
@@ -3883,14 +3989,14 @@ const factEvidence = [
     "entity_type": "Pricing",
     "entity_id": "prc_zapier_free",
     "field_name": "listed_price",
-    "claim_value": "Free is listed at $0; 100 tasks per month; two-step Zaps; unlimited Zaps, Tables and Forms as shown on the current pricing page.",
+    "claim_value": "Free is listed at $0; 100 tasks per month; two-step Zaps; single user; standard polling intervals.",
     "claim_type": "pricing_fact",
     "source_id": "src_batch5_zapier_pricing",
-    "evidence_excerpt": "The official pricing source lists Free at $0 with the stated usage basis and limits.",
+    "evidence_excerpt": "The official pricing source lists Free at $0 with 100 tasks per month and two-step Zaps.",
     "reviewer_status": "Verified against source",
     "evidence_type": "Source-grounded paraphrase",
     "confidence": "High",
-    "verified_at": "2026-11-16",
+    "verified_at": "2026-12-14",
     "publication_status": "Internal only",
     "source_section": "Pricing > Free"
   },
@@ -3947,14 +4053,14 @@ const factEvidence = [
     "entity_type": "Pricing",
     "entity_id": "prc_zapier_pro_monthly",
     "field_name": "listed_price",
-    "claim_value": "Professional (starting price) is listed at USD 19.99; Starting from $19.99 per month; multi-step Zaps, premium apps and webhooks; final price varies with task tier and configuration.",
+    "claim_value": "Professional (starting price) is listed at USD 19.99; Starting from $19.99/mo billed annually ($29.99/mo monthly) at 750 tasks/month; multi-step Zaps, premium apps and webhooks; scales with task tier.",
     "claim_type": "pricing_fact",
     "source_id": "src_batch5_zapier_pricing",
-    "evidence_excerpt": "The official pricing source lists Professional (starting price) at USD 19.99 with the stated usage basis and limits.",
+    "evidence_excerpt": "The official pricing source lists Professional starting at USD 19.99/mo billed annually (USD 29.99/mo monthly) for 750 tasks/month.",
     "reviewer_status": "Verified against source",
     "evidence_type": "Source-grounded paraphrase",
     "confidence": "High",
-    "verified_at": "2026-11-16",
+    "verified_at": "2026-12-14",
     "publication_status": "Internal only",
     "source_section": "Pricing > Professional"
   },
@@ -3963,16 +4069,16 @@ const factEvidence = [
     "entity_type": "Product",
     "entity_id": "prod_zapier",
     "field_name": "API_status",
-    "claim_value": "Zapier maintains a documented Developer Platform API and CLI for building public and private app integrations.",
+    "claim_value": "Zapier maintains canonical Developer Platform documentation (docs.zapier.com/platform/) covering REST Hooks, Webhooks, Workflow API, and CLI integration development (D-017 canonical host).",
     "claim_type": "technical_specification",
-    "source_id": "src_batch5_zapier_platform",
-    "evidence_excerpt": "The Zapier Developer Platform allows developers to build integrations using the Zapier CLI or visual builder to connect their API with Zapier.",
+    "source_id": "src_batch5_zapier_docs",
+    "evidence_excerpt": "The Zapier Developer Platform documentation on docs.zapier.com covers Platform UI, CLI, REST hook subscriptions, and Workflow API integration.",
     "reviewer_status": "Verified against source",
     "evidence_type": "Source-grounded paraphrase",
     "confidence": "High",
-    "verified_at": "2026-11-15",
+    "verified_at": "2026-12-14",
     "publication_status": "Internal only",
-    "source_section": "Zapier Developer Platform > Platform UI and CLI Overview"
+    "source_section": "Zapier Developer Platform (docs.zapier.com/platform/) > Platform UI, CLI and REST Hooks"
   },
   {
     "evidence_id": "evd_batch5_zapier_prod_desc",
@@ -3986,7 +4092,7 @@ const factEvidence = [
     "reviewer_status": "Verified against source",
     "evidence_type": "Verbatim",
     "confidence": "High",
-    "verified_at": "2026-11-15",
+    "verified_at": "2026-12-14",
     "publication_status": "Internal only",
     "source_section": "Page-level citation: \"Zapier | Automation that moves you forward\" (official homepage hero; no discrete subsection displayed)."
   },
@@ -4002,7 +4108,7 @@ const factEvidence = [
     "reviewer_status": "Verified against source",
     "evidence_type": "Verbatim",
     "confidence": "High",
-    "verified_at": "2026-11-15",
+    "verified_at": "2026-12-14",
     "publication_status": "Internal only",
     "source_section": "Page-level citation: \"Zapier | Automation that moves you forward\" (official homepage workflow overview; no discrete subsection displayed)."
   },
@@ -4139,14 +4245,14 @@ const factEvidence = [
     "entity_type": "Pricing",
     "entity_id": "prc_zapier_team_monthly",
     "field_name": "listed_price",
-    "claim_value": "Team (starting price) is listed at USD 69; Starting from $69 per month; 25 users, shared Zaps, shared folders, shared app connections and SAML SSO.",
+    "claim_value": "Team (starting price) is listed at USD 69; Starting from $69/mo billed annually ($103.50/mo monthly) at 2,000 tasks/month; up to 25 users, shared workspaces, shared app connections and SAML SSO.",
     "claim_type": "pricing_fact",
     "source_id": "src_batch5_zapier_pricing",
-    "evidence_excerpt": "The official pricing source lists Team (starting price) at USD 69 with the stated usage basis and limits.",
+    "evidence_excerpt": "The official pricing source lists Team starting at USD 69/mo billed annually (USD 103.50/mo monthly) for 2,000 tasks/month and 25 users.",
     "reviewer_status": "Verified against source",
     "evidence_type": "Source-grounded paraphrase",
     "confidence": "High",
-    "verified_at": "2026-11-16",
+    "verified_at": "2026-12-14",
     "publication_status": "Internal only",
     "source_section": "Pricing > Team"
   },

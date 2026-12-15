@@ -14,7 +14,7 @@
     "tax_treatment": "Tax Exclusive",
     "pricing_status": "Publicly listed",
     "pricing_source": "https://www.zoho.com/crm/zohocrm-pricing.html",
-    "verification_date": "2026-11-14"
+    "verification_date": "2026-12-14"
   },
   {
     "pricing_id": "prc_zohocrm_standard_monthly",
@@ -31,7 +31,7 @@
     "tax_treatment": "Tax Exclusive",
     "pricing_status": "Publicly listed",
     "pricing_source": "https://www.zoho.com/crm/zohocrm-pricing.html",
-    "verification_date": "2026-11-14"
+    "verification_date": "2026-12-14"
   },
   {
     "pricing_id": "prc_zohocrm_standard_annual",
@@ -48,7 +48,7 @@
     "tax_treatment": "Tax Exclusive",
     "pricing_status": "Publicly listed",
     "pricing_source": "https://www.zoho.com/crm/zohocrm-pricing.html",
-    "verification_date": "2026-11-14"
+    "verification_date": "2026-12-14"
   },
   {
     "pricing_id": "prc_zohocrm_pro_monthly",
@@ -65,7 +65,7 @@
     "tax_treatment": "Tax Exclusive",
     "pricing_status": "Publicly listed",
     "pricing_source": "https://www.zoho.com/crm/zohocrm-pricing.html",
-    "verification_date": "2026-11-14"
+    "verification_date": "2026-12-14"
   },
   {
     "pricing_id": "prc_zohocrm_pro_annual",
@@ -82,7 +82,7 @@
     "tax_treatment": "Tax Exclusive",
     "pricing_status": "Publicly listed",
     "pricing_source": "https://www.zoho.com/crm/zohocrm-pricing.html",
-    "verification_date": "2026-11-14"
+    "verification_date": "2026-12-14"
   },
   {
     "pricing_id": "prc_zohocrm_ent_monthly",
@@ -99,7 +99,7 @@
     "tax_treatment": "Tax Exclusive",
     "pricing_status": "Publicly listed",
     "pricing_source": "https://www.zoho.com/crm/zohocrm-pricing.html",
-    "verification_date": "2026-11-14"
+    "verification_date": "2026-12-14"
   },
   {
     "pricing_id": "prc_zohocrm_ent_annual",
@@ -116,7 +116,7 @@
     "tax_treatment": "Tax Exclusive",
     "pricing_status": "Publicly listed",
     "pricing_source": "https://www.zoho.com/crm/zohocrm-pricing.html",
-    "verification_date": "2026-11-14"
+    "verification_date": "2026-12-14"
   },
   {
     "pricing_id": "prc_zohocrm_ult_monthly",
@@ -133,7 +133,7 @@
     "tax_treatment": "Tax Exclusive",
     "pricing_status": "Publicly listed",
     "pricing_source": "https://www.zoho.com/crm/zohocrm-pricing.html",
-    "verification_date": "2026-11-14"
+    "verification_date": "2026-12-14"
   },
   {
     "pricing_id": "prc_zohocrm_ult_annual",
@@ -150,7 +150,160 @@
     "tax_treatment": "Tax Exclusive",
     "pricing_status": "Publicly listed",
     "pricing_source": "https://www.zoho.com/crm/zohocrm-pricing.html",
-    "verification_date": "2026-11-14"
+    "verification_date": "2026-12-14"
+  },
+  {
+    "pricing_id": "prc_zohocrm_free_inr",
+    "product_id": "prod_zoho_crm",
+    "plan_name": "Free Edition (India INR)",
+    "listed_price": 0,
+    "currency": "INR",
+    "billing_interval": "Monthly",
+    "billing_basis": "Per User / Per Seat",
+    "minimum_seats": null,
+    "usage_limits": "Up to 3 users on India portal; GST not applicable on ₹0 tier",
+    "documented_limits": "Up to 3 users; leads, contacts, deals, standard reports",
+    "annual_commitment": false,
+    "tax_treatment": "GST Documented / Added at Checkout",
+    "pricing_status": "Publicly listed",
+    "pricing_source": "https://www.zoho.com/in/crm/zohocrm-pricing.html",
+    "verification_date": "2026-12-14"
+  },
+  {
+    "pricing_id": "prc_zohocrm_standard_inr_monthly",
+    "product_id": "prod_zoho_crm",
+    "plan_name": "Standard (India INR Monthly)",
+    "listed_price": 1300,
+    "currency": "INR",
+    "billing_interval": "Monthly",
+    "billing_basis": "Per User / Per Seat",
+    "minimum_seats": null,
+    "usage_limits": "India billing: ₹1,300/user/mo excl. 18% GST; workflows, scoring rules, multiple pipelines",
+    "documented_limits": "India billing: ₹1,300/user/mo excl. 18% GST",
+    "annual_commitment": false,
+    "tax_treatment": "GST Documented / Added at Checkout",
+    "pricing_status": "Publicly listed",
+    "pricing_source": "https://www.zoho.com/in/crm/zohocrm-pricing.html",
+    "verification_date": "2026-12-14"
+  },
+  {
+    "pricing_id": "prc_zohocrm_standard_inr_annual",
+    "product_id": "prod_zoho_crm",
+    "plan_name": "Standard (India INR Annual)",
+    "listed_price": 800,
+    "currency": "INR",
+    "billing_interval": "Annual",
+    "billing_basis": "Per User / Per Seat",
+    "minimum_seats": null,
+    "usage_limits": "India billing: ₹800/user/mo billed annually excl. 18% GST",
+    "documented_limits": "India billing: ₹800/user/mo (₹9,600/yr) excl. 18% GST",
+    "annual_commitment": true,
+    "tax_treatment": "GST Documented / Added at Checkout",
+    "pricing_status": "Publicly listed",
+    "pricing_source": "https://www.zoho.com/in/crm/zohocrm-pricing.html",
+    "verification_date": "2026-12-14"
+  },
+  {
+    "pricing_id": "prc_zohocrm_pro_inr_monthly",
+    "product_id": "prod_zoho_crm",
+    "plan_name": "Professional (India INR Monthly)",
+    "listed_price": 2100,
+    "currency": "INR",
+    "billing_interval": "Monthly",
+    "billing_basis": "Per User / Per Seat",
+    "minimum_seats": null,
+    "usage_limits": "India billing: ₹2,100/user/mo excl. 18% GST; SalesSignals, Blueprint, inventory management",
+    "documented_limits": "India billing: ₹2,100/user/mo excl. 18% GST",
+    "annual_commitment": false,
+    "tax_treatment": "GST Documented / Added at Checkout",
+    "pricing_status": "Publicly listed",
+    "pricing_source": "https://www.zoho.com/in/crm/zohocrm-pricing.html",
+    "verification_date": "2026-12-14"
+  },
+  {
+    "pricing_id": "prc_zohocrm_pro_inr_annual",
+    "product_id": "prod_zoho_crm",
+    "plan_name": "Professional (India INR Annual)",
+    "listed_price": 1400,
+    "currency": "INR",
+    "billing_interval": "Annual",
+    "billing_basis": "Per User / Per Seat",
+    "minimum_seats": null,
+    "usage_limits": "India billing: ₹1,400/user/mo billed annually excl. 18% GST",
+    "documented_limits": "India billing: ₹1,400/user/mo (₹16,800/yr) excl. 18% GST",
+    "annual_commitment": true,
+    "tax_treatment": "GST Documented / Added at Checkout",
+    "pricing_status": "Publicly listed",
+    "pricing_source": "https://www.zoho.com/in/crm/zohocrm-pricing.html",
+    "verification_date": "2026-12-14"
+  },
+  {
+    "pricing_id": "prc_zohocrm_ent_inr_monthly",
+    "product_id": "prod_zoho_crm",
+    "plan_name": "Enterprise (India INR Monthly)",
+    "listed_price": 3000,
+    "currency": "INR",
+    "billing_interval": "Monthly",
+    "billing_basis": "Per User / Per Seat",
+    "minimum_seats": null,
+    "usage_limits": "India billing: ₹3,000/user/mo excl. 18% GST; Zia AI, command center, multi-user portals",
+    "documented_limits": "India billing: ₹3,000/user/mo excl. 18% GST",
+    "annual_commitment": false,
+    "tax_treatment": "GST Documented / Added at Checkout",
+    "pricing_status": "Publicly listed",
+    "pricing_source": "https://www.zoho.com/in/crm/zohocrm-pricing.html",
+    "verification_date": "2026-12-14"
+  },
+  {
+    "pricing_id": "prc_zohocrm_ent_inr_annual",
+    "product_id": "prod_zoho_crm",
+    "plan_name": "Enterprise (India INR Annual)",
+    "listed_price": 2400,
+    "currency": "INR",
+    "billing_interval": "Annual",
+    "billing_basis": "Per User / Per Seat",
+    "minimum_seats": null,
+    "usage_limits": "India billing: ₹2,400/user/mo billed annually excl. 18% GST",
+    "documented_limits": "India billing: ₹2,400/user/mo (₹28,800/yr) excl. 18% GST",
+    "annual_commitment": true,
+    "tax_treatment": "GST Documented / Added at Checkout",
+    "pricing_status": "Publicly listed",
+    "pricing_source": "https://www.zoho.com/in/crm/zohocrm-pricing.html",
+    "verification_date": "2026-12-14"
+  },
+  {
+    "pricing_id": "prc_zohocrm_ult_inr_monthly",
+    "product_id": "prod_zoho_crm",
+    "plan_name": "Ultimate (India INR Monthly)",
+    "listed_price": 3200,
+    "currency": "INR",
+    "billing_interval": "Monthly",
+    "billing_basis": "Per User / Per Seat",
+    "minimum_seats": null,
+    "usage_limits": "India billing: ₹3,200/user/mo excl. 18% GST; advanced analytics and enhanced storage",
+    "documented_limits": "India billing: ₹3,200/user/mo excl. 18% GST",
+    "annual_commitment": false,
+    "tax_treatment": "GST Documented / Added at Checkout",
+    "pricing_status": "Publicly listed",
+    "pricing_source": "https://www.zoho.com/in/crm/zohocrm-pricing.html",
+    "verification_date": "2026-12-14"
+  },
+  {
+    "pricing_id": "prc_zohocrm_ult_inr_annual",
+    "product_id": "prod_zoho_crm",
+    "plan_name": "Ultimate (India INR Annual)",
+    "listed_price": 2600,
+    "currency": "INR",
+    "billing_interval": "Annual",
+    "billing_basis": "Per User / Per Seat",
+    "minimum_seats": null,
+    "usage_limits": "India billing: ₹2,600/user/mo billed annually excl. 18% GST",
+    "documented_limits": "India billing: ₹2,600/user/mo (₹31,200/yr) excl. 18% GST",
+    "annual_commitment": true,
+    "tax_treatment": "GST Documented / Added at Checkout",
+    "pricing_status": "Publicly listed",
+    "pricing_source": "https://www.zoho.com/in/crm/zohocrm-pricing.html",
+    "verification_date": "2026-12-14"
   },
   {
     "pricing_id": "prc_apollo_free",
@@ -274,36 +427,36 @@
   {
     "pricing_id": "prc_smartlead_basic_monthly",
     "product_id": "prod_smartlead",
-    "plan_name": "Basic Plan (Monthly)",
+    "plan_name": "Base / Basic Plan (Monthly)",
     "listed_price": 39,
     "currency": "USD",
     "billing_interval": "Monthly",
     "billing_basis": "Flat Rate",
     "minimum_seats": null,
-    "usage_limits": "Unlimited email accounts, 2,000 active leads, 6,000 emails/month, email warmup",
-    "documented_limits": "Unlimited email accounts, 2,000 active leads, 6,000 emails/month, email warmup",
+    "usage_limits": "Unlimited email accounts, 2,000 active contacts, 6,000 emails/month, email warmup",
+    "documented_limits": "Unlimited email accounts, 2,000 active contacts, 6,000 emails/month, email warmup",
     "annual_commitment": false,
     "tax_treatment": "Unknown",
     "pricing_status": "Publicly listed",
     "pricing_source": "https://www.smartlead.ai/pricing",
-    "verification_date": "2026-11-14"
+    "verification_date": "2026-12-14"
   },
   {
     "pricing_id": "prc_smartlead_basic_annual",
     "product_id": "prod_smartlead",
-    "plan_name": "Basic Plan (Annual)",
+    "plan_name": "Base / Basic Plan (Annual)",
     "listed_price": 32.5,
     "currency": "USD",
     "billing_interval": "Annual",
     "billing_basis": "Flat Rate",
     "minimum_seats": null,
-    "usage_limits": "Unlimited email accounts, 2,000 active leads, 6,000 emails/month; billed annually at $390/yr",
-    "documented_limits": "Unlimited email accounts, 2,000 active leads, 6,000 emails/month; billed annually at $390/yr",
+    "usage_limits": "Unlimited email accounts, 2,000 active contacts, 6,000 emails/month; annual billing (~17% discount, $390/yr listed legacy or $32/mo current)",
+    "documented_limits": "Unlimited email accounts, 2,000 active contacts, 6,000 emails/month; billed annually",
     "annual_commitment": true,
     "tax_treatment": "Unknown",
     "pricing_status": "Publicly listed",
     "pricing_source": "https://www.smartlead.ai/pricing",
-    "verification_date": "2026-11-14"
+    "verification_date": "2026-12-14"
   },
   {
     "pricing_id": "prc_smartlead_pro_monthly",
@@ -314,13 +467,13 @@
     "billing_interval": "Monthly",
     "billing_basis": "Flat Rate",
     "minimum_seats": null,
-    "usage_limits": "Unlimited email accounts, 30,000 active leads, 150,000 emails/month, master inbox, webhooks",
-    "documented_limits": "Unlimited email accounts, 30,000 active leads, 150,000 emails/month, master inbox, webhooks",
+    "usage_limits": "Unlimited email accounts, 30,000 active contacts, 90,000 emails/month, master inbox, CRM integrations, API & webhooks",
+    "documented_limits": "Unlimited email accounts, 30,000 active contacts, 90,000 emails/month, CRM integrations, API & webhooks",
     "annual_commitment": false,
     "tax_treatment": "Unknown",
     "pricing_status": "Publicly listed",
     "pricing_source": "https://www.smartlead.ai/pricing",
-    "verification_date": "2026-11-14"
+    "verification_date": "2026-12-14"
   },
   {
     "pricing_id": "prc_smartlead_pro_annual",
@@ -331,47 +484,81 @@
     "billing_interval": "Annual",
     "billing_basis": "Flat Rate",
     "minimum_seats": null,
-    "usage_limits": "Unlimited email accounts, 30,000 active leads, 150,000 emails/month; billed annually at $936/yr",
-    "documented_limits": "Unlimited email accounts, 30,000 active leads, 150,000 emails/month; billed annually at $936/yr",
+    "usage_limits": "Unlimited email accounts, 30,000 active contacts, 90,000 emails/month; billed annually at $936/yr",
+    "documented_limits": "Unlimited email accounts, 30,000 active contacts, 90,000 emails/month; billed annually at $936/yr",
     "annual_commitment": true,
     "tax_treatment": "Unknown",
     "pricing_status": "Publicly listed",
     "pricing_source": "https://www.smartlead.ai/pricing",
-    "verification_date": "2026-11-14"
+    "verification_date": "2026-12-14"
   },
   {
     "pricing_id": "prc_smartlead_custom_monthly",
     "product_id": "prod_smartlead",
-    "plan_name": "Custom Plan (Monthly)",
+    "plan_name": "Unlimited Smart Plan (Monthly)",
     "listed_price": 174,
     "currency": "USD",
     "billing_interval": "Monthly",
     "billing_basis": "Flat Rate",
     "minimum_seats": null,
-    "usage_limits": "Unlimited email accounts, 60,000 active leads, 300,000 emails/month, priority support",
-    "documented_limits": "Unlimited email accounts, 60,000 active leads, 300,000 emails/month, priority support",
+    "usage_limits": "Unlimited contacts & email accounts, 150,000 emails/month, 50,000 verified prospect emails/mo, premium warmup pool",
+    "documented_limits": "Unlimited contacts, 150,000 emails/month, 50,000 verified prospect emails/mo",
     "annual_commitment": false,
     "tax_treatment": "Unknown",
     "pricing_status": "Publicly listed",
     "pricing_source": "https://www.smartlead.ai/pricing",
-    "verification_date": "2026-11-14"
+    "verification_date": "2026-12-14"
   },
   {
     "pricing_id": "prc_smartlead_custom_annual",
     "product_id": "prod_smartlead",
-    "plan_name": "Custom Plan (Annual)",
-    "listed_price": 145,
+    "plan_name": "Unlimited Smart Plan (Annual)",
+    "listed_price": 144,
     "currency": "USD",
     "billing_interval": "Annual",
     "billing_basis": "Flat Rate",
     "minimum_seats": null,
-    "usage_limits": "Unlimited email accounts, 60,000 active leads, 300,000 emails/month; billed annually at $1,740/yr",
-    "documented_limits": "Unlimited email accounts, 60,000 active leads, 300,000 emails/month; billed annually at $1,740/yr",
+    "usage_limits": "Unlimited contacts & email accounts, 150,000 emails/month, 50,000 verified prospect emails/mo; billed annually at $1,728/yr",
+    "documented_limits": "Unlimited contacts, 150,000 emails/month; billed annually at $1,728/yr",
     "annual_commitment": true,
     "tax_treatment": "Unknown",
     "pricing_status": "Publicly listed",
     "pricing_source": "https://www.smartlead.ai/pricing",
-    "verification_date": "2026-11-14"
+    "verification_date": "2026-12-14"
+  },
+  {
+    "pricing_id": "prc_smartlead_prime_monthly",
+    "product_id": "prod_smartlead",
+    "plan_name": "Unlimited Prime Plan (Monthly)",
+    "listed_price": 379,
+    "currency": "USD",
+    "billing_interval": "Monthly",
+    "billing_basis": "Flat Rate",
+    "minimum_seats": null,
+    "usage_limits": "Unlimited contacts & email accounts, 500,000 emails/month, 170,000 verified prospect emails/mo, 3 SmartServers, 3 client workspaces",
+    "documented_limits": "Unlimited contacts, 500,000 emails/month, 170,000 verified prospect emails/mo, 3 SmartServers",
+    "annual_commitment": false,
+    "tax_treatment": "Unknown",
+    "pricing_status": "Publicly listed",
+    "pricing_source": "https://www.smartlead.ai/pricing",
+    "verification_date": "2026-12-14"
+  },
+  {
+    "pricing_id": "prc_smartlead_prime_annual",
+    "product_id": "prod_smartlead",
+    "plan_name": "Unlimited Prime Plan (Annual)",
+    "listed_price": 315,
+    "currency": "USD",
+    "billing_interval": "Annual",
+    "billing_basis": "Flat Rate",
+    "minimum_seats": null,
+    "usage_limits": "Unlimited contacts & email accounts, 500,000 emails/month, 170,000 verified prospect emails/mo, 3 SmartServers; billed annually at $3,780/yr",
+    "documented_limits": "Unlimited contacts, 500,000 emails/month; billed annually at $3,780/yr",
+    "annual_commitment": true,
+    "tax_treatment": "Unknown",
+    "pricing_status": "Publicly listed",
+    "pricing_source": "https://www.smartlead.ai/pricing",
+    "verification_date": "2026-12-14"
   },
   {
     "pricing_id": "prc_customerio_essentials_monthly",

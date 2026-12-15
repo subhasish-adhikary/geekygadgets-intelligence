@@ -4,6 +4,7 @@
     "vendor_id": "ven_zoho",
     "product_name": "Zoho CRM",
     "slug": "zoho-crm",
+    "product_status": "Active",
     "primary_category": "CRM and Revenue Operations",
     "secondary_category": [
       "pipeline-management",
@@ -34,6 +35,7 @@
     "vendor_id": "ven_apollo",
     "product_name": "Apollo.io",
     "slug": "apollo",
+    "product_status": "Active",
     "primary_category": "Prospecting and Enrichment",
     "secondary_category": [
       "contact-data",
@@ -64,6 +66,7 @@
     "vendor_id": "ven_smartlead",
     "product_name": "Smartlead.ai",
     "slug": "smartlead",
+    "product_status": "Active",
     "primary_category": "Sales Engagement and Outbound",
     "secondary_category": [
       "cold-email",
@@ -93,6 +96,7 @@
     "vendor_id": "ven_customerio",
     "product_name": "Customer.io",
     "slug": "customer-io",
+    "product_status": "Active",
     "primary_category": "Marketing Automation and ABM",
     "secondary_category": [
       "lifecycle-messaging",
@@ -122,6 +126,7 @@
     "vendor_id": "ven_make",
     "product_name": "Make",
     "slug": "make",
+    "product_status": "Active",
     "primary_category": "Workflow Automation",
     "secondary_category": [
       "ipaas",

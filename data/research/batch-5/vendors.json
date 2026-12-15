@@ -6,6 +6,7 @@
     "slug": "amplitude",
     "hq_country": "USA",
     "website_url": "https://amplitude.com/",
+    "vendor_status": "Active",
     "associated_legal_entities": [
       {
         "entity_name": "Amplitude, Inc.",
@@ -22,11 +23,12 @@
     "slug": "june",
     "hq_country": "USA",
     "website_url": "https://www.june.so/",
+    "vendor_status": "Acquired",
     "associated_legal_entities": [
       {
         "entity_name": "June Inc.",
         "jurisdiction": "United States; specific state of incorporation not established by the reviewed Terms page",
-        "entity_role": "Service provider named in public Terms of Service last updated 11 January 2023; current order-form contracting entity should be reconfirmed",
+        "entity_role": "Service provider named in public Terms of Service; team acquired/transitioned to Amplitude (July-August 2025) and standalone product shut down 8 August 2025",
         "evidence_reference": "evd_batch5_june_vendor_corp"
       }
     ]
@@ -38,6 +40,7 @@
     "slug": "n8n",
     "hq_country": "Germany",
     "website_url": "https://n8n.io/",
+    "vendor_status": "Active",
     "associated_legal_entities": [
       {
         "entity_name": "n8n GmbH",
@@ -54,6 +57,7 @@
     "slug": "plausible",
     "hq_country": "Estonia",
     "website_url": "https://plausible.io/",
+    "vendor_status": "Active",
     "associated_legal_entities": [
       {
         "entity_name": "Plausible Insights OÜ",
@@ -70,6 +74,7 @@
     "slug": "posthog",
     "hq_country": "USA",
     "website_url": "https://posthog.com/",
+    "vendor_status": "Active",
     "associated_legal_entities": [
       {
         "entity_name": "PostHog, Inc.",
@@ -86,6 +91,7 @@
     "slug": "workato",
     "hq_country": "USA",
     "website_url": "https://www.workato.com/",
+    "vendor_status": "Active",
     "associated_legal_entities": [
       {
         "entity_name": "Workato, Inc.",
@@ -102,6 +108,7 @@
     "slug": "zapier",
     "hq_country": "USA",
     "website_url": "https://zapier.com/",
+    "vendor_status": "Active",
     "associated_legal_entities": [
       {
         "entity_name": "Zapier Inc.",

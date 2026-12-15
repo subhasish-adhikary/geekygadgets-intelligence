@@ -34,6 +34,9 @@ export const RESTRICTED_INTERNAL_KEYS = Object.freeze([
   'associated_legal_entities',
   'company_type',
   'vendor_status',
+  'product_status',
+  'evidence_type',
+  'verified_at',
 ]);
 
 /**
@@ -139,6 +142,11 @@ export function buildCatalogueDataset(options = {}) {
   const publishedVendorIds = new Set();
 
   for (const rawProd of corpus.products) {
+    // Discontinued or archived products must never be promoted into active public catalogue output
+    if (rawProd.product_status && rawProd.product_status !== 'Active') {
+      continue;
+    }
+
     const hasName = isFieldApproved('product', rawProd.product_id, rawProd.slug, 'name');
     const hasSlug = isFieldApproved('product', rawProd.product_id, rawProd.slug, 'slug');
     const hasCategory = isFieldApproved('product', rawProd.product_id, rawProd.slug, 'category');

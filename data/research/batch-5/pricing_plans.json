@@ -93,7 +93,7 @@
     "tax_treatment": "Unknown",
     "pricing_status": "Publicly listed",
     "pricing_source": "https://n8n.io/pricing/",
-    "verification_date": "2026-11-16"
+    "verification_date": "2026-12-14"
   },
   {
     "pricing_id": "prc_n8n_community",
@@ -109,7 +109,7 @@
     "tax_treatment": "Unknown",
     "pricing_status": "Publicly listed",
     "pricing_source": "https://n8n.io/pricing/",
-    "verification_date": "2026-11-16"
+    "verification_date": "2026-12-14"
   },
   {
     "pricing_id": "prc_n8n_enterprise",
@@ -125,7 +125,7 @@
     "tax_treatment": "Unknown",
     "pricing_status": "Custom / quote-based",
     "pricing_source": "https://n8n.io/pricing/",
-    "verification_date": "2026-11-16"
+    "verification_date": "2026-12-14"
   },
   {
     "pricing_id": "prc_n8n_pro_annual",
@@ -141,7 +141,7 @@
     "tax_treatment": "Unknown",
     "pricing_status": "Publicly listed",
     "pricing_source": "https://n8n.io/pricing/",
-    "verification_date": "2026-11-16"
+    "verification_date": "2026-12-14"
   },
   {
     "pricing_id": "prc_n8n_starter_annual",
@@ -157,7 +157,7 @@
     "tax_treatment": "Unknown",
     "pricing_status": "Publicly listed",
     "pricing_source": "https://n8n.io/pricing/",
-    "verification_date": "2026-11-16"
+    "verification_date": "2026-12-14"
   },
   {
     "pricing_id": "prc_plausible_business",
@@ -168,12 +168,12 @@
     "billing_interval": "Monthly",
     "billing_basis": "Per Volume / Usage Metric",
     "minimum_seats": null,
-    "usage_limits": "Starting tier at 10,000 monthly pageviews; up to ten sites and ten team members; Stats API, funnels and revenue attribution; displayed at $19 per month.",
+    "usage_limits": "Starting tier at 10,000 monthly pageviews; up to ten sites and ten team members; unlocks Stats API v2 (600 req/hr shared pool), funnels and revenue attribution; displayed at $19 per month.",
     "annual_commitment": false,
     "tax_treatment": "Unknown",
     "pricing_status": "Publicly listed",
     "pricing_source": "https://plausible.io/#pricing",
-    "verification_date": "2026-11-16"
+    "verification_date": "2026-12-14"
   },
   {
     "pricing_id": "prc_plausible_enterprise",
@@ -184,12 +184,12 @@
     "billing_interval": "Usage-based",
     "billing_basis": "Custom",
     "minimum_seats": null,
-    "usage_limits": "Custom pricing and limits for sites, team members, API usage and enterprise features; contact sales.",
+    "usage_limits": "Custom pricing and limits for 10+ sites, team members, Stats API v2 (600+ req/hr) plus Sites API provisioning, SSO and managed proxy; contact sales.",
     "annual_commitment": true,
     "tax_treatment": "Unknown",
     "pricing_status": "Custom / quote-based",
     "pricing_source": "https://plausible.io/#pricing",
-    "verification_date": "2026-11-16"
+    "verification_date": "2026-12-14"
   },
   {
     "pricing_id": "prc_plausible_growth",
@@ -200,12 +200,12 @@
     "billing_interval": "Monthly",
     "billing_basis": "Per Volume / Usage Metric",
     "minimum_seats": null,
-    "usage_limits": "Starting tier at 10,000 monthly pageviews; up to three sites and three team members; displayed at $14 per month.",
+    "usage_limits": "Starting tier at 10,000 monthly pageviews; up to three sites and three team members; includes 300 req/hr AI/MCP calls but excludes Stats API v2; displayed at $14 per month.",
     "annual_commitment": false,
     "tax_treatment": "Unknown",
     "pricing_status": "Publicly listed",
     "pricing_source": "https://plausible.io/#pricing",
-    "verification_date": "2026-11-16"
+    "verification_date": "2026-12-14"
   },
   {
     "pricing_id": "prc_plausible_starter",
@@ -216,12 +216,12 @@
     "billing_interval": "Monthly",
     "billing_basis": "Per Volume / Usage Metric",
     "minimum_seats": null,
-    "usage_limits": "Starting tier at 10,000 monthly pageviews; one site; no retention limit; displayed at $9 per month.",
+    "usage_limits": "Starting tier at 10,000 monthly pageviews; one site; includes 300 req/hr AI/MCP calls but excludes Stats API v2; displayed at $9 per month.",
     "annual_commitment": false,
     "tax_treatment": "Unknown",
     "pricing_status": "Publicly listed",
     "pricing_source": "https://plausible.io/#pricing",
-    "verification_date": "2026-11-16"
+    "verification_date": "2026-12-14"
   },
   {
     "pricing_id": "prc_posthog_boost",
@@ -237,7 +237,7 @@
     "tax_treatment": "Tax Exclusive",
     "pricing_status": "Publicly listed",
     "pricing_source": "https://posthog.com/enterprise",
-    "verification_date": "2026-11-16"
+    "verification_date": "2026-12-14"
   },
   {
     "pricing_id": "prc_posthog_enterprise",
@@ -253,7 +253,7 @@
     "tax_treatment": "Tax Exclusive",
     "pricing_status": "Custom / quote-based",
     "pricing_source": "https://posthog.com/enterprise",
-    "verification_date": "2026-11-16"
+    "verification_date": "2026-12-14"
   },
   {
     "pricing_id": "prc_posthog_free",
@@ -269,7 +269,7 @@
     "tax_treatment": "Tax Exclusive",
     "pricing_status": "Publicly listed",
     "pricing_source": "https://posthog.com/pricing",
-    "verification_date": "2026-11-16"
+    "verification_date": "2026-12-14"
   },
   {
     "pricing_id": "prc_posthog_payg",
@@ -285,7 +285,7 @@
     "tax_treatment": "Tax Exclusive",
     "pricing_status": "Publicly listed",
     "pricing_source": "https://posthog.com/product-analytics/pricing",
-    "verification_date": "2026-11-16"
+    "verification_date": "2026-12-14"
   },
   {
     "pricing_id": "prc_posthog_scale",
@@ -301,7 +301,7 @@
     "tax_treatment": "Tax Exclusive",
     "pricing_status": "Publicly listed",
     "pricing_source": "https://posthog.com/enterprise",
-    "verification_date": "2026-11-16"
+    "verification_date": "2026-12-14"
   },
   {
     "pricing_id": "prc_workato_business_mcp",
@@ -376,12 +376,12 @@
     "billing_interval": "Usage-based",
     "billing_basis": "Custom",
     "minimum_seats": null,
-    "usage_limits": "Contact sales for custom pricing, task limits, enterprise administration, security and deployment controls.",
+    "usage_limits": "Contact sales for custom pricing, annual task volumes, unlimited users, SCIM provisioning, enterprise administration, security and observability.",
     "annual_commitment": true,
     "tax_treatment": "Unknown",
     "pricing_status": "Custom / quote-based",
     "pricing_source": "https://zapier.com/pricing",
-    "verification_date": "2026-11-16"
+    "verification_date": "2026-12-14"
   },
   {
     "pricing_id": "prc_zapier_free",
@@ -392,12 +392,12 @@
     "billing_interval": "Monthly",
     "billing_basis": "Flat Rate",
     "minimum_seats": null,
-    "usage_limits": "100 tasks per month; two-step Zaps; unlimited Zaps, Tables and Forms as shown on the current pricing page.",
+    "usage_limits": "100 tasks per month; two-step Zaps; single user; standard polling intervals.",
     "annual_commitment": false,
     "tax_treatment": "Unknown",
     "pricing_status": "Publicly listed",
     "pricing_source": "https://zapier.com/pricing",
-    "verification_date": "2026-11-16"
+    "verification_date": "2026-12-14"
   },
   {
     "pricing_id": "prc_zapier_pro_monthly",
@@ -408,12 +408,12 @@
     "billing_interval": "Monthly",
     "billing_basis": "Per Volume / Usage Metric",
     "minimum_seats": null,
-    "usage_limits": "Starting from $19.99 per month; multi-step Zaps, premium apps and webhooks; final price varies with task tier and configuration.",
+    "usage_limits": "Starting from $19.99/mo billed annually ($29.99/mo monthly) at 750 tasks/month; multi-step Zaps, premium apps and webhooks; scales with task tier.",
     "annual_commitment": false,
     "tax_treatment": "Unknown",
     "pricing_status": "Publicly listed",
     "pricing_source": "https://zapier.com/pricing",
-    "verification_date": "2026-11-16"
+    "verification_date": "2026-12-14"
   },
   {
     "pricing_id": "prc_zapier_team_monthly",
@@ -424,11 +424,11 @@
     "billing_interval": "Monthly",
     "billing_basis": "Per Volume / Usage Metric",
     "minimum_seats": null,
-    "usage_limits": "Starting from $69 per month; 25 users, shared Zaps, shared folders, shared app connections and SAML SSO.",
+    "usage_limits": "Starting from $69/mo billed annually ($103.50/mo monthly) at 2,000 tasks/month; up to 25 users, shared workspaces, shared app connections and SAML SSO.",
     "annual_commitment": false,
     "tax_treatment": "Unknown",
     "pricing_status": "Publicly listed",
     "pricing_source": "https://zapier.com/pricing",
-    "verification_date": "2026-11-16"
+    "verification_date": "2026-12-14"
   }
 ]

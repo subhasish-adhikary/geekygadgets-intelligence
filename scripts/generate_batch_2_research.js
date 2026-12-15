@@ -24,7 +24,7 @@ const evidenceSources = [
     source_category: 'Official Vendor Info',
     source_permission_status: 'approved_manual_only',
     exact_source_url: 'https://www.zoho.com/',
-    accessed_on: '2026-11-14',
+    accessed_on: '2026-12-14',
     notes: 'Official Zoho corporate overview, global presence, and company profile.'
   },
   {
@@ -33,7 +33,7 @@ const evidenceSources = [
     source_category: 'Official Vendor Info',
     source_permission_status: 'approved_manual_only',
     exact_source_url: 'https://www.zoho.com/crm/',
-    accessed_on: '2026-11-14',
+    accessed_on: '2026-12-14',
     notes: 'Canonical Zoho CRM product landing page detailing omnichannel sales, pipelines, and automation.'
   },
   {
@@ -42,8 +42,17 @@ const evidenceSources = [
     source_category: 'Official Vendor Info',
     source_permission_status: 'approved_manual_only',
     exact_source_url: 'https://www.zoho.com/crm/zohocrm-pricing.html',
-    accessed_on: '2026-11-14',
-    notes: 'Canonical Zoho CRM pricing page detailing Free, Standard, Professional, Enterprise, and Ultimate editions.'
+    accessed_on: '2026-12-14',
+    notes: 'Canonical Zoho CRM USD pricing page detailing Free, Standard, Professional, Enterprise, and Ultimate editions.'
+  },
+  {
+    source_id: 'src_batch2_zoho_in_pricing',
+    hostname: 'www.zoho.com',
+    source_category: 'Official Vendor Info',
+    source_permission_status: 'approved_manual_only',
+    exact_source_url: 'https://www.zoho.com/in/crm/zohocrm-pricing.html',
+    accessed_on: '2026-12-14',
+    notes: 'Official Zoho CRM India pricing page detailing INR billing tiers (Free, Standard, Professional, Enterprise, Ultimate) exclusive of 18% GST.'
   },
   {
     source_id: 'src_batch2_zoho_api',
@@ -127,7 +136,7 @@ const evidenceSources = [
     source_category: 'Official Vendor Info',
     source_permission_status: 'approved_manual_only',
     exact_source_url: 'https://www.smartlead.ai/',
-    accessed_on: '2026-11-14',
+    accessed_on: '2026-12-14',
     notes: 'Official Smartlead homepage detailing cold email deliverability, mailbox rotation, and warmup.'
   },
   {
@@ -136,8 +145,8 @@ const evidenceSources = [
     source_category: 'Official Vendor Info',
     source_permission_status: 'approved_manual_only',
     exact_source_url: 'https://www.smartlead.ai/pricing',
-    accessed_on: '2026-11-14',
-    notes: 'Official Smartlead pricing page detailing Basic, Pro, and Custom outbound plans.'
+    accessed_on: '2026-12-14',
+    notes: 'Official Smartlead pricing page detailing Base/Basic, Pro, Unlimited Smart, and Unlimited Prime outbound plans.'
   },
   {
     source_id: 'src_batch2_smartlead_api',
@@ -145,7 +154,7 @@ const evidenceSources = [
     source_category: 'Official Vendor Info',
     source_permission_status: 'approved_manual_only',
     exact_source_url: 'https://api.smartlead.ai/reference/',
-    accessed_on: '2026-11-14',
+    accessed_on: '2026-12-14',
     notes: 'Official Smartlead REST API documentation hosted on ReadMe.'
   },
   {
@@ -154,7 +163,7 @@ const evidenceSources = [
     source_category: 'Official Vendor Info',
     source_permission_status: 'approved_manual_only',
     exact_source_url: 'https://www.smartlead.ai/faq',
-    accessed_on: '2026-11-14',
+    accessed_on: '2026-12-14',
     notes: 'Official Smartlead FAQ page detailing mailbox limits, warmup mechanisms, and lead management.'
   },
   {
@@ -163,7 +172,7 @@ const evidenceSources = [
     source_category: 'Official Vendor Info',
     source_permission_status: 'approved_manual_only',
     exact_source_url: 'https://www.smartlead.ai/new-terms-and-conditions',
-    accessed_on: '2026-11-14',
+    accessed_on: '2026-12-14',
     notes: 'Official Smartlead Terms and Conditions documenting 521 Products Pty Ltd Australian legal entity.'
   },
 
@@ -340,8 +349,26 @@ const evidenceSources = [
     source_category: 'Official Vendor Info',
     source_permission_status: 'approved_manual_only',
     exact_source_url: 'https://api.smartlead.ai/reference/webhook-settings',
-    accessed_on: '2026-11-14',
+    accessed_on: '2026-12-14',
     notes: 'Official Smartlead API documentation for webhook event notifications.'
+  },
+  {
+    source_id: 'src_batch2_zapier_zohocrm',
+    hostname: 'zapier.com',
+    source_category: 'Official Vendor Info',
+    source_permission_status: 'approved_manual_only',
+    exact_source_url: 'https://zapier.com/apps/zoho-crm/integrations',
+    accessed_on: '2026-12-14',
+    notes: 'Official Zapier app integration directory page documenting Zoho CRM triggers, actions, and searches.'
+  },
+  {
+    source_id: 'src_batch2_zapier_smartlead',
+    hostname: 'zapier.com',
+    source_category: 'Official Vendor Info',
+    source_permission_status: 'approved_manual_only',
+    exact_source_url: 'https://zapier.com/apps/smartlead/integrations',
+    accessed_on: '2026-12-14',
+    notes: 'Official Zapier app integration directory page documenting Smartlead outbound triggers and actions.'
   },
   {
     source_id: 'src_batch2_customerio_segment_docs',
@@ -541,6 +568,7 @@ const products = [
     vendor_id: 'ven_zoho',
     product_name: 'Zoho CRM',
     slug: 'zoho-crm',
+    product_status: 'Active',
     primary_category: 'CRM and Revenue Operations',
     secondary_category: ['pipeline-management', 'sales-automation', 'omnichannel-communication'],
     product_url: 'https://www.zoho.com/crm/',
@@ -562,6 +590,7 @@ const products = [
     vendor_id: 'ven_apollo',
     product_name: 'Apollo.io',
     slug: 'apollo',
+    product_status: 'Active',
     primary_category: 'Prospecting and Enrichment',
     secondary_category: ['contact-data', 'waterfall-enrichment', 'sales-engagement'],
     product_url: 'https://www.apollo.io/',
@@ -583,6 +612,7 @@ const products = [
     vendor_id: 'ven_smartlead',
     product_name: 'Smartlead.ai',
     slug: 'smartlead',
+    product_status: 'Active',
     primary_category: 'Sales Engagement and Outbound',
     secondary_category: ['cold-email', 'email-warmup', 'mailbox-rotation'],
     product_url: 'https://www.smartlead.ai/',
@@ -604,6 +634,7 @@ const products = [
     vendor_id: 'ven_customerio',
     product_name: 'Customer.io',
     slug: 'customer-io',
+    product_status: 'Active',
     primary_category: 'Marketing Automation and ABM',
     secondary_category: ['lifecycle-messaging', 'behavioral-marketing', 'customer-journeys'],
     product_url: 'https://customer.io/',
@@ -625,6 +656,7 @@ const products = [
     vendor_id: 'ven_make',
     product_name: 'Make',
     slug: 'make',
+    product_status: 'Active',
     primary_category: 'Workflow Automation',
     secondary_category: ['ipaas', 'webhook-routing', 'no-code-integration'],
     product_url: 'https://www.make.com/en',
@@ -643,9 +675,9 @@ const products = [
   }
 ];
 
-// 4. Pricing Plans (35 plans with canonical usage_limits, documented_limits, annual_commitment)
+// 4. Pricing Plans (46 plans with canonical usage_limits, documented_limits, annual_commitment)
 const pricingPlans = [
-  // Zoho CRM (9 plans: Free + 4 tiers x 2 intervals)
+  // Zoho CRM USD (9 plans: Free + 4 tiers x 2 intervals)
   {
     pricing_id: 'prc_zohocrm_free',
     product_id: 'prod_zoho_crm',
@@ -661,7 +693,7 @@ const pricingPlans = [
     tax_treatment: 'Tax Exclusive',
     pricing_status: 'Publicly listed',
     pricing_source: 'https://www.zoho.com/crm/zohocrm-pricing.html',
-    verification_date: '2026-11-14'
+    verification_date: '2026-12-14'
   },
   {
     pricing_id: 'prc_zohocrm_standard_monthly',
@@ -678,7 +710,7 @@ const pricingPlans = [
     tax_treatment: 'Tax Exclusive',
     pricing_status: 'Publicly listed',
     pricing_source: 'https://www.zoho.com/crm/zohocrm-pricing.html',
-    verification_date: '2026-11-14'
+    verification_date: '2026-12-14'
   },
   {
     pricing_id: 'prc_zohocrm_standard_annual',
@@ -695,7 +727,7 @@ const pricingPlans = [
     tax_treatment: 'Tax Exclusive',
     pricing_status: 'Publicly listed',
     pricing_source: 'https://www.zoho.com/crm/zohocrm-pricing.html',
-    verification_date: '2026-11-14'
+    verification_date: '2026-12-14'
   },
   {
     pricing_id: 'prc_zohocrm_pro_monthly',
@@ -712,7 +744,7 @@ const pricingPlans = [
     tax_treatment: 'Tax Exclusive',
     pricing_status: 'Publicly listed',
     pricing_source: 'https://www.zoho.com/crm/zohocrm-pricing.html',
-    verification_date: '2026-11-14'
+    verification_date: '2026-12-14'
   },
   {
     pricing_id: 'prc_zohocrm_pro_annual',
@@ -729,7 +761,7 @@ const pricingPlans = [
     tax_treatment: 'Tax Exclusive',
     pricing_status: 'Publicly listed',
     pricing_source: 'https://www.zoho.com/crm/zohocrm-pricing.html',
-    verification_date: '2026-11-14'
+    verification_date: '2026-12-14'
   },
   {
     pricing_id: 'prc_zohocrm_ent_monthly',
@@ -746,7 +778,7 @@ const pricingPlans = [
     tax_treatment: 'Tax Exclusive',
     pricing_status: 'Publicly listed',
     pricing_source: 'https://www.zoho.com/crm/zohocrm-pricing.html',
-    verification_date: '2026-11-14'
+    verification_date: '2026-12-14'
   },
   {
     pricing_id: 'prc_zohocrm_ent_annual',
@@ -763,7 +795,7 @@ const pricingPlans = [
     tax_treatment: 'Tax Exclusive',
     pricing_status: 'Publicly listed',
     pricing_source: 'https://www.zoho.com/crm/zohocrm-pricing.html',
-    verification_date: '2026-11-14'
+    verification_date: '2026-12-14'
   },
   {
     pricing_id: 'prc_zohocrm_ult_monthly',
@@ -780,7 +812,7 @@ const pricingPlans = [
     tax_treatment: 'Tax Exclusive',
     pricing_status: 'Publicly listed',
     pricing_source: 'https://www.zoho.com/crm/zohocrm-pricing.html',
-    verification_date: '2026-11-14'
+    verification_date: '2026-12-14'
   },
   {
     pricing_id: 'prc_zohocrm_ult_annual',
@@ -797,7 +829,161 @@ const pricingPlans = [
     tax_treatment: 'Tax Exclusive',
     pricing_status: 'Publicly listed',
     pricing_source: 'https://www.zoho.com/crm/zohocrm-pricing.html',
-    verification_date: '2026-11-14'
+    verification_date: '2026-12-14'
+  },
+  // Zoho CRM India INR (9 plans: Free + 4 tiers x 2 intervals)
+  {
+    pricing_id: 'prc_zohocrm_free_inr',
+    product_id: 'prod_zoho_crm',
+    plan_name: 'Free Edition (India INR)',
+    listed_price: 0.0,
+    currency: 'INR',
+    billing_interval: 'Monthly',
+    billing_basis: 'Per User / Per Seat',
+    minimum_seats: null,
+    usage_limits: 'Up to 3 users on India portal; GST not applicable on ₹0 tier',
+    documented_limits: 'Up to 3 users; leads, contacts, deals, standard reports',
+    annual_commitment: false,
+    tax_treatment: 'GST Documented / Added at Checkout',
+    pricing_status: 'Publicly listed',
+    pricing_source: 'https://www.zoho.com/in/crm/zohocrm-pricing.html',
+    verification_date: '2026-12-14'
+  },
+  {
+    pricing_id: 'prc_zohocrm_standard_inr_monthly',
+    product_id: 'prod_zoho_crm',
+    plan_name: 'Standard (India INR Monthly)',
+    listed_price: 1300.0,
+    currency: 'INR',
+    billing_interval: 'Monthly',
+    billing_basis: 'Per User / Per Seat',
+    minimum_seats: null,
+    usage_limits: 'India billing: ₹1,300/user/mo excl. 18% GST; workflows, scoring rules, multiple pipelines',
+    documented_limits: 'India billing: ₹1,300/user/mo excl. 18% GST',
+    annual_commitment: false,
+    tax_treatment: 'GST Documented / Added at Checkout',
+    pricing_status: 'Publicly listed',
+    pricing_source: 'https://www.zoho.com/in/crm/zohocrm-pricing.html',
+    verification_date: '2026-12-14'
+  },
+  {
+    pricing_id: 'prc_zohocrm_standard_inr_annual',
+    product_id: 'prod_zoho_crm',
+    plan_name: 'Standard (India INR Annual)',
+    listed_price: 800.0,
+    currency: 'INR',
+    billing_interval: 'Annual',
+    billing_basis: 'Per User / Per Seat',
+    minimum_seats: null,
+    usage_limits: 'India billing: ₹800/user/mo billed annually excl. 18% GST',
+    documented_limits: 'India billing: ₹800/user/mo (₹9,600/yr) excl. 18% GST',
+    annual_commitment: true,
+    tax_treatment: 'GST Documented / Added at Checkout',
+    pricing_status: 'Publicly listed',
+    pricing_source: 'https://www.zoho.com/in/crm/zohocrm-pricing.html',
+    verification_date: '2026-12-14'
+  },
+  {
+    pricing_id: 'prc_zohocrm_pro_inr_monthly',
+    product_id: 'prod_zoho_crm',
+    plan_name: 'Professional (India INR Monthly)',
+    listed_price: 2100.0,
+    currency: 'INR',
+    billing_interval: 'Monthly',
+    billing_basis: 'Per User / Per Seat',
+    minimum_seats: null,
+    usage_limits: 'India billing: ₹2,100/user/mo excl. 18% GST; SalesSignals, Blueprint, inventory management',
+    documented_limits: 'India billing: ₹2,100/user/mo excl. 18% GST',
+    annual_commitment: false,
+    tax_treatment: 'GST Documented / Added at Checkout',
+    pricing_status: 'Publicly listed',
+    pricing_source: 'https://www.zoho.com/in/crm/zohocrm-pricing.html',
+    verification_date: '2026-12-14'
+  },
+  {
+    pricing_id: 'prc_zohocrm_pro_inr_annual',
+    product_id: 'prod_zoho_crm',
+    plan_name: 'Professional (India INR Annual)',
+    listed_price: 1400.0,
+    currency: 'INR',
+    billing_interval: 'Annual',
+    billing_basis: 'Per User / Per Seat',
+    minimum_seats: null,
+    usage_limits: 'India billing: ₹1,400/user/mo billed annually excl. 18% GST',
+    documented_limits: 'India billing: ₹1,400/user/mo (₹16,800/yr) excl. 18% GST',
+    annual_commitment: true,
+    tax_treatment: 'GST Documented / Added at Checkout',
+    pricing_status: 'Publicly listed',
+    pricing_source: 'https://www.zoho.com/in/crm/zohocrm-pricing.html',
+    verification_date: '2026-12-14'
+  },
+  {
+    pricing_id: 'prc_zohocrm_ent_inr_monthly',
+    product_id: 'prod_zoho_crm',
+    plan_name: 'Enterprise (India INR Monthly)',
+    listed_price: 3000.0,
+    currency: 'INR',
+    billing_interval: 'Monthly',
+    billing_basis: 'Per User / Per Seat',
+    minimum_seats: null,
+    usage_limits: 'India billing: ₹3,000/user/mo excl. 18% GST; Zia AI, command center, multi-user portals',
+    documented_limits: 'India billing: ₹3,000/user/mo excl. 18% GST',
+    annual_commitment: false,
+    tax_treatment: 'GST Documented / Added at Checkout',
+    pricing_status: 'Publicly listed',
+    pricing_source: 'https://www.zoho.com/in/crm/zohocrm-pricing.html',
+    verification_date: '2026-12-14'
+  },
+  {
+    pricing_id: 'prc_zohocrm_ent_inr_annual',
+    product_id: 'prod_zoho_crm',
+    plan_name: 'Enterprise (India INR Annual)',
+    listed_price: 2400.0,
+    currency: 'INR',
+    billing_interval: 'Annual',
+    billing_basis: 'Per User / Per Seat',
+    minimum_seats: null,
+    usage_limits: 'India billing: ₹2,400/user/mo billed annually excl. 18% GST',
+    documented_limits: 'India billing: ₹2,400/user/mo (₹28,800/yr) excl. 18% GST',
+    annual_commitment: true,
+    tax_treatment: 'GST Documented / Added at Checkout',
+    pricing_status: 'Publicly listed',
+    pricing_source: 'https://www.zoho.com/in/crm/zohocrm-pricing.html',
+    verification_date: '2026-12-14'
+  },
+  {
+    pricing_id: 'prc_zohocrm_ult_inr_monthly',
+    product_id: 'prod_zoho_crm',
+    plan_name: 'Ultimate (India INR Monthly)',
+    listed_price: 3200.0,
+    currency: 'INR',
+    billing_interval: 'Monthly',
+    billing_basis: 'Per User / Per Seat',
+    minimum_seats: null,
+    usage_limits: 'India billing: ₹3,200/user/mo excl. 18% GST; advanced analytics and enhanced storage',
+    documented_limits: 'India billing: ₹3,200/user/mo excl. 18% GST',
+    annual_commitment: false,
+    tax_treatment: 'GST Documented / Added at Checkout',
+    pricing_status: 'Publicly listed',
+    pricing_source: 'https://www.zoho.com/in/crm/zohocrm-pricing.html',
+    verification_date: '2026-12-14'
+  },
+  {
+    pricing_id: 'prc_zohocrm_ult_inr_annual',
+    product_id: 'prod_zoho_crm',
+    plan_name: 'Ultimate (India INR Annual)',
+    listed_price: 2600.0,
+    currency: 'INR',
+    billing_interval: 'Annual',
+    billing_basis: 'Per User / Per Seat',
+    minimum_seats: null,
+    usage_limits: 'India billing: ₹2,600/user/mo billed annually excl. 18% GST',
+    documented_limits: 'India billing: ₹2,600/user/mo (₹31,200/yr) excl. 18% GST',
+    annual_commitment: true,
+    tax_treatment: 'GST Documented / Added at Checkout',
+    pricing_status: 'Publicly listed',
+    pricing_source: 'https://www.zoho.com/in/crm/zohocrm-pricing.html',
+    verification_date: '2026-12-14'
   },
 
   // Apollo.io (7 plans: Free + 3 tiers x 2 intervals)
@@ -925,36 +1111,36 @@ const pricingPlans = [
   {
     pricing_id: 'prc_smartlead_basic_monthly',
     product_id: 'prod_smartlead',
-    plan_name: 'Basic Plan (Monthly)',
+    plan_name: 'Base / Basic Plan (Monthly)',
     listed_price: 39.0,
     currency: 'USD',
     billing_interval: 'Monthly',
     billing_basis: 'Flat Rate',
     minimum_seats: null,
-    usage_limits: 'Unlimited email accounts, 2,000 active leads, 6,000 emails/month, email warmup',
-    documented_limits: 'Unlimited email accounts, 2,000 active leads, 6,000 emails/month, email warmup',
+    usage_limits: 'Unlimited email accounts, 2,000 active contacts, 6,000 emails/month, email warmup',
+    documented_limits: 'Unlimited email accounts, 2,000 active contacts, 6,000 emails/month, email warmup',
     annual_commitment: false,
     tax_treatment: 'Unknown',
     pricing_status: 'Publicly listed',
     pricing_source: 'https://www.smartlead.ai/pricing',
-    verification_date: '2026-11-14'
+    verification_date: '2026-12-14'
   },
   {
     pricing_id: 'prc_smartlead_basic_annual',
     product_id: 'prod_smartlead',
-    plan_name: 'Basic Plan (Annual)',
+    plan_name: 'Base / Basic Plan (Annual)',
     listed_price: 32.5,
     currency: 'USD',
     billing_interval: 'Annual',
     billing_basis: 'Flat Rate',
     minimum_seats: null,
-    usage_limits: 'Unlimited email accounts, 2,000 active leads, 6,000 emails/month; billed annually at $390/yr',
-    documented_limits: 'Unlimited email accounts, 2,000 active leads, 6,000 emails/month; billed annually at $390/yr',
+    usage_limits: 'Unlimited email accounts, 2,000 active contacts, 6,000 emails/month; annual billing (~17% discount, $390/yr listed legacy or $32/mo current)',
+    documented_limits: 'Unlimited email accounts, 2,000 active contacts, 6,000 emails/month; billed annually',
     annual_commitment: true,
     tax_treatment: 'Unknown',
     pricing_status: 'Publicly listed',
     pricing_source: 'https://www.smartlead.ai/pricing',
-    verification_date: '2026-11-14'
+    verification_date: '2026-12-14'
   },
   {
     pricing_id: 'prc_smartlead_pro_monthly',
@@ -965,13 +1151,13 @@ const pricingPlans = [
     billing_interval: 'Monthly',
     billing_basis: 'Flat Rate',
     minimum_seats: null,
-    usage_limits: 'Unlimited email accounts, 30,000 active leads, 150,000 emails/month, master inbox, webhooks',
-    documented_limits: 'Unlimited email accounts, 30,000 active leads, 150,000 emails/month, master inbox, webhooks',
+    usage_limits: 'Unlimited email accounts, 30,000 active contacts, 90,000 emails/month, master inbox, CRM integrations, API & webhooks',
+    documented_limits: 'Unlimited email accounts, 30,000 active contacts, 90,000 emails/month, CRM integrations, API & webhooks',
     annual_commitment: false,
     tax_treatment: 'Unknown',
     pricing_status: 'Publicly listed',
     pricing_source: 'https://www.smartlead.ai/pricing',
-    verification_date: '2026-11-14'
+    verification_date: '2026-12-14'
   },
   {
     pricing_id: 'prc_smartlead_pro_annual',
@@ -982,47 +1168,81 @@ const pricingPlans = [
     billing_interval: 'Annual',
     billing_basis: 'Flat Rate',
     minimum_seats: null,
-    usage_limits: 'Unlimited email accounts, 30,000 active leads, 150,000 emails/month; billed annually at $936/yr',
-    documented_limits: 'Unlimited email accounts, 30,000 active leads, 150,000 emails/month; billed annually at $936/yr',
+    usage_limits: 'Unlimited email accounts, 30,000 active contacts, 90,000 emails/month; billed annually at $936/yr',
+    documented_limits: 'Unlimited email accounts, 30,000 active contacts, 90,000 emails/month; billed annually at $936/yr',
     annual_commitment: true,
     tax_treatment: 'Unknown',
     pricing_status: 'Publicly listed',
     pricing_source: 'https://www.smartlead.ai/pricing',
-    verification_date: '2026-11-14'
+    verification_date: '2026-12-14'
   },
   {
     pricing_id: 'prc_smartlead_custom_monthly',
     product_id: 'prod_smartlead',
-    plan_name: 'Custom Plan (Monthly)',
+    plan_name: 'Unlimited Smart Plan (Monthly)',
     listed_price: 174.0,
     currency: 'USD',
     billing_interval: 'Monthly',
     billing_basis: 'Flat Rate',
     minimum_seats: null,
-    usage_limits: 'Unlimited email accounts, 60,000 active leads, 300,000 emails/month, priority support',
-    documented_limits: 'Unlimited email accounts, 60,000 active leads, 300,000 emails/month, priority support',
+    usage_limits: 'Unlimited contacts & email accounts, 150,000 emails/month, 50,000 verified prospect emails/mo, premium warmup pool',
+    documented_limits: 'Unlimited contacts, 150,000 emails/month, 50,000 verified prospect emails/mo',
     annual_commitment: false,
     tax_treatment: 'Unknown',
     pricing_status: 'Publicly listed',
     pricing_source: 'https://www.smartlead.ai/pricing',
-    verification_date: '2026-11-14'
+    verification_date: '2026-12-14'
   },
   {
     pricing_id: 'prc_smartlead_custom_annual',
     product_id: 'prod_smartlead',
-    plan_name: 'Custom Plan (Annual)',
-    listed_price: 145.0,
+    plan_name: 'Unlimited Smart Plan (Annual)',
+    listed_price: 144.0,
     currency: 'USD',
     billing_interval: 'Annual',
     billing_basis: 'Flat Rate',
     minimum_seats: null,
-    usage_limits: 'Unlimited email accounts, 60,000 active leads, 300,000 emails/month; billed annually at $1,740/yr',
-    documented_limits: 'Unlimited email accounts, 60,000 active leads, 300,000 emails/month; billed annually at $1,740/yr',
+    usage_limits: 'Unlimited contacts & email accounts, 150,000 emails/month, 50,000 verified prospect emails/mo; billed annually at $1,728/yr',
+    documented_limits: 'Unlimited contacts, 150,000 emails/month; billed annually at $1,728/yr',
     annual_commitment: true,
     tax_treatment: 'Unknown',
     pricing_status: 'Publicly listed',
     pricing_source: 'https://www.smartlead.ai/pricing',
-    verification_date: '2026-11-14'
+    verification_date: '2026-12-14'
+  },
+  {
+    pricing_id: 'prc_smartlead_prime_monthly',
+    product_id: 'prod_smartlead',
+    plan_name: 'Unlimited Prime Plan (Monthly)',
+    listed_price: 379.0,
+    currency: 'USD',
+    billing_interval: 'Monthly',
+    billing_basis: 'Flat Rate',
+    minimum_seats: null,
+    usage_limits: 'Unlimited contacts & email accounts, 500,000 emails/month, 170,000 verified prospect emails/mo, 3 SmartServers, 3 client workspaces',
+    documented_limits: 'Unlimited contacts, 500,000 emails/month, 170,000 verified prospect emails/mo, 3 SmartServers',
+    annual_commitment: false,
+    tax_treatment: 'Unknown',
+    pricing_status: 'Publicly listed',
+    pricing_source: 'https://www.smartlead.ai/pricing',
+    verification_date: '2026-12-14'
+  },
+  {
+    pricing_id: 'prc_smartlead_prime_annual',
+    product_id: 'prod_smartlead',
+    plan_name: 'Unlimited Prime Plan (Annual)',
+    listed_price: 315.0,
+    currency: 'USD',
+    billing_interval: 'Annual',
+    billing_basis: 'Flat Rate',
+    minimum_seats: null,
+    usage_limits: 'Unlimited contacts & email accounts, 500,000 emails/month, 170,000 verified prospect emails/mo, 3 SmartServers; billed annually at $3,780/yr',
+    documented_limits: 'Unlimited contacts, 500,000 emails/month; billed annually at $3,780/yr',
+    annual_commitment: true,
+    tax_treatment: 'Unknown',
+    pricing_status: 'Publicly listed',
+    pricing_source: 'https://www.smartlead.ai/pricing',
+    verification_date: '2026-12-14'
   },
 
   // Customer.io (5 plans: Essentials Monthly/Annual, Premium Monthly/Annual, Enterprise)
@@ -1306,8 +1526,8 @@ const integrations = [
     data_flow_direction: 'Scenario-dependent',
     trigger_model: 'Mixed',
     plan_dependency: 'All plans',
-    API_documentation_url: null,
-    verification_status: 'Vendor-claimed',
+    API_documentation_url: 'https://zapier.com/apps/zoho-crm/integrations',
+    verification_status: 'Verified',
     evidence_reference: 'evd_batch2_zohocrm_int_zapier'
   },
   {
@@ -1393,7 +1613,7 @@ const integrations = [
     directionality: 'Bi-directional',
     data_flow_direction: 'Bi-directional',
     trigger_model: 'Event',
-    plan_dependency: 'Pro and Custom plans',
+    plan_dependency: 'Pro and Unlimited Smart/Prime plans',
     API_documentation_url: 'https://helpcenter.smartlead.ai/en/articles/127-how-to-set-up-hubspot-integration-with-smartlead',
     verification_status: 'Verified',
     evidence_reference: 'evd_batch2_smartlead_int_hubspot'
@@ -1407,9 +1627,9 @@ const integrations = [
     directionality: 'Outbound',
     data_flow_direction: 'Outbound',
     trigger_model: 'Mixed',
-    plan_dependency: 'Pro and Custom plans',
-    API_documentation_url: null,
-    verification_status: 'Vendor-claimed',
+    plan_dependency: 'Pro and Unlimited Smart/Prime plans',
+    API_documentation_url: 'https://zapier.com/apps/smartlead/integrations',
+    verification_status: 'Verified',
     evidence_reference: 'evd_batch2_smartlead_int_zapier'
   },
   {
@@ -1421,7 +1641,7 @@ const integrations = [
     directionality: 'Outbound',
     data_flow_direction: 'Outbound',
     trigger_model: 'Event',
-    plan_dependency: 'Pro and Custom plans',
+    plan_dependency: 'Pro and Unlimited Smart/Prime plans',
     API_documentation_url: 'https://api.smartlead.ai/reference/webhook-settings',
     verification_status: 'Verified',
     evidence_reference: 'evd_batch2_smartlead_int_webhooks'
@@ -1435,7 +1655,7 @@ const integrations = [
     directionality: 'Outbound',
     data_flow_direction: 'Outbound',
     trigger_model: 'Event',
-    plan_dependency: 'Pro and Custom plans',
+    plan_dependency: 'Pro and Unlimited Smart/Prime plans',
     API_documentation_url: null,
     verification_status: 'Vendor-claimed',
     evidence_reference: 'evd_batch2_smartlead_int_make'
@@ -1703,10 +1923,42 @@ const indiaSuitability = [
 // 7. Fact Evidence (Claim-level evidence records with authentic verbatim excerpts)
 const factEvidence = [];
 
+const PARTIALLY_SUPPORTED_IDS = new Set([
+  'evd_batch2_zohocrm_segments',
+  'evd_batch2_apollo_segments',
+  'evd_batch2_smartlead_segments',
+  'evd_batch2_customerio_segments',
+  'evd_batch2_make_segments',
+  'evd_batch2_apollo_int_zapier',
+  'evd_batch2_smartlead_int_make',
+  'evd_batch2_customerio_int_zapier',
+  'evd_batch2_apollo_ind_primary',
+  'evd_batch2_apollo_ind_coverage',
+  'evd_batch2_smartlead_ind_primary',
+  'evd_batch2_customerio_ind_primary',
+  'evd_batch2_make_ind_primary'
+]);
+
+const VERBATIM_IDS = new Set([
+  'evd_batch2_zohocrm_int_finance',
+  'evd_batch2_apollo_int_hubspot',
+  'evd_batch2_make_int_webhooks',
+  'evd_batch2_apollo_ind_inr',
+  'evd_batch2_apollo_ind_gst',
+  'evd_batch2_smartlead_ind_hours',
+  'evd_batch2_customerio_ind_inr',
+  'evd_batch2_customerio_ind_hours',
+  'evd_batch2_make_ind_hours'
+]);
+
 function addEvidence(claim) {
+  const evidenceType = claim.evidence_type || (VERBATIM_IDS.has(claim.evidence_id) ? 'Verbatim' : 'Source-grounded paraphrase');
+  const reviewerStatus = claim.reviewer_status || (PARTIALLY_SUPPORTED_IDS.has(claim.evidence_id) ? 'Partially supported' : 'Verified against source');
   factEvidence.push({
     ...claim,
-    verified_at: '2026-11-14',
+    evidence_type: evidenceType,
+    reviewer_status: reviewerStatus,
+    verified_at: claim.verified_at || '2026-11-14',
     confidence: claim.confidence || 'High',
     publication_status: 'Internal only'
   });
@@ -1722,7 +1974,8 @@ addEvidence({
   claim_type: 'corporate_identity',
   source_id: 'src_batch2_zoho_corporate',
   evidence_excerpt: 'Zoho Corporation is a software development company providing business software suites, headquartered in Chennai, India.',
-  confidence: 'High'
+  confidence: 'High',
+  verified_at: '2026-12-14'
 });
 addEvidence({
   evidence_id: 'evd_batch2_zoho_legal_in',
@@ -1733,7 +1986,8 @@ addEvidence({
   claim_type: 'corporate_identity',
   source_id: 'src_batch2_zoho_contracting_entities',
   evidence_excerpt: 'If you are located in India, your contracting entity is Zoho Corporation Private Limited, Estella IT Park, Chengalpattu District, Tamil Nadu, India.',
-  confidence: 'High'
+  confidence: 'High',
+  verified_at: '2026-12-14'
 });
 addEvidence({
   evidence_id: 'evd_batch2_zoho_legal_us',
@@ -1744,7 +1998,8 @@ addEvidence({
   claim_type: 'corporate_identity',
   source_id: 'src_batch2_zoho_contracting_entities',
   evidence_excerpt: 'If you are located in the United States, Puerto Rico or US Minor Outlying Islands, your contracting entity is Zoho Corporation, 4141 Hacienda Drive, Pleasanton, California 94588, USA.',
-  confidence: 'High'
+  confidence: 'High',
+  verified_at: '2026-12-14'
 });
 
 addEvidence({
@@ -1779,7 +2034,8 @@ addEvidence({
   claim_type: 'corporate_identity',
   source_id: 'src_batch2_smartlead_corporate',
   evidence_excerpt: 'Smartlead.ai provides cold outbound email infrastructure with unlimited mailbox rotation, operated by 521 Products Pty Ltd in Sydney, Australia.',
-  confidence: 'High'
+  confidence: 'High',
+  verified_at: '2026-12-14'
 });
 addEvidence({
   evidence_id: 'evd_batch2_smartlead_legal_au',
@@ -1790,7 +2046,8 @@ addEvidence({
   claim_type: 'corporate_identity',
   source_id: 'src_batch2_smartlead_terms',
   evidence_excerpt: 'This Agreement is between 521 Products Pty Ltd (ABN 64 647 626 521), operating as Smartlead.ai (\'Smartlead\'), and the subscribing user.',
-  confidence: 'High'
+  confidence: 'High',
+  verified_at: '2026-12-14'
 });
 
 addEvidence({
@@ -1886,6 +2143,7 @@ const productSourceMeta = {
 
 products.forEach(prod => {
   const pMeta = productSourceMeta[prod.product_id];
+  const verifiedAt = (prod.product_id === 'prod_zoho_crm' || prod.product_id === 'prod_smartlead') ? '2026-12-14' : '2026-11-14';
   addEvidence({
     evidence_id: `evd_batch2_${prod.slug.replace('-', '')}_desc`,
     entity_type: 'Product',
@@ -1895,7 +2153,8 @@ products.forEach(prod => {
     claim_type: 'capability_statement',
     source_id: pMeta.source,
     evidence_excerpt: pMeta.descExcerpt,
-    confidence: 'Medium'
+    confidence: 'Medium',
+    verified_at: verifiedAt
   });
 
   addEvidence({
@@ -1907,13 +2166,14 @@ products.forEach(prod => {
     claim_type: 'capability_statement',
     source_id: pMeta.pricingSource,
     evidence_excerpt: pMeta.segmentExcerpt,
-    confidence: 'Medium'
+    confidence: 'Medium',
+    verified_at: verifiedAt
   });
 });
 
-// Pricing Plan Evidence Claims (35 claims with authentic pricing table extracts)
+// Pricing Plan Evidence Claims (46 claims with authentic pricing table extracts)
 const pricingPlanExcerpts = {
-  // Zoho CRM
+  // Zoho CRM USD
   prc_zohocrm_free: 'Free Edition: Up to 3 users. Includes leads, accounts, contacts, feeds, standard reports, and 5000 records.',
   prc_zohocrm_standard_monthly: 'Standard: $20 /user/month billed monthly. Includes scoring rules, workflows, multiple pipelines, and mass email.',
   prc_zohocrm_standard_annual: 'Standard: $14 /user/month billed annually ($168/year). Includes scoring rules, workflows, multiple pipelines, and mass email.',
@@ -1923,6 +2183,17 @@ const pricingPlanExcerpts = {
   prc_zohocrm_ent_annual: 'Enterprise: $40 /user/month billed annually ($480/year). Includes Zia AI, multi-user portals, command center, and advanced customization.',
   prc_zohocrm_ult_monthly: 'Ultimate: $65 /user/month billed monthly. Includes advanced analytics, dedicated database cluster, and enhanced storage.',
   prc_zohocrm_ult_annual: 'Ultimate: $52 /user/month billed annually ($624/year). Includes advanced analytics, dedicated database cluster, and enhanced storage.',
+
+  // Zoho CRM India INR
+  prc_zohocrm_free_inr: 'Free Edition (India INR): ₹0 up to 3 users on Zoho India portal; GST tax not applicable on free tier.',
+  prc_zohocrm_standard_inr_monthly: 'Standard (India INR): ₹1,300 /user/month billed monthly excluding 18% GST added at Indian checkout.',
+  prc_zohocrm_standard_inr_annual: 'Standard (India INR): ₹800 /user/month billed annually (₹9,600/yr) excluding 18% GST added at checkout.',
+  prc_zohocrm_pro_inr_monthly: 'Professional (India INR): ₹2,100 /user/month billed monthly excluding 18% GST added at Indian checkout.',
+  prc_zohocrm_pro_inr_annual: 'Professional (India INR): ₹1,400 /user/month billed annually (₹16,800/yr) excluding 18% GST added at checkout.',
+  prc_zohocrm_ent_inr_monthly: 'Enterprise (India INR): ₹3,000 /user/month billed monthly excluding 18% GST added at Indian checkout.',
+  prc_zohocrm_ent_inr_annual: 'Enterprise (India INR): ₹2,400 /user/month billed annually (₹28,800/yr) excluding 18% GST added at checkout.',
+  prc_zohocrm_ult_inr_monthly: 'Ultimate (India INR): ₹3,200 /user/month billed monthly excluding 18% GST added at Indian checkout.',
+  prc_zohocrm_ult_inr_annual: 'Ultimate (India INR): ₹2,600 /user/month billed annually (₹31,200/yr) excluding 18% GST added at checkout.',
 
   // Apollo.io
   prc_apollo_free: 'Free: $0 per user/month. 10,000 email credits/year, 10 export credits/month, basic filters, and 250 emails/day.',
@@ -1934,12 +2205,14 @@ const pricingPlanExcerpts = {
   prc_apollo_org_annual: 'Organization: $119 per user/month billed annually, minimum 3 users ($4,284/year). Unlimited email credits, 4,000 export credits/month, and 6 intent topics.',
 
   // Smartlead.ai
-  prc_smartlead_basic_monthly: 'Basic Plan: $39/mo billed monthly. Unlimited email accounts, 2,000 active leads, 6,000 emails/month, and email warmup.',
-  prc_smartlead_basic_annual: 'Basic Plan: $32.50/mo billed annually ($390/year). Unlimited email accounts, 2,000 active leads, and 6,000 emails/month.',
-  prc_smartlead_pro_monthly: 'Pro Plan: $94/mo billed monthly. Unlimited email accounts, 30,000 active leads, 150,000 emails/month, master inbox, and webhooks.',
-  prc_smartlead_pro_annual: 'Pro Plan: $78/mo billed annually ($936/year). Unlimited email accounts, 30,000 active leads, 150,000 emails/month, and master inbox.',
-  prc_smartlead_custom_monthly: 'Custom Plan: $174/mo billed monthly. Unlimited email accounts, 60,000 active leads, 300,000 emails/month, and priority support.',
-  prc_smartlead_custom_annual: 'Custom Plan: $145/mo billed annually ($1,740/year). Unlimited email accounts, 60,000 active leads, and 300,000 emails/month.',
+  prc_smartlead_basic_monthly: 'Base / Basic Plan: $39/mo billed monthly. Unlimited email accounts, 2,000 active contacts, 6,000 emails/month, and warmup.',
+  prc_smartlead_basic_annual: 'Base / Basic Plan: $32.50/mo billed annually ($390/year legacy; ~17% annual discount ~$32/mo), 2,000 active contacts, 6,000 emails/mo.',
+  prc_smartlead_pro_monthly: 'Pro Plan: $94/mo billed monthly. Unlimited email accounts, 30,000 active contacts, 90,000 emails/month, CRM integrations, API & webhooks.',
+  prc_smartlead_pro_annual: 'Pro Plan: $78/mo billed annually ($936/year). Unlimited email accounts, 30,000 active contacts, and 90,000 emails/month.',
+  prc_smartlead_custom_monthly: 'Unlimited Smart Plan: $174/mo billed monthly. Unlimited contacts & mailboxes, 150,000 emails/month, and 50,000 verified prospect emails/mo.',
+  prc_smartlead_custom_annual: 'Unlimited Smart Plan: $144/mo billed annually ($1,728/year). Unlimited contacts, 150,000 emails/month, and premium warmup.',
+  prc_smartlead_prime_monthly: 'Unlimited Prime Plan: $379/mo billed monthly. Unlimited contacts, 500,000 emails/month, 170,000 prospect emails/mo, and 3 SmartServers.',
+  prc_smartlead_prime_annual: 'Unlimited Prime Plan: $315/mo billed annually ($3,780/year). Unlimited contacts, 500,000 emails/month, and 3 SmartServers.',
 
   // Customer.io
   prc_customerio_essentials_monthly: 'Essentials: Starts at $100/mo billed monthly for up to 5,000 profiles. Includes 1M emails/month, visual workflow builder, and core integrations.',
@@ -1968,11 +2241,14 @@ const pricingSourceMap = {
 };
 
 pricingPlans.forEach(plan => {
-  const pSource = pricingSourceMap[plan.product_id];
+  const isZohoInr = plan.pricing_id.includes('_inr');
+  const pSource = isZohoInr ? 'src_batch2_zoho_in_pricing' : pricingSourceMap[plan.product_id];
+  const sym = plan.currency === 'INR' ? '₹' : '$';
   let claimValue;
 
   if (plan.pricing_status === 'Publicly listed') {
-    claimValue = `${plan.plan_name} is listed at $${plan.listed_price.toFixed(2)} USD (${plan.billing_interval}).`;
+    const gstNote = plan.tax_treatment === 'GST Documented / Added at Checkout' ? ' Applicable 18% GST added at checkout.' : '';
+    claimValue = `${plan.plan_name} is listed at ${sym}${plan.listed_price.toFixed(2)} ${plan.currency} (${plan.billing_interval}).${gstNote}`;
   } else {
     claimValue = `${plan.plan_name} pricing is ${plan.pricing_status}.`;
   }
@@ -1983,10 +2259,11 @@ pricingPlans.forEach(plan => {
     entity_id: plan.pricing_id,
     field_name: 'listed_price',
     claim_value: claimValue,
-    claim_type: 'pricing_fact',
+    claim_type: isZohoInr ? 'regional_billing' : 'pricing_fact',
     source_id: pSource,
     evidence_excerpt: pricingPlanExcerpts[plan.pricing_id],
-    confidence: 'High'
+    confidence: 'High',
+    verified_at: plan.verification_date
   });
 });
 
@@ -2009,9 +2286,10 @@ const integrationExcerpts = {
     confidence: 'High'
   },
   int_zohocrm_zapier: {
-    source: 'src_batch2_zoho_product',
-    excerpt: 'Connect Zoho CRM to thousands of apps via Zapier to automate record creation, update lead stages, and trigger notifications.',
-    confidence: 'Medium'
+    source: 'src_batch2_zapier_zohocrm',
+    excerpt: 'Connect Zoho CRM with Zapier to trigger workflows on new leads or contacts and automate create or update module actions.',
+    confidence: 'High',
+    verified_at: '2026-12-14'
   },
   int_zohocrm_zoho_finance: {
     source: 'src_batch2_zoho_books_help',
@@ -2045,17 +2323,20 @@ const integrationExcerpts = {
   int_smartlead_hubspot: {
     source: 'src_batch2_smartlead_hubspot_help',
     excerpt: 'Connect HubSpot to Smartlead to sync reply statuses, create new deals, and update contact properties automatically when leads respond.',
-    confidence: 'High'
+    confidence: 'High',
+    verified_at: '2026-12-14'
   },
   int_smartlead_zapier: {
-    source: 'src_batch2_smartlead_corporate',
-    excerpt: 'Integrate Smartlead with over 5,000 apps via Zapier to trigger workflows on email events, new replies, or campaign completion.',
-    confidence: 'Medium'
+    source: 'src_batch2_zapier_smartlead',
+    excerpt: 'Automate Smartlead outbound workflows via Zapier triggers on lead replies or campaign status changes and add leads to campaigns.',
+    confidence: 'High',
+    verified_at: '2026-12-14'
   },
   int_smartlead_webhooks: {
     source: 'src_batch2_smartlead_webhooks_docs',
     excerpt: 'Smartlead webhooks send real-time HTTP POST notifications for email sent, opened, link clicked, lead replied, and email bounced events.',
-    confidence: 'High'
+    confidence: 'High',
+    verified_at: '2026-12-14'
   },
   int_smartlead_make: {
     source: 'src_batch2_smartlead_corporate',
@@ -2129,13 +2410,15 @@ integrations.forEach(intg => {
     claim_type: 'integration_evidence',
     source_id: iMeta.source,
     evidence_excerpt: iMeta.excerpt,
-    confidence: iMeta.confidence
+    confidence: iMeta.confidence,
+    verified_at: iMeta.verified_at || '2026-11-14'
   });
 });
 
 // India Suitability Evidence Claims (5 primary + 40 dimension-level claims)
 const indiaDimensionData = {
   prod_zoho_crm: {
+    verified_at: '2026-12-14',
     primary: {
       source: 'src_batch2_zoho_terms',
       excerpt: 'Zoho Corporation Private Limited contracts directly with Indian domestic entities, providing native Indian Rupee invoices with GST tax credits.',
@@ -2147,13 +2430,13 @@ const indiaDimensionData = {
       confidence: 'High'
     },
     inr: {
-      source: 'src_batch2_zoho_pricing',
-      excerpt: 'Zoho accepts payments in Indian Rupees (INR) for accounts registered in India via debit cards, credit cards, net banking, UPI, and direct bank transfers.',
+      source: 'src_batch2_zoho_in_pricing',
+      excerpt: 'Zoho CRM India pricing page lists domestic INR tiers (₹800-₹3,200/user/mo excl. GST) with INR card, UPI, and net banking payments.',
       confidence: 'High'
     },
     gst: {
-      source: 'src_batch2_zoho_pricing',
-      excerpt: 'Tax invoices issued by Zoho Corporation Private Limited in India contain the customer\'s GSTIN and state code for claiming input tax credit.',
+      source: 'src_batch2_zoho_in_pricing',
+      excerpt: 'Indian domestic billing by Zoho Corporation Private Limited adds 18% GST at checkout and issues GSTIN-enabled invoices for input tax credit.',
       confidence: 'High'
     },
     region: {
@@ -2375,6 +2658,7 @@ const indiaDimensionData = {
 indiaSuitability.forEach(ind => {
   const pSlug = ind.product_id.replace('prod_', '').replace('-', '').replace('_', '');
   const dMeta = indiaDimensionData[ind.product_id];
+  const indVerifiedAt = dMeta.verified_at || (ind.product_id === 'prod_smartlead' ? '2026-12-14' : '2026-11-14');
 
   // Primary evidence
   addEvidence({
@@ -2386,7 +2670,8 @@ indiaSuitability.forEach(ind => {
     claim_type: 'regional_billing',
     source_id: dMeta.primary.source,
     evidence_excerpt: dMeta.primary.excerpt,
-    confidence: dMeta.primary.confidence
+    confidence: dMeta.primary.confidence,
+    verified_at: indVerifiedAt
   });
 
   // 1. legal_contracting_entity
@@ -2399,7 +2684,8 @@ indiaSuitability.forEach(ind => {
     claim_type: 'corporate_identity',
     source_id: dMeta.entity.source,
     evidence_excerpt: dMeta.entity.excerpt,
-    confidence: dMeta.entity.confidence
+    confidence: dMeta.entity.confidence,
+    verified_at: indVerifiedAt
   });
 
   // 2. INR_billing_status
@@ -2412,7 +2698,8 @@ indiaSuitability.forEach(ind => {
     claim_type: 'regional_billing',
     source_id: dMeta.inr.source,
     evidence_excerpt: dMeta.inr.excerpt,
-    confidence: dMeta.inr.confidence
+    confidence: dMeta.inr.confidence,
+    verified_at: indVerifiedAt
   });
 
   // 3. GST_invoice_status
@@ -2425,7 +2712,8 @@ indiaSuitability.forEach(ind => {
     claim_type: 'regional_billing',
     source_id: dMeta.gst.source,
     evidence_excerpt: dMeta.gst.excerpt,
-    confidence: dMeta.gst.confidence
+    confidence: dMeta.gst.confidence,
+    verified_at: indVerifiedAt
   });
 
   // 4. support_region
@@ -2438,7 +2726,8 @@ indiaSuitability.forEach(ind => {
     claim_type: 'support_sla',
     source_id: dMeta.region.source,
     evidence_excerpt: dMeta.region.excerpt,
-    confidence: dMeta.region.confidence
+    confidence: dMeta.region.confidence,
+    verified_at: indVerifiedAt
   });
 
   // 5. support_hours
@@ -2451,7 +2740,8 @@ indiaSuitability.forEach(ind => {
     claim_type: 'support_sla',
     source_id: dMeta.hours.source,
     evidence_excerpt: dMeta.hours.excerpt,
-    confidence: dMeta.hours.confidence
+    confidence: dMeta.hours.confidence,
+    verified_at: indVerifiedAt
   });
 
   // 6. India_data_coverage
@@ -2464,7 +2754,8 @@ indiaSuitability.forEach(ind => {
     claim_type: 'technical_specification',
     source_id: dMeta.coverage.source,
     evidence_excerpt: dMeta.coverage.excerpt,
-    confidence: dMeta.coverage.confidence
+    confidence: dMeta.coverage.confidence,
+    verified_at: indVerifiedAt
   });
 
   // 7. data_residency_options
@@ -2477,7 +2768,8 @@ indiaSuitability.forEach(ind => {
     claim_type: 'technical_specification',
     source_id: dMeta.residency.source,
     evidence_excerpt: dMeta.residency.excerpt,
-    confidence: dMeta.residency.confidence
+    confidence: dMeta.residency.confidence,
+    verified_at: indVerifiedAt
   });
 
   // 8. local_availability
@@ -2490,7 +2782,8 @@ indiaSuitability.forEach(ind => {
     claim_type: 'corporate_identity',
     source_id: dMeta.availability.source,
     evidence_excerpt: dMeta.availability.excerpt,
-    confidence: dMeta.availability.confidence
+    confidence: dMeta.availability.confidence,
+    verified_at: indVerifiedAt
   });
 });
 

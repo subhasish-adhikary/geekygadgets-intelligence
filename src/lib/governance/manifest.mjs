@@ -673,6 +673,20 @@ export function validateGovernanceManifest(rawJson, context) {
       continue;
     }
 
+    // Lifecycle gate: Discontinued or Archived products (and their child records) cannot be cleared as active public candidates
+    const ownerProduct =
+      entity_type === 'product'
+        ? targetEntity
+        : targetEntity.product_id
+          ? corpus.productById.get(targetEntity.product_id)
+          : null;
+    if (ownerProduct && ownerProduct.product_status && ownerProduct.product_status !== 'Active') {
+      errors.push(
+        `Clearance #${i + 1} (${entity_type}:${entity_id}.${field_name}): Product '${ownerProduct.product_id}' has lifecycle status '${ownerProduct.product_status}' and cannot be cleared for active public catalogue release.`
+      );
+      continue;
+    }
+
     // Handle synthetic fields
     if (mapping.isSynthetic) {
       if (field_name === 'vendor_slug') {

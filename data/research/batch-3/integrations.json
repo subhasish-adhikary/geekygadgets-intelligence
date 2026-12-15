@@ -51,8 +51,8 @@
     "data_flow_direction": "Scenario-dependent",
     "trigger_model": "Mixed",
     "plan_dependency": "All plans",
-    "API_documentation_url": null,
-    "verification_status": "Vendor-claimed",
+    "API_documentation_url": "https://zapier.com/apps/hubspot/integrations",
+    "verification_status": "Verified",
     "evidence_reference": "evd_batch3_hubspot_int_zapier"
   },
   {
@@ -121,8 +121,8 @@
     "data_flow_direction": "Scenario-dependent",
     "trigger_model": "Mixed",
     "plan_dependency": "All plans",
-    "API_documentation_url": null,
-    "verification_status": "Vendor-claimed",
+    "API_documentation_url": "https://zapier.com/apps/pipedrive/integrations",
+    "verification_status": "Verified",
     "evidence_reference": "evd_batch3_pipedrive_int_zapier"
   },
   {

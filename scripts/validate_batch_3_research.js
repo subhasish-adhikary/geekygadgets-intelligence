@@ -374,7 +374,7 @@ function validateDataset(
     // HubSpot specific India legal check
     if (ind.product_id === 'prod_hubspot_crm') {
       assert(ind.legal_contracting_entity.includes('HubSpot India Private Limited'), `HubSpot India contracting entity must mention 'HubSpot India Private Limited', got '${ind.legal_contracting_entity}'`);
-      assert(ind.GST_invoice_status === 'unknown', `HubSpot GST invoice status must be 'unknown', got '${ind.GST_invoice_status}'`);
+      assert(ind.GST_invoice_status === 'confirmed', `HubSpot GST invoice status must be 'confirmed' (per legal.hubspot.com/jst-india), got '${ind.GST_invoice_status}'`);
     }
   });
 

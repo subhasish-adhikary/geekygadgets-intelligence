@@ -33,13 +33,13 @@ The structured dataset created in `data/research/batch-3/` comprises:
 - **Vendors:** 3 corporate entities evaluated with registered addresses, jurisdictions, and parent/subsidiary hierarchies (`HubSpot, Inc.` with `HubSpot India Private Limited`, `Pipedrive Inc.`, `ZoomInfo Technologies LLC`).
 - **Products:** 3 software platforms across CRM & Prospecting with documented capabilities and limitations.
 - **Pricing Plans:** 17 documented pricing plans (14 self-serve tiers across monthly/annual intervals + 3 custom quote-based plans with `listed_price = null` and `pricing_status = "Custom / quote-based"`).
-- **Integrations:** 15 documented integrations (5 per product; 13 verified native integrations with directionality and trigger models + 2 vendor-claimed integrations). HubSpot Slack directionality is calibrated to `Outbound` (notification push).
+- **Integrations:** 15 documented integrations (5 per product; all 15 verified including Zapier app directory listings for HubSpot CRM & Pipedrive). HubSpot Slack directionality is calibrated to `Outbound` (notification push).
 - **India Suitability:** 3 discrete assessments covering all 8 operational dimensions, supported by 24 field-level evidence claims.
-- **Evidence Sources:** 13 approved canonical URLs across 7 approved hostnames (`www.hubspot.com`, `legal.hubspot.com`, `developers.hubspot.com`, `www.pipedrive.com`, `developers.pipedrive.com`, `www.zoominfo.com`, `api-docs.zoominfo.com`).
+- **Evidence Sources:** 15 approved canonical URLs across 8 approved hostnames (`www.hubspot.com`, `legal.hubspot.com`, `developers.hubspot.com`, `www.pipedrive.com`, `developers.pipedrive.com`, `www.zoominfo.com`, `api-docs.zoominfo.com`, `zapier.com`).
 - **Fact Claims:** 71 claim-level evidence records with verified source excerpts ($\le 300$ characters), strict calendar dates, and zero PII.
-- **Confidence Distribution:** 68 High (95.8%), 3 Medium (4.2%), 0 Low, 0 Unknown.
-- **Reviewer Status Distribution:** 68 Verified against source (95.8%), 3 Partially supported (4.2%), 0 Unsupported, 0 Unable to verify.
-- **Evidence Type Distribution:** 18 Verbatim (25.4%), 53 Source-grounded paraphrase (74.6%).
+- **Confidence Distribution:** 70 High (98.6%), 1 Medium (1.4%), 0 Low, 0 Unknown.
+- **Reviewer Status Distribution:** 70 Verified against source (98.6%), 1 Partially supported (1.4%), 0 Unsupported, 0 Unable to verify.
+- **Evidence Type Distribution:** 15 Verbatim (21.1%), 56 Source-grounded paraphrase (78.9%).
 - **Audit Ledger:** Governed by [`docs/BATCH_3_EVIDENCE_AUDIT_MANIFEST.md`](./BATCH_3_EVIDENCE_AUDIT_MANIFEST.md) verifying 71 active claims (0 unsupported claims removed).
 
 All records carry `publication_status = "Internal only"`.
@@ -126,7 +126,7 @@ All 13 source URLs accessed in Batch 3 reside on the 7 approved Category A hostn
   - *Sales Hub Starter:* $20/seat/mo ($15/seat/mo billed annually), per user pricing, conversation routing, basic automation.
   - *Sales Hub Professional:* $100/seat/mo ($90/seat/mo billed annually), 5-seat minimum ($500/mo or $5,400/yr base commitment), custom reporting, sales sequence automations, e-signatures.
   - *Sales Hub Enterprise:* $150/seat/mo billed annually ($18,000/yr minimum for 10 seats), custom objects, predictive lead scoring, advanced permissions.
-- **Tax Position:** Under Indian terms (`https://legal.hubspot.com/jst-india`), GST is charged extra at checkout. However, `GST_invoice_status = "unknown"` is maintained as there is no confirmation of B2B input tax credit eligibility or GSTIN-bearing invoices for all tiers.
+- **Tax Position:** Under Indian terms (`https://legal.hubspot.com/jst-india`), HubSpot India Private Limited (CIN `U62099KA2024FTC187995`, PAN `AAHCH3278H`) is registered for GST as an OIDAR provider; fees exclude GST, valid B2B GSTIN holders avoid HubSpot-charged GST (reverse charge), IRN e-invoicing applies, and Section 194J Form 16A TDS is supported (`GST_invoice_status = "confirmed"`). Non-free Pro/Enterprise plans also carry mandatory one-time onboarding fees; regional INR pricing appears on unregistered `hubspot.in` and remains `unknown` for public INR billing verification.
 - **Integrations:** Google Workspace (2-way sync), Outlook (2-way sync), Slack (**Outbound notification push**), Zapier (Connector), Salesforce (2-way sync).
 - **Major Limitations:** High entry commitment on Professional tier ($5,400/yr minimum) and Enterprise tier ($18,000/yr minimum); billed cross-border in USD.
 
@@ -184,7 +184,7 @@ GeekyGadgets Intelligence assesses eight discrete operational dimensions for Ind
 |---|---|---|---|
 | **Legal Contracting Entity** | HubSpot India Private Limited (contracts on/after 14 Jul 2025) / HubSpot, Inc. | Pipedrive Inc. (US) | ZoomInfo Technologies LLC (US) |
 | **INR Billing Status** | `unsupported` (USD only) | `unsupported` (USD/EUR) | `unsupported` (USD contracts) |
-| **GST Invoice Status** | `unknown` (GST charged extra per Indian terms, input tax credit unconfirmed) | `unsupported` (No GST credit) | `unsupported` (No GST credit) |
+| **GST Invoice Status** | `confirmed` (OIDAR GST-exclusive; B2B GSTIN reverse-charge / Form 16A TDS & IRN e-invoicing per `legal.hubspot.com/jst-india`) | `unsupported` (No GST credit) | `unsupported` (No GST credit) |
 | **Support Region** | Global / APAC (Singapore/Sydney) | Global / Europe & US | Global / US Headquarters |
 | **Support Hours** | 24x5 global support | 24x7 online chat (English) | 24x5 enterprise support |
 | **India Data Coverage** | Not applicable (CRM) | Not applicable (CRM) | Moderate (Indian tech enterprises) |
@@ -197,13 +197,13 @@ GeekyGadgets Intelligence assesses eight discrete operational dimensions for Ind
 
 Governed by [`docs/BATCH_3_EVIDENCE_AUDIT_MANIFEST.md`](./BATCH_3_EVIDENCE_AUDIT_MANIFEST.md):
 - **Total Tracked Claims:** 71
-- **Verified Against Source:** 68 (68 High confidence)
-- **Partially Supported:** 3 (3 Medium confidence)
+- **Verified Against Source:** 70 (70 High confidence)
+- **Partially Supported:** 1 (1 Medium confidence)
 - **Unsupported (Removed):** 0
 - **Unable to Verify:** 0
-- **Verbatim Excerpts:** 18
-- **Source-Grounded Paraphrases:** 53
-- **Integrations Audited:** 15 (13 Verified, 2 Vendor-claimed)
+- **Verbatim Excerpts:** 15
+- **Source-Grounded Paraphrases:** 56
+- **Integrations Audited:** 15 (15 Verified, 0 Vendor-claimed)
 
 ---
 

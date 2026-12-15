@@ -119,6 +119,7 @@ Represents the specific software application, platform, or standalone cloud tool
 | `API_status` | Enum | Yes | `Documented Public API`, `Private / Partner API only`, `No API / Undocumented` | Availability of programmatic developer endpoints. |
 | `free_plan_status` | Enum | Yes | `Available`, `Unavailable`, `Not Applicable` | Whether a perpetual free tier exists (separate from time-limited trials). |
 | `trial_status` | Enum | Yes | `Free Trial Available`, `Credit Card Required Trial`, `No Trial`, `Unknown` | Availability and terms of self-serve evaluation trials. |
+| `product_status` | Enum | Yes | `Active`, `Discontinued`, `Archived` | Operational product lifecycle status. Non-`Active` products (e.g. `Discontinued`) preserve historical research provenance but cannot be cleared or promoted as active public catalogue candidates. |
 
 ---
 
@@ -407,4 +408,5 @@ When executing research and populating sample or production datasets, researcher
 | `1.5.2` | 14 Nov 2026 | PR #11 Final Integrity Patch | Reconciled source provenance: added `metadata_verification_method` to Entity 7A to distinguish content collection (`manual_browser_review`) from date/metadata verification (`authoritative_api_lookup` vs `unverified_static_inspection`); updated header to Phase 1.3.2 / PR #11; aligned recurrence taxonomy, date audit, and claim-level excerpts. |
 | `1.5.3` | 14 Nov 2026 | PR #11 / Main Synchronization | Consolidated canonical research data dictionary following PR #12 merge into main: integrated formal integration data flow direction (`data_flow_direction`) and execution trigger models (`trigger_model`), reviewer status vs evidence type orthogonal decoupling (Section 4.4), regional contracting entity precision for Zoho jurisdictions, with additive public buyer-pain schema extensions (Entity 7A/7B, Entity 8, Sections 4.5 and 4.6). PR #12 merged into main; PR #11 remains under review. |
 | `1.5.4` | 16 Nov 2026 | PR #17 / Batch 5 Evidence Integrity | Formalised claim-level source section anchoring (`source_section`) in Entity 7B; codified `reviewer_status` (`Verified against source`, `Partially supported`, `Unsupported`, `Unable to verify`) and `evidence_type` (`Verbatim`, `Source-grounded paraphrase`) decoupling in Entity 7B table; updated Batch 5 validation rules and cross-reconciled 27 pricing plans and 21 integrations. |
+| `1.5.5` | 14 Dec 2026 | P1 Corpus Hygiene & Provenance Sprint | Added `product_status` (`Active`, `Discontinued`, `Archived`) lifecycle enum to Entity 2; standardized multi-currency/GST billing representation and dual-meter pricing limits; enforced `reviewer_status` and `evidence_type` backfills across Batches 1 and 2 and integration documentation/trigger completeness across Batches 1–5. |
 
