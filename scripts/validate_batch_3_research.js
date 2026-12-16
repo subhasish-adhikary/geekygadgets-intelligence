@@ -518,6 +518,13 @@ function validateDataset(
       assert(statedPartial === actualPartial, `Manifest partially supported count (${statedPartial}) does not match fact_evidence count (${actualPartial})`);
     }
 
+    const unableMatch = manifestContent.match(/Unable to verify:\*\*?\s*(\d+)\s*claims/i);
+    if (unableMatch) {
+      const statedUnable = parseInt(unableMatch[1], 10);
+      const actualUnable = factEvidence.filter(e => e.reviewer_status === 'Unable to verify').length;
+      assert(statedUnable === actualUnable, `Manifest unable-to-verify count (${statedUnable}) does not match fact_evidence count (${actualUnable})`);
+    }
+
     const verbatimMatch = manifestContent.match(/Verbatim:\*\*?\s*(\d+)\s*claims/i);
     if (verbatimMatch) {
       const statedVerbatim = parseInt(verbatimMatch[1], 10);
@@ -580,8 +587,8 @@ if (require.main === module) {
     console.log(`India suitability records:  ${res.metrics.indiaSuitability}`);
     console.log(`Evidence sources accessed:  ${res.metrics.evidenceSources}`);
     console.log(`Fact claims verified:       ${res.metrics.factEvidence}`);
-    console.log(`Confidence distribution:    High=${res.metrics.confidenceDistribution.High}, Medium=${res.metrics.confidenceDistribution.Medium}, Low=${res.metrics.confidenceDistribution.Low}`);
-    console.log(`Reviewer status breakdown:  Verified=${res.metrics.reviewerStatusDistribution.verifiedAgainstSource}, PartiallySupported=${res.metrics.reviewerStatusDistribution.partiallySupported}`);
+    console.log(`Confidence distribution:    High=${res.metrics.confidenceDistribution.High}, Medium=${res.metrics.confidenceDistribution.Medium}, Low=${res.metrics.confidenceDistribution.Low}, Unknown=${res.metrics.confidenceDistribution.Unknown}`);
+    console.log(`Reviewer status breakdown:  Verified=${res.metrics.reviewerStatusDistribution.verifiedAgainstSource}, PartiallySupported=${res.metrics.reviewerStatusDistribution.partiallySupported}, UnableToVerify=${res.metrics.reviewerStatusDistribution.unableToVerify}`);
     console.log(`Evidence type breakdown:    Verbatim=${res.metrics.evidenceTypeDistribution.verbatim}, Paraphrase=${res.metrics.evidenceTypeDistribution.sourceGroundedParaphrase}`);
     console.log('\nAll validation checks PASSED successfully!');
     process.exit(0);

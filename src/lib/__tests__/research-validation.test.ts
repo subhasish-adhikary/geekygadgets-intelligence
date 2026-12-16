@@ -17,7 +17,7 @@ describe('Batch 1 Research Dataset Validation', () => {
     expect(result.stats.pricingPlans).toBe(43);
     expect(result.stats.integrations).toBe(20);
     expect(result.stats.indiaSuitability).toBe(5);
-    expect(result.stats.evidenceSources).toBe(26);
+    expect(result.stats.evidenceSources).toBe(29);
     expect(result.stats.factEvidence).toBe(150);
   });
 });

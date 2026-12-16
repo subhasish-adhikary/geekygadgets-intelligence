@@ -369,6 +369,17 @@ try {
     /must define a concrete non-Unknown trigger_model/i
   );
 
+  // Scenario 25: Missing canonical API_documentation_url on a Verified Batch 1 integration
+  runNegativeTest(
+    25,
+    'Verified Batch 1 integration without canonical API_documentation_url',
+    (data) => {
+      const verifiedIntg = data['integrations.json'].find(i => i.verification_status === 'Verified');
+      verifiedIntg.API_documentation_url = null;
+    },
+    /must define a canonical API_documentation_url/i
+  );
+
 } finally {
   // Clean up temporary directory
   try {

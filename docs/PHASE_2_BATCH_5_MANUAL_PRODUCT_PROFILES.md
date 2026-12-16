@@ -42,7 +42,7 @@ The structured dataset created in `data/research/batch-5/` comprises:
 - **Pricing Plans:** 27 documented pricing plans across free allowances, self-serve volume/user tiers, and custom quote-based plans with explicit tax treatment disclosures.
 - **Integrations:** 21 documented integrations (3 verified integrations per product) with documented directionality, trigger models, plan dependencies, and developer documentation URLs.
 - **India Suitability:** 7 discrete assessments covering all 8 operational dimensions, supported by 56 field-level evidence claims (all 7 products evaluated as Cross-border SaaS with unknown INR/GST).
-- **Evidence Sources:** 53 approved canonical URLs across 13 approved Category A hostnames.
+- **Evidence Sources:** 54 approved canonical URLs across 13 approved Category A hostnames.
 - **Fact Claims:** 143 claim-level evidence records with verified source excerpts ($\le 300$ characters), strict calendar dates, and zero PII.
 - **Confidence Distribution:** 112 High (78.3%), 9 Medium (6.3%), 0 Low, 22 Unknown (15.4%).
 - **Reviewer Status Distribution:** 112 Verified against source (78.3%), 9 Partially supported (6.3%), 0 Unsupported, 22 Unable to verify (15.4%).
@@ -80,12 +80,13 @@ Research was conducted according to the strict **public-source-first, evidence-b
 
 ## 4. Approved Source Inventory
 
-All 51 source URLs accessed in Batch 5 reside on the 13 approved Category A hostnames in `docs/SOURCE_REGISTER.md` v1.4.3:
+All 54 source URLs accessed in Batch 5 reside on the 13 approved Category A hostnames in `docs/SOURCE_REGISTER.md` v1.4.3:
 
 | Source ID | Hostname | Exact URL | Source Category | Factual Storage |
 |---|---|---|---|---|
 | `src_batch5_amplitude_corp` | `amplitude.com` | https://amplitude.com/ | Official Vendor Info | Allowed |
 | `src_batch5_amplitude_docs` | `www.amplitude.com` | https://www.amplitude.com/docs/apis | Official Vendor Info | Allowed |
+| `src_batch5_amplitude_residency` | `www.amplitude.com` | https://www.amplitude.com/docs/data/privacy-and-consent-implementation/additional-considerations | Official Vendor Info | Allowed |
 | `src_batch5_amplitude_int_braze` | `www.amplitude.com` | https://www.amplitude.com/docs/data/destination-catalog/braze-cohort-sync | Official Vendor Info | Allowed |
 | `src_batch5_amplitude_int_segment` | `www.amplitude.com` | https://www.amplitude.com/docs/data/destination-catalog/segment | Official Vendor Info | Allowed |
 | `src_batch5_amplitude_int_snowflake` | `www.amplitude.com` | https://www.amplitude.com/docs/data/destination-catalog/snowflake | Official Vendor Info | Allowed |
@@ -192,16 +193,16 @@ All 51 source URLs accessed in Batch 5 reside on the 13 approved Category A host
 - **Major Limitations:** Self-hosted version no longer receives new enterprise features; cloud version bills in USD; no India data centre.
 
 ### 5.5 Amplitude (`prod_amplitude`)
-- **Vendor:** Amplitude, Inc. (`ven_amplitude`), San Francisco, CA, USA (Delaware corporation; NASDAQ: AMPL).
-- **Product Overview:** Enterprise digital analytics platform providing user behavioral tracking, conversion funnel analysis, cohort segmentation, and customer journey analytics.
-- **Key Positioning:** Standard for in-depth product analytics and conversion optimization in growth-stage and enterprise digital businesses.
-- **Packaging Architecture:**
-  - *Starter:* $0/mo, up to 50,000 monthly tracked users (MTUs), core product analytics, unlimited retention, unlimited data sources.
-  - *Plus (Monthly):* Entry self-serve tier for scaling MTUs, custom dashboards, behavioral cohorts.
-  - *Growth:* Custom / quote-based (`listed_price: null`), predictive cohorts, custom event properties, dedicated customer success.
-  - *Enterprise:* Custom / quote-based (`listed_price: null`), advanced data governance, causal insights, root cause analysis, enterprise SLA.
-- **Integrations:** Braze (Outbound, Mixed), Segment (Outbound, Mixed), Snowflake (Outbound, Scheduled).
-- **Major Limitations:** Complex MTU pricing scaling at high user volumes; advanced predictive features locked behind custom Growth/Enterprise tiers; cross-border foreign currency billing.
+- **Vendor:** Amplitude, Inc. (`ven_amplitude`), 201 3rd Street, Suite 200, San Francisco, CA 94103, USA (governed by California law under Terms effective July 21, 2026).
+- **Product Overview:** Enterprise digital analytics platform providing behavioral cohort analysis, cross-channel customer journey mapping, feature experimentation, and session replay at high data volume.
+- **Key Positioning:** Product analytics, session replay, and experimentation platform scaling from a perpetual 2M-event Free tier through event-volume Plus calculators to custom Growth and Enterprise plans (with a 1-year free Growth startup offer for qualifying startups under $10M funding and under 20 employees).
+- **Packaging Architecture (Verified 15 December 2026):**
+  - *Free:* `$0/mo`, `2M Events/month forever`, `No Credit Card required`, Unlimited team members, `10,000 Session Replays/mo`, `1 year` analytics data access, `10` saved charts/org, EU data center option included.
+  - *Plus (event-volume):* `Starts at $0`, `First 2M Events/month free.`, `Credit Card required.` Slider spans `2M` to `70M` Event Volume / up to `700K MTUs` (`3M`: `$75/mo` ann / `$94/mo` mo; `5M`: `$225/$281`; `10M`: `$576/$720`; `20M`: `$1,260/$1,575`; `70M`: `$4,692/$5,865`); `Unlimited` saved charts, `20` cohorts/org, `Webhooks` included, `2 years` data access.
+  - *Growth:* Custom Event based pricing (`listed_price: null`), `20,000` Session Replays/mo, `Unlimited` analytics access, `2` active experiments; startups `<$10M` & `<20` staff eligible for 1 free year.
+  - *Enterprise:* Custom Event based pricing (`listed_price: null`), `50,000` Session Replays/mo, `Unlimited` analytics access, enterprise data governance & controls.
+- **Integrations:** Braze (Outbound, Mixed), Segment (Outbound, Mixed), Snowflake (Outbound, Scheduled) — all destination catalog docs verified HTTP 200 on `2026-12-15`. HTTP V2 API (`api2.amplitude.com` / `api.eu.amplitude.com`, Free `100 req/s` / `1,000 eps`, paid `50,000 eps`) & Export API (`360/hr`) documented.
+- **Major Limitations:** Scheduled syncs excluded on Free/Plus; cost escalates steeply across higher EV tiers; US & EU data centers only (no India region); INR billing, GST invoicing, and IST support hours undisclosed.
 
 ### 5.6 Plausible Analytics (`prod_plausible`)
 - **Vendor:** Plausible Insights OÜ (`ven_plausible`), Tallinn, Estonia (EU private company).
@@ -236,7 +237,7 @@ All 51 source URLs accessed in Batch 5 reside on the 13 approved Category A host
 | **n8n** | $0/mo (Community) | €20/mo (Starter Ann) | €50/mo (Pro Ann) / €667/mo (Bus) / Quote (Ent) | Per Volume / Usage Metric | None | Annual commitment for cloud discounts | EUR |
 | **Workato** | Quote-based (`null`) | Quote-based (`null`) | Quote-based (`null`) | Custom | Workspace contract | Annual contract required | USD / Custom |
 | **PostHog** | $0/mo (Free Allowance) | Usage-based (PAYG) | $250/mo (Boost) / $750/mo (Scale) / Quote (Ent) | Per Volume / Usage Metric | None | PAYG monthly / Ent annual | USD |
-| **Amplitude** | $0/mo (Starter) | Self-serve (Plus) | Quote-based (Growth & Enterprise) | Per Volume / Usage Metric | None | Self-serve monthly; Ent annual | USD |
+| **Amplitude** | $0/mo (Free 2M EV) | $0-$4,692/mo ann / $5,865/mo mo (Plus) | Custom Event pricing (Growth & Enterprise) | Per Volume / Usage Metric | None | Plus monthly/annual; Growth/Ent custom | USD |
 | **Plausible** | $9/mo (Starter) | $14/mo (Growth) | $19/mo (Business) / Quote (Enterprise) | Per Volume / Usage Metric | None | Monthly available | USD |
 | **June.so** | $0/mo (Free Allowance) | $69/mo (All-in-One base) | Quote-based (Enterprise) | Per Volume / Usage Metric | None | Monthly available | USD |
 
@@ -284,7 +285,7 @@ All seven products were evaluated across eight operational dimensions:
 2. **INR Billing:** Classified as `unknown` for all seven products. Official public pricing pages display prices in USD or EUR, with no direct Indian Rupee bank transfer or INR payment options published.
 3. **GST Invoicing:** Classified as `unknown` for all seven products. None publishes automated GSTIN entry or Indian tax invoicing capability on public pricing pages.
 4. **Support Region & IST Hours:** No vendor provides an explicit Indian Support Time (IST) SLA on public documentation; support coverage defaults to US/EU hours.
-5. **Data Residency:** Foreign cloud infrastructure only. PostHog, Amplitude, and Workato offer US and EU hosting regions. Plausible Analytics processes visitor data exclusively on European infrastructure. Zapier processes primarily in the US. n8n allows customer-chosen infrastructure when self-hosted. June.so cloud data centre locations are undisclosed on reviewed public pages.
+5. **Data Residency:** Foreign cloud infrastructure only. PostHog, Amplitude (US and EU data centers), and Workato offer US and EU hosting regions without an India region. Plausible Analytics processes visitor data exclusively on European infrastructure. Zapier processes primarily in the US. n8n allows customer-chosen infrastructure when self-hosted. June.so cloud data centre locations are undisclosed on reviewed public pages.
 6. **Local Availability:** All seven products are classified as `Cross-border SaaS (Foreign Entity)`.
 
 ---
@@ -305,7 +306,7 @@ All seven products were evaluated across eight operational dimensions:
 ## 10. Quality Assurance and Validation Results
 
 The Batch 5 research dataset has undergone rigorous programmatic validation:
-1. `scripts/validate_batch_5_research.js`: Passed with 0 errors, validating all schema rules, cohort boundaries, dynamic Source Register Section 6 table parsing (78 hostnames, 0 duplicates, 13 permitted Batch 5 hostnames), 27 pricing plans, 21 integrations, 7 India suitability records, 51 evidence sources, and 139 fact evidence claims.
+1. `scripts/validate_batch_5_research.js`: Passed with 0 errors, validating all schema rules, cohort boundaries, dynamic Source Register Section 6 table parsing (78 hostnames, 0 duplicates, 13 permitted Batch 5 hostnames), 27 pricing plans, 21 integrations, 7 India suitability records, 54 evidence sources, and 143 fact evidence claims.
 2. `scripts/test_batch_5_validation.js`: Passed with 51 out of 51 regression tests, verifying strict rejection of held candidates, prohibited hostnames, corrupted pricing rules, unapproved legal entities, missing/generic source sections, invalid page-level fallback formats, and Source Register defects.
 3. Full codebase validation (`npm test`, `npm run lint`, `npm run typecheck`, `npm run build`): All passed cleanly across 9 Vitest test files (27 unit tests) and 235 total repository regression tests (Batch 1: 22, Batch 2: 52, Batch 3: 35, Batch 5: 51, Public Signals: 27, Buyer Pain: 48).
 4. Continuous Integration & Production Build: GitHub Actions runs #43915733392 (1m 45s) and #43915745794 (1m 8s) passed with 100% success; Vercel deployment completed successfully.

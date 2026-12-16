@@ -44,16 +44,16 @@
   },
   {
     "vendor_id": "ven_instantly",
-    "vendor_name": "Instantly Technologies Inc.",
+    "vendor_name": "Foo Monk, LLC (dba Instantly)",
     "official_website": "https://instantly.ai",
     "headquarters_country": "US",
     "company_type": "Private / VC-backed",
     "vendor_status": "Active",
     "associated_legal_entities": [
       {
-        "entity_name": "Instantly Technologies Inc.",
-        "jurisdiction": "US",
-        "registered_address": "San Francisco, CA, USA",
+        "entity_name": "Foo Monk, LLC",
+        "jurisdiction": "Wyoming, USA",
+        "registered_address": "30 North Gould Street, Suite R, Sheridan, WY 82801, USA",
         "entity_role": "Contracting entity",
         "evidence_reference": "evd_batch1_instantly_legal_us"
       }

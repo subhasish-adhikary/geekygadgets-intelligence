@@ -110,7 +110,8 @@ All 13 source URLs accessed in Batch 3 reside on the 7 approved Category A hostn
 | `src_batch3_zoominfo_corp` | `www.zoominfo.com` | `https://www.zoominfo.com/` | Official Vendor Info | Allowed |
 | `src_batch3_zoominfo_pricing` | `www.zoominfo.com` | `https://www.zoominfo.com/pricing` | Official Vendor Info | Allowed |
 | `src_batch3_zoominfo_api` | `api-docs.zoominfo.com` | `https://api-docs.zoominfo.com/` | Official Vendor Info | Allowed |
-| `src_batch3_zoominfo_terms` | `www.zoominfo.com` | `https://www.zoominfo.com/about-zoominfo/terms-of-service` | Official Vendor Info | Allowed |
+| `src_batch3_zoominfo_terms` | `www.zoominfo.com` | `https://www.zoominfo.com/legal/ltc` | Official Vendor Info | Allowed |
+| `src_batch3_zoominfo_web_terms` | `www.zoominfo.com` | `https://www.zoominfo.com/legal/terms-of-use` | Official Vendor Info | Allowed |
 
 ---
 
@@ -143,16 +144,16 @@ All 13 source URLs accessed in Batch 3 reside on the 7 approved Category A hostn
 - **Major Limitations:** Email synchronization locked behind Growth tier or higher; billed cross-border in USD without local GST tax invoicing.
 
 ### 5.3 ZoomInfo (`prod_zoominfo`)
-- **Vendor:** ZoomInfo Technologies LLC (`ven_zoominfo`), Vancouver, WA, USA (NASDAQ: ZI).
-- **Product Overview:** Enterprise commercial intelligence platform combining firmographic databases, verified executive contact information, real-time buyer intent signals, and automated CRM data orchestration.
-- **Key Positioning:** Enterprise-tier intelligence layer for mid-market and enterprise sales teams executing Account-Based Marketing (ABM) and territory mapping.
-- **Packaging Architecture (Quote-Based):**
-  - *SalesOS:* Custom / quote-based (`listed_price: null`, `pricing_status: "Custom / quote-based"`), core contact/company search, direct phone numbers, email alerts, CRM sync.
-  - *MarketingOS:* Custom / quote-based (`listed_price: null`, `pricing_status: "Custom / quote-based"`), Streaming Intent signals, company org charts, technographic data, website visitor intelligence.
-  - *TalentOS:* Custom / quote-based (`listed_price: null`, `pricing_status: "Custom / quote-based"`), candidate sourcing, verified employee profiles, automated reach-out sequences.
-- **Claim Calibration:** In accordance with project evidence governance, unverified third-party claims regarding $15,000+ contract minimums, mandatory multi-year commitments, or specific renewal terms are omitted. Details not documented on primary web properties are classified as `Unknown`.
-- **Integrations:** Salesforce (2-way sync), HubSpot CRM (2-way sync), Marketo (Inbound FormComplete), Microsoft Dynamics 365 (2-way sync), Slack (Outbound intent notifications).
-- **Major Limitations:** Mandatory custom quotes with undisclosed list prices; no self-serve transparent pricing; cross-border foreign contract terms.
+- **Vendor:** ZoomInfo Technologies LLC (`ven_zoominfo`), Vancouver, WA, USA (`ZoomInfo UK Ltd.` contracts for UK/EEA/Switzerland per LTC Section 13.11; Washington State law applies outside UK/EEA/Switzerland including India).
+- **Product Overview:** All-in-one AI go-to-market platform (`GTM One`) combining B2B contact/company intelligence, workflow automation, headless data via `GTM.ai` (`API, MCP, and CLI`), and `TalentAutopilot`.
+- **Key Positioning:** Unified B2B GTM platform centered on GTM One with unlimited users per account and a 12-month free update/sync model for purchased records; `Start free trial` CTA available at `www.zoominfo.com/free-trial`.
+- **Packaging Architecture (GTM One — Verified 15 December 2026):**
+  - *GTM One Starter:* Starting at `$3,000/yr` (`USD`, `Annual`, `Per Account`, `Unlimited users`), List credit pricing, limited ZoomInfo & Workflow credits, all 36 core capabilities unlocked, Digital onboarding.
+  - *GTM One Pro:* Starting at `$10,000/yr` (`USD`, `Annual`, `Per Account`, `Unlimited users`), Discounted credit pricing, more ZoomInfo & Workflow credits for basic CRM enrichment, Digital onboarding.
+  - *GTM One Enterprise:* Custom / quote-based (`Talk to sales`, `listed_price: null`), Best credit pricing, SCIM auto-provisioning, Data Passport Control, 3 custom intent topics, Higher API rate limit, Priority onboarding.
+- **Claim Calibration:** Legacy `SalesOS`/`MarketingOS`/`TalentOS` packages and `404 /about-zoominfo/terms-of-service` were retired. Legacy `api-docs.zoominfo.com` is bannered deprecated toward `docs.zoominfo.com` (`docs.gtm.ai/docs/overview`). Dedicated connector guides for Salesforce/HubSpot (`Vendor-claimed` / `Partially supported` from pricing CRM enrichment text) and Marketo/Dynamics 365/Slack (`Unverified` / `Unable to verify`) are calibrated honestly rather than assumed.
+- **Integrations:** Salesforce (`Vendor-claimed`), HubSpot CRM (`Vendor-claimed`), Marketo (`Unverified`), Microsoft Dynamics 365 (`Unverified`), Slack (`Unverified`).
+- **Major Limitations:** Annual commitments starting at $3,000/yr; USD contract billing (LTC Section 13.4); Washington State governing law; tax/GST, support hours, and cloud residency undisclosed on reviewed pages.
 
 ---
 
@@ -162,7 +163,7 @@ All 13 source URLs accessed in Batch 3 reside on the 7 approved Category A hostn
 |---|---|---|---|---|---|---|---|
 | **HubSpot CRM** | $0/mo (Free) | $20/seat/mo (Starter) | $100/seat/mo (Pro) / $150/seat/mo (Ent) | Per User / Per Seat | 5 seats on Pro ($500/mo), 10 on Ent ($18k/yr) | Pro Annual ($5,400/yr), Ent ($18k/yr) | USD |
 | **Pipedrive** | $14/seat/mo (Lite Ann) | $39/seat/mo (Growth Ann) | $59/seat/mo (Premium Ann) / $79/seat/mo (Ultimate Ann) | Per User / Per Seat | 1 seat minimum | Optional on all tiers | USD |
-| **ZoomInfo** | Quote-based (`null`) | Quote-based (`null`) | Quote-based (`null`) | Custom Enterprise | Account contract | Disclosed during custom sales quotation | USD |
+| **ZoomInfo** | $3,000/yr (GTM One Starter) | $10,000/yr (GTM One Pro) | Talk to sales (`null`, GTM One Enterprise) | Per Account (Unlimited users) / Custom | Unlimited users included | Required (Annual pricing) | USD |
 
 ---
 
@@ -172,7 +173,7 @@ All 13 source URLs accessed in Batch 3 reside on the 7 approved Category A hostn
 |---|---|---|---|---|---|
 | **HubSpot CRM** | REST API v3 | Private App Token / OAuth 2.0 | 100–150 req / 10s | Google Workspace, Microsoft 365, Slack (Outbound), Zapier, Salesforce | Yes (REST Webhooks API) |
 | **Pipedrive** | REST API v1 | API Token / OAuth 2.0 | 20–80 req / 2s (tiered) | Google Workspace, Outlook, Slack, Zapier, Asana | Yes (Instant Webhooks) |
-| **ZoomInfo** | Enterprise REST API | Enterprise Client ID + Secret / PKI | Enterprise API rate quota | Salesforce, HubSpot CRM, Marketo, Dynamics 365, Slack | Yes (Streaming Webhooks) |
+| **ZoomInfo** | Legacy REST/Webhook API (deprecated toward OAuth 2.0 `docs.zoominfo.com`) | Legacy PKI/JWT (new portal OAuth 2.0 PKCE & Client Credentials) | Legacy 25–33 req/s; New 5 / 25 / 35 req/s | Salesforce & HubSpot (`Vendor-claimed`); Marketo, Dynamics, Slack (`Unverified`) | Yes (Legacy Enterprise API Webhooks) |
 
 ---
 
@@ -183,12 +184,12 @@ GeekyGadgets Intelligence assesses eight discrete operational dimensions for Ind
 | Dimension | HubSpot CRM | Pipedrive | ZoomInfo |
 |---|---|---|---|
 | **Legal Contracting Entity** | HubSpot India Private Limited (contracts on/after 14 Jul 2025) / HubSpot, Inc. | Pipedrive Inc. (US) | ZoomInfo Technologies LLC (US) |
-| **INR Billing Status** | `unsupported` (USD only) | `unsupported` (USD/EUR) | `unsupported` (USD contracts) |
-| **GST Invoice Status** | `confirmed` (OIDAR GST-exclusive; B2B GSTIN reverse-charge / Form 16A TDS & IRN e-invoicing per `legal.hubspot.com/jst-india`) | `unsupported` (No GST credit) | `unsupported` (No GST credit) |
-| **Support Region** | Global / APAC (Singapore/Sydney) | Global / Europe & US | Global / US Headquarters |
-| **Support Hours** | 24x5 global support | 24x7 online chat (English) | 24x5 enterprise support |
-| **India Data Coverage** | Not applicable (CRM) | Not applicable (CRM) | Moderate (Indian tech enterprises) |
-| **Data Residency** | US & EU (AWS) | US & EU (AWS Frankfurt) | US (AWS / GCP) |
+| **INR Billing Status** | `unsupported` (USD only) | `unsupported` (USD/EUR) | `unknown` (USD LTC Section 13.4) |
+| **GST Invoice Status** | `confirmed` (OIDAR GST-exclusive; B2B GSTIN reverse-charge / Form 16A TDS & IRN e-invoicing per `legal.hubspot.com/jst-india`) | `unsupported` (No GST credit) | `unknown` (No GST/India disclosures on LTC) |
+| **Support Region** | Global / APAC (Singapore/Sydney) | Global / Europe & US | Unknown (Digital/Priority onboarding listed; hubs undisclosed) |
+| **Support Hours** | 24x5 global support | 24x7 online chat (English) | Unknown (undisclosed on pricing/LTC) |
+| **India Data Coverage** | Not applicable (CRM) | Not applicable (CRM) | Moderate (Global aggregation; sample counts unverified) |
+| **Data Residency** | US & EU (AWS) | US & EU (AWS Frankfurt) | Unknown (undisclosed on pricing/LTC) |
 | **Local Availability** | Regional entity for contracts on/after 14 Jul 2025; foreign for prior contracts | Cross-border SaaS (Foreign Entity) | Cross-border SaaS (Foreign Entity) |
 
 ---
@@ -197,13 +198,13 @@ GeekyGadgets Intelligence assesses eight discrete operational dimensions for Ind
 
 Governed by [`docs/BATCH_3_EVIDENCE_AUDIT_MANIFEST.md`](./BATCH_3_EVIDENCE_AUDIT_MANIFEST.md):
 - **Total Tracked Claims:** 71
-- **Verified Against Source:** 70 (70 High confidence)
-- **Partially Supported:** 1 (1 Medium confidence)
+- **Verified Against Source:** 60 (60 High confidence)
+- **Partially Supported:** 3 (3 Medium confidence)
 - **Unsupported (Removed):** 0
-- **Unable to Verify:** 0
-- **Verbatim Excerpts:** 15
-- **Source-Grounded Paraphrases:** 56
-- **Integrations Audited:** 15 (15 Verified, 0 Vendor-claimed)
+- **Unable to Verify:** 8 (8 Unknown confidence)
+- **Verbatim Excerpts:** 16
+- **Source-Grounded Paraphrases:** 55
+- **Integrations Audited:** 15 (10 Verified, 2 Vendor-claimed, 3 Unverified)
 
 ---
 

@@ -53,14 +53,14 @@
     "associated_legal_entities": [
       {
         "entity_name": "ZoomInfo Technologies LLC",
-        "jurisdiction": "Delaware, USA",
-        "entity_role": "Primary operating company and contracting entity",
+        "jurisdiction": "Delaware LLC (Vancouver, Washington HQ; Washington governing law for US/RoW incl. India)",
+        "entity_role": "Primary operating company and contracting entity (US & RoW incl. India)",
         "evidence_reference": "evd_batch3_zoominfo_vendor_corp"
       },
       {
-        "entity_name": "ZoomInfo Technologies Inc.",
-        "jurisdiction": "Delaware, USA",
-        "entity_role": "Public holding company (NASDAQ: ZI)",
+        "entity_name": "ZoomInfo UK Ltd.",
+        "jurisdiction": "England and Wales, United Kingdom",
+        "entity_role": "Contracting entity for UK, EEA, and Switzerland subscribers (LTC Section 13.11)",
         "evidence_reference": "evd_batch3_zoominfo_vendor_corp"
       }
     ]

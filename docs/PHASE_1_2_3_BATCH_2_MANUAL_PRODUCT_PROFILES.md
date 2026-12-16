@@ -29,15 +29,15 @@ Brevo (`cand_mkt_003` — Marketing Automation and ABM) remains unassessed and e
 The structured research artifacts generated in `data/research/batch-2/` comprise:
 - **Vendors:** 5 corporate entities evaluated (with multi-entity corporate hierarchies, registered jurisdictions, official addresses, and verified legal entity evidence references)
 - **Products:** 5 software tools profiled across canonical categories with material field evidence
-- **Pricing Plans:** 46 granular pricing plan records (monthly, annual, Zoho India INR tiers, volume tiers, seat minimums, and custom enterprise plans)
-- **Integrations:** 23 native, API, webhook, and third-party connector records (20 `Verified`, 3 `Vendor-claimed`)
+- **Pricing Plans:** 45 granular pricing plan records (monthly, annual, Zoho India INR tiers, Make Plan credit slider tiers, volume tiers, and custom enterprise plans)
+- **Integrations:** 23 native, API, webhook, and third-party connector records (21 `Verified`, 2 `Vendor-claimed`)
 - **India Suitability:** 5 discrete multi-dimensional assessments covering all 8 required operational dimensions (supported by 40 field-level evidence claims and 5 primary records)
-- **Evidence Sources:** 47 canonical URLs across 12 approved canonical hostnames (`www.zoho.com`, `www.apollo.io`, `docs.apollo.io`, `www.smartlead.ai`, `api.smartlead.ai`, `customer.io`, `www.make.com`, `help.zoho.com`, `knowledge.apollo.io`, `helpcenter.smartlead.ai`, `apps.make.com`, `zapier.com`)
-- **Fact Claims:** 136 claim-level evidence records with verified source excerpts and source-grounded paraphrases ($\le 300$ characters) and strictly valid calendar dates
-- **Confidence Calibration:** 97 `High` (71.3%), 39 `Medium` (28.7%), 0 `Low`, 0 `Unknown` (no blanket high confidence; unconfirmed regional statuses and remaining vendor-claimed integrations calibrated to Medium)
-- **Evidence Audit Manifest:** Governed by [`docs/BATCH_2_EVIDENCE_AUDIT_MANIFEST.md`](./BATCH_2_EVIDENCE_AUDIT_MANIFEST.md) tracking all 138 evidence entries (123 `Verified against source` [97 High, 26 Medium], 13 `Partially supported` [13 Medium], 2 `Unsupported` [2 Low, removed from active dataset]). Evidence type breakdown: 9 Verbatim (all 9 active, Verified against source: 3 High, 6 Medium), 129 Source-grounded paraphrase (127 active [114 Verified against source, 13 Partially supported], 2 removed [2 Low]).
+- **Evidence Sources:** 51 canonical URLs across 12 approved canonical hostnames (`www.zoho.com`, `www.apollo.io`, `docs.apollo.io`, `www.smartlead.ai`, `api.smartlead.ai`, `customer.io`, `www.make.com`, `help.zoho.com`, `knowledge.apollo.io`, `helpcenter.smartlead.ai`, `apps.make.com`, `zapier.com`)
+- **Fact Claims:** 135 claim-level evidence records with verified source excerpts and source-grounded paraphrases ($\le 300$ characters) and strictly valid calendar dates
+- **Confidence Calibration:** 96 `High`, 32 `Medium`, 0 `Low`, 7 `Unknown` (no blanket high confidence; unconfirmed regional/GST/residency unknowns and remaining vendor-claimed integrations calibrated to Medium/Unknown)
+- **Evidence Audit Manifest:** Governed by [`docs/BATCH_2_EVIDENCE_AUDIT_MANIFEST.md`](./BATCH_2_EVIDENCE_AUDIT_MANIFEST.md) tracking all 137 evidence entries (112 `Verified against source` [96 High, 16 Medium], 16 `Partially supported` [16 Medium], 7 `Unable to verify` [7 Unknown], 2 `Unsupported` [2 Low, removed from active dataset]). Evidence type breakdown: 9 Verbatim (all 9 active, Verified against source: 5 High, 4 Medium), 128 Source-grounded paraphrase (126 active [103 Verified against source, 16 Partially supported, 7 Unable to verify], 2 removed [2 Low]).
 
-All 136 active claim-level records carry `publication_status = "Internal only"`. This research is an internal baseline and is not cleared for commercial public release or front-end presentation.
+All 135 active claim-level records carry `publication_status = "Internal only"`. This research is an internal baseline and is not cleared for commercial public release or front-end presentation.
 
 ---
 
@@ -165,9 +165,9 @@ Observed on canonical pricing URL `https://www.zoho.com/crm/zohocrm-pricing.html
 
 #### A. Vendor & Corporate Overview
 - **Vendor ID:** `ven_apollo`
-- **Vendor Name:** ZenProspect, Inc. dba Apollo.io
-- **Corporate Entities:** Venture-backed Delaware corporation operating in San Francisco, California, USA.
-  - Primary Contracting Entity: `ZenProspect, Inc.`, San Francisco, CA, USA (backed by `evd_batch2_apollo_legal_us`).
+- **Vendor Name:** ZenLeads Inc. d/b/a Apollo.io
+- **Corporate Entities:** US SaaS company governed by California law (Terms of Service Last Updated: August 10, 2026).
+  - Primary Contracting Entity: `ZenLeads Inc.`, 440 N Barranca Ave #4750, Covina, CA 91723, USA (backed by `evd_batch2_apollo_legal_us`).
 - **Official Website:** `https://www.apollo.io/`
 - **Company Type:** Private / VC-backed
 - **Operational Status:** Active
@@ -189,48 +189,46 @@ Observed on canonical pricing URL `https://www.zoho.com/crm/zohocrm-pricing.html
 - **Target Customer Segments:** `Startup`, `Growth`, `Mid-Market`, `Agency` (backed by `evd_batch2_apollo_segments`)
 - **Deployment Type:** `Cloud / SaaS`
 - **API Status:** `Documented Public API`
-- **Free Plan Status:** `Available` (Free tier with monthly email credits)
-- **Trial Status:** `Free Trial Available` (14-day trial of paid capabilities)
+- **Free Plan Status:** `Available` (Free tier with 75 monthly / 900 annual credits)
+- **Trial Status:** `Free Trial Available` (14-day trial including 75 credits on Basic/Pro)
 
 #### C. Packaging & Pricing Plans
-Observed on canonical pricing URL `https://www.apollo.io/pricing` (verified 2026-11-14; USD listed prices shown):
+Observed on canonical pricing URL `https://www.apollo.io/pricing` (verified 2026-12-15; USD listed prices shown; `"Prices exclude any applicable taxes."`):
 
 | Plan ID | Plan Name | Price (Listed) | Currency | Interval | Billing Basis | Min Seats | Documented Limits & Inclusions | Commitment | Tax Status | Evidence ID |
 |---|---|---|---|---|---|---|---|---|---|---|
-| `prc_apollo_free` | Free Plan | \$0.00 | USD | Monthly | Per User / Per Seat | `null` | 10 export credits/mo, basic filters, 2 sequence active limit, 250 emails/day | None | Unknown | `evd_batch2_apollo_free` |
-| `prc_apollo_basic_monthly` | Basic (Monthly) | \$59.00 | USD | Monthly | Per User / Per Seat | `null` | Unlimited email credits, 1,000 export credits/mo, 2 buying intent topics | None | Unknown | `evd_batch2_apollo_basic_monthly` |
-| `prc_apollo_basic_annual` | Basic (Annual) | \$49.00 | USD | Annual | Per User / Per Seat | `null` | Unlimited email credits, 1,000 export credits/mo; billed annually at \$588/user/yr | Annual | Unknown | `evd_batch2_apollo_basic_annual` |
-| `prc_apollo_pro_monthly` | Professional (Monthly) | \$99.00 | USD | Monthly | Per User / Per Seat | `null` | Unlimited email credits, 2,000 export credits/mo, dialer, pre-built reports | None | Unknown | `evd_batch2_apollo_pro_monthly` |
-| `prc_apollo_pro_annual` | Professional (Annual) | \$79.00 | USD | Annual | Per User / Per Seat | `null` | Unlimited email credits, 2,000 export credits/mo; billed annually at \$948/user/yr | Annual | Unknown | `evd_batch2_apollo_pro_annual` |
-| `prc_apollo_org_monthly` | Organization (Monthly) | \$149.00 | USD | Monthly | Per User / Per Seat | `3` | Unlimited email credits, 4,000 export credits/mo, advanced security, 6 intent topics | None | Unknown | `evd_batch2_apollo_org_monthly` |
-| `prc_apollo_org_annual` | Organization (Annual) | \$119.00 | USD | Annual | Per User / Per Seat | `3` | Unlimited email credits, 4,000 export credits/mo; billed annually at \$1,428/user/yr | Annual | Unknown | `evd_batch2_apollo_org_annual` |
+| `prc_apollo_free` | Free Plan | \$0.00 | USD | Monthly | Per User / Per Seat | `null` | 75 credits/mo (900/yr); unused credits expire at cycle end | None | Unknown | `evd_batch2_apollo_free` |
+| `prc_apollo_basic_monthly` | Basic (Monthly) | \$65.00 | USD | Monthly | Per User / Per Seat | `null` | 2,500 credits/mo, 14-day trial | None | Tax Exclusive | `evd_batch2_apollo_basic_monthly` |
+| `prc_apollo_basic_annual` | Basic (Annual) | \$49.00 | USD | Annual | Per User / Per Seat | `null` | 30,000 credits/yr billed annually at \$588/user/yr | Annual | Tax Exclusive | `evd_batch2_apollo_basic_annual` |
+| `prc_apollo_pro_monthly` | Professional (Monthly) | \$99.00 | USD | Monthly | Per User / Per Seat | `null` | 4,000 credits/mo, 14-day trial (75 credits) | None | Tax Exclusive | `evd_batch2_apollo_pro_monthly` |
+| `prc_apollo_pro_annual` | Professional (Annual) | \$79.00 | USD | Annual | Per User / Per Seat | `null` | 48,000 credits/yr billed annually at \$948/user/yr | Annual | Tax Exclusive | `evd_batch2_apollo_pro_annual` |
+| `prc_apollo_org_annual` | Organization (Annual Only) | `null` | USD | Annual | Custom | `null` | Custom Pricing, Annual Only, Custom credits; no public seat minimum | Annual | Tax Exclusive | `evd_batch2_apollo_org_annual` |
 
-*Seat Minimum & Tax Status:* Organization plan enforces an explicit minimum of 3 seats (`minimum_seats: 3`). Basic and Professional have `null` seat minimums. Tax status is `Unknown`.
+*Seat Minimum & Tax Status:* No seat minimum is published on `www.apollo.io/pricing`. Paid plans carry `Tax Exclusive` (`"Prices exclude any applicable taxes."`).
 
 #### D. Feature & Usage Limitations
-- **Credit Separation:** Export credits (CSV downloads, CRM pushes) are metered separately from mobile direct-dial credits and email search credits.
-- **Sending Limits:** Email sending limits are enforced based on connected mailbox provider reputation and plan tiers.
-- **Buying Intent Topics:** Intent signals restricted to 0 on Free, 2 on Basic, 6 on Organization.
+- **Unified Credit Model:** Credits cover email reveals (1 credit), mobile numbers (8 credits), enrichment (1-8 credits), and AI research (1/run) from one pool with no rollover at cycle end.
+- **API & Rate Limits:** ReadMe docs (`docs.apollo.io`, `x-api-key` & OAuth 2.0 Bearer) gate endpoints and rate caps by tier (`Free` 50/min..600/day, `Basic/Pro` 200/min..2,000/day, `Organization` 200/min..6,000/day); note `/pricing` FAQ indicates custom integrations require Custom plans.
 
 #### E. API & Technical Integrations
-- **Documented API:** Apollo REST API (`https://docs.apollo.io/`), authenticated via API key headers.
-- **Native Integrations:**
-  - `int_apollo_salesforce`: Salesforce CRM (Data flow: Bi-directional, trigger model: Mixed [enrichment push on event + scheduled contact pull]; backed by `evd_batch2_apollo_int_salesforce`).
-  - `int_apollo_hubspot`: HubSpot CRM (Data flow: Bi-directional, trigger model: Mixed [deal and contact push/pull sync]; backed by `evd_batch2_apollo_int_hubspot`).
-  - `int_apollo_gmail`: Gmail (Data flow: Bi-directional, trigger model: Event [email sequence delivery and mailbox linking]; backed by `evd_batch2_apollo_int_gmail`). Official guide: `https://knowledge.apollo.io/hc/en-us/articles/4409127806093-Link-Your-Mailbox-to-Apollo`.
-  - `int_apollo_zapier`: Zapier (Data flow: Outbound, trigger model: Polling connector [periodic query for newly saved contacts or updated sequences]; backed by `evd_batch2_apollo_int_zapier`).
+- **Documented API:** Apollo REST API (`https://docs.apollo.io/`), OpenAPI, CLI, and MCP (`x-api-key` & OAuth 2.0 Bearer).
+- **Native & Connector Integrations:**
+  - `int_apollo_salesforce`: Salesforce CRM (Data flow: Bi-directional, trigger model: Mixed; backed by `evd_batch2_apollo_int_salesforce`).
+  - `int_apollo_hubspot`: HubSpot CRM (Data flow: Bi-directional, trigger model: Mixed; backed by `evd_batch2_apollo_int_hubspot`).
+  - `int_apollo_gmail`: Gmail (Data flow: Bi-directional, trigger model: Event; backed by `evd_batch2_apollo_int_gmail`).
+  - `int_apollo_zapier`: Zapier (`Verified` via `https://zapier.com/apps/apollo/integrations` `ApolloCLIAPI@1.2.1` and Apollo KB; Data flow: Bi-directional, trigger model: Event `_resthook` with up to 30-min New Contact delay caveat; backed by `evd_batch2_apollo_int_zapier`).
 - **Removed Candidate Integration:**
-  - *LinkedIn Sales Navigator (`int_apollo_linkedin` / `evd_batch2_apollo_int_linkedin`):* Removed following source-fidelity audit. Apollo's Chrome extension DOM overlay is an end-user client injection rather than a formal native integration with LinkedIn's platform. Documented as `Unsupported` in Section 3 of `docs/BATCH_2_EVIDENCE_AUDIT_MANIFEST.md`.
+  - *LinkedIn Sales Navigator (`int_apollo_linkedin` / `evd_batch2_apollo_int_linkedin`):* Removed following source-fidelity audit (`Unsupported` in Section 3 of `docs/BATCH_2_EVIDENCE_AUDIT_MANIFEST.md`).
 
 #### F. India-Market Suitability (Eight Dimensions)
-1. **Legal Contracting Entity:** `ZenProspect, Inc.` (backed by `evd_batch2_apollo_ind_entity`).
-2. **INR Billing Status:** `unknown` (Billed strictly in USD via international credit card; backed by `evd_batch2_apollo_ind_inr`).
-3. **GST Invoice Status:** `unknown` (No self-serve Indian GSTIN capture or B2B tax invoice mechanism on public checkout; backed by `evd_batch2_apollo_ind_gst`).
-4. **Support Region:** `Global / North America` (San Francisco headquarters; backed by `evd_batch2_apollo_ind_region`).
-5. **Support Hours:** `Standard US business hours (Monday to Friday, 9am - 5pm EST/PST)` (backed by `evd_batch2_apollo_ind_hours`).
-6. **India Data Coverage:** `Moderate (Global aggregation with India samples)` (Good coverage of Indian tech/IT and SaaS decision-makers; lower accuracy on domestic SMBs; backed by `evd_batch2_apollo_ind_coverage`).
-7. **Data Residency Options:** `United States (AWS US-East/West multi-tenant cloud)` (backed by `evd_batch2_apollo_ind_residency`).
-8. **Local Availability:** `Cross-border SaaS (Foreign Entity)` (ZenProspect, Inc., US Delaware entity; backed by `evd_batch2_apollo_ind_availability`).
+1. **Legal Contracting Entity:** `ZenLeads Inc.` (backed by `evd_batch2_apollo_ind_entity`).
+2. **INR Billing Status:** `unknown` (USD list pricing; Stripe checkout offers local currency display at mid-market + 2-4% fee without native INR invoicing; backed by `evd_batch2_apollo_ind_inr`).
+3. **GST Invoice Status:** `unknown` (`/pricing` excludes applicable taxes and Aug 10, 2026 Terms omit Indian GSTIN billing; backed by `evd_batch2_apollo_ind_gst`).
+4. **Support Region:** `Global (support region and regional desks not publicly specified)` (backed by `evd_batch2_apollo_ind_region`).
+5. **Support Hours:** `Not publicly documented on www.apollo.io/pricing or /terms` (backed by `evd_batch2_apollo_ind_hours`).
+6. **India Data Coverage:** `Moderate (Global aggregation with India samples)` (backed by `evd_batch2_apollo_ind_coverage`).
+7. **Data Residency Options:** `Not publicly disclosed on www.apollo.io/pricing or /terms` (backed by `evd_batch2_apollo_ind_residency`).
+8. **Local Availability:** `Cross-border SaaS (Foreign Entity)` (ZenLeads Inc. d/b/a Apollo.io, Covina, CA; backed by `evd_batch2_apollo_ind_availability`).
 
 ---
 
@@ -382,10 +380,10 @@ Observed on canonical pricing URL `https://customer.io/pricing/` (verified 2026-
 
 #### A. Vendor & Corporate Overview
 - **Vendor ID:** `ven_make`
-- **Vendor Name:** Celonis SE
-- **Corporate Entities:** European process mining and automation enterprise headquartered in Munich, Germany, operating Make via its Czech subsidiary Integromat s.r.o.
+- **Vendor Name:** Celonis SE / Celonis, Inc. (Make)
+- **Corporate Entities:** Make homepage carries `Copyright 2026 Celonis, Inc.`, and Privacy Notice (Feb 5, 2026) documents parent Celonis SE (Munich) and Celonis, Inc. (New York); the March 2026 MSA PDF redirects to unregistered `cdn.make.com`.
   - Parent Enterprise Entity: `Celonis SE`, Munich, Germany (backed by `evd_batch2_make_legal_de`).
-  - Operating Subsidiary: `Integromat s.r.o.`, Prague, Czech Republic (backed by `evd_batch2_make_legal_cz`).
+  - Operating Entity: `Celonis, Inc.`, New York, NY, USA (backed by `evd_batch2_make_legal_us`).
 - **Official Website:** `https://www.make.com/en`
 - **Company Type:** Private / VC-backed
 - **Operational Status:** Active
@@ -407,49 +405,48 @@ Observed on canonical pricing URL `https://customer.io/pricing/` (verified 2026-
 - **Target Customer Segments:** `Startup`, `Growth`, `Agency`, `Enterprise` (backed by `evd_batch2_make_segments`)
 - **Deployment Type:** `Cloud / SaaS`
 - **API Status:** `Documented Public API`
-- **Free Plan Status:** `Available` (Free tier with 1,000 operations/month)
-- **Trial Status:** `Free Trial Available` (Self-serve signup into Free tier with Pro feature trials)
+- **Free Plan Status:** `Available` (Free tier with 1,000 credits/month)
+- **Trial Status:** `Free Trial Available` (Self-serve Free tier)
 
 #### C. Packaging & Pricing Plans
-Observed on canonical pricing URL `https://www.make.com/en/pricing` (verified 2026-11-14; USD volume-based pricing):
+Observed on canonical pricing URL `https://www.make.com/en/pricing` (HTTP `308` -> `/pricing`, verified 2026-12-15; USD credit-based pricing after August 27 shift):
 
 | Plan ID | Plan Name | Price (Listed) | Currency | Interval | Billing Basis | Min Seats | Documented Limits & Inclusions | Commitment | Tax Status | Evidence ID |
 |---|---|---|---|---|---|---|---|---|---|---|
-| `prc_make_free` | Free Plan | \$0.00 | USD | Monthly | Per Volume / Usage Metric | `null` | 1,000 operations/mo, 100MB transfer, 15-minute minimum execution interval | None | Unknown | `evd_batch2_make_free` |
-| `prc_make_core_monthly` | Core (Monthly) | \$10.59 | USD | Monthly | Per Volume / Usage Metric | `null` | 10,000 operations/mo, unlimited active scenarios, 1-minute execution interval | None | Unknown | `evd_batch2_make_core_monthly` |
-| `prc_make_core_annual` | Core (Annual) | \$9.00 | USD | Annual | Per Volume / Usage Metric | `null` | 10,000 operations/mo (billed annually at \$108/yr), unlimited active scenarios | Annual | Unknown | `evd_batch2_make_core_annual` |
-| `prc_make_pro_monthly` | Pro (Monthly) | \$18.82 | USD | Monthly | Per Volume / Usage Metric | `null` | 10,000 operations/mo, custom variables, full-text execution log search | None | Unknown | `evd_batch2_make_pro_monthly` |
-| `prc_make_pro_annual` | Pro (Annual) | \$16.00 | USD | Annual | Per Volume / Usage Metric | `null` | 10,000 operations/mo (billed annually at \$192/yr), custom variables | Annual | Unknown | `evd_batch2_make_pro_annual` |
-| `prc_make_teams_monthly` | Teams (Monthly) | \$34.12 | USD | Monthly | Per Volume / Usage Metric | `null` | 10,000 operations/mo, team roles, scenario sharing, execution priority | None | Unknown | `evd_batch2_make_teams_monthly` |
-| `prc_make_teams_annual` | Teams (Annual) | \$29.00 | USD | Annual | Per Volume / Usage Metric | `null` | 10,000 operations/mo (billed annually at \$348/yr), team roles | Annual | Unknown | `evd_batch2_make_teams_annual` |
-| `prc_make_enterprise` | Enterprise Plan | `null` | `null` | Annual | Custom | `null` | Custom operations volume (>800k), 24/7 dedicated support, SLA, enterprise audit | Annual | Unknown | `evd_batch2_make_enterprise` |
+| `prc_make_free` | Free Plan | \$0.00 | USD | Monthly | Per Volume / Usage Metric | `null` | 1,000 credits/mo, 2 scenarios, 15-min interval, 512 MB transfer, 7-day logs | None | Unknown | `evd_batch2_make_free` |
+| `prc_make_plan_5k_monthly` | Make Plan — 5,000 credits (Monthly) | \$10.59 | USD | Monthly | Per Volume / Usage Metric | `null` | 5,000 credits/mo, unlimited scenarios, 1-min interval, Make API (240 req/min) | None | Unknown | `evd_batch2_make_plan_5k_monthly` |
+| `prc_make_plan_5k_annual` | Make Plan — 5,000 credits (Annual) | \$9.00 | USD | Annual | Per Volume / Usage Metric | `null` | 5,000 credits/mo billed annually (\$108/yr), credits expire at 12 months | Annual | Unknown | `evd_batch2_make_plan_5k_annual` |
+| `prc_make_plan_10k_monthly` | Make Plan — 10,000 credits (Monthly) | \$18.82 | USD | Monthly | Per Volume / Usage Metric | `null` | 10,000 credits/mo, 5 GB transfer, 3 event subscriptions, Make API (240 req/min) | None | Unknown | `evd_batch2_make_plan_10k_monthly` |
+| `prc_make_plan_10k_annual` | Make Plan — 10,000 credits (Annual) | \$16.00 | USD | Annual | Per Volume / Usage Metric | `null` | 10,000 credits/mo billed annually (\$192/yr), 5 GB transfer | Annual | Unknown | `evd_batch2_make_plan_10k_annual` |
+| `prc_make_plan_20k_monthly` | Make Plan — 20,000 credits (Monthly) | \$34.12 | USD | Monthly | Per Volume / Usage Metric | `null` | 20,000 credits/mo, 10 GB transfer, slider scales up to 8M credits (\$5,660.47/mo) | None | Unknown | `evd_batch2_make_plan_20k_monthly` |
+| `prc_make_plan_20k_annual` | Make Plan — 20,000 credits (Annual) | \$29.00 | USD | Annual | Per Volume / Usage Metric | `null` | 20,000 credits/mo billed annually (\$348/yr), slider scales up to 8M credits (\$4,811.40/mo) | Annual | Unknown | `evd_batch2_make_plan_20k_annual` |
+| `prc_make_enterprise` | Enterprise Plan | `null` | `null` | Annual | Custom | `null` | >8,000,000 credits/mo or custom, Make API (1,000 req/min), 24/7 support, SSO | Annual | Unknown | `evd_batch2_make_enterprise` |
 
-*Seat Minimum & Tax Status:* `minimum_seats: null`. Plans are metered by monthly operation volume with slider multipliers. Tax status is `Unknown`.
+*Seat Minimum & Tax Status:* `minimum_seats: null`. Legacy Core/Pro/Teams consolidated into the Make Plan credit slider; Free/Make Plan tax status is `Unknown`.
 
 #### D. Feature & Usage Limitations
-- **Operation Metering:** Each trigger, action, or module step in a scenario consumes 1 operation; iterator loops on large arrays consume operations per item.
-- **Minimum Execution Interval:** Free tier is limited to 15-minute polling intervals; paid tiers support 1-minute scheduling or instant webhook triggers.
-- **Data Transfer Volume:** Bandwidth transfer caps apply per tier (100MB on Free, 1GB on Core, scalable on higher plans).
+- **Credit Metering:** Since August 27, most actions consume 1 credit, Make Code consumes 2 credits/sec, while routers and error handlers consume 0 credits.
+- **Minimum Execution Interval:** Free tier is capped at 2 active scenarios and 15-minute intervals without Make API or event subscriptions; Make Plan supports 1-minute intervals and 240 req/min API.
+- **Data Residency:** Hosting row specifies `AWS (EU/North America)` with no India/APAC zone.
 
 #### E. API & Technical Integrations
-- **Documented API:** Make REST API (`https://www.make.com/en/help/tools/make-api`), authenticated via personal API tokens.
+- **Documented API:** Legacy `/en/help/tools/make-api` redirects (`301`) to `help.make.com/`, linking to `developers.make.com/api-documentation` (Make API `240 req/min` on Make Plan, `1,000 req/min` on Enterprise).
 - **Native Integrations:**
-  - `int_make_google_sheets`: Google Sheets (Data flow: Scenario-dependent, trigger model: Polling row watch, create, and update; backed by `evd_batch2_make_int_sheets`).
-  - `int_make_slack`: Slack (Data flow: Scenario-dependent, trigger model: Mixed message post, channel listen, and reaction triggers; backed by `evd_batch2_make_int_slack`).
-  - `int_make_airtable`: Airtable (Data flow: Scenario-dependent, trigger model: Mixed record watch, create, and update actions; backed by `evd_batch2_make_int_airtable`).
-  - `int_make_hubspot`: HubSpot CRM (Data flow: Scenario-dependent, trigger model: Mixed deal, contact, and company automation; backed by `evd_batch2_make_int_hubspot`). Official guide: `https://apps.make.com/hubspotcrm`.
-  - `int_make_webhooks`: Custom Webhooks (Data flow: Inbound, trigger model: Event HTTP request listeners and webhook responses; backed by `evd_batch2_make_int_webhooks`).
-  *(Note on Integration Directionality: Make scenarios execute based on trigger modules and action modules. Individual multi-app scenarios are classified as `Scenario-dependent` data flow with appropriate `Polling` or `Mixed` trigger models, whereas the Custom Webhook module provides a dedicated `Inbound` instant `Event` entry point allowing external services to trigger Make scenarios).*
+  - `int_make_google_sheets`: Google Sheets (Data flow: Scenario-dependent, trigger model: Mixed [Watch Changes instant webhook add-on + Watch Rows polling]; backed by `evd_batch2_make_int_sheets`).
+  - `int_make_slack`: Slack (Data flow: Scenario-dependent, trigger model: Mixed; backed by `evd_batch2_make_int_slack`).
+  - `int_make_airtable`: Airtable (Data flow: Scenario-dependent, trigger model: Mixed; backed by `evd_batch2_make_int_airtable`).
+  - `int_make_hubspot`: HubSpot CRM (Data flow: Scenario-dependent, trigger model: Mixed; backed by `evd_batch2_make_int_hubspot`). Official guide: `https://apps.make.com/hubspotcrm`.
+  - `int_make_webhooks`: Custom Webhooks (`https://apps.make.com/gateway` replacing `404 /webhooks`; Data flow: Inbound, trigger model: Event; backed by `evd_batch2_make_int_webhooks`).
 
 #### F. India-Market Suitability (Eight Dimensions)
-1. **Legal Contracting Entity:** `Celonis SE` (backed by `evd_batch2_make_ind_entity`).
-2. **INR Billing Status:** `unknown` (Invoiced in USD/EUR via Stripe or credit card; backed by `evd_batch2_make_ind_inr`).
-3. **GST Invoice Status:** `unknown` (No domestic Indian GSTIN collection documented on self-serve checkout; backed by `evd_batch2_make_ind_gst`).
-4. **Support Region:** `Europe / Americas (Celonis SE / Integromat)` (backed by `evd_batch2_make_ind_region`).
-5. **Support Hours:** `Standard European business hours (Monday to Friday, 9am - 5pm CET)` (backed by `evd_batch2_make_ind_hours`).
-6. **India Data Coverage:** `Not applicable` (Workflow automation engine; no standalone data repository; backed by `evd_batch2_make_ind_coverage`).
-7. **Data Residency Options:** `United States and European Union hosting zones (AWS)` (backed by `evd_batch2_make_ind_residency`).
-8. **Local Availability:** `Cross-border SaaS (Foreign Entity)` (Celonis SE, German European entity; backed by `evd_batch2_make_ind_availability`).
+1. **Legal Contracting Entity:** `Celonis, Inc. / Celonis SE` (backed by `evd_batch2_make_ind_entity`).
+2. **INR Billing Status:** `unknown` (USD pricing; native INR billing undocumented; backed by `evd_batch2_make_ind_inr`).
+3. **GST Invoice Status:** `unknown` (No GST clauses on checked legal hub/disclaimer/privacy pages; March 2026 MSA sits on unregistered `cdn.make.com`; backed by `evd_batch2_make_ind_gst`).
+4. **Support Region:** `Global (24/7 support on Enterprise; regional desks undisclosed)` (backed by `evd_batch2_make_ind_region`).
+5. **Support Hours:** `Not publicly documented on Free/Make Plan (24/7 support listed for Enterprise on /pricing)` (backed by `evd_batch2_make_ind_hours`).
+6. **India Data Coverage:** `Not applicable` (backed by `evd_batch2_make_ind_coverage`).
+7. **Data Residency Options:** `AWS (EU/North America) per make.com/pricing; no APAC hosting listed` (backed by `evd_batch2_make_ind_residency`).
+8. **Local Availability:** `Cross-border SaaS (Foreign Entity)` (backed by `evd_batch2_make_ind_availability`).
 
 ---
 
@@ -457,13 +454,13 @@ Observed on canonical pricing URL `https://www.make.com/en/pricing` (verified 20
 
 | Dimension | Zoho CRM | Apollo.io | Smartlead.ai | Customer.io | Make |
 |---|---|---|---|---|---|
-| **Primary Pricing Metric** | Per User / Seat | Per User / Seat + Credits | Flat Rate (Mailboxes) | Per Volume (Profiles) | Per Volume (Operations) |
-| **Self-Serve Free Tier** | Yes (Up to 3 users) | Yes (10 export credits/mo) | No (14-day trial only) | No (14-day trial only) | Yes (1,000 ops/mo) |
-| **Lowest Paid Tier (Monthly)** | \$20.00 / user / mo | \$59.00 / user / mo | \$39.00 / mo | \$100.00 / mo | \$10.59 / mo |
-| **Lowest Paid Tier (Annual)** | \$14.00 / user / mo (\$168/yr) | \$49.00 / user / mo (\$588/yr) | \$32.50 / mo (\$390/yr) | \$83.33 / mo (\$1,000/yr) | \$9.00 / mo (\$108/yr) |
+| **Primary Pricing Metric** | Per User / Seat | Per User / Seat + Unified Credits | Flat Rate (Mailboxes) | Per Volume (Profiles) | Per Volume (Credits) |
+| **Self-Serve Free Tier** | Yes (Up to 3 users) | Yes (75 credits/mo) | No (14-day trial only) | No (14-day trial only) | Yes (1,000 credits/mo) |
+| **Lowest Paid Tier (Monthly)** | \$20.00 / user / mo | \$65.00 / seat / mo | \$39.00 / mo | \$100.00 / mo | \$10.59 / mo (5k credits) |
+| **Lowest Paid Tier (Annual)** | \$14.00 / user / mo (\$168/yr) | \$49.00 / seat / mo (\$588/yr) | \$32.50 / mo (\$390/yr) | \$83.33 / mo (\$1,000/yr) | \$9.00 / mo (\$108/yr, 5k) |
 | **Seat License Enforcement** | Per user license | Per user license | Unlimited team seats | Unlimited team seats | Unlimited team seats |
-| **Documented Minimum Seats** | `null` (None documented) | `3` (Organization tier only) | `null` (None documented) | `null` (None documented) | `null` (None documented) |
-| **Tax Transparency on Web** | Tax Exclusive (GST added) | Unknown | Unknown | Unknown | Unknown |
+| **Documented Minimum Seats** | `null` (None documented) | `null` (No minimum shown) | `null` (None documented) | `null` (None documented) | `null` (None documented) |
+| **Tax Transparency on Web** | Tax Exclusive (GST added) | Tax Exclusive | Unknown | Unknown | Unknown |
 
 ---
 
@@ -496,12 +493,12 @@ Three primary architectural patterns emerge:
 
 | Dimension | Zoho CRM | Apollo.io | Smartlead.ai | Customer.io | Make |
 |---|---|---|---|---|---|
-| **Contracting Entity** | Zoho Corporation Pvt. Ltd. | ZenProspect, Inc. | 521 Products Pty Ltd | Peaberry Software, Inc. | Celonis SE |
-| **Entity Jurisdiction** | India (Domestic) | United States | Australia | United States | Germany |
-| **INR Billing** | `confirmed` | `unknown` | `unknown` | `unknown` | `unknown` |
+| **Contracting Entity** | Zoho Corporation Pvt. Ltd. | ZenLeads Inc. | 521 Products Pty Ltd | Peaberry Software, Inc. | Celonis, Inc. / Celonis SE |
+| **Entity Jurisdiction** | India (Domestic) | United States (CA) | Australia | United States | USA / Germany |
+| **INR Billing** | `confirmed` | `unknown` (Stripe FX option) | `unknown` | `unknown` | `unknown` |
 | **GST Tax Invoices** | `confirmed` | `unknown` | `unknown` | `unknown` | `unknown` |
-| **Support Coverage** | 24x5 IST | US Business Hours | 24x5 Online | 24x5 Global | CET Business Hours |
-| **Data Residency** | Chennai & Mumbai, India | United States (AWS) | United States (AWS) | US & EU Data Centers | US & EU Zones |
+| **Support Coverage** | 24x5 IST | Unknown (hours unstated) | 24x5 Online | 24x5 Global | Enterprise 24/7 only |
+| **Data Residency** | Chennai & Mumbai, India | Unknown (undisclosed) | United States (AWS) | US & EU Data Centers | AWS (EU/North America) |
 | **Local Model** | Direct Indian Legal Entity | Cross-border SaaS | Cross-border SaaS | Cross-border SaaS | Cross-border SaaS |
 
 ### Key Takeaway for Indian B2B SaaS Buyers:

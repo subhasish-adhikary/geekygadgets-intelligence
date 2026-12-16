@@ -367,10 +367,10 @@ runNegativeTest(
   21,
   'Reject numerical listed_price on custom / quote-based plan',
   (data) => {
-    const ziPlan = data['pricing_plans.json'].find(p => p.pricing_id === 'prc_zoominfo_salesos');
+    const ziPlan = data['pricing_plans.json'].find(p => p.pricing_id === 'prc_zoominfo_gtm_one_enterprise');
     ziPlan.listed_price = 15000;
   },
-  /Custom \/ quote-based plan prc_zoominfo_salesos must have listed_price = null/i
+  /Custom \/ quote-based plan prc_zoominfo_gtm_one_enterprise must have listed_price = null/i
 );
 
 // Test 22: Invalid tax_treatment enum on pricing plan

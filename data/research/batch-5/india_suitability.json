@@ -1,13 +1,13 @@
 [
   {
     "product_id": "prod_amplitude",
-    "legal_contracting_entity": "Amplitude, Inc. (Delaware corporation, USA; NASDAQ: AMPL; contracts execute under US Master Services Agreement)",
+    "legal_contracting_entity": "Amplitude, Inc. (201 3rd Street, Suite 200, San Francisco, CA 94103, USA; California law per July 21, 2026 Terms)",
     "INR_billing_status": "unknown",
     "GST_invoice_status": "unknown",
     "support_region": "Unknown; India-specific support-region coverage is not disclosed in the reviewed official pages.",
     "support_hours": "Unknown; India-specific support hours or an IST support commitment are not disclosed in the reviewed official pages.",
     "India_data_coverage": "Not applicable",
-    "data_residency_options": "US and EU hosting options are documented (including US-West and Frankfurt); the reviewed page does not identify an India-specific region.",
+    "data_residency_options": "US and EU data center options documented (api2.amplitude.com / api.eu.amplitude.com); no India data center offered.",
     "local_availability": "Cross-border SaaS (Foreign Entity)",
     "evidence_reference": "evd_batch5_amplitude_suit_entity",
     "evidence_references": [

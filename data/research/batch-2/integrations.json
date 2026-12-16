@@ -117,12 +117,12 @@
     "target_product_or_service": "Zapier",
     "target_product_name": "Zapier",
     "integration_type": "Third-party connector",
-    "directionality": "Outbound",
-    "data_flow_direction": "Outbound",
-    "trigger_model": "Polling",
-    "plan_dependency": "All paid plans",
-    "API_documentation_url": null,
-    "verification_status": "Vendor-claimed",
+    "directionality": "Bi-directional",
+    "data_flow_direction": "Bi-directional",
+    "trigger_model": "Event",
+    "plan_dependency": "All plans per KB guide (Zapier ApolloCLIAPI@1.2.1; /pricing API FAQ notes custom integrations require Custom plans)",
+    "API_documentation_url": "https://zapier.com/apps/apollo/integrations",
+    "verification_status": "Verified",
     "evidence_reference": "evd_batch2_apollo_int_zapier"
   },
   {
@@ -259,7 +259,7 @@
     "integration_type": "Native integration",
     "directionality": "Scenario-dependent",
     "data_flow_direction": "Scenario-dependent",
-    "trigger_model": "Polling",
+    "trigger_model": "Mixed",
     "plan_dependency": "All plans",
     "API_documentation_url": "https://apps.make.com/google-sheets",
     "verification_status": "Verified",
@@ -316,8 +316,8 @@
     "directionality": "Inbound",
     "data_flow_direction": "Inbound",
     "trigger_model": "Event",
-    "plan_dependency": "All plans",
-    "API_documentation_url": "https://apps.make.com/webhooks",
+    "plan_dependency": "All plans (Webhooks module; Make Plan adds 3 Event subscriptions per /pricing)",
+    "API_documentation_url": "https://apps.make.com/gateway",
     "verification_status": "Verified",
     "evidence_reference": "evd_batch2_make_int_webhooks"
   }

@@ -10,8 +10,8 @@
     "associated_legal_entities": [
       {
         "entity_name": "Amplitude, Inc.",
-        "jurisdiction": "Delaware, USA",
-        "entity_role": "Publicly traded parent corporation (NASDAQ: AMPL) and SaaS contracting entity",
+        "jurisdiction": "California law (201 3rd Street, Suite 200, San Francisco, CA 94103, USA)",
+        "entity_role": "Operating corporation and SaaS contracting entity",
         "evidence_reference": "evd_batch5_amplitude_vendor_corp"
       }
     ]

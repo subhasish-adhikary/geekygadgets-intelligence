@@ -26,16 +26,16 @@
   },
   {
     "vendor_id": "ven_apollo",
-    "vendor_name": "ZenProspect, Inc. dba Apollo.io",
+    "vendor_name": "ZenLeads Inc. d/b/a Apollo.io",
     "official_website": "https://www.apollo.io/",
     "headquarters_country": "United States",
     "company_type": "Private / VC-backed",
     "vendor_status": "Active",
     "associated_legal_entities": [
       {
-        "entity_name": "ZenProspect, Inc.",
-        "jurisdiction": "United States",
-        "registered_address": "580 California St, Suite 400, San Francisco, CA 94104, USA",
+        "entity_name": "ZenLeads Inc.",
+        "jurisdiction": "California, USA",
+        "registered_address": "440 N Barranca Ave #4750, Covina, CA 91723, USA",
         "entity_role": "Contracting entity",
         "evidence_reference": "evd_batch2_apollo_legal_us"
       }
@@ -80,7 +80,7 @@
   },
   {
     "vendor_id": "ven_make",
-    "vendor_name": "Celonis SE",
+    "vendor_name": "Celonis SE / Celonis, Inc. (Make)",
     "official_website": "https://www.make.com/en",
     "headquarters_country": "Germany",
     "company_type": "Private / VC-backed",
@@ -94,11 +94,11 @@
         "evidence_reference": "evd_batch2_make_legal_de"
       },
       {
-        "entity_name": "Integromat s.r.o.",
-        "jurisdiction": "Czech Republic",
-        "registered_address": "Novakovych 434/39, 180 00 Prague 8, Czech Republic",
+        "entity_name": "Celonis, Inc.",
+        "jurisdiction": "United States",
+        "registered_address": "One World Trade Center, 87th Floor, New York, NY 10007, USA",
         "entity_role": "Operating entity",
-        "evidence_reference": "evd_batch2_make_legal_cz"
+        "evidence_reference": "evd_batch2_make_legal_us"
       }
     ],
     "source_reference": "evd_batch2_make_corp_primary"

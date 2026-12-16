@@ -45,13 +45,13 @@
   },
   {
     "product_id": "prod_instantly",
-    "legal_contracting_entity": "Instantly Technologies Inc. (Delaware)",
+    "legal_contracting_entity": "Foo Monk, LLC (Wyoming, USA)",
     "INR_billing_status": "unknown",
     "GST_invoice_status": "unknown",
     "support_region": "Global",
-    "support_hours": "24x7 email ticket",
-    "India_data_coverage": "Not applicable",
-    "data_residency_options": "None / US data centers only",
+    "support_hours": "Not publicly documented (Chat, Premium live support, Dedicated Manager advertised by tier)",
+    "India_data_coverage": "Unknown",
+    "data_residency_options": "Not disclosed on registered pages (trust.instantly.ai unregistered)",
     "local_availability": "Cross-border SaaS (Foreign Entity)",
     "evidence_reference": "evd_batch1_instantly_ind_inr",
     "evidence_references": [

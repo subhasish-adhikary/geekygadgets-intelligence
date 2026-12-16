@@ -90,8 +90,8 @@
     "integration_type": "API access",
     "directionality": "Bi-directional",
     "trigger_model": "Mixed",
-    "plan_dependency": "Hypergrowth and Enterprise tiers only",
-    "API_documentation_url": "https://developer.instantly.ai/api-v2",
+    "plan_dependency": "All paid Outbound & Bundle plans per pricing.md (HTML /pricing matrix leaves Growth unchecked / checks Hypergrowth+)",
+    "API_documentation_url": "https://developer.instantly.ai/",
     "verification_status": "Verified",
     "evidence_reference": "evd_batch1_instantly_int_api"
   },
@@ -102,8 +102,8 @@
     "integration_type": "Webhook support",
     "directionality": "Outbound",
     "trigger_model": "Event",
-    "plan_dependency": "All outreach tiers (Growth, Hypergrowth, Light Speed)",
-    "API_documentation_url": "https://developer.instantly.ai/api-v2",
+    "plan_dependency": "Hypergrowth+ (Outbound) and Scale+ (Bundles) per pricing.md",
+    "API_documentation_url": "https://developer.instantly.ai/guides/webhook-events",
     "verification_status": "Verified",
     "evidence_reference": "evd_batch1_instantly_int_webhooks"
   },
@@ -114,9 +114,9 @@
     "integration_type": "Native integration",
     "directionality": "Bi-directional",
     "trigger_model": "Mixed",
-    "plan_dependency": "Hypergrowth and Enterprise tiers only",
-    "API_documentation_url": "https://instantly.ai/pricing",
-    "verification_status": "Verified",
+    "plan_dependency": "Paid plans (pricing.md lists Automation Builder on all Email Outreach plans; /pricing matrix marks Integrations at Hypergrowth+; setup docs sit on unregistered help.instantly.ai)",
+    "API_documentation_url": null,
+    "verification_status": "Vendor-claimed",
     "evidence_reference": "evd_batch1_instantly_int_hubspot"
   },
   {

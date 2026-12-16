@@ -216,12 +216,12 @@
     "billing_interval": "Monthly",
     "billing_basis": "Per Volume / Usage Metric",
     "minimum_seats": null,
-    "documented_limits": "Unlimited accounts, 1,000 active leads/contacts, 5,000 emails/mo, email warmup",
+    "documented_limits": "Unlimited email accounts & warmup, 1,000 uploaded contacts, 5,000 emails/mo, Chat support",
     "annual_commitment": false,
     "tax_treatment": "Unknown",
     "pricing_status": "Publicly listed",
     "pricing_source": "https://instantly.ai/pricing",
-    "verification_date": "2026-11-12"
+    "verification_date": "2026-12-15"
   },
   {
     "pricing_id": "prc_instantly_growth_annual",
@@ -232,44 +232,44 @@
     "billing_interval": "Annual",
     "billing_basis": "Per Volume / Usage Metric",
     "minimum_seats": null,
-    "documented_limits": "Unlimited accounts, 1,000 active leads/contacts, 5,000 emails/mo, email warmup; billed annually at $451.20/yr",
+    "documented_limits": "Unlimited email accounts & warmup, 1,000 uploaded contacts, 5,000 emails/mo; billed yearly at $37.60/mo equivalent ($451.20/yr)",
     "annual_commitment": true,
     "tax_treatment": "Unknown",
     "pricing_status": "Publicly listed",
     "pricing_source": "https://instantly.ai/pricing",
-    "verification_date": "2026-11-12"
+    "verification_date": "2026-12-15"
   },
   {
     "pricing_id": "prc_instantly_hypergrowth_monthly",
     "product_id": "prod_instantly",
     "plan_name": "Hypergrowth (Monthly)",
-    "listed_price": 97,
+    "listed_price": 107,
     "currency": "USD",
     "billing_interval": "Monthly",
     "billing_basis": "Per Volume / Usage Metric",
     "minimum_seats": null,
-    "documented_limits": "Unlimited accounts, 25,000 active leads/contacts, 100,000 emails/mo, warmup, CRM included",
+    "documented_limits": "Unlimited email accounts & warmup, 25,000 uploaded contacts, 125,000 emails/mo, Premium live support, Built-in CRM integrated with Unibox",
     "annual_commitment": false,
     "tax_treatment": "Unknown",
     "pricing_status": "Publicly listed",
     "pricing_source": "https://instantly.ai/pricing",
-    "verification_date": "2026-11-12"
+    "verification_date": "2026-12-15"
   },
   {
     "pricing_id": "prc_instantly_hypergrowth_annual",
     "product_id": "prod_instantly",
     "plan_name": "Hypergrowth (Annual)",
-    "listed_price": 77.6,
+    "listed_price": 85.58,
     "currency": "USD",
     "billing_interval": "Annual",
     "billing_basis": "Per Volume / Usage Metric",
     "minimum_seats": null,
-    "documented_limits": "Unlimited accounts, 25,000 active leads/contacts, 100,000 emails/mo, warmup, CRM included; billed annually at $931.20/yr",
+    "documented_limits": "Unlimited email accounts & warmup, 25,000 uploaded contacts, 125,000 emails/mo, Premium live support, Built-in CRM integrated with Unibox; billed yearly",
     "annual_commitment": true,
     "tax_treatment": "Unknown",
     "pricing_status": "Publicly listed",
     "pricing_source": "https://instantly.ai/pricing",
-    "verification_date": "2026-11-12"
+    "verification_date": "2026-12-15"
   },
   {
     "pricing_id": "prc_instantly_lightspeed_monthly",
@@ -280,12 +280,12 @@
     "billing_interval": "Monthly",
     "billing_basis": "Per Volume / Usage Metric",
     "minimum_seats": null,
-    "documented_limits": "Unlimited accounts, 100,000 active leads/contacts, 500,000 emails/mo, SISR deliverability system",
+    "documented_limits": "Unlimited email accounts & warmup, 100,000 uploaded contacts, 500,000 emails/mo, SISR System (Server & IP Sharding and Rotation)",
     "annual_commitment": false,
     "tax_treatment": "Unknown",
     "pricing_status": "Publicly listed",
     "pricing_source": "https://instantly.ai/pricing",
-    "verification_date": "2026-11-12"
+    "verification_date": "2026-12-15"
   },
   {
     "pricing_id": "prc_instantly_lightspeed_annual",
@@ -296,12 +296,12 @@
     "billing_interval": "Annual",
     "billing_basis": "Per Volume / Usage Metric",
     "minimum_seats": null,
-    "documented_limits": "Unlimited accounts, 100,000 active leads/contacts, 500,000 emails/mo, SISR deliverability system; billed annually at $3,435.60/yr",
+    "documented_limits": "Unlimited email accounts & warmup, 100,000+ uploaded contacts, 500,000+ emails/mo, SISR System; billed yearly at $286.30/mo equivalent",
     "annual_commitment": true,
     "tax_treatment": "Unknown",
     "pricing_status": "Publicly listed",
     "pricing_source": "https://instantly.ai/pricing",
-    "verification_date": "2026-11-12"
+    "verification_date": "2026-12-15"
   },
   {
     "pricing_id": "prc_instantly_enterprise",
@@ -312,12 +312,12 @@
     "billing_interval": "Annual",
     "billing_basis": "Custom",
     "minimum_seats": null,
-    "documented_limits": "Custom lead/email quotas, dedicated CSM, custom domain setup",
+    "documented_limits": "500,000+ emails/mo, 100,000+ uploaded contacts, Dedicated Account Manager, Shared Slack Channel, Private Deliverability Network",
     "annual_commitment": true,
     "tax_treatment": "Unknown",
     "pricing_status": "Custom / quote-based",
     "pricing_source": "https://instantly.ai/pricing",
-    "verification_date": "2026-11-12"
+    "verification_date": "2026-12-15"
   },
   {
     "pricing_id": "prc_instantly_leads_growth_monthly",
@@ -328,12 +328,12 @@
     "billing_interval": "Monthly",
     "billing_basis": "Per Volume / Usage Metric",
     "minimum_seats": null,
-    "documented_limits": "1,500 verified lead credits/month, advanced filters, waterfall email verification",
+    "documented_limits": "1,500-2,000 credits/mo on slider ($47-$77/mo in pricing.md), 450M+ B2B Leads database, 13 filters, waterfall enrichment",
     "annual_commitment": false,
     "tax_treatment": "Unknown",
     "pricing_status": "Publicly listed",
     "pricing_source": "https://instantly.ai/pricing",
-    "verification_date": "2026-11-12"
+    "verification_date": "2026-12-15"
   },
   {
     "pricing_id": "prc_instantly_leads_growth_annual",
@@ -344,12 +344,12 @@
     "billing_interval": "Annual",
     "billing_basis": "Per Volume / Usage Metric",
     "minimum_seats": null,
-    "documented_limits": "1,500 verified lead credits/mo; billed annually at $451.20/yr",
+    "documented_limits": "1,500-2,000 credits/mo billed yearly ($37.60/mo base); unused credits expire after 1 year on annual billing",
     "annual_commitment": true,
     "tax_treatment": "Unknown",
     "pricing_status": "Publicly listed",
     "pricing_source": "https://instantly.ai/pricing",
-    "verification_date": "2026-11-12"
+    "verification_date": "2026-12-15"
   },
   {
     "pricing_id": "prc_instantly_leads_supersonic_monthly",
@@ -360,28 +360,28 @@
     "billing_interval": "Monthly",
     "billing_basis": "Per Volume / Usage Metric",
     "minimum_seats": null,
-    "documented_limits": "5,000 verified lead credits/month, advanced filters, waterfall email verification",
+    "documented_limits": "5,000-7,500 credits/mo ($97-$147/mo in pricing.md), 450M+ B2B Leads database, waterfall enrichment",
     "annual_commitment": false,
     "tax_treatment": "Unknown",
     "pricing_status": "Publicly listed",
     "pricing_source": "https://instantly.ai/pricing",
-    "verification_date": "2026-11-12"
+    "verification_date": "2026-12-15"
   },
   {
     "pricing_id": "prc_instantly_leads_supersonic_annual",
     "product_id": "prod_instantly",
     "plan_name": "Supersonic Credits (Annual)",
-    "listed_price": 77.6,
+    "listed_price": 87.3,
     "currency": "USD",
     "billing_interval": "Annual",
     "billing_basis": "Per Volume / Usage Metric",
     "minimum_seats": null,
-    "documented_limits": "5,000 verified lead credits/mo; billed annually at $931.20/yr",
+    "documented_limits": "5,000-7,500 credits/mo billed yearly ($87.30/mo base); unused credits expire after 1 year on annual billing",
     "annual_commitment": true,
     "tax_treatment": "Unknown",
     "pricing_status": "Publicly listed",
     "pricing_source": "https://instantly.ai/pricing",
-    "verification_date": "2026-11-12"
+    "verification_date": "2026-12-15"
   },
   {
     "pricing_id": "prc_instantly_leads_hyper_monthly",
@@ -392,28 +392,28 @@
     "billing_interval": "Monthly",
     "billing_basis": "Per Volume / Usage Metric",
     "minimum_seats": null,
-    "documented_limits": "10,000 verified lead credits/month, advanced filters, waterfall email verification",
+    "documented_limits": "From $197/mo for 10,000-200,000 credits/mo, advanced lead quality filters, waterfall enrichment",
     "annual_commitment": false,
     "tax_treatment": "Unknown",
     "pricing_status": "Publicly listed",
     "pricing_source": "https://instantly.ai/pricing",
-    "verification_date": "2026-11-12"
+    "verification_date": "2026-12-15"
   },
   {
     "pricing_id": "prc_instantly_leads_hyper_annual",
     "product_id": "prod_instantly",
     "plan_name": "Hyper Credits (Annual)",
-    "listed_price": 157.6,
+    "listed_price": 177.3,
     "currency": "USD",
     "billing_interval": "Annual",
     "billing_basis": "Per Volume / Usage Metric",
     "minimum_seats": null,
-    "documented_limits": "10,000 verified lead credits/mo; billed annually at $1,891.20/yr",
+    "documented_limits": "From $177.30/mo billed yearly for 10,000-200,000 credits/mo; unused credits expire after 1 year on annual billing",
     "annual_commitment": true,
     "tax_treatment": "Unknown",
     "pricing_status": "Publicly listed",
     "pricing_source": "https://instantly.ai/pricing",
-    "verification_date": "2026-11-12"
+    "verification_date": "2026-12-15"
   },
   {
     "pricing_id": "prc_instantly_leads_enterprise",
@@ -424,12 +424,12 @@
     "billing_interval": "Annual",
     "billing_basis": "Custom",
     "minimum_seats": null,
-    "documented_limits": "Custom bulk verified lead volume, dedicated account manager",
+    "documented_limits": "200,000+ credits/mo custom volume data licensing, dedicated account manager",
     "annual_commitment": true,
     "tax_treatment": "Unknown",
     "pricing_status": "Custom / quote-based",
     "pricing_source": "https://instantly.ai/pricing",
-    "verification_date": "2026-11-12"
+    "verification_date": "2026-12-15"
   },
   {
     "pricing_id": "prc_pabbly_free",
