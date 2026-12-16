@@ -153,3 +153,36 @@ On **13 December 2026**, the Product Owner granted formal Beta RC release approv
   - External counsel engagement (Stage 3), Stage 2 external routing, or vendor/rights-holder outreach (Stage 4).
   - User accounts, payments, or third-party tracking/analytics/non-essential cookies.
   - Modifying production Vercel configuration or Deployment Protection settings.
+
+---
+
+## D-023: Adopt Independent Factual Publishing Policy (Option B)
+**Date:** 16 December 2026 | **Status:** Approved (Policy Direction Only — Governance Pipeline Alignment Pending)
+
+On **16 December 2026**, the Product Owner approved **Option B (Independent Factual Publishing)** as the canonical publication policy direction for GeekyGadgets Intelligence:
+
+- **Core Policy Principle:** GeekyGadgets Intelligence may publish **original factual summaries, independently written analysis, factual product comparisons, source attribution, and links to publicly accessible sources**.
+- **Distinction Between Independent Factual Reporting and Republication of Restricted Material:**
+  - *Independent factual reporting* (authoring original descriptions and comparative analysis in GeekyGadgets' own words, recording publicly observable factual attributes such as pricing figures, documented API status, and India billing/GST facts, and linking back to identifiable public vendor sources with verification dates) is distinct from *republishing vendor-owned or restricted material*.
+  - GeekyGadgets **must not** copy, scrape, or republish vendor marketing copy, proprietary prose, images, logos, screenshots, promotional assets, or other restricted source material without specific permission or another documented legal basis.
+- **Mandatory Publication Rules Under Option B:**
+  1. Publish only original product descriptions and independently written analysis under the adopted policy.
+  2. Base all factual claims on identifiable, reviewed primary sources (`fact_evidence` / `evidence_sources`).
+  3. Provide source attribution, publicly accessible source links, and verification dates.
+  4. Never copy vendor marketing text or proprietary promotional assets.
+  5. Never reproduce vendor logos, images, screenshots, or other protected assets without specific appropriate permission.
+  6. Label `Vendor-claimed`, unverified, and `unknown` information accurately (`no hidden uncertainty`).
+  7. Never invent or fabricate pricing, integrations, India availability, GST treatment, security claims, certifications, or SLAs.
+  8. Maintain an active public correction and removal request pathway (`mailto:logicalnerds@aol.com` and `/corrections`).
+  9. Escalate substantiated rights or factual complaints for review and temporarily hide/withhold disputed material when appropriate.
+  10. Continue to require specific permission for restricted material (including protected vendor content, proprietary directory datasets, and terms-restricted sources).
+- **Legal Risk & Ongoing Terms Review:** Adopting Option B sets editorial and product direction only; **it does not eliminate legal risk or replace applicable source terms and rights review.** Specific vendor terms, jurisdictional considerations, and edge-case restrictions remain subject to ongoing review and escalation under [`D-018`](./DECISIONS.md#d-018-wp-c3-defer-external-counsel-selection-and-engagement-at-prototype-stage).
+- **Prioritized Rollout Sequence:** Prioritize validating the Option B field-level publication workflow on the **first five product profiles** before authorizing publication for the remaining profiled candidates.
+- **Explicit Governance Boundaries (Unchanged by `D-023`):** Approval of Option B does **not** automatically:
+  - Change `docs/SOURCE_REGISTER.md` Dimension 6 classifications (`0 / 78` `Allowed`).
+  - Populate `src/config/catalogue_governance.json` (`clearances` remains `[]`).
+  - Authorize immediate publication of every field across the 20 profiled products.
+  - Authorize use of restricted source material or commercial republication of vendor-owned content.
+  - Remove `noindex, nofollow, nocache` from the Vercel-hosted beta.
+  - Authorize custom-domain (`geekygadgets.in`), DNS, or WordPress changes.
+- **Required Follow-up:** All five public catalogue datasets (`src/data/catalogue/*.json`) remain empty (`[]`) until the field-level governance system is updated through a separate reviewed code PR (see [`docs/INDEPENDENT_PUBLISHING_GOVERNANCE_PROPOSAL.md`](INDEPENDENT_PUBLISHING_GOVERNANCE_PROPOSAL.md)) without bypassing existing security and provenance gates.
