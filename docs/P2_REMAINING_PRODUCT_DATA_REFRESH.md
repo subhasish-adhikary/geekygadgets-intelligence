@@ -159,23 +159,28 @@ Every refreshed source and factual claim for these five products was verified li
 
 ---
 
-## 6. Files Changed in This Refresh
+## 6. Files Changed in This Refresh (`53` Total Across Branch Commits)
 
-- **Research Generators & Normalized Datasets (`data/research/batch-{1,2,3,5}/`):**
-  - `scripts/generate_batch_1_research.js` + `data/research/batch-1/*.json` (`Instantly`)
-  - `scripts/generate_batch_2_research.js` + `data/research/batch-2/*.json` (`Apollo.io`, `Make`)
-  - `scripts/generate_batch_3_research.js`, `scripts/generate_batch_3_manifest.js` + `data/research/batch-3/*.json` + `docs/BATCH_3_EVIDENCE_AUDIT_MANIFEST.md` (`ZoomInfo`)
-  - `scripts/generate_batch_5_research.js`, `scripts/generate_batch_5_manifest.js` + `data/research/batch-5/*.json` + `docs/BATCH_5_EVIDENCE_AUDIT_MANIFEST.md` (`Amplitude`)
-- **Profile & Audit Manifest Documentation:**
+- **Research JSON Datasets (`25` files in `data/research/batch-{1,2,3,5}/`):**
+  - `data/research/batch-1/`: `vendors.json`, `products.json`, `pricing_plans.json`, `integrations.json`, `india_suitability.json`, `evidence_sources.json`, `fact_evidence.json` (`Instantly`).
+  - `data/research/batch-2/`: `vendors.json`, `pricing_plans.json`, `integrations.json`, `india_suitability.json`, `evidence_sources.json`, `fact_evidence.json` (`Apollo.io`, `Make`).
+  - `data/research/batch-3/`: `vendors.json`, `products.json`, `pricing_plans.json`, `integrations.json`, `india_suitability.json`, `evidence_sources.json`, `fact_evidence.json` (`ZoomInfo`).
+  - `data/research/batch-5/`: `vendors.json`, `pricing_plans.json`, `integrations.json`, `india_suitability.json`, `evidence_sources.json`, `fact_evidence.json` (`Amplitude`).
+- **Documentation & Audit Manifests (`9` files):**
+  - `docs/P2_REMAINING_PRODUCT_DATA_REFRESH.md` (this report + Source-Register Change Proposal)
+  - `docs/PROJECT_STATUS.md` and `docs/ROADMAP.md`
   - `docs/BATCH_2_EVIDENCE_AUDIT_MANIFEST.md`
+  - `docs/BATCH_3_EVIDENCE_AUDIT_MANIFEST.md`
+  - `docs/BATCH_5_EVIDENCE_AUDIT_MANIFEST.md`
   - `docs/PHASE_1_2_3_BATCH_2_MANUAL_PRODUCT_PROFILES.md`
   - `docs/PHASE_2_BATCH_3_MANUAL_PRODUCT_PROFILES.md`
   - `docs/PHASE_2_BATCH_5_MANUAL_PRODUCT_PROFILES.md`
-  - `docs/P2_REMAINING_PRODUCT_DATA_REFRESH.md` (this report + Source-Register Change Proposal)
-  - `docs/PROJECT_STATUS.md` and `docs/ROADMAP.md`
-- **Validators & Tests:**
-  - `scripts/validate_batch_1_research.js`, `scripts/test_research_validation.js`
-  - `scripts/validate_batch_2_research.js`, `scripts/test_batch_2_validation.js`
-  - `scripts/validate_batch_3_research.js`, `scripts/test_batch_3_validation.js`
+- **Generator, Manifest, Validator & Regression Scripts (`12` files):**
+  - `scripts/generate_batch_1_research.js`, `scripts/generate_batch_2_research.js`, `scripts/generate_batch_3_research.js`, `scripts/generate_batch_5_research.js`
+  - `scripts/generate_batch_3_manifest.js`, `scripts/generate_batch_5_manifest.js`
+  - `scripts/validate_batch_1_research.js`, `scripts/validate_batch_2_research.js`, `scripts/validate_batch_3_research.js`
+  - `scripts/test_research_validation.js`, `scripts/test_batch_2_validation.js`, `scripts/test_batch_3_validation.js`
+- **Vitest Suites & CI Timeout Reliability Repair (`7` files: `5` corpus test files + `2` Vitest stability files):**
   - `src/lib/__tests__/p2-data-refresh.test.ts` (new P2 verification suite)
-  - Updated corpus assertions in `src/lib/__tests__/normalization.test.ts`, `src/lib/__tests__/research-validation.test.ts`, `src/lib/__tests__/batch-2-validation.test.ts`, and `src/lib/__tests__/p1-corpus-hygiene.test.ts`.
+  - `src/lib/__tests__/normalization.test.ts`, `src/lib/__tests__/research-validation.test.ts`, `src/lib/__tests__/batch-2-validation.test.ts`, and `src/lib/__tests__/p1-corpus-hygiene.test.ts` (updated corpus metrics/assertions)
+  - `vitest.config.mts` (cap `maxWorkers` at `min(4, hostParallelism)` to prevent 2-vCPU CI oversubscription) and `src/components/stack-builder/__tests__/stack-builder-workspace.test.tsx` (scope Test 6 advanced-panel queries with `within()` and add `15000ms` full-integration timeout matching Test 2 after CI run `#318` timed out at `5122ms`).
