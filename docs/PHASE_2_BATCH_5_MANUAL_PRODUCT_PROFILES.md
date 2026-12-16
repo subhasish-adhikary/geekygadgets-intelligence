@@ -294,8 +294,8 @@ All seven products were evaluated across eight operational dimensions:
 
 - **Total Tracked Claims:** 143
 - **Verified Against Source:** 112 (all 112 High confidence)
-- **Partially Supported:** 9 (all 9 Medium confidence)
-- **Unable to Verify:** 22 (all 22 Unknown confidence)
+- **Partially Supported:** 8 (all 8 Medium confidence)
+- **Unable to Verify:** 23 (all 23 Unknown confidence)
 - **Unsupported Claims:** 0 (zero unevidenced or fabricated claims retained)
 - **Evidence Formatting:** 20 Verbatim excerpts (14.0%), 123 Source-grounded paraphrases (86.0%).
 - **Section Anchoring:** 100% of fact evidence claims carry granular, claim-specific `source_section` anchors (34 precise source anchors to discrete subsections/headings, 18 structured page-level fallbacks for flat single-page sources).

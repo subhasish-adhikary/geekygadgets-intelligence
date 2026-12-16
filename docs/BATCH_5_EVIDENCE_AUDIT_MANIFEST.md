@@ -17,14 +17,14 @@ Lemlist and ActiveCampaign remain conditional pending Steering Committee review 
 
 ### Status Distribution:
 - **Verified against source:** 112 claims (112 High confidence, 0 Medium confidence)
-- **Partially supported:** 9 claims (0 High confidence, 9 Medium confidence)
+- **Partially supported:** 8 claims (0 High confidence, 8 Medium confidence)
 - **Unsupported (Removed from Active Dataset):** 0 claims
-- **Unable to verify:** 22 claims (22 Unknown confidence)
+- **Unable to verify:** 23 claims (23 Unknown confidence)
 - **Total Ledger Tracked:** 143 claims (143 active in `data/research/batch-5/fact_evidence.json`, 0 removed)
 
 ### Evidence Type Distribution:
 - **Verbatim:** 20 claims (all 20 active, Verified against source: 20, Partially supported: 0)
-- **Source-grounded paraphrase:** 123 claims (all 123 active, Verified against source: 92, Partially supported: 9, Unable to verify: 22)
+- **Source-grounded paraphrase:** 123 claims (all 123 active, Verified against source: 92, Partially supported: 8, Unable to verify: 23)
 
 ### Source Section Anchoring & Granularity:
 - **Precise Subsection & Structural Anchors:** 125 claims (audited against discrete headings, tables, or legal clauses)
@@ -69,7 +69,7 @@ Lemlist and ActiveCampaign remain conditional pending Steering Committee review 
 | `evd_batch5_amplitude_suit_data_res` | IndiaSuitability | `prod_amplitude` | https://www.amplitude.com/docs/data/privacy-and-consent-implementation/additional-considerations | Privacy & Consent Implementation > Data Centers (US and EU) | Verbatim | Verified against source | High | Regional operational dimension verified against vendor terms, support documentation, and cloud infrastructure disclosures. |
 | `evd_batch5_amplitude_suit_entity` | IndiaSuitability | `prod_amplitude` | https://amplitude.com/terms | Terms of Service (Effective July 21, 2026) > Parties & Governing Law | Source-grounded paraphrase | Verified against source | High | Regional operational dimension verified against vendor terms, support documentation, and cloud infrastructure disclosures. |
 | `evd_batch5_amplitude_suit_gst` | IndiaSuitability | `prod_amplitude` | https://amplitude.com/pricing | Not disclosed in reviewed public pricing or terms page; vendor confirmation required. | Source-grounded paraphrase | Unable to verify | Unknown | Regional operational dimension unconfirmed on reviewed official public pages; recorded as Unknown. |
-| `evd_batch5_amplitude_suit_inr` | IndiaSuitability | `prod_amplitude` | https://amplitude.com/pricing | Public pricing page > listed prices; India-specific billing method not stated. | Source-grounded paraphrase | Partially supported | Medium | Regional operational dimension directionally supported by global enterprise documentation; specific India coverage is partially supported. |
+| `evd_batch5_amplitude_suit_inr` | IndiaSuitability | `prod_amplitude` | https://amplitude.com/pricing | Public pricing page > listed prices; India-specific billing method not stated. | Source-grounded paraphrase | Unable to verify | Unknown | Regional operational dimension unconfirmed on reviewed official public pages; recorded as Unknown. |
 | `evd_batch5_amplitude_suit_local_avail` | IndiaSuitability | `prod_amplitude` | https://amplitude.com/terms | Terms of Service > Parties and Venue | Source-grounded paraphrase | Verified against source | High | Regional operational dimension verified against vendor terms, support documentation, and cloud infrastructure disclosures. |
 | `evd_batch5_amplitude_suit_sup_hrs` | IndiaSuitability | `prod_amplitude` | https://amplitude.com/pricing | Not disclosed on the cited public page; vendor confirmation required. | Source-grounded paraphrase | Unable to verify | Unknown | Regional operational dimension unconfirmed on reviewed official public pages; recorded as Unknown. |
 | `evd_batch5_amplitude_suit_sup_reg` | IndiaSuitability | `prod_amplitude` | https://amplitude.com/terms | Not disclosed on the cited public page; vendor confirmation required. | Source-grounded paraphrase | Unable to verify | Unknown | Regional operational dimension unconfirmed on reviewed official public pages; recorded as Unknown. |
@@ -217,12 +217,12 @@ Lemlist and ActiveCampaign remain conditional pending Steering Committee review 
 | Active Evidence Claims | 143 | 143 | 0 |
 | Removed / Unsupported Claims | 0 | 0 | 0 |
 | Verified Against Source | 112 | 112 | 0 |
-| Partially Supported | 9 | 9 | 0 |
-| Unable to Verify | 22 | 22 | 0 |
+| Partially Supported | 8 | 8 | 0 |
+| Unable to Verify | 23 | 23 | 0 |
 | High Confidence Claims | 112 | 112 | 0 |
-| Medium Confidence Claims | 9 | 9 | 0 |
+| Medium Confidence Claims | 8 | 8 | 0 |
 | Low Confidence Claims | 0 | 0 | 0 |
-| Unknown Confidence Claims | 22 | 22 | 0 |
+| Unknown Confidence Claims | 23 | 23 | 0 |
 | Verbatim Excerpts | 20 | 20 | 0 |
 | Source-Grounded Paraphrases | 123 | 123 | 0 |
 | Precise Subsection Citations | 125 | 125 | 0 |

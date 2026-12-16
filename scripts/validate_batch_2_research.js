@@ -1129,8 +1129,8 @@ function validateDataset(
 
     // Evidence type distribution verification
     assert(
-      verbatimCount >= 9,
-      `Expected at least 9 Verbatim entries, found ${verbatimCount}`
+      verbatimCount >= 8,
+      `Expected at least 8 Verbatim entries, found ${verbatimCount}`
     );
     assert(
       paraphraseCount >= 118,

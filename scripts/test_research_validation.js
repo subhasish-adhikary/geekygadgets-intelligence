@@ -359,12 +359,13 @@ try {
     /missing or invalid reviewer_status/i
   );
 
-  // Scenario 24: Unknown trigger_model in Batch 1 integration
+  // Scenario 24: Unknown trigger_model in Verified Batch 1 integration
   runNegativeTest(
     24,
-    'Unknown trigger_model in Batch 1 integration',
+    'Unknown trigger_model in Verified Batch 1 integration',
     (data) => {
-      data['integrations.json'][0].trigger_model = 'Unknown';
+      const verifiedIntg = data['integrations.json'].find(i => i.verification_status === 'Verified');
+      verifiedIntg.trigger_model = 'Unknown';
     },
     /must define a concrete non-Unknown trigger_model/i
   );

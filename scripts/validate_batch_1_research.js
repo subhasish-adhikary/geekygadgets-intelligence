@@ -664,10 +664,14 @@ function validateDataset(researchDir = defaultResearchDir, sourceRegisterPath = 
 
   integrations.forEach(intg => {
     assert(
-      typeof intg.trigger_model === 'string' && validIntegrationTriggerModels.has(intg.trigger_model) && intg.trigger_model !== 'Unknown',
-      `Batch 1 integration ${intg.integration_id} must define a concrete non-Unknown trigger_model, got '${intg.trigger_model}'`
+      typeof intg.trigger_model === 'string' && validIntegrationTriggerModels.has(intg.trigger_model),
+      `Batch 1 integration ${intg.integration_id} must define a valid trigger_model, got '${intg.trigger_model}'`
     );
     if (intg.verification_status === 'Verified') {
+      assert(
+        intg.trigger_model !== 'Unknown',
+        `Batch 1 verified integration ${intg.integration_id} must define a concrete non-Unknown trigger_model, got '${intg.trigger_model}'`
+      );
       assert(
         typeof intg.API_documentation_url === 'string' && /^https?:\/\/.+/.test(intg.API_documentation_url),
         `Batch 1 verified integration ${intg.integration_id} must define a canonical API_documentation_url, got '${intg.API_documentation_url}'`

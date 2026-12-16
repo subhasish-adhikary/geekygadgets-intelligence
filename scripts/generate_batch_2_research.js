@@ -1977,7 +1977,6 @@ const VERBATIM_IDS = new Set([
   'evd_batch2_apollo_int_zapier',
   'evd_batch2_apollo_basic_monthly',
   'evd_batch2_make_plan_5k_monthly',
-  'evd_batch2_make_ind_residency',
   'evd_batch2_smartlead_ind_hours',
   'evd_batch2_customerio_ind_inr',
   'evd_batch2_customerio_ind_hours'
@@ -2293,7 +2292,8 @@ pricingPlans.forEach(plan => {
   const sym = plan.currency === 'INR' ? '₹' : '$';
   let claimValue;
 
-  const taxNote = plan.tax_treatment === 'Tax Exclusive' ? ' Prices exclude any applicable taxes.' : '';
+  // Only Apollo.io USD tiers document the explicit "Prices exclude any applicable taxes" qualifier; avoid leaking Tax Exclusive note onto Zoho CRM USD claims.
+  const taxNote = plan.product_id === 'prod_apollo' && plan.tax_treatment === 'Tax Exclusive' ? ' Prices exclude any applicable taxes.' : '';
   if (plan.pricing_status === 'Publicly listed') {
     const gstNote = plan.tax_treatment === 'GST Documented / Added at Checkout' ? ' Applicable 18% GST added at checkout.' : '';
     claimValue = `${plan.plan_name} is listed at ${sym}${plan.listed_price.toFixed(2)} ${plan.currency} (${plan.billing_interval}).${gstNote}${taxNote}`;

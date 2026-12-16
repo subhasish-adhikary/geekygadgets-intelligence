@@ -9,14 +9,14 @@ import {
 describe('Research Normalizer & Schema Scope Verification', () => {
   const corpus = loadAllResearchData();
 
-  it('loads exactly 32 files and 995 records across 28 batch arrays and 4 pilot arrays', () => {
+  it('loads exactly 32 files and 996 records across 28 batch arrays and 4 pilot arrays', () => {
     expect(corpus.vendors).toHaveLength(20);
     expect(corpus.products).toHaveLength(20);
     expect(corpus.pricingPlans).toHaveLength(132);
     expect(corpus.integrations).toHaveLength(79);
     expect(corpus.indiaSuitability).toHaveLength(20);
     expect(corpus.evidenceSources).toHaveLength(187);
-    expect(corpus.factEvidence).toHaveLength(537);
+    expect(corpus.factEvidence).toHaveLength(538);
 
     const totalRecords =
       corpus.vendors.length +
@@ -27,7 +27,7 @@ describe('Research Normalizer & Schema Scope Verification', () => {
       corpus.evidenceSources.length +
       corpus.factEvidence.length;
 
-    expect(totalRecords).toBe(995);
+    expect(totalRecords).toBe(996);
   });
 
   it('normalizes Product API statuses to canonical enum without data loss', () => {
@@ -144,12 +144,12 @@ describe('Research Normalizer & Schema Scope Verification', () => {
     expect(verifiedCount + vendorClaimedCount + unverifiedCount).toBe(79);
   });
 
-  it('preserves canonical trigger_model values with concrete coverage on 76 verified/claimed integrations and Unknown on 3 Unverified ZoomInfo entries', () => {
+  it('preserves canonical trigger_model values with concrete coverage on 73 verified integrations and Unknown on 6 unverified/vendor-claimed entries', () => {
     const withTrigger = corpus.integrations.filter((int) => int.trigger_model !== null && int.trigger_model !== 'Unknown');
     const unknownTrigger = corpus.integrations.filter((int) => int.trigger_model === 'Unknown');
 
-    expect(withTrigger.length).toBe(76);
-    expect(unknownTrigger.length).toBe(3);
+    expect(withTrigger.length).toBe(73);
+    expect(unknownTrigger.length).toBe(6);
   });
 
   it('enforces 100% referential integrity across all loaded research entities', () => {
