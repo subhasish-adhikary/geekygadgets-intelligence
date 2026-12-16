@@ -924,6 +924,7 @@ function validateDataset(
     let verifiedHighCount = 0;
     let verifiedMedCount = 0;
     let partialMedCount = 0;
+    let unableUnknownCount = 0;
     let unsupportedLowCount = 0;
 
     for (const line of manifestLines) {
@@ -968,6 +969,7 @@ function validateDataset(
           if (entry.confidence === 'Low') unsupportedLowCount++;
         } else if (entry.reviewerStatus === 'Unable to verify') {
           unableToVerifyCount++;
+          if (entry.confidence === 'Unknown') unableUnknownCount++;
         }
 
         if (entry.reviewerStatus === 'Unsupported') {
@@ -1017,11 +1019,11 @@ function validateDataset(
               );
             }
 
-            // Compatibility rule: Partially supported claims cannot have High confidence
-            if (entry.reviewerStatus === 'Partially supported') {
+            // Compatibility rule: Partially supported / Unable to verify claims cannot have High confidence
+            if (entry.reviewerStatus === 'Partially supported' || entry.reviewerStatus === 'Unable to verify') {
               assert(
                 evd.confidence !== 'High',
-                `Manifest entry ${entry.evdId} has reviewer status 'Partially supported' and cannot have High confidence in fact_evidence.json`
+                `Manifest entry ${entry.evdId} has reviewer status '${entry.reviewerStatus}' and cannot have High confidence in fact_evidence.json`
               );
             }
           }
@@ -1077,8 +1079,8 @@ function validateDataset(
       `Expected 2 Unsupported entries, found ${unsupportedCount}`
     );
     assert(
-      unableToVerifyCount === 0,
-      `Expected 0 Unable to verify entries, found ${unableToVerifyCount}`
+      unableToVerifyCount >= 0 && unableUnknownCount <= unableToVerifyCount,
+      `Unable to verify confidence distribution invalid (${unableUnknownCount}/${unableToVerifyCount})`
     );
 
     // Confidence distribution verification

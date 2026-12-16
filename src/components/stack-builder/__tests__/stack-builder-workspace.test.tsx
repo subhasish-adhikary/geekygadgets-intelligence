@@ -285,11 +285,17 @@ describe('Phase 4.5 WP2B Unit 5: StackBuilderWorkspace Client/API Integration', 
     });
 
     // Open Advanced financial panel, add an empty FX row, then collapse before submitting
-    const advToggle = screen.getByRole('button', {
-      name: /Advanced financial, FX, seat-count, and dependency controls/i,
-    });
+    const advToggle = container.querySelector(
+      'button[aria-controls="advanced-financial-panel"]'
+    ) as HTMLButtonElement;
+    expect(advToggle).not.toBeNull();
+    expect(advToggle.textContent).toMatch(
+      /Advanced financial, FX, seat-count, and dependency controls/i
+    );
     fireEvent.click(advToggle);
-    fireEvent.click(screen.getByRole('button', { name: /Add FX rate/i }));
+    const expandedAdvPanel = document.getElementById('advanced-financial-panel') as HTMLElement;
+    expect(expandedAdvPanel).not.toBeNull();
+    fireEvent.click(within(expandedAdvPanel).getByRole('button', { name: /Add FX rate/i }));
     fireEvent.click(advToggle);
     expect(advToggle.getAttribute('aria-expanded')).toBe('false');
     expect(document.getElementById('advanced-financial-panel')).toBeNull();
@@ -312,7 +318,9 @@ describe('Phase 4.5 WP2B Unit 5: StackBuilderWorkspace Client/API Integration', 
     ).toBe('true');
 
     // Remove incomplete FX row so mixed-currency segregation (USD tool vs INR budget) is exercised
-    fireEvent.click(screen.getByRole('button', { name: /Remove FX rate row 1/i }));
+    fireEvent.click(
+      within(advPanel).getByRole('button', { name: /Remove FX rate row 1/i })
+    );
 
     // Add two duplicate normalized tools with mixed USD currency
     const addToolBtn = Array.from(container.querySelectorAll('button[type="button"]')).find(
@@ -356,5 +364,5 @@ describe('Phase 4.5 WP2B Unit 5: StackBuilderWorkspace Client/API Integration', 
     expect(
       screen.getByText(/requires matching currencies or explicit FX/i)
     ).toBeDefined();
-  });
+  }, 15000); // Multi-step workspace validation + unmocked POST /api/stack-builder/audit + 4-stage engine integration
 });

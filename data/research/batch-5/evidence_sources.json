@@ -5,7 +5,7 @@
     "source_category": "Official Vendor Info",
     "source_permission_status": "approved_manual_only",
     "exact_source_url": "https://amplitude.com/",
-    "accessed_on": "2026-11-15",
+    "accessed_on": "2026-12-15",
     "access_method": "manual_browser_review",
     "metadata_verification_method": "manual_browser_review",
     "research_use_permission": "allowed_manual_research",
@@ -19,13 +19,27 @@
     "source_category": "Official Vendor Info",
     "source_permission_status": "approved_manual_only",
     "exact_source_url": "https://www.amplitude.com/docs/apis",
-    "accessed_on": "2026-11-15",
+    "accessed_on": "2026-12-15",
     "access_method": "manual_browser_review",
     "metadata_verification_method": "manual_browser_review",
     "research_use_permission": "allowed_manual_research",
     "reuse_restriction": "internal_research_only_no_republication",
     "source_verification_status": "verified_canonical_url",
-    "notes": "Official Amplitude Developer Portal detailing HTTP event ingestion APIs, SDKs, and warehouse sync."
+    "notes": "Official Amplitude Developer Portal detailing HTTP V2 event ingestion API (100 req/s / 1,000 eps Free; 50,000 eps paid) and Export API (360 req/hr)."
+  },
+  {
+    "source_id": "src_batch5_amplitude_residency",
+    "hostname": "www.amplitude.com",
+    "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
+    "exact_source_url": "https://www.amplitude.com/docs/data/privacy-and-consent-implementation/additional-considerations",
+    "accessed_on": "2026-12-15",
+    "access_method": "manual_browser_review",
+    "metadata_verification_method": "manual_browser_review",
+    "research_use_permission": "allowed_manual_research",
+    "reuse_restriction": "internal_research_only_no_republication",
+    "source_verification_status": "verified_canonical_url",
+    "notes": "Amplitude official privacy & data residency docs specifying US and EU data center hosting options (HTTP 200)."
   },
   {
     "source_id": "src_batch5_amplitude_int_braze",
@@ -33,13 +47,13 @@
     "source_category": "Official Vendor Info",
     "source_permission_status": "approved_manual_only",
     "exact_source_url": "https://www.amplitude.com/docs/data/destination-catalog/braze-cohort-sync",
-    "accessed_on": "2026-11-16",
+    "accessed_on": "2026-12-15",
     "access_method": "manual_browser_review",
     "metadata_verification_method": "manual_browser_review",
     "research_use_permission": "allowed_manual_research",
     "reuse_restriction": "internal_research_only_no_republication",
     "source_verification_status": "verified_canonical_url",
-    "notes": "Amplitude official Braze cohort-sync guide."
+    "notes": "Amplitude official Braze cohort-sync guide (HTTP 200)."
   },
   {
     "source_id": "src_batch5_amplitude_int_segment",
@@ -47,13 +61,13 @@
     "source_category": "Official Vendor Info",
     "source_permission_status": "approved_manual_only",
     "exact_source_url": "https://www.amplitude.com/docs/data/destination-catalog/segment",
-    "accessed_on": "2026-11-16",
+    "accessed_on": "2026-12-15",
     "access_method": "manual_browser_review",
     "metadata_verification_method": "manual_browser_review",
     "research_use_permission": "allowed_manual_research",
     "reuse_restriction": "internal_research_only_no_republication",
     "source_verification_status": "verified_canonical_url",
-    "notes": "Amplitude official Segment cohort destination guide."
+    "notes": "Amplitude official Segment cohort destination guide (HTTP 200)."
   },
   {
     "source_id": "src_batch5_amplitude_int_snowflake",
@@ -61,13 +75,13 @@
     "source_category": "Official Vendor Info",
     "source_permission_status": "approved_manual_only",
     "exact_source_url": "https://www.amplitude.com/docs/data/destination-catalog/snowflake",
-    "accessed_on": "2026-11-16",
+    "accessed_on": "2026-12-15",
     "access_method": "manual_browser_review",
     "metadata_verification_method": "manual_browser_review",
     "research_use_permission": "allowed_manual_research",
     "reuse_restriction": "internal_research_only_no_republication",
     "source_verification_status": "verified_canonical_url",
-    "notes": "Amplitude official Snowflake export and recurring-sync guide."
+    "notes": "Amplitude official Snowflake export and recurring-sync guide (HTTP 200)."
   },
   {
     "source_id": "src_batch5_amplitude_pricing",
@@ -75,13 +89,13 @@
     "source_category": "Official Vendor Info",
     "source_permission_status": "approved_manual_only",
     "exact_source_url": "https://amplitude.com/pricing",
-    "accessed_on": "2026-11-15",
+    "accessed_on": "2026-12-15",
     "access_method": "manual_browser_review",
     "metadata_verification_method": "manual_browser_review",
     "research_use_permission": "allowed_manual_research",
     "reuse_restriction": "internal_research_only_no_republication",
     "source_verification_status": "verified_canonical_url",
-    "notes": "Official Amplitude pricing page detailing Starter free tier, Plus self-serve, and custom Growth/Enterprise."
+    "notes": "Official Amplitude pricing page detailing Free (2M EV), Plus Event Volume calculator (2M-70M EV, $0-$4,692/$5,865), Custom Growth/Enterprise, and Startup 1-yr free Growth offer."
   },
   {
     "source_id": "src_batch5_amplitude_terms",
@@ -89,13 +103,13 @@
     "source_category": "Official Vendor Info",
     "source_permission_status": "approved_manual_only",
     "exact_source_url": "https://amplitude.com/terms",
-    "accessed_on": "2026-11-15",
+    "accessed_on": "2026-12-15",
     "access_method": "manual_browser_review",
     "metadata_verification_method": "manual_browser_review",
     "research_use_permission": "allowed_manual_research",
     "reuse_restriction": "internal_research_only_no_republication",
     "source_verification_status": "verified_canonical_url",
-    "notes": "Official Amplitude Terms of Service establishing NASDAQ: AMPL corporate identity and data terms."
+    "notes": "Official Amplitude Terms of Service (Effective July 21, 2026) naming Amplitude, Inc. (San Francisco, CA) and California governing law."
   },
   {
     "source_id": "src_batch5_june_corp",

@@ -667,10 +667,17 @@ function validateDataset(researchDir = defaultResearchDir, sourceRegisterPath = 
       typeof intg.trigger_model === 'string' && validIntegrationTriggerModels.has(intg.trigger_model) && intg.trigger_model !== 'Unknown',
       `Batch 1 integration ${intg.integration_id} must define a concrete non-Unknown trigger_model, got '${intg.trigger_model}'`
     );
-    assert(
-      typeof intg.API_documentation_url === 'string' && /^https?:\/\/.+/.test(intg.API_documentation_url),
-      `Batch 1 verified integration ${intg.integration_id} must define a canonical API_documentation_url, got '${intg.API_documentation_url}'`
-    );
+    if (intg.verification_status === 'Verified') {
+      assert(
+        typeof intg.API_documentation_url === 'string' && /^https?:\/\/.+/.test(intg.API_documentation_url),
+        `Batch 1 verified integration ${intg.integration_id} must define a canonical API_documentation_url, got '${intg.API_documentation_url}'`
+      );
+    } else if (intg.API_documentation_url !== null) {
+      assert(
+        typeof intg.API_documentation_url === 'string' && /^https?:\/\/.+/.test(intg.API_documentation_url),
+        `Batch 1 non-verified integration ${intg.integration_id} must define a valid URL or null API_documentation_url, got '${intg.API_documentation_url}'`
+      );
+    }
   });
 
   factEvidence.forEach(evd => {

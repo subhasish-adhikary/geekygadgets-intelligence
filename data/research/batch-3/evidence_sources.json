@@ -159,13 +159,13 @@
     "source_category": "Official Vendor Info",
     "source_permission_status": "approved_manual_only",
     "exact_source_url": "https://www.zoominfo.com/",
-    "accessed_on": "2026-11-15",
+    "accessed_on": "2026-12-15",
     "access_method": "manual_browser_review",
     "metadata_verification_method": "manual_browser_review",
     "research_use_permission": "allowed_manual_research",
     "reuse_restriction": "internal_research_only_no_republication",
     "source_verification_status": "verified_canonical_url",
-    "notes": "Official ZoomInfo corporate homepage and B2B data platform overview."
+    "notes": "Official ZoomInfo homepage positioning GTM One, GTM AI, GTM context graph, GTM.ai, and TalentAutopilot (© 2026 ZoomInfo Technologies LLC)."
   },
   {
     "source_id": "src_batch3_zoominfo_pricing",
@@ -173,13 +173,13 @@
     "source_category": "Official Vendor Info",
     "source_permission_status": "approved_manual_only",
     "exact_source_url": "https://www.zoominfo.com/pricing",
-    "accessed_on": "2026-11-15",
+    "accessed_on": "2026-12-15",
     "access_method": "manual_browser_review",
     "metadata_verification_method": "manual_browser_review",
     "research_use_permission": "allowed_manual_research",
     "reuse_restriction": "internal_research_only_no_republication",
     "source_verification_status": "verified_canonical_url",
-    "notes": "Official ZoomInfo pricing page outlining quote-based packages for SalesOS, MarketingOS, and TalentOS."
+    "notes": "Official ZoomInfo pricing page (\"ZoomInfo Pricing: Packages Start From $3K\") detailing GTM One Starter ($3K/yr), Pro ($10K/yr), Enterprise (Talk to sales), unlimited users, and free-trial CTA."
   },
   {
     "source_id": "src_batch3_zoominfo_api",
@@ -187,26 +187,40 @@
     "source_category": "Official Vendor Info",
     "source_permission_status": "approved_manual_only",
     "exact_source_url": "https://api-docs.zoominfo.com/",
-    "accessed_on": "2026-11-15",
+    "accessed_on": "2026-12-15",
     "access_method": "manual_browser_review",
     "metadata_verification_method": "manual_browser_review",
     "research_use_permission": "allowed_manual_research",
     "reuse_restriction": "internal_research_only_no_republication",
     "source_verification_status": "verified_canonical_url",
-    "notes": "Official ZoomInfo Enterprise API documentation detailing OAuth 2.0 Client Credentials, endpoints, and integration specifications."
+    "notes": "Legacy ZoomInfo API portal explicitly bannered in deprecation toward docs.zoominfo.com (redirects 200 to unregistered docs.gtm.ai/docs/overview)."
   },
   {
     "source_id": "src_batch3_zoominfo_terms",
     "hostname": "www.zoominfo.com",
     "source_category": "Official Vendor Info",
     "source_permission_status": "approved_manual_only",
-    "exact_source_url": "https://www.zoominfo.com/about-zoominfo/terms-of-service",
-    "accessed_on": "2026-11-15",
+    "exact_source_url": "https://www.zoominfo.com/legal/ltc",
+    "accessed_on": "2026-12-15",
     "access_method": "manual_browser_review",
     "metadata_verification_method": "manual_browser_review",
     "research_use_permission": "allowed_manual_research",
     "reuse_restriction": "internal_research_only_no_republication",
     "source_verification_status": "verified_canonical_url",
-    "notes": "Official ZoomInfo Terms of Service governing corporate entities, enterprise contracts, and database restrictions."
+    "notes": "ZoomInfo License Terms and Conditions (Version: May 1, 2025; replaces 404 /about-zoominfo/terms-of-service) detailing ZoomInfo Technologies LLC (WA law), ZoomInfo UK Ltd., and USD currency clauses."
+  },
+  {
+    "source_id": "src_batch3_zoominfo_web_terms",
+    "hostname": "www.zoominfo.com",
+    "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
+    "exact_source_url": "https://www.zoominfo.com/legal/terms-of-use",
+    "accessed_on": "2026-12-15",
+    "access_method": "manual_browser_review",
+    "metadata_verification_method": "manual_browser_review",
+    "research_use_permission": "allowed_manual_research",
+    "reuse_restriction": "internal_research_only_no_republication",
+    "source_verification_status": "verified_canonical_url",
+    "notes": "ZoomInfo Website Terms of Use (Revised: April 29, 2026) confirming Vancouver, WA headquarters, Washington governing law, and scraping prohibitions."
   }
 ]

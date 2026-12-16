@@ -628,10 +628,10 @@ try {
     42,
     'Manifest Section 1 summary count mismatch',
     null,
-    /Manifest Section 1 states 124 Verified against source, but table has 123/i,
+    /Manifest Section 1 states 113 Verified against source, but table has 112/i,
     (raw) => raw.replace(
-      '- **Verified against source:** 123 claims',
-      '- **Verified against source:** 124 claims'
+      '- **Verified against source:** 112 claims',
+      '- **Verified against source:** 113 claims'
     )
   );
 
@@ -685,11 +685,11 @@ try {
     47,
     'Research report status totals mismatch',
     null,
-    /Research report states 124 Verified against source, expected 123/i,
+    /Research report states 113 Verified against source, expected 112/i,
     null,
     (raw) => raw.replace(
-      '123 `Verified against source`',
-      '124 `Verified against source`'
+      '112 `Verified against source`',
+      '113 `Verified against source`'
     )
   );
 
@@ -699,7 +699,7 @@ try {
     'Verified against source + Verbatim accepted',
     null,
     (raw) => {
-      assert(raw.includes('| `evd_batch2_make_int_webhooks` | Integration | `int_make_webhooks` | https://apps.make.com/webhooks | Make Apps - Webhooks Instant Triggers and Responses | Verbatim | Verified against source | High |'));
+      assert(raw.includes('| `evd_batch2_apollo_int_zapier` | Integration | `int_apollo_zapier` | https://zapier.com/apps/apollo/integrations | Zapier App Directory - ApolloCLIAPI Integrations | Verbatim | Verified against source | High |'));
       return raw;
     }
   );

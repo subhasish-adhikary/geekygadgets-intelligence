@@ -2,7 +2,7 @@
 
 **Document:** `docs/BATCH_3_EVIDENCE_AUDIT_MANIFEST.md`  
 **Milestone:** Phase 2 (Batch 3 Manual Product Profiling: CRM & Prospecting)  
-**Audit Date:** 15 November 2026  
+**Audit Date:** 15 November 2026 (Updated 15 December 2026 — P2 Data Refresh)
 **Auditor:** Independent Research & Evidence Integrity Review  
 **Governing Standard:** [`docs/RESEARCH_DATA_DICTIONARY.md`](./RESEARCH_DATA_DICTIONARY.md) & [`docs/SOURCE_REGISTER.md`](./SOURCE_REGISTER.md) v1.4.1  
 **Dataset Reference:** `data/research/batch-3/`
@@ -14,19 +14,20 @@
 Every claim-level evidence item in the Phase 2 Batch 3 active research cohort (HubSpot CRM, Pipedrive, ZoomInfo) has been audited against its exact source URL, page section, and source excerpt. Hunter.io, LeadSquared, and Lusha remain under administrative factual-storage hold (0 active research records).
 
 ### Status Distribution:
-- **Verified against source:** 70 claims (70 High confidence, 0 Medium confidence)
-- **Partially supported:** 1 claims (0 High confidence, 1 Medium confidence)
+- **Verified against source:** 60 claims (60 High confidence, 0 Medium confidence)
+- **Partially supported:** 3 claims (0 High confidence, 3 Medium confidence)
 - **Unsupported (Removed from Active Dataset):** 0 claims
-- **Unable to verify:** 0 claims
+- **Unable to verify:** 8 claims
 - **Total Ledger Tracked:** 71 claims (71 active in `data/research/batch-3/fact_evidence.json`, 0 removed)
 
 ### Evidence Type Distribution:
-- **Verbatim:** 15 claims (all 15 active, Verified against source: 15, Partially supported: 0)
-- **Source-grounded paraphrase:** 56 claims (all 56 active, Verified against source: 55, Partially supported: 1)
+- **Verbatim:** 16 claims (all 16 active, Verified against source: 16, Partially supported: 0)
+- **Source-grounded paraphrase:** 55 claims (all 55 active, Verified against source: 44, Partially supported: 3)
 
 ### Integration Audit Findings:
-- **Retained & Verified (15 records):** Supported by first-party developer documentation, setup guides, or native product configuration.
-- **Retained as Vendor-claimed (0 records):** Supported by directory listings or marketing overviews; data flow direction calibrated to `Scenario-dependent` and confidence calibrated to `Medium`.
+- **Retained & Verified (10 records):** Supported by first-party developer documentation, setup guides, or native product configuration.
+- **Retained as Vendor-claimed (2 records):** Supported only by high-level pricing/product claims (`Salesforce`, `HubSpot CRM` on ZoomInfo) with dedicated connector setup documentation unverified on registered hosts.
+- **Unverified / Compatibility Unknown (3 records):** `Marketo`, `Microsoft Dynamics 365`, and `Slack` on ZoomInfo could not be verified on legacy `api-docs.zoominfo.com` or `www.zoominfo.com/pricing` (`verification_status: 'Unverified'`).
 - **Removed (0 records):** Zero unsupported integrations retained.
 
 ### Source Hostname Distribution:
@@ -36,8 +37,8 @@ Every claim-level evidence item in the Phase 2 Batch 3 active research cohort (H
 - `zapier.com`: 2 claims
 - `www.pipedrive.com`: 20 claims
 - `developers.pipedrive.com`: 5 claims
-- `www.zoominfo.com`: 15 claims
-- `api-docs.zoominfo.com`: 6 claims
+- `www.zoominfo.com`: 17 claims
+- `api-docs.zoominfo.com`: 4 claims
 
 ---
 
@@ -95,27 +96,27 @@ Every claim-level evidence item in the Phase 2 Batch 3 active research cohort (H
 | `evd_batch3_pipedrive_suit_data_cov` | IndiaSuitability | `prod_pipedrive` | https://www.pipedrive.com/ | Regional Terms, Support & Infrastructure | Source-grounded paraphrase | Verified against source | High | Regional operational dimension verified against vendor terms, support documentation, and cloud infrastructure disclosures. |
 | `evd_batch3_pipedrive_suit_data_res` | IndiaSuitability | `prod_pipedrive` | https://www.pipedrive.com/en/terms-of-service | Regional Terms, Support & Infrastructure | Source-grounded paraphrase | Verified against source | High | Regional operational dimension verified against vendor terms, support documentation, and cloud infrastructure disclosures. |
 | `evd_batch3_pipedrive_suit_local_avail` | IndiaSuitability | `prod_pipedrive` | https://www.pipedrive.com/en/terms-of-service | Regional Terms, Support & Infrastructure | Source-grounded paraphrase | Verified against source | High | Regional operational dimension verified against vendor terms, support documentation, and cloud infrastructure disclosures. |
-| `evd_batch3_zoominfo_vendor_corp` | Vendor | `ven_zoominfo` | https://www.zoominfo.com/about-zoominfo/terms-of-service | Corporate & Legal Disclosures | Verbatim | Verified against source | High | Corporate entity identity, legal jurisdiction, and corporate structure verified via official terms of service. |
-| `evd_batch3_zoominfo_vendor_hq` | Vendor | `ven_zoominfo` | https://www.zoominfo.com/ | Corporate & Legal Disclosures | Source-grounded paraphrase | Verified against source | High | Corporate entity identity, legal jurisdiction, and corporate structure verified via official terms of service. |
+| `evd_batch3_zoominfo_vendor_corp` | Vendor | `ven_zoominfo` | https://www.zoominfo.com/legal/ltc | Corporate & Legal Disclosures | Source-grounded paraphrase | Verified against source | High | Corporate entity identity, legal jurisdiction, and corporate structure verified via official terms of service. |
+| `evd_batch3_zoominfo_vendor_hq` | Vendor | `ven_zoominfo` | https://www.zoominfo.com/legal/terms-of-use | Corporate & Legal Disclosures | Verbatim | Verified against source | High | Corporate entity identity, legal jurisdiction, and corporate structure verified via official terms of service. |
 | `evd_batch3_zoominfo_prod_identity` | Product | `prod_zoominfo` | https://www.zoominfo.com/ | Official Overview & Platform Features | Source-grounded paraphrase | Verified against source | High | Audited against official vendor documentation (www.zoominfo.com). |
 | `evd_batch3_zoominfo_prod_use_cases` | Product | `prod_zoominfo` | https://www.zoominfo.com/pricing | Official Overview & Platform Features | Source-grounded paraphrase | Verified against source | High | Audited against official vendor documentation (www.zoominfo.com). |
-| `evd_batch3_zoominfo_prod_api` | Product | `prod_zoominfo` | https://api-docs.zoominfo.com/ | Official Overview & Platform Features | Source-grounded paraphrase | Verified against source | High | Audited against official vendor documentation (api-docs.zoominfo.com). |
-| `evd_batch3_zoominfo_prc_salesos` | Pricing | `prc_zoominfo_salesos` | https://www.zoominfo.com/pricing | Published Pricing & Tier Specifications | Source-grounded paraphrase | Verified against source | High | Plan pricing, cadence, and packaging allowances verified against public pricing table. |
-| `evd_batch3_zoominfo_prc_marketingos` | Pricing | `prc_zoominfo_marketingos` | https://www.zoominfo.com/pricing | Published Pricing & Tier Specifications | Source-grounded paraphrase | Verified against source | High | Plan pricing, cadence, and packaging allowances verified against public pricing table. |
-| `evd_batch3_zoominfo_prc_talentos` | Pricing | `prc_zoominfo_talentos` | https://www.zoominfo.com/pricing | Published Pricing & Tier Specifications | Source-grounded paraphrase | Verified against source | High | Plan pricing, cadence, and packaging allowances verified against public pricing table. |
-| `evd_batch3_zoominfo_int_salesforce` | Integration | `int_batch3_zoominfo_salesforce` | https://api-docs.zoominfo.com/ | Integration Architecture & Developer Guides | Source-grounded paraphrase | Verified against source | High | Integration mechanism, directionality, and plan dependency verified against native configuration and developer documentation. |
-| `evd_batch3_zoominfo_int_hubspot` | Integration | `int_batch3_zoominfo_hubspot` | https://api-docs.zoominfo.com/ | Integration Architecture & Developer Guides | Source-grounded paraphrase | Verified against source | High | Integration mechanism, directionality, and plan dependency verified against native configuration and developer documentation. |
-| `evd_batch3_zoominfo_int_marketo` | Integration | `int_batch3_zoominfo_marketo` | https://api-docs.zoominfo.com/ | Integration Architecture & Developer Guides | Source-grounded paraphrase | Verified against source | High | Integration mechanism, directionality, and plan dependency verified against native configuration and developer documentation. |
-| `evd_batch3_zoominfo_int_ms_dynamics` | Integration | `int_batch3_zoominfo_ms_dynamics` | https://api-docs.zoominfo.com/ | Integration Architecture & Developer Guides | Source-grounded paraphrase | Verified against source | High | Integration mechanism, directionality, and plan dependency verified against native configuration and developer documentation. |
-| `evd_batch3_zoominfo_int_slack` | Integration | `int_batch3_zoominfo_slack` | https://api-docs.zoominfo.com/ | Integration Architecture & Developer Guides | Source-grounded paraphrase | Verified against source | High | Integration mechanism, directionality, and plan dependency verified against native configuration and developer documentation. |
-| `evd_batch3_zoominfo_suit_entity` | IndiaSuitability | `prod_zoominfo` | https://www.zoominfo.com/about-zoominfo/terms-of-service | Regional Terms, Support & Infrastructure | Source-grounded paraphrase | Verified against source | High | Regional operational dimension verified against vendor terms, support documentation, and cloud infrastructure disclosures. |
-| `evd_batch3_zoominfo_suit_inr` | IndiaSuitability | `prod_zoominfo` | https://www.zoominfo.com/pricing | Regional Terms, Support & Infrastructure | Source-grounded paraphrase | Verified against source | High | Regional operational dimension verified against vendor terms, support documentation, and cloud infrastructure disclosures. |
-| `evd_batch3_zoominfo_suit_gst` | IndiaSuitability | `prod_zoominfo` | https://www.zoominfo.com/about-zoominfo/terms-of-service | Regional Terms, Support & Infrastructure | Source-grounded paraphrase | Verified against source | High | Regional operational dimension verified against vendor terms, support documentation, and cloud infrastructure disclosures. |
-| `evd_batch3_zoominfo_suit_sup_reg` | IndiaSuitability | `prod_zoominfo` | https://www.zoominfo.com/ | Regional Terms, Support & Infrastructure | Source-grounded paraphrase | Verified against source | High | Regional operational dimension verified against vendor terms, support documentation, and cloud infrastructure disclosures. |
-| `evd_batch3_zoominfo_suit_sup_hrs` | IndiaSuitability | `prod_zoominfo` | https://www.zoominfo.com/ | Regional Terms, Support & Infrastructure | Source-grounded paraphrase | Verified against source | High | Regional operational dimension verified against vendor terms, support documentation, and cloud infrastructure disclosures. |
+| `evd_batch3_zoominfo_prod_api` | Product | `prod_zoominfo` | https://api-docs.zoominfo.com/ | Official Overview & Platform Features | Verbatim | Verified against source | High | Audited against official vendor documentation (api-docs.zoominfo.com). |
+| `evd_batch3_zoominfo_prc_starter` | Pricing | `prc_zoominfo_gtm_one_starter` | https://www.zoominfo.com/pricing | Published Pricing & Tier Specifications | Source-grounded paraphrase | Verified against source | High | Plan pricing, cadence, and packaging allowances verified against public pricing table. |
+| `evd_batch3_zoominfo_prc_pro` | Pricing | `prc_zoominfo_gtm_one_pro` | https://www.zoominfo.com/pricing | Published Pricing & Tier Specifications | Source-grounded paraphrase | Verified against source | High | Plan pricing, cadence, and packaging allowances verified against public pricing table. |
+| `evd_batch3_zoominfo_prc_enterprise` | Pricing | `prc_zoominfo_gtm_one_enterprise` | https://www.zoominfo.com/pricing | Published Pricing & Tier Specifications | Source-grounded paraphrase | Verified against source | High | Custom quote-based packaging verified via pricing page; pricing_status is Custom / quote-based with null listed_price. |
+| `evd_batch3_zoominfo_int_salesforce` | Integration | `int_batch3_zoominfo_salesforce` | https://www.zoominfo.com/pricing | Integration Architecture & Developer Guides | Source-grounded paraphrase | Partially supported | Medium | Integration mechanism only partially supported by public pricing overview; dedicated third-party connector documentation unverified on registered hosts. |
+| `evd_batch3_zoominfo_int_hubspot` | Integration | `int_batch3_zoominfo_hubspot` | https://www.zoominfo.com/pricing | Integration Architecture & Developer Guides | Source-grounded paraphrase | Partially supported | Medium | Integration mechanism only partially supported by public pricing overview; dedicated third-party connector documentation unverified on registered hosts. |
+| `evd_batch3_zoominfo_int_marketo` | Integration | `int_batch3_zoominfo_marketo` | https://api-docs.zoominfo.com/ | Integration Architecture & Developer Guides | Source-grounded paraphrase | Unable to verify | Unknown | Claim marked Unable to verify against registered live vendor documentation on 2026-12-15; retained with Unknown confidence. |
+| `evd_batch3_zoominfo_int_ms_dynamics` | Integration | `int_batch3_zoominfo_ms_dynamics` | https://api-docs.zoominfo.com/ | Integration Architecture & Developer Guides | Source-grounded paraphrase | Unable to verify | Unknown | Claim marked Unable to verify against registered live vendor documentation on 2026-12-15; retained with Unknown confidence. |
+| `evd_batch3_zoominfo_int_slack` | Integration | `int_batch3_zoominfo_slack` | https://api-docs.zoominfo.com/ | Integration Architecture & Developer Guides | Source-grounded paraphrase | Unable to verify | Unknown | Claim marked Unable to verify against registered live vendor documentation on 2026-12-15; retained with Unknown confidence. |
+| `evd_batch3_zoominfo_suit_entity` | IndiaSuitability | `prod_zoominfo` | https://www.zoominfo.com/legal/ltc | Regional Terms, Support & Infrastructure | Source-grounded paraphrase | Verified against source | High | Regional operational dimension verified against vendor terms, support documentation, and cloud infrastructure disclosures. |
+| `evd_batch3_zoominfo_suit_inr` | IndiaSuitability | `prod_zoominfo` | https://www.zoominfo.com/legal/ltc | Regional Terms, Support & Infrastructure | Source-grounded paraphrase | Unable to verify | Unknown | Regional operational dimension not disclosed on checked public pages; marked Unable to verify with Unknown confidence. |
+| `evd_batch3_zoominfo_suit_gst` | IndiaSuitability | `prod_zoominfo` | https://www.zoominfo.com/legal/ltc | Regional Terms, Support & Infrastructure | Source-grounded paraphrase | Unable to verify | Unknown | Regional operational dimension not disclosed on checked public pages; marked Unable to verify with Unknown confidence. |
+| `evd_batch3_zoominfo_suit_sup_reg` | IndiaSuitability | `prod_zoominfo` | https://www.zoominfo.com/pricing | Regional Terms, Support & Infrastructure | Source-grounded paraphrase | Unable to verify | Unknown | Regional operational dimension not disclosed on checked public pages; marked Unable to verify with Unknown confidence. |
+| `evd_batch3_zoominfo_suit_sup_hrs` | IndiaSuitability | `prod_zoominfo` | https://www.zoominfo.com/pricing | Regional Terms, Support & Infrastructure | Source-grounded paraphrase | Unable to verify | Unknown | Regional operational dimension not disclosed on checked public pages; marked Unable to verify with Unknown confidence. |
 | `evd_batch3_zoominfo_suit_data_cov` | IndiaSuitability | `prod_zoominfo` | https://www.zoominfo.com/ | Regional Terms, Support & Infrastructure | Source-grounded paraphrase | Partially supported | Medium | Regional operational dimension directionally supported by global enterprise documentation; specific India coverage is partially supported. |
-| `evd_batch3_zoominfo_suit_data_res` | IndiaSuitability | `prod_zoominfo` | https://www.zoominfo.com/about-zoominfo/terms-of-service | Regional Terms, Support & Infrastructure | Source-grounded paraphrase | Verified against source | High | Regional operational dimension verified against vendor terms, support documentation, and cloud infrastructure disclosures. |
-| `evd_batch3_zoominfo_suit_local_avail` | IndiaSuitability | `prod_zoominfo` | https://www.zoominfo.com/about-zoominfo/terms-of-service | Regional Terms, Support & Infrastructure | Source-grounded paraphrase | Verified against source | High | Regional operational dimension verified against vendor terms, support documentation, and cloud infrastructure disclosures. |
+| `evd_batch3_zoominfo_suit_data_res` | IndiaSuitability | `prod_zoominfo` | https://www.zoominfo.com/legal/ltc | Regional Terms, Support & Infrastructure | Source-grounded paraphrase | Unable to verify | Unknown | Regional operational dimension not disclosed on checked public pages; marked Unable to verify with Unknown confidence. |
+| `evd_batch3_zoominfo_suit_local_avail` | IndiaSuitability | `prod_zoominfo` | https://www.zoominfo.com/legal/ltc | Regional Terms, Support & Infrastructure | Source-grounded paraphrase | Verified against source | High | Regional operational dimension verified against vendor terms, support documentation, and cloud infrastructure disclosures. |
 
 ---
 
@@ -134,13 +135,13 @@ Every claim-level evidence item in the Phase 2 Batch 3 active research cohort (H
 | Total Tracked Evidence Claims | 71 | 71 | 0 |
 | Active Evidence Claims | 71 | 71 | 0 |
 | Removed / Unsupported Claims | 0 | 0 | 0 |
-| Verified Against Source | 70 | 70 | 0 |
-| Partially Supported | 1 | 1 | 0 |
-| High Confidence Claims | 70 | 70 | 0 |
-| Medium Confidence Claims | 1 | 1 | 0 |
-| Low / Unknown Confidence | 0 | 0 | 0 |
-| Verbatim Excerpts | 15 | 15 | 0 |
-| Source-Grounded Paraphrases | 56 | 56 | 0 |
+| Verified Against Source | 60 | 60 | 0 |
+| Partially Supported | 3 | 3 | 0 |
+| High Confidence Claims | 60 | 60 | 0 |
+| Medium Confidence Claims | 3 | 3 | 0 |
+| Low / Unknown Confidence | 8 | 8 | 0 |
+| Verbatim Excerpts | 16 | 16 | 0 |
+| Source-Grounded Paraphrases | 55 | 55 | 0 |
 | Total Integrations Mapped | 15 | 15 | 0 |
-| Verified Integrations | 15 | 15 | 0 |
-| Vendor-Claimed Integrations | 0 | 0 | 0 |
+| Verified Integrations | 10 | 10 | 0 |
+| Vendor-Claimed Integrations | 2 | 2 | 0 |

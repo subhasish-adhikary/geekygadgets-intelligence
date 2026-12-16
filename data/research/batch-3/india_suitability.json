@@ -48,10 +48,10 @@
     "legal_contracting_entity": "ZoomInfo Technologies LLC",
     "INR_billing_status": "unknown",
     "GST_invoice_status": "unknown",
-    "support_region": "US-East & Global",
-    "support_hours": "US business hours (EST/PST) with dedicated account manager for enterprise contracts",
+    "support_region": "Not publicly documented (Digital/Priority onboarding listed on /pricing; regional hubs undisclosed)",
+    "support_hours": "Not publicly documented on www.zoominfo.com/pricing or /legal/ltc",
     "India_data_coverage": "Moderate (Global aggregation with India samples)",
-    "data_residency_options": "None / US infrastructure; no domestic Indian data center",
+    "data_residency_options": "Not publicly disclosed on www.zoominfo.com/pricing or /legal/ltc",
     "local_availability": "Cross-border SaaS (Foreign Entity)",
     "evidence_reference": "evd_batch3_zoominfo_suit_entity",
     "evidence_references": [

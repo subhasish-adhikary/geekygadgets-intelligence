@@ -74,11 +74,11 @@
       "buyer-intent"
     ],
     "product_url": "https://www.zoominfo.com/",
-    "product_description": "B2B commercial intelligence platform delivering verified company firmographics, contact direct dials, intent data, and CRM data enrichment.",
+    "product_description": "All-in-one AI go-to-market platform (GTM One) combining B2B contact/company intelligence, workflow automation, headless GTM.ai data access, and TalentAutopilot.",
     "primary_use_cases": [
-      "B2B account and contact intelligence with verified email addresses and direct-dial phone numbers",
-      "Automated real-time CRM data enrichment and duplicate contact record cleansing",
-      "Buyer intent monitoring and website visitor identification via WebSights"
+      "B2B account and contact intelligence with GTM context graph and 12-month free record sync/updates",
+      "Automated CRM enrichment (Credit Package or Unmetered tier) and workflow AI automation",
+      "Headless GTM.ai API/MCP/CLI access and TalentAutopilot recruiting workflows"
     ],
     "target_customer_segments": [
       "Growth / Scaleup",
@@ -88,6 +88,6 @@
     "deployment_type": "Cloud / SaaS",
     "API_status": "Documented Public API",
     "free_plan_status": "Unavailable",
-    "trial_status": "No Trial"
+    "trial_status": "Free Trial Available"
   }
 ]

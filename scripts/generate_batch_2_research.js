@@ -98,7 +98,7 @@ const evidenceSources = [
     source_category: 'Official Vendor Info',
     source_permission_status: 'approved_manual_only',
     exact_source_url: 'https://www.apollo.io/',
-    accessed_on: '2026-11-14',
+    accessed_on: '2026-12-15',
     notes: 'Official Apollo.io homepage detailing B2B lead search, contact database, and sales workflows.'
   },
   {
@@ -107,8 +107,8 @@ const evidenceSources = [
     source_category: 'Official Vendor Info',
     source_permission_status: 'approved_manual_only',
     exact_source_url: 'https://www.apollo.io/pricing',
-    accessed_on: '2026-11-14',
-    notes: 'Official Apollo.io pricing page detailing Free, Basic, Professional, and Organization plans.'
+    accessed_on: '2026-12-15',
+    notes: 'Official Apollo.io pricing page detailing Free, Basic, Professional, and Organization (Custom/Annual Only) plans, unified credits, and 14-day trial.'
   },
   {
     source_id: 'src_batch2_apollo_api',
@@ -116,8 +116,8 @@ const evidenceSources = [
     source_category: 'Official Vendor Info',
     source_permission_status: 'approved_manual_only',
     exact_source_url: 'https://docs.apollo.io/',
-    accessed_on: '2026-11-14',
-    notes: 'Official Apollo.io developer documentation and REST API reference.'
+    accessed_on: '2026-12-15',
+    notes: 'Official Apollo.io ReadMe developer documentation (https://api.apollo.io/api/v1/, x-api-key and OAuth 2.0 Bearer auth, rate limits, CLI, MCP).'
   },
   {
     source_id: 'src_batch2_apollo_terms',
@@ -125,8 +125,8 @@ const evidenceSources = [
     source_category: 'Official Vendor Info',
     source_permission_status: 'approved_manual_only',
     exact_source_url: 'https://www.apollo.io/terms',
-    accessed_on: '2026-11-14',
-    notes: 'Official Apollo.io Terms of Service documenting ZenProspect, Inc. legal entity and acceptable use.'
+    accessed_on: '2026-12-15',
+    notes: 'Official Apollo.io Terms of Service (Last Updated: August 10, 2026) naming ZenLeads Inc. d/b/a Apollo.io (Covina, CA) and California law.'
   },
 
   // Smartlead.ai (hostnames: www.smartlead.ai, api.smartlead.ai)
@@ -230,8 +230,8 @@ const evidenceSources = [
     source_category: 'Official Vendor Info',
     source_permission_status: 'approved_manual_only',
     exact_source_url: 'https://www.make.com/en',
-    accessed_on: '2026-11-14',
-    notes: 'Official Make homepage describing visual integration, app workflows, and automation.'
+    accessed_on: '2026-12-15',
+    notes: 'Official Make homepage (redirects to https://www.make.com/; footer copyright Celonis, Inc.) describing AI workflows, agents, MCP, and 3,500+ app connectors.'
   },
   {
     source_id: 'src_batch2_make_pricing',
@@ -239,8 +239,8 @@ const evidenceSources = [
     source_category: 'Official Vendor Info',
     source_permission_status: 'approved_manual_only',
     exact_source_url: 'https://www.make.com/en/pricing',
-    accessed_on: '2026-11-14',
-    notes: 'Official Make pricing page detailing Free, Core, Pro, Teams, and Enterprise tiers.'
+    accessed_on: '2026-12-15',
+    notes: 'Official Make pricing page (HTTP 308 to https://www.make.com/pricing) detailing Free, Make Plan credit slider (5k-8M credits/mo), Enterprise, and AWS (EU/North America) hosting.'
   },
   {
     source_id: 'src_batch2_make_api',
@@ -248,8 +248,8 @@ const evidenceSources = [
     source_category: 'Official Vendor Info',
     source_permission_status: 'approved_manual_only',
     exact_source_url: 'https://www.make.com/en/help/tools/make-api',
-    accessed_on: '2026-11-14',
-    notes: 'Official Make REST API documentation and scenario management guide.'
+    accessed_on: '2026-12-15',
+    notes: 'Legacy Make API help URL (HTTP 301 redirects to help.make.com/, which links to unregistered developers.make.com/api-documentation).'
   },
   {
     source_id: 'src_batch2_make_terms',
@@ -257,8 +257,17 @@ const evidenceSources = [
     source_category: 'Official Vendor Info',
     source_permission_status: 'approved_manual_only',
     exact_source_url: 'https://www.make.com/terms-and-conditions',
-    accessed_on: '2026-11-14',
-    notes: 'Official Make Terms and Conditions documenting Celonis SE and Integromat s.r.o. legal entities.'
+    accessed_on: '2026-12-15',
+    notes: 'Official Make legal hub linking to Master Services Agreement (301 to unregistered cdn.make.com March 2026 PDF naming Celonis, Inc.) and Website disclaimer.'
+  },
+  {
+    source_id: 'src_batch2_make_privacy',
+    hostname: 'www.make.com',
+    source_category: 'Official Vendor Info',
+    source_permission_status: 'approved_manual_only',
+    exact_source_url: 'https://www.make.com/privacy-notice',
+    accessed_on: '2026-12-15',
+    notes: 'Official Make Privacy Notice (updated February 5, 2026) documenting Celonis SE (Munich) and Celonis Inc. (One World Trade Center, 87th Floor, New York, NY 10007).'
   },
 
   // Dedicated Official Integration & Contracting Sources
@@ -313,8 +322,8 @@ const evidenceSources = [
     source_category: 'Official Vendor Info',
     source_permission_status: 'approved_manual_only',
     exact_source_url: 'https://knowledge.apollo.io/hc/en-us/articles/4414356051725-Integrate-Salesforce-with-Apollo',
-    accessed_on: '2026-11-14',
-    notes: 'Official Apollo Knowledge Base guide for bi-directional Salesforce CRM integration.'
+    accessed_on: '2026-12-15',
+    notes: 'Official Apollo Knowledge Base guide for bi-directional Salesforce CRM integration (HTTP 200).'
   },
   {
     source_id: 'src_batch2_apollo_hubspot_help',
@@ -322,8 +331,8 @@ const evidenceSources = [
     source_category: 'Official Vendor Info',
     source_permission_status: 'approved_manual_only',
     exact_source_url: 'https://knowledge.apollo.io/hc/en-us/articles/4416619021837-Integrate-HubSpot-with-Apollo',
-    accessed_on: '2026-11-14',
-    notes: 'Official Apollo Knowledge Base guide for bi-directional HubSpot CRM integration.'
+    accessed_on: '2026-12-15',
+    notes: 'Official Apollo Knowledge Base guide for bi-directional HubSpot CRM integration (HTTP 200).'
   },
   {
     source_id: 'src_batch2_apollo_gmail_help',
@@ -331,8 +340,35 @@ const evidenceSources = [
     source_category: 'Official Vendor Info',
     source_permission_status: 'approved_manual_only',
     exact_source_url: 'https://knowledge.apollo.io/hc/en-us/articles/4409127806093-Link-Your-Mailbox-to-Apollo',
-    accessed_on: '2026-11-14',
-    notes: 'Official Apollo Knowledge Base guide for linking mailboxes (Gmail, Google Workspace, Microsoft Outlook) to Apollo.'
+    accessed_on: '2026-12-15',
+    notes: 'Official Apollo Knowledge Base guide for linking mailboxes (Gmail, Google Workspace, Microsoft Outlook) to Apollo (HTTP 200).'
+  },
+  {
+    source_id: 'src_batch2_apollo_zapier_help',
+    hostname: 'knowledge.apollo.io',
+    source_category: 'Official Vendor Info',
+    source_permission_status: 'approved_manual_only',
+    exact_source_url: 'https://knowledge.apollo.io/hc/en-us/articles/4415362778509-Integrate-Zapier-with-Apollo',
+    accessed_on: '2026-12-15',
+    notes: 'Official Apollo Knowledge Base guide detailing Zapier connection via master API key in Settings > Integrations > API keys.'
+  },
+  {
+    source_id: 'src_batch2_apollo_billing_help',
+    hostname: 'knowledge.apollo.io',
+    source_category: 'Official Vendor Info',
+    source_permission_status: 'approved_manual_only',
+    exact_source_url: 'https://knowledge.apollo.io/hc/en-us/articles/4677130104333-Customize-and-Manage-Your-Apollo-Plan',
+    accessed_on: '2026-12-15',
+    notes: 'Official Apollo KB billing guide noting Stripe local currency checkout option at mid-market rate plus 2-4% conversion fee.'
+  },
+  {
+    source_id: 'src_batch2_zapier_apollo',
+    hostname: 'zapier.com',
+    source_category: 'Official Vendor Info',
+    source_permission_status: 'approved_manual_only',
+    exact_source_url: 'https://zapier.com/apps/apollo/integrations',
+    accessed_on: '2026-12-15',
+    notes: 'Official Zapier app directory listing ApolloCLIAPI@1.2.1 with 4 _resthook event triggers and 10 actions/searches.'
   },
   {
     source_id: 'src_batch2_smartlead_hubspot_help',
@@ -412,8 +448,8 @@ const evidenceSources = [
     source_category: 'Official Vendor Info',
     source_permission_status: 'approved_manual_only',
     exact_source_url: 'https://apps.make.com/google-sheets',
-    accessed_on: '2026-11-14',
-    notes: 'Official Make module documentation for Google Sheets triggers and actions.'
+    accessed_on: '2026-12-15',
+    notes: 'Official Make module documentation for Google Sheets polling row watch and instant Watch Changes / Perform a Function webhook triggers.'
   },
   {
     source_id: 'src_batch2_make_app_slack',
@@ -421,8 +457,8 @@ const evidenceSources = [
     source_category: 'Official Vendor Info',
     source_permission_status: 'approved_manual_only',
     exact_source_url: 'https://apps.make.com/slack',
-    accessed_on: '2026-11-14',
-    notes: 'Official Make module documentation for Slack messaging and channel automation.'
+    accessed_on: '2026-12-15',
+    notes: 'Official Make module documentation for Slack messaging, Watch New Events webhooks, and channel actions.'
   },
   {
     source_id: 'src_batch2_make_app_airtable',
@@ -430,8 +466,8 @@ const evidenceSources = [
     source_category: 'Official Vendor Info',
     source_permission_status: 'approved_manual_only',
     exact_source_url: 'https://apps.make.com/airtable',
-    accessed_on: '2026-11-14',
-    notes: 'Official Make module documentation for Airtable record triggers and actions.'
+    accessed_on: '2026-12-15',
+    notes: 'Official Make module documentation for Airtable record actions and Watch Responses instant webhooks.'
   },
   {
     source_id: 'src_batch2_make_app_hubspot',
@@ -439,17 +475,17 @@ const evidenceSources = [
     source_category: 'Official Vendor Info',
     source_permission_status: 'approved_manual_only',
     exact_source_url: 'https://apps.make.com/hubspotcrm',
-    accessed_on: '2026-11-14',
-    notes: 'Official Make module documentation for HubSpot CRM modules.'
+    accessed_on: '2026-12-15',
+    notes: 'Official Make module documentation for HubSpot CRM modules and instant CRM webhook triggers.'
   },
   {
     source_id: 'src_batch2_make_app_webhooks',
     hostname: 'apps.make.com',
     source_category: 'Official Vendor Info',
     source_permission_status: 'approved_manual_only',
-    exact_source_url: 'https://apps.make.com/webhooks',
-    accessed_on: '2026-11-14',
-    notes: 'Official Make module documentation for Custom Webhooks instant triggers and responses.'
+    exact_source_url: 'https://apps.make.com/gateway',
+    accessed_on: '2026-12-15',
+    notes: 'Official Make Gateway Webhooks module docs covering Custom webhook, Custom mailhook, and Webhook response instant triggers (replaces 404 apps.make.com/webhooks).'
   }
 ];
 
@@ -482,16 +518,16 @@ const vendors = [
   },
   {
     vendor_id: 'ven_apollo',
-    vendor_name: 'ZenProspect, Inc. dba Apollo.io',
+    vendor_name: 'ZenLeads Inc. d/b/a Apollo.io',
     official_website: 'https://www.apollo.io/',
     headquarters_country: 'United States',
     company_type: 'Private / VC-backed',
     vendor_status: 'Active',
     associated_legal_entities: [
       {
-        entity_name: 'ZenProspect, Inc.',
-        jurisdiction: 'United States',
-        registered_address: '580 California St, Suite 400, San Francisco, CA 94104, USA',
+        entity_name: 'ZenLeads Inc.',
+        jurisdiction: 'California, USA',
+        registered_address: '440 N Barranca Ave #4750, Covina, CA 91723, USA',
         entity_role: 'Contracting entity',
         evidence_reference: 'evd_batch2_apollo_legal_us'
       }
@@ -536,7 +572,7 @@ const vendors = [
   },
   {
     vendor_id: 'ven_make',
-    vendor_name: 'Celonis SE',
+    vendor_name: 'Celonis SE / Celonis, Inc. (Make)',
     official_website: 'https://www.make.com/en',
     headquarters_country: 'Germany',
     company_type: 'Private / VC-backed',
@@ -550,11 +586,11 @@ const vendors = [
         evidence_reference: 'evd_batch2_make_legal_de'
       },
       {
-        entity_name: 'Integromat s.r.o.',
-        jurisdiction: 'Czech Republic',
-        registered_address: 'Novakovych 434/39, 180 00 Prague 8, Czech Republic',
+        entity_name: 'Celonis, Inc.',
+        jurisdiction: 'United States',
+        registered_address: 'One World Trade Center, 87th Floor, New York, NY 10007, USA',
         entity_role: 'Operating entity',
-        evidence_reference: 'evd_batch2_make_legal_cz'
+        evidence_reference: 'evd_batch2_make_legal_us'
       }
     ],
     source_reference: 'evd_batch2_make_corp_primary'
@@ -986,7 +1022,7 @@ const pricingPlans = [
     verification_date: '2026-12-14'
   },
 
-  // Apollo.io (7 plans: Free + 3 tiers x 2 intervals)
+  // Apollo.io (6 plans: Free + Basic/Pro Monthly & Annual + Organization Custom Annual Only)
   {
     pricing_id: 'prc_apollo_free',
     product_id: 'prod_apollo',
@@ -996,30 +1032,30 @@ const pricingPlans = [
     billing_interval: 'Monthly',
     billing_basis: 'Per User / Per Seat',
     minimum_seats: null,
-    usage_limits: '10,000 email credits/year, 10 export credits/month, basic filters, 250 emails/day',
-    documented_limits: '10,000 email credits/year, 10 export credits/month, basic filters, 250 emails/day',
+    usage_limits: '75 unified credits/month (900/yr on annual toggle); unused credits expire at cycle end',
+    documented_limits: '75 unified credits/month (900/yr on annual toggle); unused credits expire at cycle end',
     annual_commitment: false,
     tax_treatment: 'Unknown',
     pricing_status: 'Publicly listed',
     pricing_source: 'https://www.apollo.io/pricing',
-    verification_date: '2026-11-14'
+    verification_date: '2026-12-15'
   },
   {
     pricing_id: 'prc_apollo_basic_monthly',
     product_id: 'prod_apollo',
     plan_name: 'Basic (Monthly)',
-    listed_price: 59.0,
+    listed_price: 65.0,
     currency: 'USD',
     billing_interval: 'Monthly',
     billing_basis: 'Per User / Per Seat',
     minimum_seats: null,
-    usage_limits: 'Unlimited email credits, 1,000 export credits/month, 2 buying intent topics',
-    documented_limits: 'Unlimited email credits, 1,000 export credits/month, 2 buying intent topics',
+    usage_limits: '2,500 credits/month per user, 14-day trial available (75 credits); prices exclude applicable taxes',
+    documented_limits: '2,500 credits/month per user, 14-day trial available (75 credits); prices exclude applicable taxes',
     annual_commitment: false,
-    tax_treatment: 'Unknown',
+    tax_treatment: 'Tax Exclusive',
     pricing_status: 'Publicly listed',
     pricing_source: 'https://www.apollo.io/pricing',
-    verification_date: '2026-11-14'
+    verification_date: '2026-12-15'
   },
   {
     pricing_id: 'prc_apollo_basic_annual',
@@ -1030,13 +1066,13 @@ const pricingPlans = [
     billing_interval: 'Annual',
     billing_basis: 'Per User / Per Seat',
     minimum_seats: null,
-    usage_limits: 'Unlimited email credits, 1,000 export credits/month; billed annually at $588/user/yr',
-    documented_limits: 'Unlimited email credits, 1,000 export credits/month; billed annually at $588/user/yr',
+    usage_limits: '30,000 credits/year per user billed annually ($588/user/yr); prices exclude applicable taxes',
+    documented_limits: '30,000 credits/year per user billed annually ($588/user/yr); prices exclude applicable taxes',
     annual_commitment: true,
-    tax_treatment: 'Unknown',
+    tax_treatment: 'Tax Exclusive',
     pricing_status: 'Publicly listed',
     pricing_source: 'https://www.apollo.io/pricing',
-    verification_date: '2026-11-14'
+    verification_date: '2026-12-15'
   },
   {
     pricing_id: 'prc_apollo_pro_monthly',
@@ -1047,13 +1083,13 @@ const pricingPlans = [
     billing_interval: 'Monthly',
     billing_basis: 'Per User / Per Seat',
     minimum_seats: null,
-    usage_limits: 'Unlimited email credits, 2,000 export credits/month, pre-built reports, dialer',
-    documented_limits: 'Unlimited email credits, 2,000 export credits/month, pre-built reports, dialer',
+    usage_limits: '4,000 credits/month per user, 14-day trial available (75 credits); prices exclude applicable taxes',
+    documented_limits: '4,000 credits/month per user, 14-day trial available (75 credits); prices exclude applicable taxes',
     annual_commitment: false,
-    tax_treatment: 'Unknown',
+    tax_treatment: 'Tax Exclusive',
     pricing_status: 'Publicly listed',
     pricing_source: 'https://www.apollo.io/pricing',
-    verification_date: '2026-11-14'
+    verification_date: '2026-12-15'
   },
   {
     pricing_id: 'prc_apollo_pro_annual',
@@ -1064,47 +1100,30 @@ const pricingPlans = [
     billing_interval: 'Annual',
     billing_basis: 'Per User / Per Seat',
     minimum_seats: null,
-    usage_limits: 'Unlimited email credits, 2,000 export credits/month; billed annually at $948/user/yr',
-    documented_limits: 'Unlimited email credits, 2,000 export credits/month; billed annually at $948/user/yr',
+    usage_limits: '48,000 credits/year per user billed annually ($948/user/yr), 14-day trial available; prices exclude taxes',
+    documented_limits: '48,000 credits/year per user billed annually ($948/user/yr), 14-day trial available; prices exclude taxes',
     annual_commitment: true,
-    tax_treatment: 'Unknown',
+    tax_treatment: 'Tax Exclusive',
     pricing_status: 'Publicly listed',
     pricing_source: 'https://www.apollo.io/pricing',
-    verification_date: '2026-11-14'
-  },
-  {
-    pricing_id: 'prc_apollo_org_monthly',
-    product_id: 'prod_apollo',
-    plan_name: 'Organization (Monthly)',
-    listed_price: 149.0,
-    currency: 'USD',
-    billing_interval: 'Monthly',
-    billing_basis: 'Per User / Per Seat',
-    minimum_seats: 3,
-    usage_limits: 'Unlimited email credits, 4,000 export credits/month, 6 intent topics, min 3 seats ($447/mo)',
-    documented_limits: 'Unlimited email credits, 4,000 export credits/month, 6 intent topics, min 3 seats ($447/mo)',
-    annual_commitment: false,
-    tax_treatment: 'Unknown',
-    pricing_status: 'Publicly listed',
-    pricing_source: 'https://www.apollo.io/pricing',
-    verification_date: '2026-11-14'
+    verification_date: '2026-12-15'
   },
   {
     pricing_id: 'prc_apollo_org_annual',
     product_id: 'prod_apollo',
-    plan_name: 'Organization (Annual)',
-    listed_price: 119.0,
+    plan_name: 'Organization (Annual Only)',
+    listed_price: null,
     currency: 'USD',
     billing_interval: 'Annual',
-    billing_basis: 'Per User / Per Seat',
-    minimum_seats: 3,
-    usage_limits: 'Unlimited email credits, 4,000 export credits/month, min 3 seats (billed annually at $4,284/yr)',
-    documented_limits: 'Unlimited email credits, 4,000 export credits/month, min 3 seats (billed annually at $4,284/yr)',
+    billing_basis: 'Custom',
+    minimum_seats: null,
+    usage_limits: 'Custom Pricing, Annual Only, Custom credits; no public seat minimum listed on /pricing',
+    documented_limits: 'Custom Pricing, Annual Only, Custom credits; no public seat minimum listed on /pricing',
     annual_commitment: true,
-    tax_treatment: 'Unknown',
-    pricing_status: 'Publicly listed',
+    tax_treatment: 'Tax Exclusive',
+    pricing_status: 'Custom / quote-based',
     pricing_source: 'https://www.apollo.io/pricing',
-    verification_date: '2026-11-14'
+    verification_date: '2026-12-15'
   },
 
   // Smartlead.ai (6 plans: 3 tiers x 2 intervals)
@@ -1332,7 +1351,7 @@ const pricingPlans = [
     verification_date: '2026-11-14'
   },
 
-  // Make (8 plans: Free + 3 tiers x 2 intervals + Enterprise)
+  // Make (8 plans: Free + consolidated Make Plan credit slider tiers 5k/10k/20k Monthly & Annual + Enterprise)
   {
     pricing_id: 'prc_make_free',
     product_id: 'prod_make',
@@ -1342,115 +1361,115 @@ const pricingPlans = [
     billing_interval: 'Monthly',
     billing_basis: 'Per Volume / Usage Metric',
     minimum_seats: null,
-    usage_limits: '1,000 operations/month, 100MB data transfer, 15-minute minimum execution interval',
-    documented_limits: '1,000 operations/month, 100MB data transfer, 15-minute minimum execution interval',
+    usage_limits: '1,000 credits/month, max 2 active scenarios, 15-min min interval, 512 MB transfer, 7-day logs, no Make API or Event subscriptions',
+    documented_limits: '1,000 credits/month, max 2 active scenarios, 15-min min interval, 512 MB transfer, 7-day logs, no Make API or Event subscriptions',
     annual_commitment: false,
     tax_treatment: 'Unknown',
     pricing_status: 'Publicly listed',
     pricing_source: 'https://www.make.com/en/pricing',
-    verification_date: '2026-11-14'
+    verification_date: '2026-12-15'
   },
   {
-    pricing_id: 'prc_make_core_monthly',
+    pricing_id: 'prc_make_plan_5k_monthly',
     product_id: 'prod_make',
-    plan_name: 'Core (Monthly)',
+    plan_name: 'Make Plan — 5,000 credits (Monthly)',
     listed_price: 10.59,
     currency: 'USD',
     billing_interval: 'Monthly',
     billing_basis: 'Per Volume / Usage Metric',
     minimum_seats: null,
-    usage_limits: '10,000 operations/month, unlimited active scenarios, 1-minute execution interval, Make API',
-    documented_limits: '10,000 operations/month, unlimited active scenarios, 1-minute execution interval, Make API',
+    usage_limits: '5,000 credits/month ($2.12/1k), unlimited scenarios, 1-min interval, 40-min max run, 500 MB file size, 30-day logs, Make API (240 req/min)',
+    documented_limits: '5,000 credits/month ($2.12/1k), unlimited scenarios, 1-min interval, 40-min max run, 500 MB file size, 30-day logs, Make API (240 req/min)',
     annual_commitment: false,
     tax_treatment: 'Unknown',
     pricing_status: 'Publicly listed',
     pricing_source: 'https://www.make.com/en/pricing',
-    verification_date: '2026-11-14'
+    verification_date: '2026-12-15'
   },
   {
-    pricing_id: 'prc_make_core_annual',
+    pricing_id: 'prc_make_plan_5k_annual',
     product_id: 'prod_make',
-    plan_name: 'Core (Annual)',
+    plan_name: 'Make Plan — 5,000 credits (Annual)',
     listed_price: 9.0,
     currency: 'USD',
     billing_interval: 'Annual',
     billing_basis: 'Per Volume / Usage Metric',
     minimum_seats: null,
-    usage_limits: '10,000 operations/month (billed annually at $108/yr), unlimited active scenarios',
-    documented_limits: '10,000 operations/month (billed annually at $108/yr), unlimited active scenarios',
+    usage_limits: '5,000 credits/month billed annually ($108/yr), annual credits expire after 12 months, unlimited scenarios, Make API (240 req/min)',
+    documented_limits: '5,000 credits/month billed annually ($108/yr), annual credits expire after 12 months, unlimited scenarios, Make API (240 req/min)',
     annual_commitment: true,
     tax_treatment: 'Unknown',
     pricing_status: 'Publicly listed',
     pricing_source: 'https://www.make.com/en/pricing',
-    verification_date: '2026-11-14'
+    verification_date: '2026-12-15'
   },
   {
-    pricing_id: 'prc_make_pro_monthly',
+    pricing_id: 'prc_make_plan_10k_monthly',
     product_id: 'prod_make',
-    plan_name: 'Pro (Monthly)',
+    plan_name: 'Make Plan — 10,000 credits (Monthly)',
     listed_price: 18.82,
     currency: 'USD',
     billing_interval: 'Monthly',
     billing_basis: 'Per Volume / Usage Metric',
     minimum_seats: null,
-    usage_limits: '10,000 operations/month, custom variables, scenario execution priority, full-text log search',
-    documented_limits: '10,000 operations/month, custom variables, scenario execution priority, full-text log search',
+    usage_limits: '10,000 credits/month ($1.88/1k), 5 GB transfer, 3 event subscriptions, 1-min interval, Make API (240 req/min)',
+    documented_limits: '10,000 credits/month ($1.88/1k), 5 GB transfer, 3 event subscriptions, 1-min interval, Make API (240 req/min)',
     annual_commitment: false,
     tax_treatment: 'Unknown',
     pricing_status: 'Publicly listed',
     pricing_source: 'https://www.make.com/en/pricing',
-    verification_date: '2026-11-14'
+    verification_date: '2026-12-15'
   },
   {
-    pricing_id: 'prc_make_pro_annual',
+    pricing_id: 'prc_make_plan_10k_annual',
     product_id: 'prod_make',
-    plan_name: 'Pro (Annual)',
+    plan_name: 'Make Plan — 10,000 credits (Annual)',
     listed_price: 16.0,
     currency: 'USD',
     billing_interval: 'Annual',
     billing_basis: 'Per Volume / Usage Metric',
     minimum_seats: null,
-    usage_limits: '10,000 operations/month (billed annually at $192/yr), custom variables, priority execution',
-    documented_limits: '10,000 operations/month (billed annually at $192/yr), custom variables, priority execution',
+    usage_limits: '10,000 credits/month billed annually ($192/yr), 5 GB transfer, 3 event subscriptions, Make API (240 req/min)',
+    documented_limits: '10,000 credits/month billed annually ($192/yr), 5 GB transfer, 3 event subscriptions, Make API (240 req/min)',
     annual_commitment: true,
     tax_treatment: 'Unknown',
     pricing_status: 'Publicly listed',
     pricing_source: 'https://www.make.com/en/pricing',
-    verification_date: '2026-11-14'
+    verification_date: '2026-12-15'
   },
   {
-    pricing_id: 'prc_make_teams_monthly',
+    pricing_id: 'prc_make_plan_20k_monthly',
     product_id: 'prod_make',
-    plan_name: 'Teams (Monthly)',
+    plan_name: 'Make Plan — 20,000 credits (Monthly)',
     listed_price: 34.12,
     currency: 'USD',
     billing_interval: 'Monthly',
     billing_basis: 'Per Volume / Usage Metric',
     minimum_seats: null,
-    usage_limits: '10,000 operations/month, multi-user roles, scenario sharing, high-priority execution',
-    documented_limits: '10,000 operations/month, multi-user roles, scenario sharing, high-priority execution',
+    usage_limits: '20,000 credits/month ($1.71/1k), 10 GB data transfer (slider scales up to 8,000,000 credits at $5,660.47/mo)',
+    documented_limits: '20,000 credits/month ($1.71/1k), 10 GB data transfer (slider scales up to 8,000,000 credits at $5,660.47/mo)',
     annual_commitment: false,
     tax_treatment: 'Unknown',
     pricing_status: 'Publicly listed',
     pricing_source: 'https://www.make.com/en/pricing',
-    verification_date: '2026-11-14'
+    verification_date: '2026-12-15'
   },
   {
-    pricing_id: 'prc_make_teams_annual',
+    pricing_id: 'prc_make_plan_20k_annual',
     product_id: 'prod_make',
-    plan_name: 'Teams (Annual)',
+    plan_name: 'Make Plan — 20,000 credits (Annual)',
     listed_price: 29.0,
     currency: 'USD',
     billing_interval: 'Annual',
     billing_basis: 'Per Volume / Usage Metric',
     minimum_seats: null,
-    usage_limits: '10,000 operations/month (billed annually at $348/yr), multi-user roles, team spaces',
-    documented_limits: '10,000 operations/month (billed annually at $348/yr), multi-user roles, team spaces',
+    usage_limits: '20,000 credits/month billed annually ($348/yr), slider scales up to 8,000,000 credits ($4,811.40/mo annual)',
+    documented_limits: '20,000 credits/month billed annually ($348/yr), slider scales up to 8,000,000 credits ($4,811.40/mo annual)',
     annual_commitment: true,
     tax_treatment: 'Unknown',
     pricing_status: 'Publicly listed',
     pricing_source: 'https://www.make.com/en/pricing',
-    verification_date: '2026-11-14'
+    verification_date: '2026-12-15'
   },
   {
     pricing_id: 'prc_make_enterprise',
@@ -1461,13 +1480,13 @@ const pricingPlans = [
     billing_interval: 'Annual',
     billing_basis: 'Custom',
     minimum_seats: null,
-    usage_limits: 'Custom operations volume (>800k), 24/7 dedicated support, enterprise SLA guarantees',
-    documented_limits: 'Custom operations volume (>800k), 24/7 dedicated support, enterprise SLA guarantees',
+    usage_limits: 'Over 8,000,000 credits/month or custom volume, 1,000 MB file size, 60-day logs, Make API (1,000 req/min), SSO, 24/7 support',
+    documented_limits: 'Over 8,000,000 credits/month or custom volume, 1,000 MB file size, 60-day logs, Make API (1,000 req/min), SSO, 24/7 support',
     annual_commitment: true,
     tax_treatment: 'Unknown',
     pricing_status: 'Custom / quote-based',
     pricing_source: 'https://www.make.com/en/pricing',
-    verification_date: '2026-11-14'
+    verification_date: '2026-12-15'
   }
 ];
 
@@ -1594,12 +1613,12 @@ const integrations = [
     target_product_or_service: 'Zapier',
     target_product_name: 'Zapier',
     integration_type: 'Third-party connector',
-    directionality: 'Outbound',
-    data_flow_direction: 'Outbound',
-    trigger_model: 'Polling',
-    plan_dependency: 'All paid plans',
-    API_documentation_url: null,
-    verification_status: 'Vendor-claimed',
+    directionality: 'Bi-directional',
+    data_flow_direction: 'Bi-directional',
+    trigger_model: 'Event',
+    plan_dependency: 'All plans per KB guide (Zapier ApolloCLIAPI@1.2.1; /pricing API FAQ notes custom integrations require Custom plans)',
+    API_documentation_url: 'https://zapier.com/apps/apollo/integrations',
+    verification_status: 'Verified',
     evidence_reference: 'evd_batch2_apollo_int_zapier'
   },
 
@@ -1742,7 +1761,7 @@ const integrations = [
     integration_type: 'Native integration',
     directionality: 'Scenario-dependent',
     data_flow_direction: 'Scenario-dependent',
-    trigger_model: 'Polling',
+    trigger_model: 'Mixed',
     plan_dependency: 'All plans',
     API_documentation_url: 'https://apps.make.com/google-sheets',
     verification_status: 'Verified',
@@ -1799,8 +1818,8 @@ const integrations = [
     directionality: 'Inbound',
     data_flow_direction: 'Inbound',
     trigger_model: 'Event',
-    plan_dependency: 'All plans',
-    API_documentation_url: 'https://apps.make.com/webhooks',
+    plan_dependency: 'All plans (Webhooks module; Make Plan adds 3 Event subscriptions per /pricing)',
+    API_documentation_url: 'https://apps.make.com/gateway',
     verification_status: 'Verified',
     evidence_reference: 'evd_batch2_make_int_webhooks'
   }
@@ -1832,13 +1851,13 @@ const indiaSuitability = [
   },
   {
     product_id: 'prod_apollo',
-    legal_contracting_entity: 'ZenProspect, Inc.',
+    legal_contracting_entity: 'ZenLeads Inc.',
     INR_billing_status: 'unknown',
     GST_invoice_status: 'unknown',
-    support_region: 'Global / North America',
-    support_hours: 'Standard US business hours (Monday to Friday, 9am - 5pm EST/PST)',
+    support_region: 'Global (support region and regional desks not publicly specified)',
+    support_hours: 'Not publicly documented on www.apollo.io/pricing or /terms',
     India_data_coverage: 'Moderate (Global aggregation with India samples)',
-    data_residency_options: 'United States (AWS US-East/West multi-tenant cloud)',
+    data_residency_options: 'Not publicly disclosed on www.apollo.io/pricing or /terms',
     local_availability: 'Cross-border SaaS (Foreign Entity)',
     evidence_reference: 'evd_batch2_apollo_ind_primary',
     evidence_references: [
@@ -1898,13 +1917,13 @@ const indiaSuitability = [
   },
   {
     product_id: 'prod_make',
-    legal_contracting_entity: 'Celonis SE',
+    legal_contracting_entity: 'Celonis, Inc. / Celonis SE',
     INR_billing_status: 'unknown',
     GST_invoice_status: 'unknown',
-    support_region: 'Europe / Americas (Celonis SE / Integromat)',
-    support_hours: 'Standard European business hours (Monday to Friday, 9am - 5pm CET)',
+    support_region: 'Global (24/7 support on Enterprise; regional desks undisclosed)',
+    support_hours: 'Not publicly documented on Free/Make Plan (24/7 support listed for Enterprise on /pricing)',
     India_data_coverage: 'Not applicable',
-    data_residency_options: 'United States and European Union hosting zones (AWS)',
+    data_residency_options: 'AWS (EU/North America) per make.com/pricing; no APAC hosting listed',
     local_availability: 'Cross-border SaaS (Foreign Entity)',
     evidence_reference: 'evd_batch2_make_ind_primary',
     evidence_references: [
@@ -1929,37 +1948,57 @@ const PARTIALLY_SUPPORTED_IDS = new Set([
   'evd_batch2_smartlead_segments',
   'evd_batch2_customerio_segments',
   'evd_batch2_make_segments',
-  'evd_batch2_apollo_int_zapier',
+  'evd_batch2_make_legal_us',
   'evd_batch2_smartlead_int_make',
   'evd_batch2_customerio_int_zapier',
   'evd_batch2_apollo_ind_primary',
+  'evd_batch2_apollo_ind_inr',
   'evd_batch2_apollo_ind_coverage',
   'evd_batch2_smartlead_ind_primary',
   'evd_batch2_customerio_ind_primary',
-  'evd_batch2_make_ind_primary'
+  'evd_batch2_make_ind_primary',
+  'evd_batch2_make_ind_entity',
+  'evd_batch2_make_ind_hours'
+]);
+
+const UNABLE_TO_VERIFY_IDS = new Set([
+  'evd_batch2_apollo_ind_gst',
+  'evd_batch2_apollo_ind_region',
+  'evd_batch2_apollo_ind_hours',
+  'evd_batch2_apollo_ind_residency',
+  'evd_batch2_make_ind_inr',
+  'evd_batch2_make_ind_gst',
+  'evd_batch2_make_ind_region'
 ]);
 
 const VERBATIM_IDS = new Set([
   'evd_batch2_zohocrm_int_finance',
   'evd_batch2_apollo_int_hubspot',
-  'evd_batch2_make_int_webhooks',
-  'evd_batch2_apollo_ind_inr',
-  'evd_batch2_apollo_ind_gst',
+  'evd_batch2_apollo_int_zapier',
+  'evd_batch2_apollo_basic_monthly',
+  'evd_batch2_make_plan_5k_monthly',
+  'evd_batch2_make_ind_residency',
   'evd_batch2_smartlead_ind_hours',
   'evd_batch2_customerio_ind_inr',
-  'evd_batch2_customerio_ind_hours',
-  'evd_batch2_make_ind_hours'
+  'evd_batch2_customerio_ind_hours'
 ]);
 
 function addEvidence(claim) {
   const evidenceType = claim.evidence_type || (VERBATIM_IDS.has(claim.evidence_id) ? 'Verbatim' : 'Source-grounded paraphrase');
-  const reviewerStatus = claim.reviewer_status || (PARTIALLY_SUPPORTED_IDS.has(claim.evidence_id) ? 'Partially supported' : 'Verified against source');
+  const reviewerStatus = claim.reviewer_status || (
+    UNABLE_TO_VERIFY_IDS.has(claim.evidence_id)
+      ? 'Unable to verify'
+      : PARTIALLY_SUPPORTED_IDS.has(claim.evidence_id)
+        ? 'Partially supported'
+        : 'Verified against source'
+  );
+  const confidence = reviewerStatus === 'Unable to verify' ? 'Unknown' : (claim.confidence || 'High');
   factEvidence.push({
     ...claim,
     evidence_type: evidenceType,
     reviewer_status: reviewerStatus,
     verified_at: claim.verified_at || '2026-11-14',
-    confidence: claim.confidence || 'High',
+    confidence,
     publication_status: 'Internal only'
   });
 }
@@ -2007,22 +2046,24 @@ addEvidence({
   entity_type: 'Vendor',
   entity_id: 'ven_apollo',
   field_name: 'vendor_name',
-  claim_value: 'ZenProspect, Inc. dba Apollo.io is a Delaware corporation headquartered in San Francisco, California, USA.',
+  claim_value: 'ZenLeads Inc. d/b/a Apollo.io operates the Apollo B2B sales intelligence and engagement platform from Covina, California, USA.',
   claim_type: 'corporate_identity',
-  source_id: 'src_batch2_apollo_corporate',
-  evidence_excerpt: 'Apollo.io provides a leading B2B sales intelligence and engagement platform, operated by ZenProspect, Inc. in San Francisco, California.',
-  confidence: 'High'
+  source_id: 'src_batch2_apollo_terms',
+  evidence_excerpt: 'Apollo Terms of Service (Last Updated: August 10, 2026) contract with ZenLeads Inc. d/b/a Apollo.io, 440 N Barranca Ave #4750, Covina, CA 91723.',
+  confidence: 'High',
+  verified_at: '2026-12-15'
 });
 addEvidence({
   evidence_id: 'evd_batch2_apollo_legal_us',
   entity_type: 'Vendor',
   entity_id: 'ven_apollo',
   field_name: 'associated_legal_entities',
-  claim_value: 'Contracting entity: ZenProspect, Inc., San Francisco, CA, USA.',
+  claim_value: 'Contracting entity: ZenLeads Inc. d/b/a Apollo.io, Covina, CA, USA, governed by California law.',
   claim_type: 'corporate_identity',
   source_id: 'src_batch2_apollo_terms',
-  evidence_excerpt: 'These Terms of Service are entered into by and between ZenProspect, Inc. (dba Apollo.io), a Delaware corporation, and the subscribing customer.',
-  confidence: 'High'
+  evidence_excerpt: 'Terms of Service (Last Updated: August 10, 2026) specify ZenLeads Inc. d/b/a Apollo.io under California law with San Francisco County courts for non-arbitrable suits.',
+  confidence: 'High',
+  verified_at: '2026-12-15'
 });
 
 addEvidence({
@@ -2078,33 +2119,36 @@ addEvidence({
   entity_type: 'Vendor',
   entity_id: 'ven_make',
   field_name: 'vendor_name',
-  claim_value: 'Celonis SE is a European enterprise software company headquartered in Munich, Germany, operating Make.',
+  claim_value: 'Make is operated by Celonis, Inc. (New York, USA) and parent Celonis SE (Munich, Germany).',
   claim_type: 'corporate_identity',
   source_id: 'src_batch2_make_corporate',
-  evidence_excerpt: 'Make is an visual integration and workflow automation platform operated by Celonis SE, headquartered in Munich, Germany.',
-  confidence: 'High'
+  evidence_excerpt: 'Make homepage footer carries Copyright 2026 Celonis, Inc. and links Ethics & Compliance to parent company Celonis SE (www.make.com/privacy-notice).',
+  confidence: 'High',
+  verified_at: '2026-12-15'
 });
 addEvidence({
   evidence_id: 'evd_batch2_make_legal_de',
   entity_type: 'Vendor',
   entity_id: 'ven_make',
   field_name: 'associated_legal_entities',
-  claim_value: 'Parent company: Celonis SE, Munich, Germany.',
+  claim_value: 'Parent company: Celonis SE, Theresienstr. 6, 80333 Munich, Germany.',
   claim_type: 'corporate_identity',
-  source_id: 'src_batch2_make_terms',
-  evidence_excerpt: 'These Terms and Conditions are entered into by Celonis SE, Theresienstr. 6, 80333 Munich, Germany, operating the Make platform.',
-  confidence: 'High'
+  source_id: 'src_batch2_make_privacy',
+  evidence_excerpt: 'Make Privacy Notice (updated February 5, 2026) identifies parent Celonis SE (Munich, Germany) alongside US affiliate Celonis Inc.',
+  confidence: 'High',
+  verified_at: '2026-12-15'
 });
 addEvidence({
-  evidence_id: 'evd_batch2_make_legal_cz',
+  evidence_id: 'evd_batch2_make_legal_us',
   entity_type: 'Vendor',
   entity_id: 'ven_make',
   field_name: 'associated_legal_entities',
-  claim_value: 'Operating subsidiary: Integromat s.r.o., Prague, Czech Republic.',
+  claim_value: 'Operating entity: Celonis, Inc., One World Trade Center, 87th Floor, New York, NY 10007, USA.',
   claim_type: 'corporate_identity',
-  source_id: 'src_batch2_make_terms',
-  evidence_excerpt: 'Make platform technical operations and software maintenance are provided through Integromat s.r.o., Novakovych 434/39, 180 00 Prague 8, Czech Republic.',
-  confidence: 'High'
+  source_id: 'src_batch2_make_privacy',
+  evidence_excerpt: 'Make Privacy Notice lists Celonis Inc. at One World Trade Center, 87th Floor, New York, NY 10007; MSA PDF redirects to unregistered cdn.make.com.',
+  confidence: 'Medium',
+  verified_at: '2026-12-15'
 });
 
 // Product Description & Target Customer Segments Claims
@@ -2119,7 +2163,7 @@ const productSourceMeta = {
     source: 'src_batch2_apollo_corporate',
     pricingSource: 'src_batch2_apollo_pricing',
     descExcerpt: 'Apollo is the leading B2B sales intelligence and engagement platform. Find buyer contacts, enrich CRM records, and automate multi-step outbound sequences.',
-    segmentExcerpt: 'Loved by 1,000,000+ users across fast-growing startups, agencies, and global mid-market sales organizations.'
+    segmentExcerpt: 'Tier packaging spans Free ($0), Basic ($65/$49), Professional ($99/$79), and Custom Organization plans for startups, agencies, and mid-market revenue teams.'
   },
   prod_smartlead: {
     source: 'src_batch2_smartlead_corporate',
@@ -2136,14 +2180,18 @@ const productSourceMeta = {
   prod_make: {
     source: 'src_batch2_make_corporate',
     pricingSource: 'src_batch2_make_pricing',
-    descExcerpt: 'Make is the leading visual automation platform, allowing teams to connect apps, design multi-step workflows, and automate business processes with no code.',
-    segmentExcerpt: 'Scalable pricing plans designed for solopreneurs, growing startups, digital automation agencies, and enterprise IT teams.'
+    descExcerpt: 'Build and manage AI agents and automations in one visual landscape with 3,500+ out-of-the-box apps, custom JS/Python code modules, and Make Grid.',
+    segmentExcerpt: 'Pricing scales from Free (1,000 credits) through Make Plan slider (5k-8M credits) to Enterprise (>8M credits) for startups, agencies, and enterprise automation teams.'
   }
 };
 
 products.forEach(prod => {
   const pMeta = productSourceMeta[prod.product_id];
-  const verifiedAt = (prod.product_id === 'prod_zoho_crm' || prod.product_id === 'prod_smartlead') ? '2026-12-14' : '2026-11-14';
+  const verifiedAt = (prod.product_id === 'prod_apollo' || prod.product_id === 'prod_make')
+    ? '2026-12-15'
+    : (prod.product_id === 'prod_zoho_crm' || prod.product_id === 'prod_smartlead')
+      ? '2026-12-14'
+      : '2026-11-14';
   addEvidence({
     evidence_id: `evd_batch2_${prod.slug.replace('-', '')}_desc`,
     entity_type: 'Product',
@@ -2196,13 +2244,12 @@ const pricingPlanExcerpts = {
   prc_zohocrm_ult_inr_annual: 'Ultimate (India INR): ₹2,600 /user/month billed annually (₹31,200/yr) excluding 18% GST added at checkout.',
 
   // Apollo.io
-  prc_apollo_free: 'Free: $0 per user/month. 10,000 email credits/year, 10 export credits/month, basic filters, and 250 emails/day.',
-  prc_apollo_basic_monthly: 'Basic: $59 per user/month billed monthly. Unlimited email credits, 1,000 export credits/month, and 2 buying intent topics.',
-  prc_apollo_basic_annual: 'Basic: $49 per user/month billed annually ($588/year). Unlimited email credits, 1,000 export credits/month, and 2 buying intent topics.',
-  prc_apollo_pro_monthly: 'Professional: $99 per user/month billed monthly. Unlimited email credits, 2,000 export credits/month, pre-built reports, and dialer.',
-  prc_apollo_pro_annual: 'Professional: $79 per user/month billed annually ($948/year). Unlimited email credits, 2,000 export credits/month, pre-built reports, and dialer.',
-  prc_apollo_org_monthly: 'Organization: $149 per user/month billed monthly, minimum 3 users ($447/month). Unlimited email credits, 4,000 export credits/month, and 6 intent topics.',
-  prc_apollo_org_annual: 'Organization: $119 per user/month billed annually, minimum 3 users ($4,284/year). Unlimited email credits, 4,000 export credits/month, and 6 intent topics.',
+  prc_apollo_free: 'Free: $0 per user/mo monthly (75 credits) or $0 annual (900 credits). Unused credits do not roll over and expire at cycle end.',
+  prc_apollo_basic_monthly: 'Basic monthly: $65 per seat/month (2,500 credits/mo), 14-day trial available. "Prices exclude any applicable taxes."',
+  prc_apollo_basic_annual: 'Basic annual: $49 per seat/month (30,000 credits/yr billed annually at $588/user/yr). Prices exclude any applicable taxes.',
+  prc_apollo_pro_monthly: 'Professional monthly: $99 per seat/month (4,000 credits/mo), 14-day trial (75 credits). Prices exclude any applicable taxes.',
+  prc_apollo_pro_annual: 'Professional annual: $79 per seat/month (48,000 credits/yr billed annually at $948/user/yr). Prices exclude taxes.',
+  prc_apollo_org_annual: 'Organization: Custom Pricing, Annual Only (billed annually), Custom credits. No seat minimum displayed on www.apollo.io/pricing.',
 
   // Smartlead.ai
   prc_smartlead_basic_monthly: 'Base / Basic Plan: $39/mo billed monthly. Unlimited email accounts, 2,000 active contacts, 6,000 emails/month, and warmup.',
@@ -2222,14 +2269,14 @@ const pricingPlanExcerpts = {
   prc_customerio_enterprise: 'Enterprise: Custom quote-based pricing for high-volume senders over 100,000 profiles, requiring custom data warehouse sync and SLA guarantees.',
 
   // Make
-  prc_make_free: 'Free: $0/month. 1,000 operations/month, 100MB data transfer, unlimited active scenarios, and 15-minute minimum execution interval.',
-  prc_make_core_monthly: 'Core: $10.59/mo billed monthly for 10,000 operations/mo. Unlimited active scenarios, 1-minute execution interval, and Make API access.',
-  prc_make_core_annual: 'Core: $9/mo billed annually ($108/year) for 10,000 operations/mo. Unlimited active scenarios and 1-minute execution interval.',
-  prc_make_pro_monthly: 'Pro: $18.82/mo billed monthly for 10,000 operations/mo. Custom variables, scenario execution priority, and full-text log search.',
-  prc_make_pro_annual: 'Pro: $16/mo billed annually ($192/year) for 10,000 operations/mo. Custom variables and scenario execution priority.',
-  prc_make_teams_monthly: 'Teams: $34.12/mo billed monthly for 10,000 operations/mo. Multi-user roles, scenario sharing, and high-priority execution.',
-  prc_make_teams_annual: 'Teams: $29/mo billed annually ($348/year) for 10,000 operations/mo. Multi-user roles, team spaces, and high-priority execution.',
-  prc_make_enterprise: 'Enterprise: Custom quote-based pricing for high-volume automated workflows exceeding 800k operations, dedicated support, and enterprise SLA.'
+  prc_make_free: 'Free: $0/month, 1,000 credits/month, max 2 active scenarios, 15-minute minimum interval, 512 MB transfer, 7-day logs, no Make API.',
+  prc_make_plan_5k_monthly: '"As of August 27, credits are the billing unit in Make. Each action your scenario performs consumes a certain number of credits" ($10.59/mo monthly at 5k credits).',
+  prc_make_plan_5k_annual: 'Make Plan (5,000 credits/mo): $9/mo billed annually ($108/yr, $1.80/1k credits). Annual credits expire after 12 months; includes Make API (240 req/min).',
+  prc_make_plan_10k_monthly: 'Make Plan (10,000 credits/mo): $18.82/mo billed monthly ($1.88/1k credits). Includes 5 GB data transfer, 3 event subscriptions, 40-min max run, Make API.',
+  prc_make_plan_10k_annual: 'Make Plan (10,000 credits/mo): $16/mo billed annually ($192/yr, $1.60/1k credits). Includes 5 GB data transfer and 3 event subscriptions.',
+  prc_make_plan_20k_monthly: 'Make Plan (20,000 credits/mo): $34.12/mo billed monthly ($1.71/1k credits). Slider scales up to 8,000,000 credits/mo ($5,660.47/mo monthly).',
+  prc_make_plan_20k_annual: 'Make Plan (20,000 credits/mo): $29/mo billed annually ($348/yr, $1.45/1k credits). Slider scales up to 8,000,000 credits/mo ($4,811.40/mo annual).',
+  prc_make_enterprise: 'Enterprise: Custom quote-based pricing (>8,000,000 credits/mo tier); 1,000 MB file size, 60-day logs, unlimited event subscriptions, Make API (1,000 req/min), 24/7 support.'
 };
 
 const pricingSourceMap = {
@@ -2246,11 +2293,12 @@ pricingPlans.forEach(plan => {
   const sym = plan.currency === 'INR' ? '₹' : '$';
   let claimValue;
 
+  const taxNote = plan.tax_treatment === 'Tax Exclusive' ? ' Prices exclude any applicable taxes.' : '';
   if (plan.pricing_status === 'Publicly listed') {
     const gstNote = plan.tax_treatment === 'GST Documented / Added at Checkout' ? ' Applicable 18% GST added at checkout.' : '';
-    claimValue = `${plan.plan_name} is listed at ${sym}${plan.listed_price.toFixed(2)} ${plan.currency} (${plan.billing_interval}).${gstNote}`;
+    claimValue = `${plan.plan_name} is listed at ${sym}${plan.listed_price.toFixed(2)} ${plan.currency} (${plan.billing_interval}).${gstNote}${taxNote}`;
   } else {
-    claimValue = `${plan.plan_name} pricing is ${plan.pricing_status}.`;
+    claimValue = `${plan.plan_name} pricing is ${plan.pricing_status}.${taxNote}`;
   }
 
   addEvidence({
@@ -2301,22 +2349,26 @@ const integrationExcerpts = {
   int_apollo_salesforce: {
     source: 'src_batch2_apollo_salesforce_help',
     excerpt: 'Two-way synchronization between Apollo and Salesforce enables automatic contact, lead, and account mapping, activity logging, and bidirectional enrichment.',
-    confidence: 'High'
+    confidence: 'High',
+    verified_at: '2026-12-15'
   },
   int_apollo_hubspot: {
     source: 'src_batch2_apollo_hubspot_help',
     excerpt: 'This integration enables a bi-directional sync between HubSpot and Apollo. You can push and pull contacts, accounts, and deals, as well as push activities to HubSpot.',
-    confidence: 'High'
+    confidence: 'High',
+    verified_at: '2026-12-15'
   },
   int_apollo_gmail: {
     source: 'src_batch2_apollo_gmail_help',
     excerpt: 'Link your mailbox to send emails directly from Apollo, automatically log sent and received messages, and track opens and clicks across your outbound sequences.',
-    confidence: 'High'
+    confidence: 'High',
+    verified_at: '2026-12-15'
   },
   int_apollo_zapier: {
-    source: 'src_batch2_apollo_corporate',
-    excerpt: 'Connect Apollo with thousands of apps via Zapier to trigger actions when contacts are saved or sequence status changes.',
-    confidence: 'Medium'
+    source: 'src_batch2_zapier_apollo',
+    excerpt: 'Zapier ApolloCLIAPI connector provides 4 _resthook triggers (New Contact notes "there may be a delay of up to 30 minutes") and 10 actions/searches; Apollo KB documents master API key setup.',
+    confidence: 'High',
+    verified_at: '2026-12-15'
   },
 
   // Smartlead.ai
@@ -2374,28 +2426,33 @@ const integrationExcerpts = {
   // Make
   int_make_google_sheets: {
     source: 'src_batch2_make_app_sheets',
-    excerpt: 'The Make Google Sheets module supports watching rows, adding rows, updating cells, and performing batch formula calculations.',
-    confidence: 'High'
+    excerpt: 'Make Google Sheets app documents instant webhook triggers (Watch Changes and Perform a Function via Make add-on / Apps Script) plus polling triggers and row actions.',
+    confidence: 'High',
+    verified_at: '2026-12-15'
   },
   int_make_slack: {
     source: 'src_batch2_make_app_slack',
-    excerpt: 'Make modules for Slack allow posting channel messages, creating channels, sending direct messages, and listening for message reactions.',
-    confidence: 'High'
+    excerpt: 'Make Slack app documents instant Watch New Events webhook triggers plus channel/DM watchers and message/channel automation actions (HTTP 200).',
+    confidence: 'High',
+    verified_at: '2026-12-15'
   },
   int_make_airtable: {
     source: 'src_batch2_make_app_airtable',
-    excerpt: 'Integration modules in Make allow watching new records, creating records, searching tables, and updating cell fields in Airtable.',
-    confidence: 'High'
+    excerpt: 'Make Airtable app documents Watch Responses instant webhooks alongside record watch, search, create, and update modules (HTTP 200).',
+    confidence: 'High',
+    verified_at: '2026-12-15'
   },
   int_make_hubspot: {
     source: 'src_batch2_make_app_hubspot',
-    excerpt: 'Automate HubSpot CRM operations with Make modules to create contacts, update deals, watch pipeline stage changes, and manage company records.',
-    confidence: 'High'
+    excerpt: 'Make HubSpot CRM app documents instant CRM webhook triggers (requiring HubSpot developer account/Super Admin approval) alongside CRM Object, Contact, and Deal modules.',
+    confidence: 'High',
+    verified_at: '2026-12-15'
   },
   int_make_webhooks: {
     source: 'src_batch2_make_app_webhooks',
-    excerpt: 'Use the Custom webhook module to instantly trigger a scenario from any third-party service. This module generates a unique webhook URL that services call to send data to Make.',
-    confidence: 'High'
+    excerpt: 'Make Gateway Webhooks docs (apps.make.com/gateway, replacing 404 /webhooks) cover Custom webhook, Custom mailhook, and Webhook response instant triggers.',
+    confidence: 'High',
+    verified_at: '2026-12-15'
   }
 };
 
@@ -2466,50 +2523,51 @@ const indiaDimensionData = {
     }
   },
   prod_apollo: {
+    verified_at: '2026-12-15',
     primary: {
       source: 'src_batch2_apollo_terms',
-      excerpt: 'Apollo.io services are provided cross-border by ZenProspect, Inc. (Delaware, USA); all subscriptions are billed in USD without local Indian tax collection.',
+      excerpt: 'Apollo contracts via ZenLeads Inc. d/b/a Apollo.io (Covina, CA); pricing excludes taxes and Stripe local-currency checkout adds conversion fees without documented Indian GST.',
       confidence: 'Medium'
     },
     entity: {
       source: 'src_batch2_apollo_terms',
-      excerpt: 'These Terms of Service are entered into by and between ZenProspect, Inc. (dba Apollo.io), a Delaware corporation, and the subscribing customer.',
+      excerpt: 'Terms of Service (Last Updated: August 10, 2026) contract with ZenLeads Inc. d/b/a Apollo.io, 440 N Barranca Ave #4750, Covina, CA 91723.',
       confidence: 'High'
     },
     inr: {
-      source: 'src_batch2_apollo_pricing',
-      excerpt: 'All fees are quoted and payable in United States Dollars (USD) via major credit card or electronic payment.',
+      source: 'src_batch2_apollo_billing_help',
+      excerpt: 'Pricing lists USD ("Prices exclude any applicable taxes."); KB billing guide notes Stripe local-currency checkout at mid-market rate plus typically 2-4% fee, not native INR billing.',
       confidence: 'Medium'
     },
     gst: {
-      source: 'src_batch2_apollo_terms',
-      excerpt: 'Customer is responsible for all applicable taxes, levies, or duties imposed by taxing authorities other than taxes on ZenProspect\'s net income.',
-      confidence: 'Medium'
+      source: 'src_batch2_apollo_pricing',
+      excerpt: 'www.apollo.io/pricing states "Prices exclude any applicable taxes." and August 10, 2026 Terms omit Indian GSTIN billing or domestic GST invoice disclosures.',
+      confidence: 'Unknown'
     },
     region: {
-      source: 'src_batch2_apollo_corporate',
-      excerpt: 'Global customer assistance is delivered from ZenProspect headquarters in San Francisco, California and distributed remote support teams.',
-      confidence: 'Medium'
+      source: 'src_batch2_apollo_terms',
+      excerpt: 'Checked www.apollo.io, /pricing, and August 10, 2026 Terms pages name Covina/San Francisco US jurisdiction without disclosing regional India support centers.',
+      confidence: 'Unknown'
     },
     hours: {
-      source: 'src_batch2_apollo_corporate',
-      excerpt: 'Customer support is available via in-app chat and email Monday through Friday during standard US business hours (9:00 AM to 5:00 PM EST/PST).',
-      confidence: 'Medium'
+      source: 'src_batch2_apollo_pricing',
+      excerpt: 'Checked www.apollo.io/pricing and /terms pages do not publish explicit customer support operating hours or IST timezone SLAs.',
+      confidence: 'Unknown'
     },
     coverage: {
       source: 'src_batch2_apollo_corporate',
-      excerpt: 'Apollo indexes over 275 million business contacts and 73 million companies worldwide, with broad global coverage including Indian technology and services firms.',
+      excerpt: 'Apollo positions a global B2B contact database without publishing country-level India sample size or domestic MCA/GST registry verification metrics.',
       confidence: 'Medium'
     },
     residency: {
       source: 'src_batch2_apollo_terms',
-      excerpt: 'Apollo infrastructure and customer data are hosted within Amazon Web Services (AWS) data centers located in the United States.',
-      confidence: 'Medium'
+      excerpt: 'Customer cloud data residency regions are not specified on www.apollo.io, /pricing, or August 10, 2026 Terms.',
+      confidence: 'Unknown'
     },
     availability: {
       source: 'src_batch2_apollo_terms',
-      excerpt: 'Service is provided directly by ZenProspect, Inc., a Delaware corporation with offices in San Francisco, California, USA.',
-      confidence: 'Medium'
+      excerpt: 'Cross-border US SaaS agreement executed with ZenLeads Inc. d/b/a Apollo.io under California law.',
+      confidence: 'High'
     }
   },
   prod_smartlead: {
@@ -2607,34 +2665,35 @@ const indiaDimensionData = {
     }
   },
   prod_make: {
+    verified_at: '2026-12-15',
     primary: {
-      source: 'src_batch2_make_terms',
-      excerpt: 'Make services are contracted with Celonis SE (Munich, Germany) as cross-border SaaS; pricing is listed in USD/EUR without local Indian tax registration.',
+      source: 'src_batch2_make_privacy',
+      excerpt: 'Make is operated by Celonis, Inc. (NY) and parent Celonis SE (Munich) with USD pricing and AWS (EU/North America) hosting; March 2026 MSA sits on unregistered cdn.make.com.',
       confidence: 'Medium'
     },
     entity: {
-      source: 'src_batch2_make_terms',
-      excerpt: 'These Terms and Conditions are entered into by Celonis SE, Theresienstr. 6, 80333 Munich, Germany, operating the Make platform.',
-      confidence: 'High'
+      source: 'src_batch2_make_privacy',
+      excerpt: 'Make Privacy Notice names Celonis Inc. (New York) and parent Celonis SE (Munich); March 2026 MSA PDF naming Celonis, Inc. redirects to unregistered cdn.make.com.',
+      confidence: 'Medium'
     },
     inr: {
       source: 'src_batch2_make_pricing',
-      excerpt: 'Fees are billed in US Dollars (USD) or Euros (EUR) depending on account location; direct payment in Indian Rupees is not supported.',
-      confidence: 'Medium'
+      excerpt: 'make.com/pricing lists all Free and Make Plan fees in USD without documenting native INR billing or Indian payment methods.',
+      confidence: 'Unknown'
     },
     gst: {
       source: 'src_batch2_make_terms',
-      excerpt: 'Customers are responsible for taxes; Celonis does not provide Indian GST tax invoices for cross-border digital service transactions.',
-      confidence: 'Medium'
+      excerpt: 'Checked legal hub, disclaimer, and privacy-notice pages contain no Indian GST/GSTIN invoicing clause; March 2026 MSA redirects to unregistered cdn.make.com.',
+      confidence: 'Unknown'
     },
     region: {
       source: 'src_batch2_make_corporate',
-      excerpt: 'Technical customer support is provided by teams operating in Europe and the Americas during standard European business hours (9am - 5pm CET).',
-      confidence: 'Medium'
+      excerpt: 'www.make.com overview and /pricing do not disclose regional support locations or dedicated APAC/India support desks.',
+      confidence: 'Unknown'
     },
     hours: {
-      source: 'src_batch2_make_corporate',
-      excerpt: 'Technical customer support is provided by teams operating in Europe and the Americas during standard European business hours (9am - 5pm CET).',
+      source: 'src_batch2_make_pricing',
+      excerpt: 'make.com/pricing advertises 24/7 support on the Enterprise plan; explicit support hours for Free and Make Plan tiers are not documented.',
       confidence: 'Medium'
     },
     coverage: {
@@ -2643,13 +2702,13 @@ const indiaDimensionData = {
       confidence: 'High'
     },
     residency: {
-      source: 'src_batch2_make_terms',
-      excerpt: 'Make scenarios and execution data are hosted on Amazon Web Services infrastructure in US and EU hosting regions selected during account creation.',
+      source: 'src_batch2_make_pricing',
+      excerpt: 'Hosting row on make.com/pricing specifies "AWS (EU/North America)" across Free, Make Plan, and Enterprise tiers with no India or APAC region.',
       confidence: 'Medium'
     },
     availability: {
-      source: 'src_batch2_make_terms',
-      excerpt: 'Contracts are formed with Celonis SE, a European enterprise registered in Munich, Germany, operating cross-border SaaS services.',
+      source: 'src_batch2_make_privacy',
+      excerpt: 'Cross-border foreign SaaS operation under Celonis, Inc. (New York, USA) and parent Celonis SE (Munich, Germany).',
       confidence: 'High'
     }
   }
@@ -2804,8 +2863,12 @@ writeCanonicalJson('integrations.json', integrations);
 writeCanonicalJson('india_suitability.json', indiaSuitability);
 writeCanonicalJson('fact_evidence.json', factEvidence);
 
+let unknownCount = 0;
+
 const highConfidenceCount = factEvidence.filter(e => e.confidence === 'High').length;
 const mediumConfidenceCount = factEvidence.filter(e => e.confidence === 'Medium').length;
+const lowConfidenceCount = factEvidence.filter(e => e.confidence === 'Low').length;
+unknownCount = factEvidence.filter(e => e.confidence === 'Unknown').length;
 
 console.log(`Successfully generated canonical JSON dataset in: ${targetDir}`);
 console.log({
@@ -2819,7 +2882,7 @@ console.log({
   confidence_distribution: {
     High: highConfidenceCount,
     Medium: mediumConfidenceCount,
-    Low: 0,
-    Unknown: 0
+    Low: lowConfidenceCount,
+    Unknown: unknownCount
   }
 });

@@ -1,6 +1,13 @@
 import { defineConfig } from "vitest/config";
 import react from "@vitejs/plugin-react";
+import os from "node:os";
 import path from "node:path";
+
+const hostParallelism =
+  typeof os.availableParallelism === "function"
+    ? os.availableParallelism()
+    : os.cpus().length;
+const maxWorkers = Math.max(1, Math.min(4, hostParallelism));
 
 export default defineConfig({
   plugins: [react()],
@@ -11,8 +18,8 @@ export default defineConfig({
   },
   test: {
     globals: true,
-    // Limit worker fan-out so parallel jsdom/TypeScript compilation doesn't starve workers into 5000ms timeouts on multi-core hosts
-    maxWorkers: 4,
+    // Cap worker fan-out at min(4, host CPUs) so neither multi-core hosts nor 2-vCPU CI runners starve workers into 5000ms timeouts
+    maxWorkers,
     projects: [
       {
         extends: true,

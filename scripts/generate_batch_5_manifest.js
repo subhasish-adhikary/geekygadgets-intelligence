@@ -109,7 +109,7 @@ let doc = `# Batch 5 Evidence Audit Manifest & Source-Review Ledger
 
 **Document:** \`docs/BATCH_5_EVIDENCE_AUDIT_MANIFEST.md\`  
 **Milestone:** Phase 2 (Batch 5 Manual Product Profiling: Workflow Automation & Analytics)  
-**Audit Date:** 16 November 2026  
+**Audit Date:** 16 November 2026 (Updated 15 December 2026 — P2 Data Refresh)
 **Auditor:** Independent Research & Evidence Integrity Review  
 **Governing Standard:** [\`docs/RESEARCH_DATA_DICTIONARY.md\`](./RESEARCH_DATA_DICTIONARY.md) & [\`docs/SOURCE_REGISTER.md\`](./SOURCE_REGISTER.md) v1.4.3  
 **Dataset Reference:** \`data/research/batch-5/\`

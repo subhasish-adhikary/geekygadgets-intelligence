@@ -122,7 +122,7 @@
     "source_category": "Official Vendor Info",
     "source_permission_status": "approved_manual_only",
     "exact_source_url": "https://instantly.ai",
-    "accessed_on": "2026-11-12",
+    "accessed_on": "2026-12-15",
     "notes": "Official Instantly homepage and platform capabilities overview."
   },
   {
@@ -131,17 +131,44 @@
     "source_category": "Official Vendor Info",
     "source_permission_status": "approved_manual_only",
     "exact_source_url": "https://instantly.ai/pricing",
-    "accessed_on": "2026-11-12",
-    "notes": "Official pricing page detailing Outreach (Sending & Warmup) and Credits (Lead Finder) plans."
+    "accessed_on": "2026-12-15",
+    "notes": "Official pricing page detailing Outreach, Instantly Credits, VIP tiers, and feature comparison matrix."
+  },
+  {
+    "source_id": "src_batch1_instantly_pricing_md",
+    "hostname": "instantly.ai",
+    "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
+    "exact_source_url": "https://instantly.ai/pricing.md",
+    "accessed_on": "2026-12-15",
+    "notes": "Official Markdown pricing specification linked on instantly.ai/pricing detailing API v2, webhook gating, Nano credits, Bundles, and 14-day trial limits."
   },
   {
     "source_id": "src_batch1_instantly_api",
     "hostname": "developer.instantly.ai",
     "source_category": "Official Vendor Info",
     "source_permission_status": "approved_manual_only",
-    "exact_source_url": "https://developer.instantly.ai/api-v2",
-    "accessed_on": "2026-11-12",
-    "notes": "Official documentation for Instantly REST API v2."
+    "exact_source_url": "https://developer.instantly.ai/",
+    "accessed_on": "2026-12-15",
+    "notes": "Active Mintlify documentation portal for Instantly REST API v2 (https://api.instantly.ai/api/v2); legacy /api-v2 path returns HTTP 404."
+  },
+  {
+    "source_id": "src_batch1_instantly_ratelimit",
+    "hostname": "developer.instantly.ai",
+    "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
+    "exact_source_url": "https://developer.instantly.ai/getting-started/rate-limit",
+    "accessed_on": "2026-12-15",
+    "notes": "Official Instantly API v2 rate-limit documentation specifying 100 requests/second and 6,000 requests/minute shared across workspace keys."
+  },
+  {
+    "source_id": "src_batch1_instantly_webhooks",
+    "hostname": "developer.instantly.ai",
+    "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
+    "exact_source_url": "https://developer.instantly.ai/guides/webhook-events",
+    "accessed_on": "2026-12-15",
+    "notes": "Official Instantly API v2 webhook event guide covering POST /api/v2/webhooks, target_hook_url, and slack_app event subscriptions."
   },
   {
     "source_id": "src_batch1_instantly_terms",
@@ -149,8 +176,8 @@
     "source_category": "Official Vendor Info",
     "source_permission_status": "approved_manual_only",
     "exact_source_url": "https://instantly.ai/terms",
-    "accessed_on": "2026-11-12",
-    "notes": "Instantly Terms of Service documenting corporate identity and usage rules."
+    "accessed_on": "2026-12-15",
+    "notes": "Instantly Terms of Service (Last Updated: November 26, 2026) naming Foo Monk, LLC (Sheridan, Wyoming) as contracting entity."
   },
   {
     "source_id": "src_batch1_pabbly_corporate",

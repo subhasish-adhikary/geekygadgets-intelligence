@@ -77,7 +77,7 @@
     "source_category": "Official Vendor Info",
     "source_permission_status": "approved_manual_only",
     "exact_source_url": "https://www.apollo.io/",
-    "accessed_on": "2026-11-14",
+    "accessed_on": "2026-12-15",
     "notes": "Official Apollo.io homepage detailing B2B lead search, contact database, and sales workflows."
   },
   {
@@ -86,8 +86,8 @@
     "source_category": "Official Vendor Info",
     "source_permission_status": "approved_manual_only",
     "exact_source_url": "https://www.apollo.io/pricing",
-    "accessed_on": "2026-11-14",
-    "notes": "Official Apollo.io pricing page detailing Free, Basic, Professional, and Organization plans."
+    "accessed_on": "2026-12-15",
+    "notes": "Official Apollo.io pricing page detailing Free, Basic, Professional, and Organization (Custom/Annual Only) plans, unified credits, and 14-day trial."
   },
   {
     "source_id": "src_batch2_apollo_api",
@@ -95,8 +95,8 @@
     "source_category": "Official Vendor Info",
     "source_permission_status": "approved_manual_only",
     "exact_source_url": "https://docs.apollo.io/",
-    "accessed_on": "2026-11-14",
-    "notes": "Official Apollo.io developer documentation and REST API reference."
+    "accessed_on": "2026-12-15",
+    "notes": "Official Apollo.io ReadMe developer documentation (https://api.apollo.io/api/v1/, x-api-key and OAuth 2.0 Bearer auth, rate limits, CLI, MCP)."
   },
   {
     "source_id": "src_batch2_apollo_terms",
@@ -104,8 +104,8 @@
     "source_category": "Official Vendor Info",
     "source_permission_status": "approved_manual_only",
     "exact_source_url": "https://www.apollo.io/terms",
-    "accessed_on": "2026-11-14",
-    "notes": "Official Apollo.io Terms of Service documenting ZenProspect, Inc. legal entity and acceptable use."
+    "accessed_on": "2026-12-15",
+    "notes": "Official Apollo.io Terms of Service (Last Updated: August 10, 2026) naming ZenLeads Inc. d/b/a Apollo.io (Covina, CA) and California law."
   },
   {
     "source_id": "src_batch2_smartlead_corporate",
@@ -203,8 +203,8 @@
     "source_category": "Official Vendor Info",
     "source_permission_status": "approved_manual_only",
     "exact_source_url": "https://www.make.com/en",
-    "accessed_on": "2026-11-14",
-    "notes": "Official Make homepage describing visual integration, app workflows, and automation."
+    "accessed_on": "2026-12-15",
+    "notes": "Official Make homepage (redirects to https://www.make.com/; footer copyright Celonis, Inc.) describing AI workflows, agents, MCP, and 3,500+ app connectors."
   },
   {
     "source_id": "src_batch2_make_pricing",
@@ -212,8 +212,8 @@
     "source_category": "Official Vendor Info",
     "source_permission_status": "approved_manual_only",
     "exact_source_url": "https://www.make.com/en/pricing",
-    "accessed_on": "2026-11-14",
-    "notes": "Official Make pricing page detailing Free, Core, Pro, Teams, and Enterprise tiers."
+    "accessed_on": "2026-12-15",
+    "notes": "Official Make pricing page (HTTP 308 to https://www.make.com/pricing) detailing Free, Make Plan credit slider (5k-8M credits/mo), Enterprise, and AWS (EU/North America) hosting."
   },
   {
     "source_id": "src_batch2_make_api",
@@ -221,8 +221,8 @@
     "source_category": "Official Vendor Info",
     "source_permission_status": "approved_manual_only",
     "exact_source_url": "https://www.make.com/en/help/tools/make-api",
-    "accessed_on": "2026-11-14",
-    "notes": "Official Make REST API documentation and scenario management guide."
+    "accessed_on": "2026-12-15",
+    "notes": "Legacy Make API help URL (HTTP 301 redirects to help.make.com/, which links to unregistered developers.make.com/api-documentation)."
   },
   {
     "source_id": "src_batch2_make_terms",
@@ -230,8 +230,17 @@
     "source_category": "Official Vendor Info",
     "source_permission_status": "approved_manual_only",
     "exact_source_url": "https://www.make.com/terms-and-conditions",
-    "accessed_on": "2026-11-14",
-    "notes": "Official Make Terms and Conditions documenting Celonis SE and Integromat s.r.o. legal entities."
+    "accessed_on": "2026-12-15",
+    "notes": "Official Make legal hub linking to Master Services Agreement (301 to unregistered cdn.make.com March 2026 PDF naming Celonis, Inc.) and Website disclaimer."
+  },
+  {
+    "source_id": "src_batch2_make_privacy",
+    "hostname": "www.make.com",
+    "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
+    "exact_source_url": "https://www.make.com/privacy-notice",
+    "accessed_on": "2026-12-15",
+    "notes": "Official Make Privacy Notice (updated February 5, 2026) documenting Celonis SE (Munich) and Celonis Inc. (One World Trade Center, 87th Floor, New York, NY 10007)."
   },
   {
     "source_id": "src_batch2_zoho_contracting_entities",
@@ -284,8 +293,8 @@
     "source_category": "Official Vendor Info",
     "source_permission_status": "approved_manual_only",
     "exact_source_url": "https://knowledge.apollo.io/hc/en-us/articles/4414356051725-Integrate-Salesforce-with-Apollo",
-    "accessed_on": "2026-11-14",
-    "notes": "Official Apollo Knowledge Base guide for bi-directional Salesforce CRM integration."
+    "accessed_on": "2026-12-15",
+    "notes": "Official Apollo Knowledge Base guide for bi-directional Salesforce CRM integration (HTTP 200)."
   },
   {
     "source_id": "src_batch2_apollo_hubspot_help",
@@ -293,8 +302,8 @@
     "source_category": "Official Vendor Info",
     "source_permission_status": "approved_manual_only",
     "exact_source_url": "https://knowledge.apollo.io/hc/en-us/articles/4416619021837-Integrate-HubSpot-with-Apollo",
-    "accessed_on": "2026-11-14",
-    "notes": "Official Apollo Knowledge Base guide for bi-directional HubSpot CRM integration."
+    "accessed_on": "2026-12-15",
+    "notes": "Official Apollo Knowledge Base guide for bi-directional HubSpot CRM integration (HTTP 200)."
   },
   {
     "source_id": "src_batch2_apollo_gmail_help",
@@ -302,8 +311,35 @@
     "source_category": "Official Vendor Info",
     "source_permission_status": "approved_manual_only",
     "exact_source_url": "https://knowledge.apollo.io/hc/en-us/articles/4409127806093-Link-Your-Mailbox-to-Apollo",
-    "accessed_on": "2026-11-14",
-    "notes": "Official Apollo Knowledge Base guide for linking mailboxes (Gmail, Google Workspace, Microsoft Outlook) to Apollo."
+    "accessed_on": "2026-12-15",
+    "notes": "Official Apollo Knowledge Base guide for linking mailboxes (Gmail, Google Workspace, Microsoft Outlook) to Apollo (HTTP 200)."
+  },
+  {
+    "source_id": "src_batch2_apollo_zapier_help",
+    "hostname": "knowledge.apollo.io",
+    "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
+    "exact_source_url": "https://knowledge.apollo.io/hc/en-us/articles/4415362778509-Integrate-Zapier-with-Apollo",
+    "accessed_on": "2026-12-15",
+    "notes": "Official Apollo Knowledge Base guide detailing Zapier connection via master API key in Settings > Integrations > API keys."
+  },
+  {
+    "source_id": "src_batch2_apollo_billing_help",
+    "hostname": "knowledge.apollo.io",
+    "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
+    "exact_source_url": "https://knowledge.apollo.io/hc/en-us/articles/4677130104333-Customize-and-Manage-Your-Apollo-Plan",
+    "accessed_on": "2026-12-15",
+    "notes": "Official Apollo KB billing guide noting Stripe local currency checkout option at mid-market rate plus 2-4% conversion fee."
+  },
+  {
+    "source_id": "src_batch2_zapier_apollo",
+    "hostname": "zapier.com",
+    "source_category": "Official Vendor Info",
+    "source_permission_status": "approved_manual_only",
+    "exact_source_url": "https://zapier.com/apps/apollo/integrations",
+    "accessed_on": "2026-12-15",
+    "notes": "Official Zapier app directory listing ApolloCLIAPI@1.2.1 with 4 _resthook event triggers and 10 actions/searches."
   },
   {
     "source_id": "src_batch2_smartlead_hubspot_help",
@@ -383,8 +419,8 @@
     "source_category": "Official Vendor Info",
     "source_permission_status": "approved_manual_only",
     "exact_source_url": "https://apps.make.com/google-sheets",
-    "accessed_on": "2026-11-14",
-    "notes": "Official Make module documentation for Google Sheets triggers and actions."
+    "accessed_on": "2026-12-15",
+    "notes": "Official Make module documentation for Google Sheets polling row watch and instant Watch Changes / Perform a Function webhook triggers."
   },
   {
     "source_id": "src_batch2_make_app_slack",
@@ -392,8 +428,8 @@
     "source_category": "Official Vendor Info",
     "source_permission_status": "approved_manual_only",
     "exact_source_url": "https://apps.make.com/slack",
-    "accessed_on": "2026-11-14",
-    "notes": "Official Make module documentation for Slack messaging and channel automation."
+    "accessed_on": "2026-12-15",
+    "notes": "Official Make module documentation for Slack messaging, Watch New Events webhooks, and channel actions."
   },
   {
     "source_id": "src_batch2_make_app_airtable",
@@ -401,8 +437,8 @@
     "source_category": "Official Vendor Info",
     "source_permission_status": "approved_manual_only",
     "exact_source_url": "https://apps.make.com/airtable",
-    "accessed_on": "2026-11-14",
-    "notes": "Official Make module documentation for Airtable record triggers and actions."
+    "accessed_on": "2026-12-15",
+    "notes": "Official Make module documentation for Airtable record actions and Watch Responses instant webhooks."
   },
   {
     "source_id": "src_batch2_make_app_hubspot",
@@ -410,16 +446,16 @@
     "source_category": "Official Vendor Info",
     "source_permission_status": "approved_manual_only",
     "exact_source_url": "https://apps.make.com/hubspotcrm",
-    "accessed_on": "2026-11-14",
-    "notes": "Official Make module documentation for HubSpot CRM modules."
+    "accessed_on": "2026-12-15",
+    "notes": "Official Make module documentation for HubSpot CRM modules and instant CRM webhook triggers."
   },
   {
     "source_id": "src_batch2_make_app_webhooks",
     "hostname": "apps.make.com",
     "source_category": "Official Vendor Info",
     "source_permission_status": "approved_manual_only",
-    "exact_source_url": "https://apps.make.com/webhooks",
-    "accessed_on": "2026-11-14",
-    "notes": "Official Make module documentation for Custom Webhooks instant triggers and responses."
+    "exact_source_url": "https://apps.make.com/gateway",
+    "accessed_on": "2026-12-15",
+    "notes": "Official Make Gateway Webhooks module docs covering Custom webhook, Custom mailhook, and Webhook response instant triggers (replaces 404 apps.make.com/webhooks)."
   }
 ]
