@@ -12,7 +12,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { loadSourceRegister } from '../governance/source_register.mjs';
 import { loadAllResearchData } from '../normalization/research_normalizer.mjs';
-import { validateGovernanceManifest } from '../governance/manifest.mjs';
+import { validateGovernanceManifest, checkSourcePermissionForBasis } from '../governance/manifest.mjs';
 
 export const RESTRICTED_INTERNAL_KEYS = Object.freeze([
   'candidate_id',
@@ -380,6 +380,231 @@ export function buildCatalogueDataset(options = {}) {
     }
 
     sanitizedIndia.push(ind);
+  }
+
+  // 9b. Process Lean Product-Level Publications (Independent Factual Reporting / Affirmative Consent)
+  const productPublications = Array.isArray(manifest.product_publications)
+    ? manifest.product_publications
+    : [];
+
+  // Pre-index fact evidence by entity_id for fast lookup
+  const evidenceByEntityId = new Map();
+  for (const ev of corpus.factEvidence) {
+    let list = evidenceByEntityId.get(ev.entity_id);
+    if (!list) {
+      list = [];
+      evidenceByEntityId.set(ev.entity_id, list);
+    }
+    list.push(ev);
+  }
+
+  function inspectEvidenceRecords(evidenceList, basis) {
+    const urls = [];
+    const dates = [];
+    for (const ev of evidenceList) {
+      const source = corpus.sourceById.get(ev.source_id);
+      if (!source || !source.exact_source_url) {
+        return { permitted: false, urls: [], dates: [] };
+      }
+      let parsedUrl;
+      try {
+        parsedUrl = new URL(source.exact_source_url);
+      } catch {
+        return { permitted: false, urls: [], dates: [] };
+      }
+      if (parsedUrl.protocol !== 'http:' && parsedUrl.protocol !== 'https:') {
+        return { permitted: false, urls: [], dates: [] };
+      }
+      if (source.hostname.toLowerCase() !== parsedUrl.hostname.toLowerCase()) {
+        return { permitted: false, urls: [], dates: [] };
+      }
+      const perm = checkSourcePermissionForBasis(sourceRegister, source.hostname, basis);
+      if (!perm.basisAllowed) {
+        return { permitted: false, urls: [], dates: [] };
+      }
+      urls.push(source.exact_source_url);
+      if (typeof ev.verified_at === 'string' && /^\d{4}-\d{2}-\d{2}/.test(ev.verified_at)) {
+        dates.push(ev.verified_at.slice(0, 10));
+      }
+    }
+    return { permitted: true, urls, dates };
+  }
+
+  for (const pub of productPublications) {
+    if (pub.publication_decision !== 'approved_for_publication') {
+      continue;
+    }
+    const rawProd = corpus.productById.get(pub.product_id) || corpus.productBySlug.get(pub.product_id);
+    if (!rawProd || (rawProd.product_status && rawProd.product_status !== 'Active')) {
+      continue;
+    }
+    if (publishedProductSlugs.has(rawProd.slug)) {
+      continue;
+    }
+    const rawVen = corpus.vendorById.get(rawProd.vendor_id);
+    if (!rawVen) {
+      continue;
+    }
+
+    const coreEv = [
+      ...(evidenceByEntityId.get(rawProd.product_id) || []),
+      ...(evidenceByEntityId.get(rawVen.vendor_id) || []),
+    ];
+    const coreCheck = inspectEvidenceRecords(coreEv, pub.publication_basis);
+    if (!coreCheck.permitted || coreCheck.urls.length === 0) {
+      continue;
+    }
+
+    const sourceUrlSet = new Set(coreCheck.urls);
+    const verifiedDates = [...coreCheck.dates];
+    const includeOptional = pub.include_optional_sections !== false;
+
+    if (includeOptional) {
+      // Optional Pricing Plans (omit individual plans if linked evidence fails source policy)
+      for (const rawPlan of corpus.pricingPlans) {
+        if (rawPlan.product_id !== rawProd.product_id) continue;
+        const planEv = evidenceByEntityId.get(rawPlan.pricing_id) || [];
+        if (planEv.length > 0) {
+          const check = inspectEvidenceRecords(planEv, pub.publication_basis);
+          if (!check.permitted) continue;
+          check.urls.forEach((u) => sourceUrlSet.add(u));
+          verifiedDates.push(...check.dates);
+        }
+        const plan = {
+          product_slug: rawProd.slug,
+          plan_name: rawPlan.plan_name,
+        };
+        if (rawPlan.listed_price !== undefined) plan.listed_price = rawPlan.listed_price;
+        if (rawPlan.currency !== undefined) plan.currency = rawPlan.currency;
+        if (rawPlan.billing_interval) plan.billing_interval = rawPlan.billing_interval;
+        if (rawPlan.billing_basis) plan.billing_basis = rawPlan.billing_basis;
+        if (rawPlan.minimum_seats !== null && rawPlan.minimum_seats !== undefined) {
+          plan.minimum_seats = rawPlan.minimum_seats;
+        }
+        if (rawPlan.usage_limits) plan.usage_limits = rawPlan.usage_limits;
+        if (rawPlan.annual_commitment !== null && rawPlan.annual_commitment !== undefined) {
+          plan.annual_commitment = rawPlan.annual_commitment;
+        }
+        if (rawPlan.tax_treatment) plan.tax_treatment = rawPlan.tax_treatment;
+        if (rawPlan.pricing_status) plan.pricing_status = rawPlan.pricing_status;
+        sanitizedPricing.push(plan);
+      }
+
+      // Optional Integrations (omit individual integrations if linked evidence fails source policy)
+      for (const rawInt of corpus.integrations) {
+        if (rawInt.product_id !== rawProd.product_id) continue;
+        const intEvMap = new Map();
+        for (const ev of evidenceByEntityId.get(rawInt.integration_id) || []) {
+          intEvMap.set(ev.evidence_id, ev);
+        }
+        if (rawInt.evidence_reference) {
+          const refEv = corpus.evidenceById.get(rawInt.evidence_reference);
+          if (refEv) intEvMap.set(refEv.evidence_id, refEv);
+        }
+        const intEvList = [...intEvMap.values()];
+        if (intEvList.length > 0) {
+          const check = inspectEvidenceRecords(intEvList, pub.publication_basis);
+          if (!check.permitted) continue;
+          check.urls.forEach((u) => sourceUrlSet.add(u));
+          verifiedDates.push(...check.dates);
+        }
+        const intg = {
+          product_slug: rawProd.slug,
+          target_name: rawInt.target_name,
+        };
+        if (rawInt.target_product_name) intg.target_product_name = rawInt.target_product_name;
+        if (rawInt.integration_type) intg.integration_type = rawInt.integration_type;
+        if (rawInt.data_flow_direction) intg.data_flow_direction = rawInt.data_flow_direction;
+        if (rawInt.trigger_model) intg.trigger_model = rawInt.trigger_model;
+        if (rawInt.plan_dependency) intg.plan_dependency = rawInt.plan_dependency;
+        if (rawInt.api_documentation_url) intg.api_documentation_url = rawInt.api_documentation_url;
+        if (rawInt.verification_status) intg.verification_status = rawInt.verification_status;
+        sanitizedIntegrations.push(intg);
+      }
+
+      // Optional India Suitability (omit if linked evidence fails source policy)
+      const rawIndia = corpus.indiaByProductId.get(rawProd.product_id);
+      if (rawIndia) {
+        const indEvList = (rawIndia.evidence_references || [])
+          .map((id) => corpus.evidenceById.get(id))
+          .filter(Boolean);
+        let indiaAllowed = true;
+        if (indEvList.length > 0) {
+          const check = inspectEvidenceRecords(indEvList, pub.publication_basis);
+          if (!check.permitted) {
+            indiaAllowed = false;
+          } else {
+            check.urls.forEach((u) => sourceUrlSet.add(u));
+            verifiedDates.push(...check.dates);
+          }
+        }
+        if (indiaAllowed) {
+          const ind = {
+            product_slug: rawProd.slug,
+            legal_contracting_entity: rawIndia.legal_contracting_entity,
+          };
+          if (rawIndia.inr_billing_status) ind.inr_billing_status = rawIndia.inr_billing_status;
+          if (rawIndia.inr_billing_supported !== undefined) {
+            ind.inr_billing_supported = rawIndia.inr_billing_supported;
+          }
+          if (rawIndia.gst_invoice_status) ind.gst_invoice_status = rawIndia.gst_invoice_status;
+          if (rawIndia.gst_invoice_supported !== undefined) {
+            ind.gst_invoice_supported = rawIndia.gst_invoice_supported;
+          }
+          if (rawIndia.support_region) ind.support_region = rawIndia.support_region;
+          if (rawIndia.support_hours) ind.support_hours = rawIndia.support_hours;
+          if (rawIndia.india_data_coverage) ind.india_data_coverage = rawIndia.india_data_coverage;
+          if (rawIndia.data_residency_options) ind.data_residency_options = rawIndia.data_residency_options;
+          if (rawIndia.local_availability) ind.local_availability = rawIndia.local_availability;
+          sanitizedIndia.push(ind);
+        }
+      }
+    }
+
+    verifiedDates.sort();
+    const lastVerifiedDate = verifiedDates.length > 0 ? verifiedDates[verifiedDates.length - 1] : undefined;
+
+    const prod = {
+      name: rawProd.product_name,
+      slug: rawProd.slug,
+      category: rawProd.primary_category,
+      description: rawProd.product_description,
+      vendor_slug: rawVen.slug,
+      publication_basis: pub.publication_basis,
+      source_urls: [...sourceUrlSet].sort(),
+    };
+    if (lastVerifiedDate) prod.last_verified_date = lastVerifiedDate;
+    if (rawProd.product_url) prod.product_url = rawProd.product_url;
+    if (Array.isArray(rawProd.primary_use_cases) && rawProd.primary_use_cases.length) {
+      prod.primary_use_cases = [...rawProd.primary_use_cases];
+    }
+    if (Array.isArray(rawProd.target_customer_segments) && rawProd.target_customer_segments.length) {
+      prod.target_customer_segments = [...rawProd.target_customer_segments];
+    }
+    if (rawProd.deployment_type) prod.deployment_type = rawProd.deployment_type;
+    if (rawProd.api_status) prod.api_status = rawProd.api_status;
+    if (rawProd.api_available !== undefined) prod.api_available = rawProd.api_available;
+    if (rawProd.trial_status) prod.trial_status = rawProd.trial_status;
+    if (rawProd.free_trial_available !== undefined) {
+      prod.free_trial_available = rawProd.free_trial_available;
+    }
+    if (rawProd.free_plan_available !== undefined) {
+      prod.free_plan_available = rawProd.free_plan_available;
+    }
+
+    sanitizedProducts.push(prod);
+    publishedProductSlugs.add(rawProd.slug);
+
+    if (!publishedVendorIds.has(rawVen.vendor_id)) {
+      const ven = {
+        name: rawVen.vendor_name,
+        slug: rawVen.slug,
+      };
+      if (rawVen.website_url) ven.website_url = rawVen.website_url;
+      if (rawVen.hq_country) ven.hq_country = rawVen.hq_country;
+      sanitizedVendors.push(ven);
+      publishedVendorIds.add(rawVen.vendor_id);
+    }
   }
 
   // 10. Restricted Internal Keys and Hostile Properties Defense

@@ -80,7 +80,11 @@ export function ProductIntegrationsSection({
                       </span>
                       <span>
                         Status:{' '}
-                        {intItem.verification_status === 'verified' ? 'Verified' : 'Unverified'}
+                        {intItem.verification_status?.toLowerCase() === 'verified'
+                          ? 'Verified'
+                          : intItem.verification_status === 'Vendor-claimed'
+                          ? 'Vendor-claimed'
+                          : intItem.verification_status || 'Unverified'}
                       </span>
                     </div>
                     {intItem.api_documentation_url && (

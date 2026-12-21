@@ -120,16 +120,16 @@ describe('SoftwareCatalogueIndex Component', () => {
 
       // Verify category tabs render with 0 count
       expect(screen.getByText('All Categories')).toBeDefined();
-      expect(screen.getByText('0 products approved for publication')).toBeDefined();
+      expect(screen.getByText('0 products published')).toBeDefined();
     });
 
-    it('renders empty catalogue state by default in current production mode', () => {
-      // Default rendering reads from src/lib/data/catalogue.ts which currently has 0 approved products
+    it('renders the 19 published products by default under D-024 independent factual reporting', () => {
       render(<SoftwareCatalogueIndex />);
 
-      expect(
-        screen.getByText('No software products are currently approved for publication.')
-      ).toBeDefined();
+      expect(screen.getByText(/Showing/i)).toBeDefined();
+      expect(screen.getByText(/published products/i)).toBeDefined();
+      expect(screen.getByText('Freshsales')).toBeDefined();
+      expect(screen.queryByText('June.so')).toBeNull();
     });
   });
 

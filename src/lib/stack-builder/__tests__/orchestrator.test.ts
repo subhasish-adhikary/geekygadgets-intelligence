@@ -82,7 +82,8 @@ describe('Phase 4.5 WP1B: Stateless Stack Builder Orchestration Adapter', () => 
     vi.restoreAllMocks();
   });
 
-  it('validates a legitimate request and runs cleanly on the zero-clearance empty public catalogue baseline', () => {
+  it('validates a legitimate request and runs cleanly on an empty public catalogue baseline', () => {
+    vi.spyOn(catalogue, 'getPublishedProducts').mockReturnValue([]);
     const outcome = runStackAuditWorkflow(makeValidRequest());
     expect(outcome.ok).toBe(true);
     if (!outcome.ok) return;

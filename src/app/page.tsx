@@ -129,13 +129,13 @@ export default function HomePage() {
                 <div className="grid grid-cols-2 gap-3">
                   <div className="rounded-md border border-border bg-background/60 p-3 space-y-1">
                     <span className="text-[11px] uppercase tracking-wider text-muted-foreground block">
-                      Cleared Live Vendors
+                      Published Live Products
                     </span>
                     <span className="text-lg font-bold font-mono tabular-nums text-foreground">
                       {publishedProducts.length}
                     </span>
                     <span className="text-[11px] text-muted-foreground block">
-                      Strict Dim 6 clearance gate
+                      Source-backed factual reporting
                     </span>
                   </div>
                   <div className="rounded-md border border-border bg-background/60 p-3 space-y-1">

@@ -35,8 +35,11 @@ describe('Synthetic Prototype Demo Catalogue & Zero-PII Analytics', () => {
     }
   });
 
-  it('keeps Layer 4 live published catalogue untouched at zero clearances', () => {
-    expect(getPublishedProducts()).toEqual([]);
+  it('keeps synthetic demo-* fixtures completely separate from published real products', () => {
+    const publishedSlugs = new Set(getPublishedProducts().map((p) => p.slug));
+    for (const demo of getPrototypeDemoProducts()) {
+      expect(publishedSlugs.has(demo.slug)).toBe(false);
+    }
   });
 
   it('strictly refuses to resolve non-demo or unpublished product slugs', () => {

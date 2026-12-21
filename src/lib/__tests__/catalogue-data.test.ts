@@ -12,54 +12,57 @@ import {
 } from '@/lib/data/catalogue';
 
 describe('Public Catalogue Typed Data Access (src/lib/data/catalogue.ts)', () => {
-  it('returns valid empty collections when no products are cleared', () => {
+  it('returns valid published collections under D-024 independent factual reporting (19 Active products)', () => {
     const products = getPublishedProducts();
     expect(Array.isArray(products)).toBe(true);
-    expect(products.length).toBe(0);
+    expect(products.length).toBe(19);
+    expect(products.some((p) => p.slug === 'june')).toBe(false);
 
     const vendors = getPublishedVendors();
     expect(Array.isArray(vendors)).toBe(true);
-    expect(vendors.length).toBe(0);
+    expect(vendors.length).toBe(19);
 
     const pricing = getPublishedPricingPlans('freshsales');
     expect(Array.isArray(pricing)).toBe(true);
-    expect(pricing.length).toBe(0);
+    expect(pricing.length).toBeGreaterThan(0);
 
     const integrations = getPublishedIntegrations('freshsales');
     expect(Array.isArray(integrations)).toBe(true);
-    expect(integrations.length).toBe(0);
+    expect(integrations.length).toBeGreaterThan(0);
 
     const india = getPublishedIndiaSuitability('freshsales');
-    expect(india).toBeNull();
+    expect(india).not.toBeNull();
   });
 
-  it('returns null for nonexistent or unapproved product slug without fabricating fallbacks', () => {
-    expect(getPublishedProductBySlug('freshsales')).toBeNull();
-    expect(getPublishedProductBySlug('zoho-crm')).toBeNull();
+  it('returns null for nonexistent or discontinued product slugs without fabricating fallbacks', () => {
     expect(getPublishedProductBySlug('nonexistent')).toBeNull();
+    expect(getPublishedProductBySlug('june')).toBeNull();
+    expect(getPublishedProductBySlug('brevo')).toBeNull();
   });
 
-  it('returns empty array when querying products by category', () => {
-    expect(getPublishedProductsByCategory('CRM and Revenue Operations')).toEqual([]);
-    expect(getPublishedProductsByCategory('Prospecting and Enrichment')).toEqual([]);
-    expect(getPublishedProductsByCategory('Sales Engagement and Outbound')).toEqual([]);
-    expect(getPublishedProductsByCategory('Marketing Automation and ABM')).toEqual([]);
-    expect(getPublishedProductsByCategory('Workflow Automation')).toEqual([]);
-    expect(getPublishedProductsByCategory('Analytics and Attribution')).toEqual([]);
+  it('returns published products accurately when querying by canonical category', () => {
+    const crm = getPublishedProductsByCategory('CRM and Revenue Operations');
+    expect(crm.length).toBeGreaterThan(0);
+    expect(crm.every((p) => p.category === 'CRM and Revenue Operations')).toBe(true);
+    expect(getPublishedProductsByCategory('Prospecting and Enrichment').length).toBeGreaterThan(0);
+    expect(getPublishedProductsByCategory('Sales Engagement and Outbound').length).toBeGreaterThan(0);
+    expect(getPublishedProductsByCategory('Marketing Automation and ABM').length).toBeGreaterThan(0);
+    expect(getPublishedProductsByCategory('Workflow Automation').length).toBeGreaterThan(0);
+    expect(getPublishedProductsByCategory('Analytics and Attribution').length).toBeGreaterThan(0);
   });
 
-  it('returns null for vendor query when no vendors are cleared', () => {
-    expect(getPublishedVendorBySlug('freshworks')).toBeNull();
-    expect(getPublishedVendorBySlug('zoho')).toBeNull();
+  it('returns vendor records for published vendors and null for unknown vendors', () => {
+    expect(getPublishedVendorBySlug('freshworks')?.name).toBe('Freshworks Inc.');
+    expect(getPublishedVendorBySlug('nonexistent-vendor')).toBeNull();
   });
 
-  it('returns metadata showing zero published entities', () => {
+  it('returns metadata matching published entity counts', () => {
     const meta = getCatalogueMetadata();
     expect(meta).toBeDefined();
-    expect(meta.total_products).toBe(0);
-    expect(meta.total_vendors).toBe(0);
-    expect(meta.total_pricing_plans).toBe(0);
-    expect(meta.total_integrations).toBe(0);
-    expect(meta.total_india_suitability).toBe(0);
+    expect(meta.total_products).toBe(19);
+    expect(meta.total_vendors).toBe(19);
+    expect(meta.total_pricing_plans).toBeGreaterThan(0);
+    expect(meta.total_integrations).toBeGreaterThan(0);
+    expect(meta.total_india_suitability).toBe(19);
   });
 });

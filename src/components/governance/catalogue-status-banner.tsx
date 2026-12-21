@@ -52,11 +52,11 @@ export function CatalogueStatusBanner({
           <ShieldCheck className="h-4 w-4 text-primary shrink-0 mt-0.5" aria-hidden="true" />
           <div className="space-y-1">
             <p className="font-semibold text-foreground uppercase tracking-wide">
-              Verified Public Catalogue Scope
+              Independent Factual Catalogue
             </p>
             <p className="text-muted-foreground leading-relaxed">
-              Showing affirmatively cleared fields verified against official public vendor
-              documentation. Any withheld or unavailable attributes are labelled explicitly.
+              Original summaries written from traceable public sources with verification dates.
+              Unknown, unverified, or vendor-claimed attributes are labelled explicitly.
             </p>
           </div>
         </div>

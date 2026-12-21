@@ -504,7 +504,8 @@ describe('Phase 4.5 WP2A: POST /api/stack-builder/audit Route Handler', () => {
     expect(parsed.data.roadmap.unresolved_questions.length).toBeGreaterThan(0);
   });
 
-  it('handles zero-clearance empty public catalogue without fabricated recommendations or leaked server keys', async () => {
+  it('handles an empty public catalogue without fabricated recommendations or leaked server keys', async () => {
+    vi.spyOn(catalogue, 'getPublishedProducts').mockReturnValue([]);
     const response = await POST(makeJsonPostRequest(makeValidPayload()));
     expect(response.status).toBe(200);
 

@@ -1,4 +1,120 @@
 {
-  "version": "1.0.0",
-  "clearances": []
+  "version": "2.0.0",
+  "clearances": [],
+  "product_publications": [
+    {
+      "product_id": "prod_freshsales",
+      "publication_basis": "independent_factual_reporting",
+      "publication_decision": "approved_for_publication",
+      "authorization_reference": "D-024-LEAN-20-PRODUCT-PUBLISHING"
+    },
+    {
+      "product_id": "prod_clay",
+      "publication_basis": "independent_factual_reporting",
+      "publication_decision": "approved_for_publication",
+      "authorization_reference": "D-024-LEAN-20-PRODUCT-PUBLISHING"
+    },
+    {
+      "product_id": "prod_instantly",
+      "publication_basis": "independent_factual_reporting",
+      "publication_decision": "approved_for_publication",
+      "authorization_reference": "D-024-LEAN-20-PRODUCT-PUBLISHING"
+    },
+    {
+      "product_id": "prod_pabbly_connect",
+      "publication_basis": "independent_factual_reporting",
+      "publication_decision": "approved_for_publication",
+      "authorization_reference": "D-024-LEAN-20-PRODUCT-PUBLISHING"
+    },
+    {
+      "product_id": "prod_mixpanel",
+      "publication_basis": "independent_factual_reporting",
+      "publication_decision": "approved_for_publication",
+      "authorization_reference": "D-024-LEAN-20-PRODUCT-PUBLISHING"
+    },
+    {
+      "product_id": "prod_zoho_crm",
+      "publication_basis": "independent_factual_reporting",
+      "publication_decision": "approved_for_publication",
+      "authorization_reference": "D-024-LEAN-20-PRODUCT-PUBLISHING"
+    },
+    {
+      "product_id": "prod_apollo",
+      "publication_basis": "independent_factual_reporting",
+      "publication_decision": "approved_for_publication",
+      "authorization_reference": "D-024-LEAN-20-PRODUCT-PUBLISHING"
+    },
+    {
+      "product_id": "prod_smartlead",
+      "publication_basis": "independent_factual_reporting",
+      "publication_decision": "approved_for_publication",
+      "authorization_reference": "D-024-LEAN-20-PRODUCT-PUBLISHING"
+    },
+    {
+      "product_id": "prod_customerio",
+      "publication_basis": "independent_factual_reporting",
+      "publication_decision": "approved_for_publication",
+      "authorization_reference": "D-024-LEAN-20-PRODUCT-PUBLISHING"
+    },
+    {
+      "product_id": "prod_make",
+      "publication_basis": "independent_factual_reporting",
+      "publication_decision": "approved_for_publication",
+      "authorization_reference": "D-024-LEAN-20-PRODUCT-PUBLISHING"
+    },
+    {
+      "product_id": "prod_hubspot_crm",
+      "publication_basis": "independent_factual_reporting",
+      "publication_decision": "approved_for_publication",
+      "authorization_reference": "D-024-LEAN-20-PRODUCT-PUBLISHING"
+    },
+    {
+      "product_id": "prod_pipedrive",
+      "publication_basis": "independent_factual_reporting",
+      "publication_decision": "approved_for_publication",
+      "authorization_reference": "D-024-LEAN-20-PRODUCT-PUBLISHING"
+    },
+    {
+      "product_id": "prod_zoominfo",
+      "publication_basis": "independent_factual_reporting",
+      "publication_decision": "approved_for_publication",
+      "authorization_reference": "D-024-LEAN-20-PRODUCT-PUBLISHING"
+    },
+    {
+      "product_id": "prod_amplitude",
+      "publication_basis": "independent_factual_reporting",
+      "publication_decision": "approved_for_publication",
+      "authorization_reference": "D-024-LEAN-20-PRODUCT-PUBLISHING"
+    },
+    {
+      "product_id": "prod_n8n",
+      "publication_basis": "independent_factual_reporting",
+      "publication_decision": "approved_for_publication",
+      "authorization_reference": "D-024-LEAN-20-PRODUCT-PUBLISHING"
+    },
+    {
+      "product_id": "prod_plausible",
+      "publication_basis": "independent_factual_reporting",
+      "publication_decision": "approved_for_publication",
+      "authorization_reference": "D-024-LEAN-20-PRODUCT-PUBLISHING"
+    },
+    {
+      "product_id": "prod_posthog",
+      "publication_basis": "independent_factual_reporting",
+      "publication_decision": "approved_for_publication",
+      "authorization_reference": "D-024-LEAN-20-PRODUCT-PUBLISHING"
+    },
+    {
+      "product_id": "prod_workato",
+      "publication_basis": "independent_factual_reporting",
+      "publication_decision": "approved_for_publication",
+      "authorization_reference": "D-024-LEAN-20-PRODUCT-PUBLISHING"
+    },
+    {
+      "product_id": "prod_zapier",
+      "publication_basis": "independent_factual_reporting",
+      "publication_decision": "approved_for_publication",
+      "authorization_reference": "D-024-LEAN-20-PRODUCT-PUBLISHING"
+    }
+  ]
 }

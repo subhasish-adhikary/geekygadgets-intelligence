@@ -240,17 +240,24 @@ describe('Security Acceptance Gate 1: Explicit Allowlist Tests', () => {
     }
   });
 
-  it('proves that the default production baseline generates a valid empty catalogue', () => {
-    const res = buildCatalogueDataset({ skipFileWrite: true });
-    expect(res.success).toBe(true);
-    expect(res.dataset.products).toHaveLength(0);
-    expect(res.dataset.vendors).toHaveLength(0);
-    expect(res.dataset.pricing_plans).toHaveLength(0);
-    expect(res.dataset.integrations).toHaveLength(0);
-    expect(res.dataset.india_suitability).toHaveLength(0);
+  it('proves that an empty manifest produces a valid empty catalogue and production build leaks zero restricted keys', () => {
+    const emptyRes = buildCatalogueDataset({
+      manifestContent: { version: '2.0.0', clearances: [], product_publications: [] },
+      skipFileWrite: true,
+    });
+    expect(emptyRes.success).toBe(true);
+    expect(emptyRes.dataset.products).toHaveLength(0);
+    expect(emptyRes.dataset.vendors).toHaveLength(0);
+    expect(emptyRes.dataset.pricing_plans).toHaveLength(0);
+    expect(emptyRes.dataset.integrations).toHaveLength(0);
+    expect(emptyRes.dataset.india_suitability).toHaveLength(0);
 
+    const prodRes = buildCatalogueDataset({ skipFileWrite: true });
+    expect(prodRes.success).toBe(true);
+    expect(prodRes.dataset.products).toHaveLength(19);
+    expect(prodRes.dataset.vendors).toHaveLength(19);
     for (const key of RESTRICTED_INTERNAL_KEYS) {
-      expect(JSON.stringify(res.dataset)).not.toContain(`"${key}"`);
+      expect(JSON.stringify(prodRes.dataset)).not.toContain(`"${key}"`);
     }
   });
 

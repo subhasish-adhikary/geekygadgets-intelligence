@@ -186,3 +186,26 @@ On **16 December 2026**, the Product Owner approved **Option B (Independent Fact
   - Remove `noindex, nofollow, nocache` from the Vercel-hosted beta.
   - Authorize custom-domain (`geekygadgets.in`), DNS, or WordPress changes.
 - **Required Follow-up:** All five public catalogue datasets (`src/data/catalogue/*.json`) remain empty (`[]`) until the field-level governance system is updated through a separate reviewed code PR (see [`docs/INDEPENDENT_PUBLISHING_GOVERNANCE_PROPOSAL.md`](INDEPENDENT_PUBLISHING_GOVERNANCE_PROPOSAL.md)) without bypassing existing security and provenance gates.
+
+---
+
+## D-024: Simplify Publication Governance for Lean 20-Product Release
+**Date:** 21 December 2026 | **Status:** Approved & Implemented (PR Pending Review)
+
+To move GeekyGadgets Intelligence from extended governance preparation to publishing useful, source-backed product intelligence (*"Build lean. Publish early. Learn quickly. Correct quickly."*), this decision supersedes the sequential 5-product pilot and blanket Dimension 6 bottleneck in `D-023` for independently written factual profiles:
+
+- **Decouple Independent Factual Reporting from Commercial Republication:**
+  - Introduces an explicit `publication_basis` (`'independent_factual_reporting'` | `'affirmative_republication_consent'`) in `src/types/governance.ts`, `src/lib/governance/source_register.mjs`, `src/lib/governance/manifest.mjs`, and `src/lib/sanitizer/build_catalogue.mjs`.
+  - Under `independent_factual_reporting`, sources are eligible when **both** Manual Research (`Allowed`) and Factual Storage (`Allowed`) permit factual collection (`53/78` Section 6 hostnames). Dimension 6 Commercial Republication (`Allowed`) is no longer required for original factual summaries, though `affirmative_republication_consent` continues to enforce Dimension 6 `'Allowed'` strictly.
+  - All `SOURCE_REGISTER.md` restrictions remain enforced: `Prohibited`, `Permission required`, `Conditional`, `Unknown`, and unregistered hostnames fail closed (`25/78` blocked + unregistered).
+- **Lean Product-Level Publication Entries & Non-Blocking Optional Fields:**
+  - Adds optional `product_publications` in `src/config/catalogue_governance.json` requiring only minimum viable profile facts: product name, vendor name, canonical category, original description, primary use cases, official product URL, and traceable permitted sources (with verification dates where recorded).
+  - Optional sections (pricing plans, integrations, India suitability, trials, API metadata) never block a valid product when missing or unknown; individual child records whose linked source fails permission checks are omitted rather than failing the parent profile.
+- **20-Product Research Reuse & Lifecycle Honesty:**
+  - Reuses existing Batch 1, 2, 3, and 5 research directly (`20` profiled candidates).
+  - **19 `Active` products** are configured for `independent_factual_reporting` publication (`src/data/catalogue/*.json`: `19` products, `19` vendors, `131` pricing plans, `76` integrations, `19` India suitability records).
+  - **`June.so` (`prod_june`)** remains excluded because its verified lifecycle status is `Discontinued` / `Acquired` (August 2025).
+  - Synthetic `demo-*` fixtures (`src/lib/prototype/demo-catalogue.ts`) remain completely separate.
+- **Retained Safety & Quality Boundaries:**
+  - Public-field allowlisting, `RESTRICTED_INTERNAL_KEYS` stripping, `data/research/**` isolation, `scan_production_artifacts.mjs` Gate 6 scanning, honest `Vendor-claimed` / `Unverified` / `unknown` labels, true `last_verified_date` display (no bulk timestamp bumping), zero-PII / zero-tracking posture, `noindex, nofollow, nocache`, and the public `/corrections` removal pathway remain unchanged.
+- **Boundaries Unchanged:** Does not modify `docs/SOURCE_REGISTER.md`, remove `noindex`, change DNS / custom-domain / WordPress configuration, or deploy to production without PR approval.
