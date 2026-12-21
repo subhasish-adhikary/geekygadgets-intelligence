@@ -21,8 +21,8 @@ Every claim-level evidence item in the Batch 2 research universe has been audite
 - **Total Ledger Tracked:** 137 claims (135 active in `data/research/batch-2/fact_evidence.json`, 2 removed)
 
 ### Evidence Type Distribution:
-- **Verbatim:** 9 claims (all 9 active, Verified against source: 5 High confidence, 4 Medium confidence)
-- **Source-grounded paraphrase:** 128 claims (126 active [103 Verified against source, 16 Partially supported, 7 Unable to verify]; 2 removed [2 Unsupported])
+- **Verbatim:** 8 claims (all 8 active, Verified against source: 5 High confidence, 3 Medium confidence)
+- **Source-grounded paraphrase:** 129 claims (127 active [104 Verified against source, 16 Partially supported, 7 Unable to verify]; 2 removed [2 Unsupported])
 
 ### Integration Audit Findings:
 - **Retained & Verified (21 records):** Supported by first-party developer documentation, setup guides, native product configuration, or verified Zapier app directory listings (`Zoho CRM`, `Apollo.io`, `Smartlead.ai`, `Make`). `int_apollo_zapier` promoted to `Verified` on 15 December 2026 via Zapier directory + Apollo KB; `int_make_webhooks` migrated from `404 /webhooks` to `apps.make.com/gateway`.
@@ -159,7 +159,7 @@ Every claim-level evidence item in the Batch 2 research universe has been audite
 | `evd_batch2_make_ind_region` | IndiaSuitability | `prod_make` | https://www.make.com/en | Make Homepage & Pricing Review | Source-grounded paraphrase | Unable to verify | Unknown | Inspected registered www.make.com pages do not disclose regional support locations or APAC/India desks. |
 | `evd_batch2_make_ind_hours` | IndiaSuitability | `prod_make` | https://www.make.com/en/pricing | Make Pricing - Support Feature Row | Source-grounded paraphrase | Partially supported | Medium | Enterprise lists 24/7 support on /pricing; explicit support hours for Free and Make Plan are not published. |
 | `evd_batch2_make_ind_coverage` | IndiaSuitability | `prod_make` | https://www.make.com/en | Make Homepage - Workflow Platform Model | Source-grounded paraphrase | Verified against source | High | Source-grounded paraphrase confirming iPaaS workflow engine model (Not applicable for India_data_coverage). |
-| `evd_batch2_make_ind_residency` | IndiaSuitability | `prod_make` | https://www.make.com/en/pricing | Make Pricing - Hosting & Infrastructure Row | Verbatim | Verified against source | Medium | Verbatim hosting disclosure "AWS (EU/North America)" on make.com/pricing with no India or APAC region. |
+| `evd_batch2_make_ind_residency` | IndiaSuitability | `prod_make` | https://www.make.com/en/pricing | Make Pricing - Hosting & Infrastructure Row | Source-grounded paraphrase | Verified against source | Medium | Source-grounded paraphrase quoting "AWS (EU/North America)" from make.com/pricing Hosting row while noting no India or APAC region is listed. |
 | `evd_batch2_make_ind_availability` | IndiaSuitability | `prod_make` | https://www.make.com/privacy-notice | Make Privacy Notice (Feb 5, 2026) | Source-grounded paraphrase | Verified against source | High | Confirmed cross-border SaaS under Celonis, Inc. (NY) and parent Celonis SE (Munich). |
 | `evd_batch2_zohocrm_free_inr` | Pricing | `prc_zohocrm_free_inr` | https://www.zoho.com/in/crm/zohocrm-pricing.html | Zoho CRM India Pricing - INR Editions | Source-grounded paraphrase | Verified against source | High | Source-grounded paraphrase of Free Edition India INR pricing tier (₹0, up to 3 users). |
 | `evd_batch2_zohocrm_standard_inr_monthly` | Pricing | `prc_zohocrm_standard_inr_monthly` | https://www.zoho.com/in/crm/zohocrm-pricing.html | Zoho CRM India Pricing - INR Editions | Source-grounded paraphrase | Verified against source | High | Source-grounded paraphrase of Standard India INR monthly tier (₹1,300/user/mo excl. 18% GST). |

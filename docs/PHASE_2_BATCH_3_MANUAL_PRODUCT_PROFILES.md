@@ -146,13 +146,13 @@ All 13 source URLs accessed in Batch 3 reside on the 7 approved Category A hostn
 ### 5.3 ZoomInfo (`prod_zoominfo`)
 - **Vendor:** ZoomInfo Technologies LLC (`ven_zoominfo`), Vancouver, WA, USA (`ZoomInfo UK Ltd.` contracts for UK/EEA/Switzerland per LTC Section 13.11; Washington State law applies outside UK/EEA/Switzerland including India).
 - **Product Overview:** All-in-one AI go-to-market platform (`GTM One`) combining B2B contact/company intelligence, workflow automation, headless data via `GTM.ai` (`API, MCP, and CLI`), and `TalentAutopilot`.
-- **Key Positioning:** Unified B2B GTM platform centered on GTM One with unlimited users per account and a 12-month free update/sync model for purchased records; `Start free trial` CTA available at `www.zoominfo.com/free-trial`.
+- **Key Positioning:** Unified B2B GTM platform centered on GTM One with unlimited users per account and a 12-month free update/sync model for purchased records; `Start free trial` CTA linking to `/free-trial` is displayed on `/pricing` (trial duration, credit limits, and eligibility conditions not disclosed on `/pricing`, tracked in `evd_batch3_zoominfo_prod_trial`).
 - **Packaging Architecture (GTM One — Verified 15 December 2026):**
   - *GTM One Starter:* Starting at `$3,000/yr` (`USD`, `Annual`, `Per Account`, `Unlimited users`), List credit pricing, limited ZoomInfo & Workflow credits, all 36 core capabilities unlocked, Digital onboarding.
   - *GTM One Pro:* Starting at `$10,000/yr` (`USD`, `Annual`, `Per Account`, `Unlimited users`), Discounted credit pricing, more ZoomInfo & Workflow credits for basic CRM enrichment, Digital onboarding.
   - *GTM One Enterprise:* Custom / quote-based (`Talk to sales`, `listed_price: null`), Best credit pricing, SCIM auto-provisioning, Data Passport Control, 3 custom intent topics, Higher API rate limit, Priority onboarding.
 - **Claim Calibration:** Legacy `SalesOS`/`MarketingOS`/`TalentOS` packages and `404 /about-zoominfo/terms-of-service` were retired. Legacy `api-docs.zoominfo.com` is bannered deprecated toward `docs.zoominfo.com` (`docs.gtm.ai/docs/overview`). Dedicated connector guides for Salesforce/HubSpot (`Vendor-claimed` / `Partially supported` from pricing CRM enrichment text) and Marketo/Dynamics 365/Slack (`Unverified` / `Unable to verify`) are calibrated honestly rather than assumed.
-- **Integrations:** Salesforce (`Vendor-claimed`), HubSpot CRM (`Vendor-claimed`), Marketo (`Unverified`), Microsoft Dynamics 365 (`Unverified`), Slack (`Unverified`).
+- **Integrations:** Salesforce (`Vendor-claimed`, `directionality: Unknown`, `trigger_model: Unknown`), HubSpot CRM (`Vendor-claimed`, `directionality: Unknown`, `trigger_model: Unknown`), Marketo (`Unverified`), Microsoft Dynamics 365 (`Unverified`), Slack (`Unverified`).
 - **Major Limitations:** Annual commitments starting at $3,000/yr; USD contract billing (LTC Section 13.4); Washington State governing law; tax/GST, support hours, and cloud residency undisclosed on reviewed pages.
 
 ---
@@ -173,7 +173,7 @@ All 13 source URLs accessed in Batch 3 reside on the 7 approved Category A hostn
 |---|---|---|---|---|---|
 | **HubSpot CRM** | REST API v3 | Private App Token / OAuth 2.0 | 100–150 req / 10s | Google Workspace, Microsoft 365, Slack (Outbound), Zapier, Salesforce | Yes (REST Webhooks API) |
 | **Pipedrive** | REST API v1 | API Token / OAuth 2.0 | 20–80 req / 2s (tiered) | Google Workspace, Outlook, Slack, Zapier, Asana | Yes (Instant Webhooks) |
-| **ZoomInfo** | Legacy REST/Webhook API (deprecated toward OAuth 2.0 `docs.zoominfo.com`) | Legacy PKI/JWT (new portal OAuth 2.0 PKCE & Client Credentials) | Legacy 25–33 req/s; New 5 / 25 / 35 req/s | Salesforce & HubSpot (`Vendor-claimed`); Marketo, Dynamics, Slack (`Unverified`) | Yes (Legacy Enterprise API Webhooks) |
+| **ZoomInfo** | Legacy REST/Webhook API (deprecated toward OAuth 2.0 `docs.zoominfo.com`) | Legacy PKI/JWT (new portal OAuth 2.0 PKCE & Client Credentials) | Legacy 25–33 req/s; New 5 / 25 / 35 req/s | Salesforce & HubSpot (`Vendor-claimed`; directionality & trigger_model `Unknown`); Marketo, Dynamics, Slack (`Unverified`) | Yes (Legacy Enterprise API Webhooks) |
 
 ---
 
@@ -197,13 +197,13 @@ GeekyGadgets Intelligence assesses eight discrete operational dimensions for Ind
 ## 9. Evidence Audit Summary
 
 Governed by [`docs/BATCH_3_EVIDENCE_AUDIT_MANIFEST.md`](./BATCH_3_EVIDENCE_AUDIT_MANIFEST.md):
-- **Total Tracked Claims:** 71
-- **Verified Against Source:** 60 (60 High confidence)
+- **Total Tracked Claims:** 72
+- **Verified Against Source:** 61 (61 High confidence)
 - **Partially Supported:** 3 (3 Medium confidence)
 - **Unsupported (Removed):** 0
 - **Unable to Verify:** 8 (8 Unknown confidence)
 - **Verbatim Excerpts:** 16
-- **Source-Grounded Paraphrases:** 55
+- **Source-Grounded Paraphrases:** 56
 - **Integrations Audited:** 15 (10 Verified, 2 Vendor-claimed, 3 Unverified)
 
 ---

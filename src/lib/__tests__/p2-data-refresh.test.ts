@@ -101,6 +101,24 @@ describe('P2 Remaining Product Data Refresh (ZoomInfo, Apollo.io, Amplitude, Ins
     const zoominfoInts = corpus.integrations.filter((i) => i.product_id === 'prod_zoominfo');
     expect(zoominfoInts.filter((i) => i.verification_status === 'Vendor-claimed')).toHaveLength(2);
     expect(zoominfoInts.filter((i) => i.verification_status === 'Unverified')).toHaveLength(3);
+    for (const vcId of ['int_batch3_zoominfo_salesforce', 'int_batch3_zoominfo_hubspot']) {
+      const vcInt = corpus.integrationById.get(vcId);
+      expect(vcInt?.verification_status).toBe('Vendor-claimed');
+      expect(vcInt?.api_documentation_url).toBeNull();
+      expect(vcInt?.data_flow_direction).toBe('Unknown');
+      expect(vcInt?.trigger_model).toBe('Unknown');
+    }
+
+    const trialEvidence = corpus.evidenceById.get('evd_batch3_zoominfo_prod_trial');
+    expect(trialEvidence).toBeDefined();
+    expect(trialEvidence?.entity_id).toBe('prod_zoominfo');
+    expect(trialEvidence?.field_name).toBe('trial_status');
+    expect(trialEvidence?.reviewer_status).toBe('Verified against source');
+    expect(trialEvidence?.evidence_type).toBe('Source-grounded paraphrase');
+    expect(trialEvidence?.source_id).toBe('src_batch3_zoominfo_pricing');
+    expect(trialEvidence?.claim_value).toContain('Start free trial');
+    expect(trialEvidence?.claim_value).toContain('/free-trial');
+    expect(trialEvidence?.claim_value).toContain('not disclosed');
 
     const zoominfoSources = readBatchJson<RawEvidenceSource>('batch-3', 'evidence_sources.json').filter(
       (s) => s.source_id.includes('zoominfo')
@@ -151,6 +169,11 @@ describe('P2 Remaining Product Data Refresh (ZoomInfo, Apollo.io, Amplitude, Ins
     expect(india?.data_residency_options).toContain('US and EU data center options');
     expect(india?.inr_billing_status).toBe('unknown');
     expect(india?.gst_invoice_status).toBe('unknown');
+
+    const ampInrEvidence = corpus.evidenceById.get('evd_batch5_amplitude_suit_inr');
+    expect(ampInrEvidence?.reviewer_status).toBe('Unable to verify');
+    expect(ampInrEvidence?.confidence).toBe('Unknown');
+    expect(ampInrEvidence?.claim_value).not.toMatch(/unavailable|unsupported/i);
   });
 
   it('records Instantly Foo Monk LLC, updated pricing, active Developer API v2, and Vendor-claimed HubSpot', () => {
@@ -167,6 +190,12 @@ describe('P2 Remaining Product Data Refresh (ZoomInfo, Apollo.io, Amplitude, Ins
     expect(apiInt?.api_documentation_url).toBe('https://developer.instantly.ai/');
     expect(hubspotInt?.verification_status).toBe('Vendor-claimed');
     expect(hubspotInt?.api_documentation_url).toBeNull();
+    expect(hubspotInt?.data_flow_direction).toBe('Unknown');
+    expect(hubspotInt?.trigger_model).toBe('Unknown');
+
+    const hubspotIntEvidence = corpus.evidenceById.get('evd_batch1_instantly_int_hubspot');
+    expect(hubspotIntEvidence?.claim_value).toContain('Directionality: Unknown');
+    expect(hubspotIntEvidence?.claim_value).toContain('Trigger model: Unknown');
 
     const india = corpus.indiaByProductId.get('prod_instantly');
     expect(india?.india_data_coverage).toBe('Unknown');
@@ -191,6 +220,43 @@ describe('P2 Remaining Product Data Refresh (ZoomInfo, Apollo.io, Amplitude, Ins
 
     const india = corpus.indiaByProductId.get('prod_make');
     expect(india?.data_residency_options).toBe('AWS (EU/North America) per make.com/pricing; no APAC hosting listed');
+
+    const makeResidencyEvidence = corpus.evidenceById.get('evd_batch2_make_ind_residency');
+    expect(makeResidencyEvidence?.evidence_type).toBe('Source-grounded paraphrase');
+    expect(String(makeResidencyEvidence?.claim_value)).toContain('AWS (EU/North America)');
+    expect(String(makeResidencyEvidence?.claim_value)).toContain('no APAC hosting listed');
+
+    const rawMakeResidency = readBatchJson<{ evidence_id: string; evidence_excerpt?: string }>(
+      'batch-2',
+      'fact_evidence.json'
+    ).find((e) => e.evidence_id === 'evd_batch2_make_ind_residency');
+    expect(rawMakeResidency?.evidence_excerpt).toContain('"AWS (EU/North America)"');
+    expect(rawMakeResidency?.evidence_excerpt).toContain('no India or APAC region');
+  });
+
+  it('reverts unsupported tax-exclusion suffix from Zoho CRM USD pricing claims while preserving Apollo USD & Zoho INR GST claims', () => {
+    const zohoUsdClaimIds = [
+      'evd_batch2_zohocrm_free',
+      'evd_batch2_zohocrm_standard_monthly',
+      'evd_batch2_zohocrm_standard_annual',
+      'evd_batch2_zohocrm_pro_monthly',
+      'evd_batch2_zohocrm_pro_annual',
+      'evd_batch2_zohocrm_ent_monthly',
+      'evd_batch2_zohocrm_ent_annual',
+      'evd_batch2_zohocrm_ult_monthly',
+      'evd_batch2_zohocrm_ult_annual',
+    ];
+    for (const id of zohoUsdClaimIds) {
+      const ev = corpus.evidenceById.get(id);
+      expect(ev).toBeDefined();
+      expect(ev?.claim_value).not.toContain('Prices exclude any applicable taxes.');
+    }
+
+    const zohoInrClaim = corpus.evidenceById.get('evd_batch2_zohocrm_standard_inr_monthly');
+    expect(zohoInrClaim?.claim_value).toContain('Applicable 18% GST added at checkout.');
+
+    const apolloClaim = corpus.evidenceById.get('evd_batch2_apollo_basic_monthly');
+    expect(apolloClaim?.claim_value).toContain('Prices exclude any applicable taxes.');
   });
 
   it('preserves strict zero-clearance, empty catalogue, and immutable Source Register invariants', () => {

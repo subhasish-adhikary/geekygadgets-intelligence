@@ -825,6 +825,21 @@
     "publication_status": "Internal only"
   },
   {
+    "evidence_id": "evd_batch3_zoominfo_prod_trial",
+    "entity_type": "Product",
+    "entity_id": "prod_zoominfo",
+    "field_name": "trial_status",
+    "claim_value": "www.zoominfo.com/pricing displays a \"Start free trial\" CTA linking to /free-trial; trial duration, credit limits, and eligibility conditions are not disclosed on /pricing.",
+    "claim_type": "pricing_fact",
+    "source_id": "src_batch3_zoominfo_pricing",
+    "evidence_excerpt": "www.zoominfo.com/pricing displays a \"Start free trial\" CTA linking to /free-trial; trial duration, credit limits, and eligibility conditions are not disclosed on /pricing.",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase",
+    "confidence": "High",
+    "verified_at": "2026-12-15",
+    "publication_status": "Internal only"
+  },
+  {
     "evidence_id": "evd_batch3_zoominfo_prc_starter",
     "entity_type": "Pricing",
     "entity_id": "prc_zoominfo_gtm_one_starter",

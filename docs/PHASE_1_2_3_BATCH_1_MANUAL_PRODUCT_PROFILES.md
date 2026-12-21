@@ -321,7 +321,7 @@ Unbundled B2B contact data subscriptions for lead sourcing and waterfall email v
 - **Native Integrations:**
   - `int_instantly_api`: Instantly REST API v2 (Bi-directional programmatic access, Hypergrowth+; backed by `evd_batch1_instantly_int_api`).
   - `int_instantly_webhooks`: Outbound HTTP webhooks (Dispatches events on email sent, opened, clicked, replied; backed by `evd_batch1_instantly_int_webhooks`).
-  - `int_instantly_hubspot`: HubSpot CRM (Bi-directional lead sync, Hypergrowth+; backed by `evd_batch1_instantly_int_hubspot`).
+  - `int_instantly_hubspot`: HubSpot CRM (Vendor-claimed on /pricing; directionality and trigger_model Unknown pending registered connector docs; backed by `evd_batch1_instantly_int_hubspot`).
 
 #### E. India-Market Suitability (Eight Dimensions)
 1. **Legal Contracting Entity:** `Instantly Technologies Inc. (Delaware)` (backed by `evd_batch1_instantly_ind_entity`).

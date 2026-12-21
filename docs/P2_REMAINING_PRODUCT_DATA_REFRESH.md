@@ -5,7 +5,7 @@
 **Verified Base Commit (`main`):** `82acc3f1f75a53adf17dfa3a902c2d618f59c8cc` (Merged PR #80: P1 Corpus Hygiene & Provenance Sprint)  
 **Refresh Execution Date:** `2026-12-15`  
 **Freshness Cutoff (`<= 21` days as of `2026-12-15`):** `>= 2026-11-24`  
-**Status:** Complete (Internal Research Corpus Refresh — Public Catalogue Clearances Remain Empty)
+**Status:** Complete + Post-Merge Hygiene Remediated (`PR #81` merged `73a28de` on `2026-12-16`; hygiene follow-up on `chore/p2-research-hygiene-remediation`; Public Catalogue Clearances Remain Empty)
 
 ---
 
@@ -41,24 +41,24 @@ Every refreshed source and factual claim for these five products was verified li
 | **Batch Vendors / Products / India Records** | `20` / `20` / `20` | `20` / `20` / `20` | No change (`19` Active, `1` Discontinued `June.so`) |
 | **Batch Evidence Sources Total** | `141` | `150` | `+9` verified primary sources |
 | **Batch Evidence Sources `<= 21` Days (`>= 2026-11-24`)** | `60 / 141` (`42.6%`) | `100 / 150` (`66.7%`) | `+40` sources accessed `2026-12-15` (all 5 P2 products) |
-| **Batch Fact Evidence Claims Total** | `500` | `499` | `-1` net (`prc_apollo_org_monthly` removed; Annual Only) |
-| **Fresh Claims (`>= 2026-11-24`)** | `179 / 500` (`35.8%`) | `304 / 499` (`60.9%`) | `+125` claims verified `2026-12-15` (`179` P1 unchanged) |
-| **Stale Claims (`< 2026-11-24`, November 2026)** | `321 / 500` (`64.2%`) | `195 / 499` (`39.1%`) | `-126` stale claims; `Customer.io` (`2026-11-14`) preserved |
-| **Verified Claims (`Verified against source`)** | `442 / 500` (`88.4%`) | `418 / 499` (`83.8%`) | `-24` (overstated claims calibrated downward honestly) |
-| **Partially Supported Claims (`Partially supported`)** | `28 / 500` (`5.6%`) | `34 / 499` (`6.8%`) | `+6` (ambiguous/indirect disclosures qualified) |
-| **Unresolved Claims (`Unable to verify` / `Unknown` conf.)** | `30 / 500` (`6.0%`) | `47 / 499` (`9.4%`) | `+17` (undisclosed INR/GST/Support/Residency/CRM APIs) |
-| **Verbatim vs. Source-Grounded Paraphrase** | `44` Verb / `456` Para | `46` Verb / `453` Para | `+2` Verbatim, `-3` Paraphrase |
-| **Provenance Coverage (`reviewer_status`, `evidence_type`, `source_id`, `verified_at`)** | `500 / 500` (`100.0%`) | `499 / 499` (`100.0%`) | `100.0%` preserved across Batches 1, 2, 3, and 5 |
+| **Batch Fact Evidence Claims Total** | `500` | `500` | `0` net (`prc_apollo_org_monthly` removed in PR #81; `evd_batch3_zoominfo_prod_trial` added in post-merge hygiene remediation) |
+| **Fresh Claims (`>= 2026-11-24`)** | `179 / 500` (`35.8%`) | `305 / 500` (`61.0%`) | `+126` claims verified `2026-12-15` (`179` P1 unchanged) |
+| **Stale Claims (`< 2026-11-24`, November 2026)** | `321 / 500` (`64.2%`) | `195 / 500` (`39.0%`) | `-126` stale claims; `Customer.io` (`2026-11-14`) preserved |
+| **Verified Claims (`Verified against source`)** | `442 / 500` (`88.4%`) | `419 / 500` (`83.8%`) | `-23` (overstated claims calibrated downward honestly; `+1` `evd_batch3_zoominfo_prod_trial`) |
+| **Partially Supported Claims (`Partially supported`)** | `28 / 500` (`5.6%`) | `33 / 500` (`6.6%`) | `+5` (ambiguous/indirect disclosures qualified; Amplitude INR moved to `Unable to verify`) |
+| **Unresolved Claims (`Unable to verify` / `Unknown` conf.)** | `30 / 500` (`6.0%`) | `48 / 500` (`9.6%`) | `+18` (undisclosed INR/GST/Support/Residency/CRM APIs, incl. Amplitude INR) |
+| **Verbatim vs. Source-Grounded Paraphrase** | `44` Verb / `456` Para | `45` Verb / `455` Para | `+1` Verbatim, `-1` Paraphrase (`Make` residency reclassified to `Source-grounded paraphrase`) |
+| **Provenance Coverage (`reviewer_status`, `evidence_type`, `source_id`, `verified_at`)** | `500 / 500` (`100.0%`) | `500 / 500` (`100.0%`) | `100.0%` preserved across Batches 1, 2, 3, and 5 |
 | **Batch Pricing Plans** | `133` | `132` | `-1` (`prc_apollo_org_monthly` removed; Make replaced 1-to-1) |
 | **Integrations (`Verified` / `Vendor-claimed` / `Unverified`)** | `79` (`76` / `3` / `0`) | `79` (`71` / `5` / `3`) | `-5` Verified, `+2` Vendor-claimed, `+3` Unverified |
 | **Integrations with `null` `API_documentation_url`** | `3` | `8` | `+5` (`ZoomInfo` 5 + `Instantly->HubSpot` calibrated; `Apollo->Zapier` resolved) |
-| **Integrations with `Unknown` `trigger_model`** | `0` | `3` | `+3` (`ZoomInfo` Marketo, MS Dynamics 365, Slack unverified) |
-| **Full Normalized Corpus (`loadAllResearchData`, 32 files incl. pilots)** | `988` records (`178` srcs, `538` facts) | `995` records (`187` srcs, `537` facts) | `+7` net records (`+9` net sources, `-1` plan, `-1` fact) |
+| **Integrations with `Unknown` `trigger_model`** | `0` | `6` | `+6` (`ZoomInfo` 3 `Unverified` + `ZoomInfo->Salesforce`/`HubSpot` & `Instantly->HubSpot` `Vendor-claimed` calibrated `Unknown`) |
+| **Full Normalized Corpus (`loadAllResearchData`, 32 files incl. pilots)** | `988` records (`178` srcs, `538` facts) | `996` records (`187` srcs, `538` facts) | `+8` net records (`+9` net sources, `-1` plan, `0` net facts) |
 
-> **Batch File Totals After P2 Refresh:**
+> **Batch File Totals After P2 Refresh & Post-Merge Hygiene Remediation:**
 > - `data/research/batch-1/`: `5` vendors, `5` products, `43` plans, `20` integrations, `5` India records, `29` sources (`+3`), `150` claims.
 > - `data/research/batch-2/`: `5` vendors, `5` products, `45` plans (`-1`), `23` integrations, `5` India records, `51` sources (`+4`), `135` claims (`-1`).
-> - `data/research/batch-3/`: `3` vendors, `3` products, `17` plans, `15` integrations, `3` India records, `16` sources (`+1`), `71` claims.
+> - `data/research/batch-3/`: `3` vendors, `3` products, `17` plans, `15` integrations, `3` India records, `16` sources (`+1`), `72` claims (`+1` `evd_batch3_zoominfo_prod_trial`).
 > - `data/research/batch-5/`: `7` vendors, `7` products, `27` plans, `21` integrations, `7` India records, `54` sources (`+1`), `143` claims.
 > - Pilots untouched (`public-signals-pilot`: `8` signals; `buyer-pain-pilot`: `30` signals; both preserving Nov 2026 sources/claims).
 
@@ -66,12 +66,12 @@ Every refreshed source and factual claim for these five products was verified li
 
 | Product | Plans (`B -> A`) | Ints (`B -> A`) | Sources (`B -> A`) | Total Claims (`B -> A`) | Fresh (`2026-12-15`) | Verified (`B -> A`) | Partial (`B -> A`) | Unable (`B -> A`) |
 |---|---|---|---|---|---|---|---|---|
-| **ZoomInfo** (`prod_zoominfo`) | `3 -> 3` | `5 -> 5` (`2` VC, `3` Unv) | `4 -> 5` | `21 -> 21` | `21 / 21` (`0` stale) | `20 -> 10` | `1 -> 3` | `0 -> 8` |
+| **ZoomInfo** (`prod_zoominfo`) | `3 -> 3` | `5 -> 5` (`2` VC, `3` Unv) | `4 -> 5` | `21 -> 22` | `22 / 22` (`0` stale) | `20 -> 11` | `1 -> 3` | `0 -> 8` |
 | **Apollo.io** (`prod_apollo`) | `7 -> 6` | `4 -> 4` (`4` Ver) | `7 -> 10` | `24 -> 23` | `23 / 23` (`0` stale) | `20 -> 15` | `4 -> 4` | `0 -> 4` |
-| **Amplitude** (`prod_amplitude`) | `4 -> 4` | `3 -> 3` (`3` Ver) | `7 -> 8` | `20 -> 20` | `20 / 20` (`0` stale) | `16 -> 16` | `1 -> 1` | `3 -> 3` |
+| **Amplitude** (`prod_amplitude`) | `4 -> 4` | `3 -> 3` (`3` Ver) | `7 -> 8` | `20 -> 20` | `20 / 20` (`0` stale) | `16 -> 16` | `1 -> 0` | `3 -> 4` |
 | **Instantly** (`prod_instantly`) | `14 -> 14` | `3 -> 3` (`2` Ver, `1` VC) | `4 -> 7` | `34 -> 34` | `34 / 34` (`0` stale) | `30 -> 27` | `2 -> 3` | `2 -> 4` |
 | **Make** (`prod_make`) | `8 -> 8` | `5 -> 5` (`5` Ver) | `9 -> 10` | `27 -> 27` | `27 / 27` (`0` stale) | `25 -> 19` | `2 -> 5` | `0 -> 3` |
-| **P2 5-Product Subtotal** | `36 -> 35` | `20 -> 20` | `31 -> 40` | `126 -> 125` | `125 / 125` (`100%`) | `111 -> 87` | `10 -> 16` | `5 -> 22` |
+| **P2 5-Product Subtotal** | `36 -> 35` | `20 -> 20` | `31 -> 40` | `126 -> 126` | `126 / 126` (`100%`) | `111 -> 88` | `10 -> 15` | `5 -> 23` |
 
 ---
 
@@ -79,11 +79,11 @@ Every refreshed source and factual claim for these five products was verified li
 
 ### 3.1 ZoomInfo (`prod_zoominfo`, Batch 3)
 - **Verified Updates (`2026-12-15`):**
-  - Replaced legacy `SalesOS` / `MarketingOS` / `TalentOS` placeholders on `https://www.zoominfo.com/pricing` with the current unified **GTM One** packaging: **GTM One Starter** (`$3,000/yr` starting Annual), **GTM One Pro** (`$10,000/yr` starting Annual), and **GTM One Enterprise** (`Talk to sales` quote-based Annual), all listing unlimited users (`Free Trial Available`, onboarding Digital vs. Priority).
+  - Replaced legacy `SalesOS` / `MarketingOS` / `TalentOS` placeholders on `https://www.zoominfo.com/pricing` with the current unified **GTM One** packaging: **GTM One Starter** (`$3,000/yr` starting Annual), **GTM One Pro** (`$10,000/yr` starting Annual), and **GTM One Enterprise** (`Talk to sales` quote-based Annual), all listing unlimited users (`onboarding`: Digital vs. Priority), plus dedicated `evd_batch3_zoominfo_prod_trial` (`www.zoominfo.com/pricing` displays `"Start free trial"` CTA linking to `/free-trial`; duration, credit limits, and eligibility undisclosed on `/pricing`).
   - Remediated broken `404` URL `https://www.zoominfo.com/about-zoominfo/terms-of-service` to active **License Terms and Conditions** (`https://www.zoominfo.com/legal/ltc`, §4.3 tax responsibility, §13.4 USD default billing, §13.11 **State of Washington** governing law for US/RoW including India and **ZoomInfo UK Ltd.** for UK/EEA/Switzerland) plus Website Terms (`https://www.zoominfo.com/legal/terms-of-use`).
   - Documented the deprecation notice on `https://api-docs.zoominfo.com/` (banner pointing to newer unregistered API destinations `docs.zoominfo.com` / `docs.gtm.ai`).
 - **Material Unverified / Calibrated Claims:**
-  - **Salesforce (`int_batch3_zoominfo_salesforce`) & HubSpot CRM (`int_batch3_zoominfo_hubspot`):** Calibrated to `Vendor-claimed` (`API_documentation_url: null`, `Partially supported`) because `/pricing` mentions CRM enrichment while native connector documentation resides outside legacy `api-docs.zoominfo.com`.
+  - **Salesforce (`int_batch3_zoominfo_salesforce`) & HubSpot CRM (`int_batch3_zoominfo_hubspot`):** Calibrated to `Vendor-claimed` (`API_documentation_url: null`, `data_flow_direction: "Unknown"`, `trigger_model: "Unknown"`, `Partially supported`) because `/pricing` mentions CRM enrichment while native connector documentation resides outside legacy `api-docs.zoominfo.com`.
   - **Marketo (`int_batch3_zoominfo_marketo`), Microsoft Dynamics 365 (`int_batch3_zoominfo_ms_dynamics`), Slack (`int_batch3_zoominfo_slack`):** Calibrated to `Unverified` (`trigger_model: "Unknown"`, `data_flow_direction: "Unknown"`, `API_documentation_url: null`, `Unable to verify`) because `/pricing` and legacy `api-docs.zoominfo.com` did not verify native connector documentation.
   - **India Operations (`INR_billing_status`, `GST_invoice_status`, `support_region`, `support_hours`, `data_residency_options`):** All `5` fields recorded as `unknown` / `Not publicly documented` (`Unable to verify`); `/pricing` is USD-only and `/legal/ltc` assigns local taxes to Licensee with zero INR, India GSTIN, India support-desk, or hosting-region disclosure.
   - **India Data Coverage (`Moderate`):** Calibrated to `Partially supported` because no country-level contact/company count is verified on `/pricing`.
@@ -104,8 +104,8 @@ Every refreshed source and factual claim for these five products was verified li
   - Updated `https://amplitude.com/pricing` (`Starter` `50K MTU` free, no trial on self-serve plans -> `trial_status: "No Trial"`; `Plus` Event Volume calculator from `2M EV` `$0/mo` up to `70M EV` `$4,692/mo` annual / `$5,865/mo` monthly before Custom tier; `Growth` custom annual with Startup 1-year free offer; `Enterprise` custom quote) and `https://www.amplitude.com/docs/apis` (`HTTP V2 API`, `Export API` `gzip`-compressed JSON, `Behavioral Cohorts`, `Dashboard REST API`).
   - Verified **US (`api2.amplitude.com`) and EU (`api.eu.amplitude.com`) data centers** on `https://www.amplitude.com/docs/data/privacy-and-consent-implementation/additional-considerations` (`src_batch5_amplitude_residency`, explicitly no India data center offered; replaces prior unverified AWS US-West / Frankfurt assumptions).
 - **Material Unverified / Calibrated Claims:**
-  - **`INR_billing_status` (`unknown`, `Partially supported`):** Public `/pricing` is USD-only; INR settlement is not established.
-  - **`GST_invoice_status` (`unknown`), `support_region` (`Unknown`), `support_hours` (`Unknown`):** All `3` remain `Unable to verify`; India GSTIN invoicing and IST/India support hours are not disclosed on reviewed `/pricing` or `/terms` pages.
+  - **`INR_billing_status` (`unknown`, `Unable to verify` / `Unknown` confidence):** Public `/pricing` displays USD listed prices (`$0–$4,692/$5,865`) and does not establish whether Indian customers can pay in INR.
+  - **`GST_invoice_status` (`unknown`), `support_region` (`Unknown`), `support_hours` (`Unknown`):** Remain `Unable to verify`; India GSTIN invoicing and IST/India support hours are not disclosed on reviewed `/pricing` or `/terms` pages.
 
 ### 3.4 Instantly (`prod_instantly`, Batch 1)
 - **Verified Updates (`2026-12-15`):**
@@ -113,14 +113,14 @@ Every refreshed source and factual claim for these five products was verified li
   - Updated Outreach & SuperSearch/Leads pricing against `https://instantly.ai/pricing` and `https://instantly.ai/pricing.md`: **Hypergrowth** revised from `$97 / $77.60` (`100k` emails) to **`$107/mo` monthly / `$85.58/mo` annual (`125,000` emails)**; **Supersonic Credits** annual revised `$77.60 -> $87.30` and **Hyper Credits** annual revised `$157.60 -> $177.30` (`10%` annual discount vs `20%` on Outreach). Noted `/pricing` vs `/pricing.md` ambiguity on whether `API Access` unlocks at `Growth` or `Hypergrowth`.
   - Remediated broken `404` URL `https://developer.instantly.ai/api-v2` to **`https://developer.instantly.ai/`** (`API v2` bearer auth, `403/500` email-account/campaign scopes) and added `rate-limit` + `guides/webhook-events` (`src_batch1_instantly_ratelimit`, `src_batch1_instantly_webhooks`).
 - **Material Unverified / Calibrated Claims:**
-  - **HubSpot CRM (`int_instantly_hubspot`):** Calibrated to `Vendor-claimed` (`API_documentation_url: null`, `Partially supported`) because `/pricing` lists HubSpot integration while detailed documentation sits on unregistered `help.instantly.ai`.
+  - **HubSpot CRM (`int_instantly_hubspot`):** Calibrated to `Vendor-claimed` (`API_documentation_url: null`, `directionality: "Unknown"`, `trigger_model: "Unknown"`, `Partially supported`) because `/pricing` lists HubSpot integration while detailed documentation sits on unregistered `help.instantly.ai`.
   - **India Operations (`INR_billing_status`, `GST_invoice_status`, `India_data_coverage`, `data_residency_options`):** All `4` recorded as `unknown` / `Unknown` / `Not disclosed on registered pages (trust.instantly.ai unregistered)` (`Unable to verify`); `support_region` (`Global`) and `support_hours` (`Not publicly documented`) are `Partially supported`.
 
 ### 3.5 Make (`prod_make`, Batch 2)
 - **Verified Updates (`2026-12-15`):**
   - Updated vendor legal entities per `https://www.make.com/privacy-notice`: replaced legacy `Integromat s.r.o.` with **`Celonis SE`** (Germany) and **`Celonis, Inc.`** (One World Trade Center, NY, USA).
   - Replaced legacy `Core` / `Pro` / `Teams` packaging on `https://www.make.com/en/pricing` with the **`Make Plan` credit-slider architecture** plus **`Free`** (`1,000 credits/mo`, `2` active scenarios, `15-min` min interval) and **`Enterprise`** (`>8M` credits/yr quote-based, `24/7` support, Custom functions): sampled **`5k`** (`$10.59` mo / `$9` ann), **`10k`** (`$18.82` mo / `$16` ann), and **`20k`** (`$34.12` mo / `$29` ann), noting one AI token ~= `1` credit and scenario interval `1` min on Make Plan.
-  - Added verified AWS data residency on `/pricing`: **`AWS (EU/North America) per make.com/pricing; no APAC hosting listed`**.
+  - Added verified AWS data residency on `/pricing`: **`AWS (EU/North America) per make.com/pricing; no APAC hosting listed`** (`evd_batch2_make_ind_residency` classified as `Source-grounded paraphrase` preserving the quoted `"AWS (EU/North America)"` disclosure distinct from the omitted APAC hosting observation).
   - Updated `int_make_google_sheets` `trigger_model` from `Polling` to **`Mixed`** (`Instant` Acid `watchChanges` triggers + scheduled polling), and replaced broken `404` `https://apps.make.com/webhooks` with verified **`https://apps.make.com/gateway`**.
 - **Material Unverified / Calibrated Claims:**
   - **INR Billing (`INR_billing_status: "unknown"`) & GST Invoice (`GST_invoice_status: "unknown"`), Support Region (`Global`):** Marked `Unable to verify` (pricing toggles USD/EUR via interactive control; INR and India GST are undisclosed, and regional support desks outside `24/7` Enterprise are undisclosed).

@@ -180,8 +180,10 @@ describe('P1 Corpus Hygiene & Provenance Sprint Verification', () => {
     for (const intg of batch1Ints) {
       if (intg.verification_status === 'Verified') {
         expect(intg.API_documentation_url).toMatch(/^https:\/\/.+/);
+        expect(intg.trigger_model).not.toBe('Unknown');
+      } else {
+        expect(['Unknown', 'Mixed', 'Webhook', 'Polling', 'Event', 'Scheduled', 'Manual']).toContain(intg.trigger_model);
       }
-      expect(intg.trigger_model).not.toBe('Unknown');
     }
 
     for (const id of ['int_batch5_n8n_postgres', 'int_batch5_n8n_slack', 'int_batch5_workato_netsuite', 'int_batch5_workato_salesforce', 'int_batch5_workato_snowflake']) {

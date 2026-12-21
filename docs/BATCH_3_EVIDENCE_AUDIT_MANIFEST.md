@@ -14,15 +14,15 @@
 Every claim-level evidence item in the Phase 2 Batch 3 active research cohort (HubSpot CRM, Pipedrive, ZoomInfo) has been audited against its exact source URL, page section, and source excerpt. Hunter.io, LeadSquared, and Lusha remain under administrative factual-storage hold (0 active research records).
 
 ### Status Distribution:
-- **Verified against source:** 60 claims (60 High confidence, 0 Medium confidence)
+- **Verified against source:** 61 claims (61 High confidence, 0 Medium confidence)
 - **Partially supported:** 3 claims (0 High confidence, 3 Medium confidence)
 - **Unsupported (Removed from Active Dataset):** 0 claims
 - **Unable to verify:** 8 claims
-- **Total Ledger Tracked:** 71 claims (71 active in `data/research/batch-3/fact_evidence.json`, 0 removed)
+- **Total Ledger Tracked:** 72 claims (72 active in `data/research/batch-3/fact_evidence.json`, 0 removed)
 
 ### Evidence Type Distribution:
 - **Verbatim:** 16 claims (all 16 active, Verified against source: 16, Partially supported: 0)
-- **Source-grounded paraphrase:** 55 claims (all 55 active, Verified against source: 44, Partially supported: 3)
+- **Source-grounded paraphrase:** 56 claims (all 56 active, Verified against source: 45, Partially supported: 3)
 
 ### Integration Audit Findings:
 - **Retained & Verified (10 records):** Supported by first-party developer documentation, setup guides, or native product configuration.
@@ -37,12 +37,12 @@ Every claim-level evidence item in the Phase 2 Batch 3 active research cohort (H
 - `zapier.com`: 2 claims
 - `www.pipedrive.com`: 20 claims
 - `developers.pipedrive.com`: 5 claims
-- `www.zoominfo.com`: 17 claims
+- `www.zoominfo.com`: 18 claims
 - `api-docs.zoominfo.com`: 4 claims
 
 ---
 
-## 2. Active Evidence Audit Manifest (71 Active Records)
+## 2. Active Evidence Audit Manifest (72 Active Records)
 
 | Evidence ID | Entity Type | Entity ID | Exact Source URL | Source Section or Heading | Evidence Type | Manual Reviewer Status | Confidence | Audit Notes |
 |---|---|---|---|---|---|---|---|---|
@@ -101,6 +101,7 @@ Every claim-level evidence item in the Phase 2 Batch 3 active research cohort (H
 | `evd_batch3_zoominfo_prod_identity` | Product | `prod_zoominfo` | https://www.zoominfo.com/ | Official Overview & Platform Features | Source-grounded paraphrase | Verified against source | High | Audited against official vendor documentation (www.zoominfo.com). |
 | `evd_batch3_zoominfo_prod_use_cases` | Product | `prod_zoominfo` | https://www.zoominfo.com/pricing | Official Overview & Platform Features | Source-grounded paraphrase | Verified against source | High | Audited against official vendor documentation (www.zoominfo.com). |
 | `evd_batch3_zoominfo_prod_api` | Product | `prod_zoominfo` | https://api-docs.zoominfo.com/ | Official Overview & Platform Features | Verbatim | Verified against source | High | Audited against official vendor documentation (api-docs.zoominfo.com). |
+| `evd_batch3_zoominfo_prod_trial` | Product | `prod_zoominfo` | https://www.zoominfo.com/pricing | Official Overview & Platform Features | Source-grounded paraphrase | Verified against source | High | Audited against official vendor documentation (www.zoominfo.com). |
 | `evd_batch3_zoominfo_prc_starter` | Pricing | `prc_zoominfo_gtm_one_starter` | https://www.zoominfo.com/pricing | Published Pricing & Tier Specifications | Source-grounded paraphrase | Verified against source | High | Plan pricing, cadence, and packaging allowances verified against public pricing table. |
 | `evd_batch3_zoominfo_prc_pro` | Pricing | `prc_zoominfo_gtm_one_pro` | https://www.zoominfo.com/pricing | Published Pricing & Tier Specifications | Source-grounded paraphrase | Verified against source | High | Plan pricing, cadence, and packaging allowances verified against public pricing table. |
 | `evd_batch3_zoominfo_prc_enterprise` | Pricing | `prc_zoominfo_gtm_one_enterprise` | https://www.zoominfo.com/pricing | Published Pricing & Tier Specifications | Source-grounded paraphrase | Verified against source | High | Custom quote-based packaging verified via pricing page; pricing_status is Custom / quote-based with null listed_price. |
@@ -132,16 +133,16 @@ Every claim-level evidence item in the Phase 2 Batch 3 active research cohort (H
 
 | Metric | Programmatic Value | Audit Reconciled State | Discrepancy |
 |---|---|---|---|
-| Total Tracked Evidence Claims | 71 | 71 | 0 |
-| Active Evidence Claims | 71 | 71 | 0 |
+| Total Tracked Evidence Claims | 72 | 72 | 0 |
+| Active Evidence Claims | 72 | 72 | 0 |
 | Removed / Unsupported Claims | 0 | 0 | 0 |
-| Verified Against Source | 60 | 60 | 0 |
+| Verified Against Source | 61 | 61 | 0 |
 | Partially Supported | 3 | 3 | 0 |
-| High Confidence Claims | 60 | 60 | 0 |
+| High Confidence Claims | 61 | 61 | 0 |
 | Medium Confidence Claims | 3 | 3 | 0 |
 | Low / Unknown Confidence | 8 | 8 | 0 |
 | Verbatim Excerpts | 16 | 16 | 0 |
-| Source-Grounded Paraphrases | 55 | 55 | 0 |
+| Source-Grounded Paraphrases | 56 | 56 | 0 |
 | Total Integrations Mapped | 15 | 15 | 0 |
 | Verified Integrations | 10 | 10 | 0 |
 | Vendor-Claimed Integrations | 2 | 2 | 0 |

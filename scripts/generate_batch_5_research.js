@@ -2247,9 +2247,9 @@ const factEvidence = [
     "claim_type": "regional_billing",
     "source_id": "src_batch5_amplitude_pricing",
     "evidence_excerpt": "amplitude.com/pricing displays Free and Plus tiers in USD ($); INR billing or domestic Indian payment methods are not documented.",
-    "reviewer_status": "Partially supported",
+    "reviewer_status": "Unable to verify",
     "evidence_type": "Source-grounded paraphrase",
-    "confidence": "Medium",
+    "confidence": "Unknown",
     "verified_at": "2026-12-15",
     "publication_status": "Internal only",
     "source_section": "Public pricing page > listed prices; India-specific billing method not stated."
