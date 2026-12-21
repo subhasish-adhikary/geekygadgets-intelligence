@@ -10,6 +10,7 @@ interface ProductVerificationSectionProps {
   availabilityBadge: string;
   sourceAttribution: string;
   officialReferenceUrl?: string | null;
+  sourceUrls?: string[];
   verificationMeta?: PrototypeDemoVerificationMeta | null;
   productName?: string;
   productSlug?: string;
@@ -21,11 +22,13 @@ export function ProductVerificationSection({
   availabilityBadge,
   sourceAttribution,
   officialReferenceUrl,
+  sourceUrls,
   verificationMeta,
   productName,
   productSlug,
 }: ProductVerificationSectionProps) {
   const missingFields = verificationMeta?.missing_fields ?? [];
+  const publicSourceUrls = (sourceUrls ?? []).filter((url) => /^https?:\/\//i.test(url));
 
   return (
     <section aria-labelledby="verification-heading" className="space-y-6">
@@ -76,6 +79,29 @@ export function ProductVerificationSection({
               )}
             </div>
           </div>
+
+          {publicSourceUrls.length > 0 && (
+            <div className="pt-3 border-t border-border/60 space-y-2 text-xs">
+              <div className="font-medium uppercase tracking-wide text-muted-foreground">
+                Traceable Public Sources ({publicSourceUrls.length})
+              </div>
+              <ul className="space-y-1">
+                {publicSourceUrls.map((url) => (
+                  <li key={url}>
+                    <a
+                      href={url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-primary hover:underline break-all"
+                    >
+                      <span>{url}</span>
+                      <ExternalLink className="h-3 w-3 shrink-0" aria-hidden="true" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
 
           {missingFields.length > 0 && (
             <div className="rounded-md border border-amber-500/30 bg-amber-50/40 p-3.5 text-xs space-y-1.5">

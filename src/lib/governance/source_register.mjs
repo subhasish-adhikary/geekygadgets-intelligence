@@ -213,6 +213,12 @@ export function resolveSourcePermission(arg1, arg2) {
     return {
       allowed: false,
       isCommercialRepublicationAllowed: false,
+      isFactualReportingAllowed: false,
+      manualResearchAllowed: false,
+      factStorageAllowed: false,
+      manualResearchStatus: 'unregistered',
+      factStorageStatus: 'unregistered',
+      factualReportingReason: 'Empty hostname or URL provided',
       matchedHostname: null,
       parsedHostname: null,
       dimension6Status: 'unregistered',
@@ -243,6 +249,12 @@ export function resolveSourcePermission(arg1, arg2) {
     return {
       allowed: false,
       isCommercialRepublicationAllowed: false,
+      isFactualReportingAllowed: false,
+      manualResearchAllowed: false,
+      factStorageAllowed: false,
+      manualResearchStatus: 'invalid_url',
+      factStorageStatus: 'invalid_url',
+      factualReportingReason: 'Invalid URL provided',
       matchedHostname: null,
       parsedHostname: null,
       dimension6Status: 'invalid_url',
@@ -283,6 +295,12 @@ export function resolveSourcePermission(arg1, arg2) {
     return {
       allowed: false,
       isCommercialRepublicationAllowed: false,
+      isFactualReportingAllowed: false,
+      manualResearchAllowed: false,
+      factStorageAllowed: false,
+      manualResearchStatus: 'unregistered',
+      factStorageStatus: 'unregistered',
+      factualReportingReason: errMsg,
       matchedHostname: hostname,
       parsedHostname: hostname,
       dimension6Status: 'unregistered',
@@ -301,9 +319,24 @@ export function resolveSourcePermission(arg1, arg2) {
     ? null
     : `Dimension 6 Commercial Republication is '${dim6}' (requires 'Allowed')`;
 
+  const manualResearchStatus = entry.manualResearch || 'Unknown';
+  const factStorageStatus = entry.factStorage || 'Unknown';
+  const manualResearchAllowed = manualResearchStatus.trim().toLowerCase() === 'allowed';
+  const factStorageAllowed = factStorageStatus.trim().toLowerCase() === 'allowed';
+  const isFactualReportingAllowed = manualResearchAllowed && factStorageAllowed;
+  const factualReportingReason = isFactualReportingAllowed
+    ? null
+    : `Independent factual reporting requires Manual Research 'Allowed' (got '${manualResearchStatus}') and Factual Storage 'Allowed' (got '${factStorageStatus}')`;
+
   return {
     allowed: isAllowed,
     isCommercialRepublicationAllowed: isAllowed,
+    isFactualReportingAllowed,
+    manualResearchAllowed,
+    factStorageAllowed,
+    manualResearchStatus,
+    factStorageStatus,
+    factualReportingReason,
     matchedHostname: entry.hostname,
     parsedHostname: entry.hostname,
     dimension6Status: dim6,

@@ -508,7 +508,7 @@ export function SoftwareCatalogueIndex({
             <span>
               Showing <span className="font-medium text-foreground">{filteredProducts.length}</span> of{' '}
               <span className="font-medium text-foreground">{products.length}</span>{' '}
-              {isDemoMode ? 'synthetic demonstration products' : 'approved products'}
+              {isDemoMode ? 'synthetic demonstration products' : 'published products'}
               {selectedCategory !== 'all' && ` in "${selectedCategory}"`}
               {searchQuery.trim() && ` matching "${searchQuery.trim()}"`}
             </span>
@@ -516,7 +516,7 @@ export function SoftwareCatalogueIndex({
             <span>
               {isDemoMode
                 ? '0 synthetic demonstration products available'
-                : '0 products approved for publication'}
+                : '0 products published'}
             </span>
           )}
 

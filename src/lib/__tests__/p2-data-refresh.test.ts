@@ -259,24 +259,18 @@ describe('P2 Remaining Product Data Refresh (ZoomInfo, Apollo.io, Amplitude, Ins
     expect(apolloClaim?.claim_value).toContain('Prices exclude any applicable taxes.');
   });
 
-  it('preserves strict zero-clearance, empty catalogue, and immutable Source Register invariants', () => {
+  it('preserves immutable 78-row Source Register, empty legacy clearances, and lean 19-product D-024 catalogue', () => {
     const gov = JSON.parse(
       fs.readFileSync(path.join(ROOT, 'src', 'config', 'catalogue_governance.json'), 'utf8')
-    ) as { clearances: unknown[] };
+    ) as { clearances: unknown[]; product_publications?: Array<{ product_id: string }> };
     expect(gov.clearances).toEqual([]);
+    expect(gov.product_publications).toHaveLength(19);
 
-    for (const file of [
-      'products.json',
-      'vendors.json',
-      'pricing_plans.json',
-      'integrations.json',
-      'india_suitability.json',
-    ]) {
-      const data = JSON.parse(
-        fs.readFileSync(path.join(ROOT, 'src', 'data', 'catalogue', file), 'utf8')
-      ) as unknown[];
-      expect(data).toEqual([]);
-    }
+    const products = JSON.parse(
+      fs.readFileSync(path.join(ROOT, 'src', 'data', 'catalogue', 'products.json'), 'utf8')
+    ) as Array<{ slug: string }>;
+    expect(products).toHaveLength(19);
+    expect(products.some((p) => p.slug === 'june')).toBe(false);
 
     const sourceRegister = fs.readFileSync(path.join(ROOT, 'docs', 'SOURCE_REGISTER.md'), 'utf8');
     const section6Rows = sourceRegister

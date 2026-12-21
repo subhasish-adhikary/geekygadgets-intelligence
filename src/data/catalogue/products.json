@@ -1,1 +1,688 @@
-[]
+[
+  {
+    "name": "Freshsales",
+    "slug": "freshsales",
+    "category": "CRM and Revenue Operations",
+    "description": "Cloud CRM platform delivering contact management, visual sales pipelines, predictive AI deal scoring, and built-in multichannel communication for B2B sales teams.",
+    "vendor_slug": "freshworks",
+    "publication_basis": "independent_factual_reporting",
+    "source_urls": [
+      "https://developer.freshsales.io/api/",
+      "https://www.freshworks.com/",
+      "https://www.freshworks.com/crm/pricing/",
+      "https://www.freshworks.com/crm/sales/",
+      "https://www.freshworks.com/terms/"
+    ],
+    "last_verified_date": "2026-12-14",
+    "product_url": "https://www.freshworks.com/crm/sales/",
+    "primary_use_cases": [
+      "Lead and contact management",
+      "Deal pipeline tracking",
+      "Sales email and phone communication",
+      "AI-assisted deal scoring (Freddy AI)",
+      "Revenue forecasting"
+    ],
+    "target_customer_segments": [
+      "Early-stage Startup",
+      "Growth / Scaleup",
+      "Mid-Market"
+    ],
+    "deployment_type": "Cloud / SaaS",
+    "api_status": "Documented Public API",
+    "api_available": true,
+    "trial_status": "Free Trial Available",
+    "free_trial_available": true,
+    "free_plan_available": true
+  },
+  {
+    "name": "Clay",
+    "slug": "clay",
+    "category": "Prospecting and Enrichment",
+    "description": "Data orchestration and waterfall enrichment platform combining 75+ data providers into a spreadsheet UI with automated AI research agents to source, enrich, and score outbound sales leads.",
+    "vendor_slug": "clay",
+    "publication_basis": "independent_factual_reporting",
+    "source_urls": [
+      "https://developers.clay.com",
+      "https://docs.clay.com",
+      "https://www.clay.com/",
+      "https://www.clay.com/faq/how-much-does-it-cost",
+      "https://www.clay.com/pricing",
+      "https://www.clay.com/terms"
+    ],
+    "last_verified_date": "2026-12-14",
+    "product_url": "https://www.clay.com",
+    "primary_use_cases": [
+      "Waterfall contact enrichment",
+      "Account and lead scoring",
+      "Automated prospect research via AI (Claygent)",
+      "CRM data cleansing and enrichment",
+      "Personalized outbound message generation"
+    ],
+    "target_customer_segments": [
+      "Early-stage Startup",
+      "Growth / Scaleup",
+      "Mid-Market",
+      "Agency"
+    ],
+    "deployment_type": "Cloud / SaaS",
+    "api_status": "Documented Public API",
+    "api_available": true,
+    "trial_status": "Free Trial Available",
+    "free_trial_available": true,
+    "free_plan_available": true
+  },
+  {
+    "name": "Instantly",
+    "slug": "instantly",
+    "category": "Sales Engagement and Outbound",
+    "description": "Sales engagement and cold email outreach platform offering unlimited email account connections, automated warmup, SISR deliverability infrastructure, REST API v2, and B2B lead credits.",
+    "vendor_slug": "instantly",
+    "publication_basis": "independent_factual_reporting",
+    "source_urls": [
+      "https://developer.instantly.ai/",
+      "https://developer.instantly.ai/getting-started/rate-limit",
+      "https://developer.instantly.ai/guides/webhook-events",
+      "https://instantly.ai",
+      "https://instantly.ai/pricing",
+      "https://instantly.ai/pricing.md",
+      "https://instantly.ai/terms"
+    ],
+    "last_verified_date": "2026-12-15",
+    "product_url": "https://instantly.ai",
+    "primary_use_cases": [
+      "Multi-inbox cold email campaigns",
+      "Automated email deliverability warmup",
+      "Sales pipeline lead management",
+      "B2B contact list sourcing via Lead Finder",
+      "Unified master inbox for reply handling"
+    ],
+    "target_customer_segments": [
+      "Early-stage Startup",
+      "Growth / Scaleup",
+      "Agency"
+    ],
+    "deployment_type": "Cloud / SaaS",
+    "api_status": "Documented Public API",
+    "api_available": true,
+    "trial_status": "Free Trial Available",
+    "free_trial_available": true,
+    "free_plan_available": false
+  },
+  {
+    "name": "Pabbly Connect",
+    "slug": "pabbly-connect",
+    "category": "Workflow Automation",
+    "description": "Cloud workflow automation platform connecting web apps via incoming webhooks, routers, and an outbound API by Pabbly REST action module, with no native REST workflow-control API.",
+    "vendor_slug": "magnet-brains",
+    "publication_basis": "independent_factual_reporting",
+    "source_urls": [
+      "https://docs.pabbly.com",
+      "https://www.pabbly.com/",
+      "https://www.pabbly.com/connect/",
+      "https://www.pabbly.com/connect/pricing/",
+      "https://www.pabbly.com/terms-conditions/"
+    ],
+    "last_verified_date": "2026-12-14",
+    "product_url": "https://www.pabbly.com/connect/",
+    "primary_use_cases": [
+      "Multi-step app workflow automation",
+      "Webhook data ingestion and routing",
+      "Lead data synchronization between marketing tools and CRMs",
+      "Automated billing and invoicing triggers",
+      "E-commerce order event processing"
+    ],
+    "target_customer_segments": [
+      "Early-stage Startup",
+      "Growth / Scaleup",
+      "Agency"
+    ],
+    "deployment_type": "Cloud / SaaS",
+    "api_status": "No API / Undocumented",
+    "api_available": false,
+    "trial_status": "Free Trial Available",
+    "free_trial_available": true,
+    "free_plan_available": true
+  },
+  {
+    "name": "Mixpanel",
+    "slug": "mixpanel",
+    "category": "Analytics and Attribution",
+    "description": "Product analytics platform enabling engineering, product, and growth teams to track user interactions, analyze retention funnels, build behavioural cohorts, and test conversion impact across web and mobile applications.",
+    "vendor_slug": "mixpanel",
+    "publication_basis": "independent_factual_reporting",
+    "source_urls": [
+      "https://docs.mixpanel.com",
+      "https://mixpanel.com",
+      "https://mixpanel.com/legal/terms-of-use/",
+      "https://mixpanel.com/pricing/"
+    ],
+    "last_verified_date": "2026-12-14",
+    "product_url": "https://mixpanel.com",
+    "primary_use_cases": [
+      "User journey and funnel conversion analysis",
+      "Cohort retention and churn tracking",
+      "Feature adoption measurement",
+      "Session replay and qualitative product analysis",
+      "A/B test impact analysis"
+    ],
+    "target_customer_segments": [
+      "Early-stage Startup",
+      "Growth / Scaleup",
+      "Mid-Market",
+      "Enterprise"
+    ],
+    "deployment_type": "Cloud / SaaS",
+    "api_status": "Documented Public API",
+    "api_available": true,
+    "trial_status": "Free Trial Available",
+    "free_trial_available": true,
+    "free_plan_available": true
+  },
+  {
+    "name": "Zoho CRM",
+    "slug": "zoho-crm",
+    "category": "CRM and Revenue Operations",
+    "description": "Cloud-based CRM software enabling lead lifecycle management, automated deal pipelines, omnichannel communications, and customizable workflow rules for B2B sales teams.",
+    "vendor_slug": "zoho",
+    "publication_basis": "independent_factual_reporting",
+    "source_urls": [
+      "https://help.zoho.com/portal/en/kb/crm/extensions/sales/articles/google-apps-sync-crm-integration",
+      "https://help.zoho.com/portal/en/kb/crm/extensions/team-collaboration/articles/slack-crm-integration",
+      "https://www.zoho.com/",
+      "https://www.zoho.com/crm/",
+      "https://www.zoho.com/crm/office-365-integration.html",
+      "https://www.zoho.com/crm/support-plans.html",
+      "https://www.zoho.com/crm/zohocrm-pricing.html",
+      "https://www.zoho.com/in/books/help/integrations/crm-integration.html",
+      "https://www.zoho.com/in/crm/zohocrm-pricing.html",
+      "https://www.zoho.com/legal/zoho-contracting-entities.html",
+      "https://www.zoho.com/security.html",
+      "https://www.zoho.com/terms.html",
+      "https://zapier.com/apps/zoho-crm/integrations"
+    ],
+    "last_verified_date": "2026-12-14",
+    "product_url": "https://www.zoho.com/crm/",
+    "primary_use_cases": [
+      "Omnichannel lead and deal management",
+      "Sales process automation and blueprints",
+      "Contact and account pipeline governance",
+      "Revenue analytics and sales forecasting"
+    ],
+    "target_customer_segments": [
+      "Startup",
+      "Growth",
+      "Mid-Market",
+      "Enterprise"
+    ],
+    "deployment_type": "Cloud / SaaS",
+    "api_status": "Documented Public API",
+    "api_available": true,
+    "trial_status": "Free Trial Available",
+    "free_trial_available": true,
+    "free_plan_available": true
+  },
+  {
+    "name": "Apollo.io",
+    "slug": "apollo",
+    "category": "Prospecting and Enrichment",
+    "description": "B2B sales intelligence and engagement platform combining a verified contact database, automated waterfall enrichment, omnichannel sequences, and sales execution workflows.",
+    "vendor_slug": "apollo",
+    "publication_basis": "independent_factual_reporting",
+    "source_urls": [
+      "https://knowledge.apollo.io/hc/en-us/articles/4409127806093-Link-Your-Mailbox-to-Apollo",
+      "https://knowledge.apollo.io/hc/en-us/articles/4414356051725-Integrate-Salesforce-with-Apollo",
+      "https://knowledge.apollo.io/hc/en-us/articles/4416619021837-Integrate-HubSpot-with-Apollo",
+      "https://knowledge.apollo.io/hc/en-us/articles/4677130104333-Customize-and-Manage-Your-Apollo-Plan",
+      "https://www.apollo.io/",
+      "https://www.apollo.io/pricing",
+      "https://www.apollo.io/terms",
+      "https://zapier.com/apps/apollo/integrations"
+    ],
+    "last_verified_date": "2026-12-15",
+    "product_url": "https://www.apollo.io/",
+    "primary_use_cases": [
+      "B2B contact search and firmographic filtering",
+      "Automated email and phone enrichment",
+      "Outbound email sequences and task tracking",
+      "CRM contact synchronization and hygiene"
+    ],
+    "target_customer_segments": [
+      "Startup",
+      "Growth",
+      "Mid-Market",
+      "Agency"
+    ],
+    "deployment_type": "Cloud / SaaS",
+    "api_status": "Documented Public API",
+    "api_available": true,
+    "trial_status": "Free Trial Available",
+    "free_trial_available": true,
+    "free_plan_available": true
+  },
+  {
+    "name": "Smartlead.ai",
+    "slug": "smartlead",
+    "category": "Sales Engagement and Outbound",
+    "description": "Cold outbound email software featuring unlimited sender account warmup, automated multi-mailbox deliverability rotation, unified inbox management, and API integrations.",
+    "vendor_slug": "smartlead",
+    "publication_basis": "independent_factual_reporting",
+    "source_urls": [
+      "https://api.smartlead.ai/reference/webhook-settings",
+      "https://helpcenter.smartlead.ai/en/articles/127-how-to-set-up-hubspot-integration-with-smartlead",
+      "https://www.smartlead.ai/",
+      "https://www.smartlead.ai/faq",
+      "https://www.smartlead.ai/new-terms-and-conditions",
+      "https://www.smartlead.ai/pricing",
+      "https://zapier.com/apps/smartlead/integrations"
+    ],
+    "last_verified_date": "2026-12-14",
+    "product_url": "https://www.smartlead.ai/",
+    "primary_use_cases": [
+      "Multi-inbox cold email deliverability and warmup",
+      "Automated sender rotation across domains",
+      "Centralized master inbox for client reply triage",
+      "API-driven outbound campaign management"
+    ],
+    "target_customer_segments": [
+      "Growth",
+      "Agency",
+      "Mid-Market"
+    ],
+    "deployment_type": "Cloud / SaaS",
+    "api_status": "Documented Public API",
+    "api_available": true,
+    "trial_status": "Free Trial Available",
+    "free_trial_available": true,
+    "free_plan_available": false
+  },
+  {
+    "name": "Customer.io",
+    "slug": "customer-io",
+    "category": "Marketing Automation and ABM",
+    "description": "Automated messaging and customer engagement platform enabling data-driven behavioural email, push notifications, in-app messaging, and visual journey orchestration for product teams.",
+    "vendor_slug": "customerio",
+    "publication_basis": "independent_factual_reporting",
+    "source_urls": [
+      "https://customer.io/",
+      "https://customer.io/docs/integrations/data-warehouses/snowflake/",
+      "https://customer.io/docs/integrations/destinations/mixpanel/",
+      "https://customer.io/docs/integrations/sources/segment/",
+      "https://customer.io/docs/journeys/webhooks/",
+      "https://customer.io/legal/terms-of-service/",
+      "https://customer.io/pricing/"
+    ],
+    "last_verified_date": "2026-11-14",
+    "product_url": "https://customer.io/",
+    "primary_use_cases": [
+      "Behavioral event-driven lifecycle email campaigns",
+      "Multi-channel messaging across email, SMS, and push",
+      "Visual user journey mapping and automated onboarding",
+      "Data-driven audience segmentation and cohorts"
+    ],
+    "target_customer_segments": [
+      "Growth",
+      "Scaleup",
+      "Mid-Market"
+    ],
+    "deployment_type": "Cloud / SaaS",
+    "api_status": "Documented Public API",
+    "api_available": true,
+    "trial_status": "Free Trial Available",
+    "free_trial_available": true,
+    "free_plan_available": false
+  },
+  {
+    "name": "Make",
+    "slug": "make",
+    "category": "Workflow Automation",
+    "description": "Visual integration and workflow automation platform enabling users to connect applications, route webhook events, transform data structures, and automate complex multi-step processes.",
+    "vendor_slug": "make",
+    "publication_basis": "independent_factual_reporting",
+    "source_urls": [
+      "https://apps.make.com/airtable",
+      "https://apps.make.com/gateway",
+      "https://apps.make.com/google-sheets",
+      "https://apps.make.com/hubspotcrm",
+      "https://apps.make.com/slack",
+      "https://www.make.com/en",
+      "https://www.make.com/en/pricing",
+      "https://www.make.com/privacy-notice",
+      "https://www.make.com/terms-and-conditions"
+    ],
+    "last_verified_date": "2026-12-15",
+    "product_url": "https://www.make.com/en",
+    "primary_use_cases": [
+      "Visual multi-app workflow automation",
+      "Real-time webhook routing and JSON transformation",
+      "Error handling, router branching, and data filtering",
+      "Scenario scheduling and platform API automation"
+    ],
+    "target_customer_segments": [
+      "Startup",
+      "Growth",
+      "Agency",
+      "Enterprise"
+    ],
+    "deployment_type": "Cloud / SaaS",
+    "api_status": "Documented Public API",
+    "api_available": true,
+    "trial_status": "Free Trial Available",
+    "free_trial_available": true,
+    "free_plan_available": true
+  },
+  {
+    "name": "HubSpot CRM",
+    "slug": "hubspot-crm",
+    "category": "CRM and Revenue Operations",
+    "description": "Inbound CRM platform providing deal pipeline management, contact tracking, email integration, and reporting across marketing, sales, and service hubs.",
+    "vendor_slug": "hubspot",
+    "publication_basis": "independent_factual_reporting",
+    "source_urls": [
+      "https://developers.hubspot.com/docs/",
+      "https://legal.hubspot.com/jst-india",
+      "https://legal.hubspot.com/terms-of-service",
+      "https://www.hubspot.com/",
+      "https://www.hubspot.com/pricing/crm",
+      "https://zapier.com/apps/hubspot/integrations"
+    ],
+    "last_verified_date": "2026-12-14",
+    "product_url": "https://www.hubspot.com/products/crm",
+    "primary_use_cases": [
+      "Inbound lead tracking and deal pipeline visualization across custom stages",
+      "Two-way email synchronization and meeting scheduling via Google Workspace and Outlook",
+      "Contact activity timeline tracking and automated lead status assignment"
+    ],
+    "target_customer_segments": [
+      "Early-stage Startup",
+      "Growth / Scaleup",
+      "Mid-Market",
+      "Enterprise"
+    ],
+    "deployment_type": "Cloud / SaaS",
+    "api_status": "Documented Public API",
+    "api_available": true,
+    "trial_status": "Free Trial Available",
+    "free_trial_available": true,
+    "free_plan_available": true
+  },
+  {
+    "name": "Pipedrive",
+    "slug": "pipedrive",
+    "category": "CRM and Revenue Operations",
+    "description": "Visual sales CRM focused on activity-based selling, kanban deal pipelines, email sync, and automated workflow triggers for growing sales teams.",
+    "vendor_slug": "pipedrive",
+    "publication_basis": "independent_factual_reporting",
+    "source_urls": [
+      "https://developers.pipedrive.com/docs/api/v1",
+      "https://www.pipedrive.com/",
+      "https://www.pipedrive.com/en/pricing",
+      "https://www.pipedrive.com/en/terms-of-service",
+      "https://zapier.com/apps/pipedrive/integrations"
+    ],
+    "last_verified_date": "2026-12-14",
+    "product_url": "https://www.pipedrive.com/",
+    "primary_use_cases": [
+      "Visual sales pipeline management with stage-by-stage deal cards and rotten deal alerts",
+      "Activity-based selling with automated call, meeting, and email task reminders",
+      "Two-way email sync with open and click tracking and automated email sequences"
+    ],
+    "target_customer_segments": [
+      "Early-stage Startup",
+      "Growth / Scaleup",
+      "Mid-Market"
+    ],
+    "deployment_type": "Cloud / SaaS",
+    "api_status": "Documented Public API",
+    "api_available": true,
+    "trial_status": "Free Trial Available",
+    "free_trial_available": true,
+    "free_plan_available": false
+  },
+  {
+    "name": "ZoomInfo",
+    "slug": "zoominfo",
+    "category": "Prospecting and Enrichment",
+    "description": "All-in-one AI go-to-market platform (GTM One) combining B2B contact/company intelligence, workflow automation, headless GTM.ai data access, and TalentAutopilot.",
+    "vendor_slug": "zoominfo",
+    "publication_basis": "independent_factual_reporting",
+    "source_urls": [
+      "https://api-docs.zoominfo.com/",
+      "https://www.zoominfo.com/",
+      "https://www.zoominfo.com/legal/ltc",
+      "https://www.zoominfo.com/legal/terms-of-use",
+      "https://www.zoominfo.com/pricing"
+    ],
+    "last_verified_date": "2026-12-15",
+    "product_url": "https://www.zoominfo.com/",
+    "primary_use_cases": [
+      "B2B account and contact intelligence with GTM context graph and 12-month free record sync/updates",
+      "Automated CRM enrichment (Credit Package or Unmetered tier) and workflow AI automation",
+      "Headless GTM.ai API/MCP/CLI access and TalentAutopilot recruiting workflows"
+    ],
+    "target_customer_segments": [
+      "Growth / Scaleup",
+      "Mid-Market",
+      "Enterprise"
+    ],
+    "deployment_type": "Cloud / SaaS",
+    "api_status": "Documented Public API",
+    "api_available": true,
+    "trial_status": "Free Trial Available",
+    "free_trial_available": true,
+    "free_plan_available": false
+  },
+  {
+    "name": "Amplitude",
+    "slug": "amplitude",
+    "category": "Analytics and Attribution",
+    "description": "Enterprise digital analytics platform providing behavioral cohort analysis, cross-channel customer journey mapping, feature experimentation, and session replay at high data volume.",
+    "vendor_slug": "amplitude",
+    "publication_basis": "independent_factual_reporting",
+    "source_urls": [
+      "https://amplitude.com/",
+      "https://amplitude.com/pricing",
+      "https://amplitude.com/terms",
+      "https://www.amplitude.com/docs/apis",
+      "https://www.amplitude.com/docs/data/destination-catalog/braze-cohort-sync",
+      "https://www.amplitude.com/docs/data/destination-catalog/segment",
+      "https://www.amplitude.com/docs/data/destination-catalog/snowflake",
+      "https://www.amplitude.com/docs/data/privacy-and-consent-implementation/additional-considerations"
+    ],
+    "last_verified_date": "2026-12-15",
+    "product_url": "https://amplitude.com/",
+    "primary_use_cases": [
+      "Deep behavioral cohort segmentation and retention driver discovery across complex product journeys",
+      "Conversion funnel drop-off analysis correlated with session replays and user cohorts",
+      "Product feature flag release tracking and metric impact measurement via Experiment"
+    ],
+    "target_customer_segments": [
+      "Growth / Scaleup",
+      "Mid-Market",
+      "Enterprise"
+    ],
+    "deployment_type": "Cloud / SaaS",
+    "api_status": "Documented Public API",
+    "api_available": true,
+    "trial_status": "No Trial",
+    "free_trial_available": false,
+    "free_plan_available": true
+  },
+  {
+    "name": "n8n",
+    "slug": "n8n",
+    "category": "Workflow Automation",
+    "description": "Fair-code workflow automation platform available as self-hosted software or managed cloud service, supporting visual node orchestration, custom JavaScript/Python, and execution-based pricing.",
+    "vendor_slug": "n8n",
+    "publication_basis": "independent_factual_reporting",
+    "source_urls": [
+      "https://docs.n8n.io/api/",
+      "https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-base.postgres/",
+      "https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-base.slack/",
+      "https://docs.n8n.io/integrations/builtin/trigger-nodes/n8n-nodes-base.githubtrigger/",
+      "https://docs.n8n.io/integrations/builtin/trigger-nodes/n8n-nodes-base.postgrestrigger/",
+      "https://docs.n8n.io/integrations/builtin/trigger-nodes/n8n-nodes-base.slacktrigger/",
+      "https://n8n.io/",
+      "https://n8n.io/pricing/",
+      "https://n8n.io/terms/"
+    ],
+    "last_verified_date": "2026-12-14",
+    "product_url": "https://n8n.io/",
+    "primary_use_cases": [
+      "Self-hosted workflow execution for internal privacy-sensitive engineering and database pipelines",
+      "Multi-node data transformation with embedded JavaScript, Python, and webhook listeners",
+      "API orchestration linking internal microservices, PostgreSQL databases, and external SaaS platforms"
+    ],
+    "target_customer_segments": [
+      "Growth / Scaleup",
+      "Mid-Market",
+      "Enterprise"
+    ],
+    "deployment_type": "Hybrid",
+    "api_status": "Documented Public API",
+    "api_available": true,
+    "trial_status": "Free Trial Available",
+    "free_trial_available": true,
+    "free_plan_available": true
+  },
+  {
+    "name": "Plausible Analytics",
+    "slug": "plausible-analytics",
+    "category": "Analytics and Attribution",
+    "description": "Lightweight, open-source, privacy-first web analytics platform offering cookieless visitor tracking, simple single-page dashboard metrics, and strict GDPR, CCPA, and PECR compliance.",
+    "vendor_slug": "plausible",
+    "publication_basis": "independent_factual_reporting",
+    "source_urls": [
+      "https://plausible.io/#pricing",
+      "https://plausible.io/docs/google-search-console-integration",
+      "https://plausible.io/docs/google-tag-manager-integration",
+      "https://plausible.io/docs/stats-api",
+      "https://plausible.io/docs/wordpress-integration",
+      "https://plausible.io/terms"
+    ],
+    "last_verified_date": "2026-12-14",
+    "product_url": "https://plausible.io/",
+    "primary_use_cases": [
+      "GDPR/CCPA-compliant website traffic and referral source analysis without cookie consent banners",
+      "Lightweight (<1 KB script) pageview and custom goal conversion tracking for high-performance sites",
+      "Public or shared web analytics dashboards for transparent community or client reporting"
+    ],
+    "target_customer_segments": [
+      "Early-stage Startup",
+      "Growth / Scaleup",
+      "Agency"
+    ],
+    "deployment_type": "Cloud / SaaS",
+    "api_status": "Documented Public API",
+    "api_available": true,
+    "trial_status": "Free Trial Available",
+    "free_trial_available": true,
+    "free_plan_available": false
+  },
+  {
+    "name": "PostHog",
+    "slug": "posthog",
+    "category": "Analytics and Attribution",
+    "description": "All-in-one open-core product analytics suite combining event capture, session replay, feature flags, A/B testing, user surveys, and data warehouse sync under transparent usage-based billing.",
+    "vendor_slug": "posthog",
+    "publication_basis": "independent_factual_reporting",
+    "source_urls": [
+      "https://posthog.com/",
+      "https://posthog.com/docs/alerts",
+      "https://posthog.com/docs/api",
+      "https://posthog.com/docs/data-pipelines/sources/bigquery",
+      "https://posthog.com/docs/libraries/segment",
+      "https://posthog.com/enterprise",
+      "https://posthog.com/pricing",
+      "https://posthog.com/product-analytics/pricing",
+      "https://posthog.com/terms"
+    ],
+    "last_verified_date": "2026-12-14",
+    "product_url": "https://posthog.com/",
+    "primary_use_cases": [
+      "Funnel, trend, and retention analysis across web and mobile product user interactions",
+      "Session replay inspection linked to error logs and user drop-off points",
+      "Targeted feature flag rollout with integrated multivariate A/B testing experimentation"
+    ],
+    "target_customer_segments": [
+      "Early-stage Startup",
+      "Growth / Scaleup",
+      "Mid-Market"
+    ],
+    "deployment_type": "Cloud / SaaS",
+    "api_status": "Documented Public API",
+    "api_available": true,
+    "trial_status": "No Trial",
+    "free_trial_available": false,
+    "free_plan_available": true
+  },
+  {
+    "name": "Workato",
+    "slug": "workato",
+    "category": "Workflow Automation",
+    "description": "Enterprise integration platform as a service (iPaaS) providing governed recipe orchestration, API platform management, connector SDKs, and enterprise data pipeline automation.",
+    "vendor_slug": "workato",
+    "publication_basis": "independent_factual_reporting",
+    "source_urls": [
+      "https://docs.workato.com/",
+      "https://docs.workato.com/connectors/netsuite.html",
+      "https://docs.workato.com/connectors/salesforce.html",
+      "https://docs.workato.com/connectors/snowflake.html",
+      "https://www.workato.com/",
+      "https://www.workato.com/pricing",
+      "https://www.workato.com/terms_of_service"
+    ],
+    "last_verified_date": "2026-12-14",
+    "product_url": "https://www.workato.com/",
+    "primary_use_cases": [
+      "Mission-critical enterprise ERP, CRM, and HRIS synchronization with audit logging and rollbacks",
+      "API platform management for exposing internal data pipelines as governed microservices",
+      "Cross-departmental enterprise bot automation embedded in Slack and Microsoft Teams"
+    ],
+    "target_customer_segments": [
+      "Mid-Market",
+      "Enterprise"
+    ],
+    "deployment_type": "Cloud / SaaS",
+    "api_status": "Documented Public API",
+    "api_available": true,
+    "trial_status": "Free Trial Available",
+    "free_trial_available": true,
+    "free_plan_available": false
+  },
+  {
+    "name": "Zapier",
+    "slug": "zapier",
+    "category": "Workflow Automation",
+    "description": "No-code workflow automation and iPaaS platform connecting thousands of SaaS applications via automated Zaps, multi-step workflows, webhooks, filters, and built-in data tables.",
+    "vendor_slug": "zapier",
+    "publication_basis": "independent_factual_reporting",
+    "source_urls": [
+      "https://docs.zapier.com/platform/",
+      "https://zapier.com/",
+      "https://zapier.com/apps/google-sheets/integrations",
+      "https://zapier.com/apps/hubspot/integrations",
+      "https://zapier.com/apps/slack/integrations",
+      "https://zapier.com/legal/terms-of-service",
+      "https://zapier.com/pricing"
+    ],
+    "last_verified_date": "2026-12-14",
+    "product_url": "https://zapier.com/",
+    "primary_use_cases": [
+      "Multi-step automated Zaps linking CRM, email marketing, and communication tools upon event triggers",
+      "Webhook-based payload capture and custom JSON transformation for non-native cloud integrations",
+      "Conditional branch routing with Path filters, delayed actions, and internal Zapier Tables sync"
+    ],
+    "target_customer_segments": [
+      "Early-stage Startup",
+      "Growth / Scaleup",
+      "Mid-Market",
+      "Enterprise"
+    ],
+    "deployment_type": "Cloud / SaaS",
+    "api_status": "Documented Public API",
+    "api_available": true,
+    "trial_status": "Unknown",
+    "free_trial_available": null,
+    "free_plan_available": true
+  }
+]

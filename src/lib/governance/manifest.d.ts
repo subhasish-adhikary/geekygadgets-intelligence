@@ -19,8 +19,27 @@ export const GovernanceEntityTypeEnum: z.ZodEnum<[
   'india_suitability'
 ]>;
 
+export const PublicationBasisEnum: z.ZodEnum<[
+  'independent_factual_reporting',
+  'affirmative_republication_consent'
+]>;
+
 export const GovernanceClearanceSchema: z.ZodTypeAny;
+export const ProductPublicationSchema: z.ZodTypeAny;
 export const CatalogueGovernanceManifestSchema: z.ZodTypeAny;
+
+export function checkSourcePermissionForBasis(
+  sourceRegister: Map<string, SourceRegisterEntry>,
+  hostnameOrUrl: string,
+  basis?: 'independent_factual_reporting' | 'affirmative_republication_consent'
+): {
+  allowed: boolean;
+  isCommercialRepublicationAllowed: boolean;
+  isFactualReportingAllowed: boolean;
+  basisAllowed: boolean;
+  basisReason: string | null;
+  reason: string | null;
+};
 
 export const FIELD_MAPPING: Readonly<Record<string, Record<string, unknown>>>;
 export const VALID_ENTITY_FIELDS: Readonly<Record<string, Set<string>>>;

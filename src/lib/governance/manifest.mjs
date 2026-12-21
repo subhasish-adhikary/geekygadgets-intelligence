@@ -25,20 +25,64 @@ export const GovernanceEntityTypeEnum = z.enum([
   'india_suitability',
 ]);
 
+export const PublicationBasisEnum = z.enum([
+  'independent_factual_reporting',
+  'affirmative_republication_consent',
+]);
+
 export const GovernanceClearanceSchema = z.object({
   entity_type: GovernanceEntityTypeEnum,
   entity_id: z.string().min(1, 'entity_id must not be empty'),
   field_name: z.string().min(1, 'field_name must not be empty'),
   publication_decision: PublicationDecisionEnum,
+  publication_basis: PublicationBasisEnum.optional(),
   evidence_references: z.array(z.string().min(1)).min(1, 'evidence_references must contain at least one evidence ID'),
   authorization_reference: z.string().min(1, 'authorization_reference must be a non-empty string'),
   verification_metadata_authorized: z.boolean().optional(),
 });
 
+export const ProductPublicationSchema = z.object({
+  product_id: z.string().min(1, 'product_id must not be empty'),
+  publication_basis: PublicationBasisEnum,
+  publication_decision: PublicationDecisionEnum,
+  authorization_reference: z.string().min(1, 'authorization_reference must be a non-empty string'),
+  include_optional_sections: z.boolean().optional(),
+});
+
 export const CatalogueGovernanceManifestSchema = z.object({
   version: z.string().regex(/^\d+\.\d+\.\d+$/, 'Manifest version must follow semantic versioning (e.g. 1.0.0)'),
   clearances: z.array(GovernanceClearanceSchema),
+  product_publications: z.array(ProductPublicationSchema).optional(),
 });
+
+/**
+ * Checks whether a resolved source permission satisfies the requested publication basis.
+ * - `independent_factual_reporting`: requires Manual Research 'Allowed' AND Factual Storage 'Allowed'.
+ * - `affirmative_republication_consent` (default): requires Dimension 6 Commercial Republication 'Allowed'.
+ *
+ * @param {Map<string, Object>} sourceRegister
+ * @param {string} hostnameOrUrl
+ * @param {'independent_factual_reporting' | 'affirmative_republication_consent'} [basis]
+ */
+export function checkSourcePermissionForBasis(
+  sourceRegister,
+  hostnameOrUrl,
+  basis = 'affirmative_republication_consent'
+) {
+  const permission = resolveSourcePermission(sourceRegister, hostnameOrUrl);
+  if (basis === 'independent_factual_reporting') {
+    return {
+      ...permission,
+      basisAllowed: permission.isFactualReportingAllowed,
+      basisReason: permission.factualReportingReason,
+    };
+  }
+  return {
+    ...permission,
+    basisAllowed: permission.allowed,
+    basisReason: permission.reason,
+  };
+}
 
 /**
  * Explicit documented mapping between public catalogue fields and research evidence fields.
@@ -574,9 +618,12 @@ export function validateGovernanceManifest(rawJson, context) {
   }
 
   const manifest = parseResult.data;
+  const productPublications = Array.isArray(manifest.product_publications)
+    ? manifest.product_publications
+    : [];
 
-  // Empty manifest is valid (production default-deny baseline)
-  if (manifest.clearances.length === 0) {
+  // Empty manifest is valid (default-deny baseline)
+  if (manifest.clearances.length === 0 && productPublications.length === 0) {
     return { valid: true, errors: [], manifest };
   }
 
@@ -908,13 +955,125 @@ export function validateGovernanceManifest(rawJson, context) {
         continue;
       }
 
-      // Validate against Source Register Dimension 6
-      const permission = resolveSourcePermission(sourceRegister, source.hostname);
-      if (!permission.allowed) {
+      // Validate source permissions according to requested publication basis
+      const effectiveBasis = clearance.publication_basis || 'affirmative_republication_consent';
+      const permission = checkSourcePermissionForBasis(sourceRegister, source.hostname, effectiveBasis);
+      if (!permission.basisAllowed) {
+        if (effectiveBasis === 'independent_factual_reporting') {
+          errors.push(
+            `Clearance #${i + 1} (${entity_type}:${entity_id}.${field_name}): Source '${source.hostname}' is not permitted for independent factual reporting (${permission.basisReason}).`
+          );
+        } else {
+          errors.push(
+            `Clearance #${i + 1} (${entity_type}:${entity_id}.${field_name}): Source '${source.hostname}' does not have Dimension 6 Commercial Republication 'Allowed' (${permission.reason}).`
+          );
+        }
+        continue;
+      }
+    }
+  }
+
+  // 4. Lean Product-Level Publications Validation (MVP Independent Factual Publishing)
+  const seenProductPublications = new Set();
+  for (let i = 0; i < productPublications.length; i++) {
+    const pub = productPublications[i];
+    const label = `ProductPublication #${i + 1} (${pub.product_id})`;
+
+    if (seenProductPublications.has(pub.product_id)) {
+      errors.push(`${label}: Duplicate product publication entry.`);
+      continue;
+    }
+    seenProductPublications.add(pub.product_id);
+
+    if (pub.publication_decision !== 'approved_for_publication') {
+      errors.push(
+        `${label}: Non-approved publication decision '${pub.publication_decision}'. Only 'approved_for_publication' is permitted.`
+      );
+      continue;
+    }
+
+    const product = corpus.productById.get(pub.product_id) || corpus.productBySlug.get(pub.product_id);
+    if (!product) {
+      errors.push(`${label}: Product '${pub.product_id}' not found in research corpus.`);
+      continue;
+    }
+
+    if (product.product_status && product.product_status !== 'Active') {
+      errors.push(
+        `${label}: Product '${product.product_id}' has lifecycle status '${product.product_status}' and cannot be published in the active public catalogue.`
+      );
+      continue;
+    }
+
+    const vendor = corpus.vendorById.get(product.vendor_id);
+    if (!vendor || !vendor.vendor_name || !vendor.vendor_name.trim()) {
+      errors.push(`${label}: Missing vendor record or vendor_name for '${product.vendor_id}'.`);
+      continue;
+    }
+
+    // Minimum viable profile checks (optional sections never block publication)
+    if (!product.product_name || !product.product_name.trim()) {
+      errors.push(`${label}: Missing required product_name.`);
+    }
+    if (!product.primary_category || !product.primary_category.trim()) {
+      errors.push(`${label}: Missing required primary_category.`);
+    }
+    if (!product.product_description || !product.product_description.trim()) {
+      errors.push(`${label}: Missing required original product_description.`);
+    }
+    if (!Array.isArray(product.primary_use_cases) || product.primary_use_cases.length === 0) {
+      errors.push(`${label}: Missing required primary_use_cases.`);
+    }
+    if (!product.product_url) {
+      errors.push(`${label}: Missing required official product_url.`);
+    } else {
+      try {
+        const parsedProductUrl = new URL(product.product_url);
+        if (parsedProductUrl.protocol !== 'http:' && parsedProductUrl.protocol !== 'https:') {
+          errors.push(`${label}: Invalid product_url protocol '${parsedProductUrl.protocol}'.`);
+        }
+      } catch {
+        errors.push(`${label}: Invalid product_url '${product.product_url}'.`);
+      }
+    }
+
+    // Require traceable, permitted sources for core product/vendor claims
+    const coreEvidence = corpus.factEvidence.filter(
+      (ev) => ev.entity_id === product.product_id || ev.entity_id === vendor.vendor_id
+    );
+    if (coreEvidence.length === 0) {
+      errors.push(`${label}: No traceable fact_evidence sources found for product or vendor.`);
+      continue;
+    }
+
+    for (const ev of coreEvidence) {
+      const source = corpus.sourceById.get(ev.source_id);
+      if (!source) {
+        errors.push(`${label}: Evidence '${ev.evidence_id}' references unresolved source_id '${ev.source_id}'.`);
+        continue;
+      }
+      let parsedHostname = null;
+      try {
+        parsedHostname = new URL(source.exact_source_url).hostname.toLowerCase();
+      } catch {
+        errors.push(`${label}: Invalid exact_source_url '${source.exact_source_url}' for source '${source.source_id}'.`);
+        continue;
+      }
+      if (source.hostname.toLowerCase() !== parsedHostname) {
         errors.push(
-          `Clearance #${i + 1} (${entity_type}:${entity_id}.${field_name}): Source '${source.hostname}' does not have Dimension 6 Commercial Republication 'Allowed' (${permission.reason}).`
+          `${label}: Source '${source.source_id}' hostname mismatch: recorded '${source.hostname}' !== parsed '${parsedHostname}'.`
         );
         continue;
+      }
+      const permission = checkSourcePermissionForBasis(
+        sourceRegister,
+        source.hostname,
+        pub.publication_basis
+      );
+      if (!permission.basisAllowed) {
+        errors.push(
+          `${label}: Source '${source.hostname}' is not permitted under '${pub.publication_basis}' (${permission.basisReason}).`
+        );
       }
     }
   }

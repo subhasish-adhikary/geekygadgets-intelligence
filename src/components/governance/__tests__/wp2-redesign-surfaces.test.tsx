@@ -23,7 +23,7 @@ describe('WP-2 Governance Banners, Vendor Contact Pathways & Redesigned Surfaces
     expect(screen.getByText(/SYNTHETIC FIXTURES · 0 LIVE VENDORS/i)).toBeDefined();
 
     rerender(<CatalogueStatusBanner isDemoMode={false} context="directory" />);
-    expect(screen.getByText('Verified Public Catalogue Scope')).toBeDefined();
+    expect(screen.getByText('Independent Factual Catalogue')).toBeDefined();
     expect(screen.queryByText(/SYNTHETIC FIXTURES/i)).toBeNull();
   });
 
@@ -73,7 +73,7 @@ describe('WP-2 Governance Banners, Vendor Contact Pathways & Redesigned Surfaces
     expect(container.querySelector('input')).toBeNull();
   });
 
-  it('renders redesigned HomePage with honest 0 cleared count, 6 demo count, and all 6 GTM category links', () => {
+  it('renders redesigned HomePage with honest 19 published live products, 0 demo count, and all 6 GTM category links', () => {
     render(<HomePage />);
 
     expect(
@@ -82,11 +82,11 @@ describe('WP-2 Governance Banners, Vendor Contact Pathways & Redesigned Surfaces
         name: /Discover, evaluate, and architect GTM stacks with verifiable facts/i,
       })
     ).toBeDefined();
-    expect(screen.getByText('Cleared Live Vendors')).toBeDefined();
-    expect(screen.getByText('0')).toBeDefined();
+    expect(screen.getByText('Published Live Products')).toBeDefined();
+    expect(screen.getByText('19')).toBeDefined();
     expect(screen.getByText('Synthetic Demo Profiles')).toBeDefined();
-    expect(screen.getByText('6')).toBeDefined();
-    expect(screen.getByText(/Zero real vendor records published yet/i)).toBeDefined();
+    expect(screen.getByText('0')).toBeDefined();
+    expect(screen.queryByText(/Zero real vendor records published yet/i)).toBeNull();
 
     const crmCategoryLink = screen.getByRole('link', { name: /CRM and Revenue Operations/i });
     expect(crmCategoryLink.getAttribute('href')).toBe(

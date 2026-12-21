@@ -97,14 +97,21 @@ export default async function ProductProfilePage({
     : getPublishedIndiaSuitability(product.slug);
 
   const catalogueMeta = demoBundle ? null : getCatalogueMetadata();
+  const isFactualProfile =
+    !demoBundle && product.publication_basis === 'independent_factual_reporting';
   const lastCheckedAt = demoBundle
     ? demoBundle.verification.last_checked_at
-    : catalogueMeta?.generated_at ?? '2026-12-07';
+    : product.last_verified_date ??
+      (catalogueMeta?.generated_at ? catalogueMeta.generated_at.slice(0, 10) : 'Unknown');
   const availabilityBadge = demoBundle
     ? demoBundle.verification.availability_badge
-    : 'Layer 4 Cleared Record';
+    : isFactualProfile
+    ? 'Independent Factual Profile'
+    : 'Published Catalogue Record';
   const sourceAttribution = demoBundle
     ? demoBundle.verification.source_attribution
+    : isFactualProfile
+    ? 'Original summary backed by linked public sources'
     : 'Cleared Public Software Intelligence Catalogue';
   const officialReferenceUrl = demoBundle
     ? demoBundle.verification.official_reference_url
@@ -152,6 +159,7 @@ export default async function ProductProfilePage({
             availabilityBadge={availabilityBadge}
             sourceAttribution={sourceAttribution}
             officialReferenceUrl={officialReferenceUrl}
+            sourceUrls={demoBundle ? undefined : product.source_urls}
             verificationMeta={demoBundle?.verification ?? null}
             productName={product.name}
             productSlug={product.slug}

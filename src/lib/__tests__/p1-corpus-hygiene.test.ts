@@ -30,15 +30,15 @@ describe('P1 Corpus Hygiene & Provenance Sprint Verification', () => {
       })
     ).toBe(true);
 
-    // Build sanitizer must skip non-Active products even if manually tested
+    // Build sanitizer must skip non-Active products even when active products are published
     const sourceRegister = loadSourceRegister(path.join(ROOT, 'docs/SOURCE_REGISTER.md'));
-    const builtEmpty = buildCatalogueDataset({
+    const builtCurrent = buildCatalogueDataset({
       baseDir: ROOT,
       customCorpus: corpus,
       customSourceRegister: sourceRegister,
       skipFileWrite: true,
     });
-    expect(builtEmpty.dataset.products).toEqual([]);
+    expect(builtCurrent.dataset.products.some((p: { slug: string }) => p.slug === 'june')).toBe(false);
 
     // Manifest validator must reject any attempt to clear prod_june
     const currentGov = JSON.parse(
@@ -206,15 +206,16 @@ describe('P1 Corpus Hygiene & Provenance Sprint Verification', () => {
     expect(plausibleStarter?.usage_limits).toMatch(/excludes Stats API v2|300 req\/hr AI\/MCP/i);
   });
 
-  it('9. Preserves zero-clearance governance invariants across public catalogue and build output', () => {
+  it('9. Preserves legacy clearances empty and publishes only 19 Active products (excluding June.so)', () => {
     const gov = JSON.parse(
       fs.readFileSync(path.join(ROOT, 'src/config/catalogue_governance.json'), 'utf8')
-    ) as { clearances: unknown[] };
+    ) as { clearances: unknown[]; product_publications?: Array<{ product_id: string }> };
     expect(gov.clearances).toEqual([]);
+    expect(gov.product_publications).toHaveLength(19);
+    expect(gov.product_publications?.some((p) => p.product_id === 'prod_june')).toBe(false);
 
-    for (const fname of ['products.json', 'vendors.json', 'pricing_plans.json', 'integrations.json', 'india_suitability.json']) {
-      const data = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/catalogue', fname), 'utf8'));
-      expect(data).toEqual([]);
-    }
+    const products = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/catalogue/products.json'), 'utf8')) as Array<{ slug: string }>;
+    expect(products).toHaveLength(19);
+    expect(products.some((p) => p.slug === 'june')).toBe(false);
   });
 });

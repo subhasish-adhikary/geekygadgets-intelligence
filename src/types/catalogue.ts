@@ -54,6 +54,9 @@ export interface PublicProduct {
   trial_status?: 'Free Trial Available' | 'Credit Card Required Trial' | 'No Trial' | 'Unknown';
   free_trial_available?: boolean | null;
   free_plan_available?: boolean;
+  publication_basis?: 'independent_factual_reporting' | 'affirmative_republication_consent';
+  source_urls?: string[];
+  last_verified_date?: string;
 }
 
 /**

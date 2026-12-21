@@ -705,6 +705,7 @@ describe('Phase 4.2 Deterministic Audit Engine', () => {
   // ===========================================================================
   describe('15. Empty published catalogue baseline', () => {
     it('executes cleanly against an empty published catalogue without crashing or fabricating products', () => {
+      vi.spyOn(catalogue, 'getPublishedProducts').mockReturnValue([]);
       const input: StackAuditInput = {
         business_context: BASE_BUSINESS_CONTEXT,
         existing_stack: SCENARIO_20_EMPTY_CATALOGUE_BASELINE.input.existing_stack,
@@ -892,6 +893,7 @@ describe('Phase 4.2 Deterministic Audit Engine', () => {
   describe('Phase 4.2 Review Findings Regression Suite', () => {
     describe('Finding 1: Enforce publication governance inside engine boundary', () => {
       it('evaluates ZERO candidates when published catalogue is empty, rejecting caller-injected candidatePool', () => {
+        vi.spyOn(catalogue, 'getPublishedProducts').mockReturnValue([]);
         expect(catalogue.getPublishedProducts().length).toBe(0);
 
         const input: StackAuditInput = {

@@ -9,6 +9,7 @@ import type { ClientSafeAuditSuccessResponse } from '@/lib/stack-builder/audit-r
 import { AuditResultsView } from '../audit-results-view';
 
 function makeZeroClearanceResponse(): ClientSafeAuditSuccessResponse {
+  vi.spyOn(catalogue, 'getPublishedProducts').mockReturnValue([]);
   const outcome = runStackAuditWorkflow({
     business_context: {
       business_model: 'b2b_saas',

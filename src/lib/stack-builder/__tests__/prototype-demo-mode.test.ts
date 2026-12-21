@@ -1,4 +1,5 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi, afterEach } from 'vitest';
+import * as catalogue from '@/lib/data/catalogue';
 import { runStackAuditWorkflow } from '../orchestrator';
 import { projectClientSafeAuditResponse } from '../audit-response';
 
@@ -68,8 +69,14 @@ const BASE_DEMO_REQUEST = {
 };
 
 describe('Stack Builder Prototype Demo Mode Integration', () => {
-  it('defaults to zero-clearance published mode when catalog_mode is omitted', () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it('defaults to published mode (not synthetic demo-*) when catalog_mode is omitted', () => {
+    const spy = vi.spyOn(catalogue, 'getPublishedProducts').mockReturnValue([]);
     const outcome = runStackAuditWorkflow(BASE_DEMO_REQUEST);
+    expect(spy).toHaveBeenCalled();
     expect(outcome.ok ? null : outcome.error).toBeNull();
     if (!outcome.ok) return;
 

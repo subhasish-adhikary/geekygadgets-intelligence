@@ -24,6 +24,12 @@ export function parseSourceRegisterTable(content: string): Map<string, SourceReg
 export interface SourcePermissionResolution {
   allowed: boolean;
   isCommercialRepublicationAllowed: boolean;
+  isFactualReportingAllowed: boolean;
+  manualResearchAllowed: boolean;
+  factStorageAllowed: boolean;
+  manualResearchStatus: string;
+  factStorageStatus: string;
+  factualReportingReason: string | null;
   matchedHostname: string | null;
   parsedHostname: string | null;
   dimension6Status: string;

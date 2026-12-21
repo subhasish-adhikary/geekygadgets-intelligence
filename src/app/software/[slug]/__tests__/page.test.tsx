@@ -42,17 +42,11 @@ describe('Software Product Profile Route Guarding & Metadata (/software/[slug])'
     { label: 'candidate ID: Analytics (PostHog)', slug: 'cand_ana_001' },
     { label: 'candidate ID: Analytics (Mixpanel)', slug: 'cand_ana_002' },
 
-    // 3. Known candidate slugs (approved universe, currently zero clearance)
-    { label: 'known slug: freshsales', slug: 'freshsales' },
-    { label: 'known slug: clay', slug: 'clay' },
-    { label: 'known slug: instantly', slug: 'instantly' },
-    { label: 'known slug: pabbly-connect', slug: 'pabbly-connect' },
-    { label: 'known slug: mixpanel', slug: 'mixpanel' },
-    { label: 'known slug: posthog', slug: 'posthog' },
-    { label: 'known slug: hubspot', slug: 'hubspot' },
-    { label: 'known slug: zoho-crm', slug: 'zoho-crm' },
-    { label: 'known slug: apollo-io', slug: 'apollo-io' },
-    { label: 'known slug: brevo', slug: 'brevo' },
+    // 3. Unpublished / held / discontinued slugs (must remain 404)
+    { label: 'held slug: hubspot', slug: 'hubspot' },
+    { label: 'unregistered slug: apollo-io', slug: 'apollo-io' },
+    { label: 'held slug: brevo', slug: 'brevo' },
+    { label: 'discontinued slug: june', slug: 'june' },
 
     // 4. Pilot-only products (strictly desk research, outside 30-product universe)
     { label: 'pilot product: Mautic', slug: 'mautic' },
@@ -154,15 +148,19 @@ describe('Software Product Profile Route Guarding & Metadata (/software/[slug])'
       expect(notFound).not.toHaveBeenCalled();
     });
 
-    it('disables fallback dynamicParams and emits only allowed demo slugs from generateStaticParams', () => {
+    it('disables fallback dynamicParams and emits the 19 active published slugs (excluding discontinued/held)', () => {
       expect(dynamicParams).toBe(false);
       const staticSlugs = generateStaticParams().map((entry) => entry.slug);
 
-      expect(staticSlugs).toContain('demo-pulse-crm');
+      expect(staticSlugs).toHaveLength(19);
+      expect(staticSlugs).toContain('freshsales');
+      expect(staticSlugs).toContain('clay');
+      expect(staticSlugs).toContain('zoho-crm');
       expect(staticSlugs).not.toContain('hubspot');
-      expect(staticSlugs).not.toContain('freshsales');
-      expect(staticSlugs).not.toContain('clay');
+      expect(staticSlugs).not.toContain('june');
+      expect(staticSlugs).not.toContain('brevo');
       expect(staticSlugs).not.toContain('cand_crm_001');
+      expect(staticSlugs).not.toContain('demo-pulse-crm');
     });
 
     it('generates non-duplicated title composition and renders valid demo product profiles', async () => {

@@ -1,1 +1,116 @@
-[]
+[
+  {
+    "name": "Freshworks Inc.",
+    "slug": "freshworks",
+    "website_url": "https://www.freshworks.com",
+    "hq_country": "US"
+  },
+  {
+    "name": "Clay Software, Inc.",
+    "slug": "clay",
+    "website_url": "https://www.clay.com",
+    "hq_country": "US"
+  },
+  {
+    "name": "Foo Monk, LLC (dba Instantly)",
+    "slug": "instantly",
+    "website_url": "https://instantly.ai",
+    "hq_country": "US"
+  },
+  {
+    "name": "Magnet Brains Software Technology Pvt. Ltd.",
+    "slug": "magnet-brains",
+    "website_url": "https://www.pabbly.com",
+    "hq_country": "IN"
+  },
+  {
+    "name": "Mixpanel, Inc.",
+    "slug": "mixpanel",
+    "website_url": "https://mixpanel.com",
+    "hq_country": "US"
+  },
+  {
+    "name": "Zoho Corporation Pvt. Ltd.",
+    "slug": "zoho",
+    "website_url": "https://www.zoho.com/",
+    "hq_country": "India"
+  },
+  {
+    "name": "ZenLeads Inc. d/b/a Apollo.io",
+    "slug": "apollo",
+    "website_url": "https://www.apollo.io/",
+    "hq_country": "United States"
+  },
+  {
+    "name": "521 Products Pty Ltd",
+    "slug": "smartlead",
+    "website_url": "https://www.smartlead.ai/",
+    "hq_country": "Australia"
+  },
+  {
+    "name": "Peaberry Software, Inc. dba Customer.io",
+    "slug": "customerio",
+    "website_url": "https://customer.io/",
+    "hq_country": "United States"
+  },
+  {
+    "name": "Celonis SE / Celonis, Inc. (Make)",
+    "slug": "make",
+    "website_url": "https://www.make.com/en",
+    "hq_country": "Germany"
+  },
+  {
+    "name": "HubSpot, Inc.",
+    "slug": "hubspot",
+    "website_url": "https://www.hubspot.com/",
+    "hq_country": "USA"
+  },
+  {
+    "name": "Pipedrive Inc.",
+    "slug": "pipedrive",
+    "website_url": "https://www.pipedrive.com/",
+    "hq_country": "USA"
+  },
+  {
+    "name": "ZoomInfo Technologies LLC",
+    "slug": "zoominfo",
+    "website_url": "https://www.zoominfo.com/",
+    "hq_country": "USA"
+  },
+  {
+    "name": "Amplitude, Inc.",
+    "slug": "amplitude",
+    "website_url": "https://amplitude.com/",
+    "hq_country": "USA"
+  },
+  {
+    "name": "n8n GmbH",
+    "slug": "n8n",
+    "website_url": "https://n8n.io/",
+    "hq_country": "Germany"
+  },
+  {
+    "name": "Plausible Insights OÜ",
+    "slug": "plausible",
+    "website_url": "https://plausible.io/",
+    "hq_country": "Estonia"
+  },
+  {
+    "name": "PostHog, Inc.",
+    "slug": "posthog",
+    "website_url": "https://posthog.com/",
+    "hq_country": "USA"
+  },
+  {
+    "name": "Workato, Inc.",
+    "slug": "workato",
+    "website_url": "https://www.workato.com/",
+    "hq_country": "USA"
+  },
+  {
+    "name": "Zapier Inc.",
+    "slug": "zapier",
+    "website_url": "https://zapier.com/",
+    "hq_country": "USA"
+  }
+]
