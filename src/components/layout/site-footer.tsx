@@ -1,11 +1,13 @@
 import Link from "next/link";
 import { MAIN_NAV_ITEMS } from "@/config/navigation";
+import { getPublishedProducts } from "@/lib/data/catalogue";
 import {
   PUBLIC_GOVERNANCE_EMAIL,
   buildGovernanceMailto,
 } from "@/components/governance/vendor-contact-pathway";
 
 export function SiteFooter() {
+  const publishedCount = getPublishedProducts().length;
   return (
     <footer className="w-full border-t border-border bg-surface mt-auto">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
@@ -26,7 +28,9 @@ export function SiteFooter() {
               procurement clarity, and zero-PII architecture.
             </p>
             <div className="pt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
-              <span className="font-mono text-foreground">Clearances: 0</span>
+              <span className="font-mono text-foreground">
+                {publishedCount} published {publishedCount === 1 ? "product" : "products"}
+              </span>
               <span aria-hidden="true">&bull;</span>
               <span>Zero PII &amp; zero third-party tracking</span>
             </div>

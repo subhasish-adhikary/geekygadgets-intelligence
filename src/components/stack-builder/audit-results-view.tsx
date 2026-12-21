@@ -290,6 +290,15 @@ export function AuditResultsView({
   );
   const unresolvedQuestions = Array.from(uniqueQuestionsMap.values());
 
+  const coverageTotal = audit_result.capability_coverage.length;
+  const unverifiedCoverageCount = audit_result.capability_coverage.filter(
+    (c) => c.status === 'unverified'
+  ).length;
+  const gapCoverageCount = audit_result.capability_coverage.filter(
+    (c) => c.status === 'not_covered' || c.status === 'partially_covered'
+  ).length;
+  const flaggedCoverageCount = gapCoverageCount + unverifiedCoverageCount;
+
   return (
     <section aria-labelledby="audit-results-heading" className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -455,7 +464,7 @@ export function AuditResultsView({
           <CardHeader className="pb-4">
             <CardTitle className="text-lg">Capability Coverage &amp; Gaps</CardTitle>
             <CardDescription>
-              Coverage across submitted requirements ({audit_result.capability_coverage.length} total, {audit_result.gaps.length} flagged gaps/unverified).
+              Coverage across submitted requirements ({coverageTotal} total, {flaggedCoverageCount} flagged: {gapCoverageCount} gap{gapCoverageCount === 1 ? '' : 's'}, {unverifiedCoverageCount} unverified).
             </CardDescription>
           </CardHeader>
           <CardContent>

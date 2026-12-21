@@ -71,6 +71,45 @@ function resolveInitialSelection(
   return products.slice(0, Math.min(2, products.length)).map((p) => p.slug);
 }
 
+function formatIntegrationStatusLabel(status?: string): string {
+  const normalized = status?.trim().toLowerCase();
+  if (normalized === 'verified') return 'Verified';
+  if (normalized === 'vendor-claimed') return 'Vendor-claimed';
+  if (normalized === 'unverified') return 'Unverified';
+  if (!status?.trim() || normalized === 'unknown') return 'Unknown';
+  return status.trim();
+}
+
+function getIntegrationStatusBadgeClass(statusLabel: string): string {
+  if (statusLabel === 'Verified') {
+    return 'border-emerald-500/30 bg-emerald-50/50 text-emerald-800';
+  }
+  if (statusLabel === 'Vendor-claimed') {
+    return 'border-amber-500/40 bg-amber-50/60 text-amber-800';
+  }
+  return 'border-border bg-muted/50 text-muted-foreground';
+}
+
+function getLiveUnknownFields(
+  product: PublicProduct,
+  plans: PublicPricingPlan[],
+  productInts: PublicIntegration[],
+  india: PublicIndiaSuitability | null,
+  indiaInfo: ReturnType<typeof getIndiaSuitabilityIndicators>
+): string[] {
+  const unknown: string[] = [];
+  if (plans.length === 0) unknown.push('Pricing plans');
+  if (!product.target_customer_segments?.length) unknown.push('Target segments');
+  if (!product.api_status) unknown.push('API status');
+  if (!product.trial_status || product.trial_status === 'Unknown') unknown.push('Trial status');
+  if (productInts.length === 0) unknown.push('Integrations');
+  if (indiaInfo.inrBilling.status === 'unknown') unknown.push('INR billing');
+  if (indiaInfo.gstInvoices.status === 'unknown') unknown.push('GST invoicing');
+  if (!india?.legal_contracting_entity?.trim()) unknown.push('Legal contracting entity');
+  if (!india?.data_residency_options?.trim()) unknown.push('Data residency');
+  return unknown;
+}
+
 function IndiaStatusPill({
   status,
   label,
@@ -198,10 +237,32 @@ export function ProductCompareWorkspace({
       const priceInfo = formatStartingPrice(plans, product);
       const indiaInfo = getIndiaSuitabilityIndicators(india);
       const verification = verificationMetaBySlug?.[product.slug] ?? null;
+      const unknownFields = verification
+        ? verification.missing_fields
+        : getLiveUnknownFields(product, plans, productInts, india, indiaInfo);
+      const checkedAt =
+        verification?.last_checked_at ?? product.last_verified_date ?? publishedCheckedAt;
 
-      return { vendor, plans, productInts, india, priceInfo, indiaInfo, verification };
+      return {
+        vendor,
+        plans,
+        productInts,
+        india,
+        priceInfo,
+        indiaInfo,
+        verification,
+        unknownFields,
+        checkedAt,
+      };
     },
-    [vendorBySlug, pricingPlans, integrations, indiaSuitability, verificationMetaBySlug]
+    [
+      vendorBySlug,
+      pricingPlans,
+      integrations,
+      indiaSuitability,
+      verificationMetaBySlug,
+      publishedCheckedAt,
+    ]
   );
 
   // Determine which comparison rows differ across currently selected products
@@ -244,7 +305,12 @@ export function ProductCompareWorkspace({
       integrations: !allSame(
         details.map((d) =>
           d.productInts
-            .map((i) => `${i.target_name}:${i.integration_type ?? ''}:${i.trigger_model ?? ''}`)
+            .map(
+              (i) =>
+                `${i.target_name}:${i.integration_type ?? ''}:${i.trigger_model ?? ''}:${formatIntegrationStatusLabel(
+                  i.verification_status
+                )}`
+            )
             .join(',')
         )
       ),
@@ -257,9 +323,7 @@ export function ProductCompareWorkspace({
         )
       ),
       verification: !allSame(
-        details.map((d) =>
-          (d.verification?.missing_fields ?? []).join(',')
-        )
+        details.map((d) => `${d.checkedAt ?? ''}|${d.unknownFields.join(',')}`)
       ),
     };
   }, [selectedProducts, getProductDetails]);
@@ -581,7 +645,7 @@ export function ProductCompareWorkspace({
                       scope="row"
                       className="p-4 text-left text-xs font-semibold uppercase tracking-wide text-muted-foreground align-top sticky left-0 bg-surface z-10 border-r border-border/60"
                     >
-                      Verified Integrations
+                      Documented Integrations
                     </th>
                     {selectedProducts.map((product) => {
                       const { productInts } = getProductDetails(product);
@@ -589,23 +653,41 @@ export function ProductCompareWorkspace({
                         <td key={product.slug} className="p-4 align-top">
                           {productInts.length === 0 ? (
                             <span className="text-xs text-amber-800">
-                              No verified integrations listed (manual verification required)
+                              No documented integrations listed (manual verification required)
                             </span>
                           ) : (
-                            <ul className="space-y-1 text-xs text-foreground">
-                              {productInts.map((item) => (
-                                <li key={`${item.product_slug}-${item.target_name}`}>
-                                  <span className="font-medium">
-                                    {item.target_product_name || item.target_name}
-                                  </span>{' '}
-                                  <span className="text-muted-foreground">
-                                    ({formatIntegrationMechanism(item.integration_type)}
-                                    {item.trigger_model
-                                      ? ` · ${formatTriggerModel(item.trigger_model)}`
-                                      : ''})
-                                  </span>
-                                </li>
-                              ))}
+                            <ul className="space-y-1.5 text-xs text-foreground">
+                              {productInts.map((item) => {
+                                const statusLabel = formatIntegrationStatusLabel(
+                                  item.verification_status
+                                );
+                                return (
+                                  <li
+                                    key={`${item.product_slug}-${item.target_name}`}
+                                    className="space-y-0.5"
+                                  >
+                                    <div className="flex flex-wrap items-center gap-1.5">
+                                      <span className="font-medium">
+                                        {item.target_product_name || item.target_name}
+                                      </span>
+                                      <Badge
+                                        variant="outline"
+                                        className={`text-[10px] py-0 px-1.5 ${getIntegrationStatusBadgeClass(
+                                          statusLabel
+                                        )}`}
+                                      >
+                                        {statusLabel}
+                                      </Badge>
+                                    </div>
+                                    <div className="text-[11px] text-muted-foreground">
+                                      {formatIntegrationMechanism(item.integration_type)}
+                                      {item.trigger_model
+                                        ? ` · ${formatTriggerModel(item.trigger_model)}`
+                                        : ''}
+                                    </div>
+                                  </li>
+                                );
+                              })}
                             </ul>
                           )}
                         </td>
@@ -659,9 +741,9 @@ export function ProductCompareWorkspace({
                       Verification &amp; Gaps
                     </th>
                     {selectedProducts.map((product) => {
-                      const { verification } = getProductDetails(product);
-                      const gapCount = verification?.missing_fields.length ?? 0;
-                      const checkedAt = verification?.last_checked_at ?? publishedCheckedAt;
+                      const { verification, unknownFields, checkedAt } =
+                        getProductDetails(product);
+                      const gapCount = unknownFields.length;
                       return (
                         <td key={product.slug} className="p-4 align-top space-y-1 text-xs">
                           <div className="font-medium text-foreground">
@@ -674,11 +756,15 @@ export function ProductCompareWorkspace({
                           )}
                           {gapCount > 0 ? (
                             <div className="text-amber-800">
-                              Missing fields: {verification!.missing_fields.join(', ')}
+                              {verification
+                                ? `Missing fields: ${unknownFields.join(', ')}`
+                                : `Unknown / undocumented: ${unknownFields.join(', ')}`}
                             </div>
                           ) : (
                             <div className="text-emerald-800">
-                              All core fields populated in fixture
+                              {verification
+                                ? 'All core fields populated'
+                                : 'Core profile fields documented'}
                             </div>
                           )}
                         </td>
@@ -720,8 +806,17 @@ export function ProductCompareWorkspace({
           {/* Mobile Stacked Cards */}
           <div className="md:hidden space-y-4">
             {selectedProducts.map((product) => {
-              const { vendor, plans, productInts, india, priceInfo, indiaInfo, verification } =
-                getProductDetails(product);
+              const {
+                vendor,
+                plans,
+                productInts,
+                india,
+                priceInfo,
+                indiaInfo,
+                verification,
+                unknownFields,
+                checkedAt,
+              } = getProductDetails(product);
               return (
                 <Card key={product.slug} className="border-border bg-surface shadow-sm">
                   <CardHeader className="pb-3 space-y-1.5 border-b border-border/60">
@@ -783,23 +878,41 @@ export function ProductCompareWorkspace({
 
                     <div>
                       <span className="font-semibold text-muted-foreground block uppercase">
-                        Integrations ({productInts.length})
+                        Documented Integrations ({productInts.length})
                       </span>
                       {productInts.length === 0 ? (
                         <span className="text-amber-800">
-                          No verified integrations listed (manual verification required)
+                          No documented integrations listed (manual verification required)
                         </span>
                       ) : (
-                        <span className="text-foreground">
-                          {productInts
-                            .map(
-                              (i) =>
-                                `${i.target_product_name || i.target_name} (${formatIntegrationMechanism(
-                                  i.integration_type
-                                )}${i.trigger_model ? ` · ${formatTriggerModel(i.trigger_model)}` : ''})`
-                            )
-                            .join(', ')}
-                        </span>
+                        <ul className="space-y-1 mt-1 text-foreground">
+                          {productInts.map((i) => {
+                            const statusLabel = formatIntegrationStatusLabel(i.verification_status);
+                            return (
+                              <li
+                                key={`${i.product_slug}-${i.target_name}`}
+                                className="flex flex-wrap items-center gap-1.5"
+                              >
+                                <span>
+                                  {i.target_product_name || i.target_name} (
+                                  {formatIntegrationMechanism(i.integration_type)}
+                                  {i.trigger_model
+                                    ? ` · ${formatTriggerModel(i.trigger_model)}`
+                                    : ''}
+                                  )
+                                </span>
+                                <Badge
+                                  variant="outline"
+                                  className={`text-[10px] py-0 px-1.5 ${getIntegrationStatusBadgeClass(
+                                    statusLabel
+                                  )}`}
+                                >
+                                  {statusLabel}
+                                </Badge>
+                              </li>
+                            );
+                          })}
+                        </ul>
                       )}
                     </div>
 
@@ -827,9 +940,20 @@ export function ProductCompareWorkspace({
                       </div>
                     </div>
 
-                    {verification && verification.missing_fields.length > 0 && (
-                      <div className="text-amber-800">
-                        Missing: {verification.missing_fields.join(', ')}
+                    {(checkedAt || unknownFields.length > 0) && (
+                      <div className="space-y-1">
+                        {checkedAt && (
+                          <div className="text-muted-foreground font-mono">
+                            Checked: {checkedAt}
+                          </div>
+                        )}
+                        {unknownFields.length > 0 && (
+                          <div className="text-amber-800">
+                            {verification
+                              ? `Missing: ${unknownFields.join(', ')}`
+                              : `Unknown / undocumented: ${unknownFields.join(', ')}`}
+                          </div>
+                        )}
                       </div>
                     )}
 

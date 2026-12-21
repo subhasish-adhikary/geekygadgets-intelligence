@@ -9,6 +9,7 @@ import {
   PUBLIC_GOVERNANCE_EMAIL,
   VendorContactPathway,
 } from '@/components/governance/vendor-contact-pathway';
+import { getPublishedProducts } from '@/lib/data/catalogue';
 import { ArrowRight, CheckCircle2, Lock, Scale, ShieldAlert } from 'lucide-react';
 
 export const metadata: Metadata = {
@@ -18,6 +19,7 @@ export const metadata: Metadata = {
 };
 
 export default function CorrectionsPage() {
+  const publishedCount = getPublishedProducts().length;
   return (
     <div className="py-8 md:py-12">
       <PageContainer>
@@ -47,7 +49,7 @@ export default function CorrectionsPage() {
               </div>
             </div>
             <Badge variant="outline" className="w-fit shrink-0 text-[11px]">
-              Clearances: 0 Live Vendors
+              {publishedCount} Published {publishedCount === 1 ? 'Product' : 'Products'}
             </Badge>
           </div>
 
@@ -144,9 +146,11 @@ export default function CorrectionsPage() {
                 <div className="flex items-start gap-2">
                   <ShieldAlert className="h-4 w-4 text-amber-800 shrink-0 mt-0.5" aria-hidden="true" />
                   <p>
-                    Layer 4 commercial republication clearances remain at zero in{' '}
-                    <span className="font-mono text-foreground">catalogue_governance.json</span>. Real
-                    vendor records are intentionally held unpublished until field-level clearance passes.
+                    {publishedCount > 0
+                      ? `Published catalogue profiles (${publishedCount} active ${
+                          publishedCount === 1 ? 'product' : 'products'
+                        }) contain independently written summaries grounded in linked public sources with verification dates. Unknown or vendor-claimed attributes are labelled explicitly, and substantiated factual or rights concerns are reviewed and withheld or removed promptly.`
+                      : 'No live vendor product profiles are currently published. When profiles are published, they are grounded in linked public sources with verification dates, and substantiated factual or rights concerns are reviewed promptly.'}
                   </p>
                 </div>
                 <div className="pt-2 flex flex-wrap gap-3">
