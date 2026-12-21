@@ -246,4 +246,50 @@ describe('Phase 4.5 WP2B Unit 4: AuditResultsView Component', () => {
     render(<AuditResultsView result={failProjected.data} />);
     expect(screen.getAllByText('fail').length).toBeGreaterThanOrEqual(1);
   });
+
+  it('counts unverified requirements accurately in coverage summary so header matches cards', () => {
+    const response = makeZeroClearanceResponse();
+    response.audit_result.gaps = [];
+    response.audit_result.capability_coverage = [
+      {
+        requirement_id: 'r1',
+        capability: 'CRM pipeline',
+        category: 'CRM and Revenue Operations',
+        priority: 'mandatory',
+        status: 'unverified',
+        covering_inventory_ids: [],
+      },
+      {
+        requirement_id: 'r2',
+        capability: 'Outbound sequencing',
+        category: 'Sales Engagement and Outbound',
+        priority: 'important',
+        status: 'unverified',
+        covering_inventory_ids: [],
+      },
+      {
+        requirement_id: 'r3',
+        capability: 'Analytics tracking',
+        category: 'Analytics and Attribution',
+        priority: 'optional',
+        status: 'not_covered',
+        covering_inventory_ids: [],
+      },
+      {
+        requirement_id: 'r4',
+        capability: 'Workflow sync',
+        category: 'Workflow Automation',
+        priority: 'important',
+        status: 'covered',
+        covering_inventory_ids: ['inv-1'],
+      },
+    ];
+
+    render(<AuditResultsView result={response} />);
+    expect(
+      screen.getByText(
+        'Coverage across submitted requirements (4 total, 3 flagged: 1 gap, 2 unverified).'
+      )
+    ).toBeDefined();
+  });
 });

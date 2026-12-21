@@ -3,7 +3,6 @@ import { PageContainer } from '@/components/layout/page-container';
 import { PageHeading } from '@/components/layout/page-heading';
 import { ProductCompareWorkspace } from '@/components/compare/product-compare-workspace';
 import {
-  getCatalogueMetadata,
   getPublishedProducts,
   getPublishedVendors,
   getPublishedPricingPlans,
@@ -91,10 +90,6 @@ export default async function ComparePage({ searchParams }: ComparePageProps) {
   const publishedIndia = publishedProducts
     .map((p) => getPublishedIndiaSuitability(p.slug))
     .filter((entry): entry is NonNullable<typeof entry> => entry !== null);
-  const catalogueMeta = getCatalogueMetadata();
-  const publishedCheckedAt = catalogueMeta?.generated_at
-    ? catalogueMeta.generated_at.slice(0, 10)
-    : undefined;
 
   return (
     <div className="py-8 md:py-12">
@@ -112,7 +107,6 @@ export default async function ComparePage({ searchParams }: ComparePageProps) {
           integrations={publishedIntegrations}
           indiaSuitability={publishedIndia}
           initialSelectedSlugs={initialSelectedSlugs}
-          publishedCheckedAt={publishedCheckedAt}
         />
       </PageContainer>
     </div>

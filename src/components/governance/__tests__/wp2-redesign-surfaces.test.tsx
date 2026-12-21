@@ -71,6 +71,9 @@ describe('WP-2 Governance Banners, Vendor Contact Pathways & Redesigned Surfaces
     expect(screen.getByText('STEP 03 · ACTION')).toBeDefined();
     expect(container.querySelector('form')).toBeNull();
     expect(container.querySelector('input')).toBeNull();
+    expect(screen.getByText('19 Published Products')).toBeDefined();
+    expect(screen.queryByText(/Clearances:\s*0/i)).toBeNull();
+    expect(container.textContent).not.toContain('catalogue_governance.json');
   });
 
   it('renders redesigned HomePage with honest 19 published live products, 0 demo count, and all 6 GTM category links', () => {
@@ -110,6 +113,8 @@ describe('WP-2 Governance Banners, Vendor Contact Pathways & Redesigned Surfaces
       name: /Contact for factual corrections, rights concerns, and removal requests/i,
     });
     expect(footerContact.getAttribute('href')).toBe(`mailto:${PUBLIC_GOVERNANCE_EMAIL}`);
+    expect(screen.getByText('19 published products')).toBeDefined();
+    expect(screen.queryByText(/Clearances:\s*0/i)).toBeNull();
     expect(screen.getByText(/Noindex Policy Active/i)).toBeDefined();
   });
 });
