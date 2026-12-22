@@ -19,10 +19,10 @@ All claims have been audited against the deterministic hostname validation rule 
 
 Key findings after source-permission correction:
 - All three products use contact/profile-based pricing that scales as audience size grows, but the mechanics differ materially.
-- Tier-gating of advanced features is vendor-confirmed for HubSpot and ActiveCampaign; Customer.io's Flex plan includes journey builder automation and 50 data-driven segments, so only unlimited segments and advanced reporting are Premium+.
+- Tier-gating of advanced features is Vendor-claimed for HubSpot and ActiveCampaign; Customer.io's Flex plan includes journey builder automation and 50 data-driven segments, so only unlimited segments and advanced reporting are Premium+.
 - Downgrade/cancellation difficulty evidence was predominantly from prohibited sources (G2, Capterra, Trustpilot, BBB) and has been removed from the evidence base. No permitted evidence supports this claim for any product.
-- Support tiering is vendor-confirmed for HubSpot and Customer.io. For ActiveCampaign, support tiering is not confirmed by vendor documentation on registered hostnames.
-- India suitability: HubSpot's INR pricing and GST compliance details reside on unregistered hostnames and are therefore excluded. From registered hostnames only: TDS 10% under section 194J, Form 16A certificate, contracting entity HubSpot India Private Limited, and Indian-law governing are confirmed via `legal.hubspot.com` (Row 78). Customer.io and ActiveCampaign India billing/GST arrangements are Unknown — absence of vendor evidence is not evidence of unsuitability.
+- Support tiering is Vendor-claimed for HubSpot and Customer.io. For ActiveCampaign, support tiering is not confirmed by vendor documentation on registered hostnames.
+- India suitability: HubSpot's INR pricing and GST compliance details reside on unregistered hostnames and are therefore excluded. From registered hostnames only: TDS 10% under section 194J, Form 16A certificate, contracting entity HubSpot India Private Limited, and Indian-law governing are Vendor-claimed via `legal.hubspot.com` (Row 78). Customer.io and ActiveCampaign India billing/GST arrangements are Unknown — absence of vendor evidence is not evidence of unsuitability.
 
 No single product is declared a winner. Each has distinct trade-offs across automation capability, usability, segmentation, pricing predictability, deliverability, reporting, integrations, support, and agency suitability.
 
@@ -487,7 +487,7 @@ Absence of evidence is not evidence of absence. Unknown classifications reflect 
 | Customer.io | Vendor-claimed — journey builder included on Flex; only unlimited segments + advanced reporting are Premium+ | Vendor-claimed — basic reporting on Flex; advanced on Premium+ | Vendor-claimed — 50 segments on Flex; unlimited on Premium+ |
 | ActiveCampaign | Vendor-claimed — conditional content, predictive sending on Pro+ | Vendor-claimed — custom reporting Enterprise-only | Vendor-claimed — advanced segmentation on Pro+ |
 
-**Conclusion:** Vendor-confirmed for HubSpot and ActiveCampaign across all three dimensions. For Customer.io, Flex includes journey builder automation and 50 data-driven segments, so tier-gating is partial — only unlimited segments and advanced reporting are Premium+.
+**Conclusion:** Vendor-claimed for HubSpot and ActiveCampaign across all three dimensions. For Customer.io, Flex includes journey builder automation and 50 data-driven segments, so tier-gating is partial — only unlimited segments and advanced reporting are Premium+.
 
 ### 6.3 Downgrade and cancellation difficulty
 
@@ -507,7 +507,7 @@ Absence of evidence is not evidence of absence. Unknown classifications reflect 
 | Customer.io | Vendor-claimed | Vendor pricing (`customer.io`, Row 6): Flex = email/community; Premium = chat+email; Enterprise = priority + CSM |
 | ActiveCampaign | Unknown | No vendor documentation on registered hostnames confirms support tiering |
 
-**Conclusion:** Vendor-confirmed for HubSpot and Customer.io. Unknown for ActiveCampaign — absence of vendor confirmation on registered hostnames.
+**Conclusion:** Vendor-claimed for HubSpot and Customer.io. Unknown for ActiveCampaign — absence of vendor confirmation on registered hostnames.
 
 ### 6.5 Workflow complexity
 
@@ -596,17 +596,17 @@ Absence of evidence is not evidence of absence. Unknown classifications reflect 
 ### Key assessments
 
 **HubSpot Marketing Hub:**
-- Confirmed (registered `legal.hubspot.com`, Row 78): TDS 10% under section 194J, Form 16A certificate; contracting entity HubSpot India Private Limited; governed by Indian law; EST-based support hours (no India-specific SLA).
+- Vendor-claimed (registered `legal.hubspot.com`, Row 78): TDS 10% under section 194J, Form 16A certificate; contracting entity HubSpot India Private Limited; governed by Indian law; EST-based support hours (no India-specific SLA).
 - Excluded (unregistered hostnames): INR pricing from `www.hubspot.in`; GST registration, e-invoicing, and Indian payment experience from `knowledge.hubspot.com`.
 - Assessment: Partial India evidence from registered hostnames. INR billing and GST compliance status Unknown — evidence gap, not evidence of unsuitability.
 
 **Customer.io:**
-- Confirmed (registered `customer.io`, Row 6 / `docs.customer.io`, WP-C1): None of the India-specific claims are confirmed by vendor documentation.
+- No India-specific claim is supported by registered sources (registered `customer.io`, Row 6 / `docs.customer.io`, WP-C1): none of the India-specific claims are confirmed by vendor documentation.
 - Unknown: INR billing, GST invoices, Indian support hours, India data residency, TDS treatment.
 - Assessment: Evidence gap. USD billing not confirmed or denied by vendor on registered hostnames. Cannot be classified as weak or strong for Indian buyers.
 
 **ActiveCampaign:**
-- Confirmed (registered `www.activecampaign.com`, Row 59): No India-specific vendor evidence exists.
+- No India-specific claim is supported by registered sources (registered `www.activecampaign.com`, Row 59): no India-specific vendor evidence exists.
 - Excluded (unregistered hostnames): Non-INR currencies from `help.activecampaign.com`; GST invoice claims from `findthatsoftware.com`; local support from `themagicdart.com`.
 - Unknown: GST invoices, Indian support hours, India data residency, TDS treatment.
 - Assessment: Evidence gap. Non-INR currency status Unknown. Not evidence of unsuitability.
@@ -737,4 +737,4 @@ The Stack Builder should account for the following when evaluating marketing aut
 
 ### Overall
 
-This final research provides evidence-compliant, directionally useful insights for Stack Builder evaluation and buyer validation preparation. Confidence is highest on vendor-confirmed facts (pricing, feature tiers, support tiers from registered hostnames, classified as Vendor-claimed) and lowest on India-specific details for Customer.io and ActiveCampaign, downgrade/cancellation difficulty, deliverability, and agency suitability. All material claims carry explicit evidence classifications; no claim is presented as independently verified without a registered hostname source. Claims from unregistered hostnames are excluded per the fail-closed rule.
+This final research provides evidence-compliant, directionally useful insights for Stack Builder evaluation and buyer validation preparation. Confidence is highest on Vendor-claimed facts (pricing, feature tiers, support tiers from registered hostnames) and lowest on India-specific details for Customer.io and ActiveCampaign, downgrade/cancellation difficulty, deliverability, and agency suitability. All material claims carry explicit evidence classifications; no claim is presented as independently verified without a registered hostname source. Claims from unregistered hostnames are excluded per the fail-closed rule.
