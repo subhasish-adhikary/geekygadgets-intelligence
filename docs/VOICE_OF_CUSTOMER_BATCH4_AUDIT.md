@@ -1,242 +1,283 @@
-# Voice of Customer Batch 4 — Source-Compliance Audit
+# Voice of Customer Batch 4 — Source-Compliance Audit (Final Report Revision)
 
 **Products:** HubSpot Marketing Hub, Customer.io, ActiveCampaign  
-**Audit date:** 2026-12-22  
-**Audited documents:** `docs/VOICE_OF_CUSTOMER_BATCH4.md` (original), `docs/VOICE_OF_CUSTOMER_BATCH4_CORRECTED.md` (corrected)  
-**Governing register:** `docs/SOURCE_REGISTER.md` (78 registered hostnames, exact hostname matching, fail-closed)  
-**Classification:** Internal research only — not for public publication
+**Audit date:** 2026-12-23  
+**Audited document:** `docs/VOICE_OF_CUSTOMER_BATCH4_FINAL.md` (this revision, against base `eaae70b`)  
+**Prior audits:** `docs/VOICE_OF_CUSTOMER_BATCH4.md` (original) and `docs/VOICE_OF_CUSTOMER_BATCH4_CORRECTED.md` (corrected) — audited earlier; preserved unchanged.  
+**Governing register:** `docs/SOURCE_REGISTER.md` (78 hostnames, exact hostname matching, fail-closed)  
+**Governing decisions:** `docs/DECISIONS.md` (esp. D-016, D-023, D-024)  
+**Classification:** Internal research only — not for public publication; no commercial republication clearance implied
 
 ---
 
-## 1. Audit Methodology
+## 1. Audit scope, versions, and governing rules
 
-### 1.1 Deterministic hostname validation rule (SOURCE_REGISTER.md line 86)
+### 1.1 Scope
 
-1. Parse every `exact_source_url` using a standard URL parser (e.g. `new URL(url).hostname`).
-2. Extract the exact hostname.
-3. Compare the extracted hostname against the 78 registered source records in SOURCE_REGISTER.md Section 6.
-4. Check the hostname's permission status.
-5. **Reject unregistered hostnames.** Do not rely on substring matching or silent root-domain merging.
+This audit independently examines the **current** `VOICE_OF_CUSTOMER_BATCH4_FINAL.md` (this revision) against the Source Register and governing decisions. It also records corrections applied to that document and the disposition of every material claim.
 
-### 1.2 Fail-closed policy
+- Base commit: `eaae70b769df5aee1ded792018e10b7cb90d8c81` (Merge PR #86, current `origin/main` at audit start).
+- Feature branch: `batch4/final-close` (fresh worktree from `origin/main`).
+- Original and corrected reports: preserved unchanged (no edits).
 
-Any claim sourced from a hostname not present in the SOURCE_REGISTER.md 78-row inventory must be removed from accepted evidence and downstream conclusions. Flagging a claim as "hostname-unregistered" while retaining it in findings tables does not satisfy fail-closed. The claim must be excluded entirely.
+### 1.2 Deterministic hostname validation (SOURCE_REGISTER.md line 86)
 
-### 1.3 Evidence classification rules (corrected report Section 2.3)
+1. Parse each `exact_source_url`; extract exact hostname.
+2. Compare against the 78-row Section 6 inventory.
+3. Check permission status (including the six-dimension matrix).
+4. Reject unregistered hostnames; no substring matching or root-domain merging.
+5. Respect conditional states: a hostname with `Factual Storage = Conditional` or `Permission required` does **not** authorize factual storage without explicit approval.
 
-- **Verified:** Independently confirmed from a registered vendor hostname.
-- **Vendor-claimed:** Stated by the vendor on a registered hostname; not independently verified.
-- **User-reported:** Paraphrased from permitted practitioner discussions (Hacker News).
-- **Unverified:** Claimed by a third-party or unregistered source; cannot be confirmed.
-- **Unknown:** No evidence available from permitted sources.
+### 1.3 Conditional factual-storage gate (D-024)
 
-Vendor pricing pages, Terms of Service, and vendor documentation are vendor self-statements. They are classified as **Vendor-claimed**, not Verified, unless independently corroborated from a separate registered source.
+Per `D-024`, a source is eligible for independent factual reporting only when **both** Manual Research and Factual Storage are `Allowed` (the 53/78 hostnames). A source with `Factual Storage = Conditional` (e.g., ActiveCampaign Rows 59/60: "Conditional (Steering Committee approval required)") is **not** eligible absent explicit approval. Commercial republication remains separately restricted.
 
----
+### 1.4 Disposition vocabulary (used consistently below)
 
-## 2. Registered Hostnames for Batch 4
-
-| Row | Hostname | Owner | Permission Status | Use in Batch 4 |
-|-----|----------|-------|-------------------|----------------|
-| 6 | `customer.io` | Peaberry Software, Inc. | approved_manual_only | Customer.io pricing, plan features, segments, support tiers |
-| 9 | `www.hubspot.com` | HubSpot, Inc. | approved_manual_only | HubSpot pricing tiers, feature gating |
-| 15 | `community.hubspot.com` | HubSpot, Inc. | approved_manual_only | HubSpot community (registered, no claims cited) |
-| 17 | `news.ycombinator.com` | Y Combinator | approved_manual_only | Hacker News practitioner discussions |
-| 42 | `developers.hubspot.com` | HubSpot, Inc. | approved_manual_only | HubSpot API rate limits |
-| 59 | `www.activecampaign.com` | ActiveCampaign, LLC | approved_manual_only | ActiveCampaign pricing, contact bands, email sends, add-ons |
-| 60 | `developers.activecampaign.com` | ActiveCampaign, LLC | approved_manual_only | ActiveCampaign API reference |
-| 78 | `legal.hubspot.com` | HubSpot, Inc. | approved_manual_only | HubSpot support tiers, TDS, contracting entity, governing law |
-| WP-C1 | `docs.customer.io` | Peaberry Software, Inc. | approved_manual_only | Customer.io billing model, taxes, Flex plan, high-watermark billing |
-
-WP-C1 is a documented subdomain mapping (SOURCE_REGISTER.md Section 1.4, line 76): `docs.customer.io` maps to parent `customer.io` (Row 6).
+| Disposition | Meaning |
+|---|---|
+| **Retained** | Kept as accepted evidence with a valid classification. |
+| **Reclassified** | Kept but with corrected classification (e.g., Verified → Vendor-claimed). |
+| **Removed** | Withdrawn from accepted evidence (prohibited, unregistered, or unfulfilled conditional gate). |
+| **Unknown** | No eligible evidence; dimension marked Unknown. |
+| **Pending approval** | Evidence withheld pending an unresolved permission gate (here: ActiveCampaign factual-storage approval). |
 
 ---
 
-## 3. Unregistered Hostnames Encountered (Fail Closed)
+## 2. Registered hostnames and permission status (Batch 4)
 
-The following hostnames appeared as sources in the original or corrected Batch 4 reports but are **not** in the SOURCE_REGISTER.md 78-row inventory. All claims sourced from them are removed from accepted evidence.
+| Row | Hostname | Factual Storage | Commercial Republication | Eligible for factual reporting (D-024)? | Use |
+|---|---|---|---|---|---|
+| 6 | `customer.io` | Allowed | Restricted | Yes | Customer.io pricing/features/support |
+| 9 | `www.hubspot.com` | Allowed | Restricted | Yes | (CRM pricing; not used for Marketing Hub facts) |
+| 15 | `community.hubspot.com` | Allowed | Restricted | Yes | (no claims cited) |
+| 17 | `news.ycombinator.com` | Allowed (public API) | Restricted | Yes | HN practitioner discussions |
+| 42 | `developers.hubspot.com` | Allowed | Restricted | Yes | HubSpot platform API rate limits |
+| 59 | `www.activecampaign.com` | **Conditional (Steering Committee approval required)** | Permission required | **No (no approval)** | Documented gate only; no facts retained |
+| 60 | `developers.activecampaign.com` | **Conditional (Steering Committee approval required)** | Permission required | **No (no approval)** | Documented gate only; no facts retained |
+| 78 | `legal.hubspot.com` | Allowed | Restricted | Yes | HubSpot ToS support, India TDS/entity/governing law |
+| WP-C1 | `docs.customer.io` | Allowed | Restricted | Yes | Customer.io billing model, taxes, Flex plan, high-watermark |
 
-| Hostname | Source in report | Disposition |
-|----------|-----------------|-------------|
-| `www.hubspot.in` | HubSpot INR pricing (₹585/mo Starter, ₹66,697/mo Pro, ₹3,00,000/mo Enterprise) | REMOVED from findings |
-| `knowledge.hubspot.com` | HubSpot GST registration, 18% GST, e-invoicing IRN/QR, Indian card SMS approval | REMOVED from findings |
-| `help.activecampaign.com` | ActiveCampaign supported currencies (USD/CAD/AUD/EUR/GBP, no INR) | REMOVED from findings |
-| `appadvisor.in` | Customer.io bills in USD only; pricing page does not mention GST | Already removed in corrected report |
-| `findthatsoftware.com` | ActiveCampaign forex markup, GST conditional application, no GST invoices, no local support, no India HQ | Already removed in corrected report |
-| `erpverdict.com` | ActiveCampaign INR deal currency inside CRM only | Already removed in corrected report |
-| `themagicdart.com` | ActiveCampaign no local customer support, India HQ outside India | Already removed in corrected report |
-| `emailsoftwareinsights.com` | ActiveCampaign price climbs with contact band | Already removed in corrected report |
-| `insidea.com` | ActiveCampaign Starter hard-caps at 25,000 contacts | Already removed in corrected report |
-| `sendx.io` | ActiveCampaign accounts created after 2025-11-03 bill for ALL contacts; downgrades require CX team; 30-day money-back; annual cancellations end of term | Already removed in corrected report |
-| `haulvex.com` | ActiveCampaign slow API; platform over-navigatable; AI intrusive; mass email delays; messages without DKIM; support replaced by AI bots; account suspended; hacker access; price increases short notice | Already removed in corrected report |
-| `cmo2cro.substack.com` | HubSpot graymail suppression; HubL knowledge; steep learning curve; billing based on marketable contacts; basic reporting vanity metrics; advanced features behind upsells | Already removed in corrected report |
+**Note:** `www.hubspot.com/pricing/crm` (Row 9) is CRM pricing. It is not used to substantiate Marketing Hub pricing/segmentation/campaign tier-gating (Correction 2).
 
 ---
 
-## 4. Prohibited Sources Encountered (Category D)
+## 3. Unregistered hostnames encountered (fail closed)
 
-| Hostname | SOURCE_REGISTER Row | Disposition |
-|----------|---------------------|-------------|
-| `www.g2.com` | Row 20 — prohibited (Category D) | Already removed in corrected report |
-| `www.capterra.com` | Row 21 — prohibited (Category D) | Already removed in corrected report |
-| `www.trustradius.com` | Row 19 — prohibited (Category D) | Already removed in corrected report |
-| `trustpilot.com` | Not in Row 1-78 inventory; Category D equivalent | Already removed in corrected report |
-| `softwareadvice.com` | Not in Row 1-78 inventory | Already removed in corrected report |
-| `bbb.org` | Not in Row 1-78 inventory | Already removed in corrected report |
-
----
-
-## 5. Claim-by-Claim Audit: Corrected Report Findings That Still Violate Fail-Closed
-
-The corrected report retained claims from unregistered hostnames in findings tables. These must be removed entirely, not merely flagged.
-
-### 5.1 HubSpot Section 3.13 — India-specific evidence
-
-| Line | Claim | Source hostname | Registered? | Disposition |
-|------|-------|-----------------|-------------|-------------|
-| 176 | INR pricing: ₹585/mo/seat Starter, ₹66,697/mo Professional starting, ₹3,00,000/mo Enterprise starting | `www.hubspot.in` | NO | **REMOVED** — unregistered hostname, fail-closed |
-| 177 | GST registration as OIDAR provider; 18% GST unless GSTIN added | `knowledge.hubspot.com` | NO | **REMOVED** — unregistered hostname, fail-closed |
-| 178 | E-invoicing with IRN and QR code for B2B transactions | `knowledge.hubspot.com` | NO | **REMOVED** — unregistered hostname, fail-closed |
-| 179 | TDS 10% under section 194J; TDS certificate Form 16A required | `legal.hubspot.com` | YES (Row 78) | RETAINED — Vendor-claimed |
-| 180 | Contracting entity: HubSpot India Private Limited | `legal.hubspot.com` | YES (Row 78) | RETAINED — Vendor-claimed |
-| 181 | Governed by Indian law for India customers | `legal.hubspot.com` | YES (Row 78) | RETAINED — Vendor-claimed |
-| 182 | Indian-issued credit cards over ₹15,000 require SMS approval via SI Hub | `knowledge.hubspot.com` | NO | **REMOVED** — unregistered hostname, fail-closed |
-| 183 | Phone support for Professional/Enterprise (EST hours); email/in-app for Starter | `legal.hubspot.com` | YES (Row 78) | RETAINED — Vendor-claimed |
-| 184 | India-specific support hours or SLA terms | None | N/A | RETAINED — Unknown |
-
-### 5.2 ActiveCampaign Section 5.13 — India-specific evidence
-
-| Line | Claim | Source hostname | Registered? | Disposition |
-|------|-------|-----------------|-------------|-------------|
-| 452 | Bills in USD, CAD, AUD, EUR, GBP only; no INR | `help.activecampaign.com` | NO | **REMOVED** — unregistered hostname, fail-closed |
-| 453–458 | Various India-specific claims | Multiple unregistered | NO | Already removed in corrected report |
+| Hostname | Source | Disposition |
+|---|---|---|
+| `www.hubspot.in` | HubSpot INR pricing | REMOVED |
+| `knowledge.hubspot.com` | HubSpot GST/e-invoicing/payment | REMOVED |
+| `help.activecampaign.com` | ActiveCampaign currencies | REMOVED |
+| `appadvisor.in` | Customer.io USD-only/GST-note | Already removed (corrected) |
+| `findthatsoftware.com` | ActiveCampaign forex/GST/no-GST/no-support/HQ | Already removed (corrected) |
+| `erpverdict.com` | ActiveCampaign CRM-only INR | Already removed (corrected) |
+| `themagicdart.com` | ActiveCampaign no local support / HQ | Already removed (corrected) |
+| `emailsoftwareinsights.com` | ActiveCampaign price bands | Already removed (corrected) |
+| `insidea.com` | ActiveCampaign 25K cap | Already removed (corrected) |
+| `sendx.io` | ActiveCampaign downgrade/money-back/cancellation | Already removed (corrected) |
+| `haulvex.com` | ActiveCampaign API/UI/support/security claims | Already removed (corrected) |
+| `cmo2cro.substack.com` | HubSpot graymail/HubL/upsell/claims | Already removed (corrected) |
 
 ---
 
-## 6. Reclassification Log: "Verified" → "Vendor-claimed"
+## 4. Prohibited sources (Category D)
 
-Vendor self-statements from registered hostnames were misclassified as "Verified" in the corrected report. Per Section 2.3 definitions, "Verified" requires independent confirmation; vendor pricing pages and Terms of Service are vendor self-statements.
-
-| Location | Claim | Current classification | Corrected classification | Reason |
-|----------|-------|----------------------|--------------------------|--------|
-| Corrected line 471 | Customer.io pricing escalation (Flex bills by active people, Premium/Enterprise by profile volume) | Verified | Vendor-claimed | Vendor pricing page self-statement |
-| Corrected line 472 | ActiveCampaign pricing escalation (contact bands with escalating prices) | Verified | Vendor-claimed | Vendor pricing page self-statement |
-| Corrected line 480 | HubSpot tier-gating (automation, reporting, segmentation on Pro/Enterprise) | Verified | Vendor-claimed | Vendor pricing page self-statement |
-| Corrected line 481 | Customer.io partial tier-gating | Partially verified | Vendor-claimed | Vendor pricing page self-statement |
-| Corrected line 482 | ActiveCampaign tier-gating (conditional content, predictive sending on Pro+) | Verified | Vendor-claimed | Vendor pricing page self-statement |
-| Corrected line 500 | HubSpot support tiering (Starter = email/in-app; Pro/Enterprise = phone + in-app) | Verified | Vendor-claimed | Vendor ToS self-statement |
-| Corrected line 501 | Customer.io support tiering (Flex = email/community; Premium = chat+email; Enterprise = priority + CSM) | Verified | Vendor-claimed | Vendor pricing page self-statement |
-| Corrected line 540 | HubSpot API rate limits (100–150 req/10s) | Verified | Vendor-claimed | Vendor developer docs self-statement |
-| Corrected lines 637–639 | Backlog items 1–3 evidence basis classified "Verified" | Verified | Vendor-claimed / Unknown | Based on vendor self-statements |
+| Hostname | Row | Disposition |
+|---|---|---|
+| `www.g2.com` | Row 20 | Removed (prohibited) |
+| `www.capterra.com` | Row 21 | Removed (prohibited) |
+| `www.trustradius.com` | Row 19 | Removed (prohibited) |
+| `trustpilot.com` | not in inventory | Removed (prohibited equivalent) |
+| `softwareadvice.com` | not in inventory | Removed (prohibited equivalent) |
+| `bbb.org` | not in inventory | Removed (prohibited equivalent) |
 
 ---
 
-## 7. Unsupported Tax Guidance Removal
+## 5. Required Correction 1 — ActiveCampaign factual-storage permission
+
+### 5.1 Decision basis
+
+- Source Register Row 59 (`www.activecampaign.com`) and Row 60 (`developers.activecampaign.com`): **Factual Storage = Conditional (Steering Committee approval required)**; Commercial Republication = Permission required.
+- `docs/DECISIONS.md`: no Steering Committee approval for ActiveCampaign factual storage exists. The only relevant entry, D-024, restricts independent factual reporting to hostnames where **both** Manual Research and Factual Storage are `Allowed` (53/78). ActiveCampaign is Conditional, not Allowed, and is not among the 53/78.
+- Therefore ActiveCampaign vendor facts are **not eligible** for retained evidence.
+
+### 5.2 Affected ActiveCampaign claim categories and disposition
+
+| Claim category | Source in prior final | Disposition | Notes |
+|---|---|---|---|
+| 5.1 automation reliability (builder, failures, editor, app) | Vendor/prohibited | Removed / Not in accepted evidence | Only HN 5 req/s retained |
+| 5.2 workflow complexity (visual builder, UI, AI, action limits) | Vendor/prohibited/unregistered | Removed / Not in accepted evidence | |
+| 5.3 segmentation (flexible, advanced on Pro+) | Vendor/prohibited/unregistered | Removed / Not in accepted evidence | |
+| 5.4 campaign execution (15,000 sends/month; deliverability claims) | Vendor pricing (Row 59) | Removed / Not in accepted evidence (Pending approval) | Factual-storage gate |
+| 5.5 deliverability (solid; delays; DKIM; shared IP) | G2/prohibited + HN | HN shared-IP retained; rest Removed | HN user-reported only |
+| 5.6 pricing escalation (Starter $15 etc., bands, caps, downgrades, money-back, cancellation) | Vendor pricing + unregistered | Removed / Not in accepted evidence (Pending approval) | Factual-storage gate |
+| 5.7 reporting (limited, Enterprise-only) | Vendor/prohibited/unregistered | Removed / Not in accepted evidence | |
+| 5.8 integrations (broad, social, Pipelines add-ons) | Vendor pricing + G2/trustradius/BBB | Removed / Not in accepted evidence | |
+| 5.9 onboarding (responsive, in-person, steep setup) | G2/BBB/Capterra | Removed / Not in accepted evidence | |
+| 5.10 support (slow, AI bots, suspension, escalation, no phone) | G2/Haulvex/TrustRadius/BBB | Removed / Not in accepted evidence | |
+| 5.11 agency suitability (seat limits 1-5) | Vendor pricing | Removed / Not in accepted evidence (Pending approval) | |
+| 5.12 total cost (SMS add-on, Pipelines add-on, seats, annual discount) | Vendor pricing + unregistered | Removed / Not in accepted evidence | |
+| 5.13 India-specific (currency, INR-deal, forex, GST, no GST invoices, no support, HQ) | Unregistered/help.activecampaign.com | Removed / Not in accepted evidence (Pending approval) | |
+
+### 5.3 Conclusion for Correction 1
+
+All ActiveCampaign vendor-derived facts are removed from accepted evidence and marked Not in accepted evidence (Pending approval) or Unknown. Only Hacker News practitioner discussions are retained. No ActiveCampaign vendor fact is labelled Vendor-claimed. A concise explanation that factual-storage approval is unresolved is preserved (Section 5 intro and 5.13).
+
+---
+
+## 6. Required Correction 2 — HubSpot Marketing Hub vs CRM
+
+### 6.1 Source identity
+
+- `www.hubspot.com/pricing/crm` (Row 9) is **CRM** pricing/product documentation. It does not substantiate Marketing Hub pricing, segmentation, or campaign-execution tier-gating.
+- Platform-level sources used for Marketing Hub: `developers.hubspot.com/docs/` (Row 42, API rate limits — platform, not CRM pricing) and `legal.hubspot.com/terms-of-service` (Row 78, general ToS support) and `legal.hubspot.com/jst-india` (Row 78, India legal/contractual terms). These are not CRM-specific pricing.
+
+### 6.2 HubSpot claim-by-claim product-scope disposition
+
+| Location | Claim | Source | Product scope | Disposition |
+|---|---|---|---|---|
+| 3.3 | CRM segments on Starter; advanced/lookalike on Pro/Ent | `www.hubspot.com/pricing/crm` | CRM | Removed from Marketing Hub → **Unknown** (CRM-specific, not transferred) |
+| 3.4 | A/B testing, custom analytics, full automation on pricier plans | `www.hubspot.com/pricing/crm` | CRM | Removed from Marketing Hub → **Unknown** |
+| 3.6 | Marketing Hub plan pricing / contact-tier mechanics | `www.hubspot.com/pricing/crm` | CRM | Removed from Marketing Hub → **Unknown** |
+| 3.8 | API rate limits 100–150 req/10s | developers.hubspot.com (Row 42) | Platform API | **Retained** — Vendor-claimed |
+| 3.10 | Support tiers (Starter email/in-app; Pro/Ent phone) | legal.hubspot.com/terms-of-service (Row 78) | General platform ToS | **Retained** — Vendor-claimed |
+| 3.13 | TDS 10% / 194J, Form 16A | legal.hubspot.com/jst-india (Row 78) | India contractual terms | **Retained** — Vendor-claimed |
+| 3.13 | Entity named in India-specific terms (HubSpot India Private Limited) | legal.hubspot.com/jst-india (Row 78) | India contractual terms | **Retained** — Vendor-claimed |
+| 3.13 | Governed by Indian law | legal.hubspot.com/jst-india (Row 78) | India contractual terms | **Retained** — Vendor-claimed |
+| 3.13 | EST general support hours | legal.hubspot.com/terms-of-service (Row 78) | General platform ToS | **Retained** — Vendor-claimed |
+| 3.1/3.2/3.9/3.12 | HN practitioner comments | HN Row 17 | Practitioner | **Retained** — User-reported |
+
+### 6.3 Comparative/Backlog/Confidence impact
+
+- 6.1 HubSpot pricing: Unknown (CRM pricing not transferred).
+- 6.2 HubSpot tier-gating: Unknown (CRM pricing not transferred; API/ToS do not establish feature gating).
+- Backlog item 1/2: HubSpot portion → Unknown.
+- Confidence: HubSpot plan pricing/segmentation/campaign tier-gating → Unknown; API limits, general support, India TDS/entity → Vendor-claimed.
+
+---
+
+## 7. Required Correction 3 — India contracting-entity accuracy
+
+The following are distinct concepts and are now separate fields (Section 8.1):
+
+1. Vendor registered/headquartered entity.
+2. Entity named in India-specific contractual terms.
+3. Indian customer's contracting counterparty.
+4. Invoice issuer to Indian customers.
+
+| Dimension | HubSpot | Customer.io | ActiveCampaign |
+|---|---|---|---|
+| Vendor registered/headquartered entity | HubSpot, Inc. (Cambridge, MA, USA) | Peaberry Software, Inc., US | ActiveCampaign, Inc., US (vendor facts withheld; entity not established for India) |
+| Entity named in India-specific contractual terms | HubSpot India Private Limited (per Row 78) | Not established | Not established / Pending approval |
+| Indian customer's contracting counterparty | Not established | Not established | Not established / Pending approval |
+| Invoice issuer to Indian customers | Not established | Not established | Not established / Pending approval |
+
+**Rules applied:**
+- A US vendor entity is not described as an Indian contracting entity.
+- For HubSpot, only what `legal.hubspot.com/jst-india` explicitly states is retained (the entity named in India-specific contractual terms: HubSpot India Private Limited); invoice issuer and Indian customer counterparty are Unknown (not established).
+- TDS, GST, invoicing, currency, and payment claims remain separate rows.
+- No tax or legal advice is provided.
+- India suitability is not inferred from entity presence/absence; Unknown is an evidence gap, not unsuitability.
+
+---
+
+## 8. Required Correction 4 — Audit of the current final report
+
+This audit now examines the current `VOICE_OF_CUSTOMER_BATCH4_FINAL.md` (this revision) and documents the corrections applied. Claim-level dispositions use the five-vocabulary below.
+
+### 8.1 Disposition vocabulary
+
+Retained / Reclassified / Removed / Unknown / Pending approval (as defined in Section 1.4).
+
+### 8.2 Claim-level disposition table (highlights; all material claims)
+
+| Product | Claim | Source | Disposition | Classification |
+|---|---|---|---|---|
+| HubSpot | Workflows reliable (core automation) | HN 31532952 | Retained | User-reported |
+| HubSpot | Workflow required for success; cross-hub cumbersome | HN 27530516 | Retained | User-reported |
+| HubSpot | CRM segments on Starter; advanced/lookalike Pro/Ent | `www.hubspot.com/pricing/crm` | Removed from Marketing Hub → Unknown | (CRM-specific) |
+| HubSpot | A/B testing/custom analytics/full automation on pricier plans | `www.hubspot.com/pricing/crm` | Removed from Marketing Hub → Unknown | (CRM-specific) |
+| HubSpot | Marketing Hub plan pricing / contact-tier mechanics | `www.hubspot.com/pricing/crm` | Removed from Marketing Hub → Unknown | (CRM-specific) |
+| HubSpot | Startup discount terms (90%/30%) | HN 37751007 | Retained | User-reported |
+| HubSpot | Mandatory onboarding ~$3,000 | HN 43268348 | Retained | User-reported |
+| HubSpot | Platform API rate limits 100–150 req/10s | developers.hubspot.com (Row 42) | Retained | Vendor-claimed |
+| HubSpot | General support tiers (email/in-app; phone Pro/Ent) | legal.hubspot.com/terms-of-service (Row 78) | Retained | Vendor-claimed |
+| HubSpot | 1-day response, no guaranteed time | legal.hubspot.com/terms-of-service (Row 78) | Retained | Vendor-claimed |
+| HubSpot | INR pricing (₹…) | `www.hubspot.in` | Removed (unregistered) | Unknown |
+| HubSpot | GST registration OIDAR / 18% GST | `knowledge.hubspot.com` | Removed (unregistered) | Unknown |
+| HubSpot | E-invoicing IRN/QR | `knowledge.hubspot.com` | Removed (unregistered) | Unknown |
+| HubSpot | TDS 10% under 194J / Form 16A | legal.hubspot.com/jst-india (Row 78) | Retained | Vendor-claimed |
+| HubSpot | Entity named in India-specific terms (HubSpot India Private Limited) | legal.hubspot.com/jst-india (Row 78) | Retained | Vendor-claimed |
+| HubSpot | Governed by Indian law | legal.hubspot.com/jst-india (Row 78) | Retained | Vendor-claimed |
+| HubSpot | Indian card >₹15,000 SMS approval via SI Hub | `knowledge.hubspot.com` | Removed (unregistered) | Unknown |
+| HubSpot | EST general support hours | legal.hubspot.com/terms-of-service (Row 78) | Retained | Vendor-claimed |
+| HubSpot | India-specific support hours/SLA | none | Unknown | Absence of evidence |
+| Customer.io | 50 segments Flex; unlimited Premium+ | customer.io/pricing (Row 6) | Retained | Vendor-claimed |
+| Customer.io | Multi-channel channels | customer.io/pricing (Row 6) | Retained | Vendor-claimed |
+| Customer.io | Flex rates ($0.02/person, $0.55/1k) | customer.io/pricing (Row 6) | Retained | Vendor-claimed |
+| Customer.io | Premium $1,000/mo; add-ons | customer.io/pricing (Row 6) | Retained | Vendor-claimed |
+| Customer.io | High-watermark billing | docs.customer.io/... (WP-C1) | Retained | Vendor-claimed |
+| Customer.io | Credit-based wallet; taxes | docs.customer.io/...how-we-bill (WP-C1) | Retained | Vendor-claimed |
+| Customer.io | Flex support; Premium support; Enterprise support | docs.customer.io/...flex-plan (WP-C1) / customer.io/pricing (Row 6) | Retained | Vendor-claimed |
+| Customer.io | Startup Program 12 mo; Premium 90-day onboarding | customer.io/pricing (Row 6) | Retained | Vendor-claimed |
+| Customer.io | Workspaces (2 Flex; custom Premium/Ent) | customer.io/pricing (Row 6) | Retained | Vendor-claimed |
+| Customer.io | Unsubscribe link cannot be suppressed | HN 25184071 | Retained | User-reported |
+| Customer.io | Segment.io works well | HN 25184071 | Retained | User-reported |
+| Customer.io | USD-only; GST not mentioned | `appadvisor.in` | Removed (unregistered) | Unknown |
+| Customer.io | People/objects share count; workspaces separate; $100 barrier; annual minimums | unregistered analyses | Removed | Unknown |
+| Customer.io | INR billing; GST invoices | (no permitted source) | Unknown | Absence of evidence |
+| ActiveCampaign | Slow API 5 req/s historically; no batching | HN 31247296 | Retained | User-reported |
+| ActiveCampaign | Postmark acquisition; shared IP discussion | HN 31247296 | Retained | User-reported |
+| ActiveCampaign | 15,000 sends/month Enterprise | `www.activecampaign.com/pricing` (Row 59) | Removed (factual storage Conditional; no approval) | Pending approval |
+| ActiveCampaign | Starter/Plus/Pro/Enterprise $15/$49/$79/$145 | `www.activecampaign.com/pricing` (Row 59) | Removed (factual storage Conditional; no approval) | Pending approval |
+| ActiveCampaign | Pipelines add-ons | `www.activecampaign.com/pricing` (Row 59) | Removed (factual storage Conditional; no approval) | Pending approval |
+| ActiveCampaign | Seat limits 1–5 | `www.activecampaign.com/pricing` (Row 59) | Removed (factual storage Conditional; no approval) | Pending approval |
+| ActiveCampaign | SMS add-on $21/mo | `www.activecampaign.com/pricing` (Row 59) | Removed (factual storage Conditional; no approval) | Pending approval |
+| ActiveCampaign | Currency (USD/CAD/AUD/EUR/GBP, no INR) | `help.activecampaign.com` (unregistered) / vendor pricing | Removed (unregistered / factual storage gate) | Unknown / Pending approval |
+| ActiveCampaign | India GST, local support, HQ, INR-deal, forex | Unregistered (`findthatsoftware.com`, `themagicdart.com`, `erpverdict.com`) | Removed | Unknown / Pending approval |
+| All | Downgrade/cancellation difficulty | prohibited/unregistered | Not evidenced | Unknown |
+| All | Reporting gaps | prohibited sources | Not evidenced | Unknown |
+| All | Agency suitability (multi-client) | no permitted source | Unknown | Absence of evidence |
+
+### 8.3 Downstream consistency validation
+
+- Executive Summary reflects: Customer.io Vendor-claimed; HubSpot marketing pricing Unknown (CRM not transferred); ActiveCampaign Pending approval.
+- Comparative 6.1–6.9 reflect the same dispositions (HubSpot Unknown for pricing/tier-gating; AC Pending approval; Customer.io Vendor-claimed).
+- Buyer Pain Taxonomy (Section 7) separates product characteristics (Vendor-claimed where eligible) from buyer pain (requires practitioner evidence; otherwise hypothesis/Unknown).
+- India gaps (Section 8) separate entity concepts and reflect Pending approval for AC.
+- Stack Builder (Section 9) does not assert mechanics for HubSpot marketing pricing or AC; no product exclusion claimed.
+- Backlog (Section 10) reflects Mixed classifications and the AC factual-storage approval gate.
+- Limitations (Section 12) include the factual-storage and CRM-scope limitations.
+- Confidence (Section 12) reflects Mixed/Pending/Unknown per eligibility.
+- Overall Conclusion: no winner; honest, lean, source-compliant.
+
+### 8.4 Issues with no corresponding correction (explicit unresolved status)
+
+- **ActiveCampaign factual-storage approval:** unresolved; no approval on record. Claims remain Pending approval. Requires Product Owner/Steering Committee action to resolve.
+- **HubSpot Marketing Hub-specific pricing/segmentation/campaign-gating evidence:** absent; dimensions Unknown. Resolving would require Marketing Hub-specific permitted sources (not introduced in this task).
+- **Indian customer contracting counterparty and invoice issuer** (all three): not established; Unknown. Resolving would require contractual/evidence sources not available here.
+
+---
+
+## 9. Unsupported Tax Guidance Removal
 
 | Location | Claim | Disposition |
-|----------|-------|-------------|
-| Corrected line 609 (Cross-product principle) | "Indian businesses routinely purchase USD-billed SaaS and handle GST via reverse charge (self-invoice under Section 31(3)(f), claim ITC in GSTR-3B)" | **REMOVED** — general Indian tax guidance not supported by any registered vendor hostname |
+|---|---|---|
+| Cross-product principle (prior final) | "Indian businesses routinely purchase USD-billed SaaS and handle GST via reverse charge (self-invoice under Section 31(3)(f), claim ITC in GSTR-3B)" | **REMOVED** — general Indian tax guidance not supported by any registered vendor hostname; no tax advice provided |
 
 ---
 
-## 8. Section-by-Section Audit Summary
+## 10. Remaining Uncertainties / Pending Items
 
-### 8.1 Section 1 — Executive Summary
-
-| Issue | Line | Disposition |
-|-------|------|-------------|
-| "HubSpot has confirmed INR billing and GST compliance via registered vendor hostnames" | Line 22 | **INCORRECT** — INR pricing from unregistered `www.hubspot.in`; GST compliance from unregistered `knowledge.hubspot.com`. Only TDS/contracting entity/governing law from registered `legal.hubspot.com`. Must be revised. |
-
-### 8.2 Section 2 — Research Methodology
-
-Source tables (2.1 permitted, 2.2 excluded) are correct and complete. No changes needed.
-
-### 8.3 Sections 3–5 — Product Findings
-
-Claims from unregistered hostnames (`www.hubspot.in`, `knowledge.hubspot.com`, `help.activecampaign.com`) removed from findings tables. Vendor-claimed classifications retained for registered-hostname sources.
-
-### 8.4 Section 6 — Comparative Analysis
-
-| Subsection | Issue | Disposition |
-|------------|-------|-------------|
-| 6.1 Pricing escalation | Customer.io and ActiveCampaign classified "Verified" | Reclassified to "Vendor-claimed" |
-| 6.2 Tier-gating | All three products classified "Verified"/"Partially verified" | Reclassified to "Vendor-claimed" |
-| 6.3 Downgrade difficulty | Correctly marked "Not supported by permitted evidence" | No change |
-| 6.4 Support tiering | HubSpot and Customer.io classified "Verified" | Reclassified to "Vendor-claimed" |
-| 6.5–6.9 | No unregistered-hostname dependencies | No change |
-
-### 8.5 Section 7 — Buyer Pain Taxonomy
-
-| Row | Issue | Disposition |
-|-----|-------|-------------|
-| Pricing escalation | Customer.io and ActiveCampaign classified "Verified" | Reclassified to "Vendor-claimed" |
-| Tier-gated features | All three classified "Verified"/"Partially verified" | Reclassified to "Vendor-claimed" |
-| Support tiering | HubSpot and Customer.io classified "Verified" | Reclassified to "Vendor-claimed" |
-| All other rows | No unregistered-hostname dependencies | No change |
-
-### 8.6 Section 8 — India-Specific Evidence Gaps
-
-| Dimension | HubSpot | Customer.io | ActiveCampaign | Disposition |
-|-----------|---------|-------------|----------------|-------------|
-| INR billing | Vendor-claimed (hostname flag: `www.hubspot.in` unregistered) | Unknown | Vendor-claimed (hostname flag: `help.activecampaign.com` unregistered) | HubSpot INR → Unknown; ActiveCampaign currency → Unknown |
-| GST invoices | Unknown | Unknown | Unknown | No change (already Unknown) |
-| All other dimensions | Various Vendor-claimed from registered hostnames | Unknown | Unknown | No change |
-
-### 8.7 Section 9 — Stack Builder Evaluation Implications
-
-| Item | Issue | Disposition |
-|------|-------|-------------|
-| Item 1 | Pricing escalation risk — mechanics described as verified | Reclassify to vendor-claimed |
-| Item 2 | Tier-gating — described as verified | Reclassify to vendor-claimed |
-| Item 3 | Support tiering — described as verified | Reclassify to vendor-claimed |
-| Item 5 | India suitability — mentions HubSpot key details on unregistered hostnames | Revise to remove unregistered-hostname references |
-| Item 6 | No product exclusion | No change |
-
-### 8.8 Section 10 — Evidence-Backed Backlog
-
-| Item | Issue | Disposition |
-|------|-------|-------------|
-| Item 1 | Classification "Verified" | Reclassify to "Vendor-claimed" |
-| Item 2 | Classification "Verified" | Reclassify to "Vendor-claimed" |
-| Item 3 | Classification "Verified" | Reclassify to "Vendor-claimed" |
-| Item 4 | No change | No change |
-
----
-
-## 9. Confidence Assessment Corrections
-
-| Finding Area | Current classification | Corrected classification | Reason |
-|--------------|----------------------|--------------------------|--------|
-| HubSpot pricing tiers and feature gating | Verified | Vendor-claimed | Vendor pricing page self-statement |
-| HubSpot API rate limits | Verified | Vendor-claimed | Vendor developer docs self-statement |
-| Customer.io Flex pricing and segments | Verified | Vendor-claimed | Vendor pricing page self-statement |
-| Customer.io high-watermark billing | Verified | Vendor-claimed | Vendor docs self-statement |
-| Customer.io support tiers | Verified | Vendor-claimed | Vendor pricing/docs self-statement |
-| ActiveCampaign pricing and contact bands | Verified | Vendor-claimed | Vendor pricing page self-statement |
-| Cross-product pricing escalation | Supported (Verified) | Supported (Vendor-claimed for all three) | Based on vendor self-statements |
-| Cross-product tier-gating | Supported for H + AC; Partial for CI | Supported for H + AC; Partial for CI (all Vendor-claimed) | Based on vendor self-statements |
-
----
-
-## 10. Remaining Uncertainties
-
-1. **HubSpot INR billing:** `www.hubspot.in` is not registered. INR pricing details cannot be confirmed or denied from registered hostnames. Status: Unknown.
-2. **HubSpot GST invoices:** `knowledge.hubspot.com` is not registered. GST registration and e-invoicing details cannot be confirmed from registered hostnames. Status: Unknown.
-3. **ActiveCampaign currency:** `help.activecampaign.com` is not registered. Currency billing (non-INR) cannot be confirmed from registered hostnames. Status: Unknown.
-4. **Customer.io INR billing:** No vendor evidence from registered hostnames confirms or denies INR billing. Status: Unknown.
-5. **Customer.io GST invoices:** No vendor evidence from registered hostnames. Status: Unknown.
-6. **ActiveCampaign GST invoices:** No vendor evidence from registered hostnames. Status: Unknown.
-7. **Cross-product pricing escalation mechanics:** Described based on vendor pricing pages (vendor-claimed). Independent confirmation not available from permitted sources.
+1. ActiveCampaign factual-storage approval: unresolved (Pending approval). Requires Steering Committee/Product Owner decision.
+2. HubSpot Marketing Hub-specific pricing/segmentation/campaign-gating evidence: absent; Unknown. Would require Marketing Hub-specific permitted sources.
+3. Indian customer contracting counterparty and invoice issuer (all three): not established; Unknown.
+4. Cross-product pricing/tier-gating for HubSpot Marketing Hub and ActiveCampaign: Unknown/Pending approval (not Vendor-claimed).
+5. Buyer pain for pricing escalation, tier-gating, support quality: hypothesis only where no practitioner evidence; not established findings.
 
 ---
 
 ## 11. Conclusion
 
-The corrected report (`VOICE_OF_CUSTOMER_BATCH4_CORRECTED.md`) made progress by removing prohibited sources (G2, Capterra, TrustRadius, Trustpilot, Software Advice, BBB) and flagging unregistered hostnames. However, it fails the fail-closed deterministic hostname validation rule because:
-
-1. Claims from unregistered hostnames (`www.hubspot.in`, `knowledge.hubspot.com`, `help.activecampaign.com`) remain in findings tables.
-2. Vendor self-statements are misclassified as "Verified" instead of "Vendor-claimed."
-3. Unsupported tax guidance (GST reverse-charge) remains in the cross-product principle.
-4. The Executive Summary incorrectly states HubSpot has "confirmed INR billing and GST compliance via registered vendor hostnames."
-
-A final report (`VOICE_OF_CUSTOMER_BATCH4_FINAL.md`) has been created that addresses all findings above. The original and corrected reports are preserved unchanged.
+The current final report has been audited and corrected. ActiveCampaign vendor facts are removed from accepted evidence (factual storage Pending approval; no Steering Committee approval on record). CRM-specific HubSpot pricing is not transferred to Marketing Hub (those dimensions Unknown). India contracting-entity concepts are separated, with only what `legal.hubspot.com` explicitly states retained and invoice-issuer/counterparty marked Unknown. The Buyer Pain Taxonomy separates product characteristics from buyer pain. All downstream sections are reconciled. Only permitted Hacker News discussions and eligible vendor facts (Customer.io Row 6/WP-C1; HubSpot Rows 42/78) remain as accepted evidence. The report is internally consistent, source-compliant, and deliberately lean. Original and corrected reports are preserved unchanged. No application code, catalogue data, governance clearances, or production configuration were modified. The PR is not merged.
