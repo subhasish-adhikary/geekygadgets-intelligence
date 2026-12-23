@@ -343,7 +343,7 @@ Absence of evidence is not evidence of absence. Unknown/Pending classifications 
 
 ## 5. ActiveCampaign Findings
 
-**Vendor:** ActiveCampaign, Inc. (Chicago, IL, USA)  
+**Vendor:** Unknown (vendor identity detail not retained because factual storage is pending approval)  
 **Registered documentation hostnames:** `www.activecampaign.com` (Row 59), `developers.activecampaign.com` (Row 60)  
 **Eligibility status:** Both rows have **Factual Storage = Conditional (Steering Committee approval required)**. No Steering Committee approval for ActiveCampaign factual storage exists in `docs/DECISIONS.md`. Per `D-024`, these are not eligible for independent factual reporting. **All vendor-derived facts below are Not in accepted evidence (factual storage Pending approval).** Only permitted Hacker News practitioner discussions are retained.
 
@@ -613,7 +613,7 @@ Absence of evidence is not evidence of absence. Unknown/Pending classifications 
 |---|---|---|---|
 | INR billing | Unknown (`www.hubspot.in` unregistered) | Unknown | Unknown / Pending approval |
 | GST invoices | Unknown (`knowledge.hubspot.com` unregistered) | Unknown | Unknown / Pending approval |
-| Vendor registered/headquartered entity | HubSpot, Inc. (Cambridge, MA, USA) — from vendor identity | Peaberry Software, Inc., US — from vendor identity | ActiveCampaign, Inc., US — from vendor identity (but vendor facts withheld; entity not established for India) |
+| Vendor registered/headquartered entity | HubSpot, Inc. (Cambridge, MA, USA) — from vendor identity | Peaberry Software, Inc., US — from vendor identity | Unknown (vendor identity detail not retained because factual storage is pending approval) |
 | Entity named in India-specific contractual terms | HubSpot India Private Limited (per `legal.hubspot.com/jst-india`, Row 78) | Not established | Not established / Pending approval |
 | Indian customer's contracting counterparty | Not established | Not established | Not established / Pending approval |
 | Invoice issuer to Indian customers | Not established | Not established | Not established / Pending approval |

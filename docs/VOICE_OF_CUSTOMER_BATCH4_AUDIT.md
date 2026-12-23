@@ -106,6 +106,7 @@ Per `D-024`, a source is eligible for independent factual reporting only when **
 
 | Claim category | Source in prior final | Disposition | Notes |
 |---|---|---|---|
+| Section 5 / 8.1 vendor identity (legal entity, headquarters, country) | Vendor-derived identity (Rows 59/60) | Removed / Not in accepted evidence (Pending approval) | Factual-storage gate; marked Unknown |
 | 5.1 automation reliability (builder, failures, editor, app) | Vendor/prohibited | Removed / Not in accepted evidence | Only HN 5 req/s retained |
 | 5.2 workflow complexity (visual builder, UI, AI, action limits) | Vendor/prohibited/unregistered | Removed / Not in accepted evidence | |
 | 5.3 segmentation (flexible, advanced on Pro+) | Vendor/prohibited/unregistered | Removed / Not in accepted evidence | |
@@ -168,7 +169,7 @@ The following are distinct concepts and are now separate fields (Section 8.1):
 
 | Dimension | HubSpot | Customer.io | ActiveCampaign |
 |---|---|---|---|
-| Vendor registered/headquartered entity | HubSpot, Inc. (Cambridge, MA, USA) | Peaberry Software, Inc., US | ActiveCampaign, Inc., US (vendor facts withheld; entity not established for India) |
+| Vendor registered/headquartered entity | HubSpot, Inc. (Cambridge, MA, USA) | Peaberry Software, Inc., US | Unknown (vendor identity detail not retained because factual storage is pending approval) |
 | Entity named in India-specific contractual terms | HubSpot India Private Limited (per Row 78) | Not established | Not established / Pending approval |
 | Indian customer's contracting counterparty | Not established | Not established | Not established / Pending approval |
 | Invoice issuer to Indian customers | Not established | Not established | Not established / Pending approval |
@@ -227,6 +228,7 @@ Retained / Reclassified / Removed / Unknown / Pending approval (as defined in Se
 | Customer.io | USD-only; GST not mentioned | `appadvisor.in` | Removed (unregistered) | Unknown |
 | Customer.io | People/objects share count; workspaces separate; $100 barrier; annual minimums | unregistered analyses | Removed | Unknown |
 | Customer.io | INR billing; GST invoices | (no permitted source) | Unknown | Absence of evidence |
+| ActiveCampaign | Vendor legal entity, headquarters, and country | Vendor-derived identity (Rows 59/60) | Removed (factual storage Conditional; no approval) | Unknown / Pending approval |
 | ActiveCampaign | Slow API 5 req/s historically; no batching | HN 31247296 | Retained | User-reported |
 | ActiveCampaign | Postmark acquisition; shared IP discussion | HN 31247296 | Retained | User-reported |
 | ActiveCampaign | 15,000 sends/month Enterprise | `www.activecampaign.com/pricing` (Row 59) | Removed (factual storage Conditional; no approval) | Pending approval |
