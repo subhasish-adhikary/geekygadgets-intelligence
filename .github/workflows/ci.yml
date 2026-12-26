@@ -104,6 +104,9 @@ jobs:
           node scripts/generate_batch_5_manifest.js
           git diff --exit-code -- docs/BATCH_5_EVIDENCE_AUDIT_MANIFEST.md
 
+      - name: Catalogue build reproducibility / drift guard
+        run: npm run verify:catalogue
+
       - name: Lint checks
         run: npm run lint
 
