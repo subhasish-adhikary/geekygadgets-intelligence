@@ -187,6 +187,8 @@ On **16 December 2026**, the Product Owner approved **Option B (Independent Fact
   - Authorize custom-domain (`geekygadgets.in`), DNS, or WordPress changes.
 - **Required Follow-up:** All five public catalogue datasets (`src/data/catalogue/*.json`) remain empty (`[]`) until the field-level governance system is updated through a separate reviewed code PR (see [`docs/INDEPENDENT_PUBLISHING_GOVERNANCE_PROPOSAL.md`](INDEPENDENT_PUBLISHING_GOVERNANCE_PROPOSAL.md)) without bypassing existing security and provenance gates.
 
+> **Clarification (D-024, 21 Dec 2026; reconciled 26 Dec 2026):** The above "Required Follow-up" is superseded in practice by D-024, which published 19/20 Active products via `product_publications` while keeping legacy `clearances: []`. Retained as the historical D-023 position.
+
 ---
 
 ## D-024: Simplify Publication Governance for Lean 20-Product Release
