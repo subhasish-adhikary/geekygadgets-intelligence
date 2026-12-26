@@ -17,7 +17,7 @@ describe('Catalogue data access (OP-10)', () => {
     expect(meta.total_vendors).toBe(19);
     expect(meta.total_pricing_plans).toBe(131);
     expect(meta.total_integrations).toBe(76);
-    expect(meta.total_india_suitability_records).toBe(19);
+    expect(meta.total_india_suitability).toBe(19);
   });
 
   it('does not publish activecampaign or june', () => {
