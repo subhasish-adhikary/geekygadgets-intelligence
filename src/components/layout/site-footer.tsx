@@ -104,6 +104,18 @@ export function SiteFooter() {
           <span className="font-mono text-xs text-foreground">{PUBLIC_GOVERNANCE_EMAIL}</span>
         </div>
 
+        <div className="mb-4 flex flex-wrap gap-4 text-xs text-muted-foreground">
+          <Link href="/privacy" className="hover:text-foreground underline underline-offset-4">
+            Privacy Policy
+          </Link>
+          <Link href="/terms" className="hover:text-foreground underline underline-offset-4">
+            Terms of Use
+          </Link>
+          <Link href="/corrections" className="hover:text-foreground underline underline-offset-4">
+            Corrections &amp; Removals
+          </Link>
+        </div>
+
         {/* Bottom bar */}
         <div className="pt-8 border-t border-border flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-muted-foreground">
           <span>&copy; 2026 GeekyGadgets Intelligence. All rights reserved.</span>
