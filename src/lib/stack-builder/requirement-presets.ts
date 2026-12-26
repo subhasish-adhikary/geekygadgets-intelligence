@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import type { CapabilityId } from './capability-taxonomy';
 import { CANONICAL_GTM_CATEGORIES } from '@/types/catalogue';
 import type {
   BusinessContext,
@@ -33,6 +34,7 @@ export interface PresetProvenanceMetadata {
   triggered_by_fields: PresetRuleTriggerField[];
   default_priority: RequirementPriority;
   default_capability: string;
+  default_capability_id?: CapabilityId | null;
   default_category: GtmCategory;
 }
 
@@ -65,6 +67,7 @@ export interface RequirementPresetEditPatch {
 export interface UserDefinedRequirementInput {
   id: string;
   capability: string;
+  capability_id?: CapabilityId | null;
   category?: GtmCategory | null;
   priority: RequirementPriority;
   required_integration?: RequiredIntegrationSpec | null;

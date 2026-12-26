@@ -87,6 +87,8 @@ export type IntegrationMechanism =
   | 'third_party_connector'
   | 'custom';
 
+import type { CapabilityId } from '@/lib/stack-builder/capability-taxonomy';
+
 export interface RequiredIntegrationSpec {
   target_tool_name: string;
   acceptable_mechanisms: IntegrationMechanism[];
@@ -95,6 +97,7 @@ export interface RequiredIntegrationSpec {
 export interface GtmRequirement {
   id: string;
   capability: string;
+  capability_id?: CapabilityId | null;
   category?: GtmCategory | null;
   priority: RequirementPriority;
   source: RequirementSource;
@@ -133,6 +136,7 @@ export type CapabilityCoverageStatus =
 export interface CapabilityCoverageItem {
   requirement_id: string;
   capability: string;
+  capability_id?: CapabilityId | null;
   category?: GtmCategory | null;
   priority: RequirementPriority;
   status: CapabilityCoverageStatus;
