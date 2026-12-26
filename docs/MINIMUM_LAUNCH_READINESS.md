@@ -71,13 +71,13 @@ GeekyGadgets Intelligence is technically ready for a controlled public MVP on th
 
 ## 7. Operational readiness
 
-- Deployment health: **Verified** — latest Vercel deployment PASS (PR #92).
-- Environment variables: **Verified** — no secrets exposed; configuration unchanged.
-- Monitoring/error visibility: **Verified** — CI (GitHub Actions) + Vercel deployment checks.
-- Rollback runbook: **Verified** — `docs/PRODUCTION_ROLLBACK_RUNBOOK.md` exists (per roadmap).
-- Recovery steps: **Verified** — git revert + redeploy path available.
-- Incident response ownership: **Unverified** — no named owner documented; flagged for PO review.
-- CI/Vercel checks: **Verified** — all green on main.
+- Deployment health: **Verified** — latest Vercel deployment PASS.
+- Environment variables: **Verified** — no secrets exposed.
+- Monitoring/error visibility: **Verified** — CI + Vercel checks.
+- Rollback runbook: **Verified** — exists.
+- Recovery steps: **Verified** — git revert + redeploy.
+- Incident response owner: **Verified** — Product Owner (role only; no personal name published). Responsibilities: initial triage, severity assessment and escalation, coordination of remediation, deployment rollback authorization, communication and incident closure. Private contact details not published; use governance email for public contact.
+- CI/Vercel checks: **Verified** — all green.
 
 ---
 
