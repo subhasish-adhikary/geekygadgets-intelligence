@@ -87,7 +87,7 @@ export type IntegrationMechanism =
   | 'third_party_connector'
   | 'custom';
 
-import type { CapabilityId } from '@/lib/stack-builder/capability-taxonomy';
+import type { CapabilityId } from '@/types/capability';
 
 export interface RequiredIntegrationSpec {
   target_tool_name: string;

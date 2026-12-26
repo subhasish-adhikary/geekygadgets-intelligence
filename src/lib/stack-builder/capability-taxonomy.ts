@@ -1,4 +1,7 @@
 import { z } from 'zod';
+import type { CapabilityId } from '@/types/capability';
+
+export type { CapabilityId };
 
 /**
  * Canonical capability identifiers for Stack Builder.
@@ -28,8 +31,6 @@ export const CAPABILITY_IDS = {
   INTEGRATION_WEBHOOK: 'integration.webhook',
   INTEGRATION_IPAAS: 'integration.ipaas',
 } as const;
-
-export type CapabilityId = (typeof CAPABILITY_IDS)[keyof typeof CAPABILITY_IDS];
 
 export const CAPABILITY_ID_VALUES = Object.values(CAPABILITY_IDS) as readonly CapabilityId[];
 
