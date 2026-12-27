@@ -1,5 +1,6 @@
 import { z } from 'zod';
-import type { CapabilityId } from './capability-taxonomy';
+import type { CapabilityId } from '@/types/capability';
+import { CapabilityIdSchema } from './capability-taxonomy';
 import { CANONICAL_GTM_CATEGORIES } from '@/types/catalogue';
 import type {
   BusinessContext,
@@ -154,6 +155,7 @@ const UserRequirementValidationSchema = z
   .object({
     id: z.string().trim().min(1, 'Requirement ID is required'),
     capability: z.string().trim().min(1, 'Capability description is required'),
+    capability_id: CapabilityIdSchema.nullish(),
     category: ClientGtmCategorySchema.nullish(),
     priority: ClientRequirementPrioritySchema,
     required_integration: ClientRequiredIntegrationSpecSchema.nullish(),
@@ -530,6 +532,7 @@ export function createUserDefinedRequirement(
   const requirement: ClientGtmRequirement = {
     id: validated.id,
     capability: validated.capability,
+    capability_id: validated.capability_id ?? null,
     category: validated.category ?? null,
     priority: validated.priority,
     source: 'user_defined',
@@ -538,6 +541,9 @@ export function createUserDefinedRequirement(
 
   if (validated.additional_context !== undefined) {
     requirement.additional_context = validated.additional_context;
+  }
+  if (validated.capability_id === undefined) {
+    delete requirement.capability_id;
   }
 
   return requirement;

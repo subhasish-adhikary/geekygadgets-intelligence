@@ -189,6 +189,71 @@ describe('Phase 4.5 WP1C: Deterministic Context-Derived Requirement Presets', ()
     expect(Object.prototype.hasOwnProperty.call(manual, 'notes')).toBe(false);
   });
 
+  it('preserves a valid canonical capability_id', () => {
+    const req = createUserDefinedRequirement({
+      id: 'custom-cap-id',
+      capability: 'CRM pipeline',
+      capability_id: 'crm.pipeline',
+      category: 'CRM and Revenue Operations',
+      priority: 'mandatory',
+    });
+    expect(req.capability_id).toBe('crm.pipeline');
+  });
+
+  it('rejects an invalid canonical capability_id', () => {
+    expect(() =>
+      createUserDefinedRequirement({
+        id: 'custom-bad',
+        capability: 'CRM pipeline',
+        capability_id: 'not.a.capability' as never,
+        category: 'CRM and Revenue Operations',
+        priority: 'mandatory',
+      })
+    ).toThrow();
+  });
+
+  it('accepts explicit null capability_id', () => {
+    const req = createUserDefinedRequirement({
+      id: 'custom-null',
+      capability: 'CRM pipeline',
+      capability_id: null,
+      category: 'CRM and Revenue Operations',
+      priority: 'mandatory',
+    });
+    expect(req.capability_id).toBeNull();
+  });
+
+  it('omits capability_id when not provided', () => {
+    const req = createUserDefinedRequirement({
+      id: 'custom-omit',
+      capability: 'CRM pipeline',
+      category: 'CRM and Revenue Operations',
+      priority: 'mandatory',
+    });
+    expect(Object.prototype.hasOwnProperty.call(req, 'capability_id')).toBe(false);
+  });
+
+  it('accepts existing input without capability_id', () => {
+    const req = createUserDefinedRequirement({
+      id: 'custom-legacy',
+      capability: 'SOC 2 audit log webhook streaming',
+      category: 'Workflow Automation',
+      priority: 'mandatory',
+    });
+    expect(req.source).toBe('user_defined');
+  });
+
+  it('rejects unknown properties under strict validation', () => {
+    expect(() =>
+      createUserDefinedRequirement({
+        id: 'custom-unknown',
+        capability: 'CRM pipeline',
+        category: 'CRM and Revenue Operations',
+        priority: 'mandatory',
+        foo: 'bar',
+      } as never)
+    ).toThrow();
+  });
   it('produces identical deterministic outputs on repeated calls', () => {
     const ctx = {
       gtm_motion: 'hybrid' as const,
@@ -199,4 +264,5 @@ describe('Phase 4.5 WP1C: Deterministic Context-Derived Requirement Presets', ()
     const r2 = generateRequirementPresets(ctx);
     expect(r1).toEqual(r2);
   });
+
 });
