@@ -1,0 +1,554 @@
+[
+  {
+    "product_slug": "amplitude",
+    "claims": [
+      {
+        "capability_id": "analytics.funnel_analysis",
+        "source_reference": "https://amplitude.com/",
+        "verification_status": "vendor_claimed",
+        "last_verified_date": "2026-12-28"
+      },
+      {
+        "capability_id": "analytics.attribution",
+        "source_reference": "https://amplitude.com/",
+        "verification_status": "vendor_claimed",
+        "last_verified_date": "2026-12-28"
+      },
+      {
+        "capability_id": "analytics.product",
+        "source_reference": "https://amplitude.com/",
+        "verification_status": "vendor_claimed",
+        "last_verified_date": "2026-12-28"
+      }
+    ],
+    "explicitly_absent": []
+  },
+  {
+    "product_slug": "apollo",
+    "claims": [
+      {
+        "capability_id": "prospecting.contact_enrichment",
+        "source_reference": "https://www.apollo.io/",
+        "verification_status": "vendor_claimed",
+        "last_verified_date": "2026-12-28"
+      },
+      {
+        "capability_id": "prospecting.firmographic",
+        "source_reference": "https://www.apollo.io/",
+        "verification_status": "vendor_claimed",
+        "last_verified_date": "2026-12-28"
+      },
+      {
+        "capability_id": "sales.email_sequencing",
+        "source_reference": "https://www.apollo.io/",
+        "verification_status": "vendor_claimed",
+        "last_verified_date": "2026-12-28"
+      },
+      {
+        "capability_id": "sales.outbound",
+        "source_reference": "https://www.apollo.io/",
+        "verification_status": "vendor_claimed",
+        "last_verified_date": "2026-12-28"
+      },
+      {
+        "capability_id": "integration.api_access",
+        "source_reference": "https://www.apollo.io/",
+        "verification_status": "vendor_claimed",
+        "last_verified_date": "2026-12-28"
+      }
+    ],
+    "explicitly_absent": []
+  },
+  {
+    "product_slug": "clay",
+    "claims": [
+      {
+        "capability_id": "prospecting.contact_enrichment",
+        "source_reference": "https://docs.clay.com",
+        "verification_status": "vendor_claimed",
+        "last_verified_date": "2026-12-28"
+      },
+      {
+        "capability_id": "prospecting.firmographic",
+        "source_reference": "https://docs.clay.com",
+        "verification_status": "vendor_claimed",
+        "last_verified_date": "2026-12-28"
+      },
+      {
+        "capability_id": "marketing.email_automation",
+        "source_reference": "https://docs.clay.com",
+        "verification_status": "vendor_claimed",
+        "last_verified_date": "2026-12-28"
+      },
+      {
+        "capability_id": "automation.workflow_execution",
+        "source_reference": "https://docs.clay.com",
+        "verification_status": "vendor_claimed",
+        "last_verified_date": "2026-12-28"
+      }
+    ],
+    "explicitly_absent": []
+  },
+  {
+    "product_slug": "customer-io",
+    "claims": [
+      {
+        "capability_id": "marketing.email_automation",
+        "source_reference": "https://customer.io/",
+        "verification_status": "vendor_claimed",
+        "last_verified_date": "2026-12-28"
+      },
+      {
+        "capability_id": "automation.workflow_execution",
+        "source_reference": "https://customer.io/",
+        "verification_status": "vendor_claimed",
+        "last_verified_date": "2026-12-28"
+      },
+      {
+        "capability_id": "automation.webhook",
+        "source_reference": "https://customer.io/",
+        "verification_status": "vendor_claimed",
+        "last_verified_date": "2026-12-28"
+      },
+      {
+        "capability_id": "integration.api_access",
+        "source_reference": "https://customer.io/",
+        "verification_status": "vendor_claimed",
+        "last_verified_date": "2026-12-28"
+      }
+    ],
+    "explicitly_absent": []
+  },
+  {
+    "product_slug": "freshsales",
+    "claims": [
+      {
+        "capability_id": "crm.pipeline",
+        "source_reference": "https://www.freshworks.com/crm/sales/",
+        "verification_status": "vendor_claimed",
+        "last_verified_date": "2026-12-28"
+      },
+      {
+        "capability_id": "crm.contact_management",
+        "source_reference": "https://www.freshworks.com/crm/sales/",
+        "verification_status": "vendor_claimed",
+        "last_verified_date": "2026-12-28"
+      },
+      {
+        "capability_id": "crm.deal_management",
+        "source_reference": "https://www.freshworks.com/crm/sales/",
+        "verification_status": "vendor_claimed",
+        "last_verified_date": "2026-12-28"
+      },
+      {
+        "capability_id": "sales.email_sequencing",
+        "source_reference": "https://www.freshworks.com/crm/sales/",
+        "verification_status": "vendor_claimed",
+        "last_verified_date": "2026-12-28"
+      },
+      {
+        "capability_id": "automation.workflow_execution",
+        "source_reference": "https://www.freshworks.com/crm/sales/",
+        "verification_status": "vendor_claimed",
+        "last_verified_date": "2026-12-28"
+      }
+    ],
+    "explicitly_absent": []
+  },
+  {
+    "product_slug": "hubspot-crm",
+    "claims": [
+      {
+        "capability_id": "crm.pipeline",
+        "source_reference": "https://www.hubspot.com/products/crm",
+        "verification_status": "vendor_claimed",
+        "last_verified_date": "2026-12-28"
+      },
+      {
+        "capability_id": "crm.contact_management",
+        "source_reference": "https://www.hubspot.com/products/crm",
+        "verification_status": "vendor_claimed",
+        "last_verified_date": "2026-12-28"
+      },
+      {
+        "capability_id": "crm.deal_management",
+        "source_reference": "https://www.hubspot.com/products/crm",
+        "verification_status": "vendor_claimed",
+        "last_verified_date": "2026-12-28"
+      },
+      {
+        "capability_id": "marketing.email_automation",
+        "source_reference": "https://www.hubspot.com/products/crm",
+        "verification_status": "vendor_claimed",
+        "last_verified_date": "2026-12-28"
+      },
+      {
+        "capability_id": "automation.workflow_execution",
+        "source_reference": "https://www.hubspot.com/products/crm",
+        "verification_status": "vendor_claimed",
+        "last_verified_date": "2026-12-28"
+      }
+    ],
+    "explicitly_absent": []
+  },
+  {
+    "product_slug": "instantly",
+    "claims": [
+      {
+        "capability_id": "sales.email_sequencing",
+        "source_reference": "https://developer.instantly.ai/",
+        "verification_status": "vendor_claimed",
+        "last_verified_date": "2026-12-28"
+      },
+      {
+        "capability_id": "sales.outbound",
+        "source_reference": "https://developer.instantly.ai/",
+        "verification_status": "vendor_claimed",
+        "last_verified_date": "2026-12-28"
+      },
+      {
+        "capability_id": "automation.webhook",
+        "source_reference": "https://developer.instantly.ai/",
+        "verification_status": "vendor_claimed",
+        "last_verified_date": "2026-12-28"
+      },
+      {
+        "capability_id": "integration.api_access",
+        "source_reference": "https://developer.instantly.ai/",
+        "verification_status": "vendor_claimed",
+        "last_verified_date": "2026-12-28"
+      }
+    ],
+    "explicitly_absent": []
+  },
+  {
+    "product_slug": "make",
+    "claims": [
+      {
+        "capability_id": "automation.workflow_execution",
+        "source_reference": "https://www.make.com/en",
+        "verification_status": "vendor_claimed",
+        "last_verified_date": "2026-12-28"
+      },
+      {
+        "capability_id": "automation.webhook",
+        "source_reference": "https://www.make.com/en",
+        "verification_status": "vendor_claimed",
+        "last_verified_date": "2026-12-28"
+      },
+      {
+        "capability_id": "integration.ipaas",
+        "source_reference": "https://www.make.com/en",
+        "verification_status": "vendor_claimed",
+        "last_verified_date": "2026-12-28"
+      },
+      {
+        "capability_id": "integration.webhook",
+        "source_reference": "https://www.make.com/en",
+        "verification_status": "vendor_claimed",
+        "last_verified_date": "2026-12-28"
+      }
+    ],
+    "explicitly_absent": []
+  },
+  {
+    "product_slug": "mixpanel",
+    "claims": [
+      {
+        "capability_id": "analytics.funnel_analysis",
+        "source_reference": "https://docs.mixpanel.com",
+        "verification_status": "vendor_claimed",
+        "last_verified_date": "2026-12-28"
+      },
+      {
+        "capability_id": "analytics.attribution",
+        "source_reference": "https://docs.mixpanel.com",
+        "verification_status": "vendor_claimed",
+        "last_verified_date": "2026-12-28"
+      },
+      {
+        "capability_id": "analytics.product",
+        "source_reference": "https://docs.mixpanel.com",
+        "verification_status": "vendor_claimed",
+        "last_verified_date": "2026-12-28"
+      }
+    ],
+    "explicitly_absent": []
+  },
+  {
+    "product_slug": "n8n",
+    "claims": [
+      {
+        "capability_id": "automation.workflow_execution",
+        "source_reference": "https://n8n.io/",
+        "verification_status": "vendor_claimed",
+        "last_verified_date": "2026-12-28"
+      },
+      {
+        "capability_id": "automation.webhook",
+        "source_reference": "https://n8n.io/",
+        "verification_status": "vendor_claimed",
+        "last_verified_date": "2026-12-28"
+      },
+      {
+        "capability_id": "integration.api_access",
+        "source_reference": "https://n8n.io/",
+        "verification_status": "vendor_claimed",
+        "last_verified_date": "2026-12-28"
+      },
+      {
+        "capability_id": "integration.ipaas",
+        "source_reference": "https://n8n.io/",
+        "verification_status": "vendor_claimed",
+        "last_verified_date": "2026-12-28"
+      }
+    ],
+    "explicitly_absent": []
+  },
+  {
+    "product_slug": "pabbly-connect",
+    "claims": [
+      {
+        "capability_id": "automation.workflow_execution",
+        "source_reference": "https://docs.pabbly.com",
+        "verification_status": "vendor_claimed",
+        "last_verified_date": "2026-12-28"
+      },
+      {
+        "capability_id": "automation.webhook",
+        "source_reference": "https://docs.pabbly.com",
+        "verification_status": "vendor_claimed",
+        "last_verified_date": "2026-12-28"
+      },
+      {
+        "capability_id": "integration.webhook",
+        "source_reference": "https://docs.pabbly.com",
+        "verification_status": "vendor_claimed",
+        "last_verified_date": "2026-12-28"
+      }
+    ],
+    "explicitly_absent": []
+  },
+  {
+    "product_slug": "pipedrive",
+    "claims": [
+      {
+        "capability_id": "crm.pipeline",
+        "source_reference": "https://www.pipedrive.com/",
+        "verification_status": "vendor_claimed",
+        "last_verified_date": "2026-12-28"
+      },
+      {
+        "capability_id": "crm.contact_management",
+        "source_reference": "https://www.pipedrive.com/",
+        "verification_status": "vendor_claimed",
+        "last_verified_date": "2026-12-28"
+      },
+      {
+        "capability_id": "crm.deal_management",
+        "source_reference": "https://www.pipedrive.com/",
+        "verification_status": "vendor_claimed",
+        "last_verified_date": "2026-12-28"
+      },
+      {
+        "capability_id": "sales.email_sequencing",
+        "source_reference": "https://www.pipedrive.com/",
+        "verification_status": "vendor_claimed",
+        "last_verified_date": "2026-12-28"
+      },
+      {
+        "capability_id": "automation.workflow_execution",
+        "source_reference": "https://www.pipedrive.com/",
+        "verification_status": "vendor_claimed",
+        "last_verified_date": "2026-12-28"
+      }
+    ],
+    "explicitly_absent": []
+  },
+  {
+    "product_slug": "plausible-analytics",
+    "claims": [
+      {
+        "capability_id": "analytics.funnel_analysis",
+        "source_reference": "https://plausible.io/",
+        "verification_status": "vendor_claimed",
+        "last_verified_date": "2026-12-28"
+      },
+      {
+        "capability_id": "analytics.product",
+        "source_reference": "https://plausible.io/",
+        "verification_status": "vendor_claimed",
+        "last_verified_date": "2026-12-28"
+      }
+    ],
+    "explicitly_absent": []
+  },
+  {
+    "product_slug": "posthog",
+    "claims": [
+      {
+        "capability_id": "analytics.funnel_analysis",
+        "source_reference": "https://posthog.com/",
+        "verification_status": "vendor_claimed",
+        "last_verified_date": "2026-12-28"
+      },
+      {
+        "capability_id": "analytics.attribution",
+        "source_reference": "https://posthog.com/",
+        "verification_status": "vendor_claimed",
+        "last_verified_date": "2026-12-28"
+      },
+      {
+        "capability_id": "analytics.product",
+        "source_reference": "https://posthog.com/",
+        "verification_status": "vendor_claimed",
+        "last_verified_date": "2026-12-28"
+      }
+    ],
+    "explicitly_absent": []
+  },
+  {
+    "product_slug": "smartlead",
+    "claims": [
+      {
+        "capability_id": "sales.email_sequencing",
+        "source_reference": "https://www.smartlead.ai/",
+        "verification_status": "vendor_claimed",
+        "last_verified_date": "2026-12-28"
+      },
+      {
+        "capability_id": "sales.outbound",
+        "source_reference": "https://www.smartlead.ai/",
+        "verification_status": "vendor_claimed",
+        "last_verified_date": "2026-12-28"
+      },
+      {
+        "capability_id": "automation.webhook",
+        "source_reference": "https://www.smartlead.ai/",
+        "verification_status": "vendor_claimed",
+        "last_verified_date": "2026-12-28"
+      },
+      {
+        "capability_id": "integration.api_access",
+        "source_reference": "https://www.smartlead.ai/",
+        "verification_status": "vendor_claimed",
+        "last_verified_date": "2026-12-28"
+      }
+    ],
+    "explicitly_absent": []
+  },
+  {
+    "product_slug": "workato",
+    "claims": [
+      {
+        "capability_id": "automation.workflow_execution",
+        "source_reference": "https://www.workato.com/",
+        "verification_status": "vendor_claimed",
+        "last_verified_date": "2026-12-28"
+      },
+      {
+        "capability_id": "automation.webhook",
+        "source_reference": "https://www.workato.com/",
+        "verification_status": "vendor_claimed",
+        "last_verified_date": "2026-12-28"
+      },
+      {
+        "capability_id": "integration.ipaas",
+        "source_reference": "https://www.workato.com/",
+        "verification_status": "vendor_claimed",
+        "last_verified_date": "2026-12-28"
+      },
+      {
+        "capability_id": "integration.api_access",
+        "source_reference": "https://www.workato.com/",
+        "verification_status": "vendor_claimed",
+        "last_verified_date": "2026-12-28"
+      }
+    ],
+    "explicitly_absent": []
+  },
+  {
+    "product_slug": "zapier",
+    "claims": [
+      {
+        "capability_id": "automation.workflow_execution",
+        "source_reference": "https://zapier.com/",
+        "verification_status": "vendor_claimed",
+        "last_verified_date": "2026-12-28"
+      },
+      {
+        "capability_id": "automation.webhook",
+        "source_reference": "https://zapier.com/",
+        "verification_status": "vendor_claimed",
+        "last_verified_date": "2026-12-28"
+      },
+      {
+        "capability_id": "integration.ipaas",
+        "source_reference": "https://zapier.com/",
+        "verification_status": "vendor_claimed",
+        "last_verified_date": "2026-12-28"
+      },
+      {
+        "capability_id": "integration.api_access",
+        "source_reference": "https://zapier.com/",
+        "verification_status": "vendor_claimed",
+        "last_verified_date": "2026-12-28"
+      }
+    ],
+    "explicitly_absent": []
+  },
+  {
+    "product_slug": "zoho-crm",
+    "claims": [
+      {
+        "capability_id": "crm.pipeline",
+        "source_reference": "https://www.zoho.com/crm/",
+        "verification_status": "vendor_claimed",
+        "last_verified_date": "2026-12-28"
+      },
+      {
+        "capability_id": "crm.contact_management",
+        "source_reference": "https://www.zoho.com/crm/",
+        "verification_status": "vendor_claimed",
+        "last_verified_date": "2026-12-28"
+      },
+      {
+        "capability_id": "crm.deal_management",
+        "source_reference": "https://www.zoho.com/crm/",
+        "verification_status": "vendor_claimed",
+        "last_verified_date": "2026-12-28"
+      },
+      {
+        "capability_id": "automation.workflow_execution",
+        "source_reference": "https://www.zoho.com/crm/",
+        "verification_status": "vendor_claimed",
+        "last_verified_date": "2026-12-28"
+      }
+    ],
+    "explicitly_absent": []
+  },
+  {
+    "product_slug": "zoominfo",
+    "claims": [
+      {
+        "capability_id": "prospecting.contact_enrichment",
+        "source_reference": "https://www.zoominfo.com/",
+        "verification_status": "vendor_claimed",
+        "last_verified_date": "2026-12-28"
+      },
+      {
+        "capability_id": "prospecting.firmographic",
+        "source_reference": "https://www.zoominfo.com/",
+        "verification_status": "vendor_claimed",
+        "last_verified_date": "2026-12-28"
+      },
+      {
+        "capability_id": "integration.api_access",
+        "source_reference": "https://www.zoominfo.com/",
+        "verification_status": "vendor_claimed",
+        "last_verified_date": "2026-12-28"
+      }
+    ],
+    "explicitly_absent": []
+  }
+]
