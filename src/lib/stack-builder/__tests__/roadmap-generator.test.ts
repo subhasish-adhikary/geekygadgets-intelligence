@@ -13,6 +13,7 @@ import type {
 } from '@/types/stack-builder';
 import { runDeterministicAudit } from '../deterministic-audit-engine';
 import { resolveStackActions } from '../action-resolution';
+import { runAuditWithControlledCoverage } from './fixtures/controlled-audit-evidence';
 import {
   evaluateIntegrationCompatibility,
   type ExtendedIntegrationRequirement,
@@ -69,6 +70,7 @@ function setupCatalogueMocks(params: {
         }
       : null;
   });
+  return params.products;
 }
 
 describe('Phase 4.4 Optimization Roadmap Generator', () => {
@@ -77,7 +79,7 @@ describe('Phase 4.4 Optimization Roadmap Generator', () => {
   });
 
   it('produces exactly one node per action, distinguishes problem urgency vs horizon readiness, and syncs action_item.priority', () => {
-    setupCatalogueMocks({
+    const products = setupCatalogueMocks({
       products: [
         {
           slug: 'synth-crm-keep',
@@ -201,7 +203,7 @@ describe('Phase 4.4 Optimization Roadmap Generator', () => {
       budget: BASE_BUDGET,
     };
 
-    const audit = runDeterministicAudit(input);
+    const audit = runAuditWithControlledCoverage(input, products);
     const emptyIntReport = evaluateIntegrationCompatibility({
       source_tool_name: 'Empty',
       source_product_slug: null,
@@ -276,7 +278,7 @@ describe('Phase 4.4 Optimization Roadmap Generator', () => {
   });
 
   it('orders survivor configuration before consolidation and propagates investigation blockers and horizon monotonicity', () => {
-    setupCatalogueMocks({
+    const products = setupCatalogueMocks({
       products: [
         {
           slug: 'synth-seq-surv',
@@ -432,7 +434,7 @@ describe('Phase 4.4 Optimization Roadmap Generator', () => {
       budget: BASE_BUDGET,
     };
 
-    const audit = runDeterministicAudit(input);
+    const audit = runAuditWithControlledCoverage(input, products);
     const scopedIntMap = new Map([
       [
         'inv-surv',
@@ -524,7 +526,7 @@ describe('Phase 4.4 Optimization Roadmap Generator', () => {
   });
 
   it('orders replacement savings before a budget-headroom-dependent addition', () => {
-    setupCatalogueMocks({
+    const products = setupCatalogueMocks({
       products: [
         {
           slug: 'synth-bloated-crm',
@@ -589,7 +591,7 @@ describe('Phase 4.4 Optimization Roadmap Generator', () => {
       budget: tightBudget,
     };
 
-    const audit = runDeterministicAudit(input);
+    const audit = runAuditWithControlledCoverage(input, products);
     const resolution = resolveStackActions({
       business_context: audit.business_context,
       normalized_inventory: audit.normalized_inventory,
@@ -1064,7 +1066,7 @@ describe('Phase 4.4 Optimization Roadmap Generator', () => {
   });
 
   it('surfaces symmetric consolidation_direction alternative when both overlap tools preserve requirements and suppresses contradictory same-inventory actions', () => {
-    setupCatalogueMocks({
+    const products = setupCatalogueMocks({
       products: [
         {
           slug: 'synth-out-a',
@@ -1130,7 +1132,7 @@ describe('Phase 4.4 Optimization Roadmap Generator', () => {
       budget: BASE_BUDGET,
     };
 
-    const audit = runDeterministicAudit(input);
+    const audit = runAuditWithControlledCoverage(input, products);
     const resolution = resolveStackActions({
       business_context: audit.business_context,
       normalized_inventory: audit.normalized_inventory,
@@ -1180,7 +1182,7 @@ describe('Phase 4.4 Optimization Roadmap Generator', () => {
   });
 
   it('Finding 1a: suppresses replacement candidate alternative exceeding cumulative stack budget even when individual ceiling passes', () => {
-    setupCatalogueMocks({
+    const products = setupCatalogueMocks({
       products: [
         {
           slug: 'synth-crm-keep',
@@ -1288,7 +1290,7 @@ describe('Phase 4.4 Optimization Roadmap Generator', () => {
       budget: tightBudget,
     };
 
-    const audit = runDeterministicAudit(input);
+    const audit = runAuditWithControlledCoverage(input, products);
     const resolution = resolveStackActions({
       business_context: audit.business_context,
       normalized_inventory: audit.normalized_inventory,
@@ -1509,7 +1511,7 @@ describe('Phase 4.4 Optimization Roadmap Generator', () => {
   });
 
   it('Finding 1c: retains valid replacement and plan-tier alternatives within cumulative stack budget', () => {
-    setupCatalogueMocks({
+    const products = setupCatalogueMocks({
       products: [
         {
           slug: 'synth-crm-keep',
@@ -1613,7 +1615,7 @@ describe('Phase 4.4 Optimization Roadmap Generator', () => {
       budget: budget600,
     };
 
-    const audit = runDeterministicAudit(input);
+    const audit = runAuditWithControlledCoverage(input, products);
     const resolution = resolveStackActions({
       business_context: audit.business_context,
       normalized_inventory: audit.normalized_inventory,
@@ -1863,7 +1865,7 @@ describe('Phase 4.4 Optimization Roadmap Generator', () => {
     };
 
     // Case A: Verified integration exists for BOTH Outbound Beta and surviving Outbound Alpha
-    setupCatalogueMocks({
+    const products = setupCatalogueMocks({
       products: baseProducts,
       plans: basePlans,
       integrations: [
@@ -1872,7 +1874,7 @@ describe('Phase 4.4 Optimization Roadmap Generator', () => {
         { product_slug: 'synth-crm-main', target_name: 'Synthetic Outbound Alpha', integration_type: 'native', verification_status: 'verified' },
       ],
     });
-    const auditVerified = runDeterministicAudit(input);
+    const auditVerified = runAuditWithControlledCoverage(input, products);
     const resVerified = resolveStackActions({
       business_context: auditVerified.business_context,
       normalized_inventory: auditVerified.normalized_inventory,
@@ -1899,7 +1901,7 @@ describe('Phase 4.4 Optimization Roadmap Generator', () => {
     vi.restoreAllMocks();
 
     // Case B: Unresolved surviving endpoint (no verified CRM integration with Outbound Alpha)
-    setupCatalogueMocks({
+    const productsUnresolved = setupCatalogueMocks({
       products: baseProducts,
       plans: basePlans,
       integrations: [
@@ -1907,7 +1909,7 @@ describe('Phase 4.4 Optimization Roadmap Generator', () => {
         { product_slug: 'synth-crm-main', target_name: 'Synthetic Outbound Beta', integration_type: 'native', verification_status: 'verified' },
       ],
     });
-    const auditUnresolved = runDeterministicAudit(input);
+    const auditUnresolved = runAuditWithControlledCoverage(input, productsUnresolved);
     const resUnresolved = resolveStackActions({
       business_context: auditUnresolved.business_context,
       normalized_inventory: auditUnresolved.normalized_inventory,
@@ -1936,7 +1938,7 @@ describe('Phase 4.4 Optimization Roadmap Generator', () => {
   });
 
   it('Finding 3: Tarjan SCC isolates true cycle participants (A <-> B) and propagates blocking, horizon monotonicity, and edges across multi-level downstream chain (C -> D -> E)', () => {
-    setupCatalogueMocks({
+    const products = setupCatalogueMocks({
       products: [
         {
           slug: 'synth-cycle-a',
@@ -2141,7 +2143,7 @@ describe('Phase 4.4 Optimization Roadmap Generator', () => {
       budget: BASE_BUDGET,
     };
 
-    const audit = runDeterministicAudit(input);
+    const audit = runAuditWithControlledCoverage(input, products);
     const resolution = resolveStackActions({
       business_context: audit.business_context,
       normalized_inventory: audit.normalized_inventory,

@@ -8,6 +8,7 @@ import type {
 } from '@/types/stack-builder';
 import { runDeterministicAudit } from '../deterministic-audit-engine';
 import { resolveStackActions } from '../action-resolution';
+import { runAuditWithControlledCoverage } from './fixtures/controlled-audit-evidence';
 import {
   ActionExplanationSchema,
   buildAllActionExplanations,
@@ -57,6 +58,7 @@ function setupCatalogueMocks(params: {
         }
       : null;
   });
+  return params.products;
 }
 
 describe('Phase 4.4 Deterministic Explanation Generator', () => {
@@ -65,7 +67,7 @@ describe('Phase 4.4 Deterministic Explanation Generator', () => {
   });
 
   it('produces schema-valid evidence-grounded explanations distinguishing user-reported vs verified facts', () => {
-    setupCatalogueMocks({
+    const products = setupCatalogueMocks({
       products: [
         {
           slug: 'synth-crm-verified',
@@ -142,7 +144,7 @@ describe('Phase 4.4 Deterministic Explanation Generator', () => {
       budget: BASE_BUDGET,
     };
 
-    const audit = runDeterministicAudit(input);
+    const audit = runAuditWithControlledCoverage(input, products);
     const resolution = resolveStackActions({
       business_context: audit.business_context,
       normalized_inventory: audit.normalized_inventory,
@@ -230,7 +232,7 @@ describe('Phase 4.4 Deterministic Explanation Generator', () => {
   });
 
   it('discloses incomparable currencies without FX, derived FX conversions with provenance, annual interval preservation, and non-recurring fee exclusions', () => {
-    setupCatalogueMocks({
+    const products = setupCatalogueMocks({
       products: [
         {
           slug: 'synth-inr-crm',
@@ -326,7 +328,7 @@ describe('Phase 4.4 Deterministic Explanation Generator', () => {
       budget: BASE_BUDGET,
     };
 
-    const audit = runDeterministicAudit(input);
+    const audit = runAuditWithControlledCoverage(input, products);
 
     // Without FX + without annual amortization
     const resNoFx = resolveStackActions({
@@ -412,7 +414,7 @@ describe('Phase 4.4 Deterministic Explanation Generator', () => {
   });
 
   it('explains mandatory plan dependencies, integration blockers, and accurate rejected alternatives across candidates and tiers', () => {
-    setupCatalogueMocks({
+    const products = setupCatalogueMocks({
       products: [
         {
           slug: 'synth-crm-upgradable',
@@ -603,7 +605,7 @@ describe('Phase 4.4 Deterministic Explanation Generator', () => {
       budget: BASE_BUDGET,
     };
 
-    const audit = runDeterministicAudit(input);
+    const audit = runAuditWithControlledCoverage(input, products);
     const resolution = resolveStackActions({
       business_context: audit.business_context,
       normalized_inventory: audit.normalized_inventory,
@@ -681,7 +683,7 @@ describe('Phase 4.4 Deterministic Explanation Generator', () => {
   });
 
   it('explains cumulative stack budget rejection on replace/plan-upgrade and suppresses incomparable baselines', () => {
-    setupCatalogueMocks({
+    const products = setupCatalogueMocks({
       products: [
         {
           slug: 'synth-crm-keep',
@@ -782,7 +784,7 @@ describe('Phase 4.4 Deterministic Explanation Generator', () => {
       budget: tightBudget,
     };
 
-    const audit = runDeterministicAudit(input);
+    const audit = runAuditWithControlledCoverage(input, products);
     const resolution = resolveStackActions({
       business_context: audit.business_context,
       normalized_inventory: audit.normalized_inventory,

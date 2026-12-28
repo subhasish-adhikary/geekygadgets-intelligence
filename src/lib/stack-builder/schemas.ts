@@ -151,6 +151,7 @@ export const CapabilityCoverageStatusSchema = z.enum([
   'partially_covered',
   'not_covered',
   'unverified',
+  'unknown',
 ]);
 
 export const CapabilityCoverageItemSchema = z.object({

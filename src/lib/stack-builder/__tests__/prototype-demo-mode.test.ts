@@ -100,12 +100,36 @@ describe('Stack Builder Prototype Demo Mode Integration', () => {
 
     // Retains existing demo-pulse-crm cleanly & recommends demo-route-bridge for workflow gap
     const actions = outcome.result.audit_result.actions;
+
+    // Descriptive primary_use_cases are not promoted to verified evidence: coverage
+    // is unknown, and the existing demo CRM is not kept on that basis alone.
+    const coverageStatus = (requirementId: string) =>
+      outcome.result.audit.capability_coverage.find((c) => c.requirement_id === requirementId)?.status;
+    expect(coverageStatus('req-crm')).toBe('unknown');
+    expect(coverageStatus('req-workflow')).toBe('unknown');
     expect(actions.some((a) => a.action === 'keep' && a.target_inventory_id === 'inv-demo-crm')).toBe(
-      true
+      false
     );
+
+    // A genuine workflow gap can still be routed to a cleared candidate.
     expect(
       actions.some((a) => a.action === 'add' && a.recommended_product_slug === 'demo-route-bridge')
     ).toBe(true);
+
+    // The demo pipeline is deterministic across repeated executions.
+    const repeatOutcome = runStackAuditWorkflow({
+      ...BASE_DEMO_REQUEST,
+      catalog_mode: 'prototype_demo',
+      quantity_context_by_slug: {
+        'demo-pulse-crm': { confirmed_seats: 4 },
+      },
+    });
+    expect(repeatOutcome.ok).toBe(true);
+    if (repeatOutcome.ok) {
+      expect(JSON.stringify(repeatOutcome.result.audit_result.actions)).toBe(
+        JSON.stringify(actions)
+      );
+    }
 
     // Projects cleanly into client-safe response DTO with zero restricted keys
     const dto = projectClientSafeAuditResponse(outcome.result);
