@@ -9,6 +9,7 @@ import type {
   BudgetConstraints,
   BusinessContext,
   CapabilityCoverageItem,
+  CapabilityCoverageStatus,
   FunctionalOverlapItem,
   OptimizationActionItem,
   OptimizationActionType,
@@ -47,6 +48,10 @@ import {
 // =============================================================================
 // 1. Schemas & Domain Contracts for Phase 4.3 Action Resolution Engine
 // =============================================================================
+
+function isUnverifiedOrUnknownCoverage(status: CapabilityCoverageStatus): boolean {
+  return status === 'unverified' || status === 'unknown';
+}
 
 export const ActionDecisionRuleIdSchema = z.enum([
   'ACT_KEEP_VERIFIED_TOOL',
@@ -1045,9 +1050,9 @@ export function resolveStackActions(input: ActionResolutionInput): ActionResolut
     // Track if this item has explicit unverified/conflicting conditions requiring Investigation
     const hasDuplicateConflict = (item.conflicts?.length ?? 0) > 0;
     const hasIntegrationContradiction = itemIntReport.has_contradictions;
-    const hasUserUnverifiedClaims = itemCovs.some(
+    const hasUnverifiedOrUnknownClaims = itemCovs.some(
       (c) =>
-        c.status === 'unverified' &&
+        isUnverifiedOrUnknownCoverage(c.status) &&
         (c.priority === 'mandatory' || c.priority === 'important')
     );
 
@@ -1130,7 +1135,7 @@ export function resolveStackActions(input: ActionResolutionInput): ActionResolut
     if (
       item.source === 'user_reported' ||
       !isPublishedCleared ||
-      hasUserUnverifiedClaims
+      hasUnverifiedOrUnknownClaims
     ) {
       // Wait: if verified explicit material failure ALSO exists alongside a cleared candidate replacement,
       // check whether user-reported conflict exists first!
@@ -1144,7 +1149,7 @@ export function resolveStackActions(input: ActionResolutionInput): ActionResolut
           `Catalogue reference "${item.product_slug ?? 'none'}" is not cleared under Layer 4 publication governance.`
         );
       }
-      if (hasUserUnverifiedClaims) {
+      if (hasUnverifiedOrUnknownClaims) {
         conflictUnverifiedNotes.push(
           'Mandatory/important capabilities rely on unverified assertions or missing catalogue verification.'
         );
@@ -1595,13 +1600,13 @@ export function resolveStackActions(input: ActionResolutionInput): ActionResolut
     const existingClaimOrOverlapExists = sortedInventory.some(
       (inv) =>
         gap.covering_inventory_ids.includes(inv.id) ||
-        (inv.source === 'user_reported' &&
+(inv.source === 'user_reported' &&
           gap.category &&
           inv.category === gap.category &&
-          gap.status === 'unverified')
+          isUnverifiedOrUnknownCoverage(gap.status))
     );
 
-    if (existingClaimOrOverlapExists && gap.status === 'unverified') {
+    if (existingClaimOrOverlapExists && isUnverifiedOrUnknownCoverage(gap.status)) {
       // Unverified claim in existing stack -> NEVER recommend adding duplicate; resolve to Investigate!
       unresolvedGaps.push({ gap, planLimitations: [] });
       continue;
@@ -1750,7 +1755,7 @@ export function resolveStackActions(input: ActionResolutionInput): ActionResolut
     const reasonText =
       publishedProducts.length === 0
         ? `Capability gap "${gap.capability}" cannot be resolved with a product addition because the approved public catalogue contains 0 Layer 4 cleared products.`
-        : gap.status === 'unverified'
+        : isUnverifiedOrUnknownCoverage(gap.status)
         ? `Existing stack tools in category or user assertions make "${gap.capability}" coverage unverified; confirm current capabilities before adding software.`
         : `No Layer 4 cleared catalogue product with verified evidence passes all constraints and budget limits for capability gap "${gap.capability}".`;
 

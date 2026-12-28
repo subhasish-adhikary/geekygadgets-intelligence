@@ -10,6 +10,7 @@ import type {
 } from '@/types/stack-builder';
 import { runDeterministicAudit } from '../deterministic-audit-engine';
 import { resolveStackActions } from '../action-resolution';
+import { runAuditWithControlledCoverage } from './fixtures/controlled-audit-evidence';
 import { OptimizationActionItemSchema } from '../schemas';
 
 const BASE_CONTEXT: BusinessContext = {
@@ -53,6 +54,7 @@ function setupCatalogueMocks(params: {
         }
       : null;
   });
+  return params.products;
 }
 
 describe('Phase 4.3 Action Resolution Engine', () => {
@@ -64,7 +66,7 @@ describe('Phase 4.3 Action Resolution Engine', () => {
   // Action 1: KEEP
   // ===========================================================================
   it('1. resolves KEEP when existing verified catalogue tool covers requirements cleanly within budget', () => {
-    setupCatalogueMocks({
+    const products = setupCatalogueMocks({
       products: [
         {
           slug: 'synth-crm-core',
@@ -121,7 +123,7 @@ describe('Phase 4.3 Action Resolution Engine', () => {
       budget: BASE_BUDGET,
     };
 
-    const audit = runDeterministicAudit(input);
+    const audit = runAuditWithControlledCoverage(input, products);
     const resolution = resolveStackActions({
       business_context: audit.business_context,
       normalized_inventory: audit.normalized_inventory,
@@ -146,7 +148,7 @@ describe('Phase 4.3 Action Resolution Engine', () => {
   // Action 2: CONFIGURE OR IMPROVE
   // ===========================================================================
   it('2. resolves CONFIGURE for partial setup / same-product tier upgrade within budget', () => {
-    setupCatalogueMocks({
+    const products = setupCatalogueMocks({
       products: [
         {
           slug: 'synth-crm-core',
@@ -225,7 +227,7 @@ describe('Phase 4.3 Action Resolution Engine', () => {
       budget: BASE_BUDGET,
     };
 
-    const audit = runDeterministicAudit(input);
+    const audit = runAuditWithControlledCoverage(input, products);
     const resolution = resolveStackActions({
       business_context: audit.business_context,
       normalized_inventory: audit.normalized_inventory,
@@ -249,7 +251,7 @@ describe('Phase 4.3 Action Resolution Engine', () => {
   // Action 3: CONSOLIDATE (with strict overlap + capability preservation guards)
   // ===========================================================================
   it('3a. resolves CONSOLIDATE when verified functional overlap exists and all capabilities remain covered', () => {
-    setupCatalogueMocks({
+    const products = setupCatalogueMocks({
       products: [
         {
           slug: 'synth-seq-primary',
@@ -338,7 +340,7 @@ describe('Phase 4.3 Action Resolution Engine', () => {
       budget: BASE_BUDGET,
     };
 
-    const audit = runDeterministicAudit(input);
+    const audit = runAuditWithControlledCoverage(input, products);
     const resolution = resolveStackActions({
       business_context: audit.business_context,
       normalized_inventory: audit.normalized_inventory,
@@ -360,7 +362,7 @@ describe('Phase 4.3 Action Resolution Engine', () => {
   });
 
   it('3b. refuses CONSOLIDATE when overlap is unverified/user-reported or unique capabilities would be lost', () => {
-    setupCatalogueMocks({
+    const products = setupCatalogueMocks({
       products: [
         {
           slug: 'synth-enr-a',
@@ -424,7 +426,7 @@ describe('Phase 4.3 Action Resolution Engine', () => {
       budget: BASE_BUDGET,
     };
 
-    const audit = runDeterministicAudit(input);
+    const audit = runAuditWithControlledCoverage(input, products);
     const resolution = resolveStackActions({
       business_context: audit.business_context,
       normalized_inventory: audit.normalized_inventory,
@@ -540,7 +542,7 @@ describe('Phase 4.3 Action Resolution Engine', () => {
   });
 
   it('4b. falls back to INVESTIGATE when material failure exists but NO cleared alternative satisfies constraints', () => {
-    setupCatalogueMocks({
+    const products = setupCatalogueMocks({
       products: [
         {
           slug: 'synth-expensive-crm',
@@ -588,7 +590,7 @@ describe('Phase 4.3 Action Resolution Engine', () => {
       budget: BASE_BUDGET,
     };
 
-    const audit = runDeterministicAudit(input);
+    const audit = runAuditWithControlledCoverage(input, products);
     const resolution = resolveStackActions({
       business_context: audit.business_context,
       normalized_inventory: audit.normalized_inventory,
@@ -672,7 +674,7 @@ describe('Phase 4.3 Action Resolution Engine', () => {
   });
 
   it('5b. refuses ADD when cumulative spend (retained + candidate) would breach budget ceiling', () => {
-    setupCatalogueMocks({
+    const products = setupCatalogueMocks({
       products: [
         {
           slug: 'synth-crm',
@@ -722,7 +724,7 @@ describe('Phase 4.3 Action Resolution Engine', () => {
       budget: BASE_BUDGET,
     };
 
-    const audit = runDeterministicAudit(input);
+    const audit = runAuditWithControlledCoverage(input, products);
     const resolution = resolveStackActions({
       business_context: audit.business_context,
       normalized_inventory: audit.normalized_inventory,
@@ -1102,7 +1104,7 @@ describe('Phase 4.3 Action Resolution Engine', () => {
   });
 
   it('8b. evaluates all upgrade tiers in Rule 4 and selects lowest comparable eligible upgrade plan (ACT_CONFIGURE_PLAN_UPGRADE)', () => {
-    setupCatalogueMocks({
+    const products = setupCatalogueMocks({
       products: [
         {
           slug: 'synth-crm-tiers',
@@ -1191,7 +1193,7 @@ describe('Phase 4.3 Action Resolution Engine', () => {
       budget: BASE_BUDGET,
     };
 
-    const audit = runDeterministicAudit(input);
+    const audit = runAuditWithControlledCoverage(input, products);
     const resolution = resolveStackActions({
       business_context: audit.business_context,
       normalized_inventory: audit.normalized_inventory,
@@ -1298,7 +1300,7 @@ describe('Phase 4.3 Action Resolution Engine', () => {
     vi.restoreAllMocks();
 
     // Subcase 2: Same-product Rule 4 upgrade where only Annual/Quote plans unlock required integration
-    setupCatalogueMocks({
+    const products = setupCatalogueMocks({
       products: [
         {
           slug: 'synth-upgrade-uncomp',
@@ -1387,7 +1389,7 @@ describe('Phase 4.3 Action Resolution Engine', () => {
       budget: BASE_BUDGET,
     };
 
-    const upgradeAudit = runDeterministicAudit(upgradeInput);
+    const upgradeAudit = runAuditWithControlledCoverage(upgradeInput, products);
     const upgradeResolution = resolveStackActions({
       business_context: upgradeAudit.business_context,
       normalized_inventory: upgradeAudit.normalized_inventory,

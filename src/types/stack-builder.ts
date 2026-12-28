@@ -131,7 +131,8 @@ export type CapabilityCoverageStatus =
   | 'covered'
   | 'partially_covered'
   | 'not_covered'
-  | 'unverified';
+  | 'unverified'
+  | 'unknown';
 
 export interface CapabilityCoverageItem {
   requirement_id: string;

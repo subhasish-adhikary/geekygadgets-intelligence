@@ -231,7 +231,7 @@ describe('Phase 4.2 Deterministic Audit Engine', () => {
           priority: 'mandatory',
           source: 'user_defined',
         },
-        // 5. Missing evidence in catalogue -> unverified (absence NOT inferred)
+        // 5. Missing evidence in catalogue -> unknown (absence NOT inferred)
         {
           id: 'req-missing-evidence',
           capability: 'automated generative proposal builder',
@@ -248,7 +248,7 @@ describe('Phase 4.2 Deterministic Audit Engine', () => {
       expect(res.coverage.find((c) => c.requirement_id === 'req-unverified')?.status).toBe('unverified');
       expect(res.coverage.find((c) => c.requirement_id === 'req-partial')?.status).toBe('partially_covered');
       expect(res.coverage.find((c) => c.requirement_id === 'req-absent')?.status).toBe('not_covered');
-      expect(res.coverage.find((c) => c.requirement_id === 'req-missing-evidence')?.status).toBe('unverified');
+      expect(res.coverage.find((c) => c.requirement_id === 'req-missing-evidence')?.status).toBe('unknown');
 
       // Gaps must include partially_covered and not_covered (sorted by priority mandatory before important)
       expect(res.gaps.map((g) => g.requirement_id)).toEqual(['req-absent', 'req-partial']);
@@ -802,8 +802,8 @@ describe('Phase 4.2 Deterministic Audit Engine', () => {
       };
 
       const coverage = evaluateRequirementCoverage(req, inventory);
-      expect(coverage.status).toBe('unverified');
-      expect(coverage.notes).toContain('Verified capability evidence is unavailable in catalogue');
+      expect(coverage.status).toBe('unknown');
+      expect(coverage.notes).toContain('No verified capability evidence is available in catalogue');
     });
   });
 
@@ -991,12 +991,12 @@ describe('Phase 4.2 Deterministic Audit Engine', () => {
         });
 
         const cov = audit.capability_coverage.find((c) => c.requirement_id === 'req-1');
-        expect(cov?.status).toBe('unverified');
+        expect(cov?.status).toBe('unknown');
       });
     });
 
     describe('Finding 2: Missing capability evidence semantics', () => {
-      it('returns unverified when evidence is missing or unavailable', () => {
+      it('returns unknown when evidence is missing or unavailable', () => {
         const item: StackInventoryItem = {
           id: 'tool-1',
           source: 'published_catalogue',
@@ -1016,8 +1016,8 @@ describe('Phase 4.2 Deterministic Audit Engine', () => {
         };
 
         const result = evaluateRequirementCoverage(req, inventory);
-        expect(result.status).toBe('unverified');
-        expect(result.notes).toContain('Verified capability evidence is unavailable in catalogue');
+        expect(result.status).toBe('unknown');
+        expect(result.notes).toContain('No verified capability evidence is available in catalogue');
       });
 
       it('returns not_covered ONLY when reliable evidence explicitly establishes absence', () => {
@@ -1768,8 +1768,8 @@ describe('Phase 4.2 Deterministic Audit Engine', () => {
 
         // 1. Injected capability evidence must NOT make capability covered:
         const cov = audit.capability_coverage.find((c) => c.requirement_id === 'req-ai');
-        expect(cov?.status).toBe('unverified');
-        expect(cov?.notes).toContain('Verified capability evidence is unavailable in catalogue');
+        expect(cov?.status).toBe('unknown');
+        expect(cov?.notes).toContain('No verified capability evidence is available in catalogue');
 
         // 2. Injected scoring must NOT produce fabricated 100% scores:
         const evalItem = audit.candidate_evaluations[0];
@@ -1883,8 +1883,8 @@ describe('Phase 4.2 Deterministic Audit Engine', () => {
         expect(res.notes).toContain('unverified user claim');
       });
 
-      // 4. Missing evidence -> unverified
-      it('4. Missing evidence produces unverified, NOT not_covered', () => {
+      // 4. Missing evidence -> unknown
+      it('4. Missing evidence produces unknown, NOT not_covered', () => {
         const item: StackInventoryItem = {
           id: 'item-1',
           source: 'published_catalogue',
@@ -1904,8 +1904,8 @@ describe('Phase 4.2 Deterministic Audit Engine', () => {
         };
 
         const res = evaluateRequirementCoverage(req, inv);
-        expect(res.status).toBe('unverified');
-        expect(res.notes).toContain('Verified capability evidence is unavailable in catalogue');
+        expect(res.status).toBe('unknown');
+        expect(res.notes).toContain('No verified capability evidence is available in catalogue');
       });
 
       // 5. Explicit verified absence -> not_covered

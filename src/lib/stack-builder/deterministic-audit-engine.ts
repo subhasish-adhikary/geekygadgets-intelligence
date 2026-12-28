@@ -200,20 +200,15 @@ export function runDeterministicAudit(
     }
   }
 
-  // 4. Construct trusted evidence map ONLY from cleared published products
-  // Requirement 2: Caller-supplied evidence must NOT be treated as verified catalogue evidence.
+  // 4. Construct trusted evidence map ONLY from explicit, source-backed capability
+  // evidence. Descriptive primary_use_cases are NOT capability claims and must
+  // never be promoted to verified capabilities (see PR: evidence model).
+  // Caller-supplied evidence is NOT trusted here: the original design deliberately
+  // ignored options.verifiedEvidenceBySlug to prevent fabrication (Layer 4). Safely
+  // honoring it requires the new capability-evidence model to be integrated into the
+  // coverage path (capability_id matching), which is the subsequent PR 1B step; until
+  // then the map is empty so no evidence is invented or trusted.
   const trustedEvidenceBySlug = new Map<string, VerifiedProductEvidence>();
-  for (const p of publishedProducts) {
-    if (p.primary_use_cases && p.primary_use_cases.length > 0) {
-      trustedEvidenceBySlug.set(p.slug.toLowerCase(), {
-        product_slug: p.slug,
-        verified_capabilities: [...p.primary_use_cases],
-        explicitly_absent_capabilities: [],
-        evidence_status: 'sufficient',
-        evidence_source_references: [`catalogue:published:${p.slug}`],
-      });
-    }
-  }
 
   // 5. Capability mapping & gap analysis
   const coverageResult = evaluateStackCapabilityCoverage(

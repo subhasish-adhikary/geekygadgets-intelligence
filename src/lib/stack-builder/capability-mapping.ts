@@ -185,10 +185,12 @@ export function evaluateRequirementCoverage(
     status = 'unverified';
     notes = evidenceNotes.join('; ');
   } else {
-    // Invariant: Missing or unavailable verified evidence must produce 'unverified',
-    // NEVER 'not_covered'. Absence is not inferred from missing records.
-    status = 'unverified';
-    notes = 'Verified capability evidence is unavailable in catalogue; absence is not confirmed.';
+    // Invariant: Missing or unavailable verified evidence must produce 'unknown',
+    // NEVER 'not_covered'. Absence is not inferred from missing records; a
+    // distinct 'unknown' state keeps missing evidence separate from an explicit
+    // absence record and from unverified user-reported claims.
+    status = 'unknown';
+    notes = 'No verified capability evidence is available in catalogue; coverage is unknown and absence is not confirmed.';
   }
 
   return {
