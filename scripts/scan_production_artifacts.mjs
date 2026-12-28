@@ -729,6 +729,32 @@ function isValidServerEvidenceReferencesOccurrence(
     ]);
   }
 
+  // 3b. Webpack-minified RoadmapActionNodeSchema Zod definition.
+  //     Webpack/Terser minify `z.array(z.string())` into
+  //     `<ns>.<arrayMethod>(<ns>.<stringMethod>())` where the zod namespace
+  //     identifier is shared by both property accesses and the method names
+  //     are minified. Recognised structurally — a shared base identifier
+  //     (backreference) wrapping an outer method call whose argument is an
+  //     inner no-argument method call — which is the exact shape of a
+  //     zod array-of-strings schema constructor and is distinct from data
+  //     (array literals, variable references, arrow-function calls such as
+  //     `data.map(x=>x)`, or the passthrough `dedupeSorted(dec.evidence_references)`
+  //     handled by pattern 2). Still gated on the RoadmapActionNode schema
+  //     keys so genuine restricted-data exposure is not accepted.
+  if (
+    /^([a-zA-Z0-9_$]+)\.([a-zA-Z0-9_$]+)\(\s*\1\.([a-zA-Z0-9_$]+)\(\s*\)\s*\)\s*$/.test(
+      rhs
+    )
+  ) {
+    return hasAnyKey(keys, [
+      'decision_rule_id',
+      'affected_tools',
+      'verification_blockers',
+      'pricing_summary',
+      'integration_summary',
+    ]);
+  }
+
   return false;
 }
 
