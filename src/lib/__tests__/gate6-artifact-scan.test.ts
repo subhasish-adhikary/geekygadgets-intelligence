@@ -363,6 +363,75 @@ describe('Security Acceptance Gate 6: Production Artifact Scanner Tests', () => 
     expect(violations).toHaveLength(0);
   });
 
+  it('accepts approved webpack-minified RoadmapActionNodeSchema evidence_references (minified z.array(z.string())) with schema siblings', () => {
+    // Webpack/Terser minify `z.array(z.string())` into a shared-base nested
+    // method call with minified method names (not literally `array`/`string`,
+    // so only the structural pattern 3b can recognise it).
+    writeArtifact(
+      tempScanDir,
+      'server/chunks/minified-roadmap-schema.js',
+      `
+      export const RoadmapActionNodeSchema = z.object({
+        id: z.string(),
+        decision_rule_id: ActionDecisionRuleIdSchema,
+        affected_tools: AffectedToolsPairSchema,
+        verification_blockers: VerificationBlockersSchema,
+        pricing_summary: z.string(),
+        integration_summary: z.string(),
+        explanation: ActionExplanationSchema,
+        evidence_references: ns.YOg(ns.YjP()),
+      });
+      `
+    );
+
+    const violations: ScanViolation[] = scanDirectoryRecursively(tempScanDir);
+    expect(violations).toHaveLength(0);
+  });
+
+  it('accepts approved minified evidence_references when minified identifiers differ (no hardcoded names)', () => {
+    // Proves recognition is structural (shared base + inner no-arg method
+    // call) and does not depend on specific webpack-generated names.
+    writeArtifact(
+      tempScanDir,
+      'server/chunks/minified-roadmap-schema-alt-names.js',
+      `
+      export const RoadmapActionNodeSchema = z.object({
+        id: z.string(),
+        decision_rule_id: ActionDecisionRuleIdSchema,
+        affected_tools: AffectedToolsPairSchema,
+        verification_blockers: VerificationBlockersSchema,
+        pricing_summary: z.string(),
+        integration_summary: z.string(),
+        explanation: ActionExplanationSchema,
+        evidence_references: zzz.Q1(zzz.Q2()),
+      });
+      `
+    );
+
+    const violations: ScanViolation[] = scanDirectoryRecursively(tempScanDir);
+    expect(violations).toHaveLength(0);
+  });
+
+  it('rejects minified evidence_references when the enclosing schema lacks RoadmapActionNode sibling keys', () => {
+    // A generic zod array-of-strings schema (minified or not) must NOT be
+    // authorized just because it looks like the minified schema constructor.
+    // The pattern-3b schema-key gate must still reject it.
+    writeArtifact(
+      tempScanDir,
+      'server/chunks/minified-generic-schema.js',
+      `
+      export const GenericSchema = z.object({
+        id: z.string(),
+        title: z.string(),
+        evidence_references: ns.YOg(ns.YjP()),
+      });
+      `
+    );
+
+    const violations: ScanViolation[] = scanDirectoryRecursively(tempScanDir);
+    expect(violations.some((v) => v.token === '"evidence_references"')).toBe(true);
+  });
+
   it('does not authorize ambiguous server occurrences using only generic z.string() or broad Stack Builder markers', () => {
     // 1. Generic z.object with z.string() lacking exact Stack Builder domain sibling fields
     writeArtifact(
