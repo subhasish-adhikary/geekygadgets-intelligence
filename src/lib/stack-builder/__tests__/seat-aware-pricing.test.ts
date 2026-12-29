@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { evaluateCandidateHardConstraints } from '../hard-constraints';
+import { evaluateCandidateHardConstraints, type CandidateEvaluationInput } from '../hard-constraints';
 import type { BusinessContext, BudgetConstraints, GtmRequirement } from '@/types/stack-builder';
 
 const BASE_BUSINESS_CONTEXT: BusinessContext = {
@@ -25,7 +25,7 @@ const BASE_BUDGET: BudgetConstraints = {
 
 const BASE_REQUIREMENTS: GtmRequirement[] = [];
 
-function baseCandidate(overrides: Record<string, unknown> = {}) {
+function baseCandidate(overrides: Partial<CandidateEvaluationInput> = {}): CandidateEvaluationInput {
   return {
     product_slug: 'synth-tool',
     product_name: 'Synthetic Tool',
@@ -36,7 +36,7 @@ function baseCandidate(overrides: Record<string, unknown> = {}) {
     annual_commitment_required: false,
     licensed_seats_confirmed: 5,
     ...overrides,
-  } as Record<string, unknown>;
+  };
 }
 
 describe('Seat-Aware Pricing - HC_MAX_USERS Hard Constraint', () => {
