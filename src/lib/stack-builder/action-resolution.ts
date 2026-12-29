@@ -4,7 +4,10 @@ import {
   type StackCatalogMode,
   type StackCatalogProvider,
 } from './catalog-provider';
+import { getPublishedCapabilityEvidenceBySlug } from '@/lib/data/catalogue';
 import type { PublicIntegration, PublicPricingPlan, PublicProduct } from '@/types/catalogue';
+import type { CapabilityId } from '@/types/capability';
+import { isCapabilityId } from './capability-taxonomy';
 import type {
   BudgetConstraints,
   BusinessContext,
@@ -19,7 +22,6 @@ import type {
 } from '@/types/stack-builder';
 import type { CandidateAuditResult } from './deterministic-audit-engine';
 import {
-  normalizeCapabilityToken,
   type NormalizedInventoryItem,
 } from './inventory-normalization';
 import {
@@ -175,21 +177,6 @@ export function getBudgetMultiplier(flexibility: BudgetConstraints['budget_flexi
     default:
       return 1.0;
   }
-}
-
-export function capabilityMatchesProduct(reqCapability: string, productCapabilities: readonly string[]): boolean {
-  const reqNorm = normalizeCapabilityToken(reqCapability);
-  if (!reqNorm || productCapabilities.length === 0) return false;
-  const reqWords = reqNorm.split(' ').filter((w) => w.length > 2);
-
-  return productCapabilities.some((cap) => {
-    const capNorm = normalizeCapabilityToken(cap);
-    if (!capNorm) return false;
-    if (reqNorm === capNorm || capNorm.includes(reqNorm) || reqNorm.includes(capNorm)) {
-      return true;
-    }
-    return reqWords.length > 0 && reqWords.every((w) => capNorm.includes(w));
-  });
 }
 
 export function isWithinSingleBudgetCeiling(
@@ -726,13 +713,34 @@ function findDefensibleAlternativeCandidate(
     if (evalRes.hard_constraints.has_failure) continue;
     if (scoreRes.status !== 'evaluated') continue;
 
-    // Verify Layer 4 published capabilities cover all target required capabilities
-    const verifiedCaps = pubProduct.primary_use_cases ?? [];
-    if (verifiedCaps.length === 0) continue;
+    // Resolve capability names to canonical capability IDs from target requirements
+    const reqIdByCap = new Map<string, CapabilityId>();
+    for (const r of targetReqs) {
+      if (r.capability_id && !reqIdByCap.has(r.capability)) {
+        reqIdByCap.set(r.capability, r.capability_id);
+      }
+    }
+    const requiredCapabilityIds = requiredCapabilities
+      .map((cap) => {
+        // If the capability is already a canonical capability_id, use it directly
+        if (isCapabilityId(cap)) return cap;
+        // Otherwise resolve from targetReqs
+        return reqIdByCap.get(cap);
+      })
+      .filter((id): id is CapabilityId => Boolean(id));
 
-    const coversAll = requiredCapabilities.every((reqCap) =>
-      capabilityMatchesProduct(reqCap, verifiedCaps)
-    );
+    // Verify Layer 4 published capability evidence covers all target required capabilities
+    // by canonical capability_id equality. No fuzzy text matching on primary_use_cases.
+    const pubEvidence = getPublishedCapabilityEvidenceBySlug(pubProduct.slug);
+    if (!pubEvidence || pubEvidence.claims.length === 0) continue;
+
+    const coversAll =
+      requiredCapabilityIds.length > 0 &&
+      requiredCapabilityIds.every((capId) =>
+        pubEvidence.claims.some(
+          (c) => c.capability_id === capId && c.verification_status !== 'unverified'
+        )
+      );
     if (!coversAll) continue;
 
     const pubPlans = catalogProvider.getPublishedPricingPlans(pubProduct.slug);
@@ -940,18 +948,21 @@ export function resolveStackActions(input: ActionResolutionInput): ActionResolut
     if (consolidationDirectives.has(redundant.id)) continue;
 
     // Capability preservation check: every mandatory/important capability tied to `redundant`
-    // MUST be verifiably covered by `survivor` (via survivor's verified primary_use_cases)
+    // MUST be verifiably covered by `survivor` via canonical capability_id evidence claims.
     const redundantCovs = (coverageByItemId.get(redundant.id) ?? []).filter(
       (c) => c.priority === 'mandatory' || c.priority === 'important'
     );
     const survivorProduct = trustedProductsBySlug.get(survivor.product_slug!.toLowerCase());
-    const survivorCaps = survivorProduct?.primary_use_cases ?? [];
+    const survivorEvidence = survivorProduct ? getPublishedCapabilityEvidenceBySlug(survivorProduct.slug) : null;
 
-    const allRequiredPreserved = redundantCovs.every(
-      (cov) =>
-        (cov.status === 'covered' || cov.status === 'partially_covered') &&
-        capabilityMatchesProduct(cov.capability, survivorCaps)
-    );
+    const allRequiredPreserved = redundantCovs.every((cov) => {
+      if (cov.status !== 'covered') return false;
+      if (!cov.capability_id) return false;
+      if (!survivorEvidence) return false;
+      return survivorEvidence.claims.some(
+        (c) => c.capability_id === cov.capability_id && c.verification_status !== 'unverified'
+      );
+    });
 
     if (!allRequiredPreserved) continue;
 
@@ -1224,10 +1235,10 @@ export function resolveStackActions(input: ActionResolutionInput): ActionResolut
       }
 
       const requiredForReplacement = Array.from(
-        new Set([
-          ...itemCovs
-            .filter((c) => c.priority === 'mandatory' || c.priority === 'important')
-            .map((c) => c.capability),
+       new Set([
+           ...itemCovs
+             .filter((c) => c.priority === 'mandatory' || c.priority === 'important')
+             .map((c) => c.capability_id ?? c.capability),
           ...categoryAbsentMandatoryCovs.map((c) => c.capability),
         ])
       );
@@ -1619,8 +1630,15 @@ export function resolveStackActions(input: ActionResolutionInput): ActionResolut
     // Try selecting from already-added candidates in this audit run first (multi-role consolidation)
     let matchedAlreadyAdded: EvaluatedAlternativeCandidate | null = null;
     for (const addedEntry of gapRequirementsCoveredByAdds.values()) {
-      const caps = addedEntry.candidate.product.primary_use_cases ?? [];
-      if (capabilityMatchesProduct(gap.capability, caps)) {
+      const addedEvidence = getPublishedCapabilityEvidenceBySlug(addedEntry.candidate.product.slug);
+      const gapCapId = gap.capability_id ?? null;
+      if (
+        gapCapId &&
+        addedEvidence &&
+        addedEvidence.claims.some(
+          (c) => c.capability_id === gapCapId && c.verification_status !== 'unverified'
+        )
+      ) {
         // Also verify integrations for this gap requirement
         const extraInt = evaluateIntegrationCompatibility({
           source_tool_name: addedEntry.candidate.product.name,
@@ -1647,7 +1665,7 @@ export function resolveStackActions(input: ActionResolutionInput): ActionResolut
     // Search Layer 4 cleared candidate pool for substantiated capability gap evaluating all plans
     const gapFallbackLimitations: string[] = [];
     const candidate = findDefensibleAlternativeCandidate(
-      [gap.capability],
+      [gap.capability_id ?? gap.capability],
       targetReqs,
       retainedToolSlugs,
       trustedProductsBySlug,

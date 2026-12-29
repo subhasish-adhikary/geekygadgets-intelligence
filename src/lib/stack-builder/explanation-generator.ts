@@ -5,6 +5,7 @@ import {
   type StackCatalogProvider,
 } from './catalog-provider';
 import type { PublicPricingPlan, PublicProduct } from '@/types/catalogue';
+import type { CapabilityId } from '@/types/capability';
 import type {
   BudgetConstraints,
   CapabilityCoverageItem,
@@ -18,9 +19,9 @@ import type {
 } from './action-resolution';
 import {
   ActionDecisionRuleIdSchema,
-  capabilityMatchesProduct,
   evaluateAllPlansForProduct,
 } from './action-resolution';
+import { getPublishedCapabilityEvidenceBySlug } from '@/lib/data/catalogue';
 import type {
   CandidateAuditResult,
   DeterministicAuditOutput,
@@ -641,6 +642,12 @@ function collectRejectedAlternatives(params: {
     ruleId === 'ACT_CONFIGURE_PLAN_UPGRADE';
 
   const reqById = new Map(requirements.map((r) => [r.id, r]));
+  const reqIdByCap = new Map<string, CapabilityId>();
+  for (const r of requirements) {
+    if (r.capability_id && !reqIdByCap.has(r.capability)) {
+      reqIdByCap.set(r.capability, r.capability_id);
+    }
+  }
   const affectedReqs = affectedReqIds
     .map((id) => reqById.get(id))
     .filter((r): r is ExtendedIntegrationRequirement => Boolean(r));
@@ -789,9 +796,17 @@ function collectRejectedAlternatives(params: {
 
       if (!prod) continue;
 
+      const prodEvidence = getPublishedCapabilityEvidenceBySlug(prod.slug);
       const matchesCap =
         affectedCaps.length > 0 &&
-        affectedCaps.some((cap) => capabilityMatchesProduct(cap, prod.primary_use_cases ?? []));
+        affectedCaps.some((cap) => {
+          if (!prodEvidence) return false;
+          const capId = reqIdByCap.get(cap);
+          if (!capId) return false;
+          return prodEvidence.claims.some(
+            (c) => c.capability_id === capId && c.verification_status !== 'unverified'
+          );
+        });
       const sameCategory = affectedCategories.has(prod.category);
 
       if (!matchesCap && !sameCategory) continue;
@@ -824,11 +839,23 @@ function collectRejectedAlternatives(params: {
 
       const coversAllCaps =
         affectedCaps.length === 0 ||
-        affectedCaps.every((cap) => capabilityMatchesProduct(cap, prod.primary_use_cases ?? []));
+        affectedCaps.every((cap) => {
+          if (!prodEvidence) return false;
+          const capId = reqIdByCap.get(cap);
+          if (!capId) return false;
+          return prodEvidence.claims.some(
+            (c) => c.capability_id === capId && c.verification_status !== 'unverified'
+          );
+        });
       if (!coversAllCaps) {
-        const missingCaps = affectedCaps.filter(
-          (cap) => !capabilityMatchesProduct(cap, prod.primary_use_cases ?? [])
-        );
+        const missingCaps = affectedCaps.filter((cap) => {
+          if (!prodEvidence) return true;
+          const capId = reqIdByCap.get(cap);
+          if (!capId) return true;
+          return !prodEvidence.claims.some(
+            (c) => c.capability_id === capId && c.verification_status !== 'unverified'
+          );
+        });
         addRejection({
           candidate_slug: prod.slug,
           candidate_name: prod.name,

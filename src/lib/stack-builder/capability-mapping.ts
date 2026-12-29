@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import type { CapabilityId } from '@/types/capability';
 import type {
   GtmRequirement,
   CapabilityCoverageItem,
@@ -6,17 +6,13 @@ import type {
   RequirementPriority,
 } from '@/types/stack-builder';
 import type { NormalizedInventoryItem } from './inventory-normalization';
-import { normalizeCapabilityToken } from './inventory-normalization';
+import type { ProductCapabilityClaim } from './capability-evidence';
 
-export const VerifiedProductEvidenceSchema = z.object({
-  product_slug: z.string().min(1, 'product_slug is required in verified evidence'),
-  verified_capabilities: z.array(z.string()).default([]),
-  explicitly_absent_capabilities: z.array(z.string()).default([]),
-  evidence_status: z.enum(['sufficient', 'partial', 'insufficient']).default('sufficient'),
-  evidence_source_references: z.array(z.string()).default([]),
-});
-
-export type VerifiedProductEvidence = z.infer<typeof VerifiedProductEvidenceSchema>;
+export interface VerifiedProductEvidence {
+  product_slug: string;
+  claims: readonly ProductCapabilityClaim[];
+  explicitly_absent: readonly CapabilityId[];
+}
 
 export interface CapabilityMappingOptions {
   verifiedEvidenceBySlug?: Map<string, VerifiedProductEvidence>;
@@ -32,9 +28,6 @@ export interface CapabilityCoverageEvaluationResult {
   unverified_count: number;
 }
 
-/**
- * Priority ordering for sorting: mandatory (1) > important (2) > optional (3)
- */
 function getPrioritySortOrder(priority: RequirementPriority): number {
   switch (priority) {
     case 'mandatory':
@@ -49,146 +42,86 @@ function getPrioritySortOrder(priority: RequirementPriority): number {
 }
 
 /**
- * Checks if a capability string matches or is semantically encompassed by a target capability token.
- * Deterministic token match: exact match, or word-boundary token containment.
- */
-function isCapabilityMatch(reqToken: string, candidateToken: string): boolean {
-  if (!reqToken || !candidateToken) return false;
-  if (reqToken === candidateToken) return true;
-
-  const reqWords = reqToken.split(' ').filter((w) => w.length > 2);
-  if (reqWords.length === 0) return false;
-
-  return reqWords.every((word) => candidateToken.includes(word));
-}
-
-/**
  * Evaluates a single GtmRequirement against the normalized inventory and available verified evidence.
- * 
+ *
  * Strict boundary rules:
- * 1. Missing or unavailable evidence must produce 'unverified'.
- * 2. 'not_covered' is permitted ONLY when reliable evidence explicitly establishes absence.
- * 3. User-reported claims produce 'unverified', never verified 'covered'.
- * 4. Product names or categories NEVER infer capability presence or absence.
+ * 1. Matching is by canonical capability_id equality only. No fuzzy text matching,
+ *    no inference from primary_use_cases or descriptions.
+ * 2. Missing or unavailable evidence must produce 'unknown'.
+ * 3. 'not_covered' is permitted ONLY when reliable evidence explicitly establishes absence.
+ * 4. Vendor-claimed capabilities produce 'covered' but are never independently_verified.
+ * 5. User-reported claims produce no verified coverage; they remain outside catalogue evidence.
  */
 export function evaluateRequirementCoverage(
   requirement: GtmRequirement,
   inventory: readonly NormalizedInventoryItem[],
   options?: CapabilityMappingOptions
 ): CapabilityCoverageItem {
-  const reqToken = normalizeCapabilityToken(requirement.capability);
+  const reqCapabilityId = requirement.capability_id ?? null;
   const coveringInventoryIds: string[] = [];
   const evidenceNotes: string[] = [];
 
-  let hasSufficientVerifiedMatch = false;
-  let hasPartialVerifiedMatch = false;
-  let hasUserReportedMatch = false;
-  let hasExplicitAbsence = false;
+  let hasCovered = false;
+  let hasNotCovered = false;
+  let hasUnverified = false;
 
   for (const item of inventory) {
-    // 1. Check verified catalogue evidence if item references a published catalogue product
-    if (item.source === 'published_catalogue' && item.product_slug) {
-      const verifiedEvidence = options?.verifiedEvidenceBySlug?.get(item.product_slug.toLowerCase());
-      if (verifiedEvidence && verifiedEvidence.evidence_status !== 'insufficient') {
-        const verifiedMatches = verifiedEvidence.verified_capabilities.filter((cap) =>
-          isCapabilityMatch(reqToken, normalizeCapabilityToken(cap))
-        );
+    if (item.source === 'published_catalogue' && item.product_slug && reqCapabilityId) {
+      const evidence = options?.verifiedEvidenceBySlug?.get(item.product_slug.toLowerCase());
+      if (!evidence) continue;
 
-        if (verifiedMatches.length > 0) {
-          coveringInventoryIds.push(item.id);
-          if (verifiedEvidence.evidence_status === 'sufficient') {
-            hasSufficientVerifiedMatch = true;
+      const claim = evidence.claims.find((c) => c.capability_id === reqCapabilityId);
+      const isExplicitlyAbsent = evidence.explicitly_absent.includes(reqCapabilityId);
+
+      if (claim) {
+        coveringInventoryIds.push(item.id);
+        switch (claim.verification_status) {
+          case 'independently_verified':
+            hasCovered = true;
             evidenceNotes.push(
-              `Verified in catalogue (sufficient evidence) for ${item.product_name} (${item.product_slug}): ${verifiedMatches.join(', ')}`
+              `Independently verified capability ${reqCapabilityId} for ${item.product_name} (${item.product_slug}) [source: ${claim.source_reference}]`
             );
-          } else if (verifiedEvidence.evidence_status === 'partial') {
-            // Requirement 3: evidence_status: partial must NOT automatically establish fully covered status
-            hasPartialVerifiedMatch = true;
+            break;
+          case 'vendor_claimed':
+            hasCovered = true;
             evidenceNotes.push(
-              `Verified in catalogue (partial evidence only) for ${item.product_name} (${item.product_slug}): ${verifiedMatches.join(', ')}`
+              `Vendor-claimed capability ${reqCapabilityId} for ${item.product_name} (${item.product_slug}) [source: ${claim.source_reference}]`
             );
-          }
-          continue;
+            break;
+          case 'unverified':
+            hasUnverified = true;
+            evidenceNotes.push(
+              `Unverified capability claim ${reqCapabilityId} for ${item.product_name} (${item.product_slug}) [source: ${claim.source_reference}]`
+            );
+            break;
         }
-
-        // Check if verified evidence has a partial keyword match in verified capabilities
-        const reqWords = reqToken.split(' ').filter((w) => w.length > 3);
-        const partialVerifiedMatch = verifiedEvidence.verified_capabilities.some((cap) => {
-          const capNorm = normalizeCapabilityToken(cap);
-          return reqWords.some((word) => capNorm.includes(word));
-        });
-
-        if (partialVerifiedMatch) {
-          hasPartialVerifiedMatch = true;
-          coveringInventoryIds.push(item.id);
-          evidenceNotes.push(
-            `Verified in catalogue (partial capability match) for ${item.product_name} (${item.product_slug})`
-          );
-          continue;
-        }
-
-        // Check if verified evidence explicitly confirms absence
-        const absentMatches = verifiedEvidence.explicitly_absent_capabilities.filter((cap) =>
-          isCapabilityMatch(reqToken, normalizeCapabilityToken(cap))
-        );
-        if (absentMatches.length > 0) {
-          hasExplicitAbsence = true;
-          evidenceNotes.push(
-            `Catalogue verified explicit absence for ${item.product_name} (${item.product_slug}): ${absentMatches.join(', ')} confirmed not supported`
-          );
-        }
+        continue;
       }
-    }
 
-    // 2. Check user-reported capabilities
-    // Governance rule: User-reported assertions are unverified claims and must remain explicitly unverified.
-    // Requirement 3: A partial keyword match based only on user-reported capabilities must NOT produce partially_covered.
-    const userMatches = item.user_reported_capabilities_normalized.filter((cap) =>
-      isCapabilityMatch(reqToken, cap)
-    );
-
-    const reqWords = reqToken.split(' ').filter((w) => w.length > 3);
-    const partialUserMatch = item.user_reported_capabilities_normalized.some((cap) =>
-      reqWords.some((word) => cap.includes(word))
-    );
-
-    if (userMatches.length > 0 || partialUserMatch) {
-      hasUserReportedMatch = true;
-      coveringInventoryIds.push(item.id);
-      const matchedTokens = userMatches.length > 0 ? userMatches.join(', ') : 'partial keyword claim';
-      evidenceNotes.push(
-        `Claimed by user for ${item.product_name} (unverified user claim): ${matchedTokens}`
-      );
-      continue;
+      if (isExplicitlyAbsent) {
+        hasNotCovered = true;
+        evidenceNotes.push(
+          `Explicitly absent capability ${reqCapabilityId} for ${item.product_name} (${item.product_slug})`
+        );
+      }
     }
   }
 
-  // Deduplicate and deterministically sort covering IDs
   const uniqueCoveringIds = Array.from(new Set(coveringInventoryIds)).sort();
 
-  // Determine coverage status according to strict evidence boundaries:
   let status: CapabilityCoverageStatus;
   let notes: string;
 
-  if (hasSufficientVerifiedMatch) {
+  if (hasCovered) {
     status = 'covered';
     notes = evidenceNotes.join('; ');
-  } else if (hasPartialVerifiedMatch) {
-    status = 'partially_covered';
-    notes = evidenceNotes.join('; ');
-  } else if (hasExplicitAbsence) {
-    // Only permitted when reliable evidence explicitly establishes absence
+  } else if (hasNotCovered) {
     status = 'not_covered';
     notes = evidenceNotes.join('; ');
-  } else if (hasUserReportedMatch) {
-    // User claims (exact or partial keyword) without verified catalogue backing remain unverified
+  } else if (hasUnverified) {
     status = 'unverified';
     notes = evidenceNotes.join('; ');
   } else {
-    // Invariant: Missing or unavailable verified evidence must produce 'unknown',
-    // NEVER 'not_covered'. Absence is not inferred from missing records; a
-    // distinct 'unknown' state keeps missing evidence separate from an explicit
-    // absence record and from unverified user-reported claims.
     status = 'unknown';
     notes = 'No verified capability evidence is available in catalogue; coverage is unknown and absence is not confirmed.';
   }
@@ -196,6 +129,7 @@ export function evaluateRequirementCoverage(
   return {
     requirement_id: requirement.id,
     capability: requirement.capability,
+    capability_id: requirement.capability_id ?? null,
     category: requirement.category ?? null,
     priority: requirement.priority,
     status,
@@ -204,10 +138,6 @@ export function evaluateRequirementCoverage(
   };
 }
 
-/**
- * Evaluates capability coverage across all requirements in deterministic priority order.
- * Identifies explicit capability gaps (not_covered or partially_covered).
- */
 export function evaluateStackCapabilityCoverage(
   requirements: readonly GtmRequirement[],
   inventory: readonly NormalizedInventoryItem[],
@@ -225,7 +155,6 @@ export function evaluateStackCapabilityCoverage(
     };
   }
 
-  // Sort requirements deterministically: priority order, then requirement ID ascending
   const sortedReqs = [...requirements].sort((a, b) => {
     const pA = getPrioritySortOrder(a.priority);
     const pB = getPrioritySortOrder(b.priority);

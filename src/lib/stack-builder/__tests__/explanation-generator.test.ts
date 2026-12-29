@@ -7,6 +7,8 @@ import type {
   StackAuditInput,
 } from '@/types/stack-builder';
 import { runDeterministicAudit } from '../deterministic-audit-engine';
+import type { ProductCapabilityEvidence } from '../capability-evidence';
+import type { CapabilityId } from '@/types/capability';
 import { resolveStackActions } from '../action-resolution';
 import { runAuditWithControlledCoverage } from './fixtures/controlled-audit-evidence';
 import {
@@ -16,6 +18,28 @@ import {
 } from '../explanation-generator';
 import type { ExtendedIntegrationRequirement } from '../integration-compatibility';
 import { evaluateInventoryItemPricing } from '../pricing-engine';
+
+const USE_CASE_TO_CAPABILITY_ID: Record<string, CapabilityId> = {
+  'Pipeline management': 'crm.pipeline',
+  'Cloud calling': 'sales.outbound',
+  'Revenue attribution': 'analytics.attribution',
+  'Funnel analytics': 'analytics.funnel_analysis',
+  'Webhook CRM sync': 'integration.webhook',
+  'Attribution modeling': 'analytics.attribution',
+};
+
+function useCasesToEvidence(product: PublicProduct): ProductCapabilityEvidence {
+  const claims = (product.primary_use_cases ?? [])
+    .map((uc) => USE_CASE_TO_CAPABILITY_ID[uc])
+    .filter((id): id is CapabilityId => id !== undefined)
+    .map((id) => ({
+      capability_id: id,
+      source_reference: 'test-fixtures',
+      verification_status: 'independently_verified' as const,
+      last_verified_date: '2026-12-28',
+    }));
+  return { product_slug: product.slug, claims, explicitly_absent: [] };
+}
 
 const BASE_CONTEXT: BusinessContext = {
   business_model: 'b2b_saas',
@@ -57,6 +81,13 @@ function setupCatalogueMocks(params: {
           gst_invoice_status: 'confirmed',
         }
       : null;
+  });
+  vi.spyOn(catalogue, 'getPublishedCapabilityEvidence').mockImplementation(() =>
+    params.products.map(useCasesToEvidence)
+  );
+  vi.spyOn(catalogue, 'getPublishedCapabilityEvidenceBySlug').mockImplementation((slug) => {
+    const product = params.products.find((p) => p.slug.toLowerCase() === slug.toLowerCase());
+    return product ? useCasesToEvidence(product) : null;
   });
   return params.products;
 }
@@ -129,6 +160,7 @@ describe('Phase 4.4 Deterministic Explanation Generator', () => {
         {
           id: 'req-pipe',
           capability: 'Pipeline management',
+          capability_id: 'crm.pipeline',
           category: 'CRM and Revenue Operations',
           priority: 'mandatory',
           source: 'user_defined',
@@ -136,6 +168,7 @@ describe('Phase 4.4 Deterministic Explanation Generator', () => {
         {
           id: 'req-dial',
           capability: 'Cloud calling',
+          capability_id: 'sales.outbound',
           category: 'Sales Engagement and Outbound',
           priority: 'mandatory',
           source: 'user_defined',
@@ -164,7 +197,7 @@ describe('Phase 4.4 Deterministic Explanation Generator', () => {
     });
 
     expect(EXPLANATION_GENERATOR_VERSION).toContain('phase4.4');
-    expect(explanations.size).toBe(2);
+    expect(explanations.size).toBe(3);
 
     const keepExpl = explanations.get('act-keep-inv-verified')!;
     expect(() => ActionExplanationSchema.parse(keepExpl)).not.toThrow();
@@ -194,6 +227,7 @@ describe('Phase 4.4 Deterministic Explanation Generator', () => {
         {
           id: 'req-attr',
           capability: 'Revenue attribution',
+          capability_id: 'analytics.attribution',
           category: 'Analytics and Attribution',
           priority: 'mandatory',
           source: 'user_defined',
@@ -313,6 +347,7 @@ describe('Phase 4.4 Deterministic Explanation Generator', () => {
         {
           id: 'req-pipe',
           capability: 'Pipeline management',
+          capability_id: 'crm.pipeline',
           category: 'CRM and Revenue Operations',
           priority: 'mandatory',
           source: 'user_defined',
@@ -320,6 +355,7 @@ describe('Phase 4.4 Deterministic Explanation Generator', () => {
         {
           id: 'req-bi',
           capability: 'Funnel analytics',
+          capability_id: 'analytics.funnel_analysis',
           category: 'Analytics and Attribution',
           priority: 'important',
           source: 'user_defined',
@@ -559,6 +595,7 @@ describe('Phase 4.4 Deterministic Explanation Generator', () => {
       {
         id: 'req-crm-sync',
         capability: 'Webhook CRM sync',
+        capability_id: 'integration.webhook',
         category: 'CRM and Revenue Operations',
         priority: 'mandatory',
         source: 'user_defined',
@@ -572,6 +609,7 @@ describe('Phase 4.4 Deterministic Explanation Generator', () => {
       {
         id: 'req-attr',
         capability: 'Attribution modeling',
+        capability_id: 'analytics.attribution',
         category: 'Analytics and Attribution',
         priority: 'mandatory',
         source: 'user_defined',
@@ -735,11 +773,12 @@ describe('Phase 4.4 Deterministic Explanation Generator', () => {
 
     const tightBudget: BudgetConstraints = { ...BASE_BUDGET, max_recurring_budget: 500 };
     const reqs: ExtendedIntegrationRequirement[] = [
-      { id: 'req-crm', capability: 'Pipeline management', category: 'CRM and Revenue Operations', priority: 'mandatory', source: 'user_defined' },
-      { id: 'req-attr', capability: 'Attribution modeling', category: 'Analytics and Attribution', priority: 'important', source: 'user_defined' },
+      { id: 'req-crm', capability: 'Pipeline management', capability_id: 'crm.pipeline', category: 'CRM and Revenue Operations', priority: 'mandatory', source: 'user_defined' },
+      { id: 'req-attr', capability: 'Attribution modeling', capability_id: 'analytics.attribution', category: 'Analytics and Attribution', priority: 'important', source: 'user_defined' },
       {
         id: 'req-bi',
         capability: 'Funnel analytics',
+        capability_id: 'analytics.funnel_analysis',
         category: 'Analytics and Attribution',
         priority: 'mandatory',
         source: 'user_defined',
