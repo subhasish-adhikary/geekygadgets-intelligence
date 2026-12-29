@@ -234,6 +234,8 @@ export interface SuitabilityScoreResult {
   india_fit_score: number | null;
   weighted_total: number | null;
   evidence_completeness: EvidenceCompletenessItem[];
+  sufficient_evidence_areas: number;
+  evidence_coverage_label: string;
   status: 'evaluated' | 'requires_verification' | 'ineligible';
 }
 

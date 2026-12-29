@@ -250,6 +250,8 @@ export const SuitabilityScoreResultSchema = z.object({
   india_fit_score: z.number().min(0).max(100).nullable(),
   weighted_total: z.number().min(0).max(100).nullable(),
   evidence_completeness: z.array(EvidenceCompletenessItemSchema),
+  sufficient_evidence_areas: z.number().int().min(0).max(5),
+  evidence_coverage_label: z.string().min(1),
   status: z.enum(['evaluated', 'requires_verification', 'ineligible']),
 });
 
