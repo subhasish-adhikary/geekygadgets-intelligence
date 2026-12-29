@@ -349,4 +349,5 @@ export interface StackAuditInput {
   existing_stack: StackInventoryItem[];
   requirements: GtmRequirement[];
   budget: BudgetConstraints;
+  required_seats?: number | null;
 }

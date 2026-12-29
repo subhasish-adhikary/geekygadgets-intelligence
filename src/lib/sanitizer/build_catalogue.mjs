@@ -270,6 +270,9 @@ export function buildCatalogueDataset(options = {}) {
     if (isFieldApproved('pricing_plan', rawPlan.pricing_id, rawPlan.plan_name, 'minimum_seats') && rawPlan.minimum_seats !== null && rawPlan.minimum_seats !== undefined) {
       plan.minimum_seats = rawPlan.minimum_seats;
     }
+    if (isFieldApproved('pricing_plan', rawPlan.pricing_id, rawPlan.plan_name, 'max_users') && rawPlan.max_users !== null && rawPlan.max_users !== undefined) {
+      plan.max_users = rawPlan.max_users;
+    }
     if (isFieldApproved('pricing_plan', rawPlan.pricing_id, rawPlan.plan_name, 'usage_limits') && rawPlan.usage_limits) {
       plan.usage_limits = rawPlan.usage_limits;
     }
@@ -480,6 +483,9 @@ export function buildCatalogueDataset(options = {}) {
         if (rawPlan.billing_basis) plan.billing_basis = rawPlan.billing_basis;
         if (rawPlan.minimum_seats !== null && rawPlan.minimum_seats !== undefined) {
           plan.minimum_seats = rawPlan.minimum_seats;
+        }
+        if (rawPlan.max_users !== null && rawPlan.max_users !== undefined) {
+          plan.max_users = rawPlan.max_users;
         }
         if (rawPlan.usage_limits) plan.usage_limits = rawPlan.usage_limits;
         if (rawPlan.annual_commitment !== null && rawPlan.annual_commitment !== undefined) {

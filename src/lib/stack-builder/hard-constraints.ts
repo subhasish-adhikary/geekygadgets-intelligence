@@ -22,6 +22,7 @@ export const PricingPlanSummarySchema = z.object({
   billing_interval: z.string().nullish(),
   billing_basis: z.string().nullish(),
   minimum_seats: z.number().int().min(1).nullish(),
+  max_users: z.number().int().min(1).nullish(),
   usage_limits: z.string().nullish(),
   annual_commitment: z.boolean().nullish(),
   tax_treatment: z.string().nullish(),
@@ -43,6 +44,7 @@ export const CandidateEvaluationDataSchema = z.object({
   billing_interval: z.string().nullish(),
   billing_basis: z.string().nullish(),
   minimum_seats: z.number().int().min(1).nullish(),
+  max_users: z.number().int().min(1).nullish(),
   usage_limits: z.string().nullish(),
   annual_commitment: z.boolean().nullish(),
   annual_commitment_required: z.boolean().nullish(),
@@ -75,6 +77,7 @@ export interface HardConstraintEvaluationParams {
   business_context: BusinessContext;
   budget: BudgetConstraints;
   requirements: readonly GtmRequirement[];
+  required_seats?: number | null;
 }
 
 export interface HardConstraintSummary {
@@ -229,7 +232,38 @@ export function evaluateCandidateHardConstraints(
   });
 
   // ===========================================================================
-  // 2. Commitment Constraint (HC_COMMITMENT_TOLERANCE)
+  // 2. Max Users Constraint (HC_MAX_USERS)
+  // ===========================================================================
+  let maxUsersOutcome: HardConstraintOutcome;
+  let maxUsersRationale: string;
+
+  const requiredSeats = params.required_seats ?? null;
+  const candidateMaxUsers = candidate.max_users ?? null;
+
+  if (requiredSeats === null || requiredSeats === undefined) {
+    maxUsersOutcome = 'not_applicable';
+    maxUsersRationale = 'No required seat count provided; max_users constraint not applicable.';
+  } else if (candidateMaxUsers === null || candidateMaxUsers === undefined) {
+    maxUsersOutcome = 'requires_verification';
+    maxUsersRationale = `${candidate.product_name} does not publish a maximum user limit; cannot verify it supports ${requiredSeats} required seats. Requires commercial verification.`;
+  } else if (candidateMaxUsers < requiredSeats) {
+    maxUsersOutcome = 'fail';
+    maxUsersRationale = `${candidate.product_name} maximum user limit (${candidateMaxUsers}) is below required seat count (${requiredSeats}); candidate cannot satisfy seat requirement.`;
+  } else {
+    maxUsersOutcome = 'pass';
+    maxUsersRationale = `${candidate.product_name} maximum user limit (${candidateMaxUsers}) satisfies required seat count (${requiredSeats}).`;
+  }
+
+  results.push({
+    constraint_id: 'HC_MAX_USERS',
+    constraint_name: 'Maximum User Limit Compliance',
+    outcome: maxUsersOutcome,
+    rationale: maxUsersRationale,
+    candidate_product_slug: candidate.product_slug,
+  });
+
+  // ===========================================================================
+  // 3. Commitment Constraint (HC_COMMITMENT_TOLERANCE)
   // ===========================================================================
   let commitmentOutcome: HardConstraintOutcome;
   let commitmentRationale: string;
@@ -267,7 +301,7 @@ export function evaluateCandidateHardConstraints(
   });
 
   // ===========================================================================
-  // 3. Mandatory Integration Constraint (HC_MANDATORY_INTEGRATIONS)
+  // 4. Mandatory Integration Constraint (HC_MANDATORY_INTEGRATIONS)
   // ===========================================================================
   const mandatoryIntegrationReqs = requirements.filter(
     (req) => req.priority === 'mandatory' && req.required_integration

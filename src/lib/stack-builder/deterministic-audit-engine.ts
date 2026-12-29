@@ -261,6 +261,7 @@ export function runDeterministicAudit(
       let billing_interval: string | null = null;
       let billing_basis: string | null = null;
       let minimum_seats: number | null = null;
+      let max_users: number | null = null;
       let usage_limits: string | null = null;
       let annual_commitment: boolean | null = null;
       let annual_commitment_required: boolean | null = null;
@@ -276,6 +277,7 @@ export function runDeterministicAudit(
         billing_interval: p.billing_interval ?? null,
         billing_basis: p.billing_basis ?? null,
         minimum_seats: p.minimum_seats ?? null,
+        max_users: p.max_users ?? null,
         usage_limits: p.usage_limits ?? null,
         annual_commitment: p.annual_commitment ?? null,
         tax_treatment: p.tax_treatment ?? null,
@@ -294,6 +296,7 @@ export function runDeterministicAudit(
         billing_interval = plan.billing_interval ?? null;
         billing_basis = plan.billing_basis ?? null;
         minimum_seats = plan.minimum_seats ?? null;
+        max_users = plan.max_users ?? null;
         usage_limits = plan.usage_limits ?? null;
         annual_commitment = plan.annual_commitment ?? null;
         annual_commitment_required = plan.annual_commitment ?? null;
@@ -359,6 +362,7 @@ export function runDeterministicAudit(
         billing_interval,
         billing_basis,
         minimum_seats,
+        max_users,
         usage_limits,
         annual_commitment,
         annual_commitment_required,
@@ -377,6 +381,7 @@ export function runDeterministicAudit(
         business_context: input.business_context,
         budget: input.budget,
         requirements: input.requirements,
+        required_seats: input.required_seats ?? null,
       });
 
       // Requirement: Construct suitability dimensions strictly from trusted published facts
