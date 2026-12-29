@@ -366,4 +366,5 @@ export const StackAuditInputSchema = z.object({
   existing_stack: z.array(StackInventoryItemSchema),
   requirements: z.array(GtmRequirementSchema),
   budget: BudgetConstraintsSchema,
+  required_seats: z.number().int().min(1).nullish(),
 });

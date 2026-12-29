@@ -234,6 +234,12 @@ export const FIELD_MAPPING = Object.freeze({
       isSynthetic: false,
       allowNull: true,
     }),
+    max_users: Object.freeze({
+      researchFields: ['max_users'],
+      evidenceEntityType: 'Pricing',
+      isSynthetic: false,
+      allowNull: true,
+    }),
     usage_limits: Object.freeze({
       researchFields: ['usage_limits', 'documented_limits'],
       evidenceEntityType: 'Pricing',

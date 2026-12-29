@@ -84,6 +84,7 @@ export const StackBuilderOrchestrationRequestSchema = z
       .optional(),
     allow_annual_to_monthly_amortization: z.boolean().optional(),
     explicit_dependencies: z.array(ExplicitDependencyConstraintSchema).optional(),
+    required_seats: z.number().int().min(1).nullish(),
     catalog_mode: StackCatalogModeSchema.optional(),
     audit_id: z.string().trim().min(1, 'audit_id must not be empty when provided').optional(),
     executed_at: z
@@ -107,6 +108,7 @@ export interface StackBuilderOrchestrationRequest {
   quantity_context_by_slug?: Record<string, PricingQuantityContext>;
   allow_annual_to_monthly_amortization?: boolean;
   explicit_dependencies?: ExplicitDependencyConstraint[];
+  required_seats?: number | null;
   catalog_mode?: StackCatalogMode;
   audit_id?: string;
   executed_at?: string;
@@ -315,6 +317,7 @@ export function runStackAuditWorkflow(rawRequest: unknown): StackBuilderOrchestr
     existing_stack: req.existing_stack,
     requirements: baseRequirements,
     budget: req.budget,
+    required_seats: req.required_seats ?? null,
   };
 
   try {

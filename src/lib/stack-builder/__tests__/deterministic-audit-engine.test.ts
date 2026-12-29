@@ -544,7 +544,7 @@ describe('Phase 4.2 Deterministic Audit Engine', () => {
 
       // Only approved constraints are evaluated:
       const constraintIds = summary.results.map((r) => r.constraint_id);
-      expect(constraintIds).toEqual(['HC_BUDGET_CEILING', 'HC_COMMITMENT_TOLERANCE', 'HC_MANDATORY_INTEGRATIONS']);
+      expect(constraintIds).toEqual(['HC_BUDGET_CEILING', 'HC_COMMITMENT_TOLERANCE', 'HC_MANDATORY_INTEGRATIONS', 'HC_MAX_USERS']);
     });
 
     it('sets HC_MANDATORY_INTEGRATIONS to not_applicable when no mandatory integration is requested', () => {

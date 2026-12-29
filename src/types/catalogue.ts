@@ -70,6 +70,7 @@ export interface PublicPricingPlan {
   billing_interval?: string;
   billing_basis?: string;
   minimum_seats?: number | null;
+  max_users?: number | null;
   usage_limits?: string | null;
   annual_commitment?: boolean | null;
   tax_treatment?: string;
