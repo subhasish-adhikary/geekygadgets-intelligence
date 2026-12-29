@@ -36,9 +36,10 @@ const USE_CASE_TO_CAPABILITY_ID: Record<string, CapabilityId> = {
 
 function useCasesToEvidence(product: PublicProduct): ProductCapabilityEvidence {
   const claims = (product.primary_use_cases ?? [])
-    .filter((uc) => USE_CASE_TO_CAPABILITY_ID[uc] !== undefined)
-    .map((uc) => ({
-      capability_id: USE_CASE_TO_CAPABILITY_ID[uc],
+    .map((uc) => USE_CASE_TO_CAPABILITY_ID[uc])
+    .filter((id): id is CapabilityId => id !== undefined)
+    .map((id) => ({
+      capability_id: id,
       source_reference: 'test-fixtures',
       verification_status: 'independently_verified' as const,
       last_verified_date: '2026-12-28',
