@@ -10,6 +10,7 @@ import type {
 } from '@/types/stack-builder';
 import { runDeterministicAudit } from '../deterministic-audit-engine';
 import type { ProductCapabilityEvidence } from '../capability-evidence';
+import type { CapabilityId } from '@/types/capability';
 import { resolveStackActions } from '../action-resolution';
 import { runAuditWithControlledCoverage } from './fixtures/controlled-audit-evidence';
 import { OptimizationActionItemSchema } from '../schemas';
@@ -17,7 +18,7 @@ import { OptimizationActionItemSchema } from '../schemas';
 // Test-only mapping from descriptive use_case labels to canonical capability IDs.
 // This exists solely to populate synthetic fixture products with capability claims;
 // production matching never uses wording-based mapping.
-const USE_CASE_TO_CAPABILITY_ID: Record<string, any> = {
+const USE_CASE_TO_CAPABILITY_ID: Record<string, CapabilityId> = {
   'Pipeline management': 'crm.pipeline',
   'Contact tracking': 'crm.contact_management',
   'Lead sync': 'crm.pipeline',

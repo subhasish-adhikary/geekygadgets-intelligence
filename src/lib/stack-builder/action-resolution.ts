@@ -22,7 +22,6 @@ import type {
 } from '@/types/stack-builder';
 import type { CandidateAuditResult } from './deterministic-audit-engine';
 import {
-  normalizeCapabilityToken,
   type NormalizedInventoryItem,
 } from './inventory-normalization';
 import {

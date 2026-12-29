@@ -8,6 +8,7 @@ import type {
 } from '@/types/stack-builder';
 import { runDeterministicAudit } from '../deterministic-audit-engine';
 import type { ProductCapabilityEvidence } from '../capability-evidence';
+import type { CapabilityId } from '@/types/capability';
 import { resolveStackActions } from '../action-resolution';
 import { runAuditWithControlledCoverage } from './fixtures/controlled-audit-evidence';
 import {
@@ -18,7 +19,7 @@ import {
 import type { ExtendedIntegrationRequirement } from '../integration-compatibility';
 import { evaluateInventoryItemPricing } from '../pricing-engine';
 
-const USE_CASE_TO_CAPABILITY_ID: Record<string, any> = {
+const USE_CASE_TO_CAPABILITY_ID: Record<string, CapabilityId> = {
   'Pipeline management': 'crm.pipeline',
   'Cloud calling': 'sales.outbound',
   'Revenue attribution': 'analytics.attribution',

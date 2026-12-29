@@ -13,6 +13,7 @@ import type {
 } from '@/types/stack-builder';
 import { runDeterministicAudit } from '../deterministic-audit-engine';
 import type { ProductCapabilityEvidence } from '../capability-evidence';
+import type { CapabilityId } from '@/types/capability';
 import { resolveStackActions } from '../action-resolution';
 import { runAuditWithControlledCoverage } from './fixtures/controlled-audit-evidence';
 import {
@@ -46,7 +47,7 @@ const BASE_BUDGET: BudgetConstraints = {
   budget_flexibility: 'strict',
 };
 
-const USE_CASE_TO_CAPABILITY_ID: Record<string, any> = {
+const USE_CASE_TO_CAPABILITY_ID: Record<string, CapabilityId> = {
   'Pipeline management': 'crm.pipeline',
   'Funnel analytics': 'analytics.funnel_analysis',
   'Account enrichment': 'prospecting.contact_enrichment',
@@ -1036,11 +1037,11 @@ describe('Phase 4.4 Optimization Roadmap Generator', () => {
 
     const reqs = [
       { id: 'req-1', capability: 'Pipeline management',
-          capability_id: 'crm.pipeline' as any, category: 'CRM and Revenue Operations' as const, priority: 'mandatory' as const, source: 'user_defined' as const },
+          capability_id: 'crm.pipeline' as CapabilityId, category: 'CRM and Revenue Operations' as const, priority: 'mandatory' as const, source: 'user_defined' as const },
       { id: 'req-2', capability: 'Funnel tracking',
-          capability_id: 'analytics.funnel_analysis' as any, category: 'Analytics and Attribution' as const, priority: 'important' as const, source: 'user_defined' as const },
+          capability_id: 'analytics.funnel_analysis' as CapabilityId, category: 'Analytics and Attribution' as const, priority: 'important' as const, source: 'user_defined' as const },
       { id: 'req-3', capability: 'Domain enrichment',
-          capability_id: 'prospecting.contact_enrichment' as any, category: 'Prospecting and Enrichment' as const, priority: 'important' as const, source: 'user_defined' as const },
+          capability_id: 'prospecting.contact_enrichment' as CapabilityId, category: 'Prospecting and Enrichment' as const, priority: 'important' as const, source: 'user_defined' as const },
     ];
 
     const auditA = runDeterministicAudit({ business_context: BASE_CONTEXT, existing_stack: stack, requirements: reqs, budget: BASE_BUDGET });

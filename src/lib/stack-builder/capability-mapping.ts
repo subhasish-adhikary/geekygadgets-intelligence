@@ -41,18 +41,6 @@ function getPrioritySortOrder(priority: RequirementPriority): number {
   }
 }
 
-function mapClaimToStatus(claim: ProductCapabilityClaim): CapabilityCoverageStatus {
-  switch (claim.verification_status) {
-    case 'independently_verified':
-    case 'vendor_claimed':
-      return 'covered';
-    case 'unverified':
-      return 'unverified';
-    default:
-      return 'unknown';
-  }
-}
-
 /**
  * Evaluates a single GtmRequirement against the normalized inventory and available verified evidence.
  *
