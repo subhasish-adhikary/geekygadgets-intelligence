@@ -180,6 +180,8 @@ export function calculateCandidateSuitabilityScore(
   let weightedSum = 0;
   let scoredDimensionsCount = 0;
   let verifiedEvidenceDimensionsCount = 0;
+  let sufficientEvidenceDimensionsCount = 0;
+  let partialEvidenceDimensionsCount = 0;
 
   const actualNormalizedWeights = {
     functional_fit: 0,
@@ -208,6 +210,12 @@ export function calculateCandidateSuitabilityScore(
 
     if (isEvidenceVerified) {
       verifiedEvidenceDimensionsCount++;
+    }
+
+    if (dim.eval.evidence_status === 'sufficient') {
+      sufficientEvidenceDimensionsCount++;
+    } else if (dim.eval.evidence_status === 'partial') {
+      partialEvidenceDimensionsCount++;
     }
 
     // Invariant: Insufficient or unverified evidence MUST NOT contribute as verified suitability evidence!
@@ -252,6 +260,11 @@ export function calculateCandidateSuitabilityScore(
     status = 'evaluated';
   }
 
+  const evidenceCoverageLabel =
+    sufficientEvidenceDimensionsCount === dimensions.length
+      ? `${sufficientEvidenceDimensionsCount} of ${dimensions.length} areas have sufficient evidence`
+      : 'Not enough evidence';
+
   return {
     candidate_product_slug: input.candidate_product_slug,
     scoring_config_version: SCORING_CONFIG_VERSION,
@@ -273,6 +286,8 @@ export function calculateCandidateSuitabilityScore(
         : null,
     weighted_total,
     evidence_completeness: evidenceCompletenessList,
+    sufficient_evidence_areas: sufficientEvidenceDimensionsCount,
+    evidence_coverage_label: evidenceCoverageLabel,
     status,
     actual_normalized_weights: actualNormalizedWeights,
     scoring_denominator_weight: roundTwoDecimals(sumActiveWeight),
