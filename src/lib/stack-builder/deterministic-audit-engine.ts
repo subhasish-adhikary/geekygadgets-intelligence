@@ -33,6 +33,7 @@ import {
   resolveStackCatalogProvider,
   type StackCatalogMode,
 } from './catalog-provider';
+import { getPublishedCapabilityEvidence } from '@/lib/data/catalogue';
 import type { PublicProduct } from '@/types/catalogue';
 
 export const ENGINE_VERSION = '0.2.0-deterministic-phase4.2';
@@ -201,14 +202,13 @@ export function runDeterministicAudit(
   }
 
   // 4. Construct trusted evidence map ONLY from explicit, source-backed capability
-  // evidence. Descriptive primary_use_cases are NOT capability claims and must
-  // never be promoted to verified capabilities (see PR: evidence model).
-  // Caller-supplied evidence is NOT trusted here: the original design deliberately
-  // ignored options.verifiedEvidenceBySlug to prevent fabrication (Layer 4). Safely
-  // honoring it requires the new capability-evidence model to be integrated into the
-  // coverage path (capability_id matching), which is the subsequent PR 1B step; until
-  // then the map is empty so no evidence is invented or trusted.
+  // evidence published in the catalogue. Descriptive primary_use_cases are NOT
+  // capability claims and must never be promoted to verified capabilities.
+  // Caller-supplied evidence maps are NOT trusted here (Layer 4 governance).
   const trustedEvidenceBySlug = new Map<string, VerifiedProductEvidence>();
+  for (const evidence of getPublishedCapabilityEvidence()) {
+    trustedEvidenceBySlug.set(evidence.product_slug.toLowerCase(), evidence);
+  }
 
   // 5. Capability mapping & gap analysis
   const coverageResult = evaluateStackCapabilityCoverage(

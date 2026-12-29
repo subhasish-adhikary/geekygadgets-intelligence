@@ -4,7 +4,7 @@ import type {
 } from '@/types/stack-builder';
 import type { NormalizedInventoryItem } from './inventory-normalization';
 import type { VerifiedProductEvidence } from './capability-mapping';
-import { normalizeCapabilityToken, normalizeStringIdentifier } from './inventory-normalization';
+import { normalizeStringIdentifier } from './inventory-normalization';
 
 export interface OverlapDetectionOptions {
   /**
@@ -36,10 +36,13 @@ function getToolCapabilities(
   // 1. Extract verified capabilities if published catalogue item
   if (item.source === 'published_catalogue' && item.product_slug) {
     const verified = options?.verifiedEvidenceBySlug?.get(item.product_slug.toLowerCase());
-    if (verified && verified.evidence_status !== 'insufficient') {
-      for (const cap of verified.verified_capabilities) {
-        const token = normalizeCapabilityToken(cap);
-        if (token && !seenTokens.has(token)) {
+    if (verified) {
+      const absentSet = new Set(verified.explicitly_absent);
+      for (const claim of verified.claims) {
+        if (claim.verification_status === 'unverified') continue;
+        if (absentSet.has(claim.capability_id)) continue;
+        const token = claim.capability_id;
+        if (!seenTokens.has(token)) {
           seenTokens.add(token);
           capabilities.push({ token, source: 'verified' });
         }

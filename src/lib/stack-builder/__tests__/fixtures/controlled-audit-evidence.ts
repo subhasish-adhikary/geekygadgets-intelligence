@@ -1,5 +1,6 @@
 import type { PublicProduct } from '@/types/catalogue';
 import type { StackAuditInput } from '@/types/stack-builder';
+import { getPublishedCapabilityEvidenceBySlug } from '@/lib/data/catalogue';
 import {
   runDeterministicAudit,
   type DeterministicAuditOutput,
@@ -13,18 +14,19 @@ import { detectFunctionalOverlap } from '../../functional-overlap';
 // TEST-ONLY FIXTURE. Downstream action/roadmap/explanation tests need a stable,
 // explicit coverage baseline so they exercise those modules without relying on the
 // production promotion of descriptive primary_use_cases, which governance forbids.
+// Evidence is resolved from the published capability evidence catalogue by product
+// slug; synthetic products without published evidence receive an empty claim set.
 // This map is constructed only inside tests and is never used by production code.
 export function buildControlledEvidenceMap(
   products: readonly PublicProduct[]
 ): Map<string, VerifiedProductEvidence> {
   const evidenceBySlug = new Map<string, VerifiedProductEvidence>();
   for (const product of products) {
+    const publishedEvidence = getPublishedCapabilityEvidenceBySlug(product.slug);
     evidenceBySlug.set(product.slug.toLowerCase(), {
       product_slug: product.slug,
-      verified_capabilities: [...(product.primary_use_cases ?? [])],
-      explicitly_absent_capabilities: [],
-      evidence_status: 'sufficient',
-      evidence_source_references: ['test-fixture:controlled-primary-use-cases'],
+      claims: publishedEvidence?.claims ?? [],
+      explicitly_absent: publishedEvidence?.explicitly_absent ?? [],
     });
   }
   return evidenceBySlug;

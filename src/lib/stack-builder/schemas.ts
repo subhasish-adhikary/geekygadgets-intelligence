@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { CapabilityIdSchema } from './capability-taxonomy';
 
 // =============================================================================
 // Canonical Catalogue Category Schema
@@ -117,6 +118,7 @@ export const RequiredIntegrationSpecSchema = z.object({
 export const GtmRequirementSchema = z.object({
   id: z.string().min(1, 'Requirement ID is required'),
   capability: z.string().min(1, 'Capability description is required'),
+  capability_id: CapabilityIdSchema.nullish(),
   category: GtmCategorySchema.nullish(),
   priority: RequirementPrioritySchema,
   source: RequirementSourceSchema,

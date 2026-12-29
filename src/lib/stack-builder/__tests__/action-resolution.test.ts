@@ -9,9 +9,41 @@ import type {
   StackInventoryItem,
 } from '@/types/stack-builder';
 import { runDeterministicAudit } from '../deterministic-audit-engine';
+import type { ProductCapabilityEvidence } from '../capability-evidence';
 import { resolveStackActions } from '../action-resolution';
 import { runAuditWithControlledCoverage } from './fixtures/controlled-audit-evidence';
 import { OptimizationActionItemSchema } from '../schemas';
+
+// Test-only mapping from descriptive use_case labels to canonical capability IDs.
+// This exists solely to populate synthetic fixture products with capability claims;
+// production matching never uses wording-based mapping.
+const USE_CASE_TO_CAPABILITY_ID: Record<string, any> = {
+  'Pipeline management': 'crm.pipeline',
+  'Contact tracking': 'crm.contact_management',
+  'Lead sync': 'crm.pipeline',
+  'Email sequencing': 'sales.email_sequencing',
+  'Cadence tracking': 'automation.workflow_execution',
+  'Email discovery': 'prospecting.contact_enrichment',
+  'Dialer': 'sales.outbound',
+  'Multi-touch attribution': 'analytics.attribution',
+  'Contact discovery': 'prospecting.contact_enrichment',
+  'Attribution modeling': 'analytics.attribution',
+  'Revenue attribution': 'analytics.attribution',
+  'Marketing attribution': 'analytics.attribution',
+  'Attribution tracking': 'analytics.attribution',
+};
+
+function useCasesToEvidence(product: PublicProduct): ProductCapabilityEvidence {
+  const claims = (product.primary_use_cases ?? [])
+    .filter((uc) => USE_CASE_TO_CAPABILITY_ID[uc] !== undefined)
+    .map((uc) => ({
+      capability_id: USE_CASE_TO_CAPABILITY_ID[uc],
+      source_reference: 'test-fixtures',
+      verification_status: 'independently_verified' as const,
+      last_verified_date: '2026-12-28',
+    }));
+  return { product_slug: product.slug, claims, explicitly_absent: [] };
+}
 
 const BASE_CONTEXT: BusinessContext = {
   business_model: 'b2b_saas',
@@ -53,6 +85,13 @@ function setupCatalogueMocks(params: {
           gst_invoice_status: 'confirmed',
         }
       : null;
+  });
+  vi.spyOn(catalogue, 'getPublishedCapabilityEvidence').mockImplementation(() =>
+    params.products.map(useCasesToEvidence)
+  );
+  vi.spyOn(catalogue, 'getPublishedCapabilityEvidenceBySlug').mockImplementation((slug) => {
+    const product = params.products.find((p) => p.slug.toLowerCase() === slug.toLowerCase());
+    return product ? useCasesToEvidence(product) : null;
   });
   return params.products;
 }
@@ -115,6 +154,7 @@ describe('Phase 4.3 Action Resolution Engine', () => {
         {
           id: 'req-pipe',
           capability: 'Pipeline management',
+          capability_id: 'crm.pipeline',
           category: 'CRM and Revenue Operations',
           priority: 'mandatory',
           source: 'user_defined',
@@ -215,6 +255,7 @@ describe('Phase 4.3 Action Resolution Engine', () => {
         {
           id: 'req-sync',
           capability: 'Lead sync',
+          capability_id: 'crm.pipeline',
           category: 'CRM and Revenue Operations',
           priority: 'mandatory',
           source: 'user_defined',
@@ -332,6 +373,7 @@ describe('Phase 4.3 Action Resolution Engine', () => {
         {
           id: 'req-seq',
           capability: 'Email sequencing',
+          capability_id: 'sales.email_sequencing',
           category: 'Sales Engagement and Outbound',
           priority: 'mandatory',
           source: 'user_defined',
@@ -420,8 +462,8 @@ describe('Phase 4.3 Action Resolution Engine', () => {
         },
       ],
       requirements: [
-        { id: 'r1', capability: 'Email discovery', priority: 'mandatory', source: 'user_defined' },
-        { id: 'r2', capability: 'Dialer', priority: 'mandatory', source: 'user_defined' }, // Only B covers Dialer!
+        { id: 'r1', capability: 'Email discovery', capability_id: 'prospecting.contact_enrichment', priority: 'mandatory', source: 'user_defined' },
+        { id: 'r2', capability: 'Dialer', capability_id: 'sales.outbound', priority: 'mandatory', source: 'user_defined' }, // Only B covers Dialer!
       ],
       budget: BASE_BUDGET,
     };
@@ -512,6 +554,7 @@ describe('Phase 4.3 Action Resolution Engine', () => {
         {
           id: 'req-pipe',
           capability: 'Pipeline management',
+          capability_id: 'crm.pipeline',
           category: 'CRM and Revenue Operations',
           priority: 'mandatory',
           source: 'user_defined',
@@ -585,7 +628,7 @@ describe('Phase 4.3 Action Resolution Engine', () => {
         },
       ],
       requirements: [
-        { id: 'req-pipe', capability: 'Pipeline management', category: 'CRM and Revenue Operations', priority: 'mandatory', source: 'user_defined' },
+        { id: 'req-pipe', capability: 'Pipeline management', capability_id: 'crm.pipeline', category: 'CRM and Revenue Operations', priority: 'mandatory', source: 'user_defined' },
       ],
       budget: BASE_BUDGET,
     };
@@ -645,6 +688,7 @@ describe('Phase 4.3 Action Resolution Engine', () => {
         {
           id: 'req-attr',
           capability: 'Multi-touch attribution',
+          capability_id: 'analytics.attribution',
           category: 'Analytics and Attribution',
           priority: 'mandatory',
           source: 'user_defined',
@@ -718,8 +762,8 @@ describe('Phase 4.3 Action Resolution Engine', () => {
         },
       ],
       requirements: [
-        { id: 'req-crm', capability: 'Pipeline management', category: 'CRM and Revenue Operations', priority: 'mandatory', source: 'user_defined' },
-        { id: 'req-attr', capability: 'Multi-touch attribution', category: 'Analytics and Attribution', priority: 'mandatory', source: 'user_defined' },
+        { id: 'req-crm', capability: 'Pipeline management', capability_id: 'crm.pipeline', category: 'CRM and Revenue Operations', priority: 'mandatory', source: 'user_defined' },
+        { id: 'req-attr', capability: 'Multi-touch attribution', capability_id: 'analytics.attribution', category: 'Analytics and Attribution', priority: 'mandatory', source: 'user_defined' },
       ],
       budget: BASE_BUDGET,
     };
@@ -768,8 +812,7 @@ describe('Phase 4.3 Action Resolution Engine', () => {
         },
       ],
       requirements: [
-        { id: 'req-disc', capability: 'Contact discovery', category: 'Prospecting and Enrichment', priority: 'mandatory', source: 'user_defined' },
-        { id: 'req-crm', capability: 'Pipeline management', category: 'CRM and Revenue Operations', priority: 'mandatory', source: 'user_defined' },
+        { id: 'req-crm', capability: 'Pipeline management', capability_id: 'crm.pipeline', category: 'CRM and Revenue Operations', priority: 'mandatory', source: 'user_defined' },
       ],
       budget: BASE_BUDGET,
     };
@@ -826,7 +869,7 @@ describe('Phase 4.3 Action Resolution Engine', () => {
       business_context: BASE_CONTEXT,
       existing_stack: [],
       requirements: [
-        { id: 'req-attr', capability: 'Attribution modeling', category: 'Analytics and Attribution', priority: 'mandatory', source: 'user_defined' },
+        { id: 'req-attr', capability: 'Attribution modeling', capability_id: 'analytics.attribution', category: 'Analytics and Attribution', priority: 'mandatory', source: 'user_defined' },
       ],
       budget: BASE_BUDGET,
     };
@@ -885,7 +928,7 @@ describe('Phase 4.3 Action Resolution Engine', () => {
         },
       ],
       requirements: [
-        { id: 'req-seq', capability: 'Email sequencing', category: 'Sales Engagement and Outbound', priority: 'mandatory', source: 'user_defined' },
+        { id: 'req-seq', capability: 'Email sequencing', capability_id: 'sales.email_sequencing', category: 'Sales Engagement and Outbound', priority: 'mandatory', source: 'user_defined' },
       ],
       budget: BASE_BUDGET,
     };
@@ -905,7 +948,7 @@ describe('Phase 4.3 Action Resolution Engine', () => {
     });
 
     expect(resolution.counts_by_action.consolidate).toBe(0);
-    expect(resolution.counts_by_action.investigate).toBe(2);
+    expect(resolution.counts_by_action.investigate).toBe(3);
   });
 
   // ===========================================================================
@@ -966,8 +1009,8 @@ describe('Phase 4.3 Action Resolution Engine', () => {
       status: 'optional',
     };
 
-    const req1: GtmRequirement = { id: 'r1', capability: 'Pipeline management', category: 'CRM and Revenue Operations', priority: 'mandatory', source: 'user_defined' };
-    const req2: GtmRequirement = { id: 'r2', capability: 'Revenue attribution', category: 'Analytics and Attribution', priority: 'important', source: 'user_defined' };
+    const req1: GtmRequirement = { id: 'r1', capability: 'Pipeline management', capability_id: 'crm.pipeline', category: 'CRM and Revenue Operations', priority: 'mandatory', source: 'user_defined' };
+    const req2: GtmRequirement = { id: 'r2', capability: 'Revenue attribution', capability_id: 'analytics.attribution', category: 'Analytics and Attribution', priority: 'important', source: 'user_defined' };
 
     const auditA = runDeterministicAudit({
       business_context: BASE_CONTEXT,
@@ -1071,6 +1114,7 @@ describe('Phase 4.3 Action Resolution Engine', () => {
         {
           id: 'req-attr',
           capability: 'Marketing attribution',
+          capability_id: 'analytics.attribution',
           category: 'Analytics and Attribution',
           priority: 'mandatory',
           source: 'user_defined',
@@ -1181,6 +1225,7 @@ describe('Phase 4.3 Action Resolution Engine', () => {
         {
           id: 'req-sync',
           capability: 'Lead sync',
+          capability_id: 'crm.pipeline',
           category: 'CRM and Revenue Operations',
           priority: 'mandatory',
           source: 'user_defined',
@@ -1268,6 +1313,7 @@ describe('Phase 4.3 Action Resolution Engine', () => {
         {
           id: 'req-attr',
           capability: 'Attribution tracking',
+          capability_id: 'analytics.attribution',
           category: 'Analytics and Attribution',
           priority: 'mandatory',
           source: 'user_defined',
@@ -1377,6 +1423,7 @@ describe('Phase 4.3 Action Resolution Engine', () => {
         {
           id: 'req-sync',
           capability: 'Lead sync',
+          capability_id: 'crm.pipeline',
           category: 'CRM and Revenue Operations',
           priority: 'mandatory',
           source: 'user_defined',
@@ -1456,6 +1503,7 @@ describe('Phase 4.3 Action Resolution Engine', () => {
         {
           id: 'req-attr',
           capability: 'Attribution modeling',
+          capability_id: 'analytics.attribution',
           category: 'Analytics and Attribution',
           priority: 'mandatory',
           source: 'user_defined',

@@ -5,6 +5,7 @@ import {
   type StackCatalogProvider,
 } from './catalog-provider';
 import type { PublicPricingPlan, PublicProduct } from '@/types/catalogue';
+import type { CapabilityId } from '@/types/capability';
 import type {
   BudgetConstraints,
   CapabilityCoverageItem,
@@ -22,11 +23,11 @@ import type {
 } from './action-resolution';
 import {
   ActionDecisionRuleIdSchema,
-  capabilityMatchesProduct,
   evaluateAllPlansForProduct,
   getBudgetMultiplier,
   isWithinSingleBudgetCeiling,
 } from './action-resolution';
+import { getPublishedCapabilityEvidenceBySlug } from '@/lib/data/catalogue';
 import type { DeterministicAuditOutput } from './deterministic-audit-engine';
 import {
   ActionExplanationSchema,
@@ -510,6 +511,12 @@ function generateEvidenceBackedAlternatives(params: {
   const budgetCurrency = normalizeCurrencyCode(budget.currency) ?? 'USD';
   const maxAllowed = budget.max_recurring_budget * getBudgetMultiplier(budget.budget_flexibility);
   const reqById = new Map(requirements.map((r) => [r.id, r]));
+  const reqIdByCap = new Map<string, CapabilityId>();
+  for (const r of requirements) {
+    if (r.capability_id && !reqIdByCap.has(r.capability)) {
+      reqIdByCap.set(r.capability, r.capability_id);
+    }
+  }
   const invById = new Map(audit.normalized_inventory.map((i) => [i.id, i]));
   const evalBySlug = new Map(
     audit.candidate_evaluations.map((c) => [c.candidate_product_slug.toLowerCase(), c])
@@ -614,10 +621,19 @@ function generateEvidenceBackedAlternatives(params: {
           if (!candProd || !candEval) continue;
           if (candEval.hard_constraints.has_failure || candScore.status !== 'evaluated') continue;
 
-          const verifiedCaps = candProd.primary_use_cases ?? [];
+          const candEvidence = getPublishedCapabilityEvidenceBySlug(candProd.slug);
+          if (!candEvidence || candEvidence.claims.length === 0) continue;
+
+          const requiredCapabilityIds = requiredCaps
+            .map((cap) => reqIdByCap.get(cap))
+            .filter((id): id is CapabilityId => Boolean(id));
           if (
-            verifiedCaps.length === 0 ||
-            (requiredCaps.length > 0 && !requiredCaps.every((c) => capabilityMatchesProduct(c, verifiedCaps)))
+            requiredCapabilityIds.length === 0 ||
+            !requiredCapabilityIds.every((capId) =>
+              candEvidence.claims.some(
+                (c) => c.capability_id === capId && c.verification_status !== 'unverified'
+              )
+            )
           ) {
             continue;
           }
@@ -902,12 +918,17 @@ function generateEvidenceBackedAlternatives(params: {
             c.covering_inventory_ids.includes(survivorItem.id) &&
             (c.priority === 'mandatory' || c.priority === 'important')
         );
-        const redundantCaps = redundantProd.primary_use_cases ?? [];
-        const redundantPreservesAll = survivorReqs.every(
-          (cov) =>
-            (cov.status === 'covered' || cov.status === 'partially_covered') &&
-            capabilityMatchesProduct(cov.capability, redundantCaps)
-        );
+        const redundantEvidence = redundantProd
+          ? getPublishedCapabilityEvidenceBySlug(redundantProd.slug)
+          : null;
+        const redundantPreservesAll = survivorReqs.every((cov) => {
+          if (cov.status !== 'covered') return false;
+          if (!cov.capability_id) return false;
+          if (!redundantEvidence) return false;
+          return redundantEvidence.claims.some(
+            (c) => c.capability_id === cov.capability_id && c.verification_status !== 'unverified'
+          );
+        });
 
         const redundantPricing = inventoryPricingById.get(invItem.id) ?? null;
         const redundantBudgetCheck = redundantPricing

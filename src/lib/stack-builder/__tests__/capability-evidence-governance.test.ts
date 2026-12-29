@@ -9,7 +9,10 @@ import type {
   StackInventoryItem,
 } from '@/types/stack-builder';
 import { runDeterministicAudit } from '../deterministic-audit-engine';
-import { evaluateRequirementCoverage } from '../capability-mapping';
+import {
+  evaluateRequirementCoverage,
+  VerifiedProductEvidence,
+} from '../capability-mapping';
 import { normalizeStackInventory } from '../inventory-normalization';
 
 const BASE_CONTEXT: BusinessContext = {
@@ -162,26 +165,31 @@ describe('Capability evidence governance regressions', () => {
     const inventory = normalizeStackInventory([
       inventoryItem({ id: 'inv-crm', product_slug: 'synthetic-crm', product_name: 'Synthetic CRM' }),
     ]).items;
-    const evidence = new Map([
+    const evidence: Map<string, VerifiedProductEvidence> = new Map([
       [
         'synthetic-crm',
         {
           product_slug: 'synthetic-crm',
-          verified_capabilities: ['Pipeline management'],
-          explicitly_absent_capabilities: ['automated cold calling dialer'],
-          evidence_status: 'sufficient' as const,
-          evidence_source_references: ['test:valid-record'],
+          claims: [
+            {
+              capability_id: 'crm.pipeline',
+              source_reference: 'test:valid-record',
+              verification_status: 'independently_verified',
+              last_verified_date: '2026-12-28',
+            },
+          ],
+          explicitly_absent: ['sales.outbound'],
         },
       ],
     ]);
 
     const covered = evaluateRequirementCoverage(
-      { id: 'r-covered', capability: 'Pipeline management', priority: 'mandatory', source: 'user_defined' },
+      { id: 'r-covered', capability: 'Pipeline management', capability_id: 'crm.pipeline', priority: 'mandatory', source: 'user_defined' },
       inventory,
       { verifiedEvidenceBySlug: evidence }
     );
     const absent = evaluateRequirementCoverage(
-      { id: 'r-absent', capability: 'automated cold calling dialer', priority: 'mandatory', source: 'user_defined' },
+      { id: 'r-absent', capability: 'automated cold calling dialer', capability_id: 'sales.outbound', priority: 'mandatory', source: 'user_defined' },
       inventory,
       { verifiedEvidenceBySlug: evidence }
     );
@@ -197,13 +205,13 @@ describe('Capability evidence governance regressions', () => {
     expect(unlisted.status).not.toBe('not_covered');
   });
 
-  it('does not treat explicit absence in an insufficient record as not_covered', () => {
+  it('explicitly absent capability is not_covered regardless of claim volume', () => {
     mockCatalogue([
       {
         slug: 'synthetic-crm',
         name: 'Synthetic CRM',
         category: 'CRM and Revenue Operations',
-        description: 'CRM with insufficient evidence',
+        description: 'CRM with explicit absence records',
         primary_use_cases: [],
         target_customer_segments: ['Seed'],
       },
@@ -212,27 +220,25 @@ describe('Capability evidence governance regressions', () => {
     const inventory = normalizeStackInventory([
       inventoryItem({ id: 'inv-crm', product_slug: 'synthetic-crm', product_name: 'Synthetic CRM' }),
     ]).items;
-    const evidence = new Map([
+    const evidence: Map<string, VerifiedProductEvidence> = new Map([
       [
         'synthetic-crm',
         {
           product_slug: 'synthetic-crm',
-          verified_capabilities: [],
-          explicitly_absent_capabilities: ['automated cold calling dialer'],
-          evidence_status: 'insufficient' as const,
-          evidence_source_references: [],
+          claims: [],
+          explicitly_absent: ['sales.outbound'],
         },
       ],
     ]);
 
     const result = evaluateRequirementCoverage(
-      { id: 'r-absent', capability: 'automated cold calling dialer', priority: 'mandatory', source: 'user_defined' },
+      { id: 'r-absent', capability: 'automated cold calling dialer', capability_id: 'sales.outbound', priority: 'mandatory', source: 'user_defined' },
       inventory,
       { verifiedEvidenceBySlug: evidence }
     );
 
-    expect(result.status).toBe('unknown');
-    expect(result.status).not.toBe('not_covered');
+    expect(result.status).toBe('not_covered');
+    expect(result.status).not.toBe('unknown');
   });
 
   it('ignores caller-injected verified evidence for a cleared product', () => {
@@ -263,15 +269,20 @@ describe('Capability evidence governance regressions', () => {
       budget: BASE_BUDGET,
     };
 
-    const injectedEvidence = new Map([
+    const injectedEvidence: Map<string, VerifiedProductEvidence> = new Map([
       [
         'cleared-crm',
         {
           product_slug: 'cleared-crm',
-          verified_capabilities: ['generative ai account executive assistant'],
-          explicitly_absent_capabilities: [],
-          evidence_status: 'sufficient' as const,
-          evidence_source_references: ['fake-ref'],
+          claims: [
+            {
+              capability_id: 'crm.pipeline',
+              source_reference: 'fake-ref',
+              verification_status: 'independently_verified',
+              last_verified_date: '2026-12-28',
+            },
+          ],
+          explicitly_absent: [],
         },
       ],
     ]);

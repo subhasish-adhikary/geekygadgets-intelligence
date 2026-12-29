@@ -13,7 +13,7 @@ import {
 import {
   evaluateStackCapabilityCoverage,
   evaluateRequirementCoverage,
-  VerifiedProductEvidenceSchema,
+  VerifiedProductEvidence,
 } from '../capability-mapping';
 import { detectFunctionalOverlap } from '../functional-overlap';
 import {
@@ -186,18 +186,26 @@ describe('Phase 4.2 Deterministic Audit Engine', () => {
         },
       ]).items;
 
-      const verifiedEvidenceMap = new Map([
+      const verifiedEvidenceMap: Map<string, VerifiedProductEvidence> = new Map([
         [
           'synth-crm-core',
           {
             product_slug: 'synth-crm-core',
-            verified_capabilities: [
-              'pipeline deal management',
-              'telephony call recording', // verified capability providing partial match for req-partial
+            claims: [
+              {
+                capability_id: 'crm.pipeline',
+                source_reference: 'docs:v1',
+                verification_status: 'independently_verified',
+                last_verified_date: '2026-12-28',
+              },
+              {
+                capability_id: 'sales.email_sequencing',
+                source_reference: 'docs:v1',
+                verification_status: 'unverified',
+                last_verified_date: '2026-12-28',
+              },
             ],
-            explicitly_absent_capabilities: ['visitor deanonymization and intent signals'],
-            evidence_status: 'sufficient' as const,
-            evidence_source_references: ['docs:v1'],
+            explicitly_absent: ['marketing.abm'],
           },
         ],
       ]);
@@ -207,17 +215,19 @@ describe('Phase 4.2 Deterministic Audit Engine', () => {
         {
           id: 'req-verified',
           capability: 'pipeline deal management',
+          capability_id: 'crm.pipeline',
           priority: 'mandatory',
           source: 'user_defined',
         },
-        // 2. User-reported match -> unverified
+        // 2. Unverified claim -> unverified
         {
           id: 'req-unverified',
           capability: 'outbound phone dialing',
+          capability_id: 'sales.email_sequencing',
           priority: 'mandatory',
           source: 'user_defined',
         },
-        // 3. Partial keyword match via verified catalogue evidence -> partially_covered
+        // 3. No capability_id -> unknown (no canonical matching possible)
         {
           id: 'req-partial',
           capability: 'outbound telephony call recording and transcription',
@@ -228,6 +238,7 @@ describe('Phase 4.2 Deterministic Audit Engine', () => {
         {
           id: 'req-absent',
           capability: 'visitor deanonymization and intent signals',
+          capability_id: 'marketing.abm',
           priority: 'mandatory',
           source: 'user_defined',
         },
@@ -246,12 +257,12 @@ describe('Phase 4.2 Deterministic Audit Engine', () => {
 
       expect(res.coverage.find((c) => c.requirement_id === 'req-verified')?.status).toBe('covered');
       expect(res.coverage.find((c) => c.requirement_id === 'req-unverified')?.status).toBe('unverified');
-      expect(res.coverage.find((c) => c.requirement_id === 'req-partial')?.status).toBe('partially_covered');
+      expect(res.coverage.find((c) => c.requirement_id === 'req-partial')?.status).toBe('unknown');
       expect(res.coverage.find((c) => c.requirement_id === 'req-absent')?.status).toBe('not_covered');
       expect(res.coverage.find((c) => c.requirement_id === 'req-missing-evidence')?.status).toBe('unknown');
 
-      // Gaps must include partially_covered and not_covered (sorted by priority mandatory before important)
-      expect(res.gaps.map((g) => g.requirement_id)).toEqual(['req-absent', 'req-partial']);
+      // Gaps must include not_covered (mandatory priority)
+      expect(res.gaps.map((g) => g.requirement_id)).toEqual(['req-absent']);
     });
   });
 
@@ -281,25 +292,47 @@ describe('Phase 4.2 Deterministic Audit Engine', () => {
         user_reported_integrations: [],
       };
       const inventory = normalizeStackInventory([toolA, toolB]).items;
-      const verifiedEvidenceBySlug = new Map([
+      const verifiedEvidenceBySlug: Map<string, VerifiedProductEvidence> = new Map([
         [
           'synth-outreach-1',
           {
             product_slug: 'synth-outreach-1',
-            verified_capabilities: ['email sequencing', 'automated follow-ups'],
-            explicitly_absent_capabilities: [],
-            evidence_status: 'sufficient' as const,
-            evidence_source_references: [],
+            claims: [
+              {
+                capability_id: 'sales.email_sequencing',
+                source_reference: 'docs:v1',
+                verification_status: 'independently_verified',
+                last_verified_date: '2026-12-28',
+              },
+              {
+                capability_id: 'sales.outbound',
+                source_reference: 'docs:v1',
+                verification_status: 'independently_verified',
+                last_verified_date: '2026-12-28',
+              },
+            ],
+            explicitly_absent: [],
           },
         ],
         [
           'synth-outreach-2',
           {
             product_slug: 'synth-outreach-2',
-            verified_capabilities: ['email sequencing', 'automated follow-ups'],
-            explicitly_absent_capabilities: [],
-            evidence_status: 'sufficient' as const,
-            evidence_source_references: [],
+            claims: [
+              {
+                capability_id: 'sales.email_sequencing',
+                source_reference: 'docs:v1',
+                verification_status: 'independently_verified',
+                last_verified_date: '2026-12-28',
+              },
+              {
+                capability_id: 'sales.outbound',
+                source_reference: 'docs:v1',
+                verification_status: 'independently_verified',
+                last_verified_date: '2026-12-28',
+              },
+            ],
+            explicitly_absent: [],
           },
         ],
       ]);
@@ -307,7 +340,7 @@ describe('Phase 4.2 Deterministic Audit Engine', () => {
       const overlaps = detectFunctionalOverlap(inventory, { verifiedEvidenceBySlug });
       expect(overlaps.length).toBe(1);
       expect(overlaps[0]?.overlap_type).toBe('direct');
-      expect(overlaps[0]?.shared_capabilities).toEqual(['automated follow-ups', 'email sequencing']);
+      expect(overlaps[0]?.shared_capabilities).toEqual(['sales.email_sequencing', 'sales.outbound']);
       expect(overlaps[0]?.retention_justification).toBeNull();
     });
 
@@ -361,7 +394,7 @@ describe('Phase 4.2 Deterministic Audit Engine', () => {
   // 5. Missing capability evidence
   // ===========================================================================
   describe('5. Missing capability evidence', () => {
-    it('reports unverified rather than false positive or confirmed absence when evidence is missing', () => {
+    it('reports unknown rather than false positive or confirmed absence when evidence is missing', () => {
       const inventory = normalizeStackInventory([
         {
           id: 'tool-unverified',
@@ -376,13 +409,15 @@ describe('Phase 4.2 Deterministic Audit Engine', () => {
       const req: GtmRequirement = {
         id: 'req-abm',
         capability: 'abm display advertising',
+        capability_id: 'marketing.abm',
         priority: 'mandatory',
         source: 'user_defined',
       };
 
       const result = evaluateRequirementCoverage(req, inventory);
-      expect(result.status).toBe('unverified');
-      expect(result.notes).toContain('unverified user claim');
+      // User-reported items without verified catalogue evidence produce unknown
+      expect(result.status).toBe('unknown');
+      expect(result.notes).toContain('No verified capability evidence is available in catalogue');
     });
   });
 
@@ -742,13 +777,15 @@ describe('Phase 4.2 Deterministic Audit Engine', () => {
       const req: GtmRequirement = {
         id: 'req-forecasting',
         capability: 'enterprise revenue forecasting',
+        capability_id: 'crm.deal_management',
         priority: 'mandatory',
         source: 'user_defined',
       };
 
       const coverage = evaluateRequirementCoverage(req, inventory);
-      expect(coverage.status).toBe('unverified');
-      expect(coverage.notes).toContain('unverified user claim');
+      // User-reported items are not checked against verified evidence
+      expect(coverage.status).toBe('unknown');
+      expect(coverage.notes).toContain('No verified capability evidence is available in catalogue');
       expect(coverage.notes).not.toContain('Verified in catalogue');
     });
   });
@@ -973,15 +1010,20 @@ describe('Phase 4.2 Deterministic Audit Engine', () => {
           budget: BASE_BUDGET,
         };
 
-        const injectedEvidence = new Map([
+        const injectedEvidence: Map<string, VerifiedProductEvidence> = new Map([
           [
             'injected-evidence-tool',
             {
               product_slug: 'injected-evidence-tool',
-              verified_capabilities: ['lead enrichment'],
-              explicitly_absent_capabilities: [],
-              evidence_status: 'sufficient' as const,
-              evidence_source_references: [],
+              claims: [
+                {
+                  capability_id: 'crm.pipeline',
+                  source_reference: 'fake-ref',
+                  verification_status: 'independently_verified',
+                  last_verified_date: '2026-12-28',
+                },
+              ],
+              explicitly_absent: [],
             },
           ],
         ]);
@@ -1032,15 +1074,20 @@ describe('Phase 4.2 Deterministic Audit Engine', () => {
         };
         const inventory = normalizeStackInventory([item]).items;
 
-        const verifiedEvidence = new Map([
+        const verifiedEvidence: Map<string, VerifiedProductEvidence> = new Map([
           [
             'synth-crm',
             {
               product_slug: 'synth-crm',
-              verified_capabilities: ['contact management'],
-              explicitly_absent_capabilities: ['outbound mass telephony dialing'],
-              evidence_status: 'sufficient' as const,
-              evidence_source_references: ['docs:v1'],
+              claims: [
+                {
+                  capability_id: 'crm.contact_management',
+                  source_reference: 'docs:v1',
+                  verification_status: 'independently_verified',
+                  last_verified_date: '2026-12-28',
+                },
+              ],
+              explicitly_absent: ['sales.outbound'],
             },
           ],
         ]);
@@ -1048,6 +1095,7 @@ describe('Phase 4.2 Deterministic Audit Engine', () => {
         const req: GtmRequirement = {
           id: 'req-explicit-absence',
           capability: 'outbound mass telephony dialing',
+          capability_id: 'sales.outbound',
           priority: 'mandatory',
           source: 'user_defined',
         };
@@ -1056,7 +1104,7 @@ describe('Phase 4.2 Deterministic Audit Engine', () => {
           verifiedEvidenceBySlug: verifiedEvidence,
         });
         expect(result.status).toBe('not_covered');
-        expect(result.notes).toContain('confirmed not supported');
+        expect(result.notes).toContain('Explicitly absent capability');
       });
     });
 
@@ -1083,25 +1131,47 @@ describe('Phase 4.2 Deterministic Audit Engine', () => {
           },
         ]).items;
 
-        const evidence = new Map([
+        const evidence: Map<string, VerifiedProductEvidence> = new Map([
           [
             'tool-1',
             {
               product_slug: 'tool-1',
-              verified_capabilities: ['email sequencing', 'lead scoring'],
-              explicitly_absent_capabilities: [],
-              evidence_status: 'sufficient' as const,
-              evidence_source_references: [],
+              claims: [
+                {
+                  capability_id: 'sales.email_sequencing',
+                  source_reference: 'docs:v1',
+                  verification_status: 'independently_verified',
+                  last_verified_date: '2026-12-28',
+                },
+                {
+                  capability_id: 'crm.pipeline',
+                  source_reference: 'docs:v1',
+                  verification_status: 'independently_verified',
+                  last_verified_date: '2026-12-28',
+                },
+              ],
+              explicitly_absent: [],
             },
           ],
           [
             'tool-2',
             {
               product_slug: 'tool-2',
-              verified_capabilities: ['email sequencing', 'lead scoring'],
-              explicitly_absent_capabilities: [],
-              evidence_status: 'sufficient' as const,
-              evidence_source_references: [],
+              claims: [
+                {
+                  capability_id: 'sales.email_sequencing',
+                  source_reference: 'docs:v1',
+                  verification_status: 'independently_verified',
+                  last_verified_date: '2026-12-28',
+                },
+                {
+                  capability_id: 'crm.pipeline',
+                  source_reference: 'docs:v1',
+                  verification_status: 'independently_verified',
+                  last_verified_date: '2026-12-28',
+                },
+              ],
+              explicitly_absent: [],
             },
           ],
         ]);
@@ -1109,7 +1179,7 @@ describe('Phase 4.2 Deterministic Audit Engine', () => {
         const overlaps = detectFunctionalOverlap(inv, { verifiedEvidenceBySlug: evidence });
         expect(overlaps.length).toBe(1);
         expect(overlaps[0]?.overlap_type).toBe('direct');
-        expect(overlaps[0]?.shared_capabilities).toEqual(['email sequencing', 'lead scoring']);
+        expect(overlaps[0]?.shared_capabilities).toEqual(['crm.pipeline', 'sales.email_sequencing']);
       });
 
       it('classifies verified partial overlap when both tools have verified catalogue backing with Jaccard < 0.6', () => {
@@ -1134,25 +1204,59 @@ describe('Phase 4.2 Deterministic Audit Engine', () => {
           },
         ]).items;
 
-        const evidence = new Map([
+        const evidence: Map<string, VerifiedProductEvidence> = new Map([
           [
             'tool-1',
             {
               product_slug: 'tool-1',
-              verified_capabilities: ['shared-cap', 'exclusive-1', 'exclusive-2'],
-              explicitly_absent_capabilities: [],
-              evidence_status: 'sufficient' as const,
-              evidence_source_references: [],
+              claims: [
+                {
+                  capability_id: 'crm.pipeline',
+                  source_reference: 'docs:v1',
+                  verification_status: 'independently_verified',
+                  last_verified_date: '2026-12-28',
+                },
+                {
+                  capability_id: 'sales.email_sequencing',
+                  source_reference: 'docs:v1',
+                  verification_status: 'independently_verified',
+                  last_verified_date: '2026-12-28',
+                },
+                {
+                  capability_id: 'automation.workflow_execution',
+                  source_reference: 'docs:v1',
+                  verification_status: 'independently_verified',
+                  last_verified_date: '2026-12-28',
+                },
+              ],
+              explicitly_absent: [],
             },
           ],
           [
             'tool-2',
             {
               product_slug: 'tool-2',
-              verified_capabilities: ['shared-cap', 'exclusive-3', 'exclusive-4'],
-              explicitly_absent_capabilities: [],
-              evidence_status: 'sufficient' as const,
-              evidence_source_references: [],
+              claims: [
+                {
+                  capability_id: 'crm.pipeline',
+                  source_reference: 'docs:v1',
+                  verification_status: 'independently_verified',
+                  last_verified_date: '2026-12-28',
+                },
+                {
+                  capability_id: 'marketing.abm',
+                  source_reference: 'docs:v1',
+                  verification_status: 'independently_verified',
+                  last_verified_date: '2026-12-28',
+                },
+                {
+                  capability_id: 'integration.webhook',
+                  source_reference: 'docs:v1',
+                  verification_status: 'independently_verified',
+                  last_verified_date: '2026-12-28',
+                },
+              ],
+              explicitly_absent: [],
             },
           ],
         ]);
@@ -1160,10 +1264,10 @@ describe('Phase 4.2 Deterministic Audit Engine', () => {
         const overlaps = detectFunctionalOverlap(inv, { verifiedEvidenceBySlug: evidence });
         expect(overlaps.length).toBe(1);
         expect(overlaps[0]?.overlap_type).toBe('partial');
-        expect(overlaps[0]?.shared_capabilities).toEqual(['shared-cap']);
+        expect(overlaps[0]?.shared_capabilities).toEqual(['crm.pipeline']);
       });
 
-      it('classifies mixed verified and user-reported evidence as unverified', () => {
+      it('excludes user-reported items from verified overlap detection', () => {
         const inv = normalizeStackInventory([
           {
             id: 't-1',
@@ -1184,22 +1288,27 @@ describe('Phase 4.2 Deterministic Audit Engine', () => {
           },
         ]).items;
 
-        const evidence = new Map([
+        const evidence: Map<string, VerifiedProductEvidence> = new Map([
           [
             'tool-1',
             {
               product_slug: 'tool-1',
-              verified_capabilities: ['email sequencing'],
-              explicitly_absent_capabilities: [],
-              evidence_status: 'sufficient' as const,
-              evidence_source_references: [],
+              claims: [
+                {
+                  capability_id: 'sales.email_sequencing',
+                  source_reference: 'docs:v1',
+                  verification_status: 'independently_verified',
+                  last_verified_date: '2026-12-28',
+                },
+              ],
+              explicitly_absent: [],
             },
           ],
         ]);
 
         const overlaps = detectFunctionalOverlap(inv, { verifiedEvidenceBySlug: evidence });
-        expect(overlaps.length).toBe(1);
-        expect(overlaps[0]?.overlap_type).toBe('unverified');
+        // User-reported items are excluded from verified overlap detection
+        expect(overlaps.length).toBe(0);
       });
 
       it('leaves shared_capabilities empty for complementary tools without shared capabilities', () => {
@@ -1512,13 +1621,6 @@ describe('Phase 4.2 Deterministic Audit Engine', () => {
             monthly_cost: -50,
           })
         ).toThrow();
-
-        expect(() =>
-          VerifiedProductEvidenceSchema.parse({
-            product_slug: 'valid-slug',
-            evidence_status: 'invalid-status',
-          })
-        ).toThrow();
       });
     });
 
@@ -1732,15 +1834,20 @@ describe('Phase 4.2 Deterministic Audit Engine', () => {
         };
 
         // Caller attempts to inject verified capability evidence and 100% scores:
-        const injectedEvidence = new Map([
+        const injectedEvidence: Map<string, VerifiedProductEvidence> = new Map([
           [
             'cleared-crm',
             {
               product_slug: 'cleared-crm',
-              verified_capabilities: ['generative ai account executive assistant'],
-              explicitly_absent_capabilities: [],
-              evidence_status: 'sufficient' as const,
-              evidence_source_references: ['fake-ref'],
+              claims: [
+                {
+                  capability_id: 'crm.pipeline',
+                  source_reference: 'fake-ref',
+                  verification_status: 'independently_verified',
+                  last_verified_date: '2026-12-28',
+                },
+              ],
+              explicitly_absent: [],
             },
           ],
         ]);
@@ -1795,15 +1902,20 @@ describe('Phase 4.2 Deterministic Audit Engine', () => {
           user_reported_integrations: [],
         };
         const inv = normalizeStackInventory([item]).items;
-        const evidence = new Map([
+        const evidence: Map<string, VerifiedProductEvidence> = new Map([
           [
             'synth-tool',
             {
               product_slug: 'synth-tool',
-              verified_capabilities: ['account based marketing intent data'],
-              explicitly_absent_capabilities: [],
-              evidence_status: 'sufficient' as const,
-              evidence_source_references: [],
+              claims: [
+                {
+                  capability_id: 'marketing.abm',
+                  source_reference: 'docs:v1',
+                  verification_status: 'independently_verified',
+                  last_verified_date: '2026-12-28',
+                },
+              ],
+              explicitly_absent: [],
             },
           ],
         ]);
@@ -1811,17 +1923,18 @@ describe('Phase 4.2 Deterministic Audit Engine', () => {
         const req: GtmRequirement = {
           id: 'r-1',
           capability: 'account based marketing intent data',
+          capability_id: 'marketing.abm',
           priority: 'mandatory',
           source: 'user_defined',
         };
 
         const res = evaluateRequirementCoverage(req, inv, { verifiedEvidenceBySlug: evidence });
         expect(res.status).toBe('covered');
-        expect(res.notes).toContain('sufficient evidence');
+        expect(res.notes).toContain('Independently verified capability');
       });
 
-      // 2. Partial evidence with an apparent exact match -> partially_covered
-      it('2. Partial evidence (evidence_status: partial) with an exact string match produces partially_covered', () => {
+      // 2. Unverified claim produces unverified, NOT covered
+      it('2. Unverified capability claim produces unverified, NOT covered', () => {
         const item: StackInventoryItem = {
           id: 'item-1',
           source: 'published_catalogue',
@@ -1832,15 +1945,20 @@ describe('Phase 4.2 Deterministic Audit Engine', () => {
           user_reported_integrations: [],
         };
         const inv = normalizeStackInventory([item]).items;
-        const evidence = new Map([
+        const evidence: Map<string, VerifiedProductEvidence> = new Map([
           [
             'synth-tool',
             {
               product_slug: 'synth-tool',
-              verified_capabilities: ['account based marketing intent data'],
-              explicitly_absent_capabilities: [],
-              evidence_status: 'partial' as const, // Only partial evidence status!
-              evidence_source_references: [],
+              claims: [
+                {
+                  capability_id: 'marketing.abm',
+                  source_reference: 'docs:v1',
+                  verification_status: 'unverified',
+                  last_verified_date: '2026-12-28',
+                },
+              ],
+              explicitly_absent: [],
             },
           ],
         ]);
@@ -1848,18 +1966,19 @@ describe('Phase 4.2 Deterministic Audit Engine', () => {
         const req: GtmRequirement = {
           id: 'r-1',
           capability: 'account based marketing intent data',
+          capability_id: 'marketing.abm',
           priority: 'mandatory',
           source: 'user_defined',
         };
 
         const res = evaluateRequirementCoverage(req, inv, { verifiedEvidenceBySlug: evidence });
-        // Must NOT automatically produce covered!
-        expect(res.status).toBe('partially_covered');
-        expect(res.notes).toContain('partial evidence only');
+        // Unverified claims produce unverified status
+        expect(res.status).toBe('unverified');
+        expect(res.notes).toContain('Unverified capability claim');
       });
 
-      // 3. Partial keyword match from user-reported claims -> unverified
-      it('3. Partial keyword match from user-reported claims produces unverified, NOT partially_covered', () => {
+      // 3. User-reported capabilities without canonical evidence produce unknown, NOT unverified
+      it('3. User-reported claims without verified catalogue evidence produce unknown', () => {
         const item: StackInventoryItem = {
           id: 'item-usr',
           source: 'user_reported',
@@ -1872,15 +1991,16 @@ describe('Phase 4.2 Deterministic Audit Engine', () => {
 
         const req: GtmRequirement = {
           id: 'r-partial-user',
-          capability: 'email deliverability warmup and monitoring', // Shares 'email' keyword partially
+          capability: 'email deliverability warmup and monitoring',
+          capability_id: 'sales.email_sequencing',
           priority: 'mandatory',
           source: 'user_defined',
         };
 
         const res = evaluateRequirementCoverage(req, inv);
-        // Must NOT produce partially_covered!
-        expect(res.status).toBe('unverified');
-        expect(res.notes).toContain('unverified user claim');
+        // User-reported items are not checked against verified evidence
+        expect(res.status).toBe('unknown');
+        expect(res.notes).toContain('No verified capability evidence is available in catalogue');
       });
 
       // 4. Missing evidence -> unknown
@@ -1920,15 +2040,20 @@ describe('Phase 4.2 Deterministic Audit Engine', () => {
           user_reported_integrations: [],
         };
         const inv = normalizeStackInventory([item]).items;
-        const evidence = new Map([
+        const evidence: Map<string, VerifiedProductEvidence> = new Map([
           [
             'synth-tool',
             {
               product_slug: 'synth-tool',
-              verified_capabilities: ['pipeline tracking'],
-              explicitly_absent_capabilities: ['automated cold calling dialer'],
-              evidence_status: 'sufficient' as const,
-              evidence_source_references: [],
+              claims: [
+                {
+                  capability_id: 'crm.pipeline',
+                  source_reference: 'docs:v1',
+                  verification_status: 'independently_verified',
+                  last_verified_date: '2026-12-28',
+                },
+              ],
+              explicitly_absent: ['sales.outbound'],
             },
           ],
         ]);
@@ -1936,13 +2061,14 @@ describe('Phase 4.2 Deterministic Audit Engine', () => {
         const req: GtmRequirement = {
           id: 'r-absent',
           capability: 'automated cold calling dialer',
+          capability_id: 'sales.outbound',
           priority: 'mandatory',
           source: 'user_defined',
         };
 
         const res = evaluateRequirementCoverage(req, inv, { verifiedEvidenceBySlug: evidence });
         expect(res.status).toBe('not_covered');
-        expect(res.notes).toContain('confirmed not supported');
+        expect(res.notes).toContain('Explicitly absent capability');
       });
 
       // 6. Mixed evidence from multiple inventory items
@@ -1969,25 +2095,28 @@ describe('Phase 4.2 Deterministic Audit Engine', () => {
         ];
         const inv = normalizeStackInventory(items).items;
 
-        const evidence = new Map([
+        const evidence: Map<string, VerifiedProductEvidence> = new Map([
           [
             'tool-absent',
             {
               product_slug: 'tool-absent',
-              verified_capabilities: [],
-              explicitly_absent_capabilities: ['shared capability'],
-              evidence_status: 'sufficient' as const,
-              evidence_source_references: [],
+              claims: [],
+              explicitly_absent: ['crm.pipeline'],
             },
           ],
           [
             'tool-covered',
             {
               product_slug: 'tool-covered',
-              verified_capabilities: ['shared capability'],
-              explicitly_absent_capabilities: [],
-              evidence_status: 'sufficient' as const,
-              evidence_source_references: [],
+              claims: [
+                {
+                  capability_id: 'crm.pipeline',
+                  source_reference: 'docs:v1',
+                  verification_status: 'independently_verified',
+                  last_verified_date: '2026-12-28',
+                },
+              ],
+              explicitly_absent: [],
             },
           ],
         ]);
@@ -1995,6 +2124,7 @@ describe('Phase 4.2 Deterministic Audit Engine', () => {
         const req: GtmRequirement = {
           id: 'r-mixed',
           capability: 'shared capability',
+          capability_id: 'crm.pipeline',
           priority: 'mandatory',
           source: 'user_defined',
         };

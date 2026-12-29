@@ -7,6 +7,7 @@ import {
   PublicCatalogueMetadata,
   GtmCategory,
 } from '@/types/catalogue';
+import { ProductCapabilityEvidenceSchema, type ProductCapabilityEvidence } from '../stack-builder/capability-evidence';
 
 // Import only from generated, sanitized public catalogue JSON files
 import productsData from '@/data/catalogue/products.json';
@@ -15,6 +16,7 @@ import pricingPlansData from '@/data/catalogue/pricing_plans.json';
 import integrationsData from '@/data/catalogue/integrations.json';
 import indiaSuitabilityData from '@/data/catalogue/india_suitability.json';
 import metadataData from '@/data/catalogue/catalogue_metadata.json';
+import capabilityEvidenceData from '@/data/catalogue/capability_evidence.json';
 
 const products: readonly PublicProduct[] = productsData as PublicProduct[];
 const vendors: readonly PublicVendor[] = vendorsData as PublicVendor[];
@@ -22,6 +24,9 @@ const pricingPlans: readonly PublicPricingPlan[] = pricingPlansData as PublicPri
 const integrations: readonly PublicIntegration[] = integrationsData as PublicIntegration[];
 const indiaSuitability: readonly PublicIndiaSuitability[] = indiaSuitabilityData as PublicIndiaSuitability[];
 const metadata: PublicCatalogueMetadata = metadataData as PublicCatalogueMetadata;
+const capabilityEvidence: readonly ProductCapabilityEvidence[] = capabilityEvidenceData.map((e) =>
+  ProductCapabilityEvidenceSchema.parse(e)
+);
 
 /**
  * Returns all affirmatively cleared and published software products.
@@ -99,4 +104,22 @@ export function getPublishedIndiaSuitability(productSlug: string): PublicIndiaSu
  */
 export function getCatalogueMetadata(): PublicCatalogueMetadata {
   return { ...metadata };
+}
+
+/**
+ * Returns all published product capability evidence records.
+ * Each record contains per-capability claims with verification status and source references.
+ */
+export function getPublishedCapabilityEvidence(): readonly ProductCapabilityEvidence[] {
+  return [...capabilityEvidence];
+}
+
+/**
+ * Retrieves published capability evidence for a product by its canonical URL slug.
+ * Returns null if no evidence is published for the product.
+ */
+export function getPublishedCapabilityEvidenceBySlug(slug: string): ProductCapabilityEvidence | null {
+  if (!slug) return null;
+  const match = capabilityEvidence.find((e) => e.product_slug.toLowerCase() === slug.toLowerCase());
+  return match ? { ...match } : null;
 }
