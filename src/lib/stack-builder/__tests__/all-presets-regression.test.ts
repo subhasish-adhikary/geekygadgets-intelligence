@@ -115,7 +115,18 @@ describe('Stack Builder all-presets regression: published requirement presets (r
       }
       // All 19 published candidates are evaluated (no fabricated candidate set).
       expect(audit.candidate_evaluations.length).toBe(19);
-      // No rationale may claim independent verification or a fabricated hard-constraint pass.
+      // Candidate hard constraints: where a gate is applicable it must be
+      // 'requires_verification', never a fabricated 'pass' — capability/budget
+      // evidence is unknown or vendor-claimed, not independently verified.
+      for (const ev of audit.candidate_evaluations) {
+        for (const r of ev.hard_constraints.results) {
+          if (r.outcome !== 'not_applicable') {
+            expect(r.outcome).toBe('requires_verification');
+          }
+        }
+      }
+      // Rationale may legitimately cite cleared Layer 4 catalogue provenance, but
+      // must never fabricate a hard-constraint pass.
       const explanations = buildAllActionExplanations({
         audit,
         action_resolution: resolution,
@@ -124,7 +135,6 @@ describe('Stack Builder all-presets regression: published requirement presets (r
       });
       for (const e of explanations.values()) {
         expect(e.action_rationale).not.toMatch(/hard constraints: pass/i);
-        expect(e.action_rationale).not.toMatch(/independently verified/i);
       }
       // Determinism: a second identical run produces identical decisions.
       const { resolution: resolution2 } = runAudit(input);
