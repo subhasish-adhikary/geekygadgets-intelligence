@@ -324,9 +324,19 @@ it('carries the capability ID from a browser request through to a CRM recommenda
   // 4. The evidence status is correctly preserved as vendor_claimed
   expect(pipelineClaim?.verification_status).toBe('vendor_claimed');
 
-  // 5. The recommendation does not falsely claim independent verification
+  // 5. The recommendation does not falsely claim independent verification or substantiated gaps
   expect(crmAction.action_item.rationale.toLowerCase()).not.toContain('independently verified');
+  expect(crmAction.action_item.rationale.toLowerCase()).not.toContain('substantiated capability gap');
   expect(crmAction.action_item.risks_and_dependencies).toContain(
     'Capability fit rests on vendor claims, not independent verification.'
+  );
+
+  const crmRoadmapNode = body.roadmap.ordered_actions.find(
+    (n: { action_item: { id: string } }) => n.action_item.id === crmAction.action_item.id
+  );
+  expect(crmRoadmapNode).toBeDefined();
+  expect(crmRoadmapNode.expected_outcome.toLowerCase()).not.toContain('substantiated capability gap');
+  expect(crmRoadmapNode.explanation.action_rationale.toLowerCase()).not.toContain(
+    'substantiated capability gap'
   );
 });

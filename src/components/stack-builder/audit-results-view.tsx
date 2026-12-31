@@ -294,10 +294,14 @@ export function AuditResultsView({
   const unverifiedCoverageCount = audit_result.capability_coverage.filter(
     (c) => c.status === 'unverified'
   ).length;
+  const unknownCoverageCount = audit_result.capability_coverage.filter(
+    (c) => c.status === 'unknown'
+  ).length;
   const gapCoverageCount = audit_result.capability_coverage.filter(
     (c) => c.status === 'not_covered' || c.status === 'partially_covered'
   ).length;
-  const flaggedCoverageCount = gapCoverageCount + unverifiedCoverageCount;
+  const flaggedCoverageCount =
+    gapCoverageCount + unverifiedCoverageCount + unknownCoverageCount;
 
   return (
     <section aria-labelledby="audit-results-heading" className="space-y-6">
@@ -464,7 +468,7 @@ export function AuditResultsView({
           <CardHeader className="pb-4">
             <CardTitle className="text-lg">Capability Coverage &amp; Gaps</CardTitle>
             <CardDescription>
-              Coverage across submitted requirements ({coverageTotal} total, {flaggedCoverageCount} flagged: {gapCoverageCount} gap{gapCoverageCount === 1 ? '' : 's'}, {unverifiedCoverageCount} unverified).
+              Coverage across submitted requirements ({coverageTotal} total, {flaggedCoverageCount} flagged: {gapCoverageCount} gap{gapCoverageCount === 1 ? '' : 's'}, {unverifiedCoverageCount} unverified, {unknownCoverageCount} unknown).
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -497,7 +501,9 @@ export function AuditResultsView({
                       </Badge>
                     </div>
                     <div className="text-muted-foreground">
-                      {cov.category ?? 'Uncategorized'} • Priority: {cov.priority}
+                      {cov.category ?? 'Uncategorized'}
+                      {cov.capability_id ? ` • ${cov.capability_id}` : ''} • Priority:{' '}
+                      {cov.priority}
                       {cov.covering_inventory_ids.length > 0
                         ? ` • Matched inventory IDs: ${cov.covering_inventory_ids.join(', ')}`
                         : ' • No covering tool identified'}

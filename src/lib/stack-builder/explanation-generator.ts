@@ -355,7 +355,7 @@ function buildRuleRationale(
       const candidateUnavailable = !candidateEval
         ? ` The addition candidate ${targetLabel} evaluation is unavailable; fit is not asserted.`
         : '';
-      return `Selected "add" (${ruleId}) because a substantiated capability gap cannot be met by current stack tools: ${candidateHc} ${candidateScoreDetail} ${candidateProvenance} capability coverage: ${coverageDetail}. Cleared product ${targetLabel}${planLabel ? ` (plan "${planLabel}")` : ''} is evaluated against requirements within cumulative budget headroom.${candidateUnavailable}`;
+      return `Selected "add" (${ruleId}) because an identified capability gap cannot be met by current stack tools: ${candidateHc} ${candidateScoreDetail} ${candidateProvenance} capability coverage: ${coverageDetail}. Cleared product ${targetLabel}${planLabel ? ` (plan "${planLabel}")` : ''} is evaluated against requirements within cumulative budget headroom.${candidateUnavailable}`;
     }
     case 'ACT_INVESTIGATE_INVENTORY_CONFLICT':
       return `Selected "investigate" (${ruleId}) because duplicate inventory records for ${toolLabel} contain conflicting commercial or plan metadata: ${incumbentHc} ${incumbentProvenance} capability coverage: ${coverageDetail}. Must be reconciled before spend or replacement decisions.`;

@@ -302,4 +302,33 @@ describe('Phase 4.5 WP2B Unit 3: RequirementsEditor Component', () => {
     fireEvent.click(within(customCard).getByRole('button', { name: /Remove/i }));
     expect(container.querySelector('[data-requirement-id="req-custom-remove"]')).toBeNull();
   });
+
+  it('propagates optional canonical capability_id when creating a custom user-defined requirement', () => {
+    const onChange = vi.fn();
+    render(
+      <RequirementsEditor
+        rows={[]}
+        onChange={onChange}
+        skippedRules={[]}
+        onResetPreset={vi.fn()}
+        existingToolNames={[]}
+        errors={{}}
+      />
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: /Add custom requirement/i }));
+    fireEvent.change(screen.getByLabelText(/Capability Description/i), {
+      target: { value: 'CRM deal pipeline management' },
+    });
+    fireEvent.change(screen.getByLabelText(/Canonical Capability/i), {
+      target: { value: 'crm.pipeline' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: /Add requirement to audit/i }));
+
+    expect(onChange).toHaveBeenCalledTimes(1);
+    const createdRows = onChange.mock.calls[0]?.[0] as RequirementDraftItem[];
+    expect(createdRows).toHaveLength(1);
+    expect(createdRows[0]!.requirement.capability_id).toBe('crm.pipeline');
+    expect(createdRows[0]!.requirement.source).toBe('user_defined');
+  });
 });
