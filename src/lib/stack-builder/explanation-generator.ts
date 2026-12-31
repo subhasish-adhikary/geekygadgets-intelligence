@@ -1,3 +1,4 @@
+import { productSupports } from './capability-evidence-provider';
 import { z } from 'zod';
 import {
   resolveStackCatalogProvider,
@@ -21,7 +22,6 @@ import {
   ActionDecisionRuleIdSchema,
   evaluateAllPlansForProduct,
 } from './action-resolution';
-import { getPublishedCapabilityEvidenceBySlug } from '@/lib/data/catalogue';
 import type {
   CandidateAuditResult,
   DeterministicAuditOutput,
@@ -867,17 +867,15 @@ function collectRejectedAlternatives(params: {
 
       if (!prod) continue;
 
-      const prodEvidence = getPublishedCapabilityEvidenceBySlug(prod.slug);
+      const requireVerifiedForExplanation =
+        act.action === 'replace' || ruleId === 'ACT_INVESTIGATE_NO_VERIFIED_REPLACEMENT';
       const matchesCap =
         affectedCaps.length > 0 &&
-        affectedCaps.some((cap) => {
-          if (!prodEvidence) return false;
-          const capId = reqIdByCap.get(cap);
-          if (!capId) return false;
-          return prodEvidence.claims.some(
-            (c) => c.capability_id === capId && c.verification_status !== 'unverified'
-          );
-        });
+        affectedCaps.some((cap) =>
+          productSupports(prod.slug, cap, requirements, {
+            requireVerified: requireVerifiedForExplanation,
+          })
+        );
       const sameCategory = affectedCategories.has(prod.category);
 
       if (!matchesCap && !sameCategory) continue;
@@ -910,23 +908,18 @@ function collectRejectedAlternatives(params: {
 
       const coversAllCaps =
         affectedCaps.length === 0 ||
-        affectedCaps.every((cap) => {
-          if (!prodEvidence) return false;
-          const capId = reqIdByCap.get(cap);
-          if (!capId) return false;
-          return prodEvidence.claims.some(
-            (c) => c.capability_id === capId && c.verification_status !== 'unverified'
-          );
-        });
+        affectedCaps.every((cap) =>
+          productSupports(prod.slug, cap, requirements, {
+            requireVerified: requireVerifiedForExplanation,
+          })
+        );
       if (!coversAllCaps) {
-        const missingCaps = affectedCaps.filter((cap) => {
-          if (!prodEvidence) return true;
-          const capId = reqIdByCap.get(cap);
-          if (!capId) return true;
-          return !prodEvidence.claims.some(
-            (c) => c.capability_id === capId && c.verification_status !== 'unverified'
-          );
-        });
+        const missingCaps = affectedCaps.filter(
+          (cap) =>
+            !productSupports(prod.slug, cap, requirements, {
+              requireVerified: requireVerifiedForExplanation,
+            })
+        );
         addRejection({
           candidate_slug: prod.slug,
           candidate_name: prod.name,

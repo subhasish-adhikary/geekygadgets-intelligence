@@ -1,3 +1,4 @@
+import { CapabilityIdSchema } from './capability-taxonomy';
 import { z } from 'zod';
 import { CANONICAL_GTM_CATEGORIES } from '@/types/catalogue';
 import type {
@@ -258,6 +259,7 @@ export const ClientAuditRequirementSchema = z
   .object({
     id: z.string().trim().min(1, 'Requirement ID is required'),
     capability: z.string().trim().min(1, 'Capability description is required'),
+    capability_id: CapabilityIdSchema.nullish(),
     category: ClientGtmCategorySchema.nullish(),
     priority: z.enum(['mandatory', 'important', 'optional']),
     source: z.enum(['user_defined', 'context_derived']),
@@ -707,6 +709,7 @@ export function buildAuditRequestFromDraft(
       const item: Record<string, unknown> = {
         id: req.id,
         capability: req.capability.trim(),
+        capability_id: req.capability_id ?? null,
         category: req.category ?? null,
         priority: req.priority,
         source: req.source,

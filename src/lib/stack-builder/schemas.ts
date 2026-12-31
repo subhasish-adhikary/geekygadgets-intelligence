@@ -159,6 +159,7 @@ export const CapabilityCoverageStatusSchema = z.enum([
 export const CapabilityCoverageItemSchema = z.object({
   requirement_id: z.string().min(1),
   capability: z.string().min(1),
+  capability_id: CapabilityIdSchema.nullish(),
   category: GtmCategorySchema.nullish(),
   priority: RequirementPrioritySchema,
   status: CapabilityCoverageStatusSchema,

@@ -1,3 +1,4 @@
+import { productSupports } from './capability-evidence-provider';
 import { z } from 'zod';
 import {
   resolveStackCatalogProvider,
@@ -627,11 +628,15 @@ function generateEvidenceBackedAlternatives(params: {
           const requiredCapabilityIds = requiredCaps
             .map((cap) => reqIdByCap.get(cap))
             .filter((id): id is CapabilityId => Boolean(id));
+          const requireVerifiedAlt = act.action === 'replace';
           if (
             requiredCapabilityIds.length === 0 ||
             !requiredCapabilityIds.every((capId) =>
-              candEvidence.claims.some(
-                (c) => c.capability_id === capId && c.verification_status !== 'unverified'
+              productSupports(
+                candProd.slug,
+                capId,
+                [{ capability: capId, capability_id: capId }],
+                { requireVerified: requireVerifiedAlt }
               )
             )
           ) {
@@ -918,16 +923,12 @@ function generateEvidenceBackedAlternatives(params: {
             c.covering_inventory_ids.includes(survivorItem.id) &&
             (c.priority === 'mandatory' || c.priority === 'important')
         );
-        const redundantEvidence = redundantProd
-          ? getPublishedCapabilityEvidenceBySlug(redundantProd.slug)
-          : null;
         const redundantPreservesAll = survivorReqs.every((cov) => {
           if (cov.status !== 'covered') return false;
           if (!cov.capability_id) return false;
-          if (!redundantEvidence) return false;
-          return redundantEvidence.claims.some(
-            (c) => c.capability_id === cov.capability_id && c.verification_status !== 'unverified'
-          );
+          return productSupports(redundantProd.slug, cov.capability, [cov], {
+            requireVerified: true,
+          });
         });
 
         const redundantPricing = inventoryPricingById.get(invItem.id) ?? null;

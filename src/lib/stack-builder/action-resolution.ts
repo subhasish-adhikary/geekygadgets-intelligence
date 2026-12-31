@@ -1,3 +1,4 @@
+import { productSupports } from './capability-evidence-provider';
 import { z } from 'zod';
 import {
   resolveStackCatalogProvider,
@@ -691,7 +692,8 @@ function findDefensibleAlternativeCandidate(
   baseSpendComparable?: boolean,
   allowAnnualAmortization = false,
   outLimitations?: string[],
-  catalogProvider: StackCatalogProvider = resolveStackCatalogProvider('published')
+  catalogProvider: StackCatalogProvider = resolveStackCatalogProvider('published'),
+  requireVerified = true
 ): EvaluatedAlternativeCandidate | null {
   // Ensure candidates strictly follow deterministic suitability ranking
   const sortedScoring = [...rankedCandidates].sort(compareSuitabilityResults);
@@ -737,8 +739,11 @@ function findDefensibleAlternativeCandidate(
     const coversAll =
       requiredCapabilityIds.length > 0 &&
       requiredCapabilityIds.every((capId) =>
-        pubEvidence.claims.some(
-          (c) => c.capability_id === capId && c.verification_status !== 'unverified'
+        productSupports(
+          pubProduct.slug,
+          capId,
+          [{ capability: capId, capability_id: capId }],
+          { requireVerified }
         )
       );
     if (!coversAll) continue;
@@ -952,16 +957,12 @@ export function resolveStackActions(input: ActionResolutionInput): ActionResolut
     const redundantCovs = (coverageByItemId.get(redundant.id) ?? []).filter(
       (c) => c.priority === 'mandatory' || c.priority === 'important'
     );
-    const survivorProduct = trustedProductsBySlug.get(survivor.product_slug!.toLowerCase());
-    const survivorEvidence = survivorProduct ? getPublishedCapabilityEvidenceBySlug(survivorProduct.slug) : null;
-
     const allRequiredPreserved = redundantCovs.every((cov) => {
       if (cov.status !== 'covered') return false;
       if (!cov.capability_id) return false;
-      if (!survivorEvidence) return false;
-      return survivorEvidence.claims.some(
-        (c) => c.capability_id === cov.capability_id && c.verification_status !== 'unverified'
-      );
+      return productSupports(survivor.product_slug!, cov.capability, [cov], {
+        requireVerified: true,
+      });
     });
 
     if (!allRequiredPreserved) continue;
@@ -1272,7 +1273,8 @@ export function resolveStackActions(input: ActionResolutionInput): ActionResolut
         false,
         allowAnnualAmortization,
         replacePlanLimitations,
-        catalogProvider
+        catalogProvider,
+        true
       );
 
       if (replacePlanLimitations.length > 0) {
@@ -1630,14 +1632,10 @@ export function resolveStackActions(input: ActionResolutionInput): ActionResolut
     // Try selecting from already-added candidates in this audit run first (multi-role consolidation)
     let matchedAlreadyAdded: EvaluatedAlternativeCandidate | null = null;
     for (const addedEntry of gapRequirementsCoveredByAdds.values()) {
-      const addedEvidence = getPublishedCapabilityEvidenceBySlug(addedEntry.candidate.product.slug);
-      const gapCapId = gap.capability_id ?? null;
       if (
-        gapCapId &&
-        addedEvidence &&
-        addedEvidence.claims.some(
-          (c) => c.capability_id === gapCapId && c.verification_status !== 'unverified'
-        )
+        productSupports(addedEntry.candidate.product.slug, gap.capability, [gap], {
+          requireVerified: false,
+        })
       ) {
         // Also verify integrations for this gap requirement
         const extraInt = evaluateIntegrationCompatibility({
@@ -1678,7 +1676,8 @@ export function resolveStackActions(input: ActionResolutionInput): ActionResolut
       runningSpendComparable,
       allowAnnualAmortization,
       gapFallbackLimitations,
-      catalogProvider
+      catalogProvider,
+      false
     );
 
     if (gapFallbackLimitations.length > 0) {
@@ -1734,6 +1733,10 @@ export function resolveStackActions(input: ActionResolutionInput): ActionResolut
       allow_annual_to_monthly_amortization: allowAnnualAmortization,
     });
 
+    const allGapsIndependentlyVerified = coveredGaps.every((g) =>
+      productSupports(slug, g.capability, [g], { requireVerified: true })
+    );
+
     const actionItem = OptimizationActionItemSchema.parse({
       id: `act-add-${slug}`,
       action: 'add',
@@ -1741,11 +1744,14 @@ export function resolveStackActions(input: ActionResolutionInput): ActionResolut
       target_inventory_id: null,
       recommended_product_slug: slug,
       recommended_plan_name: candidate.selectedPlan.plan_name,
-      rationale: `Add verified catalogue product ${candidate.product.name} (${candidate.selectedPlan.plan_name}) to address substantiated capability gap(s): ${gapCaps.join(', ')}. Satisfies hard constraints and achieved evaluated suitability rank.`,
+      rationale: `Add catalogue product ${candidate.product.name} (${candidate.selectedPlan.plan_name}) to address identified capability gap(s): ${gapCaps.join(', ')}. Satisfies hard constraints and achieved evaluated suitability rank.`,
       affected_capabilities: gapCaps,
       estimated_cost_impact: delta,
       risks_and_dependencies: Array.from(
         new Set([
+          ...(allGapsIndependentlyVerified
+            ? []
+            : ['Capability fit rests on vendor claims, not independent verification.']),
           'Verify implementation timeline and onboarding effort outside v1 recurring spend.',
           ...candidate.pricing.notes,
           ...candidate.planLimitations,

@@ -139,6 +139,7 @@ export function RequirementsEditor({
         requirement: {
           ...r.requirement,
           capability: nextCapability,
+          capability_id: nextCapability === r.requirement.capability ? r.requirement.capability_id : null,
           category: nextCategory,
           priority: nextPriority,
           source: 'user_defined',

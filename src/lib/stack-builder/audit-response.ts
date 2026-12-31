@@ -9,6 +9,7 @@ import {
   RoadmapAlternativeOptionSchema,
   VerificationBlockersSchema,
 } from './roadmap-generator';
+import { CapabilityIdSchema } from './capability-taxonomy';
 import {
   BusinessContextSchema,
   CapabilityCoverageStatusSchema,
@@ -56,6 +57,7 @@ export const ClientSafeCapabilityCoverageItemSchema = z
   .object({
     requirement_id: z.string().min(1),
     capability: z.string().min(1),
+    capability_id: CapabilityIdSchema.nullable().optional(),
     category: GtmCategorySchema.nullable(),
     priority: RequirementPrioritySchema,
     status: CapabilityCoverageStatusSchema,
@@ -296,6 +298,7 @@ function projectCapabilityCoverageItem(
   return {
     requirement_id: item.requirement_id,
     capability: item.capability,
+    capability_id: item.capability_id ?? null,
     category: item.category ?? null,
     priority: item.priority,
     status: item.status,
