@@ -268,42 +268,60 @@ function buildRuleRationale(
   ruleId: ActionDecisionRuleId,
   decision: ResolvedActionDecision,
   invItem: NormalizedInventoryItem | null,
-  proposedProduct: PublicProduct | null
+  proposedProduct: PublicProduct | null,
+  candidateEval: CandidateAuditResult | null,
+  scoreResult: DetailedScoringResult | null,
+  coverageItems: readonly CapabilityCoverageItem[]
 ): string {
   const toolLabel = invItem?.product_name ?? decision.action_item.target_inventory_id ?? 'target stack item';
   const targetLabel =
     proposedProduct?.name ?? decision.action_item.recommended_product_slug ?? 'recommended option';
   const planLabel = decision.action_item.recommended_plan_name;
 
+  const coverageDetail =
+    coverageItems.length > 0
+      ? coverageItems.map((c) => `${c.capability} [${c.requirement_id}, ${c.status}]`).join('; ')
+      : 'no mapped capability coverage';
+
+  const hc = candidateEval?.hard_constraints;
+  const hcDetail = hc
+    ? `hard constraints: ${hc.overall_outcome} (${hc.results.length} evaluated; failures=${hc.has_failure}; unverified=${hc.has_unverified})`
+    : 'no hard constraint evaluation';
+
+  const scoreDetail =
+    scoreResult && scoreResult.weighted_total !== null
+      ? `weighted suitability score ${scoreResult.weighted_total} (status: ${scoreResult.status})`
+      : 'suitability score unavailable';
+
   switch (ruleId) {
     case 'ACT_KEEP_VERIFIED_TOOL':
-      return `Selected "keep" (${ruleId}) because ${toolLabel} is backed by cleared catalogue evidence, satisfies mapped requirements within budget and commitment constraints, and avoids unnecessary migration disruption.`;
+      return `Selected "keep" (${ruleId}) because ${toolLabel} is Layer 4 cleared and verified: ${hcDetail}; ${scoreDetail}; capability coverage: ${coverageDetail}. Retaining avoids unnecessary migration disruption.`;
     case 'ACT_CONFIGURE_ENABLE_CAPABILITY':
-      return `Selected "configure" (${ruleId}) because ${toolLabel} already supports verified partial capabilities that can be enabled without replacing an established stack tool.`;
+      return `Selected "configure" (${ruleId}) because ${toolLabel} supports verified partial capabilities that can be enabled: ${hcDetail}; ${scoreDetail}; capability coverage: ${coverageDetail}. No replacement of established stack tool required.`;
     case 'ACT_CONFIGURE_INTEGRATION_SETUP':
-      return `Selected "configure" (${ruleId}) because verified non-native integration mechanisms exist on ${toolLabel}, allowing connector setup rather than vendor replacement.`;
+      return `Selected "configure" (${ruleId}) because verified non-native integration mechanisms exist on ${toolLabel}: ${hcDetail}; ${scoreDetail}; capability coverage: ${coverageDetail}. Connector setup preferred over vendor replacement.`;
     case 'ACT_CONFIGURE_PLAN_UPGRADE':
-      return `Selected "configure" (${ruleId}) to upgrade ${toolLabel}${planLabel ? ` to plan "${planLabel}"` : ''} because mandatory integrations depend strictly on a verified higher tier on the same product and remain within budget at lowest comparable eligible cost.`;
+      return `Selected "configure" (${ruleId}) to upgrade ${toolLabel}${planLabel ? ` to plan "${planLabel}"` : ''} because mandatory integrations depend on a verified higher tier: ${hcDetail}; ${scoreDetail}; capability coverage: ${coverageDetail}. Remains within budget at lowest comparable eligible cost.`;
     case 'ACT_CONSOLIDATE_VERIFIED_OVERLAP':
-      return `Selected "consolidate" (${ruleId}) because verified overlap establishes that mandatory and important capabilities on ${toolLabel} are preserved by surviving cleared tool ${targetLabel}.`;
+      return `Selected "consolidate" (${ruleId}) because verified overlap establishes that mandatory and important capabilities on ${toolLabel} are preserved by surviving cleared tool ${targetLabel}: ${hcDetail}; ${scoreDetail}; capability coverage: ${coverageDetail}.`;
     case 'ACT_REPLACE_WITH_VERIFIED_ALTERNATIVE':
-      return `Selected "replace" (${ruleId}) only after verified material constraints failed on ${toolLabel} and cleared catalogue candidate ${targetLabel}${planLabel ? ` (plan "${planLabel}")` : ''} satisfied all hard constraints and lowest-cost eligible tier checks.`;
+      return `Selected "replace" (${ruleId}) because verified material constraints failed on ${toolLabel} (${hcDetail}) and cleared catalogue candidate ${targetLabel}${planLabel ? ` (plan "${planLabel}")` : ''} satisfies all hard constraints and lowest-cost eligible tier checks: ${scoreDetail}; capability coverage: ${coverageDetail}.`;
     case 'ACT_ADD_FOR_SUBSTANTIATED_GAP':
-      return `Selected "add" (${ruleId}) because a substantiated capability gap cannot be met by current stack tools and cleared product ${targetLabel}${planLabel ? ` (plan "${planLabel}")` : ''} fits all requirements within cumulative budget headroom.`;
+      return `Selected "add" (${ruleId}) because a substantiated capability gap cannot be met by current stack tools: ${hcDetail}; ${scoreDetail}; capability coverage: ${coverageDetail}. Cleared product ${targetLabel}${planLabel ? ` (plan "${planLabel}")` : ''} fits all requirements within cumulative budget headroom.`;
     case 'ACT_INVESTIGATE_INVENTORY_CONFLICT':
-      return `Selected "investigate" (${ruleId}) because duplicate inventory records for ${toolLabel} contain conflicting commercial or plan metadata that must be reconciled before making spend or replacement decisions.`;
+      return `Selected "investigate" (${ruleId}) because duplicate inventory records for ${toolLabel} contain conflicting commercial or plan metadata: ${hcDetail}; ${scoreDetail}; capability coverage: ${coverageDetail}. Must be reconciled before spend or replacement decisions.`;
     case 'ACT_INVESTIGATE_USER_REPORTED_OR_UNVERIFIED':
-      return `Selected "investigate" (${ruleId}) because ${toolLabel} relies on user-reported assertions or an uncleared catalogue reference; unverified claims cannot establish capability coverage or justify replacement.`;
+      return `Selected "investigate" (${ruleId}) because ${toolLabel} relies on user-reported assertions or an uncleared catalogue reference: ${hcDetail}; ${scoreDetail}; capability coverage: ${coverageDetail}. Unverified claims cannot establish capability coverage or justify replacement.`;
     case 'ACT_INVESTIGATE_PRICING_OR_FX_INCOMPLETE':
-      return `Selected "investigate" (${ruleId}) because commercial cost, contract commitment, quantity, interval, or FX conversion cannot be compared against budget without fabricating missing financial inputs.`;
+      return `Selected "investigate" (${ruleId}) because commercial cost, contract commitment, quantity, interval, or FX conversion cannot be compared against budget for ${toolLabel}: ${hcDetail}; ${scoreDetail}; capability coverage: ${coverageDetail}. No financial inputs fabricated.`;
     case 'ACT_INVESTIGATE_INTEGRATION_UNCERTAIN_OR_CONTRADICTED':
-      return `Selected "investigate" (${ruleId}) because mandatory integration evidence for ${toolLabel} is contradictory, unverified, plan-ambiguous, or lacks an eligible tier.`;
+      return `Selected "investigate" (${ruleId}) because mandatory integration evidence for ${toolLabel} is contradictory, unverified, plan-ambiguous, or lacks an eligible tier: ${hcDetail}; ${scoreDetail}; capability coverage: ${coverageDetail}.`;
     case 'ACT_INVESTIGATE_NO_VERIFIED_REPLACEMENT':
-      return `Selected "investigate" (${ruleId}) because verified failures affect ${toolLabel}, yet zero Layer 4 cleared catalogue candidates satisfy all capability, integration, and budget constraints.`;
+      return `Selected "investigate" (${ruleId}) because verified failures affect ${toolLabel}: ${hcDetail}; ${scoreDetail}; capability coverage: ${coverageDetail}. Zero Layer 4 cleared catalogue candidates satisfy all capability, integration, and budget constraints.`;
     case 'ACT_INVESTIGATE_GAP_INSUFFICIENT_EVIDENCE':
-      return `Selected "investigate" (${ruleId}) because required capability gaps lack sufficient verified catalogue or tool evidence to recommend a confirmed addition or confirm existing user assertions.`;
+      return `Selected "investigate" (${ruleId}) because required capability gaps lack sufficient verified catalogue or tool evidence: ${hcDetail}; ${scoreDetail}; capability coverage: ${coverageDetail}. Cannot recommend a confirmed addition or confirm existing user assertions.`;
     case 'ACT_INVESTIGATE_UNMAPPED_SPEND':
-      return `Selected "investigate" (${ruleId}) because ${toolLabel} carries quantified recurring spend with zero mapped GTM requirements; verify active business necessity prior to renewal or retirement.`;
+      return `Selected "investigate" (${ruleId}) because ${toolLabel} carries quantified recurring spend with zero mapped GTM requirements: ${hcDetail}; ${scoreDetail}; capability coverage: ${coverageDetail}. Verify active business necessity prior to renewal or retirement.`;
   }
 }
 
@@ -1147,7 +1165,10 @@ export function buildActionExplanation(ctx: ActionExplanationContext): ActionExp
       decision.decision_rule_id,
       decision,
       resolvedInvItem,
-      proposedProduct
+      proposedProduct,
+      proposedCandidateEval,
+      proposedScore,
+      affectedCovs
     ),
     pricing_implications: formatPricingImplications(
       decision,
