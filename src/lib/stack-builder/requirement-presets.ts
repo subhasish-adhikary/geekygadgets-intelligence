@@ -199,6 +199,7 @@ function buildPreset(params: {
   id: string;
   rule_id: string;
   capability: string;
+  capability_id: CapabilityId;
   category: GtmCategory;
   priority: 'important' | 'optional';
   rationale: string;
@@ -208,6 +209,7 @@ function buildPreset(params: {
     requirement: {
       id: params.id,
       capability: params.capability,
+      capability_id: params.capability_id,
       category: params.category,
       priority: params.priority,
       source: 'context_derived',
@@ -250,6 +252,7 @@ export function generateRequirementPresets(
         id: 'preset-crm-revenue-ops',
         rule_id: 'rule-crm-revenue-ops',
         capability: 'Pipeline and deal tracking',
+        capability_id: 'crm.pipeline',
         category: 'CRM and Revenue Operations',
         priority: 'important',
         rationale: 'Suggested because gtm_motion is founder_led; lightweight deal visibility helps structure early sales.',
@@ -262,6 +265,7 @@ export function generateRequirementPresets(
         id: 'preset-crm-revenue-ops',
         rule_id: 'rule-crm-revenue-ops',
         capability: 'CRM pipeline and contact management',
+        capability_id: 'crm.pipeline',
         category: 'CRM and Revenue Operations',
         priority: 'important',
         rationale: `Suggested because gtm_motion is ${ctx.gtm_motion}; structured pipeline and contact management support repeatable execution.`,
@@ -292,6 +296,7 @@ export function generateRequirementPresets(
           id: 'preset-prospecting-enrichment',
           rule_id: 'rule-prospecting-enrichment',
           capability: 'Lead prospecting and contact enrichment',
+          capability_id: 'prospecting.contact_enrichment',
           category: 'Prospecting and Enrichment',
           priority: 'optional',
           rationale: `Suggested for ${ctx.gtm_motion} motion alongside supplied team size or stage context.`,
@@ -325,6 +330,7 @@ export function generateRequirementPresets(
         id: 'preset-sales-engagement-outbound',
         rule_id: 'rule-sales-engagement-outbound',
         capability: 'Outbound sales engagement and sequencing',
+        capability_id: 'sales.outbound',
         category: 'Sales Engagement and Outbound',
         priority: 'important',
         rationale: `Suggested because gtm_motion is ${ctx.gtm_motion}.`,
@@ -355,6 +361,7 @@ export function generateRequirementPresets(
         id: 'preset-marketing-automation-abm',
         rule_id: 'rule-marketing-automation-abm',
         capability,
+        capability_id: ctx.gtm_motion === 'account_based' ? 'marketing.abm' : 'marketing.email_automation',
         category: 'Marketing Automation and ABM',
         priority: 'important',
         rationale: `Suggested because gtm_motion is ${ctx.gtm_motion}.`,
@@ -367,6 +374,7 @@ export function generateRequirementPresets(
         id: 'preset-marketing-automation-abm',
         rule_id: 'rule-marketing-automation-abm',
         capability: 'Product-led lifecycle nurture and messaging',
+        capability_id: 'marketing.email_automation',
         category: 'Marketing Automation and ABM',
         priority: 'optional',
         rationale: 'Suggested because gtm_motion is product_led; optional lifecycle messaging supports user activation.',
@@ -391,6 +399,7 @@ export function generateRequirementPresets(
         id: 'preset-workflow-automation',
         rule_id: 'rule-workflow-automation',
         capability: 'Workflow automation and cross-tool routing',
+        capability_id: 'automation.workflow_execution',
         category: 'Workflow Automation',
         priority: 'optional',
         rationale: 'Suggested based on team coordination complexity from supplied team size, stage, or hybrid motion.',
@@ -428,6 +437,7 @@ export function generateRequirementPresets(
         id: 'preset-analytics-attribution',
         rule_id: 'rule-analytics-attribution',
         capability: 'GTM analytics and revenue attribution',
+        capability_id: 'analytics.attribution',
         category: 'Analytics and Attribution',
         priority: 'optional',
         rationale: 'Suggested based on supplied GTM motion or scaling stage for funnel visibility.',
@@ -502,6 +512,10 @@ export function applyRequirementPresetEdit(
         ? validatedPatch.required_integration
         : preset.requirement.required_integration ?? null,
   };
+
+  if (!capabilityChanged && preset.requirement.capability_id) {
+    nextRequirement.capability_id = preset.requirement.capability_id;
+  }
 
   const nextAdditionalContext =
     validatedPatch.additional_context !== undefined

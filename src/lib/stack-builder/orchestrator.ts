@@ -229,6 +229,7 @@ function buildRequirementRepresentations(
     const baseReq: GtmRequirement = {
       id: req.id,
       capability: req.capability,
+      capability_id: req.capability_id ?? null,
       category: req.category ?? null,
       priority: req.priority,
       source: req.source,
