@@ -1744,7 +1744,7 @@ export function resolveStackActions(input: ActionResolutionInput): ActionResolut
       target_inventory_id: null,
       recommended_product_slug: slug,
       recommended_plan_name: candidate.selectedPlan.plan_name,
-      rationale: `Add catalogue product ${candidate.product.name} (${candidate.selectedPlan.plan_name}) to address substantiated capability gap(s): ${gapCaps.join(', ')}. Satisfies hard constraints and achieved evaluated suitability rank.`,
+      rationale: `Add catalogue product ${candidate.product.name} (${candidate.selectedPlan.plan_name}) to address identified capability gap(s): ${gapCaps.join(', ')}. Satisfies hard constraints and achieved evaluated suitability rank.`,
       affected_capabilities: gapCaps,
       estimated_cost_impact: delta,
       risks_and_dependencies: Array.from(
