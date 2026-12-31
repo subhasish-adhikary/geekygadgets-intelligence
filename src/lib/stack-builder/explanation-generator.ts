@@ -264,13 +264,52 @@ function dedupeSorted(values: readonly string[]): string[] {
   return Array.from(new Set(values.map((v) => v.trim()).filter((v) => v.length > 0))).sort();
 }
 
+function describeHardConstraintEvaluation(
+  eval_: CandidateAuditResult | null,
+  label: string
+): string {
+  if (!eval_) {
+    return `${label} hard-constraint evaluation unavailable (no evaluated candidate record).`;
+  }
+  const hc = eval_.hard_constraints;
+  return `${label} hard constraints: ${hc.overall_outcome} (${hc.results.length} evaluated; failures=${hc.has_failure}; unverified=${hc.has_unverified}).`;
+}
+
+function describeSuitabilityScore(
+  score: DetailedScoringResult | null,
+  label: string
+): string {
+  if (!score || score.weighted_total === null) {
+    return `${label} suitability score unavailable.`;
+  }
+  return `${label} weighted suitability score ${score.weighted_total} (status: ${score.status}).`;
+}
+
+function describeEvidenceProvenance(
+  invItem: NormalizedInventoryItem | null,
+  label: string
+): string {
+  if (!invItem) {
+    return `${label} provenance: no existing inventory item.`;
+  }
+  if (invItem.source === 'user_reported') {
+    return `${label} provenance: user-reported, unverified assertions (not independently verified).`;
+  }
+  if (invItem.product_slug) {
+    return `${label} provenance: cleared Layer 4 catalogue evidence (independently verified).`;
+  }
+  return `${label} provenance: unverified or unclear catalogue reference.`;
+}
+
 function buildRuleRationale(
   ruleId: ActionDecisionRuleId,
   decision: ResolvedActionDecision,
   invItem: NormalizedInventoryItem | null,
   proposedProduct: PublicProduct | null,
+  incumbentEval: CandidateAuditResult | null,
   candidateEval: CandidateAuditResult | null,
-  scoreResult: DetailedScoringResult | null,
+  incumbentScore: DetailedScoringResult | null,
+  candidateScore: DetailedScoringResult | null,
   coverageItems: readonly CapabilityCoverageItem[]
 ): string {
   const toolLabel = invItem?.product_name ?? decision.action_item.target_inventory_id ?? 'target stack item';
@@ -283,45 +322,59 @@ function buildRuleRationale(
       ? coverageItems.map((c) => `${c.capability} [${c.requirement_id}, ${c.status}]`).join('; ')
       : 'no mapped capability coverage';
 
-  const hc = candidateEval?.hard_constraints;
-  const hcDetail = hc
-    ? `hard constraints: ${hc.overall_outcome} (${hc.results.length} evaluated; failures=${hc.has_failure}; unverified=${hc.has_unverified})`
-    : 'no hard constraint evaluation';
-
-  const scoreDetail =
-    scoreResult && scoreResult.weighted_total !== null
-      ? `weighted suitability score ${scoreResult.weighted_total} (status: ${scoreResult.status})`
-      : 'suitability score unavailable';
+  const incumbentHc = describeHardConstraintEvaluation(incumbentEval, toolLabel);
+  const candidateHc = describeHardConstraintEvaluation(candidateEval, targetLabel);
+  const incumbentScoreDetail = describeSuitabilityScore(incumbentScore, toolLabel);
+  const candidateScoreDetail = describeSuitabilityScore(candidateScore, targetLabel);
+  const incumbentProvenance = describeEvidenceProvenance(invItem, toolLabel);
+  const candidateProvenance = proposedProduct
+    ? `${targetLabel} provenance: cleared Layer 4 catalogue evidence (independently verified).`
+    : `${targetLabel} provenance: no cleared catalogue product.`;
 
   switch (ruleId) {
     case 'ACT_KEEP_VERIFIED_TOOL':
-      return `Selected "keep" (${ruleId}) because ${toolLabel} is Layer 4 cleared and verified: ${hcDetail}; ${scoreDetail}; capability coverage: ${coverageDetail}. Retaining avoids unnecessary migration disruption.`;
+      return `Selected "keep" (${ruleId}) because ${toolLabel} is retained: ${incumbentHc} ${incumbentScoreDetail} ${incumbentProvenance} capability coverage: ${coverageDetail}. Retaining avoids unnecessary migration disruption.`;
     case 'ACT_CONFIGURE_ENABLE_CAPABILITY':
-      return `Selected "configure" (${ruleId}) because ${toolLabel} supports verified partial capabilities that can be enabled: ${hcDetail}; ${scoreDetail}; capability coverage: ${coverageDetail}. No replacement of established stack tool required.`;
+      return `Selected "configure" (${ruleId}) because ${toolLabel} supports partial capabilities that can be enabled: ${incumbentHc} ${incumbentScoreDetail} ${incumbentProvenance} capability coverage: ${coverageDetail}. No replacement of established stack tool required.`;
     case 'ACT_CONFIGURE_INTEGRATION_SETUP':
-      return `Selected "configure" (${ruleId}) because verified non-native integration mechanisms exist on ${toolLabel}: ${hcDetail}; ${scoreDetail}; capability coverage: ${coverageDetail}. Connector setup preferred over vendor replacement.`;
+      return `Selected "configure" (${ruleId}) because verified non-native integration mechanisms exist on ${toolLabel}: ${incumbentHc} ${incumbentScoreDetail} ${incumbentProvenance} capability coverage: ${coverageDetail}. Connector setup preferred over vendor replacement.`;
     case 'ACT_CONFIGURE_PLAN_UPGRADE':
-      return `Selected "configure" (${ruleId}) to upgrade ${toolLabel}${planLabel ? ` to plan "${planLabel}"` : ''} because mandatory integrations depend on a verified higher tier: ${hcDetail}; ${scoreDetail}; capability coverage: ${coverageDetail}. Remains within budget at lowest comparable eligible cost.`;
+      return `Selected "configure" (${ruleId}) to upgrade ${toolLabel}${planLabel ? ` to plan "${planLabel}"` : ''} because mandatory integrations depend on a verified higher tier on the same product: ${incumbentHc} ${incumbentScoreDetail} ${incumbentProvenance} capability coverage: ${coverageDetail}. Remains within budget at lowest comparable eligible cost.`;
     case 'ACT_CONSOLIDATE_VERIFIED_OVERLAP':
-      return `Selected "consolidate" (${ruleId}) because verified overlap establishes that mandatory and important capabilities on ${toolLabel} are preserved by surviving cleared tool ${targetLabel}: ${hcDetail}; ${scoreDetail}; capability coverage: ${coverageDetail}.`;
-    case 'ACT_REPLACE_WITH_VERIFIED_ALTERNATIVE':
-      return `Selected "replace" (${ruleId}) because verified material constraints failed on ${toolLabel} (${hcDetail}) and cleared catalogue candidate ${targetLabel}${planLabel ? ` (plan "${planLabel}")` : ''} satisfies all hard constraints and lowest-cost eligible tier checks: ${scoreDetail}; capability coverage: ${coverageDetail}.`;
-    case 'ACT_ADD_FOR_SUBSTANTIATED_GAP':
-      return `Selected "add" (${ruleId}) because a substantiated capability gap cannot be met by current stack tools: ${hcDetail}; ${scoreDetail}; capability coverage: ${coverageDetail}. Cleared product ${targetLabel}${planLabel ? ` (plan "${planLabel}")` : ''} fits all requirements within cumulative budget headroom.`;
+      return `Selected "consolidate" (${ruleId}) because verified overlap establishes that mandatory and important capabilities on ${toolLabel} are preserved by surviving cleared tool ${targetLabel}: ${incumbentHc} ${incumbentScoreDetail} ${incumbentProvenance} capability coverage: ${coverageDetail}.`;
+    case 'ACT_REPLACE_WITH_VERIFIED_ALTERNATIVE': {
+      const incumbentUnavailable = !incumbentEval
+        ? ` The incumbent ${toolLabel} hard-constraint evaluation is unavailable; failure is not asserted.`
+        : '';
+      const candidateUnavailable = !candidateEval
+        ? ` The replacement candidate ${targetLabel} evaluation is unavailable; pass is not asserted.`
+        : '';
+      return `Selected "replace" (${ruleId}) because the incumbent ${toolLabel} was evaluated against constraints and the cleared catalogue candidate ${targetLabel}${planLabel ? ` (plan "${planLabel}")` : ''} was evaluated: incumbent ${toolLabel} hard constraints: ${incumbentEval ? incumbentEval.hard_constraints.overall_outcome : 'unavailable'}; candidate ${targetLabel} hard constraints: ${candidateEval ? candidateEval.hard_constraints.overall_outcome : 'unavailable'}. ${candidateScoreDetail}${candidateProvenance} capability coverage: ${coverageDetail}.${incumbentUnavailable}${candidateUnavailable}`;
+    }
+    case 'ACT_ADD_FOR_SUBSTANTIATED_GAP': {
+      const candidateUnavailable = !candidateEval
+        ? ` The addition candidate ${targetLabel} evaluation is unavailable; fit is not asserted.`
+        : '';
+      return `Selected "add" (${ruleId}) because a substantiated capability gap cannot be met by current stack tools: ${candidateHc} ${candidateScoreDetail} ${candidateProvenance} capability coverage: ${coverageDetail}. Cleared product ${targetLabel}${planLabel ? ` (plan "${planLabel}")` : ''} is evaluated against requirements within cumulative budget headroom.${candidateUnavailable}`;
+    }
     case 'ACT_INVESTIGATE_INVENTORY_CONFLICT':
-      return `Selected "investigate" (${ruleId}) because duplicate inventory records for ${toolLabel} contain conflicting commercial or plan metadata: ${hcDetail}; ${scoreDetail}; capability coverage: ${coverageDetail}. Must be reconciled before spend or replacement decisions.`;
+      return `Selected "investigate" (${ruleId}) because duplicate inventory records for ${toolLabel} contain conflicting commercial or plan metadata: ${incumbentHc} ${incumbentProvenance} capability coverage: ${coverageDetail}. Must be reconciled before spend or replacement decisions.`;
     case 'ACT_INVESTIGATE_USER_REPORTED_OR_UNVERIFIED':
-      return `Selected "investigate" (${ruleId}) because ${toolLabel} relies on user-reported assertions or an uncleared catalogue reference: ${hcDetail}; ${scoreDetail}; capability coverage: ${coverageDetail}. Unverified claims cannot establish capability coverage or justify replacement.`;
+      return `Selected "investigate" (${ruleId}) because ${toolLabel} relies on user-reported assertions or an uncleared catalogue reference: ${incumbentProvenance} ${incumbentHc} capability coverage: ${coverageDetail}. Unverified claims cannot establish capability coverage or justify replacement.`;
     case 'ACT_INVESTIGATE_PRICING_OR_FX_INCOMPLETE':
-      return `Selected "investigate" (${ruleId}) because commercial cost, contract commitment, quantity, interval, or FX conversion cannot be compared against budget for ${toolLabel}: ${hcDetail}; ${scoreDetail}; capability coverage: ${coverageDetail}. No financial inputs fabricated.`;
+      return `Selected "investigate" (${ruleId}) because commercial cost, contract commitment, quantity, interval, or FX conversion cannot be compared against budget for ${toolLabel}: ${incumbentHc} ${incumbentProvenance} capability coverage: ${coverageDetail}. No financial inputs fabricated.`;
     case 'ACT_INVESTIGATE_INTEGRATION_UNCERTAIN_OR_CONTRADICTED':
-      return `Selected "investigate" (${ruleId}) because mandatory integration evidence for ${toolLabel} is contradictory, unverified, plan-ambiguous, or lacks an eligible tier: ${hcDetail}; ${scoreDetail}; capability coverage: ${coverageDetail}.`;
-    case 'ACT_INVESTIGATE_NO_VERIFIED_REPLACEMENT':
-      return `Selected "investigate" (${ruleId}) because verified failures affect ${toolLabel}: ${hcDetail}; ${scoreDetail}; capability coverage: ${coverageDetail}. Zero Layer 4 cleared catalogue candidates satisfy all capability, integration, and budget constraints.`;
+      return `Selected "investigate" (${ruleId}) because mandatory integration evidence for ${toolLabel} is contradictory, unverified, plan-ambiguous, or lacks an eligible tier: ${incumbentHc} ${incumbentProvenance} capability coverage: ${coverageDetail}.`;
+    case 'ACT_INVESTIGATE_NO_VERIFIED_REPLACEMENT': {
+      const incumbentUnavailable = !incumbentEval
+        ? ` The incumbent ${toolLabel} hard-constraint evaluation is unavailable.`
+        : '';
+      return `Selected "investigate" (${ruleId}) because verified failures affect ${toolLabel} and zero cleared catalogue candidates satisfy all constraints: ${incumbentHc} ${incumbentScoreDetail} ${incumbentProvenance} capability coverage: ${coverageDetail}. No replacement candidate passed.${incumbentUnavailable}`;
+    }
     case 'ACT_INVESTIGATE_GAP_INSUFFICIENT_EVIDENCE':
-      return `Selected "investigate" (${ruleId}) because required capability gaps lack sufficient verified catalogue or tool evidence: ${hcDetail}; ${scoreDetail}; capability coverage: ${coverageDetail}. Cannot recommend a confirmed addition or confirm existing user assertions.`;
+      return `Selected "investigate" (${ruleId}) because required capability gaps lack sufficient verified catalogue or tool evidence: capability coverage: ${coverageDetail}. Cannot recommend a confirmed addition or confirm existing user assertions.`;
     case 'ACT_INVESTIGATE_UNMAPPED_SPEND':
-      return `Selected "investigate" (${ruleId}) because ${toolLabel} carries quantified recurring spend with zero mapped GTM requirements: ${hcDetail}; ${scoreDetail}; capability coverage: ${coverageDetail}. Verify active business necessity prior to renewal or retirement.`;
+      return `Selected "investigate" (${ruleId}) because ${toolLabel} carries quantified recurring spend with zero mapped GTM requirements: ${incumbentHc} ${incumbentProvenance} capability coverage: ${coverageDetail}. Verify active business necessity prior to renewal or retirement.`;
   }
 }
 
@@ -1061,6 +1114,22 @@ export function buildActionExplanation(ctx: ActionExplanationContext): ActionExp
       ) ?? null
     : null;
 
+  // Incumbent (existing stack item) evaluation is looked up independently by its
+  // own product slug so a replacement rationale can describe the incumbent's
+  // failures separately from the replacement candidate's passing constraints.
+  const incumbentEval =
+    resolvedInvItem?.product_slug
+      ? audit.candidate_evaluations.find(
+          (c) => c.candidate_product_slug.toLowerCase() === resolvedInvItem.product_slug!.toLowerCase()
+        ) ?? null
+      : null;
+  const incumbentScore =
+    resolvedInvItem?.product_slug
+      ? audit.ranked_candidates.find(
+          (c) => c.candidate_product_slug.toLowerCase() === resolvedInvItem.product_slug!.toLowerCase()
+        ) ?? null
+      : null;
+
   const activePricing = proposed_pricing ?? item_pricing;
   const activeIntReport = proposed_integration_report ?? item_integration_report;
 
@@ -1166,7 +1235,9 @@ export function buildActionExplanation(ctx: ActionExplanationContext): ActionExp
       decision,
       resolvedInvItem,
       proposedProduct,
+      incumbentEval,
       proposedCandidateEval,
+      incumbentScore,
       proposedScore,
       affectedCovs
     ),
