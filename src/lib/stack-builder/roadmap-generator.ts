@@ -347,7 +347,7 @@ function buildExpectedOutcome(
     case 'ACT_REPLACE_WITH_VERIFIED_ALTERNATIVE':
       return `Replace ${toolName} with ${proposedName}${planName ? ` (${planName})` : ''} to resolve verified constraint failure across ${caps}.`;
     case 'ACT_ADD_FOR_SUBSTANTIATED_GAP':
-      return `Add ${proposedName}${planName ? ` (${planName})` : ''} to close substantiated capability gap (${caps}) within cumulative budget limits.`;
+      return `Add ${proposedName}${planName ? ` (${planName})` : ''} to close identified capability gap (${caps}) within cumulative budget limits.`;
     case 'ACT_INVESTIGATE_INVENTORY_CONFLICT':
       return `Resolve conflicting duplicate inventory commercial metadata for ${toolName} before financial or consolidation decisions.`;
     case 'ACT_INVESTIGATE_USER_REPORTED_OR_UNVERIFIED':

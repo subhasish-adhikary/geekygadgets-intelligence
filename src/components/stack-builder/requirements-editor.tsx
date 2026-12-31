@@ -7,7 +7,9 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { CANONICAL_GTM_CATEGORIES, type GtmCategory } from '@/types/catalogue';
+import type { CapabilityId } from '@/types/capability';
 import type { IntegrationMechanism, RequirementPriority } from '@/types/stack-builder';
+import { CAPABILITY_ID_VALUES } from '@/lib/stack-builder/capability-taxonomy';
 import {
   PRESET_RULES_VERSION,
   applyRequirementPresetEdit,
@@ -47,6 +49,7 @@ export function RequirementsEditor({
 }: RequirementsEditorProps) {
   const [showCustomCreator, setShowCustomCreator] = React.useState(false);
   const [customCap, setCustomCap] = React.useState('');
+  const [customCapabilityId, setCustomCapabilityId] = React.useState<CapabilityId | ''>('');
   const [customCategory, setCustomCategory] = React.useState<GtmCategory | ''>('');
   const [customPriority, setCustomPriority] = React.useState<RequirementPriority>('important');
   const [customContext, setCustomContext] = React.useState('');
@@ -231,6 +234,7 @@ export function RequirementsEditor({
     const created = createUserDefinedRequirement({
       id: newReqId,
       capability: customCap.trim(),
+      capability_id: customCapabilityId || null,
       category: customCategory || null,
       priority: customPriority,
       required_integration: customHasIntegration
@@ -253,6 +257,7 @@ export function RequirementsEditor({
     ]);
 
     setCustomCap('');
+    setCustomCapabilityId('');
     setCustomCategory('');
     setCustomPriority('important');
     setCustomContext('');
@@ -736,6 +741,23 @@ export function RequirementsEditor({
                   {CANONICAL_GTM_CATEGORIES.map((cat) => (
                     <option key={cat} value={cat}>
                       {cat}
+                    </option>
+                  ))}
+                </NativeSelect>
+              </FormField>
+
+              <FormField id="new-req-cap-id" label="Canonical Capability (Optional)">
+                <NativeSelect
+                  id="new-req-cap-id"
+                  value={customCapabilityId}
+                  onChange={(e) =>
+                    setCustomCapabilityId((e.target.value || '') as CapabilityId | '')
+                  }
+                >
+                  <option value="">None / free-text only</option>
+                  {CAPABILITY_ID_VALUES.map((capId) => (
+                    <option key={capId} value={capId}>
+                      {capId}
                     </option>
                   ))}
                 </NativeSelect>

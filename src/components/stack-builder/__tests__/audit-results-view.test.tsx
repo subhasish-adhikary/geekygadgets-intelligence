@@ -288,8 +288,41 @@ describe('Phase 4.5 WP2B Unit 4: AuditResultsView Component', () => {
     render(<AuditResultsView result={response} />);
     expect(
       screen.getByText(
-        'Coverage across submitted requirements (4 total, 3 flagged: 1 gap, 2 unverified).'
+        'Coverage across submitted requirements (4 total, 3 flagged: 1 gap, 2 unverified, 0 unknown).'
       )
     ).toBeDefined();
+  });
+
+  it('counts unknown coverage items in flagged summary and renders canonical capability_id when present', () => {
+    const response = makeZeroClearanceResponse();
+    response.audit_result.capability_coverage = [
+      {
+        requirement_id: 'r1',
+        capability: 'CRM pipeline',
+        capability_id: 'crm.pipeline',
+        category: 'CRM and Revenue Operations',
+        priority: 'mandatory',
+        status: 'unknown',
+        covering_inventory_ids: [],
+      },
+      {
+        requirement_id: 'r2',
+        capability: 'Outbound sequencing',
+        capability_id: 'sales.email_sequencing',
+        category: 'Sales Engagement and Outbound',
+        priority: 'important',
+        status: 'unknown',
+        covering_inventory_ids: [],
+      },
+    ];
+
+    render(<AuditResultsView result={response} />);
+    expect(
+      screen.getByText(
+        'Coverage across submitted requirements (2 total, 2 flagged: 0 gaps, 0 unverified, 2 unknown).'
+      )
+    ).toBeDefined();
+    expect(screen.getByText(/crm\.pipeline/)).toBeDefined();
+    expect(screen.getByText(/sales\.email_sequencing/)).toBeDefined();
   });
 });
