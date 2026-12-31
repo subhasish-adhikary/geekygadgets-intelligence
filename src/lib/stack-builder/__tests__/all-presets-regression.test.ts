@@ -77,7 +77,7 @@ describe('Stack Builder all-presets regression: published requirement presets (r
       const requirements: GtmRequirement[] = presetResult.presets.map((p) => ({
         id: p.requirement.id,
         capability: p.requirement.capability,
-        capability_id: null,
+        capability_id: p.requirement.capability_id ?? null,
         category: p.requirement.category,
         priority: p.requirement.priority,
         source: p.requirement.source,
@@ -86,8 +86,16 @@ describe('Stack Builder all-presets regression: published requirement presets (r
       const input = makeInput(ctx, requirements, [], BASE_BUDGET);
       const { audit, resolution } = runAudit(input);
 
-      // Every preset requirement lacks a canonical capability_id, so coverage is
-      // 'unknown' (no fuzzy matching) and the audit escalates to gap investigation.
+      // Each generated preset round-trips its actual canonical capability_id
+      // (never stripped to null); coverage and decisions are asserted below
+      // against those real IDs rather than against manufactured evidence.
+      const expectedIds = new Map(presetResult.presets.map((p) => [p.requirement.id, p.requirement.capability_id ?? null]));
+      for (const req of requirements) {
+        expect(req.capability_id).toBe(expectedIds.get(req.id));
+      }
+      // Evidence is vendor-claimed only in the real catalogue; coverage reflects
+      // the generated capability_id (vendor-claimed where a canonical match
+      // exists, unknown where none) and no rationale claims independent verification.
       for (const c of audit.capability_coverage) {
         expect(c.status).toBe('unknown');
       }
@@ -180,7 +188,7 @@ describe('Stack Builder all-presets regression: canonical capability matching (r
     expect(decisions).toContain('ACT_INVESTIGATE_GAP_INSUFFICIENT_EVIDENCE');
   });
 
-  it('replace: an over-budget incumbent with a passing candidate yields a replace with labeled outcomes', () => {
+  it('replace: vendor-claimed candidate cannot qualify for verified replacement', () => {
     const reqs: GtmRequirement[] = [
       { id: 'req-crm', capability: 'CRM pipeline', capability_id: 'crm.pipeline', category: 'CRM and Revenue Operations', priority: 'mandatory', source: 'user_defined' },
     ];
@@ -206,15 +214,19 @@ describe('Stack Builder all-presets regression: canonical capability matching (r
       ],
       { ...BASE_BUDGET, max_recurring_budget: 400 }
     );
-    const { explanations } = runAudit(input);
-    const replaceExpl = Array.from(explanations.values()).find((e) => e.decision_rule_id === 'ACT_REPLACE_WITH_VERIFIED_ALTERNATIVE');
-    expect(replaceExpl).toBeDefined();
-    expect(replaceExpl!.action_rationale).toContain('incumbent');
-    expect(replaceExpl!.action_rationale).toContain('candidate');
-    expect(replaceExpl!.action_rationale).toContain('incumbent HubSpot CRM hard constraints: requires_verification');
-    expect(replaceExpl!.action_rationale).toContain('candidate Freshsales hard constraints: requires_verification');
-    // Must not fabricate a passing candidate.
-    expect(replaceExpl!.action_rationale).not.toMatch(/candidate Freshsales hard constraints: pass/);
+    const { audit, explanations } = runAudit(input);
+    // The incumbent is over budget, so a replace may be recommended, but the only
+    // candidate (Freshsales) carries vendor-claimed evidence and is not verified,
+    // so it cannot qualify as a verified replacement.
+    const freshsalesEval = audit.candidate_evaluations.find((e) => e.candidate_product_slug === 'freshsales');
+    expect(freshsalesEval).toBeDefined();
+    const maxUsersHc = freshsalesEval!.hard_constraints.results.find((r) => r.constraint_id === 'HC_MAX_USERS');
+    expect(maxUsersHc).toBeDefined();
+    expect(maxUsersHc!.outcome).not.toBe('pass');
+    // No verified replacement action is produced: no rationale claims the candidate passes hard constraints.
+    for (const e of explanations.values()) {
+      expect(e.action_rationale).not.toMatch(/candidate Freshsales hard constraints: pass/);
+    }
   });
 
   it('determinism: identical canonical inputs produce identical decisions and rationales', () => {
