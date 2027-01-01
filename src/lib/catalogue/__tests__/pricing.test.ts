@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { formatStartingPrice, formatCurrency } from '../pricing';
+import pricingPlansData from '@/data/catalogue/pricing_plans.json';
 import type { PublicPricingPlan, PublicProduct } from '@/types/catalogue';
 
 describe('formatCurrency', () => {
@@ -322,5 +323,50 @@ describe('formatStartingPrice', () => {
       expect(result.isIncomparable).toBe(true);
       expect(result.numericPrice).toBeNull();
     });
+  });
+});
+
+describe('Zapier annual/monthly plan split', () => {
+  const zapierPlans = pricingPlansData.filter((p) => p.product_slug === 'zapier');
+
+  const plan = (name: string) => {
+    const found = zapierPlans.find((p) => p.plan_name === name);
+    if (!found) throw new Error(`Missing Zapier plan: ${name}`);
+    return found;
+  };
+
+  it('exposes separate annual and monthly records for Professional and Team', () => {
+    expect(plan('Professional (annual)').listed_price).toBe(19.99);
+    expect(plan('Professional (annual)').billing_interval).toBe('Annual');
+    expect(plan('Professional (annual)').annual_commitment).toBe(true);
+    expect(plan('Professional (monthly)').listed_price).toBe(29.99);
+    expect(plan('Professional (monthly)').billing_interval).toBe('Monthly');
+    expect(plan('Professional (monthly)').annual_commitment).toBe(false);
+    expect(plan('Team (annual)').listed_price).toBe(69);
+    expect(plan('Team (annual)').billing_interval).toBe('Annual');
+    expect(plan('Team (annual)').annual_commitment).toBe(true);
+    expect(plan('Team (monthly)').listed_price).toBe(103.5);
+    expect(plan('Team (monthly)').billing_interval).toBe('Monthly');
+    expect(plan('Team (monthly)').annual_commitment).toBe(false);
+  });
+
+  it('does not present the annual monthly-equivalent as the monthly price', () => {
+    expect(plan('Professional (monthly)').listed_price).not.toBe(19.99);
+    expect(plan('Team (monthly)').listed_price).not.toBe(69);
+  });
+
+  it('preserves task volumes and Team user limits on both cadence records', () => {
+    expect(plan('Professional (annual)').usage_limits).toContain('750 tasks/month');
+    expect(plan('Professional (monthly)').usage_limits).toContain('750 tasks/month');
+    expect(plan('Team (annual)').usage_limits).toContain('2,000 tasks/month');
+    expect(plan('Team (monthly)').usage_limits).toContain('2,000 tasks/month');
+    expect(plan('Team (annual)').usage_limits).toContain('25 users');
+    expect(plan('Team (monthly)').usage_limits).toContain('25 users');
+  });
+
+  it('retains free and quote-only records', () => {
+    expect(plan('Free').listed_price).toBe(0);
+    expect(plan('Enterprise').listed_price).toBeNull();
+    expect(plan('Enterprise').billing_interval).toBe('Usage-based');
   });
 });
