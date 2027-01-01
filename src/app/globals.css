@@ -54,3 +54,18 @@ body {
   font-family: var(--font-sans);
   min-height: 100vh;
 }
+
+@media print {
+  body {
+    background: #ffffff;
+    color: #0f172a;
+  }
+
+  body:has([data-decision-brief="true"]) header,
+  body:has([data-decision-brief="true"]) footer,
+  body:has([data-decision-brief="true"]) nav,
+  body:has([data-decision-brief="true"]) form,
+  body:has([data-decision-brief="true"]) [data-audit-interactive="true"] {
+    display: none !important;
+  }
+}

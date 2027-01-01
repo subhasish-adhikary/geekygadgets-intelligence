@@ -6,6 +6,7 @@ import {
   CheckCircle2,
   ChevronDown,
   ChevronUp,
+  FileText,
   HelpCircle,
   Info,
   Layers,
@@ -14,6 +15,7 @@ import {
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { DecisionBriefView } from './decision-brief-view';
 import type {
   ClientSafeAuditSuccessResponse,
   ClientSafeRoadmapActionNode,
@@ -274,6 +276,9 @@ export function AuditResultsView({
 }: AuditResultsViewProps) {
   const { execution_metadata, audit_result, audit_details, action_resolution, roadmap } =
     result;
+  const [briefAuditId, setBriefAuditId] = React.useState<string | null>(null);
+  const showDecisionBrief = briefAuditId === execution_metadata.audit_id;
+
   const cost = roadmap.cost_summary;
 
   const combinedLimitations = dedupeStrings(
@@ -334,8 +339,31 @@ export function AuditResultsView({
               Zero cleared catalogue candidates
             </Badge>
           )}
+          <Button
+            type="button"
+            variant={showDecisionBrief ? 'secondary' : 'outline'}
+            size="sm"
+            onClick={() =>
+              setBriefAuditId((prev) =>
+                prev === execution_metadata.audit_id ? null : execution_metadata.audit_id
+              )
+            }
+            className="print:hidden"
+          >
+            <FileText className="h-4 w-4" aria-hidden="true" />
+            {showDecisionBrief ? 'Hide Decision Brief' : 'Export Decision Brief'}
+          </Button>
         </div>
       </div>
+
+      {showDecisionBrief && (
+        <DecisionBriefView
+          result={result}
+          onClose={() => setBriefAuditId(null)}
+        />
+      )}
+
+      <div data-audit-interactive="true" className="space-y-6 print:hidden">
 
       {isStale && (
         <div
@@ -820,6 +848,7 @@ export function AuditResultsView({
           </CardContent>
         </Card>
       )}
+      </div>
     </section>
   );
 }
