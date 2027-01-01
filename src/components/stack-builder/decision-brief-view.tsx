@@ -135,6 +135,34 @@ export function DecisionBriefView({ result, onClose }: DecisionBriefViewProps) {
             </p>
           </div>
         </div>
+
+        <div className="rounded-md border border-border bg-background/50 p-3.5 text-xs space-y-2">
+          <h4 className="font-semibold text-foreground">Requirements Summary</h4>
+          {brief.executiveSummary.requirementsSummary.length === 0 ? (
+            <p className="text-muted-foreground">No requirements included.</p>
+          ) : (
+            <ul className="space-y-1.5">
+              {brief.executiveSummary.requirementsSummary.map((req) => (
+                <li
+                  key={req.id}
+                  className="flex flex-wrap items-center justify-between gap-2 border-b border-border/60 pb-1.5 last:border-b-0 last:pb-0"
+                >
+                  <div className="space-y-0.5">
+                    <span className="font-medium text-foreground">{req.capability}</span>
+                    <div className="text-muted-foreground">
+                      {req.category ?? 'Uncategorized'}
+                      {req.capabilityId ? ` • ${req.capabilityId}` : ''} • Priority:{' '}
+                      {req.priority}
+                    </div>
+                  </div>
+                  <Badge variant="outline" className="font-mono text-[11px]">
+                    {req.status}
+                  </Badge>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
       </section>
 
       {/* 2. Recommendation Details */}
@@ -337,6 +365,31 @@ export function DecisionBriefView({ result, onClose }: DecisionBriefViewProps) {
             {brief.evidenceAndConfidence.coverageCounts.unverified} unverified,{' '}
             {brief.evidenceAndConfidence.coverageCounts.unknown} unknown.
           </p>
+          {brief.evidenceAndConfidence.rankedCandidatesSummary.length > 0 && (
+            <div className="space-y-1.5">
+              <strong className="text-foreground block">
+                Ranked Candidate Summaries:
+              </strong>
+              <ul className="space-y-1.5">
+                {brief.evidenceAndConfidence.rankedCandidatesSummary.map((cand) => (
+                  <li
+                    key={cand.slug}
+                    className="rounded border border-border/70 bg-surface p-2 text-muted-foreground"
+                  >
+                    <span className="font-medium text-foreground">
+                      {cand.productName ?? cand.slug}
+                    </span>
+                    {cand.productName ? ` (${cand.slug})` : ''} — Status:{' '}
+                    <span className="font-mono">{cand.status}</span> • Score:{' '}
+                    {cand.weightedTotal !== null
+                      ? `${cand.weightedTotal}/100`
+                      : 'Not scored (insufficient evidence)'}{' '}
+                    • Evidence: {cand.evidenceCoverageLabel}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
           {brief.evidenceAndConfidence.unresolvedQuestions.length > 0 && (
             <div className="space-y-1">
               <strong className="text-foreground block">

@@ -121,6 +121,7 @@ export interface StackDecisionBrief {
     candidateEvaluationsCount: number;
     rankedCandidatesSummary: Array<{
       slug: string;
+      productName: string | null;
       status: string;
       weightedTotal: number | null;
       scoredDimensionsCount: number;
@@ -272,11 +273,26 @@ export function buildDecisionBrief(
       ? `${formatMoney(diff.amount * 12, diff.currency, '/yr')} (annualized)`
       : 'Not directly comparable';
 
+  const hasQuantifiedSpendOrTools =
+    audit_result.inventory_summary.total_tools > 0 ||
+    cost.current_recurring_spend.amount !== null ||
+    cost.proposed_recurring_spend.amount !== null;
   const annualCommitmentStatus = cost.annual_commitment_exposure.has_annual_commitment
-    ? 'Annual commitment detected'
+    ? cost.annual_commitment_exposure.unspecified_commitments
+      ? 'Confirmed annual commitment detected; additional item(s) have unspecified commitment terms'
+      : 'Confirmed annual commitment detected'
     : cost.annual_commitment_exposure.unspecified_commitments
       ? 'Commitment terms unspecified on one or more items'
-      : 'No annual commitment detected';
+      : hasQuantifiedSpendOrTools
+        ? 'No annual commitment detected among quantified items'
+        : 'Commitment terms not evaluated (no priced tools or plans quantified)';
+
+  const candidateNameBySlug = new Map(
+    audit_details.candidate_evaluations.map((ev) => [
+      ev.candidate_product_slug,
+      ev.product_name,
+    ])
+  );
 
   return {
     auditId: execution_metadata.audit_id,
@@ -349,11 +365,12 @@ export function buildDecisionBrief(
     evidenceAndConfidence: {
       coverageCounts,
       evidenceDistinctionNote:
-        'Evidence labels distinguish independently verified facts, vendor-claimed capabilities, unverified user-reported assertions, and unknown coverage. Vendor-claimed capabilities never satisfy independently verified replacement or consolidation rules.',
+        'Evidence labels distinguish independently verified facts, vendor-claimed capabilities, unverified user-reported assertions, and unknown coverage. Generic "covered" status reflects sourced capability claims and does not by itself establish independent verification; vendor-claimed capabilities never satisfy independently verified replacement or consolidation rules.',
       coverageItems: [...coverage],
       candidateEvaluationsCount: audit_details.candidate_evaluations.length,
       rankedCandidatesSummary: audit_details.ranked_candidates.map((cand) => ({
         slug: cand.candidate_product_slug,
+        productName: candidateNameBySlug.get(cand.candidate_product_slug) ?? null,
         status: cand.status,
         weightedTotal: cand.weighted_total,
         scoredDimensionsCount: cand.scored_dimensions_count,
@@ -410,6 +427,18 @@ export function formatDecisionBriefMarkdown(brief: StackDecisionBrief): string {
     `- **Constraints:** ${brief.executiveSummary.keyConstraintsSummary.passCount} pass, ${brief.executiveSummary.keyConstraintsSummary.failCount} fail, ${brief.executiveSummary.keyConstraintsSummary.requiresVerificationCount} requires verification`
   );
   lines.push('');
+  lines.push('### Requirements Summary');
+  if (brief.executiveSummary.requirementsSummary.length === 0) {
+    lines.push('- No requirements included.');
+  } else {
+    for (const req of brief.executiveSummary.requirementsSummary) {
+      const capIdPart = req.capabilityId ? ` (${req.capabilityId})` : '';
+      lines.push(
+        `- **${req.capability}**${capIdPart} — Category: ${req.category ?? 'Uncategorized'} | Priority: ${req.priority} | Coverage: ${req.status}`
+      );
+    }
+  }
+  lines.push('');
   lines.push('## 2. Recommendation Details');
   if (brief.recommendations.length === 0) {
     lines.push('No optimization or investigation actions generated.');
@@ -458,6 +487,21 @@ export function formatDecisionBriefMarkdown(brief: StackDecisionBrief): string {
   lines.push(
     `- **Coverage:** ${brief.evidenceAndConfidence.coverageCounts.total} total (${brief.evidenceAndConfidence.coverageCounts.covered} covered, ${brief.evidenceAndConfidence.coverageCounts.partiallyCovered} partially covered, ${brief.evidenceAndConfidence.coverageCounts.notCovered} not covered, ${brief.evidenceAndConfidence.coverageCounts.unverified} unverified, ${brief.evidenceAndConfidence.coverageCounts.unknown} unknown)`
   );
+  if (brief.evidenceAndConfidence.rankedCandidatesSummary.length > 0) {
+    lines.push('### Ranked Candidate Summaries');
+    for (const cand of brief.evidenceAndConfidence.rankedCandidatesSummary) {
+      const label = cand.productName
+        ? `${cand.productName} (${cand.slug})`
+        : cand.slug;
+      const score =
+        cand.weightedTotal !== null
+          ? `${cand.weightedTotal}/100`
+          : 'Not scored (insufficient evidence)';
+      lines.push(
+        `- **${label}** — Status: ${cand.status} | Score: ${score} | Evidence: ${cand.evidenceCoverageLabel}`
+      );
+    }
+  }
   for (const q of brief.evidenceAndConfidence.unresolvedQuestions) {
     lines.push(`- **Unresolved (${q.affectedDimension}):** ${q.subject} — ${q.description}`);
   }

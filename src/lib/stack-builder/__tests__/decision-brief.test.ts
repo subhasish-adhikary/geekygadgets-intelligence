@@ -81,8 +81,8 @@ describe('Stack Builder Decision Brief', () => {
     expect(brief.commercialAssumptions.currentSpend.annualLabel).toBe('Not quantified');
     expect(brief.commercialAssumptions.currentSpend.unpricedToolCount).toBeGreaterThanOrEqual(1);
     expect(brief.evidenceAndConfidence.coverageCounts.unknown).toBe(1);
-    expect(brief.evidenceAndConfidence.evidenceDistinctionNote).toContain(
-      'Vendor-claimed capabilities never satisfy independently verified'
+    expect(brief.evidenceAndConfidence.evidenceDistinctionNote).toMatch(
+      /vendor-claimed capabilities never satisfy independently verified/i
     );
     expect(md).toContain('## 1. Executive Summary');
     expect(md).toContain('## 2. Recommendation Details');
@@ -182,5 +182,113 @@ describe('Stack Builder Decision Brief', () => {
       expect(md).not.toContain(forbidden);
     }
     expect(Object.prototype.hasOwnProperty.call(brief, 'notes')).toBe(false);
+  });
+
+  it('renders requirements summary and ranked candidate summaries in Markdown output', () => {
+    const response = makeBaseAuditResponse();
+    response.audit_details.candidate_evaluations = [
+      {
+        candidate_product_slug: 'freshsales',
+        product_name: 'Freshsales',
+        hard_constraints: {
+          results: [],
+          overall_outcome: 'requires_verification',
+          has_failure: false,
+          has_unverified: true,
+        },
+      },
+    ];
+    response.audit_details.ranked_candidates = [
+      {
+        candidate_product_slug: 'freshsales',
+        scoring_config_version: '0.1.0-phase4.3',
+        functional_fit_score: 72,
+        integration_fit_score: null,
+        budget_fit_score: 80,
+        stage_fit_score: null,
+        india_fit_score: null,
+        weighted_total: 75,
+        evidence_completeness: [],
+        sufficient_evidence_areas: 2,
+        evidence_coverage_label: '2 of 5 dimensions scored',
+        status: 'requires_verification',
+        actual_normalized_weights: {
+          functional_fit: 0.3,
+          integration_compatibility: 0.25,
+          budget_fit: 0.2,
+          company_stage_fit: 0.15,
+          india_market_suitability: 0.1,
+        },
+        scoring_denominator_weight: 0.5,
+        scored_dimensions_count: 2,
+        total_dimensions_count: 5,
+      },
+    ];
+
+    const brief = buildDecisionBrief(response);
+    const md = formatDecisionBriefMarkdown(brief);
+
+    expect(md).toContain('### Requirements Summary');
+    expect(md).toContain(
+      '**Pipeline tracking** (crm.pipeline) — Category: CRM and Revenue Operations | Priority: mandatory | Coverage: unknown'
+    );
+    expect(md).toContain('### Ranked Candidate Summaries');
+    expect(md).toContain(
+      '**Freshsales (freshsales)** — Status: requires_verification | Score: 75/100 | Evidence: 2 of 5 dimensions scored'
+    );
+    expect(brief.evidenceAndConfidence.evidenceDistinctionNote).toContain(
+      'does not by itself establish independent verification'
+    );
+  });
+
+  it('distinguishes all annual commitment states accurately without claiming none without supporting data', () => {
+    const confirmed = makeBaseAuditResponse();
+    confirmed.roadmap.cost_summary.annual_commitment_exposure = {
+      has_annual_commitment: true,
+      unspecified_commitments: false,
+    };
+    expect(buildDecisionBrief(confirmed).commercialAssumptions.annualCommitmentStatus).toBe(
+      'Confirmed annual commitment detected'
+    );
+
+    const confirmedPlusUnspecified = makeBaseAuditResponse();
+    confirmedPlusUnspecified.roadmap.cost_summary.annual_commitment_exposure = {
+      has_annual_commitment: true,
+      unspecified_commitments: true,
+    };
+    expect(
+      buildDecisionBrief(confirmedPlusUnspecified).commercialAssumptions.annualCommitmentStatus
+    ).toBe('Confirmed annual commitment detected; additional item(s) have unspecified commitment terms');
+
+    const unspecified = makeBaseAuditResponse();
+    unspecified.roadmap.cost_summary.annual_commitment_exposure = {
+      has_annual_commitment: false,
+      unspecified_commitments: true,
+    };
+    expect(buildDecisionBrief(unspecified).commercialAssumptions.annualCommitmentStatus).toBe(
+      'Commitment terms unspecified on one or more items'
+    );
+
+    const quantifiedNone = makeBaseAuditResponse();
+    quantifiedNone.roadmap.cost_summary.annual_commitment_exposure = {
+      has_annual_commitment: false,
+      unspecified_commitments: false,
+    };
+    quantifiedNone.roadmap.cost_summary.current_recurring_spend.amount = 100;
+    expect(buildDecisionBrief(quantifiedNone).commercialAssumptions.annualCommitmentStatus).toBe(
+      'No annual commitment detected among quantified items'
+    );
+
+    const unquantified = makeBaseAuditResponse();
+    unquantified.audit_result.inventory_summary.total_tools = 0;
+    unquantified.roadmap.cost_summary.current_recurring_spend.amount = null;
+    unquantified.roadmap.cost_summary.proposed_recurring_spend.amount = null;
+    unquantified.roadmap.cost_summary.annual_commitment_exposure = {
+      has_annual_commitment: false,
+      unspecified_commitments: false,
+    };
+    expect(buildDecisionBrief(unquantified).commercialAssumptions.annualCommitmentStatus).toBe(
+      'Commitment terms not evaluated (no priced tools or plans quantified)'
+    );
   });
 });
