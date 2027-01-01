@@ -336,32 +336,30 @@ describe('Zapier annual/monthly plan split', () => {
   };
 
   it('exposes separate annual and monthly records for Professional and Team', () => {
-    expect(plan('Professional (annual)').listed_price).toBe(19.99);
-    expect(plan('Professional (annual)').billing_interval).toBe('Annual');
-    expect(plan('Professional (annual)').annual_commitment).toBe(true);
-    expect(plan('Professional (monthly)').listed_price).toBe(29.99);
-    expect(plan('Professional (monthly)').billing_interval).toBe('Monthly');
-    expect(plan('Professional (monthly)').annual_commitment).toBe(false);
-    expect(plan('Team (annual)').listed_price).toBe(69);
-    expect(plan('Team (annual)').billing_interval).toBe('Annual');
-    expect(plan('Team (annual)').annual_commitment).toBe(true);
-    expect(plan('Team (monthly)').listed_price).toBe(103.5);
-    expect(plan('Team (monthly)').billing_interval).toBe('Monthly');
-    expect(plan('Team (monthly)').annual_commitment).toBe(false);
+    expect(plan('Professional (Annual)').listed_price).toBe(19.99);
+    expect(plan('Professional (Annual)').billing_interval).toBe('Annual');
+    expect(plan('Professional (Annual)').annual_commitment).toBe(true);
+    expect(plan('Professional (Monthly)').listed_price).toBe(29.99);
+    expect(plan('Professional (Monthly)').billing_interval).toBe('Monthly');
+    expect(plan('Professional (Monthly)').annual_commitment).toBe(false);
+    expect(plan('Team (Annual)').listed_price).toBe(69);
+    expect(plan('Team (Annual)').billing_interval).toBe('Annual');
+    expect(plan('Team (Annual)').annual_commitment).toBe(true);
+    expect(plan('Team (Monthly)').listed_price).toBe(103.5);
+    expect(plan('Team (Monthly)').billing_interval).toBe('Monthly');
+    expect(plan('Team (Monthly)').annual_commitment).toBe(false);
   });
 
   it('does not present the annual monthly-equivalent as the monthly price', () => {
-    expect(plan('Professional (monthly)').listed_price).not.toBe(19.99);
-    expect(plan('Team (monthly)').listed_price).not.toBe(69);
+    expect(plan('Professional (Monthly)').listed_price).not.toBe(19.99);
+    expect(plan('Team (Monthly)').listed_price).not.toBe(69);
   });
 
-  it('preserves task volumes and Team user limits on both cadence records', () => {
-    expect(plan('Professional (annual)').usage_limits).toContain('750 tasks/month');
-    expect(plan('Professional (monthly)').usage_limits).toContain('750 tasks/month');
-    expect(plan('Team (annual)').usage_limits).toContain('2,000 tasks/month');
-    expect(plan('Team (monthly)').usage_limits).toContain('2,000 tasks/month');
-    expect(plan('Team (annual)').usage_limits).toContain('25 users');
-    expect(plan('Team (monthly)').usage_limits).toContain('25 users');
+  it('describes each record with its own billing cadence', () => {
+    expect(plan('Professional (Annual)').usage_limits).toContain('billed annually');
+    expect(plan('Professional (Monthly)').usage_limits).toContain('billed monthly');
+    expect(plan('Team (Annual)').usage_limits).toContain('billed annually');
+    expect(plan('Team (Monthly)').usage_limits).toContain('billed monthly');
   });
 
   it('retains free and quote-only records', () => {

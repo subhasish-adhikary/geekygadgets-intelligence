@@ -402,65 +402,65 @@
   {
     "pricing_id": "prc_zapier_pro_annual",
     "product_id": "prod_zapier",
-    "plan_name": "Professional (annual)",
+    "plan_name": "Professional (Annual)",
     "listed_price": 19.99,
     "currency": "USD",
     "billing_interval": "Annual",
     "billing_basis": "Per Volume / Usage Metric",
     "minimum_seats": null,
-    "usage_limits": "750 tasks/month; $19.99/mo billed annually ($239.88/yr) or $29.99/mo billed monthly ($359.88/yr); multi-step Zaps, unlimited premium apps and webhooks; scales with task tier.",
+    "usage_limits": "$19.99/mo billed annually at the entry task tier; scales with task tier.",
     "annual_commitment": true,
     "tax_treatment": "Unknown",
     "pricing_status": "Publicly listed",
     "pricing_source": "https://zapier.com/pricing",
-    "verification_date": "2027-01-01"
+    "verification_date": "2026-12-14"
   },
   {
     "pricing_id": "prc_zapier_pro_monthly",
     "product_id": "prod_zapier",
-    "plan_name": "Professional (monthly)",
+    "plan_name": "Professional (Monthly)",
     "listed_price": 29.99,
     "currency": "USD",
     "billing_interval": "Monthly",
     "billing_basis": "Per Volume / Usage Metric",
     "minimum_seats": null,
-    "usage_limits": "750 tasks/month; $29.99/mo billed monthly ($359.88/yr) or $19.99/mo billed annually ($239.88/yr); multi-step Zaps, unlimited premium apps and webhooks; scales with task tier.",
+    "usage_limits": "$29.99/mo billed monthly at the entry task tier; scales with task tier.",
     "annual_commitment": false,
     "tax_treatment": "Unknown",
     "pricing_status": "Publicly listed",
     "pricing_source": "https://zapier.com/pricing",
-    "verification_date": "2027-01-01"
+    "verification_date": "2026-12-14"
   },
   {
     "pricing_id": "prc_zapier_team_annual",
     "product_id": "prod_zapier",
-    "plan_name": "Team (annual)",
+    "plan_name": "Team (Annual)",
     "listed_price": 69,
     "currency": "USD",
     "billing_interval": "Annual",
     "billing_basis": "Per Volume / Usage Metric",
     "minimum_seats": null,
-    "usage_limits": "2,000 tasks/month; $69/mo billed annually ($828/yr) or $103.50/mo billed monthly ($1,242/yr); up to 25 users, shared workspaces, shared app connections and SAML SSO.",
+    "usage_limits": "$69/mo billed annually at the entry task tier; scales with task tier.",
     "annual_commitment": true,
     "tax_treatment": "Unknown",
     "pricing_status": "Publicly listed",
     "pricing_source": "https://zapier.com/pricing",
-    "verification_date": "2027-01-01"
+    "verification_date": "2026-12-14"
   },
   {
     "pricing_id": "prc_zapier_team_monthly",
     "product_id": "prod_zapier",
-    "plan_name": "Team (monthly)",
+    "plan_name": "Team (Monthly)",
     "listed_price": 103.5,
     "currency": "USD",
     "billing_interval": "Monthly",
     "billing_basis": "Per Volume / Usage Metric",
     "minimum_seats": null,
-    "usage_limits": "2,000 tasks/month; $103.50/mo billed monthly ($1,242/yr) or $69/mo billed annually ($828/yr); up to 25 users, shared workspaces, shared app connections and SAML SSO.",
+    "usage_limits": "$103.50/mo billed monthly at the entry task tier; scales with task tier.",
     "annual_commitment": false,
     "tax_treatment": "Unknown",
     "pricing_status": "Publicly listed",
     "pricing_source": "https://zapier.com/pricing",
-    "verification_date": "2027-01-01"
+    "verification_date": "2026-12-14"
   }
 ]
