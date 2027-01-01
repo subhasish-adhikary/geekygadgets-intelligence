@@ -325,4 +325,52 @@ describe('Phase 4.5 WP2B Unit 4: AuditResultsView Component', () => {
     expect(screen.getByText(/crm\.pipeline/)).toBeDefined();
     expect(screen.getByText(/sales\.email_sequencing/)).toBeDefined();
   });
+
+  it('makes the candidate suitability table scroll container keyboard-focusable', () => {
+    const response = makeZeroClearanceResponse();
+    response.audit_details.candidate_evaluations = [
+      {
+        candidate_product_slug: 'freshsales',
+        product_name: 'Freshsales',
+        hard_constraints: {
+          results: [],
+          overall_outcome: 'requires_verification',
+          has_failure: false,
+          has_unverified: true,
+        },
+      },
+    ];
+    response.audit_details.ranked_candidates = [
+      {
+        candidate_product_slug: 'freshsales',
+        scoring_config_version: '0.1.0-phase4.3',
+        functional_fit_score: 72,
+        integration_fit_score: null,
+        budget_fit_score: 80,
+        stage_fit_score: null,
+        india_fit_score: null,
+        weighted_total: 72,
+        evidence_completeness: [],
+        sufficient_evidence_areas: 2,
+        evidence_coverage_label: '2 of 5 dimensions scored',
+        status: 'requires_verification',
+        actual_normalized_weights: {
+          functional_fit: 0.3,
+          integration_compatibility: 0.25,
+          budget_fit: 0.2,
+          company_stage_fit: 0.15,
+          india_market_suitability: 0.1,
+        },
+        scoring_denominator_weight: 0.5,
+        scored_dimensions_count: 2,
+        total_dimensions_count: 5,
+      },
+    ];
+
+    render(<AuditResultsView result={response} />);
+    const region = screen.getByRole('region', {
+      name: /Catalogue candidate suitability scores/i,
+    });
+    expect(region.getAttribute('tabindex')).toBe('0');
+  });
 });
