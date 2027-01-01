@@ -599,7 +599,12 @@ export function AuditResultsView({
           </CardHeader>
           <CardContent className="space-y-4">
             {audit_details.ranked_candidates.length > 0 && (
-              <div className="overflow-x-auto">
+              <div
+                tabIndex={0}
+                role="region"
+                aria-label="Catalogue candidate suitability scores"
+                className="overflow-x-auto focus:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
+              >
                 <table className="w-full text-left text-xs border-collapse">
                   <thead>
                     <tr className="border-b border-border text-muted-foreground">

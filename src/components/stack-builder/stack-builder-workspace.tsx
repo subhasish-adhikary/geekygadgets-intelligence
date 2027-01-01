@@ -527,6 +527,7 @@ export function StackBuilderWorkspace({
       )}
 
       <form onSubmit={handleSubmit} noValidate className="space-y-6">
+        <h2 className="sr-only">Stack Audit Configuration</h2>
         <BusinessContextForm
           value={draft.business_context}
           onChange={handleContextChange}

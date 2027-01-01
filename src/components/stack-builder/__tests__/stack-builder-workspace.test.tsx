@@ -365,4 +365,15 @@ describe('Phase 4.5 WP2B Unit 5: StackBuilderWorkspace Client/API Integration', 
       screen.getByText(/requires matching currencies or explicit FX/i)
     ).toBeDefined();
   }, 15000); // Multi-step workspace validation + unmocked POST /api/stack-builder/audit + 4-stage engine integration
+
+  it('renders an h2 configuration heading before h3 section cards to preserve semantic heading order', () => {
+    const { container } = render(<StackBuilderWorkspace publishedProducts={[]} />);
+    const h2 = screen.getByRole('heading', { level: 2, name: /Stack Audit Configuration/i });
+    const h3 = container.querySelector('h3');
+    expect(h2).toBeDefined();
+    expect(h3).not.toBeNull();
+    expect(
+      Boolean(h2.compareDocumentPosition(h3!) & Node.DOCUMENT_POSITION_FOLLOWING)
+    ).toBe(true);
+  });
 });
