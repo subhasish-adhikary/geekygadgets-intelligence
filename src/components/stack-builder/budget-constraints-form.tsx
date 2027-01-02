@@ -118,14 +118,14 @@ export function BudgetConstraintsForm({
   };
 
   return (
-    <Card className="border-border bg-surface">
-      <CardHeader className="pb-4">
-        <CardTitle className="text-lg">2. Budget & Commercial Constraints</CardTitle>
+    <Card className="rounded-none border-border bg-surface shadow-none">
+      <CardHeader className="border-b border-border bg-muted/20 pb-4">
+        <CardTitle className="text-lg tracking-tight">Budget &amp; Commercial Constraints</CardTitle>
         <CardDescription>
           Define your monthly spend cap, currency, tax treatment, and contract commitment limits.
         </CardDescription>
       </CardHeader>
-      <CardContent className="space-y-5">
+      <CardContent className="space-y-5 pt-5">
         <fieldset className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 border-0 p-0 m-0">
           <legend className="sr-only">Budget and Commercial Constraints</legend>
 

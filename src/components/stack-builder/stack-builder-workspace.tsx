@@ -1,9 +1,19 @@
 'use client';
 
 import * as React from 'react';
-import { AlertCircle, Loader2, Play, RotateCcw, ShieldAlert, ShieldCheck, Sparkles } from 'lucide-react';
+import {
+  AlertCircle,
+  ArrowLeft,
+  ArrowRight,
+  CheckCircle2,
+  Loader2,
+  Play,
+  RotateCcw,
+  ShieldAlert,
+  ShieldCheck,
+  Sparkles,
+} from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Separator } from '@/components/ui/separator';
 import type { PublicProduct } from '@/types/catalogue';
 import type { ClientSafeAuditSuccessResponse } from '@/lib/stack-builder/audit-response';
 import {
@@ -33,6 +43,51 @@ export interface StackBuilderWorkspaceProps {
   publishedProducts: PublicProduct[];
   demoProducts?: PublicProduct[];
   initialProductSlug?: string | null;
+}
+
+type BuilderStep = 1 | 2 | 3;
+
+const STEP_META: ReadonlyArray<{
+  step: BuilderStep;
+  code: string;
+  label: string;
+  description: string;
+}> = [
+  {
+    step: 1,
+    code: '01',
+    label: 'Business Context',
+    description: 'Company profile, team size, geography & motion',
+  },
+  {
+    step: 2,
+    code: '02',
+    label: 'Requirements and Existing Stack',
+    description: 'Budget envelope, current tools & editable priorities',
+  },
+  {
+    step: 3,
+    code: '03',
+    label: 'Recommendations and Decision Brief',
+    description: 'Deterministic audit results, roadmap & printable brief',
+  },
+];
+
+function extractBusinessContextErrors(
+  fieldErrors: Record<string, string>,
+  issues: Array<{ path: string; message: string }>
+): {
+  fieldErrors: Record<string, string>;
+  issues: Array<{ path: string; message: string }>;
+} {
+  const ctxErrors: Record<string, string> = {};
+  for (const [k, v] of Object.entries(fieldErrors)) {
+    if (k.startsWith('business_context.')) {
+      ctxErrors[k] = v;
+    }
+  }
+  const ctxIssues = issues.filter((iss) => iss.path.startsWith('business_context.'));
+  return { fieldErrors: ctxErrors, issues: ctxIssues };
 }
 
 function mergePresetRows(
@@ -170,6 +225,8 @@ export function StackBuilderWorkspace({
     message: string;
     issues: Array<{ path: string; message: string }>;
   } | null>(null);
+  const [currentStep, setCurrentStep] = React.useState<BuilderStep>(1);
+  const [highestVisitedStep, setHighestVisitedStep] = React.useState<BuilderStep>(1);
   const [isSubmitting, setIsSubmitting] = React.useState(false);
   const [auditResponse, setAuditResponse] =
     React.useState<ClientSafeAuditSuccessResponse | null>(null);
@@ -178,7 +235,10 @@ export function StackBuilderWorkspace({
   const inFlightController = React.useRef<AbortController | null>(null);
   const isSubmittingRef = React.useRef(false);
   const resultsHeadingRef = React.useRef<HTMLHeadingElement | null>(null);
+  const stepTwoBannerRef = React.useRef<HTMLDivElement | null>(null);
+  const stepOneBannerRef = React.useRef<HTMLDivElement | null>(null);
   const shouldFocusResultsRef = React.useRef(false);
+  const pendingFocusStepRef = React.useRef<BuilderStep | null>(null);
 
   React.useEffect(() => {
     return () => {
@@ -187,11 +247,55 @@ export function StackBuilderWorkspace({
   }, []);
 
   React.useEffect(() => {
-    if (shouldFocusResultsRef.current && auditResponse && !isSubmitting) {
+    if (shouldFocusResultsRef.current && currentStep === 3 && auditResponse && !isSubmitting) {
       shouldFocusResultsRef.current = false;
       resultsHeadingRef.current?.focus();
     }
-  }, [auditResponse, isSubmitting]);
+  }, [currentStep, auditResponse, isSubmitting]);
+
+  React.useEffect(() => {
+    if (pendingFocusStepRef.current === 2 && currentStep === 2) {
+      pendingFocusStepRef.current = null;
+      stepTwoBannerRef.current?.focus();
+    } else if (pendingFocusStepRef.current === 1 && currentStep === 1) {
+      pendingFocusStepRef.current = null;
+      stepOneBannerRef.current?.focus();
+    }
+  }, [currentStep]);
+
+  const goToStep = (target: BuilderStep, shouldFocus = true) => {
+    if (target === 3 && !auditResponse) return;
+    if (currentStep === 1 && target === 2) {
+      const validation = buildAuditRequestFromDraft(draft, requirementRows);
+      if (!validation.ok) {
+        const { fieldErrors: ctxErrs, issues: ctxIssues } = extractBusinessContextErrors(
+          validation.fieldErrors,
+          validation.issues
+        );
+        if (Object.keys(ctxErrs).length > 0 || ctxIssues.length > 0) {
+          setFieldErrors(ctxErrs);
+          setSubmitError({
+            message: 'Please complete the required Business Context fields before continuing.',
+            issues: ctxIssues,
+          });
+          return;
+        }
+      }
+      setFieldErrors((prev) => {
+        const next: Record<string, string> = {};
+        for (const [k, v] of Object.entries(prev)) {
+          if (!k.startsWith('business_context.')) next[k] = v;
+        }
+        return next;
+      });
+      setSubmitError(null);
+    }
+    setCurrentStep(target);
+    setHighestVisitedStep((prev) => (target > prev ? target : prev));
+    if (shouldFocus) {
+      pendingFocusStepRef.current = target === 3 ? null : target;
+    }
+  };
 
   const markModified = React.useCallback(() => {
     setSubmitError(null);
@@ -203,6 +307,20 @@ export function StackBuilderWorkspace({
   const handleContextChange = (nextContext: StackBuilderFormDraft['business_context']) => {
     markModified();
     setDraft((prev) => ({ ...prev, business_context: nextContext }));
+    setFieldErrors((prev) => {
+      const next = { ...prev };
+      let changed = false;
+      for (const key of Object.keys(nextContext) as Array<keyof typeof nextContext>) {
+        if (nextContext[key] !== draft.business_context[key]) {
+          const errKey = `business_context.${key}`;
+          if (errKey in next) {
+            delete next[errKey];
+            changed = true;
+          }
+        }
+      }
+      return changed ? next : prev;
+    });
     const presetResult = generateRequirementPresets(
       extractPartialBusinessContext(nextContext)
     );
@@ -322,6 +440,7 @@ export function StackBuilderWorkspace({
     inFlightController.current?.abort();
     isSubmittingRef.current = false;
     shouldFocusResultsRef.current = false;
+    pendingFocusStepRef.current = 1;
     setIsSubmitting(false);
     const resetDraft = createEmptyStackBuilderDraft();
     resetDraft.catalog_mode = catalogMode;
@@ -332,19 +451,28 @@ export function StackBuilderWorkspace({
     setSubmitError(null);
     setAuditResponse(null);
     setIsResultStale(false);
+    setCurrentStep(1);
+    setHighestVisitedStep(1);
   };
 
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
+  const runAudit = async () => {
     if (isSubmittingRef.current) return;
 
     const validation = buildAuditRequestFromDraft(draft, requirementRows);
     if (!validation.ok) {
+      const hasContextError = Object.keys(validation.fieldErrors).some((k) =>
+        k.startsWith('business_context.')
+      );
       setFieldErrors(validation.fieldErrors);
       setSubmitError({
         message: 'Please resolve the highlighted input errors before running the stack audit.',
         issues: validation.issues,
       });
+      if (hasContextError && currentStep !== 1) {
+        setCurrentStep(1);
+      } else if (!hasContextError && currentStep !== 2) {
+        setCurrentStep(2);
+      }
       return;
     }
 
@@ -424,6 +552,8 @@ export function StackBuilderWorkspace({
       shouldFocusResultsRef.current = true;
       setAuditResponse(payload);
       setIsResultStale(false);
+      setCurrentStep(3);
+      setHighestVisitedStep(3);
       trackProductEvent('stack_recommendation_completed', {
         catalog_mode: catalogMode,
         total_actions: payload.audit_result.actions.length,
@@ -447,6 +577,15 @@ export function StackBuilderWorkspace({
     }
   };
 
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (currentStep === 1) {
+      goToStep(2);
+      return;
+    }
+    await runAudit();
+  };
+
   const existingToolNames = draft.existing_stack
     .map((item) => item.product_name.trim())
     .filter(Boolean);
@@ -457,18 +596,18 @@ export function StackBuilderWorkspace({
       {catalogMode === 'prototype_demo' ? (
         <div
           role="note"
-          className="rounded-lg border border-amber-500/40 bg-amber-50/60 dark:bg-amber-950/20 p-4 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 text-xs"
+          className="border border-amber-700/35 bg-amber-50 p-4 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 text-xs"
         >
           <div className="flex items-start gap-3">
             <ShieldAlert
-              className="h-4 w-4 text-amber-700 dark:text-amber-400 shrink-0 mt-0.5"
+              className="h-4 w-4 text-amber-900 shrink-0 mt-0.5"
               aria-hidden="true"
             />
             <div className="space-y-1">
-              <p className="text-foreground font-semibold uppercase tracking-wide">
-                Deterministic Stack Engine • Synthetic Demonstration Catalogue Active
+              <p className="text-amber-950 font-semibold uppercase tracking-wide">
+                Deterministic Stack Engine · Synthetic Demonstration Catalogue Active
               </p>
-              <p className="text-muted-foreground leading-relaxed">
+              <p className="text-amber-950/85 leading-relaxed">
                 Layer 4 published catalogue currently holds 0 approved products. Prototype Demo Mode
                 evaluates 6 separated synthetic GTM tools across budget, hard constraints,
                 integrations, and India suitability without touching internal research files.
@@ -480,7 +619,7 @@ export function StackBuilderWorkspace({
               type="button"
               variant="secondary"
               size="sm"
-              className="h-8 text-xs gap-1.5"
+              className="min-h-8 text-xs gap-1.5"
               onClick={handleLoadSampleScenario}
             >
               <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
@@ -490,7 +629,7 @@ export function StackBuilderWorkspace({
               type="button"
               variant="outline"
               size="sm"
-              className="h-8 text-xs"
+              className="min-h-8 text-xs bg-surface"
               onClick={() => handleToggleCatalogMode('published')}
             >
               Switch to Zero-Clearance Baseline
@@ -498,14 +637,14 @@ export function StackBuilderWorkspace({
           </div>
         </div>
       ) : (
-        <div className="rounded-lg border border-border bg-surface p-4 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 text-xs text-muted-foreground">
+        <div className="border border-border bg-surface p-4 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 text-xs text-muted-foreground">
           <div className="flex items-start gap-3">
             <ShieldCheck className="h-4 w-4 text-primary shrink-0 mt-0.5" aria-hidden="true" />
             <div className="space-y-1">
-              <p className="text-foreground font-medium">
+              <p className="text-foreground font-semibold">
                 Deterministic, Evidence-Bounded Evaluation (Server Validated)
               </p>
-              <p>
+              <p className="leading-relaxed">
                 {publishedProducts.length === 0
                   ? 'Published catalogue currently holds 0 approved products (Layer 4 zero-clearance baseline). Audits evaluate your reported stack, requirement coverage, cost baselines, and verification blockers honestly without recommending unverified external tools.'
                   : `${publishedProducts.length} cleared public catalogue product(s) active alongside user-reported inventory assessment.`}
@@ -517,7 +656,7 @@ export function StackBuilderWorkspace({
               type="button"
               variant="outline"
               size="sm"
-              className="h-8 text-xs shrink-0"
+              className="min-h-8 text-xs shrink-0"
               onClick={() => handleToggleCatalogMode('prototype_demo')}
             >
               Enable Synthetic Demo Catalogue
@@ -526,135 +665,340 @@ export function StackBuilderWorkspace({
         </div>
       )}
 
-      <form onSubmit={handleSubmit} noValidate className="space-y-6">
-        <h2 className="sr-only">Stack Audit Configuration</h2>
-        <BusinessContextForm
-          value={draft.business_context}
-          onChange={handleContextChange}
-          errors={fieldErrors}
-        />
+      {/* 3-Step Guided Progress Bar */}
+      <nav aria-label="Stack Builder steps" className="print:hidden">
+        <ol className="grid grid-cols-1 md:grid-cols-3 border border-border bg-surface divide-y md:divide-y-0 md:divide-x divide-border">
+          {STEP_META.map(({ step, code, label, description }) => {
+            const isActive = currentStep === step;
+            const isDisabled = step === 3 && !auditResponse;
+            const isCompleted =
+              (step === 1 && highestVisitedStep > 1 && !Object.keys(fieldErrors).some((k) => k.startsWith('business_context.'))) ||
+              (step === 2 && Boolean(auditResponse) && !isResultStale) ||
+              (step === 3 && Boolean(auditResponse) && !isActive);
 
-        <BudgetConstraintsForm
-          budget={draft.budget}
-          onBudgetChange={(nextBudget) => {
-            markModified();
-            setDraft((prev) => ({ ...prev, budget: nextBudget }));
-          }}
-          fxRates={draft.fx_rates}
-          onFxRatesChange={(nextFx) => {
-            markModified();
-            setDraft((prev) => ({ ...prev, fx_rates: nextFx }));
-          }}
-          quantityContexts={draft.quantity_contexts}
-          onQuantityContextsChange={(nextQty) => {
-            markModified();
-            setDraft((prev) => ({ ...prev, quantity_contexts: nextQty }));
-          }}
-          allowAmortization={draft.allow_annual_to_monthly_amortization}
-          onAllowAmortizationChange={(nextAmort) => {
-            markModified();
-            setDraft((prev) => ({
-              ...prev,
-              allow_annual_to_monthly_amortization: nextAmort,
-            }));
-          }}
-          explicitDependencies={draft.explicit_dependencies}
-          onExplicitDependenciesChange={(nextDeps) => {
-            markModified();
-            setDraft((prev) => ({ ...prev, explicit_dependencies: nextDeps }));
-          }}
-          publishedProducts={activeProducts}
-          errors={fieldErrors}
-        />
+            return (
+              <li
+                key={step}
+                className={
+                  isActive
+                    ? 'border-t-2 border-t-primary bg-accent/35'
+                    : 'border-t-2 border-t-transparent bg-surface'
+                }
+              >
+                <button
+                  type="button"
+                  onClick={() => goToStep(step)}
+                  disabled={isDisabled}
+                  aria-current={isActive ? 'step' : undefined}
+                  className={`flex h-full w-full items-start gap-3 p-4 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring ${
+                    isDisabled
+                      ? 'cursor-not-allowed opacity-60'
+                      : isActive
+                        ? 'text-foreground'
+                        : 'text-foreground hover:bg-muted/30'
+                  }`}
+                >
+                  <span
+                    className={`inline-flex h-7 w-7 shrink-0 items-center justify-center border font-mono text-xs font-semibold ${
+                      isActive
+                        ? 'border-primary bg-primary text-primary-foreground'
+                        : isCompleted
+                          ? 'border-emerald-700/40 bg-emerald-50 text-emerald-900'
+                          : 'border-border bg-muted/40 text-muted-foreground'
+                    }`}
+                  >
+                    {isCompleted && !isActive ? (
+                      <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
+                    ) : (
+                      code
+                    )}
+                  </span>
+                  <div className="min-w-0 space-y-0.5">
+                    <div className="text-sm font-semibold leading-snug text-foreground">
+                      {label}
+                    </div>
+                    <div className="text-xs leading-snug text-muted-foreground">
+                      {isDisabled ? 'Available after running the audit on Step 2' : description}
+                    </div>
+                  </div>
+                </button>
+              </li>
+            );
+          })}
+        </ol>
+      </nav>
 
-        <ExistingStackEditor
-          items={draft.existing_stack}
-          onChange={(nextStack) => {
-            markModified();
-            setDraft((prev) => ({ ...prev, existing_stack: nextStack }));
-          }}
-          publishedProducts={activeProducts}
-          errors={fieldErrors}
-        />
+      <h2 className="sr-only">Stack Audit Configuration</h2>
 
-        <RequirementsEditor
-          rows={requirementRows}
-          onChange={(nextRows) => {
-            markModified();
-            setRequirementRows(nextRows);
-          }}
-          skippedRules={skippedRules}
-          onResetPreset={handleResetPreset}
-          existingToolNames={existingToolNames}
-          errors={fieldErrors}
-        />
+      {currentStep !== 3 && (
+        <form onSubmit={handleSubmit} noValidate className="space-y-6">
+          {currentStep === 1 && (
+            <div className="space-y-6">
+              <div
+                ref={stepOneBannerRef}
+                tabIndex={-1}
+                className="sr-only"
+              >
+                Step 1 of 3: Business Context
+              </div>
 
-        {submitError && (
-          <div
-            role="alert"
-            className="rounded-lg border border-destructive/40 bg-destructive/5 p-4 text-xs space-y-2"
-          >
-            <div className="flex items-start gap-2 font-medium text-destructive">
-              <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" aria-hidden="true" />
-              <span>{submitError.message}</span>
-            </div>
-            {submitError.issues.length > 0 && (
-              <ul className="list-disc list-inside text-destructive/90 space-y-0.5 pl-6">
-                {submitError.issues.map((issue, idx) => (
-                  <li key={`${issue.path}-${idx}`}>
-                    <span className="font-mono">{issue.path}:</span> {issue.message}
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
-        )}
+              <BusinessContextForm
+                value={draft.business_context}
+                onChange={handleContextChange}
+                errors={fieldErrors}
+              />
 
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border bg-surface p-4">
-          <div className="text-xs text-muted-foreground">
-            {requirementRows.filter((r) => r.included).length} requirement(s) •{' '}
-            {draft.existing_stack.length} existing tool(s) included
-          </div>
-          <div className="flex flex-wrap items-center gap-3">
-            <Button
-              type="button"
-              variant="outline"
-              onClick={handleResetAll}
-              disabled={isSubmitting}
-            >
-              <RotateCcw className="h-4 w-4" aria-hidden="true" />
-              Reset form
-            </Button>
-            <Button type="submit" disabled={isSubmitting}>
-              {isSubmitting ? (
-                <>
-                  <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-                  Running deterministic audit...
-                </>
-              ) : (
-                <>
-                  <Play className="h-4 w-4" aria-hidden="true" />
-                  {auditResponse ? 'Re-run Stack Audit' : 'Run Stack Audit'}
-                </>
+              {submitError && (
+                <div
+                  role="alert"
+                  className="border border-destructive/40 bg-destructive/5 p-4 text-xs space-y-2"
+                >
+                  <div className="flex items-start gap-2 font-medium text-destructive">
+                    <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" aria-hidden="true" />
+                    <span>{submitError.message}</span>
+                  </div>
+                  {submitError.issues.length > 0 && (
+                    <ul className="list-disc list-inside text-destructive/90 space-y-0.5 pl-6">
+                      {submitError.issues.map((issue, idx) => (
+                        <li key={`${issue.path}-${idx}`}>
+                          <span className="font-mono">{issue.path}:</span> {issue.message}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
               )}
-            </Button>
-          </div>
-        </div>
-      </form>
+
+              <div className="flex flex-wrap items-center justify-between gap-3 border border-border bg-surface p-4">
+                <div className="text-xs font-mono text-muted-foreground">
+                  Step 1 of 3 · Inputs are preserved across steps
+                </div>
+                <div className="flex flex-wrap items-center gap-3">
+                  <Button
+                    type="button"
+                    variant="outline"
+                    className="min-h-9"
+                    onClick={handleResetAll}
+                  >
+                    <RotateCcw className="h-4 w-4" aria-hidden="true" />
+                    Reset form
+                  </Button>
+                  <Button
+                    type="button"
+                    className="min-h-9 gap-1.5"
+                    onClick={() => goToStep(2)}
+                  >
+                    <span>Continue to Requirements &amp; Stack</span>
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </Button>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {currentStep === 2 && (
+            <div className="space-y-6">
+              <div
+                ref={stepTwoBannerRef}
+                tabIndex={-1}
+                className="flex flex-wrap items-center justify-between gap-2 border border-border bg-muted/20 px-4 py-3 text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                <div className="text-foreground">
+                  <span className="font-mono font-semibold text-primary">Step 2 of 3:</span>{' '}
+                  Configure budget constraints (including optional FX/seat overrides), existing stack, and requirements.
+                </div>
+                <button
+                  type="button"
+                  onClick={() => goToStep(1)}
+                  className="min-h-6 font-medium text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
+                >
+                  Edit Business Context
+                </button>
+              </div>
+
+              <BudgetConstraintsForm
+                budget={draft.budget}
+                onBudgetChange={(nextBudget) => {
+                  markModified();
+                  setDraft((prev) => ({ ...prev, budget: nextBudget }));
+                }}
+                fxRates={draft.fx_rates}
+                onFxRatesChange={(nextFx) => {
+                  markModified();
+                  setDraft((prev) => ({ ...prev, fx_rates: nextFx }));
+                }}
+                quantityContexts={draft.quantity_contexts}
+                onQuantityContextsChange={(nextQty) => {
+                  markModified();
+                  setDraft((prev) => ({ ...prev, quantity_contexts: nextQty }));
+                }}
+                allowAmortization={draft.allow_annual_to_monthly_amortization}
+                onAllowAmortizationChange={(nextAmort) => {
+                  markModified();
+                  setDraft((prev) => ({
+                    ...prev,
+                    allow_annual_to_monthly_amortization: nextAmort,
+                  }));
+                }}
+                explicitDependencies={draft.explicit_dependencies}
+                onExplicitDependenciesChange={(nextDeps) => {
+                  markModified();
+                  setDraft((prev) => ({ ...prev, explicit_dependencies: nextDeps }));
+                }}
+                publishedProducts={activeProducts}
+                errors={fieldErrors}
+              />
+
+              <ExistingStackEditor
+                items={draft.existing_stack}
+                onChange={(nextStack) => {
+                  markModified();
+                  setDraft((prev) => ({ ...prev, existing_stack: nextStack }));
+                }}
+                publishedProducts={activeProducts}
+                errors={fieldErrors}
+              />
+
+              <RequirementsEditor
+                rows={requirementRows}
+                onChange={(nextRows) => {
+                  markModified();
+                  setRequirementRows(nextRows);
+                }}
+                skippedRules={skippedRules}
+                onResetPreset={handleResetPreset}
+                existingToolNames={existingToolNames}
+                errors={fieldErrors}
+              />
+
+              {submitError && (
+                <div
+                  role="alert"
+                  className="border border-destructive/40 bg-destructive/5 p-4 text-xs space-y-2"
+                >
+                  <div className="flex items-start gap-2 font-medium text-destructive">
+                    <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" aria-hidden="true" />
+                    <span>{submitError.message}</span>
+                  </div>
+                  {submitError.issues.length > 0 && (
+                    <ul className="list-disc list-inside text-destructive/90 space-y-0.5 pl-6">
+                      {submitError.issues.map((issue, idx) => (
+                        <li key={`${issue.path}-${idx}`}>
+                          <span className="font-mono">{issue.path}:</span> {issue.message}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              )}
+
+              <div className="flex flex-wrap items-center justify-between gap-3 border border-border bg-surface p-4">
+                <div className="flex flex-wrap items-center gap-3">
+                  <Button
+                    type="button"
+                    variant="outline"
+                    className="min-h-9 gap-1.5"
+                    onClick={() => goToStep(1)}
+                    disabled={isSubmitting}
+                  >
+                    <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+                    <span>Back</span>
+                  </Button>
+                  <span className="text-xs font-mono text-muted-foreground">
+                    {requirementRows.filter((r) => r.included).length} requirement(s) ·{' '}
+                    {draft.existing_stack.length} existing tool(s)
+                  </span>
+                </div>
+                <div className="flex flex-wrap items-center gap-3">
+                  <Button
+                    type="button"
+                    variant="outline"
+                    className="min-h-9"
+                    onClick={handleResetAll}
+                    disabled={isSubmitting}
+                  >
+                    <RotateCcw className="h-4 w-4" aria-hidden="true" />
+                    Reset form
+                  </Button>
+                  <Button type="submit" className="min-h-9" disabled={isSubmitting}>
+                    {isSubmitting ? (
+                      <>
+                        <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                        Running deterministic audit...
+                      </>
+                    ) : (
+                      <>
+                        <Play className="h-4 w-4" aria-hidden="true" />
+                        {auditResponse ? 'Re-run Stack Audit' : 'Run Stack Audit'}
+                      </>
+                    )}
+                  </Button>
+                </div>
+              </div>
+            </div>
+          )}
+        </form>
+      )}
 
       {isSubmitting && (
         <div
           role="status"
           aria-live="polite"
-          className="rounded-lg border border-border bg-surface p-6 text-center text-sm text-muted-foreground"
+          className="border border-border bg-surface p-6 text-center text-sm text-muted-foreground"
         >
           Validating inputs and computing deterministic coverage, pricing comparability, and optimization roadmap...
         </div>
       )}
 
-      {auditResponse && !isSubmitting && (
+      {currentStep === 3 && auditResponse && !isSubmitting && (
         <div className="space-y-6">
-          <Separator />
+          <div className="flex flex-wrap items-center justify-between gap-3 border border-border bg-surface px-4 py-3 print:hidden">
+            <div className="flex flex-wrap items-center gap-2">
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                className="min-h-9 gap-1.5"
+                onClick={() => goToStep(2)}
+              >
+                <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+                <span>Edit Requirements &amp; Stack</span>
+              </Button>
+              <Button
+                type="button"
+                variant="ghost"
+                size="sm"
+                className="min-h-9 text-primary"
+                onClick={() => goToStep(1)}
+              >
+                Edit Business Context
+              </Button>
+            </div>
+            <div className="flex flex-wrap items-center gap-2">
+              {isResultStale && (
+                <Button
+                  type="button"
+                  size="sm"
+                  className="min-h-9 gap-1.5"
+                  onClick={runAudit}
+                >
+                  <Play className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Re-run Stack Audit</span>
+                </Button>
+              )}
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                className="min-h-9"
+                onClick={handleResetAll}
+              >
+                <RotateCcw className="h-4 w-4" aria-hidden="true" />
+                Reset form
+              </Button>
+            </div>
+          </div>
+
           <AuditResultsView
             result={auditResponse}
             isStale={isResultStale}
