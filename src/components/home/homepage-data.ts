@@ -42,6 +42,7 @@ export interface HomepageCatalogueExampleRow {
   name: string;
   category: GtmCategory;
   pricingDisplay: string;
+  pricingCurrency: string | null;
   pricingMeta: string;
   hasFreePlan: boolean;
   inrBilling: IndiaSuitabilityIndicator;
@@ -140,7 +141,12 @@ function formatBillingIntervalShort(interval?: string | null): string {
 function buildExamplePricing(
   plans: PublicPricingPlan[],
   product: PublicProduct
-): { pricingDisplay: string; pricingMeta: string; hasFreePlan: boolean } {
+): {
+  pricingDisplay: string;
+  pricingCurrency: string | null;
+  pricingMeta: string;
+  hasFreePlan: boolean;
+} {
   const hasFreePlan = Boolean(
     product.free_plan_available === true ||
       plans.some((p) => p.listed_price === 0 || p.plan_name.toLowerCase().includes('free'))
@@ -164,6 +170,7 @@ function buildExamplePricing(
     if (isQuote) {
       return {
         pricingDisplay: 'Custom quote',
+        pricingCurrency: null,
         pricingMeta: hasFreePlan ? 'Free tier listed' : 'Quote-based pricing',
         hasFreePlan,
       };
@@ -171,12 +178,14 @@ function buildExamplePricing(
     if (hasFreePlan) {
       return {
         pricingDisplay: 'Free tier listed',
+        pricingCurrency: null,
         pricingMeta: 'No paid numeric rate listed',
         hasFreePlan: true,
       };
     }
     return {
       pricingDisplay: 'Not listed',
+      pricingCurrency: null,
       pricingMeta: 'Check vendor pricing page',
       hasFreePlan: false,
     };
@@ -193,18 +202,22 @@ function buildExamplePricing(
     current.listed_price < min.listed_price ? current : min
   );
 
-  const symbol = formatCurrency(chosen.currency);
+  const currencyCode = chosen.currency.toUpperCase().trim();
+  const symbol = formatCurrency(currencyCode);
   const amount = chosen.listed_price.toLocaleString('en-US');
   const basisShort = formatBillingBasisShort(chosen.billing_basis);
   const intervalShort = formatBillingIntervalShort(chosen.billing_interval);
   const suffixParts = [basisShort, intervalShort].filter(Boolean);
   const suffix = suffixParts.length > 0 ? ` / ${suffixParts.join(' / ')}` : '';
+  const priceToken =
+    symbol.trim() === currencyCode ? `${symbol}${amount}` : `${symbol}${amount} ${currencyCode}`;
 
   const metaParts = [chosen.plan_name];
   if (hasFreePlan) metaParts.push('Free tier listed');
 
   return {
-    pricingDisplay: `${symbol}${amount}${suffix}`,
+    pricingDisplay: `${priceToken}${suffix}`,
+    pricingCurrency: currencyCode,
     pricingMeta: metaParts.join(' · '),
     hasFreePlan,
   };
@@ -221,6 +234,7 @@ function buildExampleRow(product: PublicProduct): HomepageCatalogueExampleRow {
     name: product.name,
     category: product.category,
     pricingDisplay: pricing.pricingDisplay,
+    pricingCurrency: pricing.pricingCurrency,
     pricingMeta: pricing.pricingMeta,
     hasFreePlan: pricing.hasFreePlan,
     inrBilling: indiaIndicators.inrBilling,

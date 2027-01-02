@@ -56,9 +56,18 @@ describe('Homepage Redesign (/)', () => {
     expect(indiaSection).not.toBeNull();
     expect(indiaSection!.textContent).toContain(`3 of ${published.length}`);
     expect(indiaSection!.textContent).toContain(`4 of ${published.length}`);
+    expect(indiaSection!.textContent).toContain('separate catalogue-wide attributes');
     expect(indiaSection!.textContent).toContain('INR billing');
     expect(indiaSection!.textContent).toContain('GST invoices');
     expect(indiaSection!.textContent).toContain('Unknown');
+    expect(indiaSection!.textContent).toContain('USD');
+    expect(indiaSection!.textContent).toContain(
+      'Listed in USD; separate INR billing confirmed by vendor.'
+    );
+
+    // Section 5: Keyboard-focusable labelled comparison scroll region
+    const compareRegion = screen.getByRole('region', { name: /Live comparison example:/i });
+    expect(compareRegion.getAttribute('tabindex')).toBe('0');
 
     // Sections 4–7 links
     expect(screen.getByRole('link', { name: /Open Stack Builder/i }).getAttribute('href')).toBe(

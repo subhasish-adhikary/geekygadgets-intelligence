@@ -15,20 +15,20 @@ import {
 function IndiaStatusText({ status }: { status: 'confirmed' | 'not_supported' | 'unknown' }) {
   if (status === 'confirmed') {
     return (
-      <span className="inline-flex items-center rounded border border-emerald-500/30 bg-emerald-50/70 px-2 py-0.5 text-xs font-medium text-emerald-900">
+      <span className="inline-flex items-center rounded border border-emerald-700/35 bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-900 whitespace-nowrap">
         Confirmed
       </span>
     );
   }
   if (status === 'not_supported') {
     return (
-      <span className="inline-flex items-center rounded border border-amber-500/30 bg-amber-50/70 px-2 py-0.5 text-xs font-medium text-amber-900">
+      <span className="inline-flex items-center rounded border border-amber-700/35 bg-amber-50 px-2.5 py-1 text-xs font-semibold text-amber-900 whitespace-nowrap">
         Not supported
       </span>
     );
   }
   return (
-    <span className="inline-flex items-center rounded border border-border bg-muted/60 px-2 py-0.5 text-xs font-medium text-muted-foreground">
+    <span className="inline-flex items-center rounded border border-slate-300 bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-700 whitespace-nowrap">
       Unknown
     </span>
   );
@@ -47,9 +47,9 @@ export default function HomePage() {
   return (
     <div className="bg-background">
       {/* 1. Hero — Single Primary CTA */}
-      <section className="border-b border-border bg-background py-14 sm:py-20">
+      <section className="border-b border-border bg-background py-10 sm:py-14 lg:py-16">
         <PageContainer>
-          <div className="max-w-3xl space-y-6">
+          <div className="max-w-3xl space-y-5 sm:space-y-6">
             <p className="text-xs font-mono font-medium uppercase tracking-wider text-primary">
               For Indian B2B SaaS founders, growth teams, RevOps &amp; agencies
             </p>
@@ -87,7 +87,7 @@ export default function HomePage() {
       </section>
 
       {/* 2. Six Software Categories — Ruled Directory List */}
-      <section id="jobs" className="scroll-mt-20 border-b border-border py-14 sm:py-16">
+      <section id="jobs" className="scroll-mt-20 border-b border-border py-11 sm:py-14">
         <PageContainer>
           <div className="max-w-2xl space-y-2 mb-8">
             <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
@@ -141,8 +141,9 @@ export default function HomePage() {
               Buying from India? Check real pricing and billing facts
             </h2>
             <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
-              INR billing and GST invoicing are tracked separately. Unconfirmed values stay
-              labelled unknown so you know what to verify with a vendor before paying.
+              INR billing and GST invoicing are tracked as separate catalogue-wide attributes—having
+              one does not guarantee the other. Unconfirmed values stay labelled unknown until
+              public vendor documentation confirms them.
             </p>
           </div>
 
@@ -209,53 +210,58 @@ export default function HomePage() {
               <div className="hidden md:block border border-border bg-surface overflow-x-auto">
                 <table className="w-full border-collapse text-sm">
                   <thead>
-                    <tr className="border-b border-border bg-muted/40 text-left text-xs font-mono uppercase tracking-wide text-muted-foreground">
-                      <th scope="col" className="py-3 px-4 font-medium">
+                    <tr className="border-b border-border bg-muted/50 text-left text-xs font-mono uppercase tracking-wide text-foreground/80">
+                      <th scope="col" className="py-3.5 px-5 font-semibold">
                         Product
                       </th>
-                      <th scope="col" className="py-3 px-4 font-medium">
+                      <th scope="col" className="border-l border-border/70 py-3.5 px-5 font-semibold">
                         Listed paid entry plan
                       </th>
-                      <th scope="col" className="py-3 px-4 font-medium">
+                      <th scope="col" className="border-l border-border/70 py-3.5 px-5 font-semibold">
                         INR billing
                       </th>
-                      <th scope="col" className="py-3 px-4 font-medium">
+                      <th scope="col" className="border-l border-border/70 py-3.5 px-5 font-semibold">
                         GST invoices
                       </th>
-                      <th scope="col" className="py-3 px-4 font-medium">
-                        Checked
+                      <th scope="col" className="border-l border-border/70 py-3.5 px-5 font-semibold">
+                        Last checked
                       </th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-border">
-                    {examples.map((row) => (
-                      <tr key={row.slug} className="hover:bg-muted/20">
-                        <td className="py-3.5 px-4 align-top">
+                    {examples.map((row, idx) => (
+                      <tr key={row.slug} className={idx % 2 === 1 ? 'bg-muted/20 hover:bg-muted/35' : 'hover:bg-muted/25'}>
+                        <td className="py-4 px-5 align-top">
                           <Link
                             href={`/software/${row.slug}`}
-                            className="inline-flex min-h-6 items-center font-semibold text-foreground hover:text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
+                            className="inline-flex min-h-6 items-center text-[15px] font-semibold text-foreground hover:text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
                           >
                             {row.name}
                           </Link>
-                          <div className="text-xs text-muted-foreground mt-0.5">
+                          <div className="text-[13px] text-muted-foreground mt-0.5">
                             {row.category}
                           </div>
                         </td>
-                        <td className="py-3.5 px-4 align-top">
-                          <div className="font-mono text-sm font-medium tabular-nums text-foreground">
+                        <td className="border-l border-border/70 py-4 px-5 align-top">
+                          <div className="font-mono text-[15px] font-semibold tabular-nums text-foreground">
                             {row.pricingDisplay}
                           </div>
-                          <div className="text-xs text-muted-foreground mt-0.5">
+                          <div className="text-[13px] text-muted-foreground mt-1">
                             {row.pricingMeta}
                           </div>
+                          {row.pricingCurrency === 'USD' && row.inrBilling.status === 'confirmed' && (
+                            <div className="text-xs text-muted-foreground mt-1">
+                              Listed in USD; separate INR billing confirmed by vendor.
+                            </div>
+                          )}
                         </td>
-                        <td className="py-3.5 px-4 align-top">
+                        <td className="border-l border-border/70 py-4 px-5 align-top">
                           <IndiaStatusText status={row.inrBilling.status} />
                         </td>
-                        <td className="py-3.5 px-4 align-top">
+                        <td className="border-l border-border/70 py-4 px-5 align-top">
                           <IndiaStatusText status={row.gstInvoices.status} />
                         </td>
-                        <td className="py-3.5 px-4 align-top font-mono text-xs text-muted-foreground whitespace-nowrap">
+                        <td className="border-l border-border/70 py-4 px-5 align-top font-mono text-[13px] text-foreground/80 whitespace-nowrap">
                           {row.lastVerifiedDate ?? 'Unknown'}
                         </td>
                       </tr>
@@ -264,11 +270,11 @@ export default function HomePage() {
                 </table>
               </div>
 
-              {/* Mobile Stacked Records (zero horizontal overflow at 390px) */}
+              {/* Mobile Stacked Records (compact ruled rows, zero overflow at 390px) */}
               <ul className="md:hidden divide-y divide-border border border-border bg-surface">
                 {examples.map((row) => (
-                  <li key={row.slug} className="p-4 space-y-3">
-                    <div className="flex items-start justify-between gap-2">
+                  <li key={row.slug} className="px-4 py-4 space-y-2.5">
+                    <div className="flex items-start justify-between gap-3">
                       <div>
                         <Link
                           href={`/software/${row.slug}`}
@@ -276,30 +282,39 @@ export default function HomePage() {
                         >
                           {row.name}
                         </Link>
-                        <p className="text-xs text-muted-foreground">{row.category}</p>
+                        <p className="text-[13px] text-muted-foreground">{row.category}</p>
                       </div>
-                      <span className="font-mono text-xs text-muted-foreground shrink-0">
+                      <span className="font-mono text-xs text-foreground/80 shrink-0 pt-1">
                         {row.lastVerifiedDate ?? 'Unknown'}
                       </span>
                     </div>
 
                     <div className="space-y-0.5">
-                      <p className="text-sm font-mono font-medium tabular-nums text-foreground">
+                      <p className="text-[15px] font-mono font-semibold tabular-nums text-foreground">
                         {row.pricingDisplay}
                       </p>
-                      <p className="text-xs text-muted-foreground">{row.pricingMeta}</p>
+                      <p className="text-[13px] text-muted-foreground">{row.pricingMeta}</p>
+                      {row.pricingCurrency === 'USD' && row.inrBilling.status === 'confirmed' && (
+                        <p className="text-xs text-muted-foreground">
+                          Listed in USD; separate INR billing confirmed by vendor.
+                        </p>
+                      )}
                     </div>
 
-                    <div className="flex flex-wrap gap-x-4 gap-y-2 text-xs">
-                      <div className="flex items-center gap-1.5">
-                        <span className="text-muted-foreground">INR billing:</span>
-                        <IndiaStatusText status={row.inrBilling.status} />
+                    <dl className="grid grid-cols-2 gap-3 pt-1 text-[13px]">
+                      <div className="space-y-1">
+                        <dt className="text-muted-foreground">INR billing</dt>
+                        <dd>
+                          <IndiaStatusText status={row.inrBilling.status} />
+                        </dd>
                       </div>
-                      <div className="flex items-center gap-1.5">
-                        <span className="text-muted-foreground">GST invoices:</span>
-                        <IndiaStatusText status={row.gstInvoices.status} />
+                      <div className="space-y-1 border-l border-border/70 pl-3">
+                        <dt className="text-muted-foreground">GST invoices</dt>
+                        <dd>
+                          <IndiaStatusText status={row.gstInvoices.status} />
+                        </dd>
                       </div>
-                    </div>
+                    </dl>
                   </li>
                 ))}
               </ul>
@@ -432,77 +447,88 @@ export default function HomePage() {
                       <ArrowRight className="h-3 w-3" aria-hidden="true" />
                     </Link>
                   </div>
-                  <div className="overflow-x-auto">
-                    <table className="w-full border-collapse text-sm">
+                  <div
+                    role="region"
+                    aria-label={`Live comparison example: ${comparison.left.name} vs ${comparison.right.name}`}
+                    tabIndex={0}
+                    className="overflow-x-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+                  >
+                    <table className="w-full min-w-[440px] border-collapse text-sm">
                       <thead>
-                        <tr className="border-b border-border text-left">
+                        <tr className="border-b border-border bg-muted/30 text-left">
                           <th
                             scope="col"
-                            className="py-3 px-4 text-xs font-mono uppercase tracking-wide text-muted-foreground font-medium"
+                            className="py-3.5 px-4 sm:px-5 text-xs font-mono uppercase tracking-wide text-foreground/80 font-semibold"
                           >
                             Attribute
                           </th>
-                          <th scope="col" className="py-3 px-4 font-semibold text-foreground">
+                          <th
+                            scope="col"
+                            className="border-l border-border/70 py-3.5 px-4 sm:px-5 text-[15px] font-semibold text-foreground"
+                          >
                             {comparison.left.name}
                           </th>
-                          <th scope="col" className="py-3 px-4 font-semibold text-foreground">
+                          <th
+                            scope="col"
+                            className="border-l border-border/70 py-3.5 px-4 sm:px-5 text-[15px] font-semibold text-foreground"
+                          >
                             {comparison.right.name}
                           </th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-border text-xs sm:text-sm">
+                      <tbody className="divide-y divide-border text-sm">
                         <tr>
-                          <th scope="row" className="py-3 px-4 text-left font-medium text-muted-foreground">
+                          <th scope="row" className="py-3.5 px-4 sm:px-5 text-left font-medium text-foreground/80">
                             Entry paid plan
                           </th>
-                          <td className="py-3 px-4 font-mono text-foreground">
+                          <td className="border-l border-border/70 py-3.5 px-4 sm:px-5 font-mono text-[13px] font-medium text-foreground">
                             {comparison.left.pricingDisplay}
                           </td>
-                          <td className="py-3 px-4 font-mono text-foreground">
+                          <td className="border-l border-border/70 py-3.5 px-4 sm:px-5 font-mono text-[13px] font-medium text-foreground">
                             {comparison.right.pricingDisplay}
                           </td>
                         </tr>
-                        <tr>
-                          <th scope="row" className="py-3 px-4 text-left font-medium text-muted-foreground">
+                        <tr className="bg-muted/20">
+                          <th scope="row" className="py-3.5 px-4 sm:px-5 text-left font-medium text-foreground/80">
                             INR billing
                           </th>
-                          <td className="py-3 px-4">
+                          <td className="border-l border-border/70 py-3.5 px-4 sm:px-5">
                             <IndiaStatusText status={comparison.left.inrBilling.status} />
                           </td>
-                          <td className="py-3 px-4">
+                          <td className="border-l border-border/70 py-3.5 px-4 sm:px-5">
                             <IndiaStatusText status={comparison.right.inrBilling.status} />
                           </td>
                         </tr>
                         <tr>
-                          <th scope="row" className="py-3 px-4 text-left font-medium text-muted-foreground">
+                          <th scope="row" className="py-3.5 px-4 sm:px-5 text-left font-medium text-foreground/80">
                             GST invoices
                           </th>
-                          <td className="py-3 px-4">
+                          <td className="border-l border-border/70 py-3.5 px-4 sm:px-5">
                             <IndiaStatusText status={comparison.left.gstInvoices.status} />
                           </td>
-                          <td className="py-3 px-4">
+                          <td className="border-l border-border/70 py-3.5 px-4 sm:px-5">
                             <IndiaStatusText status={comparison.right.gstInvoices.status} />
                           </td>
                         </tr>
-                        <tr>
-                          <th scope="row" className="py-3 px-4 text-left font-medium text-muted-foreground">
+                        <tr className="bg-muted/20">
+                          <th scope="row" className="py-3.5 px-4 sm:px-5 text-left font-medium text-foreground/80">
                             API access
                           </th>
-                          <td className="py-3 px-4 text-foreground">
+                          <td className="border-l border-border/70 py-3.5 px-4 sm:px-5 text-foreground">
                             {comparison.left.apiStatus}
                           </td>
-                          <td className="py-3 px-4 text-foreground">
+                          <td className="border-l border-border/70 py-3.5 px-4 sm:px-5 text-foreground">
                             {comparison.right.apiStatus}
                           </td>
                         </tr>
                         <tr>
-                          <th scope="row" className="py-3 px-4 text-left font-medium text-muted-foreground">
+                          <th scope="row" className="py-3.5 px-4 sm:px-5 text-left font-medium text-foreground/80">
                             Documented integrations
                           </th>
-                          <td className="py-3 px-4 font-mono tabular-nums text-foreground">
+                          <td className="border-l border-border/70 py-3.5 px-4 sm:px-5 font-mono tabular-nums font-medium text-foreground">
                             {comparison.left.integrationCount}
                           </td>
-                          <td className="py-3 px-4 font-mono tabular-nums text-foreground">
+                          <td className="border-l border-border/70 py-3.5 px-4 sm:px-5 font-mono tabular-nums font-medium text-foreground">
                             {comparison.right.integrationCount}
                           </td>
                         </tr>
@@ -533,18 +559,18 @@ export default function HomePage() {
           </div>
 
           {workflow ? (
-            <div className="border border-border bg-background p-6 space-y-5">
-              <div className="flex flex-wrap items-start justify-between gap-3">
-                <div className="space-y-1.5 max-w-2xl">
-                  <div className="flex flex-wrap items-center gap-2">
+            <div className="border border-border bg-background p-6 sm:p-8 space-y-6">
+              <div className="flex flex-wrap items-start justify-between gap-4">
+                <div className="space-y-2 max-w-2xl">
+                  <div className="flex flex-wrap items-center gap-2.5">
                     <Badge variant="outline" className="text-[11px] font-mono">
                       Reference blueprint · Synthetic example
                     </Badge>
-                    <span className="text-xs text-muted-foreground">
+                    <span className="text-[13px] text-muted-foreground">
                       Complexity: {workflow.indicativeComplexity}
                     </span>
                   </div>
-                  <h3 className="text-lg font-semibold text-foreground">
+                  <h3 className="text-xl font-semibold text-foreground">
                     <Link
                       href={`/workflows/${workflow.slug}`}
                       className="inline-flex min-h-6 items-center hover:text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
@@ -552,7 +578,7 @@ export default function HomePage() {
                       {workflow.title}
                     </Link>
                   </h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed">
+                  <p className="text-sm sm:text-[15px] text-muted-foreground leading-relaxed">
                     {workflow.summary}
                   </p>
                 </div>
@@ -565,13 +591,13 @@ export default function HomePage() {
                 </Link>
               </div>
 
-              <ol className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 border-t border-border pt-4">
+              <ol className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-x-5 gap-y-4 border-t border-border pt-6">
                 {workflow.stages.map((stage) => (
-                  <li key={stage.stageNumber} className="space-y-0.5">
-                    <span className="block font-mono text-[11px] text-muted-foreground">
+                  <li key={stage.stageNumber} className="space-y-1">
+                    <span className="block font-mono text-xs text-muted-foreground">
                       Step 0{stage.stageNumber}
                     </span>
-                    <span className="block text-xs font-medium text-foreground">
+                    <span className="block text-sm font-medium text-foreground leading-snug">
                       {stage.shortLabel}
                     </span>
                   </li>
