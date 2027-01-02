@@ -34,7 +34,7 @@ describe('Homepage Redesign (/)', () => {
     );
     expect(headings).toEqual([
       'SaaS tools for Indian startups, evaluated on facts.',
-      'Latest catalogue update',
+      'Total published tools',
       'What do you need to get done?',
       'Buying from India? Check real pricing and billing facts',
       'Check fit, overlap, and budget before you subscribe',
@@ -44,12 +44,24 @@ describe('Homepage Redesign (/)', () => {
       'Start with the job, then verify the tool',
     ]);
 
-    // Section 1b: Latest catalogue update counter matches live published total
-    const updateRegion = screen.getByRole('region', { name: /Latest catalogue update/i });
-    expect(updateRegion.textContent).toContain(`${published.length} total published tools`);
-    expect(updateRegion.textContent).toContain('Catalogue updated: 2026-12-21');
-    expect(updateRegion.textContent).toContain('Initial publication batch (PR #84)');
+    // Section 1b: Tool directory counter uses customer-facing copy with live count and formatted date
+    const updateRegion = screen.getByRole('region', { name: /Total published tools/i });
+    expect(updateRegion.textContent).toContain(`${published.length}`);
+    expect(updateRegion.textContent).toContain('tools available');
+    expect(updateRegion.textContent).toContain('Tool directory launched: 21 December 2026');
+    expect(updateRegion.textContent).toContain(
+      'Our first collection of reviewed software tools.'
+    );
+    expect(updateRegion.textContent).not.toMatch(/catalogue/i);
+    expect(updateRegion.textContent).not.toMatch(/initial publication batch/i);
+    expect(updateRegion.textContent).not.toMatch(/\bPR\s*#\d+/i);
+    expect(updateRegion.textContent).not.toMatch(/june\.so/i);
     expect(updateRegion.textContent).not.toContain('demo-');
+
+    // Public-facing homepage copy must never expose internal PR references or repo history
+    expect(container.textContent).not.toMatch(/\bPR\s*#\d+/i);
+    expect(container.textContent).not.toMatch(/initial publication batch/i);
+    expect(container.textContent).not.toMatch(/june\.so/i);
 
     // Section 2: All six canonical categories link to filtered /software views with live counts
     const jobsSection = container.querySelector('#jobs');

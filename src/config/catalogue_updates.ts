@@ -25,10 +25,10 @@ export type CatalogueUpdateRecord = z.infer<typeof CatalogueUpdateRecordSchema>;
 
 const RAW_CATALOGUE_UPDATE_HISTORY: readonly CatalogueUpdateRecord[] = [
   {
-    id: '2026-12-21-initial-batch-pr84',
+    id: '2026-12-21-tool-directory-launch',
     updatedAt: '2026-12-21',
-    reportingPeriod: 'Initial publication batch (PR #84)',
-    headlineLabel: 'Tools published in latest confirmed batch',
+    reportingPeriod: 'Tool directory launch',
+    headlineLabel: 'tools available',
     addedProductSlugs: [
       'freshsales',
       'clay',
@@ -50,8 +50,7 @@ const RAW_CATALOGUE_UPDATE_HISTORY: readonly CatalogueUpdateRecord[] = [
       'workato',
       'zapier',
     ],
-    summary:
-      'Initial live release of active product profiles under independent factual reporting (excludes discontinued June.so and synthetic demo fixtures).',
+    summary: 'Our first collection of reviewed software tools.',
   },
 ];
 

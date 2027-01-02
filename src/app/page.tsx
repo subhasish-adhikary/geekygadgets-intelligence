@@ -88,26 +88,28 @@ export default function HomePage() {
         </PageContainer>
       </section>
 
-      {/* 1b. Latest Catalogue Update Counter — Editorial Hairline Band */}
+      {/* 1b. Tool Directory Counter — Editorial Hairline Band */}
       <section
-        aria-labelledby="latest-catalogue-update-heading"
+        aria-labelledby="tool-directory-count-heading"
         className="border-b border-border bg-surface py-8 sm:py-10"
       >
         <PageContainer>
           <div className="border-l-2 border-primary pl-5 sm:pl-6 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6">
             <div className="space-y-2 max-w-2xl">
               <h2
-                id="latest-catalogue-update-heading"
+                id="tool-directory-count-heading"
                 className="text-xs font-mono font-semibold uppercase tracking-wider text-primary"
               >
-                Latest catalogue update
+                Total published tools
               </h2>
               <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
                 <span className="text-4xl sm:text-5xl font-bold tracking-tight tabular-nums text-foreground leading-none">
-                  {catalogueUpdate.latestBatchAddedCount}
+                  {catalogueUpdate.totalPublishedTools}
                 </span>
                 <span className="text-base sm:text-lg font-medium text-foreground">
-                  {catalogueUpdate.headlineLabel}
+                  {catalogueUpdate.totalPublishedTools === 1
+                    ? 'tool available'
+                    : catalogueUpdate.headlineLabel}
                 </span>
               </div>
               {catalogueUpdate.summary && (
@@ -117,28 +119,16 @@ export default function HomePage() {
               )}
             </div>
 
-            <dl className="flex flex-col sm:items-end gap-1.5 border-t border-border pt-4 sm:border-t-0 sm:pt-0 sm:pl-6 shrink-0 text-sm">
-              <div className="flex flex-wrap sm:flex-col sm:items-end gap-x-2">
-                <dt className="text-xs font-mono uppercase tracking-wide text-muted-foreground">
-                  Total published tools
-                </dt>
-                <dd className="text-lg font-semibold tabular-nums text-foreground">
-                  {catalogueUpdate.totalPublishedTools} total published{' '}
-                  {catalogueUpdate.totalPublishedTools === 1 ? 'tool' : 'tools'}
-                </dd>
-              </div>
-              {catalogueUpdate.updatedAt && (
+            {catalogueUpdate.formattedUpdatedAt && (
+              <dl className="flex flex-col sm:items-end gap-1.5 border-t border-border pt-4 sm:border-t-0 sm:pt-0 sm:pl-6 shrink-0 text-sm">
                 <div className="flex flex-wrap sm:flex-col sm:items-end gap-x-2 text-xs text-muted-foreground">
-                  <dt className="sr-only">Catalogue updated date</dt>
+                  <dt className="sr-only">Tool directory launch date</dt>
                   <dd className="font-mono text-foreground/80">
-                    Catalogue updated: {catalogueUpdate.updatedAt}
+                    Tool directory launched: {catalogueUpdate.formattedUpdatedAt}
                   </dd>
-                  {catalogueUpdate.reportingPeriod && (
-                    <dd className="text-muted-foreground">{catalogueUpdate.reportingPeriod}</dd>
-                  )}
                 </div>
-              )}
-            </dl>
+              </dl>
+            )}
           </div>
         </PageContainer>
       </section>
