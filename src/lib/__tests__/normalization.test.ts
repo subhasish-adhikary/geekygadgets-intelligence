@@ -9,14 +9,14 @@ import {
 describe('Research Normalizer & Schema Scope Verification', () => {
   const corpus = loadAllResearchData();
 
-  it('loads exactly 32 files and 996 records across 28 batch arrays and 4 pilot arrays', () => {
+  it('loads exactly 32 files and 1000 records across 28 batch arrays and 4 pilot arrays', () => {
     expect(corpus.vendors).toHaveLength(20);
     expect(corpus.products).toHaveLength(20);
-    expect(corpus.pricingPlans).toHaveLength(132);
+    expect(corpus.pricingPlans).toHaveLength(134);
     expect(corpus.integrations).toHaveLength(79);
     expect(corpus.indiaSuitability).toHaveLength(20);
     expect(corpus.evidenceSources).toHaveLength(187);
-    expect(corpus.factEvidence).toHaveLength(538);
+    expect(corpus.factEvidence).toHaveLength(540);
 
     const totalRecords =
       corpus.vendors.length +
@@ -27,7 +27,7 @@ describe('Research Normalizer & Schema Scope Verification', () => {
       corpus.evidenceSources.length +
       corpus.factEvidence.length;
 
-    expect(totalRecords).toBe(996);
+    expect(totalRecords).toBe(1000);
   });
 
   it('normalizes Product API statuses to canonical enum without data loss', () => {

@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { formatStartingPrice, formatCurrency } from '../pricing';
+import pricingPlansData from '@/data/catalogue/pricing_plans.json';
 import type { PublicPricingPlan, PublicProduct } from '@/types/catalogue';
 
 describe('formatCurrency', () => {
@@ -322,5 +323,48 @@ describe('formatStartingPrice', () => {
       expect(result.isIncomparable).toBe(true);
       expect(result.numericPrice).toBeNull();
     });
+  });
+});
+
+describe('Zapier annual/monthly plan split', () => {
+  const zapierPlans = pricingPlansData.filter((p) => p.product_slug === 'zapier');
+
+  const plan = (name: string) => {
+    const found = zapierPlans.find((p) => p.plan_name === name);
+    if (!found) throw new Error(`Missing Zapier plan: ${name}`);
+    return found;
+  };
+
+  it('exposes separate annual and monthly records for Professional and Team', () => {
+    expect(plan('Professional (Annual)').listed_price).toBe(19.99);
+    expect(plan('Professional (Annual)').billing_interval).toBe('Annual');
+    expect(plan('Professional (Annual)').annual_commitment).toBe(true);
+    expect(plan('Professional (Monthly)').listed_price).toBe(29.99);
+    expect(plan('Professional (Monthly)').billing_interval).toBe('Monthly');
+    expect(plan('Professional (Monthly)').annual_commitment).toBe(false);
+    expect(plan('Team (Annual)').listed_price).toBe(69);
+    expect(plan('Team (Annual)').billing_interval).toBe('Annual');
+    expect(plan('Team (Annual)').annual_commitment).toBe(true);
+    expect(plan('Team (Monthly)').listed_price).toBe(103.5);
+    expect(plan('Team (Monthly)').billing_interval).toBe('Monthly');
+    expect(plan('Team (Monthly)').annual_commitment).toBe(false);
+  });
+
+  it('does not present the annual monthly-equivalent as the monthly price', () => {
+    expect(plan('Professional (Monthly)').listed_price).not.toBe(19.99);
+    expect(plan('Team (Monthly)').listed_price).not.toBe(69);
+  });
+
+  it('describes each record with its own billing cadence', () => {
+    expect(plan('Professional (Annual)').usage_limits).toContain('billed annually');
+    expect(plan('Professional (Monthly)').usage_limits).toContain('billed monthly');
+    expect(plan('Team (Annual)').usage_limits).toContain('billed annually');
+    expect(plan('Team (Monthly)').usage_limits).toContain('billed monthly');
+  });
+
+  it('retains free and quote-only records', () => {
+    expect(plan('Free').listed_price).toBe(0);
+    expect(plan('Enterprise').listed_price).toBeNull();
+    expect(plan('Enterprise').billing_interval).toBe('Usage-based');
   });
 });

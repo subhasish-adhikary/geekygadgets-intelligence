@@ -16,18 +16,18 @@ Every claim-level evidence item in the Phase 2 Batch 5 active research cohort (Z
 Lemlist and ActiveCampaign remain conditional pending Steering Committee review (0 active research records in Batch 5). Saleshandy, Outreach, WebEngage, Factors.ai, LeadSquared, Lusha, and Hunter.io remain under administrative factual-storage hold (0 active research records). Brevo remains legally gated (0 active research records).
 
 ### Status Distribution:
-- **Verified against source:** 112 claims (112 High confidence, 0 Medium confidence)
+- **Verified against source:** 114 claims (114 High confidence, 0 Medium confidence)
 - **Partially supported:** 8 claims (0 High confidence, 8 Medium confidence)
 - **Unsupported (Removed from Active Dataset):** 0 claims
 - **Unable to verify:** 23 claims (23 Unknown confidence)
-- **Total Ledger Tracked:** 143 claims (143 active in `data/research/batch-5/fact_evidence.json`, 0 removed)
+- **Total Ledger Tracked:** 145 claims (145 active in `data/research/batch-5/fact_evidence.json`, 0 removed)
 
 ### Evidence Type Distribution:
 - **Verbatim:** 20 claims (all 20 active, Verified against source: 20, Partially supported: 0)
-- **Source-grounded paraphrase:** 123 claims (all 123 active, Verified against source: 92, Partially supported: 8, Unable to verify: 23)
+- **Source-grounded paraphrase:** 125 claims (all 125 active, Verified against source: 94, Partially supported: 8, Unable to verify: 23)
 
 ### Source Section Anchoring & Granularity:
-- **Precise Subsection & Structural Anchors:** 125 claims (audited against discrete headings, tables, or legal clauses)
+- **Precise Subsection & Structural Anchors:** 127 claims (audited against discrete headings, tables, or legal clauses)
 - **Page-Level Fallback Citations (with verified page title):** 18 claims (audited against observed page content where no discrete subsection heading is displayed; not treated as equivalent to precise subsection citations)
 
 ### Integration Audit Findings:
@@ -37,8 +37,8 @@ Lemlist and ActiveCampaign remain conditional pending Steering Committee review 
 
 ### Source Hostname Distribution:
 - `posthog.com`: 21 claims
+- `zapier.com`: 21 claims
 - `plausible.io`: 20 claims
-- `zapier.com`: 19 claims
 - `help.june.so`: 17 claims
 - `n8n.io`: 17 claims
 - `amplitude.com`: 15 claims
@@ -51,7 +51,7 @@ Lemlist and ActiveCampaign remain conditional pending Steering Committee review 
 
 ---
 
-## 2. Active Evidence Audit Manifest (143 Active Records)
+## 2. Active Evidence Audit Manifest (145 Active Records)
 
 | Evidence ID | Entity Type | Entity ID | Exact Source URL | Source Section or Heading | Evidence Type | Manual Reviewer Status | Confidence | Audit Notes |
 |---|---|---|---|---|---|---|---|---|
@@ -183,7 +183,7 @@ Lemlist and ActiveCampaign remain conditional pending Steering Committee review 
 | `evd_batch5_zapier_int_google_workspace` | Integration | `int_batch5_zapier_google_sheets` | https://zapier.com/apps/google-sheets/integrations | Google Sheets integrations > Triggers and actions | Source-grounded paraphrase | Verified against source | High | Integration mechanism, directionality, and plan dependency verified against native configuration and developer documentation. |
 | `evd_batch5_zapier_int_hubspot` | Integration | `int_batch5_zapier_hubspot` | https://zapier.com/apps/hubspot/integrations | HubSpot integrations > Triggers and actions | Source-grounded paraphrase | Verified against source | High | Integration mechanism, directionality, and plan dependency verified against native configuration and developer documentation. |
 | `evd_batch5_zapier_int_slack` | Integration | `int_batch5_zapier_slack` | https://zapier.com/apps/slack/integrations | Slack integrations > Triggers and actions | Source-grounded paraphrase | Verified against source | High | Integration mechanism, directionality, and plan dependency verified against native configuration and developer documentation. |
-| `evd_batch5_zapier_pro_monthly` | Pricing | `prc_zapier_pro_monthly` | https://zapier.com/pricing | Pricing > Professional | Source-grounded paraphrase | Verified against source | High | Plan pricing, cadence, and packaging allowances verified against public pricing table. |
+| `evd_batch5_zapier_pro_annual` | Pricing | `prc_zapier_pro_annual` | https://zapier.com/pricing | Pricing > Professional | Source-grounded paraphrase | Verified against source | High | Plan pricing, cadence, and packaging allowances verified against public pricing table. |
 | `evd_batch5_zapier_prod_api` | Product | `prod_zapier` | https://docs.zapier.com/platform/ | Zapier Developer Platform (docs.zapier.com/platform/) > Platform UI, CLI and REST Hooks | Source-grounded paraphrase | Verified against source | High | Audited against official vendor documentation (docs.zapier.com). |
 | `evd_batch5_zapier_prod_desc` | Product | `prod_zapier` | https://zapier.com/ | Page-level citation: "Zapier | Automation that moves you forward" (official homepage hero; no discrete subsection displayed). | Verbatim | Verified against source | High | Audited against official vendor documentation (zapier.com). [Page-level fallback citation; audited against observed page content where no discrete subsection is displayed]. |
 | `evd_batch5_zapier_prod_usecases` | Product | `prod_zapier` | https://zapier.com/ | Page-level citation: "Zapier | Automation that moves you forward" (official homepage workflow overview; no discrete subsection displayed). | Verbatim | Verified against source | High | Audited against official vendor documentation (zapier.com). [Page-level fallback citation; audited against observed page content where no discrete subsection is displayed]. |
@@ -195,9 +195,11 @@ Lemlist and ActiveCampaign remain conditional pending Steering Committee review 
 | `evd_batch5_zapier_suit_local_avail` | IndiaSuitability | `prod_zapier` | https://zapier.com/ | Terms of Service > contracting parties / service provider. | Source-grounded paraphrase | Verified against source | High | Regional operational dimension verified against vendor terms, support documentation, and cloud infrastructure disclosures. |
 | `evd_batch5_zapier_suit_sup_hrs` | IndiaSuitability | `prod_zapier` | https://zapier.com/pricing | Not disclosed on the cited public page; vendor confirmation required. | Source-grounded paraphrase | Unable to verify | Unknown | Regional operational dimension unconfirmed on reviewed official public pages; recorded as Unknown. |
 | `evd_batch5_zapier_suit_sup_reg` | IndiaSuitability | `prod_zapier` | https://zapier.com/ | Not disclosed on the cited public page; vendor confirmation required. | Source-grounded paraphrase | Unable to verify | Unknown | Regional operational dimension unconfirmed on reviewed official public pages; recorded as Unknown. |
-| `evd_batch5_zapier_team_monthly` | Pricing | `prc_zapier_team_monthly` | https://zapier.com/pricing | Pricing > Team | Source-grounded paraphrase | Verified against source | High | Plan pricing, cadence, and packaging allowances verified against public pricing table. |
+| `evd_batch5_zapier_team_annual` | Pricing | `prc_zapier_team_annual` | https://zapier.com/pricing | Pricing > Team | Source-grounded paraphrase | Verified against source | High | Plan pricing, cadence, and packaging allowances verified against public pricing table. |
 | `evd_batch5_zapier_vendor_corp` | Vendor | `ven_zapier` | https://zapier.com/legal/terms-of-service | Terms of Service > Preamble (Delaware Corporation and Corporate Form) | Verbatim | Verified against source | High | Corporate entity identity, legal jurisdiction, and corporate structure verified via official terms of service. |
 | `evd_batch5_zapier_vendor_hq` | Vendor | `ven_zapier` | https://zapier.com/legal/terms-of-service | Terms of Service > Preamble (Principal Office in San Francisco, CA) | Source-grounded paraphrase | Verified against source | High | Corporate entity identity, legal jurisdiction, and corporate structure verified via official terms of service. |
+| `evd_batch5_zapier_pro_monthly` | Pricing | `prc_zapier_pro_monthly` | https://zapier.com/pricing | Pricing > Professional | Source-grounded paraphrase | Verified against source | High | Plan pricing, cadence, and packaging allowances verified against public pricing table. |
+| `evd_batch5_zapier_team_monthly` | Pricing | `prc_zapier_team_monthly` | https://zapier.com/pricing | Pricing > Team | Source-grounded paraphrase | Verified against source | High | Plan pricing, cadence, and packaging allowances verified against public pricing table. |
 
 ---
 
@@ -213,19 +215,19 @@ Lemlist and ActiveCampaign remain conditional pending Steering Committee review 
 
 | Metric | Programmatic Value | Audit Reconciled State | Discrepancy |
 |---|---|---|---|
-| Total Tracked Evidence Claims | 143 | 143 | 0 |
-| Active Evidence Claims | 143 | 143 | 0 |
+| Total Tracked Evidence Claims | 145 | 145 | 0 |
+| Active Evidence Claims | 145 | 145 | 0 |
 | Removed / Unsupported Claims | 0 | 0 | 0 |
-| Verified Against Source | 112 | 112 | 0 |
+| Verified Against Source | 114 | 114 | 0 |
 | Partially Supported | 8 | 8 | 0 |
 | Unable to Verify | 23 | 23 | 0 |
-| High Confidence Claims | 112 | 112 | 0 |
+| High Confidence Claims | 114 | 114 | 0 |
 | Medium Confidence Claims | 8 | 8 | 0 |
 | Low Confidence Claims | 0 | 0 | 0 |
 | Unknown Confidence Claims | 23 | 23 | 0 |
 | Verbatim Excerpts | 20 | 20 | 0 |
-| Source-Grounded Paraphrases | 123 | 123 | 0 |
-| Precise Subsection Citations | 125 | 125 | 0 |
+| Source-Grounded Paraphrases | 125 | 125 | 0 |
+| Precise Subsection Citations | 127 | 127 | 0 |
 | Page-Level Fallback Citations | 18 | 18 | 0 |
 | Total Integrations Mapped | 21 | 21 | 0 |
 | Verified Integrations | 21 | 21 | 0 |

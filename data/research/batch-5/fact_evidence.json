@@ -2048,11 +2048,11 @@
     "source_section": "Slack integrations > Triggers and actions"
   },
   {
-    "evidence_id": "evd_batch5_zapier_pro_monthly",
+    "evidence_id": "evd_batch5_zapier_pro_annual",
     "entity_type": "Pricing",
-    "entity_id": "prc_zapier_pro_monthly",
+    "entity_id": "prc_zapier_pro_annual",
     "field_name": "listed_price",
-    "claim_value": "Professional (starting price) is listed at USD 19.99; Starting from $19.99/mo billed annually ($29.99/mo monthly) at 750 tasks/month; multi-step Zaps, premium apps and webhooks; scales with task tier.",
+    "claim_value": "Professional (Annual) is listed at USD 19.99 per month, billed annually.",
     "claim_type": "pricing_fact",
     "source_id": "src_batch5_zapier_pricing",
     "evidence_excerpt": "The official pricing source lists Professional starting at USD 19.99/mo billed annually (USD 29.99/mo monthly) for 750 tasks/month.",
@@ -2240,11 +2240,11 @@
     "source_section": "Not disclosed on the cited public page; vendor confirmation required."
   },
   {
-    "evidence_id": "evd_batch5_zapier_team_monthly",
+    "evidence_id": "evd_batch5_zapier_team_annual",
     "entity_type": "Pricing",
-    "entity_id": "prc_zapier_team_monthly",
+    "entity_id": "prc_zapier_team_annual",
     "field_name": "listed_price",
-    "claim_value": "Team (starting price) is listed at USD 69; Starting from $69/mo billed annually ($103.50/mo monthly) at 2,000 tasks/month; up to 25 users, shared workspaces, shared app connections and SAML SSO.",
+    "claim_value": "Team (Annual) is listed at USD 69 per month, billed annually.",
     "claim_type": "pricing_fact",
     "source_id": "src_batch5_zapier_pricing",
     "evidence_excerpt": "The official pricing source lists Team starting at USD 69/mo billed annually (USD 103.50/mo monthly) for 2,000 tasks/month and 25 users.",
@@ -2286,5 +2286,37 @@
     "verified_at": "2026-11-15",
     "publication_status": "Internal only",
     "source_section": "Terms of Service > Preamble (Principal Office in San Francisco, CA)"
+  },
+  {
+    "evidence_id": "evd_batch5_zapier_pro_monthly",
+    "entity_type": "Pricing",
+    "entity_id": "prc_zapier_pro_monthly",
+    "field_name": "listed_price",
+    "claim_value": "Professional (Monthly) is listed at USD 29.99 per month, billed monthly.",
+    "claim_type": "pricing_fact",
+    "source_id": "src_batch5_zapier_pricing",
+    "evidence_excerpt": "The official pricing source lists Professional starting at USD 19.99/mo billed annually (USD 29.99/mo monthly) for 750 tasks/month.",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase",
+    "confidence": "High",
+    "verified_at": "2026-12-14",
+    "publication_status": "Internal only",
+    "source_section": "Pricing > Professional"
+  },
+  {
+    "evidence_id": "evd_batch5_zapier_team_monthly",
+    "entity_type": "Pricing",
+    "entity_id": "prc_zapier_team_monthly",
+    "field_name": "listed_price",
+    "claim_value": "Team (Monthly) is listed at USD 103.50 per month, billed monthly.",
+    "claim_type": "pricing_fact",
+    "source_id": "src_batch5_zapier_pricing",
+    "evidence_excerpt": "The official pricing source lists Team starting at USD 69/mo billed annually (USD 103.50/mo monthly) for 2,000 tasks/month and 25 users.",
+    "reviewer_status": "Verified against source",
+    "evidence_type": "Source-grounded paraphrase",
+    "confidence": "High",
+    "verified_at": "2026-12-14",
+    "publication_status": "Internal only",
+    "source_section": "Pricing > Team"
   }
 ]
