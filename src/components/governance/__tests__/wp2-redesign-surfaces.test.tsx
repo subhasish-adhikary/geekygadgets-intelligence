@@ -76,19 +76,18 @@ describe('WP-2 Governance Banners, Vendor Contact Pathways & Redesigned Surfaces
     expect(container.textContent).not.toContain('catalogue_governance.json');
   });
 
-  it('renders redesigned HomePage with honest 19 published live products, 0 demo count, and all 6 GTM category links', () => {
+  it('renders redesigned HomePage with founder positioning, live INR/GST facts, and all 6 GTM category links', () => {
     render(<HomePage />);
 
     expect(
       screen.getByRole('heading', {
         level: 1,
-        name: /Discover, evaluate, and architect GTM stacks with verifiable facts/i,
+        name: /SaaS tools for Indian startups, evaluated on facts/i,
       })
     ).toBeDefined();
-    expect(screen.getByText('Published Live Products')).toBeDefined();
-    expect(screen.getByText('19')).toBeDefined();
-    expect(screen.getByText('Synthetic Demo Profiles')).toBeDefined();
-    expect(screen.getByText('0')).toBeDefined();
+    expect(screen.getAllByRole('link', { name: /Find tools by job/i })).toHaveLength(2);
+    expect(screen.getByText('3 of 19')).toBeDefined();
+    expect(screen.getByText('4 of 19')).toBeDefined();
     expect(screen.queryByText(/Zero real vendor records published yet/i)).toBeNull();
 
     const crmCategoryLink = screen.getByRole('link', { name: /CRM and Revenue Operations/i });
