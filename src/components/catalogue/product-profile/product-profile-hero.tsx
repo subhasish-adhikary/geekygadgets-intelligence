@@ -15,7 +15,7 @@ import {
 } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { ProductMark } from '@/components/catalogue/product-mark';
+import { ProductLogo } from '@/components/catalogue/product-logo';
 import { isExampleDemoUrl } from '@/lib/catalogue/labels';
 import type { PublicProduct, PublicVendor } from '@/types/catalogue';
 
@@ -212,7 +212,7 @@ export function ProductProfileHero({ product, vendor, isDemoMode = false }: Prod
 
         {/* Product Identity with Mark & Title */}
         <div className="flex items-start gap-4">
-          <ProductMark name={product.name} category={product.category} size="lg" />
+          <ProductLogo slug={product.slug} name={product.name} size="lg" />
           <div className="space-y-2 min-w-0 flex-1">
             <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-foreground">
               {product.name}

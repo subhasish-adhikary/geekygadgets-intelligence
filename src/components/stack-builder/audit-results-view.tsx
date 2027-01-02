@@ -15,6 +15,7 @@ import {
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { ProductLogo } from '@/components/catalogue/product-logo';
 import { DecisionBriefView } from './decision-brief-view';
 import type {
   ClientSafeAuditSuccessResponse,
@@ -132,19 +133,35 @@ function RoadmapActionCard({ node }: { node: ClientSafeRoadmapActionNode }) {
       {(node.affected_tools.existing_tool || node.affected_tools.proposed_tool) && (
         <div className="flex flex-wrap gap-3 text-xs text-muted-foreground">
           {node.affected_tools.existing_tool && (
-            <span>
-              <strong className="text-foreground">Existing tool:</strong>{' '}
-              {node.affected_tools.existing_tool.product_name} (
-              {node.affected_tools.existing_tool.provenance})
+            <span className="inline-flex items-center gap-1.5">
+              <strong className="text-foreground">Existing tool:</strong>
+              {node.affected_tools.existing_tool.product_slug && (
+                <ProductLogo
+                  slug={node.affected_tools.existing_tool.product_slug}
+                  name={node.affected_tools.existing_tool.product_name}
+                  size="xs"
+                />
+              )}
+              <span>
+                {node.affected_tools.existing_tool.product_name} (
+                {node.affected_tools.existing_tool.provenance})
+              </span>
             </span>
           )}
           {node.affected_tools.proposed_tool && (
-            <span>
-              <strong className="text-foreground">Proposed tool:</strong>{' '}
-              {node.affected_tools.proposed_tool.product_name}
-              {node.affected_tools.proposed_tool.plan_name
-                ? ` — ${node.affected_tools.proposed_tool.plan_name}`
-                : ''}
+            <span className="inline-flex items-center gap-1.5">
+              <strong className="text-foreground">Proposed tool:</strong>
+              <ProductLogo
+                slug={node.affected_tools.proposed_tool.product_slug}
+                name={node.affected_tools.proposed_tool.product_name}
+                size="xs"
+              />
+              <span>
+                {node.affected_tools.proposed_tool.product_name}
+                {node.affected_tools.proposed_tool.plan_name
+                  ? ` — ${node.affected_tools.proposed_tool.plan_name}`
+                  : ''}
+              </span>
             </span>
           )}
         </div>
@@ -649,7 +666,14 @@ export function AuditResultsView({
                         className="border-b border-border/60"
                       >
                         <td className="py-2 pr-3 font-medium text-foreground font-mono">
-                          {cand.candidate_product_slug}
+                          <span className="inline-flex items-center gap-2">
+                            <ProductLogo
+                              slug={cand.candidate_product_slug}
+                              name={cand.candidate_product_slug}
+                              size="xs"
+                            />
+                            <span>{cand.candidate_product_slug}</span>
+                          </span>
                         </td>
                         <td className="py-2 pr-3">
                           <Badge variant="outline" className="text-[11px] font-mono">
@@ -683,8 +707,13 @@ export function AuditResultsView({
                         {cr.constraint_name}
                       </span>
                       {cr.candidate_product_slug && (
-                        <span className="ml-2 font-mono text-muted-foreground">
-                          ({cr.candidate_product_slug})
+                        <span className="ml-2 inline-flex items-center gap-1 font-mono text-muted-foreground align-middle">
+                          <ProductLogo
+                            slug={cr.candidate_product_slug}
+                            name={cr.candidate_product_slug}
+                            size="xs"
+                          />
+                          <span>({cr.candidate_product_slug})</span>
                         </span>
                       )}
                       <p className="text-muted-foreground mt-0.5">{cr.rationale}</p>
@@ -759,9 +788,18 @@ export function AuditResultsView({
                     className="rounded-md border border-border bg-background/50 p-3 text-xs space-y-1.5"
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-medium text-foreground">
-                        {alt.proposed_action.recommended_product_slug ??
-                          alt.proposed_action.action}
+                      <span className="inline-flex items-center gap-2 font-medium text-foreground">
+                        {alt.proposed_action.recommended_product_slug && (
+                          <ProductLogo
+                            slug={alt.proposed_action.recommended_product_slug}
+                            name={alt.proposed_action.recommended_product_slug}
+                            size="xs"
+                          />
+                        )}
+                        <span>
+                          {alt.proposed_action.recommended_product_slug ??
+                            alt.proposed_action.action}
+                        </span>
                       </span>
                       <Badge variant="outline" className="text-[11px] font-mono">
                         {alt.alternative_kind}

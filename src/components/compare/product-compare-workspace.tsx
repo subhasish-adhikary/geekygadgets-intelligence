@@ -31,7 +31,7 @@ import { getIndiaSuitabilityIndicators } from '@/lib/catalogue/india-suitability
 import { trackProductEvent } from '@/lib/analytics/events';
 import { CatalogueStatusBanner } from '@/components/governance/catalogue-status-banner';
 import { VendorContactPathway } from '@/components/governance/vendor-contact-pathway';
-import { ProductMark } from '@/components/catalogue/product-mark';
+import { ProductLogo } from '@/components/catalogue/product-logo';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 
@@ -446,7 +446,7 @@ export function ProductCompareWorkspace({
                   onClick={() => handleToggleProduct(product.slug)}
                   className="inline-flex min-h-8 items-center gap-2 rounded-sm border border-primary/30 bg-accent/40 pl-1.5 pr-2.5 py-1 text-xs font-medium text-foreground hover:bg-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
-                  <ProductMark name={product.name} category={product.category} size="sm" />
+                  <ProductLogo slug={product.slug} name={product.name} size="sm" />
                   <span>{product.name}</span>
                   <span className="sr-only"> — remove from comparison</span>
                   <XCircle className="h-3.5 w-3.5 text-muted-foreground" aria-hidden="true" />
@@ -471,7 +471,7 @@ export function ProductCompareWorkspace({
                   }`}
                 >
                   <div className="flex items-center gap-3 min-w-0">
-                    <ProductMark name={product.name} category={product.category} size="sm" />
+                    <ProductLogo slug={product.slug} name={product.name} size="sm" />
                     <div className="space-y-0.5 min-w-0">
                       <div className="text-sm font-semibold truncate">{product.name}</div>
                       <div className="text-[11px] font-mono text-muted-foreground truncate">
@@ -538,7 +538,7 @@ export function ProductCompareWorkspace({
                         className="p-4 text-left align-top min-w-[240px] border-r border-border/60 last:border-r-0"
                       >
                         <div className="flex items-start gap-3">
-                          <ProductMark name={product.name} category={product.category} size="md" />
+                          <ProductLogo slug={product.slug} name={product.name} size="md" />
                           <div className="space-y-1 min-w-0">
                             <Link
                               href={`/software/${product.slug}`}
@@ -967,7 +967,7 @@ export function ProductCompareWorkspace({
                   className="border border-border bg-surface border-t-2 border-t-primary"
                 >
                   <div className="p-5 flex items-start gap-3 border-b border-border bg-muted/20">
-                    <ProductMark name={product.name} category={product.category} size="md" />
+                    <ProductLogo slug={product.slug} name={product.name} size="md" />
                     <div className="space-y-1 min-w-0">
                       <Badge
                         variant="outline"

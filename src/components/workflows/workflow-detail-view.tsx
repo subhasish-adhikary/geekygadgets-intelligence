@@ -15,6 +15,7 @@ import {
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { PageHeading } from '@/components/layout/page-heading';
+import { ProductLogo } from '@/components/catalogue/product-logo';
 import { WorkflowArchitectureDiagram } from '@/components/workflows/workflow-architecture-diagram';
 import type {
   ResolvedWorkflowDemoProfile,
@@ -532,7 +533,10 @@ export function WorkflowDetailView({
                     Synthetic Demo
                   </span>
                 </div>
-                <h3 className="text-sm font-semibold text-foreground">{product.name}</h3>
+                <div className="flex items-center gap-2.5">
+                  <ProductLogo slug={product.slug} name={product.name} size="sm" />
+                  <h3 className="text-sm font-semibold text-foreground">{product.name}</h3>
+                </div>
                 <p className="text-xs font-medium text-primary">{workflowRole}</p>
                 <p className="text-xs text-muted-foreground leading-relaxed">
                   {illustrativeUsage}
