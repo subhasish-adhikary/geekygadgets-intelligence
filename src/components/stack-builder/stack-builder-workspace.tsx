@@ -665,6 +665,12 @@ export function StackBuilderWorkspace({
         </div>
       )}
 
+      {/* How the 3-Step Guided Audit Works */}
+      <div className="border border-border bg-surface px-5 py-3.5 text-sm text-muted-foreground leading-relaxed print:hidden">
+        <strong className="font-semibold text-foreground">How this audit works:</strong>{' '}
+        Start with your company context, add your existing stack, requirements, and budget limits in Step 2, then run the deterministic rules engine to review recommendations and export a print-ready Decision Brief in Step 3. Your inputs stay preserved as you move between steps.
+      </div>
+
       {/* 3-Step Guided Progress Bar */}
       <nav aria-label="Stack Builder steps" className="print:hidden">
         <ol className="grid grid-cols-1 md:grid-cols-3 border border-border bg-surface divide-y md:divide-y-0 md:divide-x divide-border">

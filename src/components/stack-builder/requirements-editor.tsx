@@ -664,7 +664,7 @@ export function RequirementsEditor({
         <div className="space-y-1">
           <div className="flex flex-wrap items-center gap-2">
             <CardTitle className="text-lg">
-              4. Requirements &amp; Suggested Presets
+              Requirements &amp; Suggested Presets
             </CardTitle>
             <Badge variant="outline" className="font-mono text-[11px] font-normal">
               Rules {PRESET_RULES_VERSION}
