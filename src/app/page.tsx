@@ -4,6 +4,7 @@ import { PageContainer } from '@/components/layout/page-container';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import {
+  buildCatalogueUpdateSummary,
   buildCategorySummaries,
   buildComparisonSpecimen,
   buildFeaturedCatalogueExamples,
@@ -35,6 +36,7 @@ function IndiaStatusText({ status }: { status: 'confirmed' | 'not_supported' | '
 }
 
 export default function HomePage() {
+  const catalogueUpdate = buildCatalogueUpdateSummary();
   const categories = buildCategorySummaries();
   const indiaSummary = buildIndiaProcurementSummary();
   const examples = buildFeaturedCatalogueExamples(6);
@@ -82,6 +84,61 @@ export default function HomePage() {
             <p className="text-xs font-medium text-muted-foreground pt-1">
               No sign-up &middot; No paid rankings &middot; Unknowns shown as unknown
             </p>
+          </div>
+        </PageContainer>
+      </section>
+
+      {/* 1b. Latest Catalogue Update Counter — Editorial Hairline Band */}
+      <section
+        aria-labelledby="latest-catalogue-update-heading"
+        className="border-b border-border bg-surface py-8 sm:py-10"
+      >
+        <PageContainer>
+          <div className="border-l-2 border-primary pl-5 sm:pl-6 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6">
+            <div className="space-y-2 max-w-2xl">
+              <h2
+                id="latest-catalogue-update-heading"
+                className="text-xs font-mono font-semibold uppercase tracking-wider text-primary"
+              >
+                Latest catalogue update
+              </h2>
+              <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                <span className="text-4xl sm:text-5xl font-bold tracking-tight tabular-nums text-foreground leading-none">
+                  {catalogueUpdate.latestBatchAddedCount}
+                </span>
+                <span className="text-base sm:text-lg font-medium text-foreground">
+                  {catalogueUpdate.headlineLabel}
+                </span>
+              </div>
+              {catalogueUpdate.summary && (
+                <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed max-w-xl">
+                  {catalogueUpdate.summary}
+                </p>
+              )}
+            </div>
+
+            <dl className="flex flex-col sm:items-end gap-1.5 border-t border-border pt-4 sm:border-t-0 sm:pt-0 sm:pl-6 shrink-0 text-sm">
+              <div className="flex flex-wrap sm:flex-col sm:items-end gap-x-2">
+                <dt className="text-xs font-mono uppercase tracking-wide text-muted-foreground">
+                  Total published tools
+                </dt>
+                <dd className="text-lg font-semibold tabular-nums text-foreground">
+                  {catalogueUpdate.totalPublishedTools} total published{' '}
+                  {catalogueUpdate.totalPublishedTools === 1 ? 'tool' : 'tools'}
+                </dd>
+              </div>
+              {catalogueUpdate.updatedAt && (
+                <div className="flex flex-wrap sm:flex-col sm:items-end gap-x-2 text-xs text-muted-foreground">
+                  <dt className="sr-only">Catalogue updated date</dt>
+                  <dd className="font-mono text-foreground/80">
+                    Catalogue updated: {catalogueUpdate.updatedAt}
+                  </dd>
+                  {catalogueUpdate.reportingPeriod && (
+                    <dd className="text-muted-foreground">{catalogueUpdate.reportingPeriod}</dd>
+                  )}
+                </div>
+              )}
+            </dl>
           </div>
         </PageContainer>
       </section>

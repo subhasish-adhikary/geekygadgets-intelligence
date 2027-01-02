@@ -14,6 +14,10 @@ import {
   getSyntheticWorkflowBlueprints,
 } from '@/lib/workflows/prototype-workflows';
 import {
+  CATALOGUE_UPDATE_HISTORY,
+  type CatalogueUpdateRecord,
+} from '@/config/catalogue_updates';
+import {
   CANONICAL_GTM_CATEGORIES,
   type GtmCategory,
   type PublicPricingPlan,
@@ -77,6 +81,16 @@ export interface HomepageVerificationSummary {
   totalProducts: number;
   oldestVerifiedDate: string | null;
   newestVerifiedDate: string | null;
+}
+
+export interface HomepageCatalogueUpdateSummary {
+  totalPublishedTools: number;
+  latestBatchAddedCount: number;
+  updatedAt: string | null;
+  reportingPeriod: string | null;
+  headlineLabel: string;
+  summary: string | null;
+  historyCount: number;
 }
 
 const JOB_LABEL_BY_CATEGORY: Record<
@@ -410,5 +424,57 @@ export function getHomepageVerificationSummary(): HomepageVerificationSummary {
     totalProducts: published.length,
     oldestVerifiedDate: dates[0] ?? null,
     newestVerifiedDate: dates[dates.length - 1] ?? null,
+  };
+}
+
+/**
+ * Combines the live published catalogue total with the latest explicit update record.
+ * Only unique slugs currently present in `getPublishedProducts()` (and never `demo-*`
+ * fixtures) are counted in `latestBatchAddedCount`.
+ */
+export function buildCatalogueUpdateSummary(
+  history: readonly CatalogueUpdateRecord[] = CATALOGUE_UPDATE_HISTORY
+): HomepageCatalogueUpdateSummary {
+  const published = getPublishedProducts();
+  const publishedSlugs = new Set(
+    published
+      .map((p) => p.slug.toLowerCase())
+      .filter((slug) => !slug.startsWith('demo-'))
+  );
+
+  const sortedHistory = [...history].sort((a, b) =>
+    b.updatedAt.localeCompare(a.updatedAt)
+  );
+  const latest = sortedHistory[0];
+
+  if (!latest) {
+    return {
+      totalPublishedTools: published.length,
+      latestBatchAddedCount: 0,
+      updatedAt: null,
+      reportingPeriod: null,
+      headlineLabel: 'Tools in latest confirmed batch',
+      summary: null,
+      historyCount: 0,
+    };
+  }
+
+  const countedSlugs = new Set<string>();
+  for (const rawSlug of latest.addedProductSlugs) {
+    const normalized = rawSlug.trim().toLowerCase();
+    if (!normalized || normalized.startsWith('demo-')) continue;
+    if (publishedSlugs.has(normalized)) {
+      countedSlugs.add(normalized);
+    }
+  }
+
+  return {
+    totalPublishedTools: published.length,
+    latestBatchAddedCount: countedSlugs.size,
+    updatedAt: latest.updatedAt,
+    reportingPeriod: latest.reportingPeriod,
+    headlineLabel: latest.headlineLabel,
+    summary: latest.summary ?? null,
+    historyCount: sortedHistory.length,
   };
 }

@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import { render, screen, within } from '@testing-library/react';
 import HomePage from '@/app/page';
+import { buildCatalogueUpdateSummary } from '@/components/home/homepage-data';
 import * as catalogue from '@/lib/data/catalogue';
 import { CANONICAL_GTM_CATEGORIES } from '@/types/catalogue';
 
@@ -33,6 +34,7 @@ describe('Homepage Redesign (/)', () => {
     );
     expect(headings).toEqual([
       'SaaS tools for Indian startups, evaluated on facts.',
+      'Latest catalogue update',
       'What do you need to get done?',
       'Buying from India? Check real pricing and billing facts',
       'Check fit, overlap, and budget before you subscribe',
@@ -41,6 +43,13 @@ describe('Homepage Redesign (/)', () => {
       'How we check every fact',
       'Start with the job, then verify the tool',
     ]);
+
+    // Section 1b: Latest catalogue update counter matches live published total
+    const updateRegion = screen.getByRole('region', { name: /Latest catalogue update/i });
+    expect(updateRegion.textContent).toContain(`${published.length} total published tools`);
+    expect(updateRegion.textContent).toContain('Catalogue updated: 2026-12-21');
+    expect(updateRegion.textContent).toContain('Initial publication batch (PR #84)');
+    expect(updateRegion.textContent).not.toContain('demo-');
 
     // Section 2: All six canonical categories link to filtered /software views with live counts
     const jobsSection = container.querySelector('#jobs');
@@ -96,5 +105,46 @@ describe('Homepage Redesign (/)', () => {
     expect(container.textContent).not.toContain('PulseCRM Cloud');
     expect(container.textContent).not.toContain('demo-pulse-crm');
     expect(container.textContent).toContain('0 CRM tools');
+  });
+
+  it('counts only unique published real slugs in latest catalogue update summary', () => {
+    const published = catalogue.getPublishedProducts();
+    const summary = buildCatalogueUpdateSummary([
+      {
+        id: 'older-entry',
+        updatedAt: '2026-12-21',
+        reportingPeriod: 'Older batch',
+        headlineLabel: 'Older batch',
+        addedProductSlugs: ['freshsales'],
+      },
+      {
+        id: 'newer-entry',
+        updatedAt: '2027-01-05',
+        reportingPeriod: 'Week of 2027-01-04',
+        headlineLabel: 'New tools added this week',
+        addedProductSlugs: [
+          'freshsales',
+          'freshsales', // duplicate ignored
+          'zoho-crm',
+          'june', // discontinued / unpublished ignored
+          'demo-pulse-crm', // synthetic demo ignored
+          'nonexistent-tool', // unpublished ignored
+        ],
+      },
+    ]);
+
+    expect(summary.totalPublishedTools).toBe(published.length);
+    expect(summary.latestBatchAddedCount).toBe(2);
+    expect(summary.updatedAt).toBe('2027-01-05');
+    expect(summary.reportingPeriod).toBe('Week of 2027-01-04');
+    expect(summary.historyCount).toBe(2);
+  });
+
+  it('reports zero additions and zero total when published catalogue is empty', () => {
+    vi.spyOn(catalogue, 'getPublishedProducts').mockReturnValue([]);
+    const summary = buildCatalogueUpdateSummary();
+
+    expect(summary.totalPublishedTools).toBe(0);
+    expect(summary.latestBatchAddedCount).toBe(0);
   });
 });
