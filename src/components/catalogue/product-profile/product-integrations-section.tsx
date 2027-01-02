@@ -48,18 +48,18 @@ export function ProductIntegrationsSection({
         <div className="space-y-1">
           <h2
             id="integrations-heading"
-            className="text-xl font-bold tracking-tight text-foreground flex items-center gap-2"
+            className="text-2xl font-bold tracking-tight leading-[1.2] text-foreground flex items-center gap-2"
           >
-            <Link2 className="h-4 w-4 text-primary shrink-0" aria-hidden="true" />
+            <Link2 className="h-5 w-5 text-primary shrink-0" aria-hidden="true" />
             Documented Integrations
           </h2>
-          <p className="text-sm text-muted-foreground">
+          <p className="text-[15px] leading-[1.6] text-muted-foreground">
             Recorded connections preserve their verification status without assuming native parity.
           </p>
         </div>
         <Badge
           variant="outline"
-          className="rounded-sm border-border bg-surface font-mono text-[11px] font-medium text-foreground w-fit"
+          className="rounded-sm border-border bg-surface font-mono text-[13px] font-medium text-foreground w-fit"
         >
           {integrations.length} documented{' '}
           {integrations.length === 1 ? 'connection' : 'connections'}
@@ -67,8 +67,8 @@ export function ProductIntegrationsSection({
       </div>
 
       {integrations.length === 0 ? (
-        <div className="border border-dashed border-border bg-surface p-6 flex items-start gap-2.5 text-sm text-muted-foreground">
-          <AlertCircle className="h-4 w-4 shrink-0 mt-0.5 text-muted-foreground" aria-hidden="true" />
+        <div className="border border-dashed border-border bg-surface p-6 flex items-start gap-2.5 text-[15px] leading-[1.6] text-muted-foreground">
+          <AlertCircle className="h-4 w-4 shrink-0 mt-1 text-muted-foreground" aria-hidden="true" />
           <p>
             No verified or documented integration records are currently listed for{' '}
             {productName}. Integration compatibility must be confirmed manually before stack
@@ -92,26 +92,26 @@ export function ProductIntegrationsSection({
             return (
               <div
                 key={`${intItem.product_slug}-${target}-${intItem.integration_type ?? 'unknown'}`}
-                className="border-r border-b border-border bg-surface p-5 space-y-3 text-sm"
+                className="border-r border-b border-border bg-surface p-5 space-y-3 text-[15px]"
               >
                 <div className="flex items-start justify-between gap-2 flex-wrap">
                   <span className="font-semibold text-foreground">{target}</span>
                   <div className="flex flex-wrap items-center gap-1.5">
                     <Badge
                       variant="outline"
-                      className="rounded-sm border-border bg-muted/40 text-[11px] font-medium text-foreground"
+                      className="rounded-sm border-border bg-muted/40 text-[13px] font-medium text-foreground"
                     >
                       {mechanismLabel}
                     </Badge>
                     <Badge
                       variant="outline"
-                      className={`rounded-sm text-[11px] font-medium ${verificationBadge.className}`}
+                      className={`rounded-sm text-[13px] font-medium ${verificationBadge.className}`}
                     >
                       {verificationBadge.label}
                     </Badge>
                   </div>
                 </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1.5 text-xs text-muted-foreground">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1.5 text-[13px] leading-[1.5] text-muted-foreground">
                   <span>
                     Flow: <strong className="font-medium text-foreground">{directionLabel}</strong>
                   </span>
@@ -128,7 +128,7 @@ export function ProductIntegrationsSection({
                 {intItem.api_documentation_url && (
                   <div className="pt-1 border-t border-border/60">
                     {isPlaceholderDocUrl ? (
-                      <span className="inline-flex items-center text-[11px] font-mono text-muted-foreground">
+                      <span className="inline-flex items-center text-[13px] font-mono leading-[1.4] text-muted-foreground">
                         Illustrative demo reference URL (non-resolvable placeholder)
                       </span>
                     ) : (
@@ -136,7 +136,7 @@ export function ProductIntegrationsSection({
                         href={intItem.api_documentation_url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex min-h-6 items-center gap-1 text-xs font-medium text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
+                        className="inline-flex min-h-7 items-center gap-1 text-[13px] leading-[1.4] font-medium text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
                       >
                         <span>Integration documentation</span>
                         <ExternalLink className="h-3 w-3 shrink-0" aria-hidden="true" />

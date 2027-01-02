@@ -35,39 +35,39 @@ export function ProductVerificationSection({
         <div className="flex items-center justify-between gap-3 flex-wrap border-b border-border bg-muted/20 px-5 sm:px-6 py-4">
           <h2
             id="verification-heading"
-            className="text-lg font-bold tracking-tight text-foreground flex items-center gap-2"
+            className="text-2xl font-bold tracking-tight leading-[1.2] text-foreground flex items-center gap-2"
           >
             {isDemoMode ? (
-              <ShieldAlert className="h-4 w-4 text-amber-800 shrink-0" aria-hidden="true" />
+              <ShieldAlert className="h-5 w-5 text-amber-800 shrink-0" aria-hidden="true" />
             ) : (
-              <ShieldCheck className="h-4 w-4 text-primary shrink-0" aria-hidden="true" />
+              <ShieldCheck className="h-5 w-5 text-primary shrink-0" aria-hidden="true" />
             )}
             Source &amp; Verification Transparency
           </h2>
           <Badge
             variant="outline"
-            className="rounded-sm border-border bg-surface text-xs font-medium text-foreground"
+            className="rounded-sm border-border bg-surface text-[13px] font-medium text-foreground"
           >
             {availabilityBadge}
           </Badge>
         </div>
 
-        <div className="space-y-5 p-5 sm:p-6 text-sm">
+        <div className="space-y-5 p-5 sm:p-6 text-[15px] leading-[1.6]">
           <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             <div className="space-y-1">
-              <dt className="text-[11px] font-mono font-medium uppercase tracking-wide text-muted-foreground">
+              <dt className="text-[13px] font-mono font-medium uppercase tracking-wide leading-[1.4] text-muted-foreground">
                 Last Checked Date
               </dt>
               <dd className="font-mono text-foreground">{lastCheckedAt}</dd>
             </div>
             <div className="space-y-1">
-              <dt className="text-[11px] font-mono font-medium uppercase tracking-wide text-muted-foreground">
+              <dt className="text-[13px] font-mono font-medium uppercase tracking-wide leading-[1.4] text-muted-foreground">
                 Source Attribution
               </dt>
               <dd className="text-foreground">{sourceAttribution}</dd>
             </div>
             <div className="space-y-1">
-              <dt className="text-[11px] font-mono font-medium uppercase tracking-wide text-muted-foreground">
+              <dt className="text-[13px] font-mono font-medium uppercase tracking-wide leading-[1.4] text-muted-foreground">
                 Reference Link
               </dt>
               <dd>
@@ -76,7 +76,7 @@ export function ProductVerificationSection({
                     href={officialReferenceUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-6 items-center gap-1 text-primary hover:underline break-all"
+                    className="inline-flex min-h-7 items-center gap-1 text-primary hover:underline break-all"
                   >
                     <span>{isDemoMode ? 'Illustrative demo reference' : 'Official product docs'}</span>
                     <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
@@ -89,21 +89,21 @@ export function ProductVerificationSection({
           </dl>
 
           {publicSourceUrls.length > 0 && (
-            <div className="pt-4 border-t border-border/70 space-y-2 text-xs">
-              <div className="font-mono text-[11px] font-medium uppercase tracking-wide text-muted-foreground">
+            <div className="pt-4 border-t border-border/70 space-y-2 text-[13px] leading-[1.4]">
+              <div className="font-mono text-[13px] font-medium uppercase tracking-wide text-muted-foreground">
                 Traceable Public Sources ({publicSourceUrls.length})
               </div>
-              <ul className="space-y-1">
+              <ul className="space-y-1.5">
                 {publicSourceUrls.map((url) => (
                   <li key={url}>
                     <a
                       href={url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex min-h-6 items-center gap-1 text-primary hover:underline break-all"
+                      className="inline-flex min-h-7 items-center gap-1 text-primary hover:underline break-all"
                     >
                       <span>{url}</span>
-                      <ExternalLink className="h-3 w-3 shrink-0" aria-hidden="true" />
+                      <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                     </a>
                   </li>
                 ))}
@@ -112,7 +112,7 @@ export function ProductVerificationSection({
           )}
 
           {missingFields.length > 0 && (
-            <div className="border border-amber-700/30 bg-amber-50/50 p-4 text-xs space-y-1.5">
+            <div className="border border-amber-700/30 bg-amber-50/50 p-4 text-[13px] leading-[1.5] space-y-1.5">
               <div className="font-medium text-amber-950">
                 Unverified or Missing Fields ({missingFields.length})
               </div>

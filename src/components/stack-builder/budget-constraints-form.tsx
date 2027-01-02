@@ -120,7 +120,7 @@ export function BudgetConstraintsForm({
   return (
     <Card className="rounded-none border-border bg-surface shadow-none">
       <CardHeader className="border-b border-border bg-muted/20 pb-4">
-        <CardTitle className="text-lg tracking-tight">Budget &amp; Commercial Constraints</CardTitle>
+        <CardTitle className="text-xl sm:text-2xl leading-[1.2] tracking-tight">Budget &amp; Commercial Constraints</CardTitle>
         <CardDescription>
           Define your monthly spend cap, currency, tax treatment, and contract commitment limits.
         </CardDescription>
@@ -315,7 +315,7 @@ export function BudgetConstraintsForm({
             onClick={() => setShowAdvanced((prev) => !prev)}
             aria-expanded={showAdvanced}
             aria-controls="advanced-financial-panel"
-            className="h-auto min-h-8 max-w-full flex-wrap justify-start whitespace-normal px-2 py-1.5 text-left text-xs text-muted-foreground hover:text-foreground"
+            className="h-auto min-h-8 max-w-full flex-wrap justify-start whitespace-normal px-2 py-1.5 text-left text-[13px] text-muted-foreground hover:text-foreground"
           >
             <span className="inline-flex min-w-0 items-start gap-2">
               {showAdvanced ? (
@@ -328,7 +328,7 @@ export function BudgetConstraintsForm({
               </span>
             </span>
             {!showAdvanced && hasAdvancedBudgetErrors(errors) && (
-              <span className="ml-1 shrink-0 rounded bg-destructive/10 px-1.5 py-0.5 text-[11px] font-medium text-destructive">
+              <span className="ml-1 shrink-0 rounded bg-destructive/10 px-1.5 py-0.5 text-[13px] font-medium text-destructive">
                 Errors present
               </span>
             )}
@@ -349,7 +349,7 @@ export function BudgetConstraintsForm({
                 />
                 <label
                   htmlFor="budget-allow-amortization"
-                  className="text-xs leading-relaxed text-foreground"
+                  className="text-[15px] leading-[1.5] text-foreground"
                 >
                   <span className="font-medium">
                     Allow annual-to-monthly cost amortization
@@ -367,7 +367,7 @@ export function BudgetConstraintsForm({
                     <h4 className="text-sm font-medium text-foreground">
                       Explicit Exchange Rates
                     </h4>
-                    <p className="text-xs text-muted-foreground">
+                    <p className="text-[13px] text-muted-foreground">
                       Optional. Without explicit rates and timestamps, multi-currency totals remain segregated without guessed conversions.
                     </p>
                   </div>
@@ -526,7 +526,7 @@ export function BudgetConstraintsForm({
                       <h4 className="text-sm font-medium text-foreground">
                         Confirmed Seat / User Counts by Catalogue Product
                       </h4>
-                      <p className="text-xs text-muted-foreground">
+                      <p className="text-[13px] text-muted-foreground">
                         Optional. Unit-priced catalogue plans only quantify totals when you explicitly confirm seat or user counts.
                       </p>
                     </div>
@@ -696,7 +696,7 @@ export function BudgetConstraintsForm({
                     <h4 className="text-sm font-medium text-foreground">
                       Explicit Action Ordering Constraints
                     </h4>
-                    <p className="text-xs text-muted-foreground">
+                    <p className="text-[13px] text-muted-foreground">
                       Optional. Supply prerequisite/dependent action IDs on re-runs to enforce custom implementation sequencing.
                     </p>
                   </div>

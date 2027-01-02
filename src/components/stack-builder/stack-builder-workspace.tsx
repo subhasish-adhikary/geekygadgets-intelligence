@@ -596,7 +596,7 @@ export function StackBuilderWorkspace({
       {catalogMode === 'prototype_demo' ? (
         <div
           role="note"
-          className="border border-amber-700/35 bg-amber-50 p-4 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 text-xs"
+          className="border border-amber-700/35 bg-amber-50 p-4 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 text-[13px]"
         >
           <div className="flex items-start gap-3">
             <ShieldAlert
@@ -619,7 +619,7 @@ export function StackBuilderWorkspace({
               type="button"
               variant="secondary"
               size="sm"
-              className="min-h-8 text-xs gap-1.5"
+              className="min-h-8 text-[13px] gap-1.5"
               onClick={handleLoadSampleScenario}
             >
               <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
@@ -629,7 +629,7 @@ export function StackBuilderWorkspace({
               type="button"
               variant="outline"
               size="sm"
-              className="min-h-8 text-xs bg-surface"
+              className="min-h-8 text-[13px] bg-surface"
               onClick={() => handleToggleCatalogMode('published')}
             >
               Switch to Zero-Clearance Baseline
@@ -637,14 +637,14 @@ export function StackBuilderWorkspace({
           </div>
         </div>
       ) : (
-        <div className="border border-border bg-surface p-4 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 text-xs text-muted-foreground">
+        <div className="border border-border bg-surface p-4 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 text-[15px] text-muted-foreground">
           <div className="flex items-start gap-3">
-            <ShieldCheck className="h-4 w-4 text-primary shrink-0 mt-0.5" aria-hidden="true" />
+            <ShieldCheck className="h-4 w-4 text-primary shrink-0 mt-1" aria-hidden="true" />
             <div className="space-y-1">
-              <p className="text-foreground font-semibold">
+              <p className="text-[15px] text-foreground font-semibold">
                 Deterministic, Evidence-Bounded Evaluation (Server Validated)
               </p>
-              <p className="leading-relaxed">
+              <p className="text-[15px] leading-[1.6]">
                 {publishedProducts.length === 0
                   ? 'Published catalogue currently holds 0 approved products (Layer 4 zero-clearance baseline). Audits evaluate your reported stack, requirement coverage, cost baselines, and verification blockers honestly without recommending unverified external tools.'
                   : `${publishedProducts.length} cleared public catalogue product(s) active alongside user-reported inventory assessment.`}
@@ -656,7 +656,7 @@ export function StackBuilderWorkspace({
               type="button"
               variant="outline"
               size="sm"
-              className="min-h-8 text-xs shrink-0"
+              className="min-h-8 text-[13px] shrink-0"
               onClick={() => handleToggleCatalogMode('prototype_demo')}
             >
               Enable Synthetic Demo Catalogue
@@ -666,7 +666,7 @@ export function StackBuilderWorkspace({
       )}
 
       {/* How the 3-Step Guided Audit Works */}
-      <div className="border border-border bg-surface px-5 py-3.5 text-sm text-muted-foreground leading-relaxed print:hidden">
+      <div className="border border-border bg-surface px-5 py-4 text-[15px] text-muted-foreground leading-[1.6] print:hidden">
         <strong className="font-semibold text-foreground">How this audit works:</strong>{' '}
         Start with your company context, add your existing stack, requirements, and budget limits in Step 2, then run the deterministic rules engine to review recommendations and export a print-ready Decision Brief in Step 3. Your inputs stay preserved as you move between steps.
       </div>
@@ -705,7 +705,7 @@ export function StackBuilderWorkspace({
                   }`}
                 >
                   <span
-                    className={`inline-flex h-7 w-7 shrink-0 items-center justify-center border font-mono text-xs font-semibold ${
+                    className={`inline-flex h-7 w-7 shrink-0 items-center justify-center border font-mono text-[13px] font-semibold ${
                       isActive
                         ? 'border-primary bg-primary text-primary-foreground'
                         : isCompleted
@@ -720,10 +720,10 @@ export function StackBuilderWorkspace({
                     )}
                   </span>
                   <div className="min-w-0 space-y-0.5">
-                    <div className="text-sm font-semibold leading-snug text-foreground">
+                    <div className="text-[15px] font-semibold leading-[1.3] text-foreground">
                       {label}
                     </div>
-                    <div className="text-xs leading-snug text-muted-foreground">
+                    <div className="text-[13px] leading-[1.4] text-muted-foreground">
                       {isDisabled ? 'Available after running the audit on Step 2' : description}
                     </div>
                   </div>
@@ -757,7 +757,7 @@ export function StackBuilderWorkspace({
               {submitError && (
                 <div
                   role="alert"
-                  className="border border-destructive/40 bg-destructive/5 p-4 text-xs space-y-2"
+                  className="border border-destructive/40 bg-destructive/5 p-4 text-[13px] space-y-2"
                 >
                   <div className="flex items-start gap-2 font-medium text-destructive">
                     <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" aria-hidden="true" />
@@ -776,7 +776,7 @@ export function StackBuilderWorkspace({
               )}
 
               <div className="flex flex-wrap items-center justify-between gap-3 border border-border bg-surface p-4">
-                <div className="text-xs font-mono text-muted-foreground">
+                <div className="text-[13px] font-mono text-muted-foreground">
                   Step 1 of 3 · Inputs are preserved across steps
                 </div>
                 <div className="flex flex-wrap items-center gap-3">
@@ -807,7 +807,7 @@ export function StackBuilderWorkspace({
               <div
                 ref={stepTwoBannerRef}
                 tabIndex={-1}
-                className="flex flex-wrap items-center justify-between gap-2 border border-border bg-muted/20 px-4 py-3 text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="flex flex-wrap items-center justify-between gap-2 border border-border bg-muted/20 px-4 py-3 text-[13px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <div className="text-foreground">
                   <span className="font-mono font-semibold text-primary">Step 2 of 3:</span>{' '}
@@ -880,7 +880,7 @@ export function StackBuilderWorkspace({
               {submitError && (
                 <div
                   role="alert"
-                  className="border border-destructive/40 bg-destructive/5 p-4 text-xs space-y-2"
+                  className="border border-destructive/40 bg-destructive/5 p-4 text-[13px] space-y-2"
                 >
                   <div className="flex items-start gap-2 font-medium text-destructive">
                     <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" aria-hidden="true" />
@@ -910,7 +910,7 @@ export function StackBuilderWorkspace({
                     <ArrowLeft className="h-4 w-4" aria-hidden="true" />
                     <span>Back</span>
                   </Button>
-                  <span className="text-xs font-mono text-muted-foreground">
+                  <span className="text-[13px] font-mono text-muted-foreground">
                     {requirementRows.filter((r) => r.included).length} requirement(s) ·{' '}
                     {draft.existing_stack.length} existing tool(s)
                   </span>

@@ -301,7 +301,7 @@ export function SoftwareCatalogueIndex({
           aria-label="Comparison selection bar"
           className="rounded-lg border border-primary/35 bg-surface p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 shadow-sm"
         >
-          <div className="flex flex-wrap items-center gap-2 text-xs">
+          <div className="flex flex-wrap items-center gap-2 text-[13px] leading-[1.4]">
             <GitCompare className="h-4 w-4 text-primary shrink-0" aria-hidden="true" />
             <span className="font-semibold text-foreground">
               {compareSlugs.length} {compareSlugs.length === 1 ? 'product' : 'products'} selected
@@ -318,12 +318,12 @@ export function SoftwareCatalogueIndex({
               type="button"
               variant="ghost"
               size="sm"
-              className="h-8 text-xs"
+              className="h-9 text-[13px]"
               onClick={() => setCompareSlugs([])}
             >
               Clear
             </Button>
-            <Button asChild size="sm" className="h-8 text-xs">
+            <Button asChild size="sm" className="h-9 text-[13px]">
               <Link href={`/compare?products=${encodeURIComponent(compareSlugs.join(','))}`}>
                 Compare Selected
                 <ArrowRight className="h-3.5 w-3.5 ml-1" aria-hidden="true" />
@@ -353,7 +353,7 @@ export function SoftwareCatalogueIndex({
                 placeholder="Search by product name, capability, or use case..."
                 value={searchQuery}
                 onChange={(e) => handleSearchChange(e.target.value)}
-                className="pl-10 pr-10 h-10 text-sm bg-background border-border focus-visible:ring-2 focus-visible:ring-primary"
+                className="pl-10 pr-10 h-11 text-base bg-background border-border focus-visible:ring-2 focus-visible:ring-primary"
                 aria-label="Search software catalogue"
               />
               {searchQuery && (
@@ -371,8 +371,8 @@ export function SoftwareCatalogueIndex({
 
           {products.length > 0 && (
             <div className="flex items-center gap-2 shrink-0">
-              <SlidersHorizontal className="h-3.5 w-3.5 text-muted-foreground" aria-hidden="true" />
-              <label htmlFor="catalogue-sort" className="text-xs font-medium text-muted-foreground">
+              <SlidersHorizontal className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
+              <label htmlFor="catalogue-sort" className="text-base font-medium text-muted-foreground">
                 Sort
               </label>
               <select
@@ -380,7 +380,7 @@ export function SoftwareCatalogueIndex({
                 aria-label="Sort software directory"
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value as SortOption)}
-                className="h-10 rounded-md border border-border bg-background px-3 text-xs font-medium text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
+                className="h-11 rounded-md border border-border bg-background px-3 text-base font-medium text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
               >
                 <option value="default">Directory order</option>
                 <option value="name_asc">Name (A–Z)</option>
@@ -392,7 +392,7 @@ export function SoftwareCatalogueIndex({
 
         {/* Category Filter Pills / Tabs */}
         <div className="space-y-2">
-          <span className="text-xs font-medium uppercase tracking-wider text-muted-foreground block">
+          <span className="text-[13px] font-medium uppercase tracking-wider leading-[1.4] text-muted-foreground block">
             Filter by Category
           </span>
           <div
@@ -405,13 +405,13 @@ export function SoftwareCatalogueIndex({
               variant={selectedCategory === 'all' ? 'default' : 'outline'}
               size="sm"
               onClick={() => handleCategoryChange('all')}
-              className="h-8 text-xs font-medium"
+              className="h-9 text-[13px] font-medium"
               role="tab"
               aria-selected={selectedCategory === 'all'}
             >
               All Categories
               <span
-                className={`ml-1.5 rounded-full px-1.5 py-0.2 text-[10px] ${
+                className={`ml-1.5 rounded-full px-1.5 py-0.5 text-[13px] leading-none ${
                   selectedCategory === 'all'
                     ? 'bg-accent text-accent-foreground'
                     : 'bg-muted text-muted-foreground'
@@ -430,13 +430,13 @@ export function SoftwareCatalogueIndex({
                   variant={isSelected ? 'default' : 'outline'}
                   size="sm"
                   onClick={() => handleCategoryChange(cat)}
-                  className="h-8 text-xs font-medium"
+                  className="h-9 text-[13px] font-medium"
                   role="tab"
                   aria-selected={isSelected}
                 >
                   {cat}
                   <span
-                    className={`ml-1.5 rounded-full px-1.5 py-0.2 text-[10px] ${
+                    className={`ml-1.5 rounded-full px-1.5 py-0.5 text-[13px] leading-none ${
                       isSelected
                         ? 'bg-accent text-accent-foreground'
                         : 'bg-muted text-muted-foreground'
@@ -453,14 +453,14 @@ export function SoftwareCatalogueIndex({
         {/* India Operational & Qualification Quick Filters */}
         {products.length > 0 && (
           <div className="pt-2 border-t border-border/60 flex flex-wrap items-center gap-2">
-            <span className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground mr-1">
+            <span className="text-[13px] font-medium uppercase tracking-wider leading-[1.4] text-muted-foreground mr-1">
               Confirmed Attributes:
             </span>
             <Button
               type="button"
               size="sm"
               variant={requireInrBilling ? 'default' : 'outline'}
-              className="h-7 text-xs"
+              className="h-8 text-[13px]"
               aria-pressed={requireInrBilling}
               onClick={() => setRequireInrBilling((v) => !v)}
             >
@@ -470,7 +470,7 @@ export function SoftwareCatalogueIndex({
               type="button"
               size="sm"
               variant={requireGstInvoice ? 'default' : 'outline'}
-              className="h-7 text-xs"
+              className="h-8 text-[13px]"
               aria-pressed={requireGstInvoice}
               onClick={() => setRequireGstInvoice((v) => !v)}
             >
@@ -480,7 +480,7 @@ export function SoftwareCatalogueIndex({
               type="button"
               size="sm"
               variant={requireFreePlan ? 'default' : 'outline'}
-              className="h-7 text-xs"
+              className="h-8 text-[13px]"
               aria-pressed={requireFreePlan}
               onClick={() => setRequireFreePlan((v) => !v)}
             >
@@ -490,7 +490,7 @@ export function SoftwareCatalogueIndex({
               type="button"
               size="sm"
               variant={requirePublicApi ? 'default' : 'outline'}
-              className="h-7 text-xs"
+              className="h-8 text-[13px]"
               aria-pressed={requirePublicApi}
               onClick={() => setRequirePublicApi((v) => !v)}
             >
@@ -501,7 +501,7 @@ export function SoftwareCatalogueIndex({
 
         {/* Status indicator / result count */}
         <div
-          className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground pt-1 border-t border-border/60"
+          className="flex flex-wrap items-center justify-between gap-2 text-[13px] leading-[1.4] text-muted-foreground pt-1 border-t border-border/60"
           aria-live="polite"
         >
           {products.length > 0 ? (
@@ -542,11 +542,11 @@ export function SoftwareCatalogueIndex({
             <h3 className="text-xl font-semibold text-foreground mb-2">
               No software products are currently approved for publication.
             </h3>
-            <p className="text-sm text-muted-foreground max-w-xl mx-auto leading-relaxed mb-6">
+            <p className="text-[15px] text-muted-foreground max-w-xl mx-auto leading-[1.6] mb-6">
               Products will appear here once they receive affirmative field-level publication clearance
               under Dimension 6 (Commercial Republication) permissions and rigorous source verification.
             </p>
-            <div className="inline-flex items-center gap-2 rounded-lg border border-border/80 bg-background/80 px-4 py-2.5 text-xs text-muted-foreground max-w-md mx-auto text-left">
+            <div className="inline-flex items-center gap-2 rounded-lg border border-border/80 bg-background/80 px-4 py-2.5 text-[13px] leading-[1.4] text-muted-foreground max-w-md mx-auto text-left">
               <ShieldCheck className="h-4 w-4 text-primary shrink-0" aria-hidden="true" />
               <span>
                 <strong>Zero-Clearance Governance Baseline:</strong> All research records remain
@@ -609,7 +609,7 @@ export function SoftwareCatalogueIndex({
                           {priceInfo.hasFreePlan && (
                             <Badge
                               variant="outline"
-                              className="rounded-sm text-[11px] font-medium border-emerald-700/35 text-emerald-900 bg-emerald-50"
+                              className="rounded-sm text-[13px] font-medium border-emerald-700/35 text-emerald-900 bg-emerald-50"
                             >
                               Free tier available
                             </Badge>
@@ -617,18 +617,18 @@ export function SoftwareCatalogueIndex({
                           {missingCount > 0 && (
                             <Badge
                               variant="outline"
-                              className="rounded-sm text-[11px] font-medium border-amber-700/35 bg-amber-50 text-amber-900"
+                              className="rounded-sm text-[13px] font-medium border-amber-700/35 bg-amber-50 text-amber-900"
                             >
                               Incomplete info ({missingCount})
                             </Badge>
                           )}
                         </div>
-                        <p className="text-xs font-mono text-muted-foreground leading-snug">
+                        <p className="text-[13px] font-mono text-muted-foreground leading-[1.4]">
                           {product.category}
                         </p>
                         {vendor && (
-                          <p className="text-xs text-muted-foreground flex items-center gap-1.5">
-                            <Building2 className="h-3 w-3 shrink-0" aria-hidden="true" />
+                          <p className="text-[13px] leading-[1.4] text-muted-foreground flex items-center gap-1.5">
+                            <Building2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                             <span>
                               {vendor.name}
                               {vendor.hq_country && ` · HQ: ${vendor.hq_country}`}
@@ -639,21 +639,21 @@ export function SoftwareCatalogueIndex({
                     </div>
 
                     {/* Concise One-to-Two Line Summary */}
-                    <p className="text-[15px] text-muted-foreground line-clamp-2 leading-relaxed">
+                    <p className="text-[15px] text-muted-foreground line-clamp-2 leading-[1.6]">
                       {product.description}
                     </p>
 
                     {/* Key Commercial Strip: Price & API */}
                     <div className="grid grid-cols-1 gap-2 border-y border-border/80 py-3">
                       <div className="flex flex-wrap items-baseline justify-between gap-2">
-                        <span className="text-[11px] font-mono uppercase tracking-wider text-muted-foreground">
+                        <span className="text-[13px] font-mono uppercase tracking-wider leading-[1.4] text-muted-foreground">
                           Listed Entry
                         </span>
                         <span className="text-[15px] font-mono font-semibold tabular-nums text-foreground">
                           {priceInfo.display}
                         </span>
                       </div>
-                      <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-[13px] leading-[1.4]">
                         <span className="inline-flex items-center gap-1 text-muted-foreground">
                           <Code2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                           <span>API</span>
@@ -668,8 +668,8 @@ export function SoftwareCatalogueIndex({
 
                     {/* Concise Top Capabilities (full list on profile page) */}
                     {product.primary_use_cases && product.primary_use_cases.length > 0 && (
-                      <p className="text-xs text-muted-foreground leading-relaxed">
-                        <span className="font-mono uppercase tracking-wide text-[11px] text-foreground/75 mr-1.5">
+                      <p className="text-[13px] text-muted-foreground leading-[1.5]">
+                        <span className="font-mono uppercase tracking-wide text-[13px] text-foreground/75 mr-1.5">
                           Best for:
                         </span>
                         {product.primary_use_cases.slice(0, 2).map((useCase, idx) => (
@@ -688,7 +688,7 @@ export function SoftwareCatalogueIndex({
                     )}
 
                     {/* Separate India-Market Status Pills (zero truncation) */}
-                    <div className="flex flex-wrap gap-1.5 text-xs">
+                    <div className="flex flex-wrap gap-1.5 text-[13px] leading-[1.4]">
                       <span
                         className={`inline-flex items-center gap-1.5 rounded-sm border px-2 py-1 ${
                           indiaInfo.inrBilling.status === 'confirmed'
@@ -730,7 +730,7 @@ export function SoftwareCatalogueIndex({
                   </div>
 
                   <div className="pt-5 mt-5 border-t border-border/70 flex items-center gap-2">
-                    <Button asChild variant="outline" size="sm" className="flex-1 min-h-9 text-xs font-medium">
+                    <Button asChild variant="outline" size="sm" className="flex-1 min-h-9 text-[13px] font-medium">
                       <Link href={`/software/${product.slug}`} className="flex items-center justify-center gap-1.5">
                         <span>View Profile</span>
                         <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -740,7 +740,7 @@ export function SoftwareCatalogueIndex({
                       type="button"
                       variant={compareSlugs.includes(product.slug) ? 'default' : 'ghost'}
                       size="sm"
-                      className="min-h-9 text-xs font-medium shrink-0"
+                      className="min-h-9 text-[13px] font-medium shrink-0"
                       onClick={() => toggleCompareSlug(product.slug)}
                       aria-pressed={compareSlugs.includes(product.slug)}
                     >

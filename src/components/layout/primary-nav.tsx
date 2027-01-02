@@ -23,7 +23,7 @@ export function PrimaryNavigation({ className }: { className?: string }) {
             key={item.href}
             href={item.href}
             className={cn(
-              "px-3 py-2 text-sm font-medium rounded-md transition-colors",
+              "px-3 py-2 text-[15px] font-medium rounded-md transition-colors",
               "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
               isActive
                 ? "bg-accent text-accent-foreground font-semibold"

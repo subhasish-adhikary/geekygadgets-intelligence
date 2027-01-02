@@ -55,17 +55,17 @@ export function WorkflowDetailView({
       <div
         role="note"
         aria-label="Synthetic workflow blueprint disclaimer"
-        className="border border-amber-700/35 bg-amber-50 p-4 flex items-start gap-3 text-xs"
+        className="border border-amber-700/35 bg-amber-50 p-4 flex items-start gap-3 text-[15px]"
       >
         <ShieldAlert
-          className="h-4 w-4 text-amber-900 shrink-0 mt-0.5"
+          className="h-4 w-4 text-amber-900 shrink-0 mt-1"
           aria-hidden="true"
         />
         <div className="space-y-1">
-          <p className="font-semibold text-amber-950 uppercase tracking-wide">
+          <p className="text-[13px] font-semibold text-amber-950 uppercase tracking-wide leading-[1.4]">
             Synthetic Demonstration Blueprint — Illustrative Architecture Only
           </p>
-          <p className="text-amber-950/85 leading-relaxed">
+          <p className="text-[15px] text-amber-950/85 leading-[1.6]">
             This blueprint illustrates GTM workflow mechanics using synthetic
             architecture examples and anonymized payload tokens.{' '}
             <strong className="font-semibold text-amber-950">
@@ -81,32 +81,32 @@ export function WorkflowDetailView({
       {/* Blueprint Hero Heading */}
       <div className="space-y-4">
         <div className="flex flex-wrap items-center gap-2">
-          <Badge variant="prototype" className="rounded-sm text-xs">
+          <Badge variant="prototype" className="rounded-sm text-[13px]">
             {blueprint.prototypeBadgeLabel}
           </Badge>
           <Badge
             variant="outline"
-            className="rounded-sm border-border bg-surface text-xs gap-1 font-normal text-foreground"
+            className="rounded-sm border-border bg-surface text-[13px] gap-1 font-normal text-foreground"
           >
             <Clock className="h-3 w-3 text-muted-foreground" aria-hidden="true" />
             <span>Indicative Complexity: {blueprint.indicativeComplexity}</span>
           </Badge>
           <Badge
             variant="outline"
-            className="rounded-sm border-border bg-surface text-xs gap-1 font-normal text-foreground"
+            className="rounded-sm border-border bg-surface text-[13px] gap-1 font-normal text-foreground"
           >
             <Layers className="h-3 w-3 text-muted-foreground" aria-hidden="true" />
             <span>{blueprint.stages.length} Process Stages</span>
           </Badge>
           <Badge
             variant="outline"
-            className="rounded-sm border-border bg-surface text-xs gap-1 font-mono font-normal text-muted-foreground"
+            className="rounded-sm border-border bg-surface text-[13px] gap-1 font-mono font-normal text-muted-foreground"
           >
             <span>Last reviewed: {blueprint.lastReviewedDate}</span>
           </Badge>
           <Badge
             variant="outline"
-            className="rounded-sm border-emerald-700/35 bg-emerald-50 text-xs font-medium text-emerald-900"
+            className="rounded-sm border-emerald-700/35 bg-emerald-50 text-[13px] font-medium text-emerald-900"
           >
             Zero-PII Prototype
           </Badge>
@@ -122,34 +122,34 @@ export function WorkflowDetailView({
         {/* At-a-Glance Blueprint Spec Strip */}
         <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-border bg-surface divide-y sm:divide-y-0 sm:divide-x divide-border text-sm">
           <div className="p-4 space-y-1">
-            <dt className="text-[11px] font-mono uppercase tracking-wider text-muted-foreground">
+            <dt className="text-[13px] font-mono uppercase tracking-wider text-muted-foreground">
               Trigger
             </dt>
-            <dd className="text-xs font-medium text-foreground leading-relaxed">
+            <dd className="text-[13px] font-medium text-foreground leading-relaxed">
               {blueprint.triggerSummary}
             </dd>
           </div>
           <div className="p-4 space-y-1">
-            <dt className="text-[11px] font-mono uppercase tracking-wider text-muted-foreground">
+            <dt className="text-[13px] font-mono uppercase tracking-wider text-muted-foreground">
               Effort &amp; Complexity
             </dt>
-            <dd className="text-xs font-semibold text-foreground leading-relaxed">
+            <dd className="text-[13px] font-semibold text-foreground leading-relaxed">
               {blueprint.indicativeComplexity} · {blueprint.stages.length} stages
             </dd>
           </div>
           <div className="p-4 space-y-1">
-            <dt className="text-[11px] font-mono uppercase tracking-wider text-muted-foreground">
+            <dt className="text-[13px] font-mono uppercase tracking-wider text-muted-foreground">
               Cost Assumptions
             </dt>
-            <dd className="text-xs text-muted-foreground leading-relaxed">
+            <dd className="text-[13px] text-muted-foreground leading-relaxed">
               Not estimated here. Tool and API costs depend on vendor plans, volume, and tier limits.
             </dd>
           </div>
           <div className="p-4 space-y-1">
-            <dt className="text-[11px] font-mono uppercase tracking-wider text-muted-foreground">
+            <dt className="text-[13px] font-mono uppercase tracking-wider text-muted-foreground">
               Integration Basis
             </dt>
-            <dd className="text-xs text-foreground leading-relaxed">
+            <dd className="text-[13px] text-foreground leading-relaxed">
               Illustrative pattern only — check vendor profiles for documented integrations.
             </dd>
           </div>
@@ -168,13 +168,13 @@ export function WorkflowDetailView({
               <h3 className="text-base font-semibold text-foreground">
                 Objective, Expected Outcome &amp; Scope
               </h3>
-              <p className="text-xs text-muted-foreground">
+              <p className="text-[13px] text-muted-foreground">
                 Target operational impact and team persona for this prototype workflow.
               </p>
             </div>
-            <div className="p-6 space-y-5 text-xs">
+            <div className="p-6 space-y-5 text-[13px]">
               <div className="space-y-1.5">
-                <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+                <p className="font-mono text-[13px] font-semibold uppercase tracking-wider text-muted-foreground">
                   Business Objective
                 </p>
                 <p className="text-foreground leading-relaxed">
@@ -182,7 +182,7 @@ export function WorkflowDetailView({
                 </p>
               </div>
               <div className="pt-4 border-t border-border/70 space-y-1.5">
-                <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+                <p className="font-mono text-[13px] font-semibold uppercase tracking-wider text-muted-foreground">
                   Expected Outcome
                 </p>
                 <p className="text-foreground leading-relaxed">
@@ -190,7 +190,7 @@ export function WorkflowDetailView({
                 </p>
               </div>
               <div className="pt-4 border-t border-border/70 space-y-1.5">
-                <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+                <p className="font-mono text-[13px] font-semibold uppercase tracking-wider text-muted-foreground">
                   Intended User &amp; Complexity Basis
                 </p>
                 <p className="text-foreground leading-relaxed">{blueprint.intendedUser}</p>
@@ -206,13 +206,13 @@ export function WorkflowDetailView({
               <h3 className="text-base font-semibold text-foreground">
                 Preconditions &amp; Operational Assumptions
               </h3>
-              <p className="text-xs text-muted-foreground">
+              <p className="text-[13px] text-muted-foreground">
                 Prerequisites and operational boundaries assumed prior to implementation.
               </p>
             </div>
-            <div className="p-6 space-y-5 text-xs">
+            <div className="p-6 space-y-5 text-[13px]">
               <div className="space-y-2">
-                <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+                <p className="font-mono text-[13px] font-semibold uppercase tracking-wider text-muted-foreground">
                   Preconditions
                 </p>
                 <ul className="space-y-1.5 list-disc list-outside pl-4 text-foreground leading-relaxed">
@@ -222,7 +222,7 @@ export function WorkflowDetailView({
                 </ul>
               </div>
               <div className="pt-4 border-t border-border/70 space-y-2">
-                <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+                <p className="font-mono text-[13px] font-semibold uppercase tracking-wider text-muted-foreground">
                   Assumptions
                 </p>
                 <ul className="space-y-1.5 list-disc list-outside pl-4 text-muted-foreground leading-relaxed">
@@ -249,19 +249,19 @@ export function WorkflowDetailView({
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2
               id="workflow-data-contracts-heading"
-              className="text-lg font-bold tracking-tight text-foreground flex items-center gap-2"
+              className="text-2xl font-bold tracking-tight leading-[1.2] text-foreground flex items-center gap-2"
             >
-              <Database className="h-4 w-4 text-primary shrink-0" aria-hidden="true" />
+              <Database className="h-5 w-5 text-primary shrink-0" aria-hidden="true" />
               Data Passed Between Stages (Synthetic Field Examples)
             </h2>
             <Badge
               variant="outline"
-              className="rounded-sm border-border bg-surface text-xs font-mono text-foreground"
+              className="rounded-sm border-border bg-surface text-[13px] font-mono text-foreground"
             >
               Zero-PII Tokenized Examples
             </Badge>
           </div>
-          <p className="text-xs text-muted-foreground leading-relaxed max-w-3xl">
+          <p className="text-[15px] text-muted-foreground leading-[1.6] max-w-3xl">
             Minimal data payloads carried between stages. All example fields use
             synthetic identifiers and non-personal domain hints rather than live PII.
           </p>
@@ -273,22 +273,22 @@ export function WorkflowDetailView({
               <div className="flex flex-wrap items-center gap-2">
                 <Badge
                   variant="outline"
-                  className="rounded-sm border-primary/25 bg-accent/40 text-xs font-mono text-primary"
+                  className="rounded-sm border-primary/25 bg-accent/40 text-[13px] font-mono text-primary"
                 >
                   Stage 0{handoff.fromStageNumber} → Stage 0{handoff.toStageNumber}
                 </Badge>
-                <span className="text-xs font-semibold text-foreground">
+                <span className="text-[13px] font-semibold text-foreground">
                   {handoff.transportMechanism}
                 </span>
               </div>
 
-              <p className="text-xs text-muted-foreground leading-relaxed">
+              <p className="text-[13px] text-muted-foreground leading-relaxed">
                 {handoff.payloadPurpose}
               </p>
 
               <div className="divide-y divide-border border border-border sm:hidden">
                 {handoff.syntheticExampleFields.map((field) => (
-                  <div key={field.fieldName} className="bg-background p-3 text-xs space-y-1">
+                  <div key={field.fieldName} className="bg-background p-3 text-[13px] space-y-1">
                     <div className="flex flex-wrap items-center justify-between gap-1.5">
                       <span className="font-mono font-semibold text-foreground break-all">
                         {field.fieldName}
@@ -305,9 +305,9 @@ export function WorkflowDetailView({
               </div>
 
               <div className="hidden sm:block overflow-x-auto border border-border">
-                <table className="w-full text-left border-collapse text-xs">
+                <table className="w-full text-left border-collapse text-[14px] sm:text-[15px] leading-[1.55]">
                   <thead>
-                    <tr className="border-b border-border bg-muted/30 text-[11px] font-mono uppercase tracking-wider text-muted-foreground">
+                    <tr className="border-b border-border bg-muted/30 text-[13px] font-mono uppercase tracking-wider leading-[1.4] text-muted-foreground">
                       <th scope="col" className="px-3.5 py-2.5 font-semibold">
                         Synthetic Field
                       </th>
@@ -346,12 +346,12 @@ export function WorkflowDetailView({
         <div className="border-b border-border bg-muted/20 p-5 sm:p-6 space-y-1.5">
           <h2
             id="workflow-guidance-heading"
-            className="text-lg font-bold tracking-tight text-foreground flex items-center gap-2"
+            className="text-2xl font-bold tracking-tight leading-[1.2] text-foreground flex items-center gap-2"
           >
-            <Wrench className="h-4 w-4 text-primary shrink-0" aria-hidden="true" />
+            <Wrench className="h-5 w-5 text-primary shrink-0" aria-hidden="true" />
             Step-by-Step Implementation Guidance
           </h2>
-          <p className="text-xs text-muted-foreground">
+          <p className="text-[15px] leading-[1.6] text-muted-foreground">
             Recommended build and verification order when configuring this pattern in a
             staging workspace.
           </p>
@@ -361,17 +361,17 @@ export function WorkflowDetailView({
           {blueprint.implementationGuidance.map((step) => (
             <li key={step.stepNumber} className="p-5 sm:p-6">
               <div className="flex items-start gap-3.5">
-                <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center border border-primary/30 bg-accent/40 text-xs font-mono font-semibold text-primary">
+                <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center border border-primary/30 bg-accent/40 text-[13px] font-mono font-semibold text-primary">
                   {step.stepNumber}
                 </span>
                 <div className="space-y-2 min-w-0 flex-1">
-                  <h3 className="text-sm font-semibold text-foreground">
+                  <h3 className="text-base font-semibold leading-[1.25] text-foreground">
                     {step.title}
                   </h3>
-                  <p className="text-xs text-muted-foreground leading-relaxed">
+                  <p className="text-[15px] text-muted-foreground leading-[1.6]">
                     {step.guidance}
                   </p>
-                  <p className="text-xs text-foreground bg-muted/30 px-3 py-2 border border-border/70">
+                  <p className="text-[15px] leading-[1.6] text-foreground bg-muted/30 px-3.5 py-2.5 border border-border/70">
                     <span className="font-semibold">Sandbox check: </span>
                     {step.verificationHint}
                   </p>
@@ -387,12 +387,12 @@ export function WorkflowDetailView({
         <div className="border-b border-border bg-muted/20 p-5 sm:p-6 space-y-1.5">
           <h2
             id="workflow-failure-modes-heading"
-            className="text-lg font-bold tracking-tight text-foreground flex items-center gap-2"
+            className="text-2xl font-bold tracking-tight leading-[1.2] text-foreground flex items-center gap-2"
           >
-            <AlertTriangle className="h-4 w-4 text-amber-800 shrink-0" aria-hidden="true" />
+            <AlertTriangle className="h-5 w-5 text-amber-800 shrink-0" aria-hidden="true" />
             Failure Modes &amp; Recovery Considerations
           </h2>
-          <p className="text-xs text-muted-foreground">
+          <p className="text-[15px] leading-[1.6] text-muted-foreground">
             Common operational breaks across inbound capture, enrichment, and routing—and
             how to recover cleanly without losing buyer intent.
           </p>
@@ -407,20 +407,20 @@ export function WorkflowDetailView({
                 </h3>
                 <Badge
                   variant="outline"
-                  className="rounded-sm border-border bg-muted/30 text-[11px] font-mono text-foreground"
+                  className="rounded-sm border-border bg-muted/30 text-[13px] font-mono text-foreground"
                 >
                   {mode.affectedStage}
                 </Badge>
               </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 border border-border divide-y md:divide-y-0 md:divide-x divide-border text-xs">
+              <div className="grid grid-cols-1 md:grid-cols-2 border border-border divide-y md:divide-y-0 md:divide-x divide-border text-[13px]">
                 <div className="bg-muted/15 p-3.5 space-y-1">
-                  <p className="font-mono font-semibold text-muted-foreground uppercase tracking-wider text-[11px]">
+                  <p className="font-mono font-semibold text-muted-foreground uppercase tracking-wider text-[13px]">
                     Detection Signal
                   </p>
                   <p className="text-foreground leading-relaxed">{mode.detectionSignal}</p>
                 </div>
                 <div className="bg-muted/15 p-3.5 space-y-1">
-                  <p className="font-mono font-semibold text-muted-foreground uppercase tracking-wider text-[11px]">
+                  <p className="font-mono font-semibold text-muted-foreground uppercase tracking-wider text-[13px]">
                     Recovery &amp; Mitigation
                   </p>
                   <p className="text-foreground leading-relaxed">
@@ -439,19 +439,19 @@ export function WorkflowDetailView({
           <div className="border-b border-border bg-muted/20 p-5 space-y-1">
             <h2
               id="workflow-checklist-heading"
-              className="text-base font-bold text-foreground flex items-center gap-2"
+              className="text-2xl font-bold leading-[1.2] text-foreground flex items-center gap-2"
             >
-              <ClipboardCheck className="h-4 w-4 text-primary shrink-0" aria-hidden="true" />
+              <ClipboardCheck className="h-5 w-5 text-primary shrink-0" aria-hidden="true" />
               Testing &amp; Acceptance Checklist
             </h2>
-            <p className="text-xs text-muted-foreground">
+            <p className="text-[15px] leading-[1.6] text-muted-foreground">
               Minimum verification cases to run in sandbox before go-live.
             </p>
           </div>
 
           <div className="divide-y divide-border/70">
             {blueprint.acceptanceChecklist.map((check) => (
-              <div key={check.id} className="flex items-start gap-2.5 p-4 text-xs">
+              <div key={check.id} className="flex items-start gap-2.5 p-4 text-[13px]">
                 <CheckCircle2
                   className="h-4 w-4 text-emerald-700 shrink-0 mt-0.5"
                   aria-hidden="true"
@@ -471,19 +471,19 @@ export function WorkflowDetailView({
           <div className="border-b border-border bg-muted/20 p-5 space-y-1">
             <h2
               id="workflow-security-heading"
-              className="text-base font-bold text-foreground flex items-center gap-2"
+              className="text-2xl font-bold leading-[1.2] text-foreground flex items-center gap-2"
             >
-              <Lock className="h-4 w-4 text-primary shrink-0" aria-hidden="true" />
+              <Lock className="h-5 w-5 text-primary shrink-0" aria-hidden="true" />
               Security &amp; Privacy Considerations (Zero-PII)
             </h2>
-            <p className="text-xs text-muted-foreground">
+            <p className="text-[15px] leading-[1.6] text-muted-foreground">
               Guardrails keeping secrets, routing integrity, and personal data isolated.
             </p>
           </div>
 
           <div className="divide-y divide-border/70">
             {blueprint.securityAndPrivacyControls.map((control) => (
-              <div key={control.id} className="p-4 text-xs space-y-1">
+              <div key={control.id} className="p-4 text-[13px] space-y-1">
                 <p className="font-semibold text-foreground">{control.controlArea}</p>
                 <p className="text-muted-foreground leading-relaxed">
                   {control.requirement}
@@ -500,15 +500,15 @@ export function WorkflowDetailView({
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2
               id="workflow-related-software-heading"
-              className="text-lg font-bold tracking-tight text-foreground"
+              className="text-2xl font-bold tracking-tight leading-[1.2] text-foreground"
             >
               Related Synthetic Software Profiles
             </h2>
-            <Badge variant="prototype" className="rounded-sm text-xs">
+            <Badge variant="prototype" className="rounded-sm text-[13px]">
               Synthetic Catalogue Fixtures
             </Badge>
           </div>
-          <p className="text-xs text-muted-foreground leading-relaxed max-w-3xl">
+          <p className="text-[15px] text-muted-foreground leading-[1.6] max-w-3xl">
             These links point to synthetic demonstration profiles in our prototype
             catalogue to illustrate how component categories map onto workflow stages.
             They do not claim verified live vendor integrations.
@@ -525,11 +525,11 @@ export function WorkflowDetailView({
                 <div className="flex flex-wrap items-center justify-between gap-1.5">
                   <Badge
                     variant="outline"
-                    className="rounded-sm border-border bg-muted/40 text-[11px] font-normal text-foreground"
+                    className="rounded-sm border-border bg-muted/40 text-[13px] font-normal text-foreground"
                   >
                     {product.category}
                   </Badge>
-                  <span className="text-[11px] font-mono text-amber-900">
+                  <span className="text-[13px] font-mono text-amber-900">
                     Synthetic Demo
                   </span>
                 </div>
@@ -537,8 +537,8 @@ export function WorkflowDetailView({
                   <ProductLogo slug={product.slug} name={product.name} size="sm" />
                   <h3 className="text-sm font-semibold text-foreground">{product.name}</h3>
                 </div>
-                <p className="text-xs font-medium text-primary">{workflowRole}</p>
-                <p className="text-xs text-muted-foreground leading-relaxed">
+                <p className="text-[13px] font-medium text-primary">{workflowRole}</p>
+                <p className="text-[13px] text-muted-foreground leading-relaxed">
                   {illustrativeUsage}
                 </p>
               </div>
@@ -546,13 +546,13 @@ export function WorkflowDetailView({
               {publishedSlugSet.has(product.slug) ? (
                 <Link
                   href={`/software/${product.slug}`}
-                  className="inline-flex min-h-6 items-center gap-1 text-xs font-medium text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm w-fit"
+                  className="inline-flex min-h-6 items-center gap-1 text-[13px] font-medium text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm w-fit"
                 >
                   <span>Inspect product profile</span>
                   <ArrowRight className="h-3 w-3" aria-hidden="true" />
                 </Link>
               ) : (
-                <span className="inline-flex items-center text-xs font-medium text-muted-foreground">
+                <span className="inline-flex items-center text-[13px] font-medium text-muted-foreground">
                   Synthetic role reference (unpublished demo profile)
                 </span>
               )}

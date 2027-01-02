@@ -313,7 +313,7 @@ export function RequirementsEditor({
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/70 pb-3">
           <div className="flex flex-wrap items-center gap-2">
             {isPreset ? (
-              <label className="inline-flex items-center gap-2 text-xs font-medium text-foreground cursor-pointer">
+              <label className="inline-flex items-center gap-2 text-[15px] font-medium leading-[1.4] text-foreground cursor-pointer">
                 <input
                   type="checkbox"
                   checked={row.included}
@@ -325,14 +325,14 @@ export function RequirementsEditor({
                 Include in audit
               </label>
             ) : (
-              <span className="text-xs font-semibold text-foreground">
+              <span className="text-[13px] font-semibold text-foreground">
                 Custom Requirement
               </span>
             )}
 
             <Badge
               variant={req.source === 'context_derived' ? 'secondary' : 'outline'}
-              className="text-[11px]"
+              className="text-[13px]"
             >
               {req.source === 'context_derived'
                 ? 'Context-derived preset'
@@ -341,12 +341,12 @@ export function RequirementsEditor({
                   : 'User-defined'}
             </Badge>
 
-            <Badge variant="outline" className="text-[11px] capitalize">
+            <Badge variant="outline" className="text-[13px] capitalize">
               {req.priority}
             </Badge>
 
             {!row.included && (
-              <Badge variant="outline" className="text-[11px]">
+              <Badge variant="outline" className="text-[13px]">
                 Excluded
               </Badge>
             )}
@@ -361,7 +361,7 @@ export function RequirementsEditor({
                 onClick={() => toggleWhy(req.id)}
                 aria-expanded={showWhy}
                 aria-controls={`why-preset-${req.id}`}
-                className="text-xs text-muted-foreground hover:text-foreground"
+                className="text-[13px] text-muted-foreground hover:text-foreground"
               >
                 <HelpCircle className="h-3.5 w-3.5" aria-hidden="true" />
                 Why suggested?
@@ -374,7 +374,7 @@ export function RequirementsEditor({
                 variant="ghost"
                 size="sm"
                 onClick={() => onResetPreset(req.id)}
-                className="text-xs text-muted-foreground hover:text-foreground"
+                className="text-[13px] text-muted-foreground hover:text-foreground"
               >
                 <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                 Reset preset
@@ -400,7 +400,7 @@ export function RequirementsEditor({
         {row.preset && showWhy && (
           <div
             id={`why-preset-${req.id}`}
-            className="rounded-md border border-border bg-surface p-3 text-xs space-y-1.5"
+            className="rounded-md border border-border bg-surface p-3 text-[13px] space-y-1.5"
           >
             <p className="text-foreground">{row.preset.metadata.rationale}</p>
             <div className="flex flex-wrap items-center gap-2 text-muted-foreground">
@@ -491,7 +491,7 @@ export function RequirementsEditor({
           </FormField>
 
           <div className="lg:col-span-2 space-y-3 rounded-md border border-border/70 bg-surface p-3">
-            <label className="inline-flex items-center gap-2 text-xs font-medium text-foreground cursor-pointer">
+            <label className="inline-flex items-center gap-2 text-[15px] font-medium leading-[1.4] text-foreground cursor-pointer">
               <input
                 type="checkbox"
                 checked={hasInt}
@@ -549,7 +549,7 @@ export function RequirementsEditor({
                 <div className="space-y-1.5">
                   <span
                     id={`req-int-mechs-label-${req.id}`}
-                    className="block text-xs font-medium text-foreground"
+                    className="block text-[13px] font-medium text-foreground"
                   >
                     Acceptable Mechanisms
                   </span>
@@ -567,7 +567,7 @@ export function RequirementsEditor({
                       return (
                         <label
                           key={mech.value}
-                          className="inline-flex items-center gap-1.5 text-xs text-foreground cursor-pointer"
+                          className="inline-flex items-center gap-1.5 text-[13px] text-foreground cursor-pointer"
                         >
                           <input
                             type="checkbox"
@@ -598,7 +598,7 @@ export function RequirementsEditor({
                     <p
                       id={`req-int-mechs-${req.id}-error`}
                       role="alert"
-                      className="text-xs font-medium text-destructive"
+                      className="text-[13px] font-medium text-destructive"
                     >
                       {mechError}
                     </p>
@@ -663,10 +663,10 @@ export function RequirementsEditor({
       <CardHeader className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-4">
         <div className="space-y-1">
           <div className="flex flex-wrap items-center gap-2">
-            <CardTitle className="text-lg">
+            <CardTitle className="text-xl sm:text-2xl leading-[1.2]">
               Requirements &amp; Suggested Presets
             </CardTitle>
-            <Badge variant="outline" className="font-mono text-[11px] font-normal">
+            <Badge variant="outline" className="font-mono text-[13px] font-normal">
               Rules {PRESET_RULES_VERSION}
             </Badge>
           </div>
@@ -794,7 +794,7 @@ export function RequirementsEditor({
               </FormField>
 
               <div className="lg:col-span-2 space-y-3 rounded-md border border-border bg-surface p-3">
-                <label className="inline-flex items-center gap-2 text-xs font-medium text-foreground cursor-pointer">
+                <label className="inline-flex items-center gap-2 text-[13px] font-medium text-foreground cursor-pointer">
                   <input
                     type="checkbox"
                     checked={customHasIntegration}
@@ -829,7 +829,7 @@ export function RequirementsEditor({
                     <div className="space-y-1.5">
                       <span
                         id="new-req-mechs-label"
-                        className="block text-xs font-medium text-foreground"
+                        className="block text-[13px] font-medium text-foreground"
                       >
                         Acceptable Mechanisms
                       </span>
@@ -844,7 +844,7 @@ export function RequirementsEditor({
                         {INTEGRATION_MECHANISM_OPTIONS.map((mech) => (
                           <label
                             key={mech.value}
-                            className="inline-flex items-center gap-1.5 text-xs text-foreground cursor-pointer"
+                            className="inline-flex items-center gap-1.5 text-[13px] text-foreground cursor-pointer"
                           >
                             <input
                               type="checkbox"
@@ -867,7 +867,7 @@ export function RequirementsEditor({
                         <p
                           id="new-req-mechs-error"
                           role="alert"
-                          className="text-xs font-medium text-destructive"
+                          className="text-[13px] font-medium text-destructive"
                         >
                           {customErrors.mechanisms}
                         </p>
@@ -935,7 +935,7 @@ export function RequirementsEditor({
           </div>
 
           {suggestedRows.length === 0 ? (
-            <div className="rounded-lg border border-dashed border-border bg-background/50 p-4 text-xs text-muted-foreground">
+            <div className="rounded-lg border border-dashed border-border bg-background/50 p-4 text-[13px] text-muted-foreground">
               Select a GTM motion (and optionally company stage and GTM team size) above to generate transparent category requirement presets.
             </div>
           ) : (
@@ -964,15 +964,15 @@ export function RequirementsEditor({
         {/* Skipped Preset Rules Transparency */}
         {skippedRules.length > 0 && (
           <div className="rounded-lg border border-border bg-muted/40 p-4 space-y-2">
-            <h4 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+            <h4 className="text-[13px] font-semibold uppercase tracking-wider text-muted-foreground">
               Preset Rules Not Triggered ({skippedRules.length})
             </h4>
-            <ul className="space-y-1.5 text-xs text-muted-foreground">
+            <ul className="space-y-1.5 text-[13px] text-muted-foreground">
               {skippedRules.map((rule) => (
                 <li key={rule.rule_id}>
                   <strong className="text-foreground">{rule.category}:</strong>{' '}
                   {rule.reason}{' '}
-                  <span className="font-mono text-[11px]">
+                  <span className="font-mono text-[13px]">
                     (missing: {rule.missing_fields.join(', ')})
                   </span>
                 </li>

@@ -119,7 +119,7 @@ function IndiaStatusPill({
 }) {
   if (status === 'confirmed') {
     return (
-      <span className="inline-flex items-center gap-1 rounded-sm border border-emerald-700/35 bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-900">
+      <span className="inline-flex items-center gap-1 rounded-sm border border-emerald-700/35 bg-emerald-50 px-2 py-0.5 text-[13px] font-medium text-emerald-900">
         <CheckCircle2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
         <span>{label}</span>
       </span>
@@ -127,14 +127,14 @@ function IndiaStatusPill({
   }
   if (status === 'not_supported') {
     return (
-      <span className="inline-flex items-center gap-1 rounded-sm border border-amber-700/35 bg-amber-50 px-2 py-0.5 text-xs font-medium text-amber-900">
+      <span className="inline-flex items-center gap-1 rounded-sm border border-amber-700/35 bg-amber-50 px-2 py-0.5 text-[13px] font-medium text-amber-900">
         <XCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
         <span>{label}</span>
       </span>
     );
   }
   return (
-    <span className="inline-flex items-center gap-1 rounded-sm border border-slate-300 bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700">
+    <span className="inline-flex items-center gap-1 rounded-sm border border-slate-300 bg-slate-100 px-2 py-0.5 text-[13px] font-medium text-slate-700">
       <HelpCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
       <span>{label}</span>
     </span>
@@ -359,12 +359,12 @@ export function ProductCompareWorkspace({
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-muted/20 px-5 py-4">
           <h2
             id="compare-picker-heading"
-            className="font-semibold leading-none tracking-tight text-base flex items-center gap-2 text-foreground"
+            className="font-bold leading-[1.2] tracking-tight text-2xl flex items-center gap-2 text-foreground"
           >
             <GitCompare className="h-4 w-4 text-primary shrink-0" aria-hidden="true" />
             <span>Select 2 to 4 Products to Compare</span>
           </h2>
-          <div className="flex flex-wrap items-center gap-2 text-xs">
+          <div className="flex flex-wrap items-center gap-2 text-[13px]">
             <span className="font-mono font-medium text-muted-foreground">
               {selectedProducts.length} / {MAX_COMPARE_PRODUCTS} selected
             </span>
@@ -373,7 +373,7 @@ export function ProductCompareWorkspace({
                 type="button"
                 size="sm"
                 variant="ghost"
-                className="min-h-8 text-xs px-2.5 text-primary hover:bg-accent"
+                className="min-h-8 text-[13px] px-2.5 text-primary hover:bg-accent"
                 onClick={() =>
                   applySelection(products.slice(0, Math.min(2, products.length)).map((p) => p.slug))
                 }
@@ -395,7 +395,7 @@ export function ProductCompareWorkspace({
                 type="button"
                 size="sm"
                 variant={categoryFilter === 'all' ? 'default' : 'outline'}
-                className="min-h-8 rounded-sm text-xs"
+                className="min-h-8 rounded-sm text-[13px]"
                 onClick={() => setCategoryFilter('all')}
               >
                 All ({products.length})
@@ -409,7 +409,7 @@ export function ProductCompareWorkspace({
                     type="button"
                     size="sm"
                     variant={categoryFilter === cat ? 'default' : 'outline'}
-                    className="min-h-8 rounded-sm text-xs"
+                    className="min-h-8 rounded-sm text-[13px]"
                     onClick={() => setCategoryFilter(cat)}
                   >
                     {cat} ({count})
@@ -423,7 +423,7 @@ export function ProductCompareWorkspace({
                 type="button"
                 size="sm"
                 variant={showDifferencesOnly ? 'default' : 'outline'}
-                className="min-h-8 rounded-sm text-xs gap-1.5"
+                className="min-h-8 rounded-sm text-[13px] gap-1.5"
                 aria-pressed={showDifferencesOnly}
                 onClick={() => setShowDifferencesOnly((v) => !v)}
               >
@@ -436,7 +436,7 @@ export function ProductCompareWorkspace({
           {/* Selected Products Summary Strip */}
           {selectedProducts.length > 0 && (
             <div className="flex flex-wrap items-center gap-2 border-y border-border/70 py-3">
-              <span className="text-[11px] font-mono font-semibold uppercase tracking-wider text-muted-foreground mr-1">
+              <span className="text-[13px] font-mono font-semibold uppercase tracking-wider text-muted-foreground mr-1">
                 Comparing:
               </span>
               {selectedProducts.map((product) => (
@@ -444,7 +444,7 @@ export function ProductCompareWorkspace({
                   key={`chip-${product.slug}`}
                   type="button"
                   onClick={() => handleToggleProduct(product.slug)}
-                  className="inline-flex min-h-8 items-center gap-2 rounded-sm border border-primary/30 bg-accent/40 pl-1.5 pr-2.5 py-1 text-xs font-medium text-foreground hover:bg-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="inline-flex min-h-8 items-center gap-2 rounded-sm border border-primary/30 bg-accent/40 pl-1.5 pr-2.5 py-1 text-[13px] font-medium text-foreground hover:bg-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   <ProductLogo slug={product.slug} name={product.name} size="sm" />
                   <span>{product.name}</span>
@@ -474,14 +474,14 @@ export function ProductCompareWorkspace({
                     <ProductLogo slug={product.slug} name={product.name} size="sm" />
                     <div className="space-y-0.5 min-w-0">
                       <div className="text-sm font-semibold truncate">{product.name}</div>
-                      <div className="text-[11px] font-mono text-muted-foreground truncate">
+                      <div className="text-[13px] font-mono text-muted-foreground truncate">
                         {product.category}
                       </div>
                     </div>
                   </div>
                   <Badge
                     variant={isSelected ? 'default' : 'outline'}
-                    className="shrink-0 rounded-sm text-[10px] font-medium"
+                    className="shrink-0 rounded-sm text-[13px] font-medium"
                   >
                     {isSelected ? 'Selected' : 'Add'}
                   </Badge>
@@ -501,7 +501,7 @@ export function ProductCompareWorkspace({
           {showDifferencesOnly && hiddenIdenticalCount > 0 && (
             <div
               role="status"
-              className="border border-border bg-muted/40 px-4 py-2.5 text-xs text-muted-foreground flex items-center justify-between gap-2 flex-wrap"
+              className="border border-border bg-muted/40 px-4 py-2.5 text-[13px] text-muted-foreground flex items-center justify-between gap-2 flex-wrap"
             >
               <span>
                 Showing dimensions with differences or caveats ({hiddenIdenticalCount} identical
@@ -524,10 +524,10 @@ export function ProductCompareWorkspace({
             aria-label="Product comparison matrix"
             className="hidden md:block overflow-x-auto border border-border bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
-            <table className="w-full border-collapse text-sm">
+            <table className="w-full border-collapse text-[14px] sm:text-[15px] leading-[1.55]">
               <thead>
                 <tr className="border-b border-border bg-muted/30">
-                  <th className="w-52 p-4 text-left text-[11px] font-mono font-semibold uppercase tracking-wider text-muted-foreground align-top sticky left-0 bg-muted/95 z-10 border-r border-border">
+                  <th className="w-52 p-4 text-left text-[13px] font-mono font-semibold uppercase tracking-wider leading-[1.4] text-muted-foreground align-top sticky left-0 bg-muted/95 z-10 border-r border-border">
                     Evaluation Dimension
                   </th>
                   {selectedProducts.map((product) => {
@@ -546,10 +546,10 @@ export function ProductCompareWorkspace({
                             >
                               {product.name}
                             </Link>
-                            <div className="text-xs font-normal text-muted-foreground">
+                            <div className="text-[13px] font-normal text-muted-foreground">
                               {vendor ? vendor.name : 'Vendor unlisted'}
                             </div>
-                            <div className="text-xs font-semibold font-mono tabular-nums text-foreground pt-0.5">
+                            <div className="text-[13px] font-semibold font-mono tabular-nums text-foreground pt-0.5">
                               {priceInfo.display}
                             </div>
                           </div>
@@ -564,7 +564,7 @@ export function ProductCompareWorkspace({
                   <tr className="bg-muted/50">
                     <td
                       colSpan={selectedProducts.length + 1}
-                      className="px-4 py-2 text-left text-[11px] font-mono font-semibold uppercase tracking-wider text-primary"
+                      className="px-4 py-2 text-left text-[13px] font-mono font-semibold uppercase tracking-wider text-primary"
                     >
                       01 · Overview &amp; Fit
                     </td>
@@ -574,11 +574,11 @@ export function ProductCompareWorkspace({
                   <tr>
                     <th
                       scope="row"
-                      className="p-4 text-left text-xs font-semibold text-foreground align-top sticky left-0 bg-surface z-10 border-r border-border"
+                      className="p-4 text-left text-[13px] font-semibold text-foreground align-top sticky left-0 bg-surface z-10 border-r border-border"
                     >
                       <span className="block">Category &amp; Segments</span>
                       {rowDiffs.category && (
-                        <span className="mt-1 inline-block rounded-sm border border-primary/25 bg-accent/50 px-1.5 py-0.5 text-[10px] font-mono font-medium uppercase text-primary">
+                        <span className="mt-1 inline-block rounded-sm border border-primary/25 bg-accent/50 px-1.5 py-0.5 text-[13px] font-mono font-medium uppercase text-primary">
                           Differs
                         </span>
                       )}
@@ -590,11 +590,11 @@ export function ProductCompareWorkspace({
                       >
                         <Badge
                           variant="outline"
-                          className="rounded-sm border-border bg-muted/40 text-xs font-medium text-foreground"
+                          className="rounded-sm border-border bg-muted/40 text-[13px] font-medium text-foreground"
                         >
                           {product.category}
                         </Badge>
-                        <div className="text-xs leading-relaxed text-muted-foreground">
+                        <div className="text-[14px] leading-[1.55] text-muted-foreground">
                           {product.target_customer_segments?.length
                             ? product.target_customer_segments.join(', ')
                             : 'Target segments unverified'}
@@ -608,7 +608,7 @@ export function ProductCompareWorkspace({
                   <tr className="bg-muted/50">
                     <td
                       colSpan={selectedProducts.length + 1}
-                      className="px-4 py-2 text-left text-[11px] font-mono font-semibold uppercase tracking-wider text-primary"
+                      className="px-4 py-2 text-left text-[13px] font-mono font-semibold uppercase tracking-wider text-primary"
                     >
                       02 · Pricing &amp; Billing
                     </td>
@@ -618,11 +618,11 @@ export function ProductCompareWorkspace({
                   <tr className="bg-muted/10">
                     <th
                       scope="row"
-                      className="p-4 text-left text-xs font-semibold text-foreground align-top sticky left-0 bg-surface z-10 border-r border-border"
+                      className="p-4 text-left text-[13px] font-semibold text-foreground align-top sticky left-0 bg-surface z-10 border-r border-border"
                     >
                       <span className="block">Pricing &amp; Billing Model</span>
                       {rowDiffs.pricing && (
-                        <span className="mt-1 inline-block rounded-sm border border-primary/25 bg-accent/50 px-1.5 py-0.5 text-[10px] font-mono font-medium uppercase text-primary">
+                        <span className="mt-1 inline-block rounded-sm border border-primary/25 bg-accent/50 px-1.5 py-0.5 text-[13px] font-mono font-medium uppercase text-primary">
                           Differs
                         </span>
                       )}
@@ -638,7 +638,7 @@ export function ProductCompareWorkspace({
                           <div className="font-mono font-semibold tabular-nums text-foreground">
                             {priceInfo.display}
                           </div>
-                          <div className="text-xs text-muted-foreground">
+                          <div className="text-[13px] text-muted-foreground">
                             {plans.length > 0
                               ? `${plans.length} plan tier(s)${
                                   currencies.length > 0 ? ` · ${currencies.join('/')}` : ''
@@ -648,7 +648,7 @@ export function ProductCompareWorkspace({
                           {priceInfo.isQuoteOnly && (
                             <Badge
                               variant="outline"
-                              className="rounded-sm text-[11px] font-medium text-amber-900 border-amber-700/35 bg-amber-50"
+                              className="rounded-sm text-[13px] font-medium text-amber-900 border-amber-700/35 bg-amber-50"
                             >
                               Quote required / rate unpublished
                             </Badge>
@@ -663,7 +663,7 @@ export function ProductCompareWorkspace({
                   <tr>
                     <th
                       scope="row"
-                      className="p-4 text-left text-[11px] font-mono font-semibold uppercase tracking-wide text-muted-foreground align-top sticky left-0 bg-surface z-10 border-r border-border"
+                      className="p-4 text-left text-[13px] font-mono font-semibold uppercase tracking-wide text-muted-foreground align-top sticky left-0 bg-surface z-10 border-r border-border"
                     >
                       Primary Capabilities
                     </th>
@@ -673,13 +673,13 @@ export function ProductCompareWorkspace({
                         className="p-4 align-top border-r border-border/60 last:border-r-0"
                       >
                         {product.primary_use_cases?.length ? (
-                          <ul className="list-disc list-inside space-y-1 text-xs leading-relaxed text-foreground">
+                          <ul className="list-disc list-inside space-y-1 text-[14px] leading-[1.55] text-foreground">
                             {product.primary_use_cases.map((cap) => (
                               <li key={cap}>{cap}</li>
                             ))}
                           </ul>
                         ) : (
-                          <span className="text-xs text-muted-foreground">Capabilities unavailable</span>
+                          <span className="text-[14px] text-muted-foreground">Capabilities unavailable</span>
                         )}
                       </td>
                     ))}
@@ -690,7 +690,7 @@ export function ProductCompareWorkspace({
                   <tr className="bg-muted/50">
                     <td
                       colSpan={selectedProducts.length + 1}
-                      className="px-4 py-2 text-left text-[11px] font-mono font-semibold uppercase tracking-wider text-primary"
+                      className="px-4 py-2 text-left text-[13px] font-mono font-semibold uppercase tracking-wider text-primary"
                     >
                       03 · Technical &amp; Access
                     </td>
@@ -700,11 +700,11 @@ export function ProductCompareWorkspace({
                   <tr className="bg-muted/10">
                     <th
                       scope="row"
-                      className="p-4 text-left text-xs font-semibold text-foreground align-top sticky left-0 bg-surface z-10 border-r border-border"
+                      className="p-4 text-left text-[13px] font-semibold text-foreground align-top sticky left-0 bg-surface z-10 border-r border-border"
                     >
                       <span className="block">API &amp; Trial Access</span>
                       {rowDiffs.access && (
-                        <span className="mt-1 inline-block rounded-sm border border-primary/25 bg-accent/50 px-1.5 py-0.5 text-[10px] font-mono font-medium uppercase text-primary">
+                        <span className="mt-1 inline-block rounded-sm border border-primary/25 bg-accent/50 px-1.5 py-0.5 text-[13px] font-mono font-medium uppercase text-primary">
                           Differs
                         </span>
                       )}
@@ -712,7 +712,7 @@ export function ProductCompareWorkspace({
                     {selectedProducts.map((product) => (
                       <td
                         key={product.slug}
-                        className="p-4 align-top space-y-1.5 text-xs border-r border-border/60 last:border-r-0"
+                        className="p-4 align-top space-y-1.5 text-[14px] leading-[1.5] border-r border-border/60 last:border-r-0"
                       >
                         <div>
                           <span className="text-muted-foreground">API: </span>
@@ -745,7 +745,7 @@ export function ProductCompareWorkspace({
                   <tr>
                     <th
                       scope="row"
-                      className="p-4 text-left text-[11px] font-mono font-semibold uppercase tracking-wide text-muted-foreground align-top sticky left-0 bg-surface z-10 border-r border-border"
+                      className="p-4 text-left text-[13px] font-mono font-semibold uppercase tracking-wide text-muted-foreground align-top sticky left-0 bg-surface z-10 border-r border-border"
                     >
                       Documented Integrations
                     </th>
@@ -757,11 +757,11 @@ export function ProductCompareWorkspace({
                           className="p-4 align-top border-r border-border/60 last:border-r-0"
                         >
                           {productInts.length === 0 ? (
-                            <span className="text-xs text-amber-900">
+                            <span className="text-[14px] text-amber-900">
                               No documented integrations listed (manual verification required)
                             </span>
                           ) : (
-                            <ul className="space-y-2 text-xs text-foreground">
+                            <ul className="space-y-2 text-[14px] leading-[1.5] text-foreground">
                               {productInts.map((item) => {
                                 const statusLabel = formatIntegrationStatusLabel(
                                   item.verification_status
@@ -777,14 +777,14 @@ export function ProductCompareWorkspace({
                                       </span>
                                       <Badge
                                         variant="outline"
-                                        className={`rounded-sm text-[10px] font-medium py-0 px-1.5 ${getIntegrationStatusBadgeClass(
+                                        className={`rounded-sm text-[13px] font-medium py-0 px-1.5 ${getIntegrationStatusBadgeClass(
                                           statusLabel
                                         )}`}
                                       >
                                         {statusLabel}
                                       </Badge>
                                     </div>
-                                    <div className="text-[11px] text-muted-foreground">
+                                    <div className="text-[13px] text-muted-foreground">
                                       {formatIntegrationMechanism(item.integration_type)}
                                       {item.trigger_model
                                         ? ` · ${formatTriggerModel(item.trigger_model)}`
@@ -805,7 +805,7 @@ export function ProductCompareWorkspace({
                   <tr className="bg-muted/50">
                     <td
                       colSpan={selectedProducts.length + 1}
-                      className="px-4 py-2 text-left text-[11px] font-mono font-semibold uppercase tracking-wider text-primary"
+                      className="px-4 py-2 text-left text-[13px] font-mono font-semibold uppercase tracking-wider text-primary"
                     >
                       04 · India Procurement
                     </td>
@@ -815,11 +815,11 @@ export function ProductCompareWorkspace({
                   <tr className="bg-muted/10">
                     <th
                       scope="row"
-                      className="p-4 text-left text-xs font-semibold text-foreground align-top sticky left-0 bg-surface z-10 border-r border-border"
+                      className="p-4 text-left text-[13px] font-semibold text-foreground align-top sticky left-0 bg-surface z-10 border-r border-border"
                     >
                       <span className="block">India Market Suitability</span>
                       {rowDiffs.india && (
-                        <span className="mt-1 inline-block rounded-sm border border-primary/25 bg-accent/50 px-1.5 py-0.5 text-[10px] font-mono font-medium uppercase text-primary">
+                        <span className="mt-1 inline-block rounded-sm border border-primary/25 bg-accent/50 px-1.5 py-0.5 text-[13px] font-mono font-medium uppercase text-primary">
                           Differs
                         </span>
                       )}
@@ -843,10 +843,10 @@ export function ProductCompareWorkspace({
                               label={indiaInfo.gstInvoices.label}
                             />
                           </div>
-                          <div className="text-[11px] leading-relaxed text-muted-foreground pt-0.5">
+                          <div className="text-[14px] leading-[1.5] text-muted-foreground pt-0.5">
                             Entity: {india?.legal_contracting_entity?.trim() || 'Not documented'}
                           </div>
-                          <div className="text-[11px] leading-relaxed text-muted-foreground">
+                          <div className="text-[14px] leading-[1.5] text-muted-foreground">
                             Residency: {india?.data_residency_options?.trim() || 'Not documented'}
                           </div>
                         </td>
@@ -859,7 +859,7 @@ export function ProductCompareWorkspace({
                   <tr className="bg-muted/50">
                     <td
                       colSpan={selectedProducts.length + 1}
-                      className="px-4 py-2 text-left text-[11px] font-mono font-semibold uppercase tracking-wider text-primary"
+                      className="px-4 py-2 text-left text-[13px] font-mono font-semibold uppercase tracking-wider text-primary"
                     >
                       05 · Verification &amp; Evidence
                     </td>
@@ -869,7 +869,7 @@ export function ProductCompareWorkspace({
                   <tr>
                     <th
                       scope="row"
-                      className="p-4 text-left text-xs font-semibold text-foreground align-top sticky left-0 bg-surface z-10 border-r border-border"
+                      className="p-4 text-left text-[13px] font-semibold text-foreground align-top sticky left-0 bg-surface z-10 border-r border-border"
                     >
                       Verification &amp; Gaps
                     </th>
@@ -880,7 +880,7 @@ export function ProductCompareWorkspace({
                       return (
                         <td
                           key={product.slug}
-                          className="p-4 align-top space-y-1.5 text-xs border-r border-border/60 last:border-r-0"
+                          className="p-4 align-top space-y-1.5 text-[14px] leading-[1.5] border-r border-border/60 last:border-r-0"
                         >
                           <div className="font-medium text-foreground">
                             {verification?.availability_badge ?? 'Published Record'}
@@ -912,7 +912,7 @@ export function ProductCompareWorkspace({
                 <tr className="bg-muted/15">
                   <th
                     scope="row"
-                    className="p-4 text-left text-[11px] font-mono font-semibold uppercase tracking-wide text-muted-foreground align-top sticky left-0 bg-muted/40 z-10 border-r border-border"
+                    className="p-4 text-left text-[13px] font-mono font-semibold uppercase tracking-wide text-muted-foreground align-top sticky left-0 bg-muted/40 z-10 border-r border-border"
                   >
                     Next Actions
                   </th>
@@ -926,14 +926,14 @@ export function ProductCompareWorkspace({
                           asChild
                           variant="outline"
                           size="sm"
-                          className="min-h-9 justify-between text-xs"
+                          className="min-h-9 justify-between text-[13px]"
                         >
                           <Link href={`/software/${product.slug}`}>
                             <span>Inspect profile</span>
                             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                           </Link>
                         </Button>
-                        <Button asChild size="sm" className="min-h-9 justify-between text-xs">
+                        <Button asChild size="sm" className="min-h-9 justify-between text-[13px]">
                           <Link href={`/stack-builder?product=${encodeURIComponent(product.slug)}`}>
                             <span>Use in Stack Builder</span>
                             <Wrench className="h-3.5 w-3.5" aria-hidden="true" />
@@ -971,7 +971,7 @@ export function ProductCompareWorkspace({
                     <div className="space-y-1 min-w-0">
                       <Badge
                         variant="outline"
-                        className="w-fit rounded-sm border-border bg-surface text-[11px] font-mono font-medium text-foreground"
+                        className="w-fit rounded-sm border-border bg-surface text-[13px] font-mono font-medium text-foreground"
                       >
                         {product.category}
                       </Badge>
@@ -983,14 +983,14 @@ export function ProductCompareWorkspace({
                           {product.name}
                         </Link>
                       </h3>
-                      <div className="text-xs text-muted-foreground">
+                      <div className="text-[13px] text-muted-foreground">
                         {vendor ? vendor.name : 'Vendor unlisted'}
                       </div>
                     </div>
                   </div>
-                  <div className="divide-y divide-border/70 text-xs">
+                  <div className="divide-y divide-border/70 text-[13px]">
                     <div className="p-4 space-y-1">
-                      <span className="font-mono text-[11px] font-semibold text-muted-foreground block uppercase">
+                      <span className="font-mono text-[13px] font-semibold text-muted-foreground block uppercase">
                         Starting Price
                       </span>
                       <span className="text-sm font-mono font-semibold tabular-nums text-foreground">
@@ -1000,7 +1000,7 @@ export function ProductCompareWorkspace({
                     </div>
 
                     <div className="p-4 space-y-1">
-                      <span className="font-mono text-[11px] font-semibold text-muted-foreground block uppercase">
+                      <span className="font-mono text-[13px] font-semibold text-muted-foreground block uppercase">
                         API &amp; Trial Access
                       </span>
                       <div className="text-foreground space-y-0.5">
@@ -1018,7 +1018,7 @@ export function ProductCompareWorkspace({
                     </div>
 
                     <div className="p-4 space-y-1">
-                      <span className="font-mono text-[11px] font-semibold text-muted-foreground block uppercase">
+                      <span className="font-mono text-[13px] font-semibold text-muted-foreground block uppercase">
                         Capabilities
                       </span>
                       {product.primary_use_cases?.length ? (
@@ -1033,7 +1033,7 @@ export function ProductCompareWorkspace({
                     </div>
 
                     <div className="p-4 space-y-1.5">
-                      <span className="font-mono text-[11px] font-semibold text-muted-foreground block uppercase">
+                      <span className="font-mono text-[13px] font-semibold text-muted-foreground block uppercase">
                         Documented Integrations ({productInts.length})
                       </span>
                       {productInts.length === 0 ? (
@@ -1059,7 +1059,7 @@ export function ProductCompareWorkspace({
                                 </span>
                                 <Badge
                                   variant="outline"
-                                  className={`rounded-sm text-[10px] font-medium py-0 px-1.5 ${getIntegrationStatusBadgeClass(
+                                  className={`rounded-sm text-[13px] font-medium py-0 px-1.5 ${getIntegrationStatusBadgeClass(
                                     statusLabel
                                   )}`}
                                 >
@@ -1073,7 +1073,7 @@ export function ProductCompareWorkspace({
                     </div>
 
                     <div className="p-4 space-y-2">
-                      <span className="font-mono text-[11px] font-semibold text-muted-foreground block uppercase">
+                      <span className="font-mono text-[13px] font-semibold text-muted-foreground block uppercase">
                         India Suitability
                       </span>
                       <div className="flex flex-wrap gap-1.5">
@@ -1112,10 +1112,10 @@ export function ProductCompareWorkspace({
                     )}
 
                     <div className="p-4 flex flex-wrap gap-2 bg-muted/15">
-                      <Button asChild variant="outline" size="sm" className="flex-1 min-h-9 text-xs">
+                      <Button asChild variant="outline" size="sm" className="flex-1 min-h-9 text-[13px]">
                         <Link href={`/software/${product.slug}`}>Inspect Profile</Link>
                       </Button>
-                      <Button asChild size="sm" className="flex-1 min-h-9 text-xs">
+                      <Button asChild size="sm" className="flex-1 min-h-9 text-[13px]">
                         <Link href={`/stack-builder?product=${encodeURIComponent(product.slug)}`}>
                           Stack Builder
                         </Link>

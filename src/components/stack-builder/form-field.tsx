@@ -37,7 +37,7 @@ export function FormField({
     <div className={cn('space-y-1.5', className)}>
       <label
         htmlFor={id}
-        className="block text-sm font-medium leading-tight text-foreground"
+        className="block text-base font-medium leading-[1.4] text-foreground"
       >
         {label}
         {required && (
@@ -51,13 +51,13 @@ export function FormField({
         <p
           id={`${id}-error`}
           role="alert"
-          className="text-xs font-medium text-destructive"
+          className="text-[13px] font-medium leading-[1.4] text-destructive"
         >
           {error}
         </p>
       )}
       {hint && (
-        <p id={`${id}-hint`} className="text-xs text-muted-foreground">
+        <p id={`${id}-hint`} className="text-[13px] leading-[1.4] text-muted-foreground">
           {hint}
         </p>
       )}
@@ -72,7 +72,7 @@ export const NativeSelect = React.forwardRef<
   <select
     ref={ref}
     className={cn(
-      'flex h-9 w-full rounded-md border border-input bg-surface px-3 py-1 text-sm text-foreground shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50',
+      'flex h-10 w-full rounded-md border border-input bg-surface px-3 py-1.5 text-base leading-[1.4] text-foreground shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50',
       className
     )}
     {...props}
@@ -89,7 +89,7 @@ export const NativeTextarea = React.forwardRef<
   <textarea
     ref={ref}
     className={cn(
-      'flex min-h-[72px] w-full rounded-md border border-input bg-surface px-3 py-2 text-sm text-foreground shadow-sm transition-colors placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50',
+      'flex min-h-[84px] w-full rounded-md border border-input bg-surface px-3 py-2 text-base leading-[1.55] text-foreground shadow-sm transition-colors placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50',
       className
     )}
     {...props}
