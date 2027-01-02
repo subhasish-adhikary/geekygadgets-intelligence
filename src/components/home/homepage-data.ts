@@ -87,10 +87,27 @@ export interface HomepageCatalogueUpdateSummary {
   totalPublishedTools: number;
   latestBatchAddedCount: number;
   updatedAt: string | null;
+  formattedUpdatedAt: string | null;
   reportingPeriod: string | null;
   headlineLabel: string;
   summary: string | null;
   historyCount: number;
+}
+
+function formatIsoDateLong(isoDate: string): string {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(isoDate.trim());
+  if (!match) return isoDate;
+  const year = Number(match[1]);
+  const month = Number(match[2]);
+  const day = Number(match[3]);
+  const date = new Date(Date.UTC(year, month - 1, day));
+  if (Number.isNaN(date.getTime())) return isoDate;
+  return new Intl.DateTimeFormat('en-GB', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  }).format(date);
 }
 
 const JOB_LABEL_BY_CATEGORY: Record<
@@ -452,8 +469,9 @@ export function buildCatalogueUpdateSummary(
       totalPublishedTools: published.length,
       latestBatchAddedCount: 0,
       updatedAt: null,
+      formattedUpdatedAt: null,
       reportingPeriod: null,
-      headlineLabel: 'Tools in latest confirmed batch',
+      headlineLabel: 'tools available',
       summary: null,
       historyCount: 0,
     };
@@ -472,6 +490,7 @@ export function buildCatalogueUpdateSummary(
     totalPublishedTools: published.length,
     latestBatchAddedCount: countedSlugs.size,
     updatedAt: latest.updatedAt,
+    formattedUpdatedAt: formatIsoDateLong(latest.updatedAt),
     reportingPeriod: latest.reportingPeriod,
     headlineLabel: latest.headlineLabel,
     summary: latest.summary ?? null,
