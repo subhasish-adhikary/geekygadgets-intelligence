@@ -39,7 +39,6 @@ describe('Homepage Redesign (/)', () => {
       'Buying from India? Check real pricing and billing facts',
       'Check fit, overlap, and budget before you subscribe',
       'Compare two to four tools on the same criteria',
-      'See how the pieces connect before you wire production tools',
       'How we check every fact',
       'Start with the job, then verify the tool',
     ]);
@@ -97,9 +96,9 @@ describe('Homepage Redesign (/)', () => {
     expect(screen.getByRole('link', { name: /^Compare tools$/i }).getAttribute('href')).toBe(
       '/compare'
     );
-    expect(screen.getByRole('link', { name: /Read blueprint/i }).getAttribute('href')).toBe(
-      '/workflows/lead-capture-to-crm-to-sales-followup'
-    );
+    expect(screen.queryByRole('link', { name: /Read blueprint/i })).toBeNull();
+    expect(screen.queryByRole('link', { name: /Browse workflows index/i })).toBeNull();
+    expect(screen.queryByRole('link', { name: /workflows page/i })).toBeNull();
     expect(
       screen.getByRole('link', { name: /Corrections & removal process/i }).getAttribute('href')
     ).toBe('/corrections');
