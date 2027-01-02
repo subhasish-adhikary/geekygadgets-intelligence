@@ -130,8 +130,8 @@ export function ProductProfileHero({ product, vendor, isDemoMode = false }: Prod
         </Button>
       </div>
 
-      {/* Main Hero Card */}
-      <div className="rounded-xl border border-border bg-card p-6 shadow-sm sm:p-8 space-y-6">
+      {/* Main Editorial Hero Panel */}
+      <div className="border border-border bg-surface p-6 sm:p-8 space-y-6 border-t-2 border-t-primary">
         {/* Top Meta Row: Category & Vendor */}
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2 text-xs">

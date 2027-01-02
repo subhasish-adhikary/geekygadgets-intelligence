@@ -125,7 +125,7 @@ export default async function ProductProfilePage({
           category={product.category}
           catalogMode={isDemoMode ? 'prototype_demo' : 'published'}
         />
-        <article className="space-y-8">
+        <article className="space-y-10">
           <CatalogueStatusBanner isDemoMode={isDemoMode} context="profile" />
 
           <ProductProfileHero product={product} vendor={vendor} isDemoMode={isDemoMode} />
@@ -133,7 +133,7 @@ export default async function ProductProfilePage({
           {/* Section Jump Navigation */}
           <nav
             aria-label="Profile sections"
-            className="rounded-lg border border-border bg-surface px-4 py-2.5 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs"
+            className="border-y border-border bg-surface px-4 py-2.5 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs"
           >
             <span className="font-mono uppercase tracking-wider text-muted-foreground">
               Jump to:
@@ -142,7 +142,7 @@ export default async function ProductProfilePage({
               <a
                 key={sec.href}
                 href={sec.href}
-                className="font-medium text-foreground hover:text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm py-0.5"
+                className="inline-flex min-h-7 items-center font-medium text-foreground hover:text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
               >
                 {sec.label}
               </a>

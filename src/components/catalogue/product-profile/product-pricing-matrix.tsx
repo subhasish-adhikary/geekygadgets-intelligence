@@ -1,6 +1,5 @@
 import * as React from 'react';
 import { Clock, Users } from 'lucide-react';
-import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import type { PublicPricingPlan } from '@/types/catalogue';
 import { formatCurrency } from '@/lib/catalogue/pricing';
@@ -18,10 +17,13 @@ export function ProductPricingMatrix({ plans }: ProductPricingMatrixProps) {
   if (!plans || plans.length === 0) {
     return (
       <section aria-labelledby="pricing-plans-heading" className="space-y-4">
-        <h2 id="pricing-plans-heading" className="text-xl font-bold tracking-tight text-foreground">
+        <h2
+          id="pricing-plans-heading"
+          className="text-xl font-bold tracking-tight text-foreground"
+        >
           Pricing Plans
         </h2>
-        <div className="rounded-lg border border-border bg-card p-6 text-center text-sm text-muted-foreground">
+        <div className="border border-border bg-surface p-8 text-center text-sm text-muted-foreground">
           No published pricing plans are currently available for this product.
         </div>
       </section>
@@ -34,10 +36,13 @@ export function ProductPricingMatrix({ plans }: ProductPricingMatrixProps) {
   ).length;
 
   return (
-    <section aria-labelledby="pricing-plans-heading" className="space-y-4">
-      <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2">
+    <section aria-labelledby="pricing-plans-heading" className="space-y-5">
+      <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3">
         <div className="space-y-1">
-          <h2 id="pricing-plans-heading" className="text-xl font-bold tracking-tight text-foreground">
+          <h2
+            id="pricing-plans-heading"
+            className="text-xl font-bold tracking-tight text-foreground"
+          >
             Pricing Plans
           </h2>
           <p className="text-sm text-muted-foreground">
@@ -46,14 +51,17 @@ export function ProductPricingMatrix({ plans }: ProductPricingMatrixProps) {
         </div>
         <div className="flex flex-wrap items-center gap-2 text-xs">
           {documentedCurrencies.length > 0 && (
-            <Badge variant="outline" className="font-mono text-[11px]">
+            <Badge
+              variant="outline"
+              className="rounded-sm border-border bg-surface font-mono text-[11px] font-medium text-foreground"
+            >
               Currency: {documentedCurrencies.join(', ')}
             </Badge>
           )}
           {quoteOnlyCount > 0 && (
             <Badge
               variant="outline"
-              className="text-[11px] border-amber-500/40 bg-amber-50/60 text-amber-800"
+              className="rounded-sm border-amber-700/35 bg-amber-50 text-[11px] font-medium text-amber-900"
             >
               {quoteOnlyCount} quote-based tier{quoteOnlyCount === 1 ? '' : 's'}
             </Badge>
@@ -61,7 +69,7 @@ export function ProductPricingMatrix({ plans }: ProductPricingMatrixProps) {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border-t border-l border-border bg-surface">
         {plans.map((plan, idx) => {
           const isNumeric = typeof plan.listed_price === 'number' && plan.listed_price !== null;
           const isFree = isNumeric && plan.listed_price === 0;
@@ -82,17 +90,20 @@ export function ProductPricingMatrix({ plans }: ProductPricingMatrixProps) {
           const pricingStatusLabel = formatPricingStatusLabel(plan.pricing_status);
 
           return (
-            <Card
+            <article
               key={`${plan.plan_name}-${idx}`}
-              className="flex flex-col justify-between border-border bg-card shadow-sm"
+              className="flex flex-col justify-between border-r border-b border-border bg-surface"
             >
-              <CardHeader className="space-y-3 pb-4">
+              <div className="space-y-3 p-5 sm:p-6">
                 <div className="flex items-start justify-between gap-2">
-                  <CardTitle className="text-lg font-semibold text-foreground">
+                  <h3 className="text-base font-semibold tracking-tight text-foreground">
                     {plan.plan_name}
-                  </CardTitle>
+                  </h3>
                   {pricingStatusLabel && (isNumeric || !isQuoteTier) && (
-                    <Badge variant="outline" className="text-[11px] font-normal shrink-0 text-muted-foreground">
+                    <Badge
+                      variant="outline"
+                      className="rounded-sm border-border bg-muted/40 text-[11px] font-medium shrink-0 text-muted-foreground"
+                    >
                       {pricingStatusLabel}
                     </Badge>
                   )}
@@ -101,17 +112,17 @@ export function ProductPricingMatrix({ plans }: ProductPricingMatrixProps) {
                 {/* Price Display */}
                 <div className="pt-1 tabular-nums">
                   {isFree ? (
-                    <span className="text-2xl font-bold text-foreground">Free</span>
+                    <span className="font-mono text-2xl font-bold text-foreground">Free</span>
                   ) : isPaid ? (
-                    <div className="flex flex-wrap items-baseline gap-1">
+                    <div className="flex flex-wrap items-baseline gap-1.5">
                       {hasCurrency ? (
-                        <span className="text-2xl font-bold text-foreground">
+                        <span className="font-mono text-2xl font-bold text-foreground">
                           {formatCurrency(plan.currency)}
                           {plan.listed_price!.toLocaleString('en-US')}
                         </span>
                       ) : (
-                        <span className="flex flex-wrap items-baseline gap-1">
-                          <span className="text-2xl font-bold text-foreground">
+                        <span className="flex flex-wrap items-baseline gap-1.5">
+                          <span className="font-mono text-2xl font-bold text-foreground">
                             {plan.listed_price!.toLocaleString('en-US')}
                           </span>
                           <span className="text-xs font-normal text-muted-foreground">
@@ -135,18 +146,18 @@ export function ProductPricingMatrix({ plans }: ProductPricingMatrixProps) {
                     </span>
                   )}
                 </div>
-              </CardHeader>
+              </div>
 
-              <CardContent className="space-y-3 text-xs pt-0">
+              <div className="space-y-2.5 border-t border-border/70 bg-muted/20 p-5 sm:px-6 text-xs">
                 {/* Contract Commitment */}
                 {plan.annual_commitment === true && (
-                  <div className="flex items-center gap-1.5 text-muted-foreground">
+                  <div className="flex items-center gap-2 text-muted-foreground">
                     <Clock className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                     <span>Annual commitment required</span>
                   </div>
                 )}
                 {plan.annual_commitment === false && (
-                  <div className="flex items-center gap-1.5 text-muted-foreground">
+                  <div className="flex items-center gap-2 text-muted-foreground">
                     <Clock className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                     <span>No annual commitment</span>
                   </div>
@@ -154,7 +165,7 @@ export function ProductPricingMatrix({ plans }: ProductPricingMatrixProps) {
 
                 {/* Minimum Seats */}
                 {typeof plan.minimum_seats === 'number' && plan.minimum_seats !== null && (
-                  <div className="flex items-center gap-1.5 text-muted-foreground">
+                  <div className="flex items-center gap-2 text-muted-foreground">
                     <Users className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                     <span>
                       Minimum {plan.minimum_seats} {plan.minimum_seats === 1 ? 'seat' : 'seats'}
@@ -164,7 +175,7 @@ export function ProductPricingMatrix({ plans }: ProductPricingMatrixProps) {
 
                 {/* Usage Limits */}
                 {plan.usage_limits?.trim() && (
-                  <div className="pt-1 border-t border-border/50 text-muted-foreground">
+                  <div className="pt-1.5 border-t border-border/60 leading-relaxed text-muted-foreground">
                     <span className="font-medium text-foreground">Usage limits: </span>
                     <span>{plan.usage_limits}</span>
                   </div>
@@ -172,13 +183,22 @@ export function ProductPricingMatrix({ plans }: ProductPricingMatrixProps) {
 
                 {/* Tax Treatment */}
                 {plan.tax_treatment?.trim() && (
-                  <div className="text-[11px] text-muted-foreground">
+                  <div className="text-[11px] leading-relaxed text-muted-foreground">
                     <span className="font-medium text-foreground">Tax treatment: </span>
                     <span>{plan.tax_treatment}</span>
                   </div>
                 )}
-              </CardContent>
-            </Card>
+
+                {plan.annual_commitment === null &&
+                  plan.minimum_seats === null &&
+                  !plan.usage_limits?.trim() &&
+                  !plan.tax_treatment?.trim() && (
+                    <p className="text-muted-foreground">
+                      Additional tier terms not documented.
+                    </p>
+                  )}
+              </div>
+            </article>
           );
         })}
       </div>
