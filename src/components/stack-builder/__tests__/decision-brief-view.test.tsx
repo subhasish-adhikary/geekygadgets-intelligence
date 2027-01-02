@@ -143,5 +143,6 @@ describe('DecisionBriefView & Export Decision Brief UX', () => {
     expect(briefQueries.getByText('Freshsales')).toBeDefined();
     expect(briefQueries.getByText(/75\/100/)).toBeDefined();
     expect(briefQueries.getByText(/2 of 5 dimensions scored/)).toBeDefined();
+    expect(briefQueries.getAllByText(/Cost Impact:/i).length).toBeGreaterThanOrEqual(1);
   });
 });

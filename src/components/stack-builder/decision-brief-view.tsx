@@ -215,6 +215,10 @@ export function DecisionBriefView({ result, onClose }: DecisionBriefViewProps) {
                     <strong className="text-foreground">Pricing:</strong> {rec.pricingSummary}
                   </div>
                   <div>
+                    <strong className="text-foreground">Cost Impact:</strong>{' '}
+                    {rec.costImpact.monthlyLabel} / {rec.costImpact.annualLabel}
+                  </div>
+                  <div className="sm:col-span-2">
                     <strong className="text-foreground">Integration:</strong>{' '}
                     {rec.integrationSummary}
                   </div>
@@ -251,7 +255,9 @@ export function DecisionBriefView({ result, onClose }: DecisionBriefViewProps) {
                   <p className="text-muted-foreground">{alt.rationale}</p>
                   <p className="text-muted-foreground">
                     <strong className="text-foreground">Cost:</strong> {alt.costImplication}{' '}
-                    • <strong className="text-foreground">Preferable when:</strong>{' '}
+                    • <strong className="text-foreground">Delta:</strong>{' '}
+                    {alt.costDelta.monthlyLabel} / {alt.costDelta.annualLabel} •{' '}
+                    <strong className="text-foreground">Preferable when:</strong>{' '}
                     {alt.preferableWhen.join('; ')}
                   </p>
                 </li>

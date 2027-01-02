@@ -231,3 +231,13 @@ Under the PR #109 Zapier pricing split (`4b40da856e2e5064d7ec84e25d466ab674ce3d8
 - **Decision:** Literal Zapier task-volume and user-limit figures (**`750` tasks/month** on Professional, **`2,000` tasks/month** and **`25` users** on Team) remain **research-only** in `data/research/batch-5/fact_evidence.json` excerpts under the current public simplification and are **not** published verbatim in public `src/data/catalogue/pricing_plans.json` `usage_limits`.
 - **Rationale:** Keeps each public cadence record focused on its own billing price, interval, and annual commitment without mixing dual-cadence prose or expanding scope inside a targeted pricing-split fix.
 - **Scope & Boundaries:** Does **not** modify `D-024`, remove or alter research evidence, expose internal research records to public bundles, or imply new legal clearance. Re-exposing literal tier limits in public `usage_limits` may be reconsidered during future commercial decision-quality work if buyer testing indicates a concrete need.
+
+---
+
+## D-027: Stack Builder Commercial Decision Quality (Structured Cost Impact & Alternative Comparison)
+**Date:** 2 January 2027 | **Status:** Implemented, awaiting review
+
+To improve commercial clarity for founders and procurement stakeholders without adding a second recommendation engine or inferring missing pricing:
+- **Human-Readable Pricing Summaries (`src/lib/stack-builder/roadmap-generator.ts`):** `summarizeNodePricing` formats annual commitment status (`annual commitment`, `no annual commitment`, `commitment unspecified`) and comparable monthly impact (`monthly impact: +X USD/mo`) cleanly while preserving recurring-only scope notes.
+- **Structured Monthly & Annualized Deltas in Decision Brief (`src/lib/stack-builder/decision-brief.ts`, `src/components/stack-builder/decision-brief-view.tsx`):** Exposes `costImpact` on each recommendation and `costDelta` on each alternative (showing signed monthly and `× 12` annualized figures strictly when `comparable === true && monthly_delta !== null`, and `Not directly comparable` / `Not quantified` otherwise) in both HTML and Markdown outputs.
+- **Boundaries Unchanged:** Reuses `pricing-engine.ts` and `ClientSafeAuditSuccessResponse`, never mixes incompatible billing intervals, never infers unknown prices or usage limits, and preserves all `vendor_claimed` vs `independently_verified` distinctions.
