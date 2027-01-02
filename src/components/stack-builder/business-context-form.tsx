@@ -34,14 +34,14 @@ export function BusinessContextForm({
   };
 
   return (
-    <Card className="border-border bg-surface">
-      <CardHeader className="pb-4">
-        <CardTitle className="text-lg">1. Business Context</CardTitle>
+    <Card className="rounded-none border-border bg-surface shadow-none">
+      <CardHeader className="border-b border-border bg-muted/20 pb-4">
+        <CardTitle className="text-lg tracking-tight">1. Business Context</CardTitle>
         <CardDescription>
           Describe your company operating profile. Missing optional fields remain unset and are never guessed.
         </CardDescription>
       </CardHeader>
-      <CardContent>
+      <CardContent className="pt-5">
         <fieldset className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 border-0 p-0 m-0">
           <legend className="sr-only">Company and Go-To-Market Context</legend>
 

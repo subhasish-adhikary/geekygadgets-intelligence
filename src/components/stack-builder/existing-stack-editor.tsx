@@ -53,10 +53,10 @@ export function ExistingStackEditor({
   };
 
   return (
-    <Card className="border-border bg-surface">
-      <CardHeader className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-4">
+    <Card className="rounded-none border-border bg-surface shadow-none">
+      <CardHeader className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-border bg-muted/20 pb-4">
         <div className="space-y-1">
-          <CardTitle className="text-lg">3. Existing GTM Stack (Optional)</CardTitle>
+          <CardTitle className="text-lg tracking-tight">Existing GTM Stack (Optional)</CardTitle>
           <CardDescription>
             List current tools to detect capability coverage, overlaps, duplicate entries, and spend baseline.
             {publishedProducts.length === 0
@@ -64,12 +64,12 @@ export function ExistingStackEditor({
               : ''}
           </CardDescription>
         </div>
-        <Button type="button" variant="outline" size="sm" onClick={handleAddTool}>
+        <Button type="button" variant="outline" size="sm" className="min-h-9" onClick={handleAddTool}>
           <Plus className="h-4 w-4" aria-hidden="true" />
           Add existing tool
         </Button>
       </CardHeader>
-      <CardContent className="space-y-4">
+      <CardContent className="space-y-4 pt-5">
         {items.length === 0 ? (
           <div className="rounded-lg border border-dashed border-border bg-background/50 p-6 text-center text-sm text-muted-foreground">
             No existing tools added. Add tools above to audit current spend and integration overlaps, or leave empty to audit greenfield requirements.

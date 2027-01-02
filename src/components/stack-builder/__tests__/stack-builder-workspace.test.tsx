@@ -4,17 +4,11 @@ import * as React from 'react';
 import { POST as auditRoutePost } from '@/app/api/stack-builder/audit/route';
 import { StackBuilderWorkspace } from '../stack-builder-workspace';
 
-function fillRequiredInputs() {
+function fillBusinessContextStep() {
   const ctxFieldset = screen.getByRole('group', {
     name: /Company and Go-To-Market Context/i,
   });
-  const budgetFieldset = screen.getByRole('group', {
-    name: /Budget and Commercial Constraints/i,
-  });
-
-  // Fill budget and context fields before selecting GTM motion so label queries don't scan generated preset cards repeatedly
   const ctxQueries = within(ctxFieldset);
-  const budgetQueries = within(budgetFieldset);
 
   fireEvent.change(ctxQueries.getByLabelText(/Business Model/i), {
     target: { value: 'b2b_saas' },
@@ -34,6 +28,23 @@ function fillRequiredInputs() {
   fireEvent.change(ctxQueries.getByLabelText(/Primary Target Geography/i), {
     target: { value: 'hybrid_india_global' },
   });
+  fireEvent.change(ctxQueries.getByLabelText(/Primary GTM Motion/i), {
+    target: { value: 'outbound' },
+  });
+}
+
+function advanceToStep2() {
+  fireEvent.click(
+    screen.getByRole('button', { name: /Continue to Requirements & Stack/i })
+  );
+}
+
+function fillBudgetStep() {
+  const budgetFieldset = screen.getByRole('group', {
+    name: /Budget and Commercial Constraints/i,
+  });
+  const budgetQueries = within(budgetFieldset);
+
   fireEvent.change(budgetQueries.getByLabelText(/Max Recurring Monthly Budget/i), {
     target: { value: '1000' },
   });
@@ -52,9 +63,12 @@ function fillRequiredInputs() {
   fireEvent.change(budgetQueries.getByLabelText(/Budget Flexibility/i), {
     target: { value: 'strict' },
   });
-  fireEvent.change(ctxQueries.getByLabelText(/Primary GTM Motion/i), {
-    target: { value: 'outbound' },
-  });
+}
+
+function fillRequiredInputs() {
+  fillBusinessContextStep();
+  advanceToStep2();
+  fillBudgetStep();
 }
 
 function getSubmitButton(container: HTMLElement): HTMLButtonElement {
@@ -70,9 +84,47 @@ describe('Phase 4.5 WP2B Unit 5: StackBuilderWorkspace Client/API Integration', 
     vi.restoreAllMocks();
   });
 
-  it('validates incomplete inputs client-side without invoking the API', () => {
+  it('enforces 3-step per-step validation without invoking the API prematurely and keeps Step 3 disabled until audit runs', () => {
+    const fetchSpy = vi.spyOn(globalThis, 'fetch');
+    render(<StackBuilderWorkspace publishedProducts={[]} />);
+
+    const step3Btn = screen.getByRole('button', {
+      name: /Recommendations and Decision Brief/i,
+    }) as HTMLButtonElement;
+    expect(step3Btn.disabled).toBe(true);
+
+    // Attempt to advance from Step 1 with empty context -> stays on Step 1 with inline alert
+    advanceToStep2();
+    expect(fetchSpy).not.toHaveBeenCalled();
+    expect(
+      screen.getByText(/Please complete the required Business Context fields before continuing\./i)
+    ).toBeDefined();
+    expect(
+      screen.getByRole('group', { name: /Company and Go-To-Market Context/i })
+    ).toBeDefined();
+
+    // Complete Step 1 and advance -> moves to Step 2 with zero API call
+    fillBusinessContextStep();
+    advanceToStep2();
+    expect(fetchSpy).not.toHaveBeenCalled();
+    expect(
+      screen.getByRole('group', { name: /Budget and Commercial Constraints/i })
+    ).toBeDefined();
+
+    // Back preserves Step 1 inputs
+    fireEvent.click(screen.getByRole('button', { name: /^Back$/i }));
+    expect((document.getElementById('ctx-industry') as HTMLInputElement).value).toBe(
+      'Fintech SaaS'
+    );
+  });
+
+  it('validates incomplete Step 2 inputs client-side without invoking the API', () => {
     const fetchSpy = vi.spyOn(globalThis, 'fetch');
     const { container } = render(<StackBuilderWorkspace publishedProducts={[]} />);
+
+    fillBusinessContextStep();
+    advanceToStep2();
+    expect(fetchSpy).not.toHaveBeenCalled();
 
     const submitBtn = container.querySelector('button[type="submit"]') as HTMLButtonElement;
     expect(submitBtn.textContent).toMatch(/Run Stack Audit/i);
@@ -83,7 +135,7 @@ describe('Phase 4.5 WP2B Unit 5: StackBuilderWorkspace Client/API Integration', 
     ).toBeDefined();
   });
 
-  it('generates context presets, submits to real POST /api/stack-builder/audit handler, prevents duplicate submits, and resets cleanly', async () => {
+  it('generates context presets, submits to real POST /api/stack-builder/audit handler, advances to Step 3, marks stale on revisit edits, and resets cleanly', async () => {
     let seenRequestBody: Record<string, unknown> | null = null;
 
     vi.spyOn(globalThis, 'fetch').mockImplementation(async (_url, init) => {
@@ -132,18 +184,25 @@ describe('Phase 4.5 WP2B Unit 5: StackBuilderWorkspace Client/API Integration', 
     // Rendered results must never expose server-only tokens
     expect(container.textContent).not.toContain('evidence_references');
 
-    // Modifying context marks prior output stale until re-run
+    // Revisit Step 1 from Step 3 and modify context -> returning to Step 3 shows stale warning
+    fireEvent.click(screen.getByRole('button', { name: /Edit Business Context/i }));
     fireEvent.change(document.getElementById('ctx-industry')!, {
       target: { value: 'B2B AI SaaS' },
     });
+    fireEvent.click(
+      screen.getByRole('button', { name: /Recommendations and Decision Brief/i })
+    );
     expect(screen.getByText(/Your inputs changed after this audit ran/i)).toBeDefined();
 
-    // Reset clears inputs and results
+    // Reset clears inputs and results and returns to Step 1
     const resetBtn = Array.from(container.querySelectorAll('button[type="button"]')).find((b) =>
       /Reset form/i.test(b.textContent ?? '')
     ) as HTMLButtonElement;
     fireEvent.click(resetBtn);
     expect(document.getElementById('audit-results-heading')).toBeNull();
+    expect(
+      screen.getByRole('group', { name: /Company and Go-To-Market Context/i })
+    ).toBeDefined();
   }, 15000); // Full workspace UI + unmocked POST route handler + 4-stage engine integration
 
   it('prevents duplicate submissions while in flight and handles sanitized server 500 errors safely', async () => {
