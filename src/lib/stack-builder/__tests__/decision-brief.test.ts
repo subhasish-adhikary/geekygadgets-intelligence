@@ -291,4 +291,87 @@ describe('Stack Builder Decision Brief', () => {
       'Commitment terms not evaluated (no priced tools or plans quantified)'
     );
   });
+
+  it('surfaces comparable monthly and annualized costImpact and alternative costDelta without fabricating uncomparable deltas', () => {
+    const response = makeBaseAuditResponse();
+    const baseNode = response.roadmap.ordered_actions[0]!;
+    baseNode.action_item.estimated_cost_impact = {
+      monthly_delta: 25,
+      currency: 'USD',
+      comparable: true,
+      unpriced_items: false,
+    };
+
+    response.roadmap.alternatives = [
+      {
+        id: 'alt-comparable',
+        replaces_or_modifies_action_id: baseNode.action_item.id,
+        alternative_kind: 'candidate_product',
+        viability: 'viable_alternative',
+        proposed_action: {
+          ...baseNode.action_item,
+          id: 'act-alt-1',
+          recommended_product_slug: 'pipedrive',
+          recommended_plan_name: 'Essential',
+          estimated_cost_impact: {
+            monthly_delta: 14,
+            currency: 'USD',
+            comparable: true,
+            unpriced_items: false,
+          },
+        },
+        cost_implication: 'Saves USD 11/mo compared to primary.',
+        integration_implication: 'Native integration supported.',
+        trade_offs: ['Lower suitability score'],
+        preferable_when: ['Lower recurring cost is prioritized.'],
+        evidence: ['catalogue:published:pipedrive'],
+      },
+      {
+        id: 'alt-uncomparable',
+        replaces_or_modifies_action_id: baseNode.action_item.id,
+        alternative_kind: 'plan_tier',
+        viability: 'requires_verification',
+        proposed_action: {
+          ...baseNode.action_item,
+          id: 'act-alt-2',
+          recommended_product_slug: 'hubspot-crm',
+          recommended_plan_name: 'Enterprise',
+          estimated_cost_impact: {
+            monthly_delta: null,
+            currency: 'USD',
+            comparable: false,
+            unpriced_items: true,
+          },
+        },
+        cost_implication: 'Quote required.',
+        integration_implication: 'Requires verification.',
+        trade_offs: ['Pricing unverified'],
+        preferable_when: ['Enterprise governance is required.'],
+        evidence: ['catalogue:published:hubspot-crm'],
+      },
+    ];
+
+    const brief = buildDecisionBrief(response);
+    const md = formatDecisionBriefMarkdown(brief);
+
+    expect(brief.recommendations[0]!.costImpact).toEqual({
+      monthlyLabel: '+USD 25/mo',
+      annualLabel: '+USD 300/yr (annualized)',
+      comparable: true,
+    });
+    expect(brief.alternatives[0]!.costDelta).toEqual({
+      monthlyLabel: '+USD 14/mo',
+      annualLabel: '+USD 168/yr (annualized)',
+      comparable: true,
+    });
+    expect(brief.alternatives[1]!.costDelta).toEqual({
+      monthlyLabel: 'Not directly comparable',
+      annualLabel: 'Not directly comparable',
+      comparable: false,
+    });
+
+    expect(md).toContain('**Cost Impact:** +USD 25/mo / +USD 300/yr (annualized)');
+    expect(md).toContain('Delta: +USD 14/mo / +USD 168/yr (annualized)');
+    expect(md).toContain('Delta: Not directly comparable / Not directly comparable');
+  });
 });

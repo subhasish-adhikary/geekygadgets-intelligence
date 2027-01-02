@@ -3,7 +3,13 @@ import type {
   ClientSafeCapabilityCoverageItem,
   ClientSafeRoadmapActionNode,
 } from './audit-response';
-import type { CostBucket } from '@/types/stack-builder';
+import type { CostBucket, CostImpactDelta } from '@/types/stack-builder';
+
+export interface DecisionBriefCostDeltaDisplay {
+  monthlyLabel: string;
+  annualLabel: string;
+  comparable: boolean;
+}
 
 export interface DecisionBriefMoneyDisplay {
   monthlyLabel: string;
@@ -27,6 +33,7 @@ export interface DecisionBriefRecommendationItem {
   existingToolProvenance: string | null;
   rationale: string;
   pricingSummary: string;
+  costImpact: DecisionBriefCostDeltaDisplay;
   integrationSummary: string;
   affectedCapabilities: string[];
   risksAndDependencies: string[];
@@ -45,6 +52,7 @@ export interface DecisionBriefAlternativeItem {
   planName: string | null;
   rationale: string;
   costImplication: string;
+  costDelta: DecisionBriefCostDeltaDisplay;
   preferableWhen: string[];
 }
 
@@ -166,6 +174,37 @@ function formatMoney(amount: number, currency: string, suffix: string): string {
   })}${suffix}`;
 }
 
+function formatSignedMoney(amount: number, currency: string, suffix: string): string {
+  const prefix = amount > 0 ? '+' : amount < 0 ? '-' : '';
+  return `${prefix}${currency} ${Math.abs(amount).toLocaleString('en-US', {
+    maximumFractionDigits: 2,
+  })}${suffix}`;
+}
+
+function buildCostDeltaDisplay(
+  delta: CostImpactDelta | null | undefined
+): DecisionBriefCostDeltaDisplay {
+  if (!delta) {
+    return {
+      monthlyLabel: 'Not quantified',
+      annualLabel: 'Not quantified',
+      comparable: false,
+    };
+  }
+  if (!delta.comparable || delta.monthly_delta === null) {
+    return {
+      monthlyLabel: 'Not directly comparable',
+      annualLabel: 'Not directly comparable',
+      comparable: false,
+    };
+  }
+  return {
+    monthlyLabel: formatSignedMoney(delta.monthly_delta, delta.currency, '/mo'),
+    annualLabel: `${formatSignedMoney(delta.monthly_delta * 12, delta.currency, '/yr')} (annualized)`,
+    comparable: true,
+  };
+}
+
 function buildMoneyDisplay(bucket: CostBucket): DecisionBriefMoneyDisplay {
   if (bucket.amount === null || !bucket.currency) {
     return {
@@ -207,6 +246,7 @@ function mapRoadmapNode(node: ClientSafeRoadmapActionNode): DecisionBriefRecomme
     existingToolProvenance: node.affected_tools.existing_tool?.provenance ?? null,
     rationale: node.action_item.rationale,
     pricingSummary: node.pricing_summary,
+    costImpact: buildCostDeltaDisplay(node.action_item.estimated_cost_impact),
     integrationSummary: node.integration_summary,
     affectedCapabilities: [...node.affected_capabilities],
     risksAndDependencies: [...node.action_item.risks_and_dependencies],
@@ -346,6 +386,7 @@ export function buildDecisionBrief(
       planName: alt.proposed_action.recommended_plan_name ?? null,
       rationale: alt.proposed_action.rationale,
       costImplication: alt.cost_implication,
+      costDelta: buildCostDeltaDisplay(alt.proposed_action.estimated_cost_impact),
       preferableWhen: [...alt.preferable_when],
     })),
     commercialAssumptions: {
@@ -453,6 +494,9 @@ export function formatDecisionBriefMarkdown(brief: StackDecisionBrief): string {
       lines.push(`- **Rule:** ${rec.decisionRuleId} | **Horizon:** ${rec.horizon} | **Product/Plan:** ${target}`);
       lines.push(`- **Rationale:** ${rec.rationale}`);
       lines.push(`- **Pricing:** ${rec.pricingSummary}`);
+      lines.push(
+        `- **Cost Impact:** ${rec.costImpact.monthlyLabel} / ${rec.costImpact.annualLabel}`
+      );
       lines.push(`- **Integration:** ${rec.integrationSummary}`);
       if (rec.risksAndDependencies.length > 0) {
         lines.push(`- **Risks & Dependencies:** ${rec.risksAndDependencies.join('; ')}`);
@@ -465,7 +509,7 @@ export function formatDecisionBriefMarkdown(brief: StackDecisionBrief): string {
     lines.push('### Documented Alternatives & Trade-offs');
     for (const alt of brief.alternatives) {
       lines.push(
-        `- **${alt.productSlug ?? alt.kind}**${alt.planName ? ` (${alt.planName})` : ''} [${alt.kind}]: ${alt.rationale} | Cost: ${alt.costImplication} | Preferable when: ${alt.preferableWhen.join('; ')}`
+        `- **${alt.productSlug ?? alt.kind}**${alt.planName ? ` (${alt.planName})` : ''} [${alt.kind}]: ${alt.rationale} | Cost: ${alt.costImplication} | Delta: ${alt.costDelta.monthlyLabel} / ${alt.costDelta.annualLabel} | Preferable when: ${alt.preferableWhen.join('; ')}`
       );
     }
     lines.push('');

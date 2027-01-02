@@ -375,16 +375,23 @@ function summarizeNodePricing(
   if (!active && !delta) {
     return 'Pricing unquantified; no verified recurring spend established (implementation/migration excluded).';
   }
+  const commitmentText = active
+    ? active.annual_commitment === true
+      ? 'annual commitment'
+      : active.annual_commitment === false
+        ? 'no annual commitment'
+        : 'commitment unspecified'
+    : null;
   const basePart = active
     ? active.pricing_state === 'free'
       ? `Free ($0 / ${active.original_currency ?? 'USD'}, basis=${active.normalized_billing_basis})`
       : active.pricing_state === 'quantified_comparable' && active.period_recurring_cost !== null
-      ? `${active.period_recurring_cost} ${active.original_currency ?? 'unknown'}/${active.normalized_billing_interval} (${active.normalized_billing_basis}, annual_commitment=${String(active.annual_commitment)})`
+      ? `${active.period_recurring_cost} ${active.original_currency ?? 'unknown'}/${active.normalized_billing_interval} (${active.normalized_billing_basis}, ${commitmentText})`
       : `Non-quantifiable (${active.pricing_state}, ${active.original_currency ?? 'missing currency'}/${active.normalized_billing_interval})`
     : 'Pricing state unavailable';
   const deltaPart =
     delta && delta.comparable && delta.monthly_delta !== null
-      ? `; monthly_delta=${delta.monthly_delta > 0 ? `+${delta.monthly_delta}` : delta.monthly_delta} ${delta.currency}`
+      ? `; monthly impact: ${delta.monthly_delta > 0 ? `+${delta.monthly_delta}` : delta.monthly_delta} ${delta.currency}/mo`
       : delta
       ? `; delta uncomparable against ${delta.currency}`
       : '';
