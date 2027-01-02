@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { PageContainer } from '@/components/layout/page-container';
 import { WorkflowDetailView } from '@/components/workflows/workflow-detail-view';
+import { getPublishedProducts } from '@/lib/data/catalogue';
 import {
   getSyntheticWorkflowBlueprints,
   getSyntheticWorkflowBySlug,
@@ -53,6 +54,7 @@ export default async function WorkflowDetailPage({
   }
 
   const relatedDemoProfiles = resolveRelatedDemoProfiles(blueprint);
+  const publishedSlugs = getPublishedProducts().map((p) => p.slug);
 
   return (
     <div className="py-8 md:py-12">
@@ -60,6 +62,7 @@ export default async function WorkflowDetailPage({
         <WorkflowDetailView
           blueprint={blueprint}
           relatedDemoProfiles={relatedDemoProfiles}
+          publishedSlugs={publishedSlugs}
         />
       </PageContainer>
     </div>

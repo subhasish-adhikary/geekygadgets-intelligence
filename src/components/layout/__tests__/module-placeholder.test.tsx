@@ -49,5 +49,21 @@ describe("ModulePlaceholder Component", () => {
     expect(headerRow?.className).toContain("gap-2");
     expect(badge.className).toContain("whitespace-nowrap");
   });
+
+  it("renders h2 shell title before h3 planned capabilities heading", () => {
+    render(
+      <ModulePlaceholder
+        moduleName="Research & Benchmarks"
+        description="Placeholder description."
+        plannedFeatures={["Feature A"]}
+      />
+    );
+
+    const h2 = screen.getByRole("heading", { level: 2, name: /Research & Benchmarks Shell/i });
+    const h3 = screen.getByRole("heading", { level: 3, name: /Planned Capabilities/i });
+    expect(
+      Boolean(h2.compareDocumentPosition(h3) & Node.DOCUMENT_POSITION_FOLLOWING)
+    ).toBe(true);
+  });
 });
 

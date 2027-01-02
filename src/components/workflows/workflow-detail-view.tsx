@@ -32,12 +32,15 @@ import type {
 export interface WorkflowDetailViewProps {
   blueprint: WorkflowBlueprint;
   relatedDemoProfiles: readonly ResolvedWorkflowDemoProfile[];
+  publishedSlugs?: readonly string[];
 }
 
 export function WorkflowDetailView({
   blueprint,
   relatedDemoProfiles,
+  publishedSlugs = [],
 }: WorkflowDetailViewProps) {
+  const publishedSlugSet = new Set(publishedSlugs);
   return (
     <article className="space-y-8">
       {/* Back navigation */}
@@ -533,13 +536,19 @@ export function WorkflowDetailView({
                   </p>
                 </div>
 
-                <Link
-                  href={`/software/${product.slug}`}
-                  className="inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm w-fit"
-                >
-                  <span>Inspect synthetic profile</span>
-                  <ArrowRight className="h-3 w-3" aria-hidden="true" />
-                </Link>
+                {publishedSlugSet.has(product.slug) ? (
+                  <Link
+                    href={`/software/${product.slug}`}
+                    className="inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm w-fit"
+                  >
+                    <span>Inspect product profile</span>
+                    <ArrowRight className="h-3 w-3" aria-hidden="true" />
+                  </Link>
+                ) : (
+                  <span className="inline-flex items-center text-xs font-medium text-muted-foreground">
+                    Synthetic role reference (unpublished demo profile)
+                  </span>
+                )}
               </div>
             ))}
           </CardContent>
