@@ -13,15 +13,15 @@ export default function NotFound() {
             <div className="p-3 rounded-full bg-muted text-muted-foreground w-fit mx-auto">
               <FileQuestion className="h-8 w-8 text-primary" />
             </div>
-            <CardTitle className="text-2xl font-bold text-foreground">
+            <CardTitle className="text-2xl font-bold leading-[1.2] text-foreground">
               404 &bull; Page Not Found
             </CardTitle>
-            <CardDescription className="text-sm text-muted-foreground max-w-md mx-auto">
+            <CardDescription className="text-[15px] leading-[1.6] text-muted-foreground max-w-md mx-auto">
               The requested route does not exist in the GeekyGadgets Intelligence application.
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-6">
-            <p className="text-xs text-muted-foreground">
+            <p className="text-[13px] leading-[1.4] text-muted-foreground">
               Please check the URL or navigate to one of the active modules.
             </p>
             <div className="flex justify-center gap-3">

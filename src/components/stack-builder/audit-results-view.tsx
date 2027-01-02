@@ -61,7 +61,7 @@ function ActionBadge({ action }: { action: string }) {
         ? 'default'
         : 'secondary';
   return (
-    <Badge variant={variant} className="text-[11px] font-mono">
+    <Badge variant={variant} className="text-[13px] font-mono">
       {label}
     </Badge>
   );
@@ -73,21 +73,21 @@ function RoadmapActionCard({ node }: { node: ClientSafeRoadmapActionNode }) {
 
   return (
     <div className="rounded-lg border border-border bg-background/50 p-4 space-y-3">
-      <div className="flex flex-wrap items-start justify-between gap-2">
-        <div className="space-y-1">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="font-mono text-xs text-muted-foreground">
+      <div className="flex flex-wrap items-start justify-between gap-2 min-w-0">
+        <div className="space-y-1 min-w-0 max-w-full">
+          <div className="flex flex-wrap items-center gap-2 min-w-0">
+            <span className="font-mono text-[13px] text-muted-foreground">
               #{node.sequence}
             </span>
             <ActionBadge action={node.action_item.action} />
-            <Badge variant="outline" className="text-[11px] font-mono">
+            <Badge variant="outline" className="max-w-full break-all text-[13px] font-mono">
               {node.decision_rule_id}
             </Badge>
-            <Badge variant="outline" className="text-[11px] capitalize">
+            <Badge variant="outline" className="text-[13px] capitalize">
               Horizon: {node.horizon.replace('_', ' ')}
             </Badge>
             {node.verification_blockers.is_blocked && (
-              <Badge variant="prototype" className="text-[11px]">
+              <Badge variant="prototype" className="text-[13px]">
                 Blocked pending verification
               </Badge>
             )}
@@ -104,7 +104,7 @@ function RoadmapActionCard({ node }: { node: ClientSafeRoadmapActionNode }) {
           onClick={() => setExpanded((prev) => !prev)}
           aria-expanded={expanded}
           aria-controls={`action-details-${node.id}`}
-          className="text-xs shrink-0"
+          className="text-[13px] shrink-0"
         >
           {expanded ? (
             <ChevronUp className="h-3.5 w-3.5" aria-hidden="true" />
@@ -115,11 +115,11 @@ function RoadmapActionCard({ node }: { node: ClientSafeRoadmapActionNode }) {
         </Button>
       </div>
 
-      <p className="text-xs text-muted-foreground leading-relaxed">
+      <p className="text-[15px] text-muted-foreground leading-[1.6]">
         {node.action_item.rationale}
       </p>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs text-muted-foreground">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-[14px] leading-[1.5] text-muted-foreground">
         <div>
           <span className="font-medium text-foreground">Pricing summary:</span>{' '}
           {node.pricing_summary}
@@ -131,7 +131,7 @@ function RoadmapActionCard({ node }: { node: ClientSafeRoadmapActionNode }) {
       </div>
 
       {(node.affected_tools.existing_tool || node.affected_tools.proposed_tool) && (
-        <div className="flex flex-wrap gap-3 text-xs text-muted-foreground">
+        <div className="flex flex-wrap gap-3 text-[13px] text-muted-foreground">
           {node.affected_tools.existing_tool && (
             <span className="inline-flex items-center gap-1.5">
               <strong className="text-foreground">Existing tool:</strong>
@@ -170,7 +170,7 @@ function RoadmapActionCard({ node }: { node: ClientSafeRoadmapActionNode }) {
       {expanded && (
         <div
           id={`action-details-${node.id}`}
-          className="border-t border-border pt-3 space-y-3 text-xs"
+          className="border-t border-border pt-3 space-y-3 text-[13px]"
         >
           <div>
             <span className="font-semibold text-foreground block">
@@ -333,11 +333,11 @@ export function AuditResultsView({
             ref={headingRef}
             id="audit-results-heading"
             tabIndex={-1}
-            className="text-2xl font-bold tracking-tight text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
+            className="text-2xl sm:text-3xl font-bold tracking-tight leading-[1.2] text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
           >
             Audit Results &amp; Optimization Roadmap
           </h2>
-          <p className="text-xs font-mono text-muted-foreground mt-1">
+          <p className="text-[13px] font-mono text-muted-foreground mt-1">
             Audit ID: {execution_metadata.audit_id} • Engine{' '}
             {execution_metadata.engine_version} • Roadmap{' '}
             {execution_metadata.roadmap_version}
@@ -345,14 +345,14 @@ export function AuditResultsView({
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <Badge variant="outline" className="font-mono text-xs">
+          <Badge variant="outline" className="font-mono text-[13px]">
             Tools evaluated: {audit_result.inventory_summary.total_tools}
           </Badge>
-          <Badge variant="outline" className="font-mono text-xs">
+          <Badge variant="outline" className="font-mono text-[13px]">
             Decisions: {action_resolution.total_decisions}
           </Badge>
           {audit_details.candidate_evaluations.length === 0 && (
-            <Badge variant="prototype" className="text-xs">
+            <Badge variant="prototype" className="text-[13px]">
               Zero cleared catalogue candidates
             </Badge>
           )}
@@ -385,7 +385,7 @@ export function AuditResultsView({
       {isStale && (
         <div
           role="status"
-          className="flex items-start gap-2.5 rounded-lg border border-amber-300 bg-amber-50 p-4 text-xs text-amber-900"
+          className="flex items-start gap-2.5 rounded-lg border border-amber-300 bg-amber-50 p-4 text-[13px] text-amber-900"
         >
           <AlertTriangle className="h-4 w-4 shrink-0 mt-0.5" aria-hidden="true" />
           <span>
@@ -396,7 +396,7 @@ export function AuditResultsView({
 
       {/* Zero-candidate honest boundary notice */}
       {audit_details.candidate_evaluations.length === 0 && (
-        <div className="flex items-start gap-2.5 rounded-lg border border-border bg-surface p-4 text-xs text-muted-foreground">
+        <div className="flex items-start gap-2.5 rounded-lg border border-border bg-surface p-4 text-[13px] text-muted-foreground">
           <Info className="h-4 w-4 text-primary shrink-0 mt-0.5" aria-hidden="true" />
           <span>
             <strong className="text-foreground">
@@ -418,13 +418,13 @@ export function AuditResultsView({
         <CardContent className="space-y-4">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div className="rounded-md border border-border bg-background/50 p-4 space-y-1">
-              <span className="text-xs text-muted-foreground block">
+              <span className="text-[13px] text-muted-foreground block">
                 Current Recurring Spend
               </span>
               <span className="text-lg font-semibold text-foreground block">
                 {formatMoneyAmount(cost.current_recurring_spend)}
               </span>
-              <span className="text-xs text-muted-foreground block">
+              <span className="text-[13px] text-muted-foreground block">
                 {cost.current_recurring_spend.is_complete
                   ? 'All current items priced'
                   : `${cost.current_recurring_spend.unpriced_tool_count} item(s) unpriced`}
@@ -435,13 +435,13 @@ export function AuditResultsView({
             </div>
 
             <div className="rounded-md border border-border bg-background/50 p-4 space-y-1">
-              <span className="text-xs text-muted-foreground block">
+              <span className="text-[13px] text-muted-foreground block">
                 Proposed Recurring Spend
               </span>
               <span className="text-lg font-semibold text-foreground block">
                 {formatMoneyAmount(cost.proposed_recurring_spend)}
               </span>
-              <span className="text-xs text-muted-foreground block">
+              <span className="text-[13px] text-muted-foreground block">
                 {cost.proposed_recurring_spend.is_complete
                   ? 'Proposed recurring spend quantified'
                   : `${cost.proposed_recurring_spend.unpriced_tool_count} proposed/unverified item(s)`}
@@ -452,7 +452,7 @@ export function AuditResultsView({
             </div>
 
             <div className="rounded-md border border-border bg-background/50 p-4 space-y-1">
-              <span className="text-xs text-muted-foreground block">
+              <span className="text-[13px] text-muted-foreground block">
                 Monthly Difference &amp; Commitment
               </span>
               <span className="text-lg font-semibold text-foreground block">
@@ -465,13 +465,13 @@ export function AuditResultsView({
                     )}/mo`
                   : 'Not directly comparable'}
               </span>
-              <span className="text-xs text-muted-foreground block">
+              <span className="text-[13px] text-muted-foreground block">
                 {cost.potential_recurring_difference.explanation}
               </span>
             </div>
           </div>
 
-          <div className="flex flex-wrap gap-3 text-xs text-muted-foreground">
+          <div className="flex flex-wrap gap-3 text-[13px] text-muted-foreground">
             <span>
               <strong className="text-foreground">Tax note:</strong>{' '}
               {cost.tax_qualification}
@@ -494,10 +494,10 @@ export function AuditResultsView({
 
           {roadmap.assumptions.length > 0 && (
             <div className="border-t border-border pt-3 space-y-1.5">
-              <h4 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+              <h4 className="text-[13px] font-semibold uppercase tracking-wider text-muted-foreground">
                 Engine Assumptions
               </h4>
-              <ul className="list-disc list-inside text-xs text-muted-foreground space-y-1">
+              <ul className="list-disc list-inside text-[13px] text-muted-foreground space-y-1">
                 {roadmap.assumptions.map((assumption, idx) => (
                   <li key={idx}>{assumption}</li>
                 ))}
@@ -518,7 +518,7 @@ export function AuditResultsView({
           </CardHeader>
           <CardContent>
             {audit_result.capability_coverage.length === 0 ? (
-              <p className="text-xs text-muted-foreground">
+              <p className="text-[13px] text-muted-foreground">
                 No requirements were included in this audit run.
               </p>
             ) : (
@@ -526,7 +526,7 @@ export function AuditResultsView({
                 {audit_result.capability_coverage.map((cov) => (
                   <li
                     key={cov.requirement_id}
-                    className="rounded-md border border-border bg-background/50 p-3 text-xs space-y-1"
+                    className="rounded-md border border-border bg-background/50 p-3 text-[13px] space-y-1"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className="font-medium text-foreground">
@@ -540,7 +540,7 @@ export function AuditResultsView({
                               ? 'prototype'
                               : 'outline'
                         }
-                        className="text-[11px] font-mono"
+                        className="text-[13px] font-mono"
                       >
                         {cov.status}
                       </Badge>
@@ -567,7 +567,7 @@ export function AuditResultsView({
               Duplicate tool entries detected: {audit_details.inventory_summary.duplicates_detected}; overlaps flagged: {audit_result.overlaps.length}.
             </CardDescription>
           </CardHeader>
-          <CardContent className="space-y-4 text-xs">
+          <CardContent className="space-y-4 text-[13px]">
             {audit_details.duplicates.length === 0 && audit_result.overlaps.length === 0 ? (
               <p className="text-muted-foreground">
                 No duplicate inventory entries or functional overlaps detected among submitted tools.
@@ -614,7 +614,7 @@ export function AuditResultsView({
                             <span className="font-medium text-foreground">
                               Tools: {ov.inventory_ids.join(' + ')}
                             </span>
-                            <Badge variant="outline" className="text-[11px] font-mono">
+                            <Badge variant="outline" className="text-[13px] font-mono">
                               {ov.overlap_type}
                             </Badge>
                           </div>
@@ -650,9 +650,9 @@ export function AuditResultsView({
                 aria-label="Catalogue candidate suitability scores"
                 className="overflow-x-auto focus:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
               >
-                <table className="w-full text-left text-xs border-collapse">
+                <table className="w-full text-left text-[14px] sm:text-[15px] leading-[1.55] border-collapse">
                   <thead>
-                    <tr className="border-b border-border text-muted-foreground">
+                    <tr className="border-b border-border text-[13px] leading-[1.4] text-muted-foreground">
                       <th className="py-2 pr-3 font-medium">Candidate</th>
                       <th className="py-2 pr-3 font-medium">Status</th>
                       <th className="py-2 pr-3 font-medium">Weighted Score</th>
@@ -676,7 +676,7 @@ export function AuditResultsView({
                           </span>
                         </td>
                         <td className="py-2 pr-3">
-                          <Badge variant="outline" className="text-[11px] font-mono">
+                          <Badge variant="outline" className="text-[13px] font-mono">
                             {cand.status}
                           </Badge>
                         </td>
@@ -696,7 +696,7 @@ export function AuditResultsView({
             )}
 
             {audit_result.constraint_results.length > 0 && (
-              <ul className="space-y-2 text-xs">
+              <ul className="space-y-2 text-[13px]">
                 {audit_result.constraint_results.map((cr, idx) => (
                   <li
                     key={`${cr.constraint_id}-${cr.candidate_product_slug ?? idx}`}
@@ -726,7 +726,7 @@ export function AuditResultsView({
                             ? 'destructive'
                             : 'prototype'
                       }
-                      className="text-[11px] font-mono"
+                      className="text-[13px] font-mono"
                     >
                       {cr.outcome}
                     </Badge>
@@ -755,7 +755,7 @@ export function AuditResultsView({
               {Object.entries(action_resolution.counts_by_action)
                 .filter(([, count]) => count > 0)
                 .map(([act, count]) => (
-                  <Badge key={act} variant="secondary" className="text-[11px] font-mono">
+                  <Badge key={act} variant="secondary" className="text-[13px] font-mono">
                     {act}: {count}
                   </Badge>
                 ))}
@@ -764,7 +764,7 @@ export function AuditResultsView({
         </CardHeader>
         <CardContent className="space-y-6">
           {roadmap.ordered_actions.length === 0 ? (
-            <div className="flex items-center gap-2 text-xs text-muted-foreground">
+            <div className="flex items-center gap-2 text-[13px] text-muted-foreground">
               <CheckCircle2 className="h-4 w-4 text-primary" aria-hidden="true" />
               No optimization or investigation actions generated for this configuration.
             </div>
@@ -785,7 +785,7 @@ export function AuditResultsView({
                 {roadmap.alternatives.map((alt) => (
                   <div
                     key={alt.id}
-                    className="rounded-md border border-border bg-background/50 p-3 text-xs space-y-1.5"
+                    className="rounded-md border border-border bg-background/50 p-3 text-[13px] space-y-1.5"
                   >
                     <div className="flex items-center justify-between gap-2">
                       <span className="inline-flex items-center gap-2 font-medium text-foreground">
@@ -801,7 +801,7 @@ export function AuditResultsView({
                             alt.proposed_action.action}
                         </span>
                       </span>
-                      <Badge variant="outline" className="text-[11px] font-mono">
+                      <Badge variant="outline" className="text-[13px] font-mono">
                         {alt.alternative_kind}
                       </Badge>
                     </div>
@@ -836,7 +836,7 @@ export function AuditResultsView({
               Facts marked missing or unverified must be confirmed before purchase or implementation commitments.
             </CardDescription>
           </CardHeader>
-          <CardContent className="space-y-4 text-xs">
+          <CardContent className="space-y-4 text-[13px]">
             {unresolvedQuestions.length > 0 && (
               <div className="space-y-2">
                 <h4 className="font-semibold text-foreground flex items-center gap-1.5">
@@ -851,7 +851,7 @@ export function AuditResultsView({
                     >
                       <div className="font-medium text-foreground">
                         {q.subject}{' '}
-                        <span className="font-mono text-[11px] text-muted-foreground">
+                        <span className="font-mono text-[13px] text-muted-foreground">
                           ({q.affected_dimension})
                         </span>
                       </div>

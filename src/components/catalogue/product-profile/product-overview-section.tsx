@@ -16,7 +16,7 @@ export function ProductOverviewSection({ product }: ProductOverviewSectionProps)
   return (
     <section aria-labelledby="overview-heading" className="space-y-4">
       <div className="flex items-center gap-2">
-        <h2 id="overview-heading" className="text-xl font-bold tracking-tight text-foreground">
+        <h2 id="overview-heading" className="text-2xl font-bold tracking-tight leading-[1.2] text-foreground">
           Capabilities &amp; Target Fit
         </h2>
       </div>
@@ -24,7 +24,7 @@ export function ProductOverviewSection({ product }: ProductOverviewSectionProps)
       <div className="grid grid-cols-1 md:grid-cols-2 border border-border bg-surface divide-y md:divide-y-0 md:divide-x divide-border">
         {/* Primary Use Cases */}
         <div className="p-5 sm:p-6 space-y-3">
-          <h3 className="text-xs font-mono font-semibold uppercase tracking-wider flex items-center gap-2 text-foreground">
+          <h3 className="text-[13px] font-mono font-semibold uppercase tracking-wider leading-[1.4] flex items-center gap-2 text-foreground">
             <Target className="h-4 w-4 text-primary shrink-0" aria-hidden="true" />
             <span>Primary Use Cases</span>
           </h3>
@@ -34,15 +34,15 @@ export function ProductOverviewSection({ product }: ProductOverviewSectionProps)
                 <Badge
                   key={useCase}
                   variant="secondary"
-                  className="text-xs py-1 px-2.5 font-normal"
+                  className="text-[13px] py-1 px-2.5 font-normal"
                 >
                   {useCase}
                 </Badge>
               ))}
             </div>
           ) : (
-            <div className="flex items-center gap-1.5 text-xs text-muted-foreground italic py-1">
-              <HelpCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            <div className="flex items-center gap-1.5 text-[15px] text-muted-foreground italic py-1">
+              <HelpCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>Primary use cases not documented.</span>
             </div>
           )}
@@ -50,7 +50,7 @@ export function ProductOverviewSection({ product }: ProductOverviewSectionProps)
 
         {/* Target Customer Segments */}
         <div className="p-5 sm:p-6 space-y-3">
-          <h3 className="text-xs font-mono font-semibold uppercase tracking-wider flex items-center gap-2 text-foreground">
+          <h3 className="text-[13px] font-mono font-semibold uppercase tracking-wider leading-[1.4] flex items-center gap-2 text-foreground">
             <Users className="h-4 w-4 text-primary shrink-0" aria-hidden="true" />
             <span>Target Customer Segments</span>
           </h3>
@@ -60,15 +60,15 @@ export function ProductOverviewSection({ product }: ProductOverviewSectionProps)
                 <Badge
                   key={segment}
                   variant="outline"
-                  className="text-xs py-1 px-2.5 font-normal"
+                  className="text-[13px] py-1 px-2.5 font-normal"
                 >
                   {segment}
                 </Badge>
               ))}
             </div>
           ) : (
-            <div className="flex items-center gap-1.5 text-xs text-muted-foreground italic py-1">
-              <HelpCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            <div className="flex items-center gap-1.5 text-[15px] text-muted-foreground italic py-1">
+              <HelpCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>Target customer segments not documented.</span>
             </div>
           )}

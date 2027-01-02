@@ -32,46 +32,46 @@ export function WorkflowIndexView({
       >
         <div className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-border">
           <div className="lg:col-span-5 p-6 sm:p-8 space-y-2.5">
-            <p className="text-xs font-mono font-semibold uppercase tracking-wider text-primary">
+            <p className="text-[13px] font-mono font-semibold uppercase tracking-wider text-primary">
               Why workflow blueprints matter
             </p>
             <h2
               id="why-workflows-heading"
-              className="text-xl font-bold tracking-tight text-foreground"
+              className="text-2xl font-bold tracking-tight leading-[1.2] text-foreground"
             >
               Tools alone do not run a GTM process
             </h2>
-            <p className="text-[15px] text-muted-foreground leading-relaxed">
+            <p className="text-[15px] text-muted-foreground leading-[1.6]">
               Buying a CRM, enrichment tool, and automation layer does not guarantee leads
               get assigned or followed up. Blueprints map how data moves, what triggers each
               step, where handoffs break, and what to check before building in production.
             </p>
           </div>
-          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-border bg-muted/15 text-sm">
+          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-border bg-muted/15 text-[15px]">
             <div className="p-5 space-y-1.5">
-              <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+              <p className="font-mono text-[13px] font-semibold uppercase tracking-wider leading-[1.4] text-muted-foreground">
                 01 · Outcome first
               </p>
               <p className="font-semibold text-foreground">Clear business goal</p>
-              <p className="text-xs text-muted-foreground leading-relaxed">
+              <p className="text-[15px] text-muted-foreground leading-[1.6]">
                 States the operational problem, owner, and target outcome before tools or API steps.
               </p>
             </div>
             <div className="p-5 space-y-1.5">
-              <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+              <p className="font-mono text-[13px] font-semibold uppercase tracking-wider leading-[1.4] text-muted-foreground">
                 02 · Risk visible
               </p>
               <p className="font-semibold text-foreground">Failure points mapped</p>
-              <p className="text-xs text-muted-foreground leading-relaxed">
+              <p className="text-[15px] text-muted-foreground leading-[1.6]">
                 Flags missing fields, retries, rate limits, and routing gaps before leads are lost.
               </p>
             </div>
             <div className="p-5 space-y-1.5">
-              <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+              <p className="font-mono text-[13px] font-semibold uppercase tracking-wider leading-[1.4] text-muted-foreground">
                 03 · Honest boundary
               </p>
               <p className="font-semibold text-foreground">Illustrative vs documented</p>
-              <p className="text-xs text-muted-foreground leading-relaxed">
+              <p className="text-[15px] text-muted-foreground leading-[1.6]">
                 Separates general GTM patterns from verified vendor-specific integration docs.
               </p>
             </div>
@@ -83,17 +83,17 @@ export function WorkflowIndexView({
       <div
         role="note"
         aria-label="Synthetic workflow prototype notice"
-        className="border border-amber-700/35 bg-amber-50 p-4 flex items-start gap-3 text-xs"
+        className="border border-amber-700/35 bg-amber-50 p-4 flex items-start gap-3 text-[15px]"
       >
         <ShieldAlert
-          className="h-4 w-4 text-amber-900 shrink-0 mt-0.5"
+          className="h-4 w-4 text-amber-900 shrink-0 mt-1"
           aria-hidden="true"
         />
         <div className="space-y-1">
-          <p className="font-semibold text-amber-950 uppercase tracking-wide">
+          <p className="text-[13px] font-semibold text-amber-950 uppercase tracking-wide leading-[1.4]">
             Synthetic Workflow Prototype Active
           </p>
-          <p className="text-amber-950/85 leading-relaxed">
+          <p className="text-[15px] text-amber-950/85 leading-[1.6]">
             This module currently publishes{' '}
             <strong className="font-semibold text-amber-950">
               one synthetic demonstration workflow blueprint
@@ -112,17 +112,17 @@ export function WorkflowIndexView({
           <div className="space-y-1">
             <h2
               id="available-workflows-heading"
-              className="text-xl font-bold tracking-tight text-foreground"
+              className="text-2xl font-bold tracking-tight leading-[1.2] text-foreground"
             >
               Available Prototype Blueprint
             </h2>
-            <p className="text-sm text-muted-foreground">
+            <p className="text-[15px] leading-[1.6] text-muted-foreground">
               Bounded first slice demonstrating end-to-end inbound GTM execution logic.
             </p>
           </div>
           <Badge
             variant="outline"
-            className="w-fit rounded-sm border-border bg-surface text-xs font-mono font-medium text-foreground"
+            className="w-fit rounded-sm border-border bg-surface text-[13px] font-mono font-medium text-foreground"
           >
             {workflows.length} Active Synthetic Blueprint
           </Badge>
@@ -136,25 +136,25 @@ export function WorkflowIndexView({
             >
               <div className="space-y-4 border-b border-border bg-muted/15 p-6 sm:p-8">
                 <div className="flex flex-wrap items-center gap-2">
-                  <Badge variant="prototype" className="rounded-sm text-xs">
+                  <Badge variant="prototype" className="rounded-sm text-[13px]">
                     {workflow.prototypeBadgeLabel}
                   </Badge>
                   <Badge
                     variant="outline"
-                    className="rounded-sm border-emerald-700/35 bg-emerald-50 text-xs font-medium text-emerald-900"
+                    className="rounded-sm border-emerald-700/35 bg-emerald-50 text-[13px] font-medium text-emerald-900"
                   >
                     Available for Walkthrough
                   </Badge>
                   <Badge
                     variant="outline"
-                    className="rounded-sm border-border bg-surface text-xs gap-1 font-normal text-foreground"
+                    className="rounded-sm border-border bg-surface text-[13px] gap-1 font-normal text-foreground"
                   >
                     <Layers className="h-3 w-3 text-muted-foreground" aria-hidden="true" />
                     <span>{workflow.stages.length} Process Stages</span>
                   </Badge>
                   <Badge
                     variant="outline"
-                    className="rounded-sm border-border bg-surface text-xs gap-1 font-normal text-foreground"
+                    className="rounded-sm border-border bg-surface text-[13px] gap-1 font-normal text-foreground"
                   >
                     <Clock className="h-3 w-3 text-muted-foreground" aria-hidden="true" />
                     <span>Indicative Complexity: {workflow.indicativeComplexity}</span>
@@ -170,7 +170,7 @@ export function WorkflowIndexView({
                       {workflow.title}
                     </Link>
                   </h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed max-w-3xl">
+                  <p className="text-[15px] text-muted-foreground leading-[1.6] max-w-3xl">
                     {workflow.summary}
                   </p>
                 </div>
@@ -180,21 +180,21 @@ export function WorkflowIndexView({
                 {/* Objective & Intended User */}
                 <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-border">
                   <div className="p-6 space-y-2">
-                    <div className="flex items-center gap-1.5 text-[11px] font-mono font-semibold uppercase tracking-wider text-muted-foreground">
+                    <div className="flex items-center gap-1.5 text-[13px] font-mono font-semibold uppercase tracking-wider leading-[1.4] text-muted-foreground">
                       <WorkflowIcon className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
                       <span>Business Objective</span>
                     </div>
-                    <p className="text-sm text-foreground leading-relaxed">
+                    <p className="text-[15px] text-foreground leading-[1.6]">
                       {workflow.businessObjective}
                     </p>
                   </div>
 
                   <div className="p-6 space-y-2">
-                    <div className="flex items-center gap-1.5 text-[11px] font-mono font-semibold uppercase tracking-wider text-muted-foreground">
+                    <div className="flex items-center gap-1.5 text-[13px] font-mono font-semibold uppercase tracking-wider leading-[1.4] text-muted-foreground">
                       <UserCheck className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
                       <span>Intended User</span>
                     </div>
-                    <p className="text-sm text-foreground leading-relaxed">
+                    <p className="text-[15px] text-foreground leading-[1.6]">
                       {workflow.intendedUser}
                     </p>
                   </div>
@@ -202,7 +202,7 @@ export function WorkflowIndexView({
 
                 {/* 6-Stage Flow Preview */}
                 <div className="p-6 space-y-3">
-                  <p className="text-[11px] font-mono font-semibold uppercase tracking-wider text-muted-foreground">
+                  <p className="text-[13px] font-mono font-semibold uppercase tracking-wider text-muted-foreground">
                     End-to-End Stage Sequence
                   </p>
                   <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 border-t border-l border-border bg-background">
@@ -211,10 +211,10 @@ export function WorkflowIndexView({
                         key={stage.id}
                         className="border-r border-b border-border p-3.5 flex flex-col justify-between gap-2"
                       >
-                        <span className="text-[11px] font-mono font-semibold text-primary">
+                        <span className="text-[13px] font-mono font-semibold text-primary">
                           Stage 0{stage.stageNumber}
                         </span>
-                        <span className="text-xs font-medium text-foreground leading-snug">
+                        <span className="text-[13px] font-medium text-foreground leading-snug">
                           {stage.title}
                         </span>
                       </li>
@@ -224,7 +224,7 @@ export function WorkflowIndexView({
 
                 {/* Canonical Categories */}
                 <div className="p-6 space-y-2.5">
-                  <p className="text-[11px] font-mono font-semibold uppercase tracking-wider text-muted-foreground">
+                  <p className="text-[13px] font-mono font-semibold uppercase tracking-wider text-muted-foreground">
                     GTM Categories Involved
                   </p>
                   <div className="flex flex-wrap gap-2">
@@ -232,7 +232,7 @@ export function WorkflowIndexView({
                       <Badge
                         key={category}
                         variant="outline"
-                        className="rounded-sm border-border bg-muted/40 text-xs font-normal text-foreground whitespace-normal text-left"
+                        className="rounded-sm border-border bg-muted/40 text-[13px] font-normal text-foreground whitespace-normal text-left"
                       >
                         {category}
                       </Badge>
@@ -242,7 +242,7 @@ export function WorkflowIndexView({
               </div>
 
               <div className="border-t border-border bg-muted/20 px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-                <p className="text-xs text-muted-foreground">
+                <p className="text-[13px] text-muted-foreground">
                   Includes synthetic stage-to-stage data contracts, failure modes,
                   and zero-PII acceptance checks.
                 </p>
@@ -268,11 +268,11 @@ export function WorkflowIndexView({
         <div className="space-y-1">
           <h2
             id="planned-workflows-heading"
-            className="text-xl font-bold tracking-tight text-foreground"
+            className="text-2xl font-bold tracking-tight leading-[1.2] text-foreground"
           >
             Planned Roadmap Workflows (Not Yet Available)
           </h2>
-          <p className="text-sm text-muted-foreground max-w-3xl leading-relaxed">
+          <p className="text-[15px] text-muted-foreground max-w-3xl leading-[1.6]">
             Future Phase 5 workflow blueprints remain unbuilt until their step-by-step
             assumptions, plan prerequisites, and failure modes are authored and verified.
           </p>
@@ -287,18 +287,18 @@ export function WorkflowIndexView({
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <Badge
                   variant="outline"
-                  className="rounded-sm border-slate-300 bg-slate-100 text-[11px] font-mono font-medium text-slate-700"
+                  className="rounded-sm border-slate-300 bg-slate-100 text-[13px] font-mono font-medium text-slate-700"
                 >
                   {slot.availabilityLabel}
                 </Badge>
-                <span className="text-[11px] text-muted-foreground font-mono">
+                <span className="text-[13px] text-muted-foreground font-mono">
                   {slot.targetPhase}
                 </span>
               </div>
-              <h3 className="text-base font-semibold text-foreground">
+              <h3 className="text-lg font-semibold leading-[1.25] text-foreground">
                 {slot.title}
               </h3>
-              <p className="text-xs text-muted-foreground leading-relaxed">
+              <p className="text-[15px] text-muted-foreground leading-[1.6]">
                 {slot.plannedScopeSummary}
               </p>
             </div>

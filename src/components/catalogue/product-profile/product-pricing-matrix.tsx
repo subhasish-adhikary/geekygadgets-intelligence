@@ -19,11 +19,11 @@ export function ProductPricingMatrix({ plans }: ProductPricingMatrixProps) {
       <section aria-labelledby="pricing-plans-heading" className="space-y-4">
         <h2
           id="pricing-plans-heading"
-          className="text-xl font-bold tracking-tight text-foreground"
+          className="text-2xl font-bold tracking-tight leading-[1.2] text-foreground"
         >
           Pricing Plans
         </h2>
-        <div className="border border-border bg-surface p-8 text-center text-sm text-muted-foreground">
+        <div className="border border-border bg-surface p-8 text-center text-[15px] leading-[1.6] text-muted-foreground">
           No published pricing plans are currently available for this product.
         </div>
       </section>
@@ -41,19 +41,19 @@ export function ProductPricingMatrix({ plans }: ProductPricingMatrixProps) {
         <div className="space-y-1">
           <h2
             id="pricing-plans-heading"
-            className="text-xl font-bold tracking-tight text-foreground"
+            className="text-2xl font-bold tracking-tight leading-[1.2] text-foreground"
           >
             Pricing Plans
           </h2>
-          <p className="text-sm text-muted-foreground">
+          <p className="text-[15px] leading-[1.6] text-muted-foreground">
             Published pricing tiers and terms documented in native listed currency without assumed FX conversion.
           </p>
         </div>
-        <div className="flex flex-wrap items-center gap-2 text-xs">
+        <div className="flex flex-wrap items-center gap-2 text-[13px]">
           {documentedCurrencies.length > 0 && (
             <Badge
               variant="outline"
-              className="rounded-sm border-border bg-surface font-mono text-[11px] font-medium text-foreground"
+              className="rounded-sm border-border bg-surface font-mono text-[13px] font-medium text-foreground"
             >
               Currency: {documentedCurrencies.join(', ')}
             </Badge>
@@ -61,7 +61,7 @@ export function ProductPricingMatrix({ plans }: ProductPricingMatrixProps) {
           {quoteOnlyCount > 0 && (
             <Badge
               variant="outline"
-              className="rounded-sm border-amber-700/35 bg-amber-50 text-[11px] font-medium text-amber-900"
+              className="rounded-sm border-amber-700/35 bg-amber-50 text-[13px] font-medium text-amber-900"
             >
               {quoteOnlyCount} quote-based tier{quoteOnlyCount === 1 ? '' : 's'}
             </Badge>
@@ -96,13 +96,13 @@ export function ProductPricingMatrix({ plans }: ProductPricingMatrixProps) {
             >
               <div className="space-y-3 p-5 sm:p-6">
                 <div className="flex items-start justify-between gap-2">
-                  <h3 className="text-base font-semibold tracking-tight text-foreground">
+                  <h3 className="text-lg font-semibold tracking-tight leading-[1.25] text-foreground">
                     {plan.plan_name}
                   </h3>
                   {pricingStatusLabel && (isNumeric || !isQuoteTier) && (
                     <Badge
                       variant="outline"
-                      className="rounded-sm border-border bg-muted/40 text-[11px] font-medium shrink-0 text-muted-foreground"
+                      className="rounded-sm border-border bg-muted/40 text-[13px] font-medium shrink-0 text-muted-foreground"
                     >
                       {pricingStatusLabel}
                     </Badge>
@@ -125,13 +125,13 @@ export function ProductPricingMatrix({ plans }: ProductPricingMatrixProps) {
                           <span className="font-mono text-2xl font-bold text-foreground">
                             {plan.listed_price!.toLocaleString('en-US')}
                           </span>
-                          <span className="text-xs font-normal text-muted-foreground">
+                          <span className="text-[13px] font-normal text-muted-foreground">
                             (currency not documented)
                           </span>
                         </span>
                       )}
                       {billingSuffix && (
-                        <span className="text-xs text-muted-foreground">
+                        <span className="text-[13px] text-muted-foreground">
                           / {billingSuffix}
                         </span>
                       )}
@@ -148,7 +148,7 @@ export function ProductPricingMatrix({ plans }: ProductPricingMatrixProps) {
                 </div>
               </div>
 
-              <div className="space-y-2.5 border-t border-border/70 bg-muted/20 p-5 sm:px-6 text-xs">
+              <div className="space-y-2.5 border-t border-border/70 bg-muted/20 p-5 sm:px-6 text-[13px] leading-[1.5]">
                 {/* Contract Commitment */}
                 {plan.annual_commitment === true && (
                   <div className="flex items-center gap-2 text-muted-foreground">
@@ -175,7 +175,7 @@ export function ProductPricingMatrix({ plans }: ProductPricingMatrixProps) {
 
                 {/* Usage Limits */}
                 {plan.usage_limits?.trim() && (
-                  <div className="pt-1.5 border-t border-border/60 leading-relaxed text-muted-foreground">
+                  <div className="pt-1.5 border-t border-border/60 leading-[1.55] text-muted-foreground">
                     <span className="font-medium text-foreground">Usage limits: </span>
                     <span>{plan.usage_limits}</span>
                   </div>
@@ -183,7 +183,7 @@ export function ProductPricingMatrix({ plans }: ProductPricingMatrixProps) {
 
                 {/* Tax Treatment */}
                 {plan.tax_treatment?.trim() && (
-                  <div className="text-[11px] leading-relaxed text-muted-foreground">
+                  <div className="text-[13px] leading-[1.4] text-muted-foreground">
                     <span className="font-medium text-foreground">Tax treatment: </span>
                     <span>{plan.tax_treatment}</span>
                   </div>

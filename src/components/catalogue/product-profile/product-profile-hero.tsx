@@ -135,7 +135,7 @@ export function ProductProfileHero({ product, vendor, isDemoMode = false }: Prod
       <div className="border border-border bg-surface p-6 sm:p-8 space-y-6 border-t-2 border-t-primary">
         {/* Top Meta Row: Category & Vendor */}
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex flex-wrap items-center gap-2 text-xs">
+          <div className="flex flex-wrap items-center gap-2 text-[13px] leading-[1.4]">
             <Badge variant="outline" className="font-medium text-foreground">
               {product.category}
             </Badge>
@@ -189,7 +189,7 @@ export function ProductProfileHero({ product, vendor, isDemoMode = false }: Prod
               isExampleDemoUrl(product.product_url) ? (
                 <Badge
                   variant="outline"
-                  className="text-[11px] font-mono text-muted-foreground py-1"
+                  className="text-[13px] font-mono text-muted-foreground py-1"
                 >
                   Illustrative Demo URL (Placeholder)
                 </Badge>
@@ -214,10 +214,10 @@ export function ProductProfileHero({ product, vendor, isDemoMode = false }: Prod
         <div className="flex items-start gap-4">
           <ProductLogo slug={product.slug} name={product.name} size="lg" />
           <div className="space-y-2 min-w-0 flex-1">
-            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-foreground">
+            <h1 className="text-3xl sm:text-4xl font-bold tracking-tight leading-[1.15] text-foreground">
               {product.name}
             </h1>
-            <p className="text-[15px] sm:text-base text-muted-foreground leading-relaxed max-w-3xl">
+            <p className="text-[15px] sm:text-base text-muted-foreground leading-[1.6] max-w-3xl">
               {product.description}
             </p>
           </div>
@@ -225,7 +225,7 @@ export function ProductProfileHero({ product, vendor, isDemoMode = false }: Prod
 
         {/* Operational Attributes & Status Badges */}
         <div className="pt-4 border-t border-border/70 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex flex-wrap items-center gap-2 text-xs">
+          <div className="flex flex-wrap items-center gap-2 text-[13px] leading-[1.4]">
             {/* Deployment Type */}
             {product.deployment_type && (
               <Badge variant="secondary" className="gap-1 font-normal">
@@ -254,7 +254,7 @@ export function ProductProfileHero({ product, vendor, isDemoMode = false }: Prod
 
           <a
             href="#verification-heading"
-            className="text-xs font-medium text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
+            className="inline-flex min-h-7 items-center text-[13px] leading-[1.4] font-medium text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
           >
             Report correction or claim profile &rarr;
           </a>

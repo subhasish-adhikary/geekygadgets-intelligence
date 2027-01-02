@@ -51,20 +51,20 @@ export function DecisionBriefView({ result, onClose }: DecisionBriefViewProps) {
       <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 border-b border-border pb-4">
         <div className="space-y-1.5">
           <div className="flex flex-wrap items-center gap-2">
-            <Badge variant="outline" className="font-mono text-[11px]">
+            <Badge variant="outline" className="font-mono text-[13px]">
               Shareable Decision Brief
             </Badge>
-            <Badge variant="secondary" className="font-mono text-[11px]">
+            <Badge variant="secondary" className="font-mono text-[13px]">
               Client-side • Zero PII
             </Badge>
           </div>
           <h2
             id="decision-brief-heading"
-            className="text-xl sm:text-2xl font-bold tracking-tight text-foreground"
+            className="text-2xl font-bold tracking-tight leading-[1.2] text-foreground"
           >
             GTM Stack Builder — Executive Decision Brief
           </h2>
-          <p className="text-xs font-mono text-muted-foreground break-all">
+          <p className="text-[13px] font-mono text-muted-foreground break-all">
             Audit ID: {brief.auditId} • Generated:{' '}
             {new Date(brief.generatedAt).toLocaleString('en-US', {
               dateStyle: 'medium',
@@ -97,7 +97,7 @@ export function DecisionBriefView({ result, onClose }: DecisionBriefViewProps) {
         <h3 id="brief-exec-heading" className="text-base font-semibold text-foreground">
           1. Executive Summary
         </h3>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-[13px]">
           <div className="rounded-md border border-border bg-background/50 p-3.5 space-y-1.5">
             <h4 className="font-semibold text-foreground">Business Context &amp; Scope</h4>
             <p className="text-muted-foreground">
@@ -136,7 +136,7 @@ export function DecisionBriefView({ result, onClose }: DecisionBriefViewProps) {
           </div>
         </div>
 
-        <div className="rounded-md border border-border bg-background/50 p-3.5 text-xs space-y-2">
+        <div className="rounded-md border border-border bg-background/50 p-3.5 text-[13px] space-y-2">
           <h4 className="font-semibold text-foreground">Requirements Summary</h4>
           {brief.executiveSummary.requirementsSummary.length === 0 ? (
             <p className="text-muted-foreground">No requirements included.</p>
@@ -155,7 +155,7 @@ export function DecisionBriefView({ result, onClose }: DecisionBriefViewProps) {
                       {req.priority}
                     </div>
                   </div>
-                  <Badge variant="outline" className="font-mono text-[11px]">
+                  <Badge variant="outline" className="font-mono text-[13px]">
                     {req.status}
                   </Badge>
                 </li>
@@ -171,7 +171,7 @@ export function DecisionBriefView({ result, onClose }: DecisionBriefViewProps) {
           2. Recommendation Details
         </h3>
         {brief.recommendations.length === 0 ? (
-          <p className="text-xs text-muted-foreground">
+          <p className="text-[13px] text-muted-foreground">
             No optimization or investigation actions were generated for this audit.
           </p>
         ) : (
@@ -179,21 +179,21 @@ export function DecisionBriefView({ result, onClose }: DecisionBriefViewProps) {
             {brief.recommendations.map((rec) => (
               <div
                 key={rec.id}
-                className="rounded-md border border-border bg-background/50 p-4 text-xs space-y-2 break-inside-avoid"
+                className="rounded-md border border-border bg-background/50 p-4 text-[13px] space-y-2 break-inside-avoid"
               >
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="font-mono text-muted-foreground">#{rec.sequence}</span>
-                  <Badge variant="outline" className="font-mono text-[11px] uppercase">
+                  <Badge variant="outline" className="font-mono text-[13px] uppercase">
                     {rec.action}
                   </Badge>
-                  <span className="font-mono text-[11px] text-muted-foreground">
+                  <span className="font-mono text-[13px] text-muted-foreground">
                     {rec.decisionRuleId}
                   </span>
                   <span className="text-muted-foreground capitalize">
                     • Horizon: {rec.horizon.replace('_', ' ')}
                   </span>
                 </div>
-                <p className="font-medium text-foreground text-sm">{rec.expectedOutcome}</p>
+                <p className="font-medium text-foreground text-[15px] leading-[1.4]">{rec.expectedOutcome}</p>
                 <div className="flex flex-wrap gap-3 text-muted-foreground">
                   {rec.productName && (
                     <span>
@@ -209,7 +209,7 @@ export function DecisionBriefView({ result, onClose }: DecisionBriefViewProps) {
                     </span>
                   )}
                 </div>
-                <p className="text-muted-foreground leading-relaxed">{rec.rationale}</p>
+                <p className="text-[15px] text-muted-foreground leading-[1.6]">{rec.rationale}</p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-muted-foreground">
                   <div>
                     <strong className="text-foreground">Pricing:</strong> {rec.pricingSummary}
@@ -236,10 +236,10 @@ export function DecisionBriefView({ result, onClose }: DecisionBriefViewProps) {
 
         {brief.alternatives.length > 0 && (
           <div className="space-y-2 pt-2 break-inside-avoid">
-            <h4 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+            <h4 className="text-[13px] font-semibold uppercase tracking-wider text-muted-foreground">
               Documented Alternatives &amp; Trade-offs
             </h4>
-            <ul className="space-y-2 text-xs">
+            <ul className="space-y-2 text-[13px]">
               {brief.alternatives.map((alt) => (
                 <li
                   key={alt.id}
@@ -248,7 +248,7 @@ export function DecisionBriefView({ result, onClose }: DecisionBriefViewProps) {
                   <div className="font-medium text-foreground">
                     {alt.productSlug ?? alt.kind}
                     {alt.planName ? ` (${alt.planName})` : ''} —{' '}
-                    <span className="font-mono text-[11px] text-muted-foreground">
+                    <span className="font-mono text-[13px] text-muted-foreground">
                       {alt.kind}
                     </span>
                   </div>
@@ -272,10 +272,10 @@ export function DecisionBriefView({ result, onClose }: DecisionBriefViewProps) {
         <h3 id="brief-commercial-heading" className="text-base font-semibold text-foreground">
           3. Commercial Assumptions
         </h3>
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-[13px]">
           <Card className="border-border bg-background/50 shadow-none">
             <CardHeader className="p-3 pb-1">
-              <CardTitle className="text-xs font-medium text-muted-foreground">
+              <CardTitle className="text-[13px] font-medium text-muted-foreground">
                 Current Spend
               </CardTitle>
             </CardHeader>
@@ -296,7 +296,7 @@ export function DecisionBriefView({ result, onClose }: DecisionBriefViewProps) {
 
           <Card className="border-border bg-background/50 shadow-none">
             <CardHeader className="p-3 pb-1">
-              <CardTitle className="text-xs font-medium text-muted-foreground">
+              <CardTitle className="text-[13px] font-medium text-muted-foreground">
                 Proposed Spend
               </CardTitle>
             </CardHeader>
@@ -317,7 +317,7 @@ export function DecisionBriefView({ result, onClose }: DecisionBriefViewProps) {
 
           <Card className="border-border bg-background/50 shadow-none">
             <CardHeader className="p-3 pb-1">
-              <CardTitle className="text-xs font-medium text-muted-foreground">
+              <CardTitle className="text-[13px] font-medium text-muted-foreground">
                 Monthly &amp; Annual Difference
               </CardTitle>
             </CardHeader>
@@ -335,7 +335,7 @@ export function DecisionBriefView({ result, onClose }: DecisionBriefViewProps) {
           </Card>
         </div>
 
-        <div className="rounded-md border border-border bg-background/50 p-3.5 text-xs space-y-1.5 text-muted-foreground">
+        <div className="rounded-md border border-border bg-background/50 p-3.5 text-[13px] space-y-1.5 text-muted-foreground">
           <p>
             <strong className="text-foreground">Tax &amp; Billing:</strong>{' '}
             {brief.commercialAssumptions.taxQualification} •{' '}
@@ -359,7 +359,7 @@ export function DecisionBriefView({ result, onClose }: DecisionBriefViewProps) {
         <h3 id="brief-evidence-heading" className="text-base font-semibold text-foreground">
           4. Evidence &amp; Confidence
         </h3>
-        <div className="rounded-md border border-border bg-background/50 p-3.5 text-xs space-y-2">
+        <div className="rounded-md border border-border bg-background/50 p-3.5 text-[13px] space-y-2">
           <p className="text-foreground font-medium">
             {brief.evidenceAndConfidence.evidenceDistinctionNote}
           </p>
@@ -429,7 +429,7 @@ export function DecisionBriefView({ result, onClose }: DecisionBriefViewProps) {
         <h3 id="brief-roadmap-heading" className="text-base font-semibold text-foreground">
           5. Implementation Roadmap
         </h3>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-3 text-[13px]">
           {(['immediate', 'near_term', 'long_term'] as const).map((horizon) => {
             const nodes = brief.implementationRoadmap.horizons[horizon];
             return (
@@ -466,7 +466,7 @@ export function DecisionBriefView({ result, onClose }: DecisionBriefViewProps) {
           })}
         </div>
         {brief.implementationRoadmap.dependencyWarnings.length > 0 && (
-          <div className="rounded-md border border-border bg-background/50 p-3 text-xs text-muted-foreground">
+          <div className="rounded-md border border-border bg-background/50 p-3 text-[13px] text-muted-foreground">
             <strong className="text-foreground">Dependency Warnings:</strong>{' '}
             {brief.implementationRoadmap.dependencyWarnings.join(' | ')}
           </div>

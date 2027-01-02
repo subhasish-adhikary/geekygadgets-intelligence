@@ -36,8 +36,8 @@ export function BusinessContextForm({
   return (
     <Card className="rounded-none border-border bg-surface shadow-none">
       <CardHeader className="border-b border-border bg-muted/20 pb-4 space-y-1.5">
-        <CardTitle className="text-lg tracking-tight">1. Business Context</CardTitle>
-        <CardDescription className="text-sm leading-relaxed">
+        <CardTitle className="text-xl sm:text-2xl leading-[1.2] tracking-tight">1. Business Context</CardTitle>
+        <CardDescription className="text-[15px] leading-[1.6]">
           Tell us about your company, team size, target geography, and GTM motion. This shapes deterministic requirement suggestions on Step 2—missing optional fields stay unset and are never guessed.
         </CardDescription>
       </CardHeader>

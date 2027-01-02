@@ -133,7 +133,7 @@ export default async function ProductProfilePage({
           {/* Section Jump Navigation */}
           <nav
             aria-label="Profile sections"
-            className="border-y border-border bg-surface px-4 py-2.5 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs"
+            className="border-y border-border bg-surface px-4 py-2.5 flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px] leading-[1.4]"
           >
             <span className="font-mono uppercase tracking-wider text-muted-foreground">
               Jump to:

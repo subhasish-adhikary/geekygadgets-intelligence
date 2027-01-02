@@ -27,24 +27,24 @@ export function PageHeading({
     >
       <div className="space-y-2 max-w-3xl">
         {(eyebrow || badge) && (
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             {eyebrow && (
-              <span className="text-xs font-mono font-medium uppercase tracking-wider text-muted-foreground">
+              <span className="text-[13px] font-mono font-medium uppercase tracking-wider leading-[1.4] text-muted-foreground">
                 {eyebrow}
               </span>
             )}
             {badge && (
-              <Badge variant="secondary" className="text-xs font-normal">
+              <Badge variant="secondary" className="text-[13px] font-normal">
                 {badge}
               </Badge>
             )}
           </div>
         )}
-        <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
+        <h1 className="text-3xl sm:text-4xl font-bold tracking-tight leading-[1.15] text-foreground">
           {title}
         </h1>
         {description && (
-          <p className="text-base text-muted-foreground leading-relaxed">
+          <p className="text-[15px] sm:text-base text-muted-foreground leading-[1.6]">
             {description}
           </p>
         )}

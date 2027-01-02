@@ -142,10 +142,10 @@ export function MobileNavigation() {
           className="fixed inset-x-0 top-[65px] bottom-0 z-50 bg-surface border-t border-border flex flex-col p-6 overflow-y-auto shadow-lg"
         >
           <div className="flex items-center justify-between pb-4 border-b border-border">
-            <span className="text-xs font-mono font-medium tracking-wider uppercase text-muted-foreground">
+            <span className="text-[13px] font-mono font-medium tracking-wider uppercase leading-[1.4] text-muted-foreground">
               Navigation
             </span>
-            <Badge variant="prototype" className="text-[10px]">
+            <Badge variant="prototype" className="text-[13px]">
               PROTOTYPE
             </Badge>
           </div>
@@ -175,7 +175,7 @@ export function MobileNavigation() {
                 >
                   <span className="text-base font-medium">{item.label}</span>
                   {item.description && (
-                    <span className="text-xs text-muted-foreground">
+                    <span className="text-[15px] leading-[1.5] text-muted-foreground">
                       {item.description}
                     </span>
                   )}
@@ -199,13 +199,13 @@ export function MobileNavigation() {
               }
             >
               <span className="text-base font-medium">Corrections &amp; Claims</span>
-              <span className="text-xs text-muted-foreground">
+              <span className="text-[15px] leading-[1.5] text-muted-foreground">
                 Report factual updates, India evidence, or vendor removal requests.
               </span>
             </Link>
           </nav>
 
-          <div className="mt-auto pt-5 border-t border-border space-y-2 text-xs text-muted-foreground">
+          <div className="mt-auto pt-5 border-t border-border space-y-2 text-[13px] leading-[1.4] text-muted-foreground">
             <p className="font-medium text-foreground">
               Independent India-First B2B GTM Intelligence
             </p>

@@ -32,15 +32,15 @@ export default function CorrectionsPage() {
         <div className="space-y-8">
           <div
             role="note"
-            className="rounded-lg border border-border bg-surface p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs"
+            className="rounded-lg border border-border bg-surface p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-[15px]"
           >
             <div className="flex items-start gap-3">
-              <Lock className="h-4 w-4 text-primary shrink-0 mt-0.5" aria-hidden="true" />
+              <Lock className="h-4 w-4 text-primary shrink-0 mt-1" aria-hidden="true" />
               <div className="space-y-1">
-                <p className="font-semibold text-foreground uppercase tracking-wide">
+                <p className="text-[13px] font-semibold text-foreground uppercase tracking-wide leading-[1.4]">
                   Zero-PII Static Contact Channel &amp; Zero Pay-for-Placement Policy
                 </p>
-                <p className="text-muted-foreground leading-relaxed">
+                <p className="text-[15px] text-muted-foreground leading-[1.6]">
                   To uphold strict zero-PII and zero-cookie boundaries, this site collects no web form
                   submissions, analytics cookies, or account logins. All vendor and correction notices
                   go directly to{' '}
@@ -48,12 +48,12 @@ export default function CorrectionsPage() {
                 </p>
               </div>
             </div>
-            <Badge variant="outline" className="w-fit shrink-0 text-[11px]">
+            <Badge variant="outline" className="w-fit shrink-0 text-[13px]">
               {publishedCount} Published {publishedCount === 1 ? 'Product' : 'Products'}
             </Badge>
           </div>
 
-          <h2 className="text-lg font-semibold tracking-tight text-foreground">
+          <h2 className="text-2xl font-bold tracking-tight leading-[1.2] text-foreground">
             Correction, Verification &amp; Removal Process
           </h2>
 
@@ -62,14 +62,14 @@ export default function CorrectionsPage() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <Card className="border-border bg-surface">
               <CardHeader className="pb-3">
-                <Badge variant="secondary" className="w-fit text-[11px] font-mono mb-2">
+                <Badge variant="secondary" className="w-fit text-[13px] font-mono mb-2">
                   STEP 01 · NOTICE
                 </Badge>
-                <CardTitle className="text-base font-semibold">
+                <CardTitle className="text-lg font-semibold leading-[1.25]">
                   Submit Official Reference
                 </CardTitle>
               </CardHeader>
-              <CardContent className="text-xs text-muted-foreground leading-relaxed space-y-2">
+              <CardContent className="text-[15px] text-muted-foreground leading-[1.6] space-y-2.5">
                 <p>
                   Send the affected product route or claim together with the public vendor
                   documentation, pricing page, legal entity notice, or terms clause URL.
@@ -82,14 +82,14 @@ export default function CorrectionsPage() {
 
             <Card className="border-border bg-surface">
               <CardHeader className="pb-3">
-                <Badge variant="secondary" className="w-fit text-[11px] font-mono mb-2">
+                <Badge variant="secondary" className="w-fit text-[13px] font-mono mb-2">
                   STEP 02 · EVIDENCE CHECK
                 </Badge>
-                <CardTitle className="text-base font-semibold">
+                <CardTitle className="text-lg font-semibold leading-[1.25]">
                   Verify Against Primary Sources
                 </CardTitle>
               </CardHeader>
-              <CardContent className="text-xs text-muted-foreground leading-relaxed space-y-2">
+              <CardContent className="text-[15px] text-muted-foreground leading-[1.6] space-y-2.5">
                 <p>
                   Claims are verified strictly against public primary documentation and checked for
                   INR billing, GST invoicing, contracting entities, pricing tiers, and API access.
@@ -102,14 +102,14 @@ export default function CorrectionsPage() {
 
             <Card className="border-border bg-surface">
               <CardHeader className="pb-3">
-                <Badge variant="secondary" className="w-fit text-[11px] font-mono mb-2">
+                <Badge variant="secondary" className="w-fit text-[13px] font-mono mb-2">
                   STEP 03 · ACTION
                 </Badge>
-                <CardTitle className="text-base font-semibold">
+                <CardTitle className="text-lg font-semibold leading-[1.25]">
                   Correct, Withhold, or Remove
                 </CardTitle>
               </CardHeader>
-              <CardContent className="text-xs text-muted-foreground leading-relaxed space-y-2">
+              <CardContent className="text-[15px] text-muted-foreground leading-[1.6] space-y-2.5">
                 <p>
                   Verified updates enter governance review prior to any public release manifest change.
                   Credible rights concerns or disputed items are withheld or removed upon verification.
@@ -124,13 +124,13 @@ export default function CorrectionsPage() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             <Card className="border-border bg-surface">
               <CardHeader className="pb-3">
-                <CardTitle className="text-base font-semibold flex items-center gap-2">
+                <CardTitle className="text-lg font-semibold leading-[1.25] flex items-center gap-2">
                   <CheckCircle2 className="h-4 w-4 text-primary shrink-0" aria-hidden="true" />
                   <span>What Vendors Can Request to Update</span>
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                <ul className="space-y-2 text-xs text-muted-foreground leading-relaxed list-disc list-inside">
+                <ul className="space-y-2 text-[15px] text-muted-foreground leading-[1.6] list-disc list-inside">
                   <li>Public pricing plan currencies, seat minimums, and annual commitment terms</li>
                   <li>Indian legal contracting entity details, INR billing availability, and GST invoice issuance</li>
                   <li>Documented public API / webhook documentation URLs and integration mechanisms</li>
@@ -141,14 +141,14 @@ export default function CorrectionsPage() {
 
             <Card className="border-border bg-surface">
               <CardHeader className="pb-3">
-                <CardTitle className="text-base font-semibold flex items-center gap-2">
+                <CardTitle className="text-lg font-semibold leading-[1.25] flex items-center gap-2">
                   <Scale className="h-4 w-4 text-primary shrink-0" aria-hidden="true" />
                   <span>Rights, Terms &amp; Synthetic Fixture Boundaries</span>
                 </CardTitle>
               </CardHeader>
-              <CardContent className="space-y-3 text-xs text-muted-foreground leading-relaxed">
+              <CardContent className="space-y-3 text-[15px] text-muted-foreground leading-[1.6]">
                 <div className="flex items-start gap-2">
-                  <ShieldAlert className="h-4 w-4 text-amber-800 shrink-0 mt-0.5" aria-hidden="true" />
+                  <ShieldAlert className="h-4 w-4 text-amber-800 shrink-0 mt-1" aria-hidden="true" />
                   <p>
                     {publishedCount > 0
                       ? `Published catalogue profiles (${publishedCount} active ${
@@ -158,13 +158,13 @@ export default function CorrectionsPage() {
                   </p>
                 </div>
                 <div className="pt-2 flex flex-wrap gap-3">
-                  <Button asChild variant="outline" size="sm" className="text-xs">
+                  <Button asChild variant="outline" size="sm" className="text-[13px]">
                     <Link href="/software">
                       Inspect Directory
                       <ArrowRight className="h-3.5 w-3.5 ml-1" aria-hidden="true" />
                     </Link>
                   </Button>
-                  <Button asChild variant="ghost" size="sm" className="text-xs">
+                  <Button asChild variant="ghost" size="sm" className="text-[13px]">
                     <Link href="/compare">Compare Workspace</Link>
                   </Button>
                 </div>

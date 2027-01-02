@@ -56,7 +56,7 @@ export function ExistingStackEditor({
     <Card className="rounded-none border-border bg-surface shadow-none">
       <CardHeader className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-border bg-muted/20 pb-4">
         <div className="space-y-1">
-          <CardTitle className="text-lg tracking-tight">Existing GTM Stack (Optional)</CardTitle>
+          <CardTitle className="text-xl sm:text-2xl leading-[1.2] tracking-tight">Existing GTM Stack (Optional)</CardTitle>
           <CardDescription>
             List current tools to detect capability coverage, overlaps, duplicate entries, and spend baseline.
             {publishedProducts.length === 0
@@ -90,7 +90,7 @@ export function ExistingStackEditor({
                       variant={
                         item.source === 'published_catalogue' ? 'default' : 'outline'
                       }
-                      className="text-[11px]"
+                      className="text-[13px]"
                     >
                       {item.source === 'published_catalogue'
                         ? 'Catalogue reference'

@@ -27,16 +27,16 @@ export default function RootError({
             <div className="p-3 rounded-full bg-muted text-destructive w-fit mx-auto" aria-hidden="true">
               <AlertTriangle className="h-8 w-8 text-destructive" />
             </div>
-            <CardTitle className="text-2xl font-bold text-foreground">
+            <CardTitle className="text-2xl font-bold leading-[1.2] text-foreground">
               An unexpected error occurred
             </CardTitle>
-            <CardDescription className="text-sm text-muted-foreground max-w-md mx-auto">
+            <CardDescription className="text-[15px] leading-[1.6] text-muted-foreground max-w-md mx-auto">
               We encountered an issue while loading this view. You can try recovering or return to the application homepage.
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-6">
             {error.digest && (
-              <p className="text-xs font-mono text-muted-foreground">
+              <p className="text-[13px] font-mono leading-[1.4] text-muted-foreground">
                 Error Reference: {error.digest}
               </p>
             )}

@@ -14,20 +14,20 @@ import {
 function IndiaStatusText({ status }: { status: 'confirmed' | 'not_supported' | 'unknown' }) {
   if (status === 'confirmed') {
     return (
-      <span className="inline-flex items-center rounded border border-emerald-700/35 bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-900 whitespace-nowrap">
+      <span className="inline-flex items-center rounded border border-emerald-700/35 bg-emerald-50 px-2.5 py-1 text-[13px] leading-[1.4] font-semibold text-emerald-900 whitespace-nowrap">
         Confirmed
       </span>
     );
   }
   if (status === 'not_supported') {
     return (
-      <span className="inline-flex items-center rounded border border-amber-700/35 bg-amber-50 px-2.5 py-1 text-xs font-semibold text-amber-900 whitespace-nowrap">
+      <span className="inline-flex items-center rounded border border-amber-700/35 bg-amber-50 px-2.5 py-1 text-[13px] leading-[1.4] font-semibold text-amber-900 whitespace-nowrap">
         Not supported
       </span>
     );
   }
   return (
-    <span className="inline-flex items-center rounded border border-slate-300 bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-700 whitespace-nowrap">
+    <span className="inline-flex items-center rounded border border-slate-300 bg-slate-100 px-2.5 py-1 text-[13px] leading-[1.4] font-medium text-slate-700 whitespace-nowrap">
       Unknown
     </span>
   );
@@ -49,22 +49,22 @@ export default function HomePage() {
       <section className="border-b border-border bg-background py-10 sm:py-14 lg:py-16">
         <PageContainer>
           <div className="max-w-3xl space-y-5 sm:space-y-6">
-            <p className="text-xs font-mono font-medium uppercase tracking-wider text-primary">
+            <p className="text-[13px] font-mono font-medium uppercase tracking-wider leading-[1.4] text-primary">
               For Indian B2B SaaS founders, growth teams, RevOps &amp; agencies
             </p>
 
-            <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-foreground leading-[1.08]">
+            <h1 className="text-[32px] sm:text-5xl font-bold tracking-tight text-foreground leading-[1.15]">
               SaaS tools for Indian startups, evaluated on facts.
             </h1>
 
-            <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-2xl">
+            <p className="text-base sm:text-lg text-muted-foreground leading-[1.6] max-w-2xl">
               Discover and evaluate software to run your startup. Check published pricing in its
               original currency, separate INR billing from GST invoice availability, and inspect
               linked sources before you buy.
             </p>
 
             <div className="flex flex-wrap items-center gap-x-6 gap-y-3 pt-1">
-              <Button asChild size="lg" className="min-h-11 px-6 text-sm font-semibold">
+              <Button asChild size="lg" className="min-h-11 px-6 text-[15px] font-semibold">
                 <Link href="#jobs">
                   Find tools by job
                   <ArrowRight className="ml-1.5 h-4 w-4" aria-hidden="true" />
@@ -72,13 +72,13 @@ export default function HomePage() {
               </Button>
               <Link
                 href="/compare"
-                className="inline-flex min-h-11 items-center text-sm font-medium text-muted-foreground underline underline-offset-4 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 rounded-sm px-1"
+                className="inline-flex min-h-11 items-center text-[15px] font-medium text-muted-foreground underline underline-offset-4 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 rounded-sm px-1"
               >
                 Compare two tools
               </Link>
             </div>
 
-            <p className="text-xs font-medium text-muted-foreground pt-1">
+            <p className="text-[13px] font-medium leading-[1.4] text-muted-foreground pt-1">
               No sign-up &middot; No paid rankings &middot; Unknowns shown as unknown
             </p>
           </div>
@@ -95,7 +95,7 @@ export default function HomePage() {
             <div className="space-y-2 max-w-2xl">
               <h2
                 id="tool-directory-count-heading"
-                className="text-xs font-mono font-semibold uppercase tracking-wider text-primary"
+                className="text-[13px] font-mono font-semibold uppercase tracking-wider leading-[1.4] text-primary"
               >
                 Total published tools
               </h2>
@@ -103,22 +103,22 @@ export default function HomePage() {
                 <span className="text-4xl sm:text-5xl font-bold tracking-tight tabular-nums text-foreground leading-none">
                   {catalogueUpdate.totalPublishedTools}
                 </span>
-                <span className="text-base sm:text-lg font-medium text-foreground">
+                <span className="text-lg font-medium text-foreground">
                   {catalogueUpdate.totalPublishedTools === 1
                     ? 'tool available'
                     : catalogueUpdate.headlineLabel}
                 </span>
               </div>
               {catalogueUpdate.summary && (
-                <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed max-w-xl">
+                <p className="text-[15px] text-muted-foreground leading-[1.6] max-w-xl">
                   {catalogueUpdate.summary}
                 </p>
               )}
             </div>
 
             {catalogueUpdate.formattedUpdatedAt && (
-              <dl className="flex flex-col sm:items-end gap-1.5 border-t border-border pt-4 sm:border-t-0 sm:pt-0 sm:pl-6 shrink-0 text-sm">
-                <div className="flex flex-wrap sm:flex-col sm:items-end gap-x-2 text-xs text-muted-foreground">
+              <dl className="flex flex-col sm:items-end gap-1.5 border-t border-border pt-4 sm:border-t-0 sm:pt-0 sm:pl-6 shrink-0 text-[13px] leading-[1.4]">
+                <div className="flex flex-wrap sm:flex-col sm:items-end gap-x-2 text-[13px] text-muted-foreground">
                   <dt className="sr-only">Tool directory launch date</dt>
                   <dd className="font-mono text-foreground/80">
                     Tool directory launched: {catalogueUpdate.formattedUpdatedAt}
@@ -134,10 +134,10 @@ export default function HomePage() {
       <section id="jobs" className="scroll-mt-20 border-b border-border py-11 sm:py-14">
         <PageContainer>
           <div className="max-w-2xl space-y-2 mb-8">
-            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight leading-[1.2] text-foreground">
               What do you need to get done?
             </h2>
-            <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
+            <p className="text-[15px] sm:text-base text-muted-foreground leading-[1.6]">
               Start with the job your team needs to run. Each category opens the filtered directory
               with live published profiles.
             </p>
@@ -152,7 +152,7 @@ export default function HomePage() {
                 >
                   <div className="space-y-2">
                     <div className="flex items-baseline justify-between gap-3">
-                      <h3 className="text-lg font-semibold text-foreground group-hover:text-primary transition-colors">
+                      <h3 className="text-lg font-semibold leading-[1.25] text-foreground group-hover:text-primary transition-colors">
                         {item.jobTitle}
                       </h3>
                       <ArrowRight
@@ -160,16 +160,16 @@ export default function HomePage() {
                         aria-hidden="true"
                       />
                     </div>
-                    <p className="text-xs font-mono uppercase tracking-wide text-muted-foreground">
+                    <p className="text-[13px] font-mono uppercase tracking-wide leading-[1.4] text-muted-foreground">
                       {item.category}
                     </p>
-                    <p className="text-sm text-muted-foreground leading-relaxed">
+                    <p className="text-[15px] text-muted-foreground leading-[1.6]">
                       {item.productNames.length > 0
                         ? item.productNames.join(', ')
                         : 'No published tools in this category yet.'}
                     </p>
                   </div>
-                  <span className="text-xs font-medium text-primary">{item.countLabel}</span>
+                  <span className="text-[13px] font-medium leading-[1.4] text-primary">{item.countLabel}</span>
                 </Link>
               </li>
             ))}
@@ -181,10 +181,10 @@ export default function HomePage() {
       <section id="india" className="scroll-mt-20 border-b border-border py-14 sm:py-16">
         <PageContainer>
           <div className="max-w-2xl space-y-2 mb-8">
-            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight leading-[1.2] text-foreground">
               Buying from India? Check real pricing and billing facts
             </h2>
-            <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
+            <p className="text-[15px] sm:text-base text-muted-foreground leading-[1.6]">
               INR billing and GST invoicing are tracked as separate catalogue-wide attributes—having
               one does not guarantee the other. Unconfirmed values stay labelled unknown until
               public vendor documentation confirms them.
@@ -192,7 +192,7 @@ export default function HomePage() {
           </div>
 
           {!hasPublished ? (
-            <div className="border border-border bg-surface p-6 text-sm text-muted-foreground">
+            <div className="border border-border bg-surface p-6 text-[15px] leading-[1.6] text-muted-foreground">
               No live vendor profiles are currently published. Check the{' '}
               <Link href="/software" className="font-medium text-primary underline underline-offset-4">
                 software directory
@@ -204,14 +204,14 @@ export default function HomePage() {
               {/* Live Procurement Summary Strip (hairline rules, no box clutter) */}
               <dl className="grid grid-cols-1 sm:grid-cols-3 gap-6 border-y border-border py-6 mb-8">
                 <div className="space-y-1">
-                  <dt className="text-xs font-mono uppercase tracking-wide text-muted-foreground">
+                  <dt className="text-[13px] font-mono uppercase tracking-wide leading-[1.4] text-muted-foreground">
                     Confirmed INR billing
                   </dt>
                   <dd className="space-y-1">
-                    <span className="block text-2xl sm:text-3xl font-bold tabular-nums text-foreground">
+                    <span className="block text-2xl sm:text-3xl font-bold tabular-nums leading-[1.2] text-foreground">
                       {indiaSummary.inrConfirmed.length} of {indiaSummary.totalProducts}
                     </span>
-                    <span className="block text-xs text-muted-foreground leading-relaxed">
+                    <span className="block text-[13px] leading-[1.4] text-muted-foreground">
                       {indiaSummary.inrConfirmed.length > 0
                         ? indiaSummary.inrConfirmed.map((p) => p.name).join(', ')
                         : 'None confirmed yet'}
@@ -220,14 +220,14 @@ export default function HomePage() {
                 </div>
 
                 <div className="space-y-1 sm:border-l sm:border-border sm:pl-6">
-                  <dt className="text-xs font-mono uppercase tracking-wide text-muted-foreground">
+                  <dt className="text-[13px] font-mono uppercase tracking-wide leading-[1.4] text-muted-foreground">
                     Confirmed GST invoices
                   </dt>
                   <dd className="space-y-1">
-                    <span className="block text-2xl sm:text-3xl font-bold tabular-nums text-foreground">
+                    <span className="block text-2xl sm:text-3xl font-bold tabular-nums leading-[1.2] text-foreground">
                       {indiaSummary.gstConfirmed.length} of {indiaSummary.totalProducts}
                     </span>
-                    <span className="block text-xs text-muted-foreground leading-relaxed">
+                    <span className="block text-[13px] leading-[1.4] text-muted-foreground">
                       {indiaSummary.gstConfirmed.length > 0
                         ? indiaSummary.gstConfirmed.map((p) => p.name).join(', ')
                         : 'None confirmed yet'}
@@ -236,14 +236,14 @@ export default function HomePage() {
                 </div>
 
                 <div className="space-y-1 sm:border-l sm:border-border sm:pl-6">
-                  <dt className="text-xs font-mono uppercase tracking-wide text-muted-foreground">
+                  <dt className="text-[13px] font-mono uppercase tracking-wide leading-[1.4] text-muted-foreground">
                     Unconfirmed records
                   </dt>
                   <dd className="space-y-1">
-                    <span className="block text-2xl sm:text-3xl font-bold tabular-nums text-foreground">
+                    <span className="block text-2xl sm:text-3xl font-bold tabular-nums leading-[1.2] text-foreground">
                       {indiaSummary.inrUnconfirmedCount} INR / {indiaSummary.gstUnconfirmedCount} GST
                     </span>
-                    <span className="block text-xs text-muted-foreground leading-relaxed">
+                    <span className="block text-[13px] leading-[1.4] text-muted-foreground">
                       Shown as unknown until public vendor documentation confirms them.
                     </span>
                   </dd>
@@ -252,9 +252,9 @@ export default function HomePage() {
 
               {/* Desktop Real Product Table */}
               <div className="hidden md:block border border-border bg-surface overflow-x-auto">
-                <table className="w-full border-collapse text-sm">
+                <table className="w-full border-collapse text-[15px]">
                   <thead>
-                    <tr className="border-b border-border bg-muted/50 text-left text-xs font-mono uppercase tracking-wide text-foreground/80">
+                    <tr className="border-b border-border bg-muted/50 text-left text-[13px] font-mono uppercase tracking-wide leading-[1.4] text-foreground/80">
                       <th scope="col" className="py-3.5 px-5 font-semibold">
                         Product
                       </th>
@@ -294,7 +294,7 @@ export default function HomePage() {
                             {row.pricingMeta}
                           </div>
                           {row.pricingCurrency === 'USD' && row.inrBilling.status === 'confirmed' && (
-                            <div className="text-xs text-muted-foreground mt-1">
+                            <div className="text-[13px] leading-[1.4] text-muted-foreground mt-1">
                               Listed in USD; separate INR billing confirmed by vendor.
                             </div>
                           )}
@@ -305,7 +305,7 @@ export default function HomePage() {
                         <td className="border-l border-border/70 py-4 px-5 align-top">
                           <IndiaStatusText status={row.gstInvoices.status} />
                         </td>
-                        <td className="border-l border-border/70 py-4 px-5 align-top font-mono text-[13px] text-foreground/80 whitespace-nowrap">
+                        <td className="border-l border-border/70 py-4 px-5 align-top font-mono text-[14px] text-foreground/80 whitespace-nowrap">
                           {row.lastVerifiedDate ?? 'Unknown'}
                         </td>
                       </tr>
@@ -326,9 +326,9 @@ export default function HomePage() {
                         >
                           {row.name}
                         </Link>
-                        <p className="text-[13px] text-muted-foreground">{row.category}</p>
+                        <p className="text-[13px] leading-[1.4] text-muted-foreground">{row.category}</p>
                       </div>
-                      <span className="font-mono text-xs text-foreground/80 shrink-0 pt-1">
+                      <span className="font-mono text-[13px] leading-[1.4] text-foreground/80 shrink-0 pt-1">
                         {row.lastVerifiedDate ?? 'Unknown'}
                       </span>
                     </div>
@@ -337,15 +337,15 @@ export default function HomePage() {
                       <p className="text-[15px] font-mono font-semibold tabular-nums text-foreground">
                         {row.pricingDisplay}
                       </p>
-                      <p className="text-[13px] text-muted-foreground">{row.pricingMeta}</p>
+                      <p className="text-[13px] leading-[1.4] text-muted-foreground">{row.pricingMeta}</p>
                       {row.pricingCurrency === 'USD' && row.inrBilling.status === 'confirmed' && (
-                        <p className="text-xs text-muted-foreground">
+                        <p className="text-[13px] leading-[1.4] text-muted-foreground">
                           Listed in USD; separate INR billing confirmed by vendor.
                         </p>
                       )}
                     </div>
 
-                    <dl className="grid grid-cols-2 gap-3 pt-1 text-[13px]">
+                    <dl className="grid grid-cols-2 gap-3 pt-1 text-[13px] leading-[1.4]">
                       <div className="space-y-1">
                         <dt className="text-muted-foreground">INR billing</dt>
                         <dd>
@@ -363,7 +363,7 @@ export default function HomePage() {
                 ))}
               </ul>
 
-              <div className="mt-5 flex flex-wrap items-center justify-between gap-3 text-xs text-muted-foreground">
+              <div className="mt-5 flex flex-wrap items-center justify-between gap-3 text-[13px] leading-[1.4] text-muted-foreground">
                 <span>
                   Prices reflect original listed currency, billing basis, and interval without
                   assumed FX conversion.
@@ -386,13 +386,13 @@ export default function HomePage() {
         <PageContainer>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
             <div className="lg:col-span-6 space-y-4">
-              <p className="text-xs font-mono uppercase tracking-wider text-muted-foreground">
+              <p className="text-[13px] font-mono uppercase tracking-wider leading-[1.4] text-muted-foreground">
                 Stack Builder
               </p>
-              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight leading-[1.2] text-foreground">
                 Check fit, overlap, and budget before you subscribe
               </h2>
-              <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
+              <p className="text-[15px] sm:text-base text-muted-foreground leading-[1.6]">
                 Enter your team size, stage, existing tools, and monthly budget ceiling. The
                 deterministic audit checks hard constraints, currency mix, and documented
                 integrations—without AI guesswork or accounts.
@@ -400,7 +400,7 @@ export default function HomePage() {
               <div className="pt-1">
                 <Link
                   href="/stack-builder"
-                  className="inline-flex min-h-10 items-center gap-1.5 text-sm font-medium text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
+                  className="inline-flex min-h-10 items-center gap-1.5 text-[15px] font-medium text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
                 >
                   Open Stack Builder
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -410,35 +410,35 @@ export default function HomePage() {
 
             <ol className="lg:col-span-6 divide-y divide-border border-t border-b border-border">
               <li className="py-4 flex gap-4">
-                <span className="font-mono text-xs text-muted-foreground pt-0.5 shrink-0">01</span>
+                <span className="font-mono text-[13px] leading-[1.4] text-muted-foreground pt-0.5 shrink-0">01</span>
                 <div className="space-y-1">
-                  <h3 className="text-sm font-semibold text-foreground">
+                  <h3 className="text-base font-semibold leading-[1.25] text-foreground">
                     Set context and hard limits
                   </h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed">
+                  <p className="text-[15px] text-muted-foreground leading-[1.6]">
                     Capture company stage, geography, budget cap, and mandatory capabilities.
                   </p>
                 </div>
               </li>
               <li className="py-4 flex gap-4">
-                <span className="font-mono text-xs text-muted-foreground pt-0.5 shrink-0">02</span>
+                <span className="font-mono text-[13px] leading-[1.4] text-muted-foreground pt-0.5 shrink-0">02</span>
                 <div className="space-y-1">
-                  <h3 className="text-sm font-semibold text-foreground">
+                  <h3 className="text-base font-semibold leading-[1.25] text-foreground">
                     Flag overlaps and missing evidence
                   </h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed">
+                  <p className="text-[15px] text-muted-foreground leading-[1.6]">
                     Highlights duplicate tools, unverified requirements, and pricing that needs
                     manual vendor confirmation.
                   </p>
                 </div>
               </li>
               <li className="py-4 flex gap-4">
-                <span className="font-mono text-xs text-muted-foreground pt-0.5 shrink-0">03</span>
+                <span className="font-mono text-[13px] leading-[1.4] text-muted-foreground pt-0.5 shrink-0">03</span>
                 <div className="space-y-1">
-                  <h3 className="text-sm font-semibold text-foreground">
+                  <h3 className="text-base font-semibold leading-[1.25] text-foreground">
                     Review an explainable action list
                   </h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed">
+                  <p className="text-[15px] text-muted-foreground leading-[1.6]">
                     Produces repeatable keep, replace, or investigate steps with cost assumptions
                     and print-ready export.
                   </p>
@@ -454,13 +454,13 @@ export default function HomePage() {
         <PageContainer>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
             <div className="lg:col-span-5 space-y-4">
-              <p className="text-xs font-mono uppercase tracking-wider text-muted-foreground">
+              <p className="text-[13px] font-mono uppercase tracking-wider leading-[1.4] text-muted-foreground">
                 Side-by-Side Comparison
               </p>
-              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight leading-[1.2] text-foreground">
                 Compare two to four tools on the same criteria
               </h2>
-              <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
+              <p className="text-[15px] sm:text-base text-muted-foreground leading-[1.6]">
                 Line up shortlisted products across listed pricing, API and trial access,
                 documented integrations (keeping verified, vendor-claimed, and unverified labels
                 separate), and India billing status.
@@ -468,7 +468,7 @@ export default function HomePage() {
               <div className="pt-1">
                 <Link
                   href="/compare"
-                  className="inline-flex min-h-10 items-center gap-1.5 text-sm font-medium text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
+                  className="inline-flex min-h-10 items-center gap-1.5 text-[15px] font-medium text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
                 >
                   Compare tools
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -479,7 +479,7 @@ export default function HomePage() {
             <div className="lg:col-span-7">
               {comparison ? (
                 <div className="border border-border bg-surface">
-                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-muted/40 px-4 py-2.5 text-xs">
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-muted/40 px-4 py-2.5 text-[13px] leading-[1.4]">
                     <span className="font-mono uppercase tracking-wide text-muted-foreground">
                       Live example from catalogue
                     </span>
@@ -497,12 +497,12 @@ export default function HomePage() {
                     tabIndex={0}
                     className="overflow-x-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
                   >
-                    <table className="w-full min-w-[440px] border-collapse text-sm">
+                    <table className="w-full min-w-[440px] border-collapse text-[14px] sm:text-[15px]">
                       <thead>
                         <tr className="border-b border-border bg-muted/30 text-left">
                           <th
                             scope="col"
-                            className="py-3.5 px-4 sm:px-5 text-xs font-mono uppercase tracking-wide text-foreground/80 font-semibold"
+                            className="py-3.5 px-4 sm:px-5 text-[13px] font-mono uppercase tracking-wide leading-[1.4] text-foreground/80 font-semibold"
                           >
                             Attribute
                           </th>
@@ -520,15 +520,15 @@ export default function HomePage() {
                           </th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-border text-sm">
+                      <tbody className="divide-y divide-border text-[14px] sm:text-[15px]">
                         <tr>
                           <th scope="row" className="py-3.5 px-4 sm:px-5 text-left font-medium text-foreground/80">
                             Entry paid plan
                           </th>
-                          <td className="border-l border-border/70 py-3.5 px-4 sm:px-5 font-mono text-[13px] font-medium text-foreground">
+                          <td className="border-l border-border/70 py-3.5 px-4 sm:px-5 font-mono text-[14px] font-medium text-foreground">
                             {comparison.left.pricingDisplay}
                           </td>
-                          <td className="border-l border-border/70 py-3.5 px-4 sm:px-5 font-mono text-[13px] font-medium text-foreground">
+                          <td className="border-l border-border/70 py-3.5 px-4 sm:px-5 font-mono text-[14px] font-medium text-foreground">
                             {comparison.right.pricingDisplay}
                           </td>
                         </tr>
@@ -594,10 +594,10 @@ export default function HomePage() {
       <section id="how" className="scroll-mt-20 py-14 sm:py-16">
         <PageContainer>
           <div className="max-w-2xl space-y-2 mb-10">
-            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight leading-[1.2] text-foreground">
               How we check every fact
             </h2>
-            <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
+            <p className="text-[15px] sm:text-base text-muted-foreground leading-[1.6]">
               Every published profile separates sourced public facts from vendor claims and
               unverified gaps.
             </p>
@@ -605,8 +605,8 @@ export default function HomePage() {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <div className="border-t border-border pt-5 space-y-2">
-              <h3 className="text-lg font-semibold text-foreground">Sources and dates</h3>
-              <p className="text-sm text-muted-foreground leading-relaxed">
+              <h3 className="text-lg font-semibold leading-[1.25] text-foreground">Sources and dates</h3>
+              <p className="text-[15px] text-muted-foreground leading-[1.6]">
                 Product pages link back to the public documentation we checked and display each
                 profile&apos;s own verification date
                 {verification.oldestVerifiedDate && verification.newestVerifiedDate
@@ -616,22 +616,22 @@ export default function HomePage() {
             </div>
 
             <div className="border-t border-border pt-5 space-y-2">
-              <h3 className="text-lg font-semibold text-foreground">No pay-to-rank</h3>
-              <p className="text-sm text-muted-foreground leading-relaxed">
+              <h3 className="text-lg font-semibold leading-[1.25] text-foreground">No pay-to-rank</h3>
+              <p className="text-[15px] text-muted-foreground leading-[1.6]">
                 Vendors cannot buy higher placement, remove documented caveats, or turn an unknown
                 INR billing or GST invoice attribute into a confirmed label.
               </p>
             </div>
 
             <div className="border-t border-border pt-5 space-y-2">
-              <h3 className="text-lg font-semibold text-foreground">Corrections and removals</h3>
-              <p className="text-sm text-muted-foreground leading-relaxed">
+              <h3 className="text-lg font-semibold leading-[1.25] text-foreground">Corrections and removals</h3>
+              <p className="text-[15px] text-muted-foreground leading-[1.6]">
                 Anyone can flag an outdated price, submit official India billing proof, or request a
                 correction with no accounts or tracking forms.
               </p>
               <Link
                 href="/corrections"
-                className="inline-flex min-h-8 items-center gap-1 pt-1 text-sm font-medium text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
+                className="inline-flex min-h-8 items-center gap-1 pt-1 text-[15px] font-medium text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
               >
                 Corrections &amp; removal process
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -646,10 +646,10 @@ export default function HomePage() {
         <PageContainer>
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
             <div className="space-y-2 max-w-xl">
-              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight leading-[1.2] text-white">
                 Start with the job, then verify the tool
               </h2>
-              <p className="text-sm text-slate-300 leading-relaxed">
+              <p className="text-[15px] sm:text-base text-slate-300 leading-[1.6]">
                 Browse published profiles by category, check pricing and billing facts, and build a
                 grounded shortlist.
               </p>
