@@ -35,10 +35,10 @@ export function BusinessContextForm({
 
   return (
     <Card className="rounded-none border-border bg-surface shadow-none">
-      <CardHeader className="border-b border-border bg-muted/20 pb-4">
+      <CardHeader className="border-b border-border bg-muted/20 pb-4 space-y-1.5">
         <CardTitle className="text-lg tracking-tight">1. Business Context</CardTitle>
-        <CardDescription>
-          Describe your company operating profile. Missing optional fields remain unset and are never guessed.
+        <CardDescription className="text-sm leading-relaxed">
+          Tell us about your company, team size, target geography, and GTM motion. This shapes deterministic requirement suggestions on Step 2—missing optional fields stay unset and are never guessed.
         </CardDescription>
       </CardHeader>
       <CardContent className="pt-5">
