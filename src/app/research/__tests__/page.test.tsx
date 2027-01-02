@@ -1,28 +1,65 @@
 import { describe, expect, it } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import ResearchPage from '../page';
-import { getPublishedProducts } from '@/lib/data/catalogue';
+import { getCatalogueMetadata, getPublishedProducts } from '@/lib/data/catalogue';
 
 describe('ResearchPage (/research)', () => {
-  it('explains research methodology, evidence labels, live profile count, and honest planned status with zero forms or fabricated benchmarks', () => {
+  it('presents the requested methodology structure with honest evidence distinctions', () => {
+    const { container } = render(<ResearchPage />);
+
+    expect(
+      screen.getByRole('heading', { level: 1, name: /How we research and evaluate software/i })
+    ).toBeDefined();
+
+    for (const heading of [
+      /What we research/i,
+      /How research works/i,
+      /Understanding evidence/i,
+      /Pricing and India-specific checks/i,
+      /Limitations/i,
+      /Corrections and updates/i,
+      /Original research/i,
+    ]) {
+      expect(screen.getByRole('heading', { level: 2, name: heading })).toBeDefined();
+    }
+
+    for (const label of [
+      'Verified',
+      'Vendor-claimed',
+      'Unverified',
+      'Unknown',
+      'Explicitly absent / Not supported',
+    ]) {
+      expect(screen.getByText(label)).toBeDefined();
+    }
+
+    expect(screen.getByText('Select relevant software')).toBeDefined();
+    expect(screen.getByText('Apply publication and source controls')).toBeDefined();
+    expect(screen.getByText(/₹1,799/)).toBeDefined();
+    expect(screen.getByText(/Freshsales/)).toBeDefined();
+    expect(screen.getByText(/Planned · Not yet published/)).toBeDefined();
+
+    expect(container.querySelector('form')).toBeNull();
+    expect(container.querySelector('input')).toBeNull();
+    expect(screen.getByRole('link', { name: /Browse the software directory/i }).getAttribute('href')).toBe('/software');
+    expect(
+      screen.getByRole('link', { name: /View the correction & removal process/i }).getAttribute('href')
+    ).toBe('/corrections');
+  });
+
+  it('reports live catalogue counts without inventing research findings', () => {
+    const metadata = getCatalogueMetadata();
     const publishedCount = getPublishedProducts().length;
     const { container } = render(<ResearchPage />);
 
     expect(
-      screen.getByRole('heading', { level: 1, name: /How GeekyGadgets Researches Software/i })
+      screen.getByText(
+        new RegExp(
+          `${metadata.total_products} products, ${metadata.total_pricing_plans} pricing plans, ${metadata.total_integrations} integrations and ${metadata.total_india_suitability} India evaluations`
+        )
+      )
     ).toBeDefined();
-    expect(screen.getByText('Source selection')).toBeDefined();
-    expect(screen.getByText('Fact verification')).toBeDefined();
-    expect(screen.getByText('Pricing verification')).toBeDefined();
-    expect(screen.getByText('India-specific commercial checks')).toBeDefined();
-    expect(screen.getByText('Evidence labels & uncertainty')).toBeDefined();
-    expect(screen.getByText('Updates & correction process')).toBeDefined();
-    expect(screen.getByText('None published yet (planned)')).toBeDefined();
-    expect(screen.getByText(String(publishedCount))).toBeDefined();
-
-    // Zero PII-collecting forms or fabricated survey statistics
-    expect(container.querySelector('form')).toBeNull();
-    expect(container.querySelector('input')).toBeNull();
-    expect(screen.getByRole('link', { name: /View Corrections & Removal Process/i }).getAttribute('href')).toBe('/corrections');
+    expect(publishedCount).toBe(metadata.total_products);
+    expect(container.textContent).not.toMatch(/\b\d+(\.\d+)?% (of|sample|respondents)/i);
   });
 });
