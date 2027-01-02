@@ -121,9 +121,9 @@ export default function HomePage() {
                     {isDemoMode ? 'SYNTHETIC SANDBOX' : 'LIVE CATALOGUE'}
                   </Badge>
                 </div>
-                <CardTitle className="text-base font-bold text-foreground">
+                <h2 className="font-semibold leading-none tracking-tight text-base font-bold text-foreground">
                   Publication Controls &amp; Verification Standard
-                </CardTitle>
+                </h2>
               </CardHeader>
               <CardContent className="pt-4 space-y-3 text-xs">
                 <div className="grid grid-cols-2 gap-3">

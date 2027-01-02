@@ -291,6 +291,7 @@ export function SoftwareCatalogueIndex({
 
   return (
     <div className="space-y-8">
+      <h2 className="sr-only">Software Catalogue Directory &amp; Filters</h2>
       {(isDemoMode || products.length > 0) && (
         <CatalogueStatusBanner isDemoMode={isDemoMode} context="directory" />
       )}

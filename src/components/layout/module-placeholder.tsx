@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardHeader } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 
@@ -29,9 +29,9 @@ export function ModulePlaceholder({
             Target: {plannedPhase}
           </span>
         </div>
-        <CardTitle className="text-xl font-semibold text-foreground">
+        <h2 className="font-semibold leading-none tracking-tight text-xl text-foreground">
           {moduleName} Shell
-        </CardTitle>
+        </h2>
         <CardDescription className="text-sm text-muted-foreground leading-relaxed">
           {description}
         </CardDescription>
@@ -39,9 +39,9 @@ export function ModulePlaceholder({
 
       <CardContent className="space-y-6">
         <div className="rounded-md border border-border bg-muted/40 p-4 space-y-3">
-          <h2 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+          <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
             Planned Capabilities
-          </h2>
+          </h3>
           <ul className="text-xs space-y-2 text-foreground/80">
             {plannedFeatures.map((feature) => (
               <li key={feature} className="flex items-start gap-2">

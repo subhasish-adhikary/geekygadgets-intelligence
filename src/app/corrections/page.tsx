@@ -53,6 +53,10 @@ export default function CorrectionsPage() {
             </Badge>
           </div>
 
+          <h2 className="text-lg font-semibold tracking-tight text-foreground">
+            Correction, Verification &amp; Removal Process
+          </h2>
+
           <VendorContactPathway variant="panel" />
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">

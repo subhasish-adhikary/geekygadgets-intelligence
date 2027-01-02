@@ -358,10 +358,10 @@ export function ProductCompareWorkspace({
       <Card className="border-border bg-surface shadow-sm">
         <CardHeader className="pb-3">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <CardTitle className="text-base font-semibold flex items-center gap-2">
+            <h2 className="font-semibold leading-none tracking-tight text-base flex items-center gap-2 text-foreground">
               <GitCompare className="h-4 w-4 text-primary shrink-0" aria-hidden="true" />
               <span>Select 2 to 4 Products to Compare</span>
-            </CardTitle>
+            </h2>
             <div className="flex flex-wrap items-center gap-2 text-xs">
               <span className="font-mono text-muted-foreground">
                 {selectedProducts.length} / {MAX_COMPARE_PRODUCTS} selected
