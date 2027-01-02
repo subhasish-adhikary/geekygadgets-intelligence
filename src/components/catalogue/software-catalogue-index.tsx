@@ -7,7 +7,6 @@ import {
   X,
   AlertCircle,
   Building2,
-  Tag,
   ArrowRight,
   ShieldCheck,
   CheckCircle2,
@@ -22,6 +21,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { CatalogueStatusBanner } from '@/components/governance/catalogue-status-banner';
 import { VendorContactPathway } from '@/components/governance/vendor-contact-pathway';
+import { ProductMark } from '@/components/catalogue/product-mark';
 import {
   PublicProduct,
   PublicVendor,
@@ -592,74 +592,71 @@ export function SoftwareCatalogueIndex({
                   key={product.slug}
                   className="flex flex-col justify-between border-r border-b border-border bg-surface p-5 sm:p-6 transition-colors hover:bg-muted/20"
                 >
-                  <div className="space-y-4 pb-5">
-                    {/* Category and Badges Row */}
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <Badge variant="secondary" className="text-[11px] font-mono font-medium">
-                        {product.category}
-                      </Badge>
-                      <div className="flex flex-wrap items-center gap-1.5">
-                        {priceInfo.hasFreePlan && (
-                          <Badge
-                            variant="outline"
-                            className="text-[11px] font-medium border-emerald-700/35 text-emerald-900 bg-emerald-50"
-                          >
-                            Free tier available
-                          </Badge>
-                        )}
-                        {missingCount > 0 && (
-                          <Badge
-                            variant="outline"
-                            className="text-[11px] font-medium border-amber-700/35 bg-amber-50 text-amber-900"
-                          >
-                            Incomplete info ({missingCount})
-                          </Badge>
+                  <div className="space-y-4">
+                    {/* Product Identity Row: Mark + Title + Vendor */}
+                    <div className="flex items-start gap-3.5">
+                      <ProductMark name={product.name} category={product.category} size="md" />
+                      <div className="min-w-0 flex-1 space-y-1">
+                        <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                          <h3 className="text-lg font-bold tracking-tight leading-snug">
+                            <Link
+                              href={`/software/${product.slug}`}
+                              className="inline-flex min-h-6 items-center hover:text-primary hover:underline transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
+                            >
+                              {product.name}
+                            </Link>
+                          </h3>
+                          {priceInfo.hasFreePlan && (
+                            <Badge
+                              variant="outline"
+                              className="rounded-sm text-[11px] font-medium border-emerald-700/35 text-emerald-900 bg-emerald-50"
+                            >
+                              Free tier available
+                            </Badge>
+                          )}
+                          {missingCount > 0 && (
+                            <Badge
+                              variant="outline"
+                              className="rounded-sm text-[11px] font-medium border-amber-700/35 bg-amber-50 text-amber-900"
+                            >
+                              Incomplete info ({missingCount})
+                            </Badge>
+                          )}
+                        </div>
+                        <p className="text-xs font-mono text-muted-foreground leading-snug">
+                          {product.category}
+                        </p>
+                        {vendor && (
+                          <p className="text-xs text-muted-foreground flex items-center gap-1.5">
+                            <Building2 className="h-3 w-3 shrink-0" aria-hidden="true" />
+                            <span>
+                              {vendor.name}
+                              {vendor.hq_country && ` · HQ: ${vendor.hq_country}`}
+                            </span>
+                          </p>
                         )}
                       </div>
                     </div>
 
-                    {/* Product Title and Vendor */}
-                    <div>
-                      <h3 className="text-lg font-bold tracking-tight">
-                        <Link
-                          href={`/software/${product.slug}`}
-                          className="inline-flex min-h-6 items-center hover:text-primary hover:underline transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
-                        >
-                          {product.name}
-                        </Link>
-                      </h3>
-                      {vendor && (
-                        <p className="text-xs text-muted-foreground mt-1 flex items-center gap-1.5">
-                          <Building2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                          <span>
-                            {vendor.name}
-                            {vendor.hq_country && ` · HQ: ${vendor.hq_country}`}
-                          </span>
-                        </p>
-                      )}
-                    </div>
-
-                    {/* Description */}
-                    <p className="text-sm text-muted-foreground line-clamp-2 leading-relaxed">
+                    {/* Concise One-to-Two Line Summary */}
+                    <p className="text-[15px] text-muted-foreground line-clamp-2 leading-relaxed">
                       {product.description}
                     </p>
-                  </div>
 
-                  <div className="space-y-4 pb-5">
-                    {/* Decision Summary: Starting Price & API Access */}
-                    <div className="border-y border-border/80 py-3 space-y-2">
-                      <div>
-                        <span className="text-[11px] font-mono uppercase tracking-wider text-muted-foreground block">
-                          Starting Price
+                    {/* Key Commercial Strip: Price & API */}
+                    <div className="grid grid-cols-1 gap-2 border-y border-border/80 py-3">
+                      <div className="flex flex-wrap items-baseline justify-between gap-2">
+                        <span className="text-[11px] font-mono uppercase tracking-wider text-muted-foreground">
+                          Listed Entry
                         </span>
-                        <p className="text-sm font-mono font-semibold tabular-nums text-foreground mt-0.5">
+                        <span className="text-[15px] font-mono font-semibold tabular-nums text-foreground">
                           {priceInfo.display}
-                        </p>
+                        </span>
                       </div>
-                      <div className="pt-2 border-t border-border/60 flex flex-wrap items-center justify-between gap-2 text-xs">
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                         <span className="inline-flex items-center gap-1 text-muted-foreground">
                           <Code2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                          <span>API:</span>
+                          <span>API</span>
                         </span>
                         <span className="font-medium text-foreground">
                           {product.api_status === 'Documented Public API'
@@ -669,84 +666,70 @@ export function SoftwareCatalogueIndex({
                       </div>
                     </div>
 
-                    {/* Primary Use Cases */}
+                    {/* Concise Top Capabilities (full list on profile page) */}
                     {product.primary_use_cases && product.primary_use_cases.length > 0 && (
-                      <div className="space-y-1.5">
-                        <span className="text-[11px] font-mono uppercase tracking-wider text-muted-foreground block">
-                          Primary Capabilities
+                      <p className="text-xs text-muted-foreground leading-relaxed">
+                        <span className="font-mono uppercase tracking-wide text-[11px] text-foreground/75 mr-1.5">
+                          Best for:
                         </span>
-                        <div className="flex flex-wrap gap-1.5">
-                          {product.primary_use_cases.slice(0, 3).map((useCase, idx) => (
-                            <span
-                              key={idx}
-                              className="inline-flex items-center text-xs bg-muted/70 text-foreground px-2 py-0.5 rounded"
-                            >
-                              <Tag className="h-2.5 w-2.5 mr-1 text-muted-foreground shrink-0" aria-hidden="true" />
-                              {useCase}
-                            </span>
-                          ))}
-                          {product.primary_use_cases.length > 3 && (
-                            <span className="inline-flex items-center text-xs text-muted-foreground px-1 py-0.5">
-                              +{product.primary_use_cases.length - 3} more
-                            </span>
-                          )}
-                        </div>
-                      </div>
+                        {product.primary_use_cases.slice(0, 2).map((useCase, idx) => (
+                          <React.Fragment key={useCase}>
+                            {idx > 0 && <span aria-hidden="true"> · </span>}
+                            <span className="text-foreground/90">{useCase}</span>
+                          </React.Fragment>
+                        ))}
+                        {product.primary_use_cases.length > 2 && (
+                          <span className="text-muted-foreground">
+                            {' '}
+                            +{product.primary_use_cases.length - 2} more
+                          </span>
+                        )}
+                      </p>
                     )}
 
-                    {/* Verified India-Market Indicators */}
-                    <div className="space-y-1.5">
-                      <span className="text-[11px] font-mono uppercase tracking-wider text-muted-foreground block">
-                        India Suitability
+                    {/* Separate India-Market Status Pills (zero truncation) */}
+                    <div className="flex flex-wrap gap-1.5 text-xs">
+                      <span
+                        className={`inline-flex items-center gap-1.5 rounded-sm border px-2 py-1 ${
+                          indiaInfo.inrBilling.status === 'confirmed'
+                            ? 'border-emerald-700/35 bg-emerald-50 text-emerald-900 font-medium'
+                            : indiaInfo.inrBilling.status === 'not_supported'
+                            ? 'border-amber-700/35 bg-amber-50 text-amber-900 font-medium'
+                            : 'border-slate-300 bg-slate-100 text-slate-700'
+                        }`}
+                      >
+                        {indiaInfo.inrBilling.status === 'confirmed' ? (
+                          <CheckCircle2 className="h-3 w-3 text-emerald-800 shrink-0" aria-hidden="true" />
+                        ) : indiaInfo.inrBilling.status === 'not_supported' ? (
+                          <XCircle className="h-3 w-3 text-amber-800 shrink-0" aria-hidden="true" />
+                        ) : (
+                          <HelpCircle className="h-3 w-3 text-slate-600 shrink-0" aria-hidden="true" />
+                        )}
+                        <span className="leading-snug">{indiaInfo.inrBilling.label}</span>
                       </span>
-                      <div className="flex flex-col gap-1.5 text-xs">
-                        {/* INR Billing Badge */}
-                        <div
-                          className={`flex items-center gap-1.5 rounded border px-2.5 py-1.5 ${
-                            indiaInfo.inrBilling.status === 'confirmed'
-                              ? 'border-emerald-700/35 bg-emerald-50 text-emerald-900 font-medium'
-                              : indiaInfo.inrBilling.status === 'not_supported'
-                              ? 'border-amber-700/35 bg-amber-50 text-amber-900 font-medium'
-                              : 'border-slate-300 bg-slate-100 text-slate-700'
-                          }`}
-                        >
-                          {indiaInfo.inrBilling.status === 'confirmed' ? (
-                            <CheckCircle2 className="h-3.5 w-3.5 text-emerald-800 shrink-0" aria-hidden="true" />
-                          ) : indiaInfo.inrBilling.status === 'not_supported' ? (
-                            <XCircle className="h-3.5 w-3.5 text-amber-800 shrink-0" aria-hidden="true" />
-                          ) : (
-                            <HelpCircle className="h-3.5 w-3.5 text-slate-600 shrink-0" aria-hidden="true" />
-                          )}
-                          <span className="leading-snug">{indiaInfo.inrBilling.label}</span>
-                        </div>
 
-                        {/* GST Invoicing Badge */}
-                        <div
-                          className={`flex items-center gap-1.5 rounded border px-2.5 py-1.5 ${
-                            indiaInfo.gstInvoices.status === 'confirmed'
-                              ? 'border-emerald-700/35 bg-emerald-50 text-emerald-900 font-medium'
-                              : indiaInfo.gstInvoices.status === 'not_supported'
-                              ? 'border-amber-700/35 bg-amber-50 text-amber-900 font-medium'
-                              : 'border-slate-300 bg-slate-100 text-slate-700'
-                          }`}
-                        >
-                          {indiaInfo.gstInvoices.status === 'confirmed' ? (
-                            <CheckCircle2 className="h-3.5 w-3.5 text-emerald-800 shrink-0" aria-hidden="true" />
-                          ) : indiaInfo.gstInvoices.status === 'not_supported' ? (
-                            <XCircle className="h-3.5 w-3.5 text-amber-800 shrink-0" aria-hidden="true" />
-                          ) : (
-                            <HelpCircle className="h-3.5 w-3.5 text-slate-600 shrink-0" aria-hidden="true" />
-                          )}
-                          <span className="leading-snug">{indiaInfo.gstInvoices.label}</span>
-                        </div>
-                      </div>
-                      <p className="text-xs text-muted-foreground pt-0.5">
-                        Entity: {india?.legal_contracting_entity?.trim() || 'Not documented'}
-                      </p>
+                      <span
+                        className={`inline-flex items-center gap-1.5 rounded-sm border px-2 py-1 ${
+                          indiaInfo.gstInvoices.status === 'confirmed'
+                            ? 'border-emerald-700/35 bg-emerald-50 text-emerald-900 font-medium'
+                            : indiaInfo.gstInvoices.status === 'not_supported'
+                            ? 'border-amber-700/35 bg-amber-50 text-amber-900 font-medium'
+                            : 'border-slate-300 bg-slate-100 text-slate-700'
+                        }`}
+                      >
+                        {indiaInfo.gstInvoices.status === 'confirmed' ? (
+                          <CheckCircle2 className="h-3 w-3 text-emerald-800 shrink-0" aria-hidden="true" />
+                        ) : indiaInfo.gstInvoices.status === 'not_supported' ? (
+                          <XCircle className="h-3 w-3 text-amber-800 shrink-0" aria-hidden="true" />
+                        ) : (
+                          <HelpCircle className="h-3 w-3 text-slate-600 shrink-0" aria-hidden="true" />
+                        )}
+                        <span className="leading-snug">{indiaInfo.gstInvoices.label}</span>
+                      </span>
                     </div>
                   </div>
 
-                  <div className="pt-4 border-t border-border/70 flex items-center gap-2 mt-auto">
+                  <div className="pt-5 mt-5 border-t border-border/70 flex items-center gap-2">
                     <Button asChild variant="outline" size="sm" className="flex-1 min-h-9 text-xs font-medium">
                       <Link href={`/software/${product.slug}`} className="flex items-center justify-center gap-1.5">
                         <span>View Profile</span>

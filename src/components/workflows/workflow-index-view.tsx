@@ -25,6 +25,60 @@ export function WorkflowIndexView({
 }: WorkflowIndexViewProps) {
   return (
     <div className="space-y-12">
+      {/* What Workflow Blueprints Are & Why You Need Them */}
+      <section
+        aria-labelledby="why-workflows-heading"
+        className="border border-border bg-surface border-t-2 border-t-primary"
+      >
+        <div className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-border">
+          <div className="lg:col-span-5 p-6 sm:p-8 space-y-2.5">
+            <p className="text-xs font-mono font-semibold uppercase tracking-wider text-primary">
+              Why workflow blueprints matter
+            </p>
+            <h2
+              id="why-workflows-heading"
+              className="text-xl font-bold tracking-tight text-foreground"
+            >
+              Tools alone do not run a GTM process
+            </h2>
+            <p className="text-[15px] text-muted-foreground leading-relaxed">
+              Buying a CRM, enrichment tool, and automation layer does not guarantee leads
+              get assigned or followed up. Blueprints map how data moves, what triggers each
+              step, where handoffs break, and what to check before building in production.
+            </p>
+          </div>
+          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-border bg-muted/15 text-sm">
+            <div className="p-5 space-y-1.5">
+              <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+                01 · Outcome first
+              </p>
+              <p className="font-semibold text-foreground">Clear business goal</p>
+              <p className="text-xs text-muted-foreground leading-relaxed">
+                States the operational problem, owner, and target outcome before tools or API steps.
+              </p>
+            </div>
+            <div className="p-5 space-y-1.5">
+              <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+                02 · Risk visible
+              </p>
+              <p className="font-semibold text-foreground">Failure points mapped</p>
+              <p className="text-xs text-muted-foreground leading-relaxed">
+                Flags missing fields, retries, rate limits, and routing gaps before leads are lost.
+              </p>
+            </div>
+            <div className="p-5 space-y-1.5">
+              <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+                03 · Honest boundary
+              </p>
+              <p className="font-semibold text-foreground">Illustrative vs documented</p>
+              <p className="text-xs text-muted-foreground leading-relaxed">
+                Separates general GTM patterns from verified vendor-specific integration docs.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Synthetic Prototype Disclosure Banner */}
       <div
         role="note"

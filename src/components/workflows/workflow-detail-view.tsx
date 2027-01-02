@@ -117,6 +117,42 @@ export function WorkflowDetailView({
           description={blueprint.summary}
           className="mb-4"
         />
+
+        {/* At-a-Glance Blueprint Spec Strip */}
+        <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-border bg-surface divide-y sm:divide-y-0 sm:divide-x divide-border text-sm">
+          <div className="p-4 space-y-1">
+            <dt className="text-[11px] font-mono uppercase tracking-wider text-muted-foreground">
+              Trigger
+            </dt>
+            <dd className="text-xs font-medium text-foreground leading-relaxed">
+              {blueprint.triggerSummary}
+            </dd>
+          </div>
+          <div className="p-4 space-y-1">
+            <dt className="text-[11px] font-mono uppercase tracking-wider text-muted-foreground">
+              Effort &amp; Complexity
+            </dt>
+            <dd className="text-xs font-semibold text-foreground leading-relaxed">
+              {blueprint.indicativeComplexity} · {blueprint.stages.length} stages
+            </dd>
+          </div>
+          <div className="p-4 space-y-1">
+            <dt className="text-[11px] font-mono uppercase tracking-wider text-muted-foreground">
+              Cost Assumptions
+            </dt>
+            <dd className="text-xs text-muted-foreground leading-relaxed">
+              Not estimated here. Tool and API costs depend on vendor plans, volume, and tier limits.
+            </dd>
+          </div>
+          <div className="p-4 space-y-1">
+            <dt className="text-[11px] font-mono uppercase tracking-wider text-muted-foreground">
+              Integration Basis
+            </dt>
+            <dd className="text-xs text-foreground leading-relaxed">
+              Illustrative pattern only — check vendor profiles for documented integrations.
+            </dd>
+          </div>
+        </dl>
       </div>
 
       {/* Section 1: Objective, Outcome, Intended User, Preconditions & Assumptions */}
