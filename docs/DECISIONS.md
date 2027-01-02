@@ -211,3 +211,23 @@ To move GeekyGadgets Intelligence from extended governance preparation to publis
 - **Retained Safety & Quality Boundaries:**
   - Public-field allowlisting, `RESTRICTED_INTERNAL_KEYS` stripping, `data/research/**` isolation, `scan_production_artifacts.mjs` Gate 6 scanning, honest `Vendor-claimed` / `Unverified` / `unknown` labels, true `last_verified_date` display (no bulk timestamp bumping), zero-PII / zero-tracking posture, `noindex, nofollow, nocache`, and the public `/corrections` removal pathway remain unchanged.
 - **Boundaries Unchanged:** Does not modify `docs/SOURCE_REGISTER.md`, remove `noindex`, change DNS / custom-domain / WordPress configuration, or deploy to production without PR approval.
+
+---
+
+## D-025: Retain Make Pricing Unchanged Pending Official-Source Verification
+**Date:** 2 January 2027 | **Status:** Accepted (Operational Data Governance Decision)
+
+Following the PR #109 Zapier pricing correction (`4b40da856e2e5064d7ec84e25d466ab674ce3d84`), **Make** pricing records remain **unchanged** pending adequate official-source verification:
+- **Rationale:** Automated and direct verification of `https://www.make.com/en/pricing` continues to be blocked by HTTP `403` responses (Cloudflare WAF). Without adequate official-source access, restructuring Make pricing records or bumping verification dates would be unsupported.
+- **Preserved State:** All `8` published Make pricing records (`Free Plan`, `5,000` / `10,000` / `20,000` credits Monthly and Annual, and `Enterprise Plan`) and Make's last verified date (`2026-12-15`) remain identical to pre-PR #109 `main` (`4a65bf2`).
+- **Scope & Boundaries:** This decision does **not** alter historical Batch 2 records, waive `SOURCE_REGISTER.md` restrictions, bypass WAF/bot protections, or imply any new legal clearance. Revisit only when adequate official-source verification is completed through permitted manual review.
+
+---
+
+## D-026: Retain Literal Zapier Task-Volume and User-Limit Evidence as Research-Only Under Current Public Simplification
+**Date:** 2 January 2027 | **Status:** Accepted (Operational Publication Scope Decision)
+
+Under the PR #109 Zapier pricing split (`4b40da856e2e5064d7ec84e25d466ab674ce3d84`), the four paid Zapier records (`Professional (Annual)` `$19.99`, `Professional (Monthly)` `$29.99`, `Team (Annual)` `$69`, `Team (Monthly)` `$103.50`) publish simplified cadence-based `usage_limits` wording (`"entry task tier; scales with task tier"`):
+- **Decision:** Literal Zapier task-volume and user-limit figures (**`750` tasks/month** on Professional, **`2,000` tasks/month** and **`25` users** on Team) remain **research-only** in `data/research/batch-5/fact_evidence.json` excerpts under the current public simplification and are **not** published verbatim in public `src/data/catalogue/pricing_plans.json` `usage_limits`.
+- **Rationale:** Keeps each public cadence record focused on its own billing price, interval, and annual commitment without mixing dual-cadence prose or expanding scope inside a targeted pricing-split fix.
+- **Scope & Boundaries:** Does **not** modify `D-024`, remove or alter research evidence, expose internal research records to public bundles, or imply new legal clearance. Re-exposing literal tier limits in public `usage_limits` may be reconsidered during future commercial decision-quality work if buyer testing indicates a concrete need.
