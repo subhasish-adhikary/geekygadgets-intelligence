@@ -21,7 +21,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { CatalogueStatusBanner } from '@/components/governance/catalogue-status-banner';
 import { VendorContactPathway } from '@/components/governance/vendor-contact-pathway';
-import { ProductMark } from '@/components/catalogue/product-mark';
+import { ProductLogo } from '@/components/catalogue/product-logo';
 import {
   PublicProduct,
   PublicVendor,
@@ -595,7 +595,7 @@ export function SoftwareCatalogueIndex({
                   <div className="space-y-4">
                     {/* Product Identity Row: Mark + Title + Vendor */}
                     <div className="flex items-start gap-3.5">
-                      <ProductMark name={product.name} category={product.category} size="md" />
+                      <ProductLogo slug={product.slug} name={product.name} size="md" />
                       <div className="min-w-0 flex-1 space-y-1">
                         <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
                           <h3 className="text-lg font-bold tracking-tight leading-snug">
