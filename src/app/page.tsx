@@ -1,7 +1,6 @@
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { PageContainer } from '@/components/layout/page-container';
-import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import {
   buildCatalogueUpdateSummary,
@@ -10,7 +9,6 @@ import {
   buildFeaturedCatalogueExamples,
   buildIndiaProcurementSummary,
   getHomepageVerificationSummary,
-  getHomepageWorkflowSummary,
 } from '@/components/home/homepage-data';
 
 function IndiaStatusText({ status }: { status: 'confirmed' | 'not_supported' | 'unknown' }) {
@@ -41,7 +39,6 @@ export default function HomePage() {
   const indiaSummary = buildIndiaProcurementSummary();
   const examples = buildFeaturedCatalogueExamples(6);
   const comparison = buildComparisonSpecimen();
-  const workflow = getHomepageWorkflowSummary();
   const verification = getHomepageVerificationSummary();
 
   const hasPublished = indiaSummary.totalProducts > 0;
@@ -590,93 +587,6 @@ export default function HomePage() {
               )}
             </div>
           </div>
-        </PageContainer>
-      </section>
-
-      {/* 6. Workflow Blueprints */}
-      <section className="border-b border-border bg-surface py-14 sm:py-16">
-        <PageContainer>
-          <div className="max-w-2xl space-y-2 mb-8">
-            <p className="text-xs font-mono uppercase tracking-wider text-muted-foreground">
-              Workflow Blueprints
-            </p>
-            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
-              See how the pieces connect before you wire production tools
-            </h2>
-          </div>
-
-          {workflow ? (
-            <div className="border border-border bg-background p-6 sm:p-8 space-y-6">
-              <div className="flex flex-wrap items-start justify-between gap-4">
-                <div className="space-y-2 max-w-2xl">
-                  <div className="flex flex-wrap items-center gap-2.5">
-                    <Badge variant="outline" className="text-[11px] font-mono">
-                      Reference blueprint · Synthetic example
-                    </Badge>
-                    <span className="text-[13px] text-muted-foreground">
-                      Complexity: {workflow.indicativeComplexity}
-                    </span>
-                  </div>
-                  <h3 className="text-xl font-semibold text-foreground">
-                    <Link
-                      href={`/workflows/${workflow.slug}`}
-                      className="inline-flex min-h-6 items-center hover:text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
-                    >
-                      {workflow.title}
-                    </Link>
-                  </h3>
-                  <p className="text-sm sm:text-[15px] text-muted-foreground leading-relaxed">
-                    {workflow.summary}
-                  </p>
-                </div>
-                <Link
-                  href={`/workflows/${workflow.slug}`}
-                  className="inline-flex min-h-10 items-center gap-1.5 text-sm font-medium text-primary hover:underline shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
-                >
-                  Read blueprint
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
-              </div>
-
-              <ol className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-x-5 gap-y-4 border-t border-border pt-6">
-                {workflow.stages.map((stage) => (
-                  <li key={stage.stageNumber} className="space-y-1">
-                    <span className="block font-mono text-xs text-muted-foreground">
-                      Step 0{stage.stageNumber}
-                    </span>
-                    <span className="block text-sm font-medium text-foreground leading-snug">
-                      {stage.shortLabel}
-                    </span>
-                  </li>
-                ))}
-              </ol>
-
-              <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
-                <span>
-                  Illustrative architecture only—does not claim verified vendor-specific connectors.
-                  {workflow.plannedSlotCount > 0 &&
-                    ` ${workflow.plannedSlotCount} additional workflow blueprints remain planned.`}
-                </span>
-                {workflow.plannedSlotCount > 0 && (
-                  <Link
-                    href="/workflows"
-                    className="inline-flex min-h-6 items-center gap-1 font-medium text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
-                  >
-                    Browse workflows index
-                    <ArrowRight className="h-3 w-3" aria-hidden="true" />
-                  </Link>
-                )}
-              </div>
-            </div>
-          ) : (
-            <p className="text-sm text-muted-foreground">
-              Explore upcoming implementation blueprints on the{' '}
-              <Link href="/workflows" className="font-medium text-primary hover:underline">
-                workflows page
-              </Link>
-              .
-            </p>
-          )}
         </PageContainer>
       </section>
 

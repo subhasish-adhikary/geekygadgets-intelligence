@@ -21,11 +21,6 @@ export const MAIN_NAV_ITEMS: NavItem[] = [
     description: "Deterministic GTM stack audit and optimization roadmap builder",
   },
   {
-    label: "Workflows",
-    href: "/workflows",
-    description: "Explore implementation blueprints, workflow stages, and failure recovery",
-  },
-  {
     label: "Research",
     href: "/research",
     description: "Planned GTM benchmarks and India-specific market studies (Phase 6)",
