@@ -22,6 +22,7 @@ import { Input } from '@/components/ui/input';
 import { CatalogueStatusBanner } from '@/components/governance/catalogue-status-banner';
 import { VendorContactPathway } from '@/components/governance/vendor-contact-pathway';
 import { ProductLogo } from '@/components/catalogue/product-logo';
+import { getVendorLogoPath } from '@/lib/catalogue/vendor-logos';
 import {
   PublicProduct,
   PublicVendor,
@@ -334,7 +335,7 @@ export function SoftwareCatalogueIndex({
       )}
 
       {/* Search, Category Tabs, and Operational Filter Section */}
-      <div className="space-y-4 border border-border bg-surface p-4 sm:p-6">
+      <div className="space-y-5 border border-border bg-surface p-4 sm:p-6">
         <div className="flex flex-col md:flex-row md:items-center gap-3">
           {/* Search Bar */}
           <div className="relative flex-1">
@@ -590,12 +591,16 @@ export function SoftwareCatalogueIndex({
               return (
                 <article
                   key={product.slug}
-                  className="flex flex-col justify-between border-r border-b border-border bg-surface p-5 sm:p-6 transition-colors hover:bg-muted/20"
+                  className="flex flex-col justify-between border-r border-b border-border bg-surface p-6 transition-colors hover:bg-muted/20"
                 >
                   <div className="space-y-4">
                     {/* Product Identity Row: Mark + Title + Vendor */}
                     <div className="flex items-start gap-3.5">
-                      <ProductLogo slug={product.slug} name={product.name} size="md" />
+                      {getVendorLogoPath(product.slug) ? (
+                        <ProductLogo slug={product.slug} name={product.name} size="md" />
+                      ) : (
+                        <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-border bg-muted" aria-hidden="true" />
+                      )}
                       <div className="min-w-0 flex-1 space-y-1">
                         <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
                           <h3 className="text-lg font-bold tracking-tight leading-snug">
@@ -623,11 +628,11 @@ export function SoftwareCatalogueIndex({
                             </Badge>
                           )}
                         </div>
-                        <p className="text-[13px] font-mono text-muted-foreground leading-[1.4]">
+                        <p className="text-sm font-mono text-muted-foreground leading-[1.5]">
                           {product.category}
                         </p>
                         {vendor && (
-                          <p className="text-[13px] leading-[1.4] text-muted-foreground flex items-center gap-1.5">
+                          <p className="text-sm leading-[1.5] text-muted-foreground flex items-center gap-1.5">
                             <Building2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                             <span>
                               {vendor.name}
@@ -639,7 +644,7 @@ export function SoftwareCatalogueIndex({
                     </div>
 
                     {/* Concise One-to-Two Line Summary */}
-                    <p className="text-[15px] text-muted-foreground line-clamp-2 leading-[1.6]">
+                    <p className="text-[15px] text-muted-foreground line-clamp-3 leading-[1.6]">
                       {product.description}
                     </p>
 
