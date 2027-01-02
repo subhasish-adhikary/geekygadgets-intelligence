@@ -11,7 +11,6 @@ import {
   XCircle,
   HelpCircle,
 } from 'lucide-react';
-import { Card, CardHeader, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import type { PublicIndiaSuitability } from '@/types/catalogue';
 import { resolveIndiaAttributeStatus } from '@/lib/catalogue/india-suitability';
@@ -26,10 +25,13 @@ export function ProductIndiaSuitabilitySection({
   if (!suitability) {
     return (
       <section aria-labelledby="india-suitability-heading" className="space-y-4">
-        <h2 id="india-suitability-heading" className="text-xl font-bold tracking-tight text-foreground">
+        <h2
+          id="india-suitability-heading"
+          className="text-xl font-bold tracking-tight text-foreground"
+        >
           India Market Suitability
         </h2>
-        <div className="rounded-lg border border-border bg-card p-6 text-center text-sm text-muted-foreground">
+        <div className="border border-border bg-surface p-8 text-center text-sm text-muted-foreground">
           No verified India-market operational data has been published for this product.
         </div>
       </section>
@@ -58,8 +60,8 @@ export function ProductIndiaSuitabilitySection({
     if (status === 'confirmed') {
       return (
         <Badge
-          variant="secondary"
-          className="gap-1 font-normal border-emerald-500/20 bg-emerald-500/10 text-emerald-800"
+          variant="outline"
+          className="gap-1 rounded-sm border-emerald-700/35 bg-emerald-50 text-xs font-medium text-emerald-900"
         >
           <CheckCircle2 className="h-3 w-3 shrink-0" aria-hidden="true" />
           <span>{confirmedLabel}</span>
@@ -70,7 +72,7 @@ export function ProductIndiaSuitabilitySection({
       return (
         <Badge
           variant="outline"
-          className="gap-1 font-normal border-amber-500/30 bg-amber-50/50 text-amber-800"
+          className="gap-1 rounded-sm border-amber-700/35 bg-amber-50 text-xs font-medium text-amber-900"
         >
           <XCircle className="h-3 w-3 shrink-0" aria-hidden="true" />
           <span>{unsupportedLabel}</span>
@@ -78,7 +80,10 @@ export function ProductIndiaSuitabilitySection({
       );
     }
     return (
-      <Badge variant="outline" className="gap-1 font-normal text-muted-foreground">
+      <Badge
+        variant="outline"
+        className="gap-1 rounded-sm border-slate-300 bg-slate-100 text-xs font-medium text-slate-700"
+      >
         <HelpCircle className="h-3 w-3 shrink-0" aria-hidden="true" />
         <span>{unknownLabel}</span>
       </Badge>
@@ -98,141 +103,110 @@ export function ProductIndiaSuitabilitySection({
   };
 
   return (
-    <section aria-labelledby="india-suitability-heading" className="space-y-4">
+    <section aria-labelledby="india-suitability-heading" className="space-y-5">
       <div className="space-y-1">
-        <h2 id="india-suitability-heading" className="text-xl font-bold tracking-tight text-foreground">
+        <h2
+          id="india-suitability-heading"
+          className="text-xl font-bold tracking-tight text-foreground"
+        >
           India Market Suitability
         </h2>
         <p className="text-sm text-muted-foreground">
-          Verified procurement and operational parameters for Indian businesses and cross-border buyers.
+          Procurement and operational parameters for Indian businesses and cross-border buyers. INR billing and GST invoicing are tracked separately.
         </p>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 border-t border-l border-border bg-surface">
         {/* Attribute 1: INR Billing */}
-        <Card className="border-border bg-card shadow-sm">
-          <CardHeader className="p-4 pb-2">
-            <div className="flex items-center justify-between gap-2">
-              <span className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
-                <CreditCard className="h-3.5 w-3.5 text-muted-foreground" aria-hidden="true" />
-                INR Billing Support
-              </span>
-              {renderStatusBadge(
-                inrStatus,
-                'Supported',
-                'Not supported',
-                'Unknown'
-              )}
-            </div>
-          </CardHeader>
-          <CardContent className="p-4 pt-1 text-xs text-muted-foreground">
+        <div className="border-r border-b border-border bg-surface p-5 space-y-2.5">
+          <div className="flex items-center justify-between gap-2 flex-wrap">
+            <h3 className="flex items-center gap-1.5 text-xs font-mono font-medium uppercase tracking-wide text-muted-foreground">
+              <CreditCard className="h-3.5 w-3.5 text-muted-foreground" aria-hidden="true" />
+              INR Billing Support
+            </h3>
+            {renderStatusBadge(inrStatus, 'Supported', 'Not supported', 'Unknown')}
+          </div>
+          <p className="text-xs leading-relaxed text-muted-foreground">
             {inrStatus === 'confirmed'
               ? 'INR billing is documented as supported.'
               : inrStatus === 'not_supported'
               ? 'INR billing is documented as not supported.'
               : 'INR billing support is not documented or unverified.'}
-          </CardContent>
-        </Card>
+          </p>
+        </div>
 
         {/* Attribute 2: GST Invoices */}
-        <Card className="border-border bg-card shadow-sm">
-          <CardHeader className="p-4 pb-2">
-            <div className="flex items-center justify-between gap-2">
-              <span className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
-                <FileText className="h-3.5 w-3.5 text-muted-foreground" aria-hidden="true" />
-                GST Invoicing
-              </span>
-              {renderStatusBadge(
-                gstStatus,
-                'Available',
-                'Not available',
-                'Unknown'
-              )}
-            </div>
-          </CardHeader>
-          <CardContent className="p-4 pt-1 text-xs text-muted-foreground">
+        <div className="border-r border-b border-border bg-surface p-5 space-y-2.5">
+          <div className="flex items-center justify-between gap-2 flex-wrap">
+            <h3 className="flex items-center gap-1.5 text-xs font-mono font-medium uppercase tracking-wide text-muted-foreground">
+              <FileText className="h-3.5 w-3.5 text-muted-foreground" aria-hidden="true" />
+              GST Invoicing
+            </h3>
+            {renderStatusBadge(gstStatus, 'Available', 'Not available', 'Unknown')}
+          </div>
+          <p className="text-xs leading-relaxed text-muted-foreground">
             {gstStatus === 'confirmed'
               ? 'GST invoice availability is documented as available.'
               : gstStatus === 'not_supported'
               ? 'GST invoices are documented as not available.'
               : 'GST invoice availability is not documented or unverified.'}
-          </CardContent>
-        </Card>
+          </p>
+        </div>
 
         {/* Attribute 3: Legal Contracting Entity */}
-        <Card className="border-border bg-card shadow-sm">
-          <CardHeader className="p-4 pb-2">
-            <span className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
-              <Building2 className="h-3.5 w-3.5 text-muted-foreground" aria-hidden="true" />
-              Legal Contracting Entity
-            </span>
-          </CardHeader>
-          <CardContent className="p-4 pt-1">
-            <p className="text-xs font-medium text-foreground">
-              {suitability.legal_contracting_entity?.trim() || 'Not documented'}
-            </p>
-          </CardContent>
-        </Card>
+        <div className="border-r border-b border-border bg-surface p-5 space-y-2">
+          <h3 className="flex items-center gap-1.5 text-xs font-mono font-medium uppercase tracking-wide text-muted-foreground">
+            <Building2 className="h-3.5 w-3.5 text-muted-foreground" aria-hidden="true" />
+            Legal Contracting Entity
+          </h3>
+          <p className="text-sm font-medium leading-relaxed text-foreground">
+            {suitability.legal_contracting_entity?.trim() || 'Not documented'}
+          </p>
+        </div>
 
         {/* Attribute 4: Support Region & Hours */}
-        <Card className="border-border bg-card shadow-sm">
-          <CardHeader className="p-4 pb-2">
-            <span className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
-              <Clock className="h-3.5 w-3.5 text-muted-foreground" aria-hidden="true" />
-              Support Region & Hours
-            </span>
-          </CardHeader>
-          <CardContent className="p-4 pt-1">
-            <p className="text-xs font-medium text-foreground">
-              {renderSupportHours()}
-            </p>
-          </CardContent>
-        </Card>
+        <div className="border-r border-b border-border bg-surface p-5 space-y-2">
+          <h3 className="flex items-center gap-1.5 text-xs font-mono font-medium uppercase tracking-wide text-muted-foreground">
+            <Clock className="h-3.5 w-3.5 text-muted-foreground" aria-hidden="true" />
+            Support Region &amp; Hours
+          </h3>
+          <p className="text-sm font-medium leading-relaxed text-foreground">
+            {renderSupportHours()}
+          </p>
+        </div>
 
         {/* Attribute 5: India Data Coverage */}
-        <Card className="border-border bg-card shadow-sm">
-          <CardHeader className="p-4 pb-2">
-            <span className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
-              <Database className="h-3.5 w-3.5 text-muted-foreground" aria-hidden="true" />
-              India Data Coverage
-            </span>
-          </CardHeader>
-          <CardContent className="p-4 pt-1">
-            <p className="text-xs font-medium text-foreground">
-              {suitability.india_data_coverage?.trim() || 'Not documented'}
-            </p>
-          </CardContent>
-        </Card>
+        <div className="border-r border-b border-border bg-surface p-5 space-y-2">
+          <h3 className="flex items-center gap-1.5 text-xs font-mono font-medium uppercase tracking-wide text-muted-foreground">
+            <Database className="h-3.5 w-3.5 text-muted-foreground" aria-hidden="true" />
+            India Data Coverage
+          </h3>
+          <p className="text-sm font-medium leading-relaxed text-foreground">
+            {suitability.india_data_coverage?.trim() || 'Not documented'}
+          </p>
+        </div>
 
         {/* Attribute 6: Data Residency Options */}
-        <Card className="border-border bg-card shadow-sm">
-          <CardHeader className="p-4 pb-2">
-            <span className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
-              <Server className="h-3.5 w-3.5 text-muted-foreground" aria-hidden="true" />
-              Data Residency Options
-            </span>
-          </CardHeader>
-          <CardContent className="p-4 pt-1">
-            <p className="text-xs font-medium text-foreground">
-              {suitability.data_residency_options?.trim() || 'Not documented'}
-            </p>
-          </CardContent>
-        </Card>
+        <div className="border-r border-b border-border bg-surface p-5 space-y-2">
+          <h3 className="flex items-center gap-1.5 text-xs font-mono font-medium uppercase tracking-wide text-muted-foreground">
+            <Server className="h-3.5 w-3.5 text-muted-foreground" aria-hidden="true" />
+            Data Residency Options
+          </h3>
+          <p className="text-sm font-medium leading-relaxed text-foreground">
+            {suitability.data_residency_options?.trim() || 'Not documented'}
+          </p>
+        </div>
 
         {/* Attribute 7: Local Availability */}
-        <Card className="border-border bg-card shadow-sm sm:col-span-2 lg:col-span-3">
-          <CardHeader className="p-4 pb-2">
-            <span className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
-              <MapPin className="h-3.5 w-3.5 text-muted-foreground" aria-hidden="true" />
-              Local Availability
-            </span>
-          </CardHeader>
-          <CardContent className="p-4 pt-1">
-            <p className="text-xs font-medium text-foreground">
-              {suitability.local_availability?.trim() || 'Not documented'}
-            </p>
-          </CardContent>
-        </Card>
+        <div className="border-r border-b border-border bg-surface p-5 space-y-2 sm:col-span-2 lg:col-span-3">
+          <h3 className="flex items-center gap-1.5 text-xs font-mono font-medium uppercase tracking-wide text-muted-foreground">
+            <MapPin className="h-3.5 w-3.5 text-muted-foreground" aria-hidden="true" />
+            Local Availability
+          </h3>
+          <p className="text-sm font-medium leading-relaxed text-foreground">
+            {suitability.local_availability?.trim() || 'Not documented'}
+          </p>
+        </div>
       </div>
     </section>
   );

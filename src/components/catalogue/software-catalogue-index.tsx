@@ -17,7 +17,6 @@ import {
   Code2,
   SlidersHorizontal,
 } from 'lucide-react';
-import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -335,7 +334,7 @@ export function SoftwareCatalogueIndex({
       )}
 
       {/* Search, Category Tabs, and Operational Filter Section */}
-      <div className="space-y-5 rounded-xl border border-border bg-surface p-4 sm:p-5 shadow-sm">
+      <div className="space-y-4 border border-border bg-surface p-4 sm:p-6">
         <div className="flex flex-col md:flex-row md:items-center gap-3">
           {/* Search Bar */}
           <div className="relative flex-1">
@@ -576,8 +575,8 @@ export function SoftwareCatalogueIndex({
         </div>
       ) : (
         <div className="space-y-8">
-          {/* Responsive Product Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {/* Editorial Hairline Product Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border-t border-l border-border bg-surface">
             {filteredProducts.map((product) => {
               const vendor = product.vendor_slug
                 ? vendorMap.get(product.vendor_slug.toLowerCase())
@@ -589,21 +588,21 @@ export function SoftwareCatalogueIndex({
               const missingCount = verificationMetaBySlug?.[product.slug]?.missing_fields.length ?? 0;
 
               return (
-                <Card
+                <article
                   key={product.slug}
-                  className="flex flex-col justify-between border-border bg-surface hover:border-primary/40 transition-colors shadow-sm"
+                  className="flex flex-col justify-between border-r border-b border-border bg-surface p-5 sm:p-6 transition-colors hover:bg-muted/20"
                 >
-                  <CardHeader className="space-y-3 pb-4">
+                  <div className="space-y-4 pb-5">
                     {/* Category and Badges Row */}
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <Badge variant="secondary" className="text-xs font-medium">
+                      <Badge variant="secondary" className="text-[11px] font-mono font-medium">
                         {product.category}
                       </Badge>
                       <div className="flex flex-wrap items-center gap-1.5">
                         {priceInfo.hasFreePlan && (
                           <Badge
                             variant="outline"
-                            className="text-[11px] font-medium border-emerald-500/30 text-emerald-700 bg-emerald-50/60"
+                            className="text-[11px] font-medium border-emerald-700/35 text-emerald-900 bg-emerald-50"
                           >
                             Free tier available
                           </Badge>
@@ -611,7 +610,7 @@ export function SoftwareCatalogueIndex({
                         {missingCount > 0 && (
                           <Badge
                             variant="outline"
-                            className="text-[11px] font-medium border-amber-500/40 bg-amber-50/60 text-amber-800"
+                            className="text-[11px] font-medium border-amber-700/35 bg-amber-50 text-amber-900"
                           >
                             Incomplete info ({missingCount})
                           </Badge>
@@ -621,17 +620,17 @@ export function SoftwareCatalogueIndex({
 
                     {/* Product Title and Vendor */}
                     <div>
-                      <CardTitle className="text-xl font-bold">
+                      <h3 className="text-lg font-bold tracking-tight">
                         <Link
                           href={`/software/${product.slug}`}
-                          className="hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"
+                          className="inline-flex min-h-6 items-center hover:text-primary hover:underline transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
                         >
                           {product.name}
                         </Link>
-                      </CardTitle>
+                      </h3>
                       {vendor && (
                         <p className="text-xs text-muted-foreground mt-1 flex items-center gap-1.5">
-                          <Building2 className="h-3 w-3 shrink-0" aria-hidden="true" />
+                          <Building2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                           <span>
                             {vendor.name}
                             {vendor.hq_country && ` · HQ: ${vendor.hq_country}`}
@@ -641,25 +640,25 @@ export function SoftwareCatalogueIndex({
                     </div>
 
                     {/* Description */}
-                    <CardDescription className="text-sm text-muted-foreground line-clamp-3 leading-relaxed">
+                    <p className="text-sm text-muted-foreground line-clamp-2 leading-relaxed">
                       {product.description}
-                    </CardDescription>
-                  </CardHeader>
+                    </p>
+                  </div>
 
-                  <CardContent className="space-y-4 pb-4">
+                  <div className="space-y-4 pb-5">
                     {/* Decision Summary: Starting Price & API Access */}
-                    <div className="rounded-md border border-border/80 bg-background/60 p-3 space-y-2">
+                    <div className="border-y border-border/80 py-3 space-y-2">
                       <div>
-                        <span className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground block">
+                        <span className="text-[11px] font-mono uppercase tracking-wider text-muted-foreground block">
                           Starting Price
                         </span>
-                        <p className="text-sm font-semibold tabular-nums text-foreground mt-0.5">
+                        <p className="text-sm font-mono font-semibold tabular-nums text-foreground mt-0.5">
                           {priceInfo.display}
                         </p>
                       </div>
                       <div className="pt-2 border-t border-border/60 flex flex-wrap items-center justify-between gap-2 text-xs">
                         <span className="inline-flex items-center gap-1 text-muted-foreground">
-                          <Code2 className="h-3 w-3 shrink-0" aria-hidden="true" />
+                          <Code2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                           <span>API:</span>
                         </span>
                         <span className="font-medium text-foreground">
@@ -673,7 +672,7 @@ export function SoftwareCatalogueIndex({
                     {/* Primary Use Cases */}
                     {product.primary_use_cases && product.primary_use_cases.length > 0 && (
                       <div className="space-y-1.5">
-                        <span className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground block">
+                        <span className="text-[11px] font-mono uppercase tracking-wider text-muted-foreground block">
                           Primary Capabilities
                         </span>
                         <div className="flex flex-wrap gap-1.5">
@@ -697,58 +696,58 @@ export function SoftwareCatalogueIndex({
 
                     {/* Verified India-Market Indicators */}
                     <div className="space-y-1.5">
-                      <span className="text-[11px] font-medium uppercase tracking-wider text-muted-foreground block">
+                      <span className="text-[11px] font-mono uppercase tracking-wider text-muted-foreground block">
                         India Suitability
                       </span>
                       <div className="flex flex-col gap-1.5 text-xs">
                         {/* INR Billing Badge */}
                         <div
-                          className={`flex items-center gap-1.5 rounded border px-2 py-1 ${
+                          className={`flex items-center gap-1.5 rounded border px-2.5 py-1.5 ${
                             indiaInfo.inrBilling.status === 'confirmed'
-                              ? 'border-emerald-500/30 bg-emerald-50/50 text-emerald-800'
+                              ? 'border-emerald-700/35 bg-emerald-50 text-emerald-900 font-medium'
                               : indiaInfo.inrBilling.status === 'not_supported'
-                              ? 'border-amber-500/30 bg-amber-50/50 text-amber-800'
-                              : 'border-border bg-muted/40 text-muted-foreground'
+                              ? 'border-amber-700/35 bg-amber-50 text-amber-900 font-medium'
+                              : 'border-slate-300 bg-slate-100 text-slate-700'
                           }`}
                         >
                           {indiaInfo.inrBilling.status === 'confirmed' ? (
-                            <CheckCircle2 className="h-3.5 w-3.5 text-emerald-700 shrink-0" aria-hidden="true" />
+                            <CheckCircle2 className="h-3.5 w-3.5 text-emerald-800 shrink-0" aria-hidden="true" />
                           ) : indiaInfo.inrBilling.status === 'not_supported' ? (
                             <XCircle className="h-3.5 w-3.5 text-amber-800 shrink-0" aria-hidden="true" />
                           ) : (
-                            <HelpCircle className="h-3.5 w-3.5 text-muted-foreground shrink-0" aria-hidden="true" />
+                            <HelpCircle className="h-3.5 w-3.5 text-slate-600 shrink-0" aria-hidden="true" />
                           )}
                           <span className="leading-snug">{indiaInfo.inrBilling.label}</span>
                         </div>
 
                         {/* GST Invoicing Badge */}
                         <div
-                          className={`flex items-center gap-1.5 rounded border px-2 py-1 ${
+                          className={`flex items-center gap-1.5 rounded border px-2.5 py-1.5 ${
                             indiaInfo.gstInvoices.status === 'confirmed'
-                              ? 'border-emerald-500/30 bg-emerald-50/50 text-emerald-800'
+                              ? 'border-emerald-700/35 bg-emerald-50 text-emerald-900 font-medium'
                               : indiaInfo.gstInvoices.status === 'not_supported'
-                              ? 'border-amber-500/30 bg-amber-50/50 text-amber-800'
-                              : 'border-border bg-muted/40 text-muted-foreground'
+                              ? 'border-amber-700/35 bg-amber-50 text-amber-900 font-medium'
+                              : 'border-slate-300 bg-slate-100 text-slate-700'
                           }`}
                         >
                           {indiaInfo.gstInvoices.status === 'confirmed' ? (
-                            <CheckCircle2 className="h-3.5 w-3.5 text-emerald-700 shrink-0" aria-hidden="true" />
+                            <CheckCircle2 className="h-3.5 w-3.5 text-emerald-800 shrink-0" aria-hidden="true" />
                           ) : indiaInfo.gstInvoices.status === 'not_supported' ? (
                             <XCircle className="h-3.5 w-3.5 text-amber-800 shrink-0" aria-hidden="true" />
                           ) : (
-                            <HelpCircle className="h-3.5 w-3.5 text-muted-foreground shrink-0" aria-hidden="true" />
+                            <HelpCircle className="h-3.5 w-3.5 text-slate-600 shrink-0" aria-hidden="true" />
                           )}
                           <span className="leading-snug">{indiaInfo.gstInvoices.label}</span>
                         </div>
                       </div>
-                      <p className="text-[11px] text-muted-foreground pt-0.5">
+                      <p className="text-xs text-muted-foreground pt-0.5">
                         Entity: {india?.legal_contracting_entity?.trim() || 'Not documented'}
                       </p>
                     </div>
-                  </CardContent>
+                  </div>
 
-                  <CardFooter className="pt-3 border-t border-border/60 flex items-center gap-2">
-                    <Button asChild variant="outline" size="sm" className="flex-1 text-xs font-medium">
+                  <div className="pt-4 border-t border-border/70 flex items-center gap-2 mt-auto">
+                    <Button asChild variant="outline" size="sm" className="flex-1 min-h-9 text-xs font-medium">
                       <Link href={`/software/${product.slug}`} className="flex items-center justify-center gap-1.5">
                         <span>View Profile</span>
                         <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -758,15 +757,15 @@ export function SoftwareCatalogueIndex({
                       type="button"
                       variant={compareSlugs.includes(product.slug) ? 'default' : 'ghost'}
                       size="sm"
-                      className="text-xs font-medium shrink-0"
+                      className="min-h-9 text-xs font-medium shrink-0"
                       onClick={() => toggleCompareSlug(product.slug)}
                       aria-pressed={compareSlugs.includes(product.slug)}
                     >
                       <GitCompare className="h-3.5 w-3.5 mr-1" aria-hidden="true" />
                       {compareSlugs.includes(product.slug) ? 'Selected' : 'Compare'}
                     </Button>
-                  </CardFooter>
-                </Card>
+                  </div>
+                </article>
               );
             })}
           </div>
